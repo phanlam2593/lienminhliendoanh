@@ -22,3 +22,11 @@
 13. Build không lỗi TypeScript, test luồng liên quan end-to-end trước khi kết thúc.
 14. Nếu sửa PWA/Service Worker, nhắc user cần đóng hẳn app + mở lại để thấy bản mới.
 15. Tóm tắt: đã sửa file nào, vì sao, rủi ro gì.
+
+## Trợ lý Lomi & AI (27–29/11)
+16. An toàn trước hết: câu khủng hoảng / cấp cứu / nguy hiểm luôn do phần trên máy trả lời, KHÔNG gửi AI. Không nới lớp này.
+17. Lomi gọi AI qua edge function lomi-claude (mode talk cho tab Tâm sự, mode route cho các tab khác). Lời dặn AI nằm ở supabase/functions/_shared (lomiTalkPrompt, lomiRoutePrompt); KIẾN THỨC VỀ APP sinh từ src/lib/lomiFaq.ts — sửa FAQ thì chạy `GEN_ROUTE=1 npx vitest run src/test/lomiRouteSync.test.ts`.
+18. Gọi AI qua _shared/lomiLLM (Anthropic → Groq → Gemini → OpenRouter). Giữ lời dặn GỌN: mỗi token đều tốn tiền, và gói miễn phí Groq chỉ cho 8.000 token/phút.
+19. Đo AI: chạy ÍT câu (chỉ câu từng sai), ưu tiên gói miễn phí (lomi-eval provider groq/gemini/openrouter). Ngày 28/11 bộ đo ~1.250 lượt đã làm hết tiền tài khoản Anthropic của Kir.
+20. Chữ hiện cho người dùng KHÔNG nêu tên nhà cung cấp AI — chỉ ghi "AI". Đổi cách gửi dữ liệu cho AI thì PHẢI sửa cả Điều khoản, Chính sách bảo mật, Chính sách cookie (i18n termsPage / privacyPage / cookiePage, cả VI và EN).
+21. Sửa file dưới supabase/functions/ rồi push KHÔNG tự deploy — phải nhờ Lovable deploy edge function.

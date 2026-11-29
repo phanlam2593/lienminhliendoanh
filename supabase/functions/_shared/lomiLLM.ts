@@ -83,8 +83,10 @@ async function compat(p: Prov, o: Opts): Promise<LLMOut> {
         model,
         messages: [{ role: "system", content: o.system }, ...o.messages],
         // gpt-oss "nghĩ" trước khi viết, phần nghĩ cũng tính vào token ra → nghĩ ít, chừa chỗ.
-        max_tokens: o.maxTokens + 700,
+        // (29/11 đo: openrouter/free có lúc chọn model "nghĩ" dài → hết token, trả rỗng → chừa nhiều hơn, bảo nghĩ ít.)
+        max_tokens: o.maxTokens + (p === "openrouter" ? 2500 : 700),
         ...(/gpt-oss/i.test(model) ? { reasoning_effort: "low" } : {}),
+        ...(p === "openrouter" ? { reasoning: { effort: "low", exclude: true } } : {}),
         ...(o.groq?.json && c.json ? { response_format: { type: "json_object" } } : {}),
       }),
     });
