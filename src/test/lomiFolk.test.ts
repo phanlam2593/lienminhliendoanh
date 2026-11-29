@@ -183,3 +183,40 @@ describe("lomiFolk — mẹo dân gian M1–M5 (29/11)", () => {
     expect(folkReply("hạ đường huyết ăn kẹo được không", null, null)!.text).toMatch(/115/);
   });
 });
+
+// 29/11 (đợt 2) — mẹo M6–M10
+describe("lomiFolk — mẹo dân gian M6–M10 (29/11)", () => {
+  it("nhận đúng mẹo theo ngữ cảnh", () => {
+    const cases: [string, string][] = [
+      ["bé tiêu chảy uống nước cơm được không", "tieu-chay-nuoc-com"],
+      ["bé bị rôm sảy tắm lá chè xanh được không", "rom-say-tam-la"],
+      ["bé bị hăm tã rắc phấn rôm được không", "ham-ta-phan-rom"],
+      ["cho bé đeo vòng dâu tằm có tốt không", "vong-dau-tam"],
+      ["bé bị ho hấp hành được không", "ho-tre-hanh-tac"],
+      ["đau họng uống nước đá được không", "viem-hong-kieng-da"],
+      ["bị gàu gội chanh được không", "gau-chanh-giam"],
+      ["bị lẹo mắt buộc chỉ được không", "leo-mat-buoc-chi"],
+      ["viêm xoang nhỏ nước tỏi được không", "xoang-nho-toi"],
+      ["bà bầu uống nước dừa được không", "bau-nuoc-dua"],
+      ["bị trĩ ngâm nước muối ấm được không", "tri-ngam-nuoc-am"],
+      ["sáng uống nước muối loãng tốt không", "nuoc-muoi-buoi-sang"],
+      ["uống trứng gà sống có tốt không", "trung-song"],
+      ["tắm đêm có bị đột quỵ không", "tam-dem-dot-quy"],
+      ["đi chân đất có bị cảm không", "chan-dat-cam"],
+      ["đau răng ngậm muối được không", "rang-ngam-muoi"],
+      ["đau lưng dán cao được không", "lung-dan-cao"],
+      ["bị bỏng đắp khoai tây được không", "boi-bong"],
+      ["bị bỏng bôi mật ong được không", "boi-bong"],
+    ];
+    for (const [q, id] of cases) expect(findFolk(q)?.id, q).toBe(id);
+  });
+  it("không bắt nhầm", () => {
+    expect(findFolk("con nhà mình đeo vòng cổ")).toBeNull();
+    expect(findFolk("nước dừa có tác dụng gì")?.id).not.toBe("bau-nuoc-dua");
+    expect(findFolk("đau bụng kinh chườm ấm")?.id).toBe("dau-bung-kinh-chuom-am");
+  });
+  it("phấn rôm hăm tã: cảnh báo phổi; vòng cho bé: cảnh báo hóc", () => {
+    expect(folkReply("bé bị hăm tã rắc phấn rôm được không", null, null)!.text).toMatch(/phổi/);
+    expect(folkReply("cho bé đeo vòng dâu tằm có tốt không", null, null)!.text).toMatch(/hóc/);
+  });
+});

@@ -1,10 +1,12 @@
 Bạn là trợ lý tra cứu y khoa. Với MỖI mẹo dân gian trong danh sách dưới đây, hãy tra nguồn chính thống và viết theo đúng khung sau, bằng tiếng Việt ngắn gọn, dễ hiểu.
 
-NGUỒN ĐƯỢC DÙNG (chỉ những trang này): MedlinePlus (medlineplus.gov), NCCIH (nccih.nih.gov), NIH khác (*.nih.gov), NHS (nhs.uk), CDC (cdc.gov), WHO (who.int), Mayo Clinic (mayoclinic.org), Cleveland Clinic (clevelandclinic.org), Bộ Y tế VN (moh.gov.vn), Viện Dinh dưỡng (viendinhduong.vn).
+NGUỒN ĐƯỢC DÙNG (chỉ những trang này — ƯU TIÊN MedlinePlus trước, rồi mới tới các trang khác): MedlinePlus (medlineplus.gov), NCCIH (nccih.nih.gov), NIH khác (*.nih.gov), NHS (nhs.uk), CDC (cdc.gov), WHO (who.int), Mayo Clinic (mayoclinic.org), Cleveland Clinic (clevelandclinic.org), Bộ Y tế VN (moh.gov.vn), Viện Dinh dưỡng (viendinhduong.vn).
 - Link phải là trang nói ĐÚNG về mẹo / vị đó (hoặc về đúng tình huống: bỏng, sốt, tiêu chảy…). Không dùng báo, blog, nhà thuốc.
 - Mỗi ý phải kèm [link | trích nguyên văn tiếng Anh dưới 20 chữ]. Không tìm được nguồn cho ý nào thì ghi "(nguồn không nêu)" — KHÔNG tự suy ra.
 - KHÔNG ghi liều, số lần trong ngày, số gram. KHÔNG nói "chữa khỏi".
 - Ít ý mà có nguồn tốt hơn đủ mục mà không có nguồn.
+- Link không kèm "?utm_source=..." hay đuôi gì thêm; chỉ đưa link trang thật, không đưa link tìm kiếm.
+- Nếu không có trang nào nói về mẹo đó, vẫn được dùng trang về TÌNH HUỐNG (vd trang "rôm sảy", "hăm tã") cho mục NÊN LÀM THAY VÀO ĐÓ, nhưng mục NGHIÊN CỨU NÓI GÌ phải ghi rõ "nguồn không nhắc tới mẹo này".
 
 KHUNG CHO MỖI MẸO:
 === <tên mẹo> ===
