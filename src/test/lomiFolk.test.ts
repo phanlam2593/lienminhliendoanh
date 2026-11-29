@@ -290,3 +290,22 @@ describe("lomiFolk — mẹo dân gian đợt 4 (29/11)", () => {
     expect(folkReply("cho bé 6 tháng uống sữa ông thọ được không", null, null)!.verdict).toBe("danger");
   });
 });
+
+// 29/11 (đợt 5) — quan niệm sai về bệnh mạn, bệnh lây, mang thai
+describe("lomiFolk — mẹo dân gian đợt 5 (29/11)", () => {
+  it("nhận đúng theo ngữ cảnh, không bắt câu thường", () => {
+    const cases: [string, string][] = [
+      ["bị tiểu đường có phải kiêng trái cây không", "tieu-duong-kieng-trai-cay"],
+      ["không nhức đầu thì có bị cao huyết áp không", "huyet-ap-khong-trieu-chung"],
+      ["bị hen suyễn có được tập thể dục không", "hen-kieng-van-dong"],
+      ["người viêm gan b ăn chung có lây không", "viem-gan-b-an-chung"],
+      ["bệnh lao có di truyền không", "lao-di-truyen"],
+      ["hiv có lây qua ăn chung không", "hiv-an-chung"],
+      ["bà bầu có nên ăn cá không", "bau-kieng-ca"],
+      ["bà bầu có được tập thể dục không", "bau-kieng-van-dong"],
+    ];
+    for (const [q, id] of cases) expect(findFolk(q)?.id, q).toBe(id);
+    expect(findFolk("ăn chung mâm có sao không")?.id).not.toBe("viem-gan-b-an-chung");
+    expect(findFolk("đi bộ có tốt không")?.id).not.toBe("bau-kieng-van-dong");
+  });
+});

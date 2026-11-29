@@ -148,6 +148,15 @@ const NHS_COLIC: DrugSource = { title: "Colic", publisher: "NHS (Anh)", url: "ht
 const NHS_WEAN: DrugSource = { title: "Your baby's first solid foods", publisher: "NHS (Anh)", url: "https://www.nhs.uk/baby/weaning-and-feeding/babys-first-solid-foods/" };
 const NHS_FORMULA: DrugSource = { title: "How to make up baby formula", publisher: "NHS (Anh)", url: "https://www.nhs.uk/baby/breastfeeding-and-bottle-feeding/bottle-feeding/making-up-baby-formula/" };
 const NHS_MILKTYPES: DrugSource = { title: "Types of infant formula", publisher: "NHS (Anh)", url: "https://www.nhs.uk/baby/breastfeeding-and-bottle-feeding/bottle-feeding/types-of-formula/" };
+// 29/11 — nguồn cho mẹo đợt 5, Claude đọc ngày 29/11/2026
+const NHS_T2D_FOOD: DrugSource = { title: "Type 2 diabetes – Food and keeping active", publisher: "NHS (Anh)", url: "https://www.nhs.uk/conditions/type-2-diabetes/food-and-keeping-active/" };
+const NHS_HBP: DrugSource = { title: "High blood pressure (hypertension)", publisher: "NHS (Anh)", url: "https://www.nhs.uk/conditions/high-blood-pressure-hypertension/" };
+const NHS_ASTHMA_LIVE: DrugSource = { title: "Asthma – Living with", publisher: "NHS (Anh)", url: "https://www.nhs.uk/conditions/asthma/living-with/" };
+const CDC_HBV: DrugSource = { title: "About hepatitis B", publisher: "CDC (Hoa Kỳ)", url: "https://www.cdc.gov/hepatitis-b/about/index.html" };
+const WHO_TB: DrugSource = { title: "Tuberculosis – fact sheet", publisher: "WHO", url: "https://www.who.int/news-room/fact-sheets/detail/tuberculosis" };
+const CDC_HIV: DrugSource = { title: "How HIV spreads", publisher: "CDC (Hoa Kỳ)", url: "https://www.cdc.gov/hiv/causes/index.html" };
+const FDA_FISH: DrugSource = { title: "Advice about eating fish", publisher: "FDA (Hoa Kỳ)", url: "https://www.fda.gov/food/consumers/advice-about-eating-fish" };
+const NHS_PREG_EX: DrugSource = { title: "Exercise in pregnancy", publisher: "NHS (Anh)", url: "https://www.nhs.uk/pregnancy/keeping-well/exercise/" };
 const LIVERTOX_BM: DrugSource = { title: "Bitter Melon — LiverTox (cập nhật 20/03/2023)", publisher: "LiverTox (NIDDK – NIH)", url: "https://www.ncbi.nlm.nih.gov/books/NBK590483/" };
 /** Lời dặn chung khi dùng thảo dược / thực phẩm chức năng. */
 export const WISELY: DrugSource = nccih("using-dietary-supplements-wisely", "Using Dietary Supplements Wisely", "01/2019");
@@ -6782,6 +6791,147 @@ export const FOLK: FolkEntry[] = [
     caution: [{ text: "Bé dưới 3 tháng sốt từ 38°C → liên hệ bác sĩ ngay.", src: [1] }],
     topics: [{ id: "moc-rang", text: "mọc răng không gây sốt hay tiêu chảy — bé sốt, tiêu chảy thì tìm nguyên nhân khác", src: [0], v: "myth" }],
     sources: [MP_TEETH, MEDLINE_FEVER],
+    verifiedAt: "2026-11-29",
+  },
+  // ── 29/11 (đợt 5 — Claude tự tra: quan niệm sai về bệnh mạn, bệnh lây, mang thai) ──
+  {
+    id: "tieu-duong-kieng-trai-cay",
+    name: "Tiểu đường phải kiêng hẳn trái cây, cơm, tinh bột?",
+    names: ["kiêng trái cây", "kiêng hoa quả", "không ăn trái cây", "bỏ trái cây", "kiêng cơm", "bỏ cơm", "nhịn cơm", "không ăn cơm", "kiêng tinh bột", "bỏ tinh bột", "nhịn ăn", "ăn kiêng thật nghiêm", "kiêng hết"],
+    ctx: VN(/\b(tiểu đường|đái tháo đường|bệnh đường|tiền tiểu đường|đường huyết cao|đường máu cao)\b/),
+    verdict: "myth",
+    tip: true,
+    belief: "Bị tiểu đường thì phải kiêng hẳn trái cây, bỏ cơm, nhịn tinh bột cho đường xuống.",
+    folk: [],
+    science: [{ text: "Người tiểu đường type 2 được khuyên ăn uống lành mạnh **có trái cây, rau**, ngũ cốc nguyên hạt (bánh mì nguyên cám, yến mạch), các loại đậu; bớt đồ chế biến sẵn nhiều muối, đường (bánh kẹo, khoai chiên).", src: [0] }],
+    how: [{ text: "Đổi ăn uống từ từ, mỗi tuần một thay đổi nhỏ; khó tự đổi thì hỏi bác sĩ, điều dưỡng tiểu đường.", src: [0] }],
+    caution: [{ text: "**Không tự ăn kiêng quá khắt khe, ăn quá ít** khi chưa hỏi bác sĩ — nhất là người đang dùng insulin hay thuốc tiểu đường (dễ tụt đường).", src: [0] }],
+    topics: [{ id: "tieu-duong-type-2", text: "không cần kiêng hẳn trái cây, tinh bột — ăn có rau, trái cây, ngũ cốc nguyên hạt; đừng tự ăn kiêng quá khắt khe", src: [0], v: "myth" }],
+    sources: [NHS_T2D_FOOD],
+    verifiedAt: "2026-11-29",
+  },
+  {
+    id: "huyet-ap-khong-trieu-chung",
+    name: "Không thấy nhức đầu, chóng mặt là không bị cao huyết áp?",
+    names: ["không thấy gì", "không có triệu chứng", "không nhức đầu", "không chóng mặt", "thấy khỏe", "thấy bình thường", "khỏe re", "không cần đo", "ít khi đo", "không đo huyết áp", "thấy ổn"],
+    ctx: VN(/\b(huyết áp|cao huyết áp|tăng huyết áp|tăng xông|tăng-xông|áp huyết)\b/),
+    verdict: "myth",
+    tip: true,
+    belief: "Cao huyết áp thì phải thấy nhức đầu, chóng mặt; thấy khỏe là huyết áp bình thường, không cần đo, không cần uống thuốc.",
+    folk: [],
+    science: [
+      { text: "Cao huyết áp **thường không có triệu chứng** nên có thể bị mà không biết; **cách duy nhất** để biết là đi đo huyết áp.", src: [0] },
+      { text: "Đo ở cơ sở y tế từ 140/90 trở lên (hoặc đo ở nhà từ 135/85 trở lên) thường là cao huyết áp; có người cần hơn 1 loại thuốc mới kiểm soát được.", src: [0] },
+    ],
+    how: [{ text: "Thay đổi lối sống giúp hạ huyết áp: ăn cân bằng, bớt muối, vận động đều, giảm cân nếu thừa cân, bỏ thuốc lá, bớt rượu bia và cà phê.", src: [0] }],
+    caution: [{ text: "Bác sĩ thường kê thuốc khi huyết áp rất cao, nguy cơ đau tim / đột quỵ cao, hoặc đổi lối sống rồi vẫn cao — đang uống thuốc thì hỏi bác sĩ trước khi thay đổi.", src: [0] }],
+    topics: [{ id: "tang-huyet-ap", text: "thường không có triệu chứng — chỉ đo mới biết; thấy khỏe không có nghĩa huyết áp bình thường", src: [0], v: "myth" }],
+    sources: [NHS_HBP],
+    verifiedAt: "2026-11-29",
+  },
+  {
+    id: "hen-kieng-van-dong",
+    name: "Bị hen suyễn thì không được tập thể dục, chơi thể thao?",
+    names: ["tập thể dục", "chơi thể thao", "vận động", "chạy bộ", "đá bóng", "bơi lội", "đi bơi", "kiêng vận động", "kiêng tập", "không được tập", "không được chạy", "chơi thể thao được không"],
+    ctx: VN(/\b(hen|hen suyễn|suyễn|hen phế quản|bệnh hen)\b/),
+    verdict: "myth",
+    tip: true,
+    belief: "Bị hen suyễn thì kiêng tập thể dục, chơi thể thao vì sợ lên cơn.",
+    folk: [],
+    science: [{ text: "Người hen được khuyên **tập thể dục đều đặn**; nếu vận động làm lên cơn thì hỏi bác sĩ / điều dưỡng cách tập cho an toàn.", src: [0] }],
+    how: [{ text: "Luôn mang theo bình xịt; dùng thuốc xịt đúng như bác sĩ dặn; biết rõ những gì làm mình lên cơn.", src: [0] }],
+    caution: [],
+    topics: [{ id: "hen-suyen", text: "vẫn nên tập thể dục đều — mang theo bình xịt, hỏi bác sĩ cách tập an toàn", src: [0], v: "myth" }],
+    sources: [NHS_ASTHMA_LIVE],
+    verifiedAt: "2026-11-29",
+  },
+  {
+    id: "viem-gan-b-an-chung",
+    name: "Viêm gan B lây qua ăn chung, uống chung, ôm, hôn?",
+    names: ["ăn chung", "uống chung", "ăn chung mâm", "dùng chung chén", "dùng chung đũa", "gắp cho nhau", "ôm", "hôn", "bắt tay", "ho", "hắt hơi", "cho con bú", "ngồi gần"],
+    ctx: VN(/\b(viêm gan b|viêm gan siêu vi b|vgb|hbv|hbsag)\b/),
+    verdict: "myth",
+    tip: true,
+    belief: "Người viêm gan B phải ăn riêng, dùng chén đũa riêng; ôm, hôn, cho con bú cũng lây.",
+    folk: [],
+    science: [
+      { text: "Viêm gan B lây qua **máu, tinh dịch hoặc một số dịch cơ thể** của người bệnh — dù rất ít.", src: [0] },
+      { text: "**Không lây** qua hôn, dùng chung chén đũa, hắt hơi, ho, ôm, cho con bú, thức ăn hay nước uống.", src: [0] },
+    ],
+    how: [{ text: "Cách phòng tốt nhất là **tiêm vắc xin viêm gan B**; trẻ sinh ra từ mẹ bị viêm gan B cần được xét nghiệm.", src: [0] }],
+    caution: [],
+    topics: [{ id: "viem-gan-b", text: "không lây qua ăn chung, hôn, ôm, cho con bú — lây qua máu, dịch cơ thể; tiêm vắc xin để phòng", src: [0], v: "myth" }],
+    sources: [CDC_HBV],
+    verifiedAt: "2026-11-29",
+  },
+  {
+    id: "lao-di-truyen",
+    name: "Bệnh lao là bệnh di truyền, không chữa được? Uống thuốc thấy đỡ thì ngưng?",
+    names: ["di truyền", "bệnh di truyền", "lây trong nhà", "dòng họ", "không chữa được", "chữa được không", "ngưng thuốc", "bỏ thuốc", "thấy đỡ thì ngưng", "uống thuốc lao"],
+    ctx: VN(/\b(lao|bệnh lao|lao phổi|ho lao|nhiễm lao)\b/),
+    verdict: "myth",
+    tip: true,
+    belief: "Bệnh lao là do di truyền trong dòng họ, đã mắc là khó chữa; uống thuốc vài tuần thấy đỡ là ngưng được.",
+    folk: [],
+    science: [
+      { text: "Lao **lây qua không khí** khi người bệnh ho, hắt hơi, khạc nhổ — không phải bệnh di truyền.", src: [0] },
+      { text: "**Lao phòng được và chữa khỏi được**, thường bằng kháng sinh uống mỗi ngày trong khoảng 4–6 tháng.", src: [0] },
+    ],
+    how: [{ text: "Uống thuốc **đủ cả liệu trình**; tự ngưng sớm có thể làm vi khuẩn kháng thuốc.", src: [0] }],
+    caution: [{ text: "Ho kéo dài (có khi ra máu), đau ngực, sốt, sụt cân, đổ mồ hôi đêm → đi khám; người tiểu đường, suy giảm miễn dịch, hút thuốc, uống nhiều rượu, suy dinh dưỡng dễ mắc hơn.", src: [0] }],
+    topics: [{ id: "lao-phoi", text: "lao lây qua không khí, không di truyền; chữa khỏi được nếu uống đủ thuốc 4–6 tháng", src: [0], v: "myth" }],
+    sources: [WHO_TB],
+    verifiedAt: "2026-11-29",
+  },
+  {
+    id: "hiv-an-chung",
+    name: "HIV lây qua ăn chung, ôm, hôn, nước bọt?",
+    names: ["ăn chung", "uống chung", "dùng chung chén", "ôm", "hôn", "bắt tay", "nước bọt", "nước miếng", "ngồi chung", "dùng chung nhà vệ sinh", "đụng vào", "chạm vào"],
+    ctx: VN(/\b(hiv|aids|sida|siđa|bệnh sida|nhiễm hiv)\b/),
+    verdict: "myth",
+    tip: true,
+    belief: "Người nhiễm HIV phải ăn riêng; ôm, hôn, chạm vào, dùng chung đồ cũng lây.",
+    folk: [],
+    science: [
+      { text: "HIV **không lây qua nước bọt**; hôn môi khép kín không lây; các tiếp xúc không dính dịch cơ thể (chạm, ôm) không lây; HIV không sống lâu ngoài cơ thể (trên bề mặt đồ vật).", src: [0] },
+      { text: "HIV lây chủ yếu qua quan hệ tình dục không bảo vệ, dùng chung kim tiêm; mẹ có thể truyền sang con khi mang thai, sinh, cho bú.", src: [0] },
+    ],
+    caution: [{ text: "Lo đã phơi nhiễm → đến cơ sở y tế sớm để được tư vấn, xét nghiệm.", src: [0] }],
+    topics: [{ id: "hiv-aids", text: "không lây qua nước bọt, ôm, chạm — lây qua quan hệ không bảo vệ, kim tiêm, mẹ sang con", src: [0], v: "myth" }],
+    sources: [CDC_HIV],
+    verifiedAt: "2026-11-29",
+  },
+  {
+    id: "bau-kieng-ca",
+    name: "Bà bầu kiêng ăn cá (sợ thủy ngân, tanh, con bị dị ứng)?",
+    names: ["ăn cá", "kiêng cá", "cá biển", "cá hồi", "cá ngừ", "cá thu", "cá mập", "cá kiếm", "cá cơm", "cá mòi", "tôm", "hải sản", "thủy ngân"],
+    ctx: VN(/\b(bầu|mang thai|có thai|mang bầu|thai kỳ|cho con bú|đang bú)\b/),
+    verdict: "myth",
+    tip: true,
+    belief: "Bà bầu nên kiêng cá cho khỏi tanh, khỏi nhiễm thủy ngân, con sinh ra khỏi dị ứng.",
+    folk: [],
+    science: [{ text: "**Ăn cá khi mang thai được khuyên** vì có thể giúp bé phát triển trí não; nên ăn khoảng 2–3 bữa mỗi tuần các loại cá **ít thủy ngân** như cá cơm, cá hồi, cá mòi, tôm, cá rô phi.", src: [0] }],
+    caution: [{ text: "**Tránh cá nhiều thủy ngân nhất**: cá mập, cá kiếm, cá thu vua (king mackerel), cá cờ (marlin), cá ngừ mắt to, cá đổng cam.", src: [0] }],
+    topics: [{ id: "an-uong-khi-mang-thai", text: "nên ăn cá ít thủy ngân 2–3 bữa mỗi tuần; tránh cá mập, cá kiếm, cá thu vua, cá ngừ mắt to", src: [0], v: "myth" }],
+    sources: [FDA_FISH],
+    verifiedAt: "2026-11-29",
+  },
+  {
+    id: "bau-kieng-van-dong",
+    name: "Bà bầu phải nằm nghỉ, kiêng tập thể dục, kiêng vận động?",
+    names: ["tập thể dục", "vận động", "tập yoga", "yoga", "đi bộ", "bơi", "đi bơi", "chạy bộ", "kiêng vận động", "kiêng tập", "nằm nghỉ", "nằm một chỗ", "làm việc nhà", "tập gym"],
+    ctx: VN(/\b(bầu|mang thai|có thai|mang bầu|thai kỳ|bà bầu|mẹ bầu)\b/),
+    verdict: "myth",
+    tip: true,
+    belief: "Có bầu thì phải nằm nghỉ nhiều, kiêng tập thể dục, kiêng làm nặng cho \"giữ thai\".",
+    folk: [],
+    science: [{ text: "**Tập thể dục khi mang thai an toàn cho cả mẹ và bé**; nên vận động mức vừa khoảng 150 phút mỗi tuần, có cả bài tập cơ. Môn đã quen tập thì thường cứ tiếp tục; môn mới thì bắt đầu nhẹ nhàng.", src: [0] }],
+    caution: [
+      { text: "Tránh môn dễ té ngã, va vào bụng (bóng đá, đạp xe địa hình…) và lặn bình khí; về cuối thai kỳ tránh nằm ngửa phẳng quá vài phút khi tập.", src: [0] },
+      { text: "Dừng tập nếu thấy mệt, khó chịu hoặc quá nóng.", src: [0] },
+    ],
+    topics: [{ id: "an-uong-khi-mang-thai", text: "vận động vừa sức khi mang thai là an toàn và được khuyên", src: [0], v: "myth" }],
+    sources: [NHS_PREG_EX],
     verifiedAt: "2026-11-29",
   },
 ];
