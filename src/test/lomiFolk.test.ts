@@ -153,3 +153,33 @@ describe("lomiFolk — khớp đúng dấu (24/10)", () => {
     expect(findFolk("ky tu co tac dung gi")?.id).toBe("ky-tu");
   });
 });
+
+// 29/11 — theo ý Kir: mẹo dân gian M1–M5 (ChatGPT rà, Claude đối chiếu lại trang MedlinePlus)
+describe("lomiFolk — mẹo dân gian M1–M5 (29/11)", () => {
+  it("nhận đúng mẹo theo ngữ cảnh", () => {
+    expect(findFolk("bị cảm cạo gió có tốt không")?.id).toBe("cam-cao-gio-lan-trung");
+    expect(findFolk("cảm cúm lăn trứng gà được không")?.id).toBe("cam-cao-gio-lan-trung");
+    expect(findFolk("con sốt lau rượu được không")?.id).toBe("sot-lau-ruou");
+    expect(findFolk("bé sốt đắp lá chanh lên trán được không")?.id).toBe("sot-dap-la");
+    expect(findFolk("tiêu chảy ăn chuối xanh được không")?.id).toBe("tieu-chay-chuoi-xanh");
+    expect(findFolk("mụn cóc bôi tỏi được không")?.id).toBe("mun-coc-toi");
+    expect(findFolk("ăn chân giò hầm cho chắc xương được không")?.id).toBe("xuong-ham-chac-xuong");
+    expect(findFolk("hạ đường huyết ăn kẹo được không")?.id).toBe("ha-duong-huyet-do-ngot");
+    expect(findFolk("ăn gan heo bổ máu không")?.id).toBe("gan-huyet-bo-mau");
+    expect(findFolk("sỏi thận uống bia có trôi sỏi không")?.id).toBe("soi-than-uong-bia");
+    expect(findFolk("uống nước chanh ấm buổi sáng giảm cân được không")?.id).toBe("thut-thao");
+    expect(findFolk("táo bón ăn khoai lang được không")?.id).toBe("tao-bon-an-uong");
+  });
+  it("không giành câu của mẹo khác / câu thường", () => {
+    expect(findFolk("say nắng cạo gió được không")?.id).toBe("say-nang-cao-gio");
+    expect(findFolk("cảm nắng cạo gió được không")?.id).toBe("say-nang-cao-gio");
+    expect(findFolk("tối nay uống bia với bạn")).toBeNull();
+    expect(findFolk("tối nay nấu chân giò hầm măng")).toBeNull();
+  });
+  it("lau rượu hạ sốt: nói rõ nguy hiểm và cách đúng", () => {
+    const a = folkReply("con sốt lau rượu được không", null, null)!;
+    expect(a.verdict).toBe("danger");
+    expect(a.text).toMatch(/run lạnh/);
+    expect(folkReply("hạ đường huyết ăn kẹo được không", null, null)!.text).toMatch(/115/);
+  });
+});

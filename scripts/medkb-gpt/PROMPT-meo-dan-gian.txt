@@ -1,0 +1,18 @@
+Bạn là trợ lý tra cứu y khoa. Với MỖI mẹo dân gian trong danh sách dưới đây, hãy tra nguồn chính thống và viết theo đúng khung sau, bằng tiếng Việt ngắn gọn, dễ hiểu.
+
+NGUỒN ĐƯỢC DÙNG (chỉ những trang này): MedlinePlus (medlineplus.gov), NCCIH (nccih.nih.gov), NIH khác (*.nih.gov), NHS (nhs.uk), CDC (cdc.gov), WHO (who.int), Mayo Clinic (mayoclinic.org), Cleveland Clinic (clevelandclinic.org), Bộ Y tế VN (moh.gov.vn), Viện Dinh dưỡng (viendinhduong.vn).
+- Link phải là trang nói ĐÚNG về mẹo / vị đó (hoặc về đúng tình huống: bỏng, sốt, tiêu chảy…). Không dùng báo, blog, nhà thuốc.
+- Mỗi ý phải kèm [link | trích nguyên văn tiếng Anh dưới 20 chữ]. Không tìm được nguồn cho ý nào thì ghi "(nguồn không nêu)" — KHÔNG tự suy ra.
+- KHÔNG ghi liều, số lần trong ngày, số gram. KHÔNG nói "chữa khỏi".
+- Ít ý mà có nguồn tốt hơn đủ mục mà không có nguồn.
+
+KHUNG CHO MỖI MẸO:
+=== <tên mẹo> ===
+KẾT LUẬN: chọn 1 — CÓ ÍCH (có bằng chứng giúp được) / TUỲ TRƯỜNG HỢP / CHƯA RÕ (chưa đủ nghiên cứu) / CÓ RỦI RO / NGUY HIỂM (không nên làm) / NGỘ NHẬN (quan niệm sai)
+DÂN GIAN DÙNG ĐỂ: (1 câu, không cần nguồn — mô tả người ta hay làm gì)
+NGHIÊN CỨU NÓI GÌ: 1–3 ý, mỗi ý kèm nguồn
+NÊN LÀM THAY VÀO ĐÓ: 1–3 ý, mỗi ý kèm nguồn (cách xử trí đúng theo nguồn)
+AI KHÔNG NÊN / CẨN THẬN: 1–3 ý, mỗi ý kèm nguồn (trẻ nhỏ, bà bầu, người đang uống thuốc…)
+KHI NÀO PHẢI ĐI KHÁM / CẤP CỨU: 1–2 ý, kèm nguồn
+
+DANH SÁCH:

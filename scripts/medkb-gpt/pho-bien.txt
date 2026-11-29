@@ -1,0 +1,100 @@
+DANH SÁCH BỆNH PHỔ BIẾN (lọc từ con-lai.txt, 29/11) — gửi ChatGPT theo từng nhóm, dùng PROMPT-con-lai.md
+
+===== ĐỢT P1 =====
+- lc-bong-da | Bỏng da
+- lc-nut-got-chan | Nứt gót chân
+- lc-mun-lung | Mụn lưng
+- lc-mun-an | Mụn ẩn
+- lc-seo-ro | Sẹo rỗ
+- lc-nam-noi-tiet | Nám nội tiết
+- lc-ram-ma | Rám má
+- lc-sam-da | Sạm da
+- lc-doi-moi | Đồi mồi
+- lc-lao-hoa-da | Lão hóa da
+
+===== ĐỢT P2 =====
+- lc-toc-bac | Tóc bạc
+- lc-bong-mat | Bọng mắt
+- lc-a-sung | Á sừng
+- lc-choc-mep | Chốc mép
+- lc-viem-quanh-mong | Viêm quanh móng
+- lc-di-ung-hai-san | Dị ứng hải sản
+- lc-chap-va-leo | Chắp và lẹo
+- lc-mong-thit | Mộng thịt
+- lc-quang-ga | Quáng gà
+- lc-viem-hong-hat | Viêm họng hạt
+
+===== ĐỢT P3 =====
+- lc-viem-hong-man-tinh | Viêm họng mạn tính
+- lc-viem-mui-cap-tinh | Viêm mũi cấp tính
+- lc-viem-mui-man-tinh | Viêm mũi mãn tính
+- lc-viem-xoang-man-tinh | Viêm xoang mạn tính
+- lc-veo-vach-ngan-mui | Vẹo vách ngăn mũi
+- lc-viem-duong-ho-hap-tren | Viêm đường hô hấp trên
+- lc-viem-duong-ho-hap-tren-o-tre-em | Viêm đường hô hấp trên ở trẻ em
+- lc-viem-phe-quan-cap-tinh | Viêm phế quản cấp tính
+- lc-tut-loi | Tụt lợi
+- lc-viem-chan-rang | Viêm chân răng
+
+===== ĐỢT P4 =====
+- lc-viem-dau-rang | Viêm, đau răng
+- lc-roi-loan-tieu-hoa | Rối loạn tiêu hóa
+- lc-co-that-da-day | Co thắt dạ dày, ruột
+- lc-viem-da-day-ta-trang | Viêm dạ dày tá tràng
+- lc-viem-hang-vi-da-day | Viêm hang vị dạ dày
+- lc-loet-tieu-hoa | Loét tiêu hóa
+- lc-gan-nhiem-mo-do | Gan nhiễm mỡ độ 2
+- lc-nong-gan | Nóng gan
+- lc-nong-trong-nguoi | Nóng trong người
+- lc-sa-bui-tri | Sa búi trĩ
+
+===== ĐỢT P5 =====
+- lc-viem-da-day-ruot-cap-tinh | Viêm dạ dày ruột cấp tính
+- lc-viem-da-day-ruot-do-vi-rut | Viêm dạ dày ruột do virus
+- lc-tre-so-sinh-bi-tieu-chay | Trẻ sơ sinh bị tiêu chảy
+- lc-gout-cap-tinh | Gout cấp tính
+- lc-tang-acid-uric-mau | Tăng acid uric máu
+- lc-thoai-hoa-cot-song-that-lung | Thoái hóa cột sống thắt lưng
+- lc-thoai-hoa-dia-dem | Thoái hóa đĩa đệm
+- lc-dau-vung-that-lung | Đau vùng thắt lưng
+- lc-gu-lung | Gù lưng
+- lc-dau-mat-ca-chan | Đau mắt cá chân
+
+===== ĐỢT P6 =====
+- lc-chuot-rut-co-cung | Chuột rút co cứng
+- lc-thieu-canxi | Thiếu canxi
+- lc-nhuc-dau-chong-mat | Nhức đầu chóng mặt
+- lc-dau-dau-man-tinh | Đau đầu mạn tính
+- lc-roi-loan-tien-dinh-ngoai-bien | Rối loạn tiền đình ngoại biên
+- lc-suy-nhuoc-co-the | Suy nhược cơ thể
+- lc-suy-nhuoc-than-kinh | Suy nhược thần kinh
+- lc-mat-ngu-sau-sinh | Mất ngủ sau sinh
+- lc-trung-gio | Trúng gió
+- lc-dot-quy-thieu-mau-cuc-bo | Đột quỵ thiếu máu cục bộ
+
+===== ĐỢT P7 =====
+- lc-tieu-rat-tieu-kho | Tiểu rắt, tiểu khó
+- lc-nuoc-tieu-vang | Nước tiểu vàng
+- lc-cac-roi-loan-tieu-tien-dai-dam-tieu-dem-tieu-son | Các rối loạn tiểu tiện (đái dầm, tiểu đêm, tiểu són)
+- lc-tieu-duong-khong-phu-thuoc-insulin | Tiểu đường không phụ thuộc insulin
+- lc-tieu-duong-o-tre-em | Tiểu đường ở trẻ em
+- lc-suy-gian-tinh-mach-sau-chi-duoi | Suy giãn tĩnh mạch sâu chi dưới
+- lc-cum-a-h3-n2 | Cúm A H3N2
+- lc-cum-h1n1 | Cúm H1N1
+- lc-sot-xuat-huyet-o-tre-em | Sốt xuất huyết ở trẻ em
+- lc-giun-tron | Giun tròn
+
+===== ĐỢT P8 =====
+- lc-nhiem-trung-vet-thuong | Nhiễm trùng vết thương
+- lc-ngo-doc-paracetamol | Ngộ độc Paracetamol
+- lc-di-vat-duong-tho | Dị vật đường thở
+- lc-hoi-chung-tien-man-kinh | Hội chứng tiền mãn kinh
+- lc-man-kinh-nu | Mãn kinh nữ
+- lc-viem-lo-tuyen-co-tu-cung | Viêm lộ tuyến cổ tử cung
+- lc-viem-phu-khoa | Viêm phụ khoa
+- lc-polyp-tu-cung | Polyp tử cung
+- lc-nang-vu | Nang vú
+- lc-di-tinh-mong-tinh | Di tinh, mộng tinh
+
+===== ĐỢT P9 =====
+- lc-tinh-trung-loang | Tinh trùng loãng
