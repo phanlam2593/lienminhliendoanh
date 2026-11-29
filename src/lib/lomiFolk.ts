@@ -157,6 +157,15 @@ const WHO_TB: DrugSource = { title: "Tuberculosis – fact sheet", publisher: "W
 const CDC_HIV: DrugSource = { title: "How HIV spreads", publisher: "CDC (Hoa Kỳ)", url: "https://www.cdc.gov/hiv/causes/index.html" };
 const FDA_FISH: DrugSource = { title: "Advice about eating fish", publisher: "FDA (Hoa Kỳ)", url: "https://www.fda.gov/food/consumers/advice-about-eating-fish" };
 const NHS_PREG_EX: DrugSource = { title: "Exercise in pregnancy", publisher: "NHS (Anh)", url: "https://www.nhs.uk/pregnancy/keeping-well/exercise/" };
+// 29/11 — nguồn cho mẹo đợt 6 (sơ cứu), Claude đọc ngày 29/11/2026
+const CDC_DENGUE_TX: DrugSource = { title: "Dengue – Treatment", publisher: "CDC (Hoa Kỳ)", url: "https://www.cdc.gov/dengue/treatment/index.html" };
+const NHS_FAINT: DrugSource = { title: "Fainting", publisher: "NHS (Anh)", url: "https://www.nhs.uk/conditions/fainting/" };
+const MP_CHOKE_ADULT: DrugSource = { title: "Choking - adult or child over 1 year", publisher: "MedlinePlus (NIH, Hoa Kỳ)", url: "https://medlineplus.gov/ency/article/000049.htm" };
+const MP_CHOKE_INFANT: DrugSource = { title: "Choking - infant under 1 year", publisher: "MedlinePlus (NIH, Hoa Kỳ)", url: "https://medlineplus.gov/ency/article/000048.htm" };
+const MP_ELEC: DrugSource = { title: "Electrical injury", publisher: "MedlinePlus (NIH, Hoa Kỳ)", url: "https://medlineplus.gov/ency/article/000053.htm" };
+const MP_DROWN: DrugSource = { title: "Non-fatal drowning", publisher: "MedlinePlus (NIH, Hoa Kỳ)", url: "https://medlineplus.gov/ency/article/000046.htm" };
+const MP_FRACTURE: DrugSource = { title: "Broken bone", publisher: "MedlinePlus (NIH, Hoa Kỳ)", url: "https://medlineplus.gov/ency/article/000001.htm" };
+const NHS_CUTS: DrugSource = { title: "Cuts and grazes", publisher: "NHS (Anh)", url: "https://www.nhs.uk/conditions/cuts-and-grazes/" };
 const LIVERTOX_BM: DrugSource = { title: "Bitter Melon — LiverTox (cập nhật 20/03/2023)", publisher: "LiverTox (NIDDK – NIH)", url: "https://www.ncbi.nlm.nih.gov/books/NBK590483/" };
 /** Lời dặn chung khi dùng thảo dược / thực phẩm chức năng. */
 export const WISELY: DrugSource = nccih("using-dietary-supplements-wisely", "Using Dietary Supplements Wisely", "01/2019");
@@ -6932,6 +6941,129 @@ export const FOLK: FolkEntry[] = [
     ],
     topics: [{ id: "an-uong-khi-mang-thai", text: "vận động vừa sức khi mang thai là an toàn và được khuyên", src: [0], v: "myth" }],
     sources: [NHS_PREG_EX],
+    verifiedAt: "2026-11-29",
+  },
+  // ── 29/11 (đợt 6 — sơ cứu: mẹo làm sai dễ gây hại; Claude tự tra) ──
+  {
+    id: "sxh-thuoc-ha-sot",
+    name: "Sốt xuất huyết uống aspirin, ibuprofen hạ sốt?",
+    names: ["aspirin", "ibuprofen", "thuốc hạ sốt", "uống thuốc hạ sốt", "thuốc giảm đau", "efferalgan", "paracetamol", "panadol", "hapacol", "advil", "thuốc kháng viêm", "uống thuốc gì"],
+    ctx: VN(/\b(sốt xuất huyết|sxh|dengue|sốt siêu vi xuất huyết)\b/),
+    verdict: "danger",
+    belief: "Sốt xuất huyết sốt cao, đau nhức thì uống aspirin hoặc ibuprofen cho mau hạ sốt, đỡ đau.",
+    folk: [],
+    science: [{ text: "Sốt xuất huyết **không có thuốc đặc trị**. Hạ sốt, giảm đau chỉ dùng **paracetamol (acetaminophen)** — **không uống aspirin hay ibuprofen**.", src: [0] }],
+    how: [{ text: "Nghỉ ngơi càng nhiều càng tốt; uống nhiều nước hoặc nước có điện giải (oresol).", src: [0] }],
+    caution: [
+      { text: "Dấu hiệu nặng thường xuất hiện trong 24–48 giờ **sau khi hết sốt** — phải theo dõi sát lúc này.", src: [0] },
+      { text: "Đến cơ sở y tế ngay nếu đau / ấn đau bụng, nôn từ 3 lần trong 24 giờ, chảy máu mũi / chân răng, nôn ra máu hoặc đi cầu ra máu, mệt lả, bứt rứt, cáu gắt bất thường.", src: [0] },
+    ],
+    topics: [{ id: "sot-xuat-huyet", text: "chỉ dùng paracetamol, không aspirin / ibuprofen; theo dõi sát 24–48 giờ sau khi hết sốt", src: [0], v: "danger" }],
+    sources: [CDC_DENGUE_TX],
+    verifiedAt: "2026-11-29",
+  },
+  {
+    id: "ngat-bam-nhan-trung",
+    name: "Người ngất xỉu: bấm nhân trung, tạt nước, đỡ ngồi dậy?",
+    names: ["bấm nhân trung", "nhân trung", "tạt nước", "vẩy nước", "tạt nước lạnh", "đỡ ngồi dậy", "đỡ dậy", "lay mạnh", "cho ngửi dầu", "xoa dầu", "cạo gió", "giật tóc mai", "cho uống nước"],
+    ctx: VN(/\b(ngất|ngất xỉu|xỉu|bất tỉnh|té xỉu|lịm đi|ngã quỵ)\b/),
+    verdict: "myth",
+    belief: "Người ngất xỉu thì bấm nhân trung, tạt nước lạnh vào mặt, đỡ ngồi dậy, xoa dầu cho tỉnh.",
+    unverified: ["bấm nhân trung, tạt nước làm người ngất tỉnh lại"],
+    folk: [],
+    science: [{ text: "Hướng dẫn sơ cứu không nhắc bấm nhân trung hay tạt nước. Việc đúng: lay nhẹ vai, gọi to xem có phản ứng; nghe xem có thở không ít nhất 10 giây.", src: [0] }],
+    how: [{ text: "Nếu thở bình thường: đặt nằm ngửa, **kê cao chân**; bà bầu trên 28 tuần thì cho nằm nghiêng. Sắp ngất: nằm xuống kê chân, hoặc ngồi cúi đầu giữa hai gối.", src: [0] }],
+    caution: [{ text: "Gọi 115 nếu người đó **không thở**, không tỉnh lại trong 1 phút, đau ngực hoặc tim đập không đều, hoặc ngất khi đang vận động.", src: [0] }],
+    topics: [{ id: "ngat", text: "đừng bấm nhân trung, tạt nước — cho nằm ngửa kê cao chân; không thở hoặc 1 phút chưa tỉnh thì gọi 115", src: [0], v: "myth" }],
+    sources: [NHS_FAINT],
+    verifiedAt: "2026-11-29",
+  },
+  {
+    id: "hoc-di-vat-moc-hong",
+    name: "Bị hóc: móc họng, dốc ngược, cho uống nước, nuốt cơm?",
+    names: ["móc họng", "thò tay", "cho tay vào miệng", "móc ra", "dốc ngược", "dốc đầu", "treo ngược", "lộn ngược", "cho uống nước", "nuốt cơm", "nuốt miếng cơm", "vỗ lưng", "cạy miệng"],
+    ctx: VN(/\b(hóc|bị hóc|mắc nghẹn|nghẹn|sặc|mắc kẹt trong họng|hóc dị vật|hóc xương|hóc kẹo|hóc đồ chơi)\b/),
+    verdict: "risky",
+    belief: "Bị hóc thì thò tay móc họng, dốc ngược người, cho uống nước hoặc nuốt miếng cơm cho trôi.",
+    unverified: ["nuốt cơm, uống nước làm trôi dị vật"],
+    folk: [],
+    science: [
+      { text: "Người lớn / trẻ trên 1 tuổi còn **ho mạnh, nói được** thì đừng can thiệp — cứ để họ ho. **Không cạy miệng người còn tỉnh để móc dị vật**; chỉ lấy khi nhìn thấy rõ.", src: [0] },
+      { text: "Không ho, không nói, khó thở: vỗ lưng 5 lần rồi ép bụng 5 lần, lặp lại (bà bầu, người béo thì ép ngực).", src: [0] },
+    ],
+    how: [{ text: "Bé dưới 1 tuổi: đặt bé **úp dọc cẳng tay, đầu thấp hơn người** (không treo ngược hẳn), vỗ lưng 5 lần giữa hai bả vai, rồi lật ngửa ấn ngực 5 lần.", src: [1] }],
+    caution: [{ text: "Nhờ người gọi 115 ngay trong lúc sơ cứu; nếu bất tỉnh thì làm hồi sức tim phổi (CPR).", src: [0, 1] }],
+    topics: [{ id: "hoc-di-vat", text: "còn ho được thì để ho; đừng móc họng người còn tỉnh — vỗ lưng, ép bụng (bé dưới 1 tuổi: vỗ lưng, ấn ngực), gọi 115", src: [0], v: "risky" }],
+    sources: [MP_CHOKE_ADULT, MP_CHOKE_INFANT],
+    verifiedAt: "2026-11-29",
+  },
+  {
+    id: "dien-giat-keo-tay",
+    name: "Người bị điện giật: lấy tay kéo ra ngay?",
+    names: ["kéo ra", "lấy tay kéo", "kéo tay", "chạm vào", "nắm tay", "đỡ dậy", "kéo người ra", "lôi ra", "cầm tay kéo", "tạt nước"],
+    ctx: VN(/\b(điện giật|bị điện giật|chạm điện|giật điện|điện cao thế|dây điện)\b/),
+    verdict: "danger",
+    belief: "Thấy người bị điện giật thì lao vào lấy tay kéo ra cho nhanh.",
+    folk: [],
+    science: [{ text: "**Không chạm tay trần vào người bị giật** khi người đó còn dính nguồn điện. Nếu làm được an toàn thì **ngắt điện** trước.", src: [0] }],
+    how: [{ text: "Không ngắt được điện thì dùng vật **không dẫn điện** (cán chổi, ghế, thảm, tấm thảm cao su) để đẩy người ra khỏi nguồn điện.", src: [0] }],
+    caution: [{ text: "Gọi 115 ngay; người bất tỉnh, không bắt được mạch thì làm hồi sức tim phổi (CPR).", src: [0] }],
+    topics: [{ id: "dien-giat", text: "không chạm tay trần — ngắt điện, dùng vật không dẫn điện đẩy ra, gọi 115", src: [0], v: "danger" }],
+    sources: [MP_ELEC],
+    verifiedAt: "2026-11-29",
+  },
+  {
+    id: "duoi-nuoc-doc-nguoc",
+    name: "Đuối nước: dốc ngược, vác chạy cho ra nước?",
+    names: ["dốc ngược", "vác chạy", "cõng chạy", "treo ngược", "lộn ngược", "ép ra nước", "ấn bụng cho ra nước", "cho nôn nước", "lắc cho ra nước", "xốc ngược"],
+    ctx: VN(/\b(đuối nước|chết đuối|ngạt nước|sặc nước|uống nước khi bơi|rơi xuống nước|ngã xuống ao|ngã xuống sông)\b/),
+    verdict: "myth",
+    belief: "Vớt người đuối nước lên thì dốc ngược, vác chạy vòng cho nước trong bụng chảy ra.",
+    unverified: ["dốc ngược, vác chạy giúp cứu người đuối nước"],
+    folk: [],
+    science: [
+      { text: "Hướng dẫn sơ cứu không có dốc ngược cho ra nước. Người **ngừng thở** thì thổi ngạt (hà hơi) càng sớm càng tốt; lên bờ thì làm hồi sức tim phổi (CPR) khi cần.", src: [0] },
+      { text: "**Không** làm thủ thuật ép bụng (Heimlich) trừ khi đã thông đường thở, thổi ngạt nhiều lần không được và nghĩ là bị tắc đường thở.", src: [0] },
+    ],
+    how: [{ text: "Không tự cứu được mà không nguy hiểm cho mình thì gọi 115; cởi đồ ướt lạnh, đắp ấm cho người bị nạn.", src: [0] }],
+    caution: [{ text: "Ai đã phải hồi sức (kể cả chỉ thổi ngạt) đều phải đưa đi viện — **kể cả khi trông đã tỉnh, thở tốt**.", src: [0] }],
+    topics: [{ id: "duoi-nuoc", text: "đừng dốc ngược cho ra nước — ngừng thở thì thổi ngạt, CPR; đã hồi sức thì vẫn đi viện", src: [0], v: "myth" }],
+    sources: [MP_DROWN],
+    verifiedAt: "2026-11-29",
+  },
+  {
+    id: "gay-xuong-nan",
+    name: "Nghi gãy xương: tự nắn lại, bó lá, xoa bóp?",
+    names: ["nắn lại", "tự nắn", "nắn xương", "kéo cho thẳng", "bẻ lại", "bó lá", "bó thuốc", "bó thuốc nam", "đắp lá", "xoa bóp", "xoa rượu", "bóp"],
+    ctx: VN(/\b(gãy xương|gãy tay|gãy chân|nứt xương|gãy|trật khớp|lệch xương|xương lòi)\b/),
+    verdict: "danger",
+    belief: "Nghi gãy xương thì tự nắn cho thẳng, rồi bó lá, bó thuốc nam hoặc xoa bóp.",
+    unverified: ["bó lá, bó thuốc nam làm xương mau lành"],
+    folk: [],
+    science: [{ text: "**Đừng cố nắn chỉnh chỗ gãy** nếu không được đào tạo y khoa; không di chuyển người bị nạn nếu xương chưa cố định — nhất là nghi gãy hông, chậu, đùi.", src: [0] }],
+    how: [{ text: "Cố định chỗ gãy bằng nẹp hoặc khăn treo, cố định cả phía trên và dưới chỗ gãy; chườm đá giảm đau, sưng; kê cao chi bị thương.", src: [0] }],
+    caution: [{ text: "Gọi 115 nếu không tự cố định được, chảy máu nhiều, **xương lòi ra ngoài da**, hoặc nghi gãy ở đầu, cổ, lưng.", src: [0] }],
+    topics: [{ id: "gay-xuong", text: "đừng tự nắn, xoa bóp — cố định bằng nẹp, chườm đá, gọi 115 khi xương lòi ra hoặc nghi gãy cổ, lưng", src: [0], v: "danger" }],
+    sources: [MP_FRACTURE],
+    verifiedAt: "2026-11-29",
+  },
+  {
+    id: "vet-dut-dap-thuoc-lao",
+    name: "Đứt tay, chảy máu: đắp thuốc lào, bã cà phê, mạng nhện, lá cây?",
+    names: ["thuốc lào", "đắp thuốc lào", "bã cà phê", "cà phê", "mạng nhện", "đắp lá", "nhai lá đắp", "tro bếp", "đắp tro", "kem đánh răng", "nước mắm", "đường", "rắc đường", "bột ngọt"],
+    ctx: VN(/\b(đứt tay|đứt chân|vết đứt|vết cắt|bị đứt|chảy máu|vết thương|trầy xước|trầy da|bị cắt|dao cắt|cầm máu)\b/),
+    verdict: "risky",
+    belief: "Đứt tay chảy máu thì đắp thuốc lào, bã cà phê, mạng nhện, tro bếp hay lá giã cho cầm máu.",
+    unverified: ["thuốc lào, bã cà phê, mạng nhện, tro bếp cầm máu an toàn"],
+    folk: [],
+    science: [{ text: "Hướng dẫn sơ cứu không nhắc các thứ này. Cầm máu: **ấn lên vết thương bằng băng hoặc khăn sạch gấp lại**; thấm qua thì đặt thêm khăn lên trên.", src: [0] }],
+    how: [{ text: "Rửa vết thương bằng nước sạch, thấm khô, lau da xung quanh bằng xà phòng và nước (lau từ vết thương ra ngoài); dán băng / gạc vô trùng, giữ sạch khô.", src: [0] }],
+    caution: [
+      { text: "Hỏi bác sĩ sớm nếu vết thương dính đất, mủ, rửa vẫn bẩn; bị người hay thú cắn; sưng đỏ, đau hơn, chảy mủ; vết dài hơn khoảng 5 cm; sốt. Có thể cần tiêm uốn ván.", src: [0] },
+      { text: "Gọi 115 / đi cấp cứu nếu máu không cầm, máu phun đỏ tươi, tê hoặc không cử động được gần vết thương, vết sâu rộng ở mặt / lòng bàn tay, hoặc có vật cắm trong vết thương (đừng tự rút).", src: [0] },
+    ],
+    topics: [],
+    sources: [NHS_CUTS],
     verifiedAt: "2026-11-29",
   },
 ];

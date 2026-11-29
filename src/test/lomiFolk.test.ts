@@ -309,3 +309,26 @@ describe("lomiFolk — mẹo dân gian đợt 5 (29/11)", () => {
     expect(findFolk("đi bộ có tốt không")?.id).not.toBe("bau-kieng-van-dong");
   });
 });
+
+// 29/11 (đợt 6) — sơ cứu
+describe("lomiFolk — sơ cứu đợt 6 (29/11)", () => {
+  it("nhận đúng theo ngữ cảnh", () => {
+    const cases: [string, string][] = [
+      ["sốt xuất huyết uống ibuprofen được không", "sxh-thuoc-ha-sot"],
+      ["người ngất xỉu có nên bấm nhân trung không", "ngat-bam-nhan-trung"],
+      ["bé bị hóc có nên móc họng không", "hoc-di-vat-moc-hong"],
+      ["người bị điện giật có nên lấy tay kéo ra không", "dien-giat-keo-tay"],
+      ["đuối nước có nên dốc ngược không", "duoi-nuoc-doc-nguoc"],
+      ["gãy tay có nên tự nắn lại không", "gay-xuong-nan"],
+      ["đứt tay đắp thuốc lào được không", "vet-dut-dap-thuoc-lao"],
+      ["chảy máu cam ngửa cổ được không", "mau-cam-ngua-co"],
+    ];
+    for (const [q, id] of cases) expect(findFolk(q)?.id, q).toBe(id);
+    expect(findFolk("bị sốt uống paracetamol được không")?.id).not.toBe("sxh-thuoc-ha-sot");
+  });
+  it("sốt xuất huyết: chỉ paracetamol, không aspirin / ibuprofen", () => {
+    const a = folkReply("sốt xuất huyết uống ibuprofen được không", null, null)!;
+    expect(a.verdict).toBe("danger");
+    expect(a.text).toMatch(/paracetamol/);
+  });
+});
