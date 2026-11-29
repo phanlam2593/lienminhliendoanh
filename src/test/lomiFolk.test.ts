@@ -258,3 +258,35 @@ describe("lomiFolk — mẹo dân gian M11–M15 (29/11)", () => {
     expect(a.text).toMatch(/nằm ngửa/);
   });
 });
+
+// 29/11 (đợt 4) — Claude tự tra
+describe("lomiFolk — mẹo dân gian đợt 4 (29/11)", () => {
+  it("nhận đúng mẹo theo ngữ cảnh", () => {
+    const cases: [string, string][] = [
+      ["bị cảm có nên uống kháng sinh không", "cam-khang-sinh"],
+      ["nhiệt miệng ngậm muối được không", "nhiet-mieng-ngam-muoi"],
+      ["có nên tẩy giun định kỳ cho cả nhà không", "tay-giun-ca-nha"],
+      ["trẻ ăn kẹo nhiều có bị giun không", "tay-giun-ca-nha"],
+      ["ăn nhiều đồ ngọt có bị tiểu đường không", "an-ngot-tieu-duong"],
+      ["đánh răng xong có nên súc miệng không", "danh-rang-suc-mieng"],
+      ["bà bầu ăn đu đủ xanh được không", "bau-du-du-xanh"],
+      ["rốn bé bôi nghệ được không", "ron-be-boi-nghe"],
+      ["cho bé đội mũ khi ngủ có sao không", "be-u-am-doi-mu"],
+      ["có nên phơi nắng cho bé không", "phoi-nang-be"],
+      ["bé khóc dạ đề xoa bụng được không", "be-khoc-dem"],
+      ["cho bé ăn dặm sớm lúc 4 tháng được không", "an-dam-som"],
+      ["pha sữa công thức đặc hơn cho bé mau mập được không", "pha-sua-dac"],
+      ["cho bé 6 tháng uống sữa ông thọ được không", "sua-dac-co-duong-be"],
+      ["bé mọc răng sốt có sao không", "moc-rang-sot"],
+    ];
+    for (const [q, id] of cases) expect(findFolk(q)?.id, q).toBe(id);
+  });
+  it("không bắt nhầm", () => {
+    expect(findFolk("bà bầu ăn đu đủ chín được không")?.id).not.toBe("bau-du-du-xanh");
+    expect(findFolk("sữa tươi có tốt không")?.id).not.toBe("sua-dac-co-duong-be");
+  });
+  it("kháng sinh không trị cảm; sữa đặc cho bé: nguy hiểm", () => {
+    expect(folkReply("bị cảm có nên uống kháng sinh không", null, null)!.text).toMatch(/virus/);
+    expect(folkReply("cho bé 6 tháng uống sữa ông thọ được không", null, null)!.verdict).toBe("danger");
+  });
+});
