@@ -7,49 +7,43 @@
  ],
  "about": [
   {
-   "text": "**Lỗ tiểu lệch thấp** — nhóm bệnh: sức khỏe sinh sản, sức khỏe giới tính, sinh dục.",
+   "text": "Lỗ tiểu lệch thấp là dị tật bẩm sinh: lỗ niệu đạo nằm ở mặt dưới dương vật thay vì ở đầu; đa số bé có lỗ tiểu gần đầu, ca nặng hơn ở giữa hoặc gốc dương vật.",
    "src": [
-    0
+    1
    ]
   }
  ],
  "signs": [
   {
-   "text": "Triệu chứng hay gặp: lơ mơ, nám, phù, ho.",
+   "text": "Dương vật cong khi cương; tia tiểu xịt sang bên hoặc xuống dưới, khó tiểu đứng; bao quy đầu trông như cái mũ trùm; một số bé kèm tinh hoàn chưa xuống bìu.",
    "src": [
-    0
+    1
    ]
   }
  ],
  "causes": [
   {
-   "text": "Nguyên nhân / yếu tố liên quan: dị tật bẩm sinh, bao quy đầu.",
+   "text": "Thường chưa rõ nguyên nhân; nguy cơ cao hơn khi gia đình có người bị, mẹ trên 35 tuổi, mẹ thừa cân, bé sinh non hoặc nhẹ cân.",
    "src": [
-    0
-   ]
-  },
-  {
-   "text": "Người dễ mắc hơn (theo nguồn): mang thai.",
-   "src": [
-    0
+    1
    ]
   }
  ],
  "course": [],
  "care": [
   {
-   "text": "Lomi chỉ có **tóm tắt ngắn** cho bệnh này (muốn đọc bài đầy đủ thì hỏi Lomi “nguồn đâu” để lấy đường dẫn); việc chẩn đoán, điều trị cần **bác sĩ** quyết định.",
+   "text": "Không cắt bao quy đầu cho bé vì cần dùng da bao quy đầu để sửa; thường mổ khi bé khoảng 6–12 tháng, trước 18 tháng; ca phức tạp có thể cần mổ nhiều lần; ca rất nhẹ, không cong có thể không cần mổ — bàn với bác sĩ.",
    "src": [
-    0
+    1
    ]
   }
  ],
  "diet": null,
  "doctor": [
   {
-   "text": "Nên **đi khám** khi có các triệu chứng trên, triệu chứng kéo dài, nặng dần hoặc tái đi tái lại; **đi cấp cứu ngay** nếu khó thở, đau ngực, lơ mơ, co giật, chảy máu nhiều.",
+   "text": "Bé có dương vật cong khi cương, lỗ tiểu không ở đầu, hoặc bao quy đầu không trọn → đưa bé đi khám.",
    "src": [
-    0
+    1
    ]
   }
  ],
@@ -60,7 +54,13 @@
    "publisher": "Nhà thuốc FPT Long Châu (bài được bác sĩ / dược sĩ duyệt)",
    "url": "https://nhathuoclongchau.com.vn/benh/lo-tieu-lech-thap.html",
    "reviewed": "2026-11-05"
+  },
+  {
+   "title": "Hypospadias",
+   "publisher": "MedlinePlus (NIH, Hoa Kỳ)",
+   "url": "https://medlineplus.gov/ency/article/001286.htm",
+   "reviewed": "2026-11-29"
   }
  ],
- "verifiedAt": "2026-11-05"
+ "verifiedAt": "2026-11-29"
 }

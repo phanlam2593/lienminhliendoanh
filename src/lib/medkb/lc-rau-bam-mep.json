@@ -7,46 +7,34 @@
  ],
  "about": [
   {
-   "text": "**Rau bám mép** — nhóm bệnh: sức khỏe sinh sản, bệnh nữ giới.",
+   "text": "Nhau tiền đạo (nhau bám thấp) là khi bánh nhau nằm thấp trong tử cung, che một phần hay toàn bộ cổ tử cung; bình thường nhau sẽ dịch lên khi tử cung lớn. Gặp khoảng 1 trên 200 thai kỳ.",
    "src": [
-    0
+    1
    ]
   }
  ],
  "signs": [
   {
-   "text": "Triệu chứng hay gặp: chuột rút, thiếu máu, chảy máu, tăng cân, khó thở, nôn, phù, ho.",
+   "text": "Dấu hiệu chính: ra máu âm đạo đột ngột, thường cuối quý 2 hoặc đầu quý 3; có thể kèm đau quặn; máu có thể nhiều, ngưng rồi ra lại.",
    "src": [
-    0
+    1
    ]
   }
  ],
  "causes": [
   {
-   "text": "Nguyên nhân / yếu tố liên quan: mang thai.",
+   "text": "Nguy cơ cao hơn khi tử cung có hình dạng bất thường, mang thai nhiều lần, song thai, sẹo mổ tử cung cũ (mổ lấy thai, nạo hút), thụ tinh ống nghiệm, từng bị nhau tiền đạo; hút thuốc, mẹ lớn tuổi.",
    "src": [
-    0
-   ]
-  },
-  {
-   "text": "Người dễ mắc hơn (theo nguồn): đã từng mang thai vài lần trước đó, hút thuốc lá hoặc sử dụng cocaine, có tiền căn u xơ tử cung, đa thai, nạo phá thai, u xơ tử cung.",
-   "src": [
-    0
+    1
    ]
   }
  ],
  "course": [],
  "care": [
   {
-   "text": "Sinh hoạt / phòng ngừa: hạn chế hoạt động và nghỉ ngơi, hạn chế giao hợp, tránh sự va chạm và chấn thương, cung cấp đủ năng lượng, cung cấp protein, cung cấp axit béo omega-3.",
+   "text": "Chẩn đoán bằng siêu âm thai; hầu hết cần mổ lấy thai; tuỳ trường hợp: hạn chế vận động, nằm nghỉ, kiêng quan hệ, theo dõi ở bệnh viện, truyền máu, thuốc giúp phổi thai trưởng thành.",
    "src": [
-    0
-   ]
-  },
-  {
-   "text": "Lomi chỉ có **tóm tắt ngắn** cho bệnh này (muốn đọc bài đầy đủ thì hỏi Lomi “nguồn đâu” để lấy đường dẫn); việc chẩn đoán, điều trị cần **bác sĩ** quyết định.",
-   "src": [
-    0
+    1
    ]
   }
  ],
@@ -59,14 +47,27 @@
    ]
   }
  ],
- "emergency": [],
+ "emergency": [
+  {
+   "text": "Đang mang thai mà ra máu âm đạo → báo bác sĩ ngay hoặc đến cấp cứu.",
+   "src": [
+    1
+   ]
+  }
+ ],
  "sources": [
   {
    "title": "Rau bám mép – Tìm hiểu về bệnh",
    "publisher": "Nhà thuốc FPT Long Châu (bài được bác sĩ / dược sĩ duyệt)",
    "url": "https://nhathuoclongchau.com.vn/benh/rau-bam-mep.html",
    "reviewed": "2026-11-05"
+  },
+  {
+   "title": "Placenta previa",
+   "publisher": "MedlinePlus (NIH, Hoa Kỳ)",
+   "url": "https://medlineplus.gov/ency/article/000900.htm",
+   "reviewed": "2026-11-29"
   }
  ],
- "verifiedAt": "2026-11-05"
+ "verifiedAt": "2026-11-29"
 }

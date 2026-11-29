@@ -1,0 +1,822 @@
+===== ĐỢT C1 =====
+- lc-buou-mach-mau | Bướu mạch máu
+- lc-benh-beryllium | Bệnh Beryllium (còn gọi: Beryllium)
+- lc-benh-cau-than-mang | Bệnh cầu thận màng (còn gọi: cầu thận màng)
+- lc-benh-cau-than-to-huyet-mien-dich | Bệnh cầu thận tơ huyết miễn dịch (còn gọi: cầu thận tơ huyết miễn dịch)
+- lc-benh-freiberg | Bệnh Freiberg (còn gọi: Freiberg)
+- lc-benh-gan-sung-huyet | Bệnh gan sung huyết (còn gọi: gan sung huyết)
+- lc-benh-khop-do-than-kinh | Bệnh khớp do thần kinh (còn gọi: khớp do thần kinh)
+- lc-benh-kienbock | Bệnh Kienbock (còn gọi: Kienbock)
+- lc-benh-marchiafava-bignami | Bệnh Marchiafava-Bignami (còn gọi: Marchiafava-Bignami)
+- lc-benh-mang-day-mong | Bệnh màng đáy mỏng (còn gọi: màng đáy mỏng)
+
+===== ĐỢT C2 =====
+- lc-benh-mat-ngu-o-nguoi-gia | Bệnh mất ngủ ở người già (còn gọi: mất ngủ ở người già)
+- lc-benh-nang-tuy-than | Bệnh nang tủy thận (còn gọi: nang tủy thận)
+- lc-benh-nen-xuong | Bệnh nến xương (còn gọi: nến xương)
+- lc-benh-pellagra | Bệnh Pellagra (còn gọi: Pellagra)
+- lc-benh-phoi-ke | Bệnh phổi kẽ (còn gọi: phổi kẽ)
+- lc-benh-phoi-mo-bao-langerhans | Bệnh phổi mô bào Langerhans (còn gọi: phổi mô bào Langerhans)
+- lc-benh-scheuermann | Bệnh Scheuermann (còn gọi: Scheuermann)
+- lc-benh-still-o-nguoi-lon | Bệnh Still ở người lớn (còn gọi: Still ở người lớn)
+- lc-benh-tay-sachs | Bệnh Tay-Sachs (còn gọi: Tay-Sachs)
+- lc-benh-than-kinh-quay | Bệnh thần kinh quay (còn gọi: thần kinh quay)
+
+===== ĐỢT C3 =====
+- lc-benh-than-tac-nghen | Bệnh thận tắc nghẽn (còn gọi: thận tắc nghẽn)
+- lc-benh-than-dai-thao-duong | Bệnh thận đái tháo đường (còn gọi: thận đái tháo đường)
+- lc-benh-to-cac-vien-cuc | Bệnh to các viễn cực (còn gọi: to các viễn cực)
+- lc-benh-tich-protein-phe-nang | Bệnh tích protein phế nang (còn gọi: tích protein phế nang)
+- lc-benh-tang-truong-luc-co-than-kinh | Bệnh tăng trương lực cơ thần kinh (còn gọi: tăng trương lực cơ thần kinh)
+- lc-benh-tac-tinh-mach-vong-mac | Bệnh tắc tĩnh mạch võng mạc (còn gọi: tắc tĩnh mạch võng mạc)
+- lc-benh-vong-mac-tre-sinh-non | Bệnh võng mạc trẻ sinh non (còn gọi: võng mạc trẻ sinh non)
+- lc-benh-wilson | Bệnh Wilson (còn gọi: Wilson)
+- lc-benh-xuong-hoa-da | Bệnh xương hóa đá (còn gọi: xương hóa đá)
+- lc-benh-xuong-koehler | Bệnh xương Köhler (còn gọi: xương Köhler, benh xuong koehler)
+
+===== ĐỢT C4 =====
+- lc-bong-mat | Bọng mắt
+- lc-bong-da | Bỏng da
+- lc-bong-ho-hap | Bỏng hô hấp
+- lc-bui-phoi | Bụi phổi
+- lc-bui-phoi-bong | Bụi phổi bông
+- lc-bui-phoi-silic | Bụi phổi silic
+- lc-chuyen-san-ruot | Chuyển sản ruột
+- lc-chuot-rut-co-cung | Chuột rút co cứng
+- lc-cham-moi | Chàm môi
+- lc-chan-thuong-bung-kin | Chấn thương bụng kín
+
+===== ĐỢT C5 =====
+- lc-chan-thuong-cot-song | Chấn thương cột sống
+- lc-chan-thuong-day-chang-dau-goi | Chấn thương dây chằng đầu gối
+- lc-chan-thuong-gan-kheo | Chấn thương gân kheo
+- lc-chan-thuong-khi-quan | Chấn thương khí quản
+- lc-chan-thuong-nieu-dao | Chấn thương niệu đạo
+- lc-chan-thuong-thanh-quan | Chấn thương thanh quản
+- lc-chap-va-leo | Chắp và lẹo
+- lc-choc-mep | Chốc mép
+- lc-chung-ngu-nhieu-nguyen-phat | Chứng ngủ nhiều nguyên phát
+- lc-chung-truot-dau-tren-xuong-dui-scfe | Chứng trượt đầu trên xương đùi (SCFE) (còn gọi: chung truot dau tren xuong dui scfe)
+
+===== ĐỢT C6 =====
+- lc-chung-tao-dom-do-virus | Chứng tạo đờm do virus
+- lc-co-that-da-day | Co thắt dạ dày, ruột (còn gọi: co that da day)
+- lc-co-that-thuc-quan | Co thắt thực quản
+- lc-co-that-tam-vi | Co thắt tâm vị
+- lc-cac-roi-loan-tieu-tien-dai-dam-tieu-dem-tieu-son | Các rối loạn tiểu tiện (đái dầm, tiểu đêm, tiểu són) (còn gọi: cac roi loan tieu tien dai dam tieu dem tieu son, tiểu đêm, đi tiểu đêm)
+- lc-cam-diec-bam-sinh | Câm điếc bẩm sinh
+- lc-co-tim-xop | Cơ tim xốp
+- lc-cuong-aldosteron-tien-phat | Cường Aldosteron tiên phát
+- lc-cuong-aldosterone | Cường Aldosterone
+- lc-cuong-can-giap | Cường cận giáp
+
+===== ĐỢT C7 =====
+- lc-cuong-lach | Cường lách
+- lc-co-truong | Cổ trướng
+- lc-cung-da-khop-bam-sinh | Cứng đa khớp bẩm sinh
+- lc-da-bong-nuoc-tu-mien-pemphigus | Da bọng nước tự miễn Pemphigus
+- lc-day-thi | Dậy thì
+- lc-day-thi-som | Dậy thì sớm
+- lc-di-cam | Dị cảm
+- lc-di-dang-ban-cau-nao | Dị dạng bán cầu não
+- lc-di-tat-dandy-walker | Dị tật Dandy-Walker
+- lc-di-vat-duong-tho | Dị vật đường thở
+
+===== ĐỢT C8 =====
+- lc-di-ung-hai-san | Dị ứng hải sản
+- lc-gai-den | Gai đen
+- lc-gan-nhiem-mo-do | Gan nhiễm mỡ độ 2 (còn gọi: gan nhiem mo do)
+- lc-gan-to | Gan to
+- lc-ghep-than | Ghép thận
+- lc-ghep-tim | Ghép tim
+- lc-giac-mac-hinh-chop | Giác mạc hình chóp
+- lc-gian-co-tim | Giãn cơ tim
+- lc-gian-day-chang | Giãn dây chằng
+- lc-gian-tinh-mach-thuc-quan | Giãn tĩnh mạch thực quản
+
+===== ĐỢT C9 =====
+- lc-gian-dong-tu | Giãn đồng tử
+- lc-gia-gut | Giả gút
+- lc-gia-phinh-mach | Giả phình mạch
+- lc-gout-cap-tinh | Gout cấp tính
+- lc-gu-lung | Gù lưng
+- lc-henoch-schonlein | Henoch schonlein
+- lc-hoai-tu-vo-than | Hoại tử vỏ thận
+- lc-hoai-tu-ong-than-cap-atn | Hoại tử ống thận cấp (ATN) (còn gọi: hoai tu ong than cap atn)
+- lc-ha-canxi-mau | Hạ canxi máu
+- lc-ha-magie-mau | Hạ magie máu
+
+===== ĐỢT C10 =====
+- lc-hat-xo-day-thanh-quan | Hạt xơ dây thanh quản
+- lc-hac-vong-mac-trung-tam | Hắc võng mạc trung tâm
+- lc-hep-lo-lien-hop-dot-song-co | Hẹp lỗ liên hợp đốt sống cổ
+- lc-hep-mon-vi | Hẹp môn vị
+- lc-hep-mon-vi-phi-dai | Hẹp môn vị phì đại
+- lc-hep-nieu-dao | Hẹp niệu đạo
+- lc-hep-dong-mach-canh | Hẹp động mạch cảnh
+- lc-hep-dong-mach-than | Hẹp động mạch thận
+- lc-hep-ong-tai-ben-ngoai | Hẹp ống tai bên ngoài
+- lc-hoi-chung-abercrombie | Hội chứng Abercrombie
+
+===== ĐỢT C11 =====
+- lc-hoi-chung-bartter | Hội chứng Bartter
+- lc-hoi-chung-carcinoid | Hội chứng carcinoid
+- lc-hoi-chung-chilaiditi | Hội chứng Chilaiditi
+- lc-hoi-chung-churg-strauss | Hội chứng Churg-Strauss
+- lc-hoi-chung-co-nang-hau-mon | Hội chứng cơ nâng hậu môn
+- lc-hoi-chung-can-u | Hội chứng cận u
+- lc-hoi-chung-kallmann | Hội chứng Kallmann
+- lc-hoi-chung-kep-hat-de | Hội chứng kẹp hạt dẻ
+- lc-hoi-chung-lennox-gastaut | Hội chứng Lennox - Gastaut (còn gọi: hoi chung lennox gastaut)
+- lc-hoi-chung-liddle | Hội chứng Liddle
+
+===== ĐỢT C12 =====
+- lc-hoi-chung-loet-truc-trang-don-doc | Hội chứng loét trực tràng đơn độc
+- lc-hoi-chung-loi-thoat-long-nguc | Hội chứng lối thoát lồng ngực
+- lc-hoi-chung-mallory-weiss | Hội chứng Mallory-Weiss
+- lc-hoi-chung-mong-chet | Hội chứng mông chết
+- lc-hoi-chung-mat-meo | Hội chứng mắt mèo
+- lc-hoi-chung-nam-hoa | Hội chứng nam hóa
+- lc-hoi-chung-nguoi-soi | Hội chứng người sói
+- lc-hoi-chung-rung-giat-co-lanh-tinh | Hội chứng rung giật cơ lành tính
+- lc-hoi-chung-roi-loan-cam-giac | Hội chứng rối loạn cảm giác
+- lc-hoi-chung-silver-russel | Hội chứng Silver - Russel (còn gọi: hoi chung silver russel)
+
+===== ĐỢT C13 =====
+- lc-hoi-chung-sturge-weber | Hội chứng Sturge-Weber
+- lc-hoi-chung-synesthesia | Hội chứng Synesthesia
+- lc-hoi-chung-tan-mau-tang-ure-huyet-khong-dien-hinh | Hội chứng tan máu-tăng ure huyết không điển hình
+- lc-hoi-chung-than-kinh-can-ung | Hội chứng thần kinh cận ung
+- lc-hoi-chung-than-hu-bam-sinh | Hội chứng thận hư bẩm sinh
+- lc-hoi-chung-tieu-nao | Hội chứng tiểu não
+- lc-hoi-chung-tang-tiet-adh-khong-thich-hop | Hội chứng tăng tiết ADH không thích hợp
+- lc-hoi-chung-west | Hội chứng west
+- lc-hoi-chung-duong-ham-xuong-quay | Hội chứng đường hầm xương quay
+- lc-hoi-chung-duong-ham-xuong-tru | Hội chứng đường hầm xương trụ
+
+===== ĐỢT C14 =====
+- lc-ho-van-ba-la | Hở van ba lá
+- lc-lichen-nitidus | Lichen nitidus
+- lc-liet-day-hoi-quy | Liệt dây hồi quy
+- lc-liet-day-thanh-quan | Liệt dây thanh quản
+- lc-liet-day-than-kinh-hong-khoeo-ngoai | Liệt dây thần kinh hông khoeo ngoài
+- lc-liet-day-than-kinh-khuu-giac | Liệt dây thần kinh khứu giác
+- lc-liet-day-than-kinh-so | Liệt dây thần kinh số 6
+- lc-liet-tu-chi | Liệt tứ chi
+- lc-loet-thuc-quan | Loét thực quản
+- lc-loet-tieu-hoa | Loét tiêu hóa
+
+===== ĐỢT C15 =====
+- lc-loan-cam-hong | Loạn cảm họng
+- lc-loan-duong-bach-cau-di-sac | Loạn dưỡng bạch cầu dị sắc
+- lc-loan-duong-mong | Loạn dưỡng móng
+- lc-loan-duong-mo | Loạn dưỡng mỡ
+- lc-loan-duong-xuong | Loạn dưỡng xương
+- lc-loan-khuan-duong-ruot | Loạn khuẩn đường ruột
+- lc-loan-san-hau-mon | Loạn sản hậu môn
+- lc-loan-san-phe-quan-phoi | Loạn sản phế quản phổi
+- lc-loan-san-soi-co | Loạn sản sợi cơ
+- lc-loan-san-vach-thi-giac | Loạn sản vách thị giác
+
+===== ĐỢT C16 =====
+- lc-lupus-ban-do-dang-dia | Lupus ban đỏ dạng đĩa
+- lc-lanh-cam | Lãnh cảm
+- lc-lao-hoa-da | Lão hóa da
+- lc-long-quam | Lông quặm
+- lc-lom-nguc-bam-sinh | Lõm ngực bẩm sinh
+- lc-lon-bang-quang | Lộn bàng quang
+- lc-moyamoya | Moyamoya
+- lc-mang-truoc-vong-mac | Màng trước võng mạc
+- lc-mon-rang | Mòn răng
+- lc-mu-mat | Mù mắt
+
+===== ĐỢT C17 =====
+- lc-mua-giat | Múa giật
+- lc-mat-ngu-sau-sinh | Mất ngủ sau sinh
+- lc-mat-tri-nho-tam-thoi | Mất trí nhớ tạm thời
+- lc-mong-thit | Mộng thịt
+- lc-mun-lung | Mụn lưng
+- lc-mun-an | Mụn ẩn
+- lc-nang-nieu-quan | Nang niệu quản
+- lc-nang-tarlov | Nang Tarlov
+- lc-nang-don-than | Nang đơn thận
+- lc-nghe-kem-mot-ben-tai | Nghe kém một bên tai
+
+===== ĐỢT C18 =====
+- lc-ngoai-tam-thu-that | Ngoại tâm thu thất
+- lc-ngon-chan-hinh-bua | Ngón chân hình búa
+- lc-ngo-doc-paracetamol | Ngộ độc Paracetamol
+- lc-nhi-p-tim-cha-m | Nhịp tim chậm (còn gọi: nhi p tim cha m)
+- lc-nhiem-trung-than-kinh | Nhiễm trùng thần kinh
+- lc-nhiem-trung-duong-ho-hap | Nhiễm trùng đường hô hấp
+- lc-nhun-nao | Nhũn não
+- lc-nhip-nhanh-nhi | Nhịp nhanh nhĩ
+- lc-nhip-nhanh-that | Nhịp nhanh thất
+- lc-nhuc-dau-chong-mat | Nhức đầu chóng mặt
+
+===== ĐỢT C19 =====
+- lc-nam-noi-tiet | Nám nội tiết
+- lc-nao-chan-thuong-man-tinh | Não chấn thương mãn tính
+- lc-nong-gan | Nóng gan
+- lc-nong-trong-nguoi | Nóng trong người
+- lc-nuoc-tieu-vang | Nước tiểu vàng
+- lc-nam-hong | Nấm họng
+- lc-nam-mat | Nấm mắt
+- lc-nut-got-chan | Nứt gót chân
+- lc-papilloma-thanh-quan | Papilloma thanh quản
+- lc-parkinson-thu-phat | Parkinson thứ phát
+
+===== ĐỢT C20 =====
+- lc-phat-ban-o-nguc | Phát ban ở ngực
+- lc-phinh-tach-dong-mach-chu | Phình tách động mạch chủ
+- lc-phinh-dong-mach-gan | Phình động mạch gan
+- lc-phinh-dong-mach-tang | Phình động mạch tạng
+- lc-polyp-da-day | Polyp dạ dày
+- lc-polyp-tui-mat | Polyp túi mật
+- lc-quang-ga | Quáng gà
+- lc-rach-sun-chem-khop-goi | Rách sụn chêm khớp gối
+- lc-rach-sun-vien-khop-vai | Rách sụn viền khớp vai
+- lc-ram-ma | Rám má
+
+===== ĐỢT C21 =====
+- lc-ro-luan-nhi | Rò luân nhĩ
+- lc-ro-dong-tinh-mach | Rò động tĩnh mạch
+- lc-rang-thua | Răng thừa
+- lc-ran-xuong | Rạn xương
+- lc-roi-loan-chuyen-hoa-bam-sinh | Rối loạn chuyển hóa bẩm sinh
+- lc-roi-loan-chuc-nang-nao-sau-hoa-tri | Rối loạn chức năng não sau hóa trị
+- lc-roi-loan-day-than-kinh-tru | Rối loạn dây thần kinh trụ
+- lc-roi-loan-giong-noi | Rối loạn giọng nói
+- lc-roi-loan-ho-hap | Rối loạn hô hấp
+- lc-roi-loan-nhip-cham | Rối loạn nhịp chậm
+
+===== ĐỢT C22 =====
+- lc-roi-loan-pho-viem-tuy-thi-than-kinh | Rối loạn phổ viêm tủy thị thần kinh
+- lc-roi-loan-than-kinh-thuc-vat | Rối loạn thần kinh thực vật
+- lc-roi-loan-tieu-hoa | Rối loạn tiêu hóa
+- lc-roi-loan-tien-dinh-ngoai-bien | Rối loạn tiền đình ngoại biên
+- lc-roi-loan-tri-nho | Rối loạn trí nhớ
+- lc-roi-loan-tuan-hoan-nao | Rối loạn tuần hoàn não
+- lc-roi-loan-van-dong | Rối loạn vận động
+- lc-roi-loan-xuat-tinh | Rối loạn xuất tinh
+- lc-roi-loan-y-thuc | Rối loạn ý thức
+- lc-roi-loan-dong-mau | Rối loạn đông máu
+
+===== ĐỢT C23 =====
+- lc-ro-nao | Rỗ não
+- lc-rong-tuy-song | Rỗng tủy sống
+- lc-sa-bui-tri | Sa búi trĩ
+- lc-sa-da-day | Sa dạ dày
+- lc-sa-truc-trang | Sa trực tràng
+- lc-suy-gan | Suy gan
+- lc-suy-gan-cap | Suy gan cấp
+- lc-suy-gan-man | Suy gan mạn
+- lc-suy-giap-bam-sinh | Suy giáp bẩm sinh
+- lc-suy-gian-tinh-mach-sau-chi-duoi | Suy giãn tĩnh mạch sâu chi dưới
+
+===== ĐỢT C24 =====
+- lc-suy-giam-chuc-nang-gan | Suy giảm chức năng gan
+- lc-suy-giam-nhan-thuc | Suy giảm nhận thức
+- lc-suy-giam-testosterone | Suy giảm Testosterone
+- lc-suy-giam-thi-luc | Suy giảm thị lực
+- lc-suy-giam-tri-nho | Suy giảm trí nhớ
+- lc-suy-ho-hap-cap | Suy hô hấp cấp
+- lc-suy-ho-hap-man | Suy hô hấp mạn
+- lc-suy-nhuoc-co-the | Suy nhược cơ thể
+- lc-suy-nhuoc-than-kinh | Suy nhược thần kinh
+- lc-suy-tuyen-yen | Suy tuyến yên
+
+===== ĐỢT C25 =====
+- lc-suy-tuy-xuong | Suy tủy xương
+- lc-suy-da-tang | Suy đa tạng
+- lc-sui-mao-ga-duong-vat | Sùi mào gà dương vật​ (còn gọi: sui mao ga duong vat)
+- lc-sam-da | Sạm da
+- lc-seo-ro | Sẹo rỗ
+- lc-soi-bun-tui-mat | Sỏi bùn túi mật
+- lc-soi-gan | Sỏi gan
+- lc-soi-tuyen-tien-liet | Sỏi tuyến tiền liệt
+- lc-sup-mi | Sụp mi
+- lc-teo-co-do-dai-thao-duong | Teo cơ do đái tháo đường
+
+===== ĐỢT C26 =====
+- lc-teo-nao | Teo não
+- lc-teo-thuy-nao | Teo thùy não
+- lc-teo-thuc-quan | Teo thực quản
+- lc-teo-duong-mat-bam-sinh | Teo đường mật bấm sinh
+- lc-thieu-1-phan-nao | Thiếu 1 phần não
+- lc-thieu-canxi | Thiếu canxi
+- lc-thieu-mau-beta-thalassaemia | Thiếu máu beta thalassaemia
+- lc-thieu-mau-cuc-bo-duong-mat | Thiếu máu cục bộ đường mật
+- lc-thieu-mau-cuc-bo-duong-ruot | Thiếu máu cục bộ đường ruột
+- lc-thieu-mau-do-thieu-men-g6pd | Thiếu máu do thiếu men G6PD
+
+===== ĐỢT C27 =====
+- lc-thieu-mau-nhuoc-sac | Thiếu máu nhược sắc
+- lc-thieu-nang-tuan-hoan-nao | Thiểu năng tuần hoàn não
+- lc-thieu-san-tieu-nao | Thiểu sản tiểu não
+- lc-thoai-hoa-chat-trang | Thoái hóa chất trắng
+- lc-thoai-hoa-cot-song-that-lung | Thoái hóa cột sống thắt lưng
+- lc-thoai-hoa-tieu-nao | Thoái hóa tiểu não
+- lc-thoai-hoa-dia-dem | Thoái hóa đĩa đệm
+- lc-thoai-hoa-dot-song-nguc | Thoái hóa đốt sống ngực
+- lc-thoat-vi-hoanh | Thoát vị hoành
+- lc-thoat-vi-nao | Thoát vị não
+
+===== ĐỢT C28 =====
+- lc-than-chung-dong-mach | Thân chung động mạch
+- lc-thong-san-nhi-that | Thông sàn nhĩ thất
+- lc-than-u-mu | Thận ứ mủ
+- lc-that-ong-dan-tinh | Thắt ống dẫn tinh
+- lc-thung-da-day | Thủng dạ dày
+- lc-thung-dai-trang | Thủng đại tràng
+- lc-thua-estrogen | Thừa Estrogen
+- lc-tim-to | Tim to
+- lc-tieu-rat-tieu-kho | Tiểu rắt, tiểu khó (còn gọi: tieu rat tieu kho)
+- lc-tieu-duong-bi-ngua-da | Tiểu đường bị ngứa da
+
+===== ĐỢT C29 =====
+- lc-tieu-duong-khong-phu-thuoc-insulin | Tiểu đường không phụ thuộc insulin
+- lc-tieu-duong-o-tre-em | Tiểu đường ở trẻ em
+- lc-toan-hoa-ong-than | Toan hóa ống thận
+- lc-trao-nguoc-bang-quang-nieu-quan-vur | Trào ngược bàng quang niệu quản (VUR) (còn gọi: trao nguoc bang quang nieu quan vur)
+- lc-trung-gio | Trúng gió
+- lc-trat-khop-cung-don | Trật khớp cùng đòn
+- lc-trat-khop-goi | Trật khớp gối
+- lc-trat-khop-hong | Trật khớp hông
+- lc-tre-so-sinh-bi-tieu-chay | Trẻ sơ sinh bị tiêu chảy
+- lc-truy-tim | Trụy tim
+
+===== ĐỢT C30 =====
+- lc-tai-cuc-som | Tái cực sớm
+- lc-toc-bac | Tóc bạc
+- lc-tang-acid-uric-mau | Tăng acid uric máu
+- lc-tang-canxi-mau | Tăng canxi máu
+- lc-tang-kali-mau | Tăng kali máu
+- lc-tang-natri-mau | Tăng natri máu
+- lc-tang-tieu-cau | Tăng tiểu cầu
+- lc-tang-tieu-cau-tien-phat | Tăng tiểu cầu tiên phát
+- lc-tang-ap-tinh-mach-cua | Tăng áp tĩnh mạch cửa
+- lc-tat-khong-co-ham | Tật không có hàm
+
+===== ĐỢT C31 =====
+- lc-tat-khong-nhan-cau | Tật không nhãn cầu
+- lc-tat-mat-nho | Tật mắt nhỏ
+- lc-tat-tai-nho | Tật tai nhỏ
+- lc-tac-mach-mau-nao | Tắc mạch máu não
+- lc-tac-mat | Tắc mật
+- lc-tac-ruot | Tắc ruột
+- lc-tac-ruot-cao | Tắc ruột cao
+- lc-tac-ruot-gia | Tắc ruột già
+- lc-tac-ruot-so-sinh | Tắc ruột sơ sinh
+- lc-tac-dong-mach-vong-mac-trung-tam | Tắc động mạch võng mạc trung tâm
+
+===== ĐỢT C32 =====
+- lc-tut-loi | Tụt lợi
+- lc-u-hat-man-tinh | U hạt mạn tính
+- lc-u-hoc-mui | U hốc mũi
+- lc-u-men-xuong-ham | U men xương hàm
+- lc-u-mau-the-hang | U máu thể hang
+- lc-u-nang-bieu-bi | U nang biểu bì
+- lc-u-nang-day-thanh | U nang dây thanh
+- lc-u-nang-giap-mong | U nang giáp móng
+- lc-u-nang-mang-nhen-nao | U nang màng nhện não
+- lc-u-nang-than | U nang thận
+
+===== ĐỢT C33 =====
+- lc-u-nang-tuyen-tuy | U nang tuyến tụy
+- lc-u-nguyen-bao-xo-co-viem | U nguyên bào xơ cơ viêm
+- lc-u-nhay-xoang-tran | U nhầy xoang trán
+- lc-u-sui-the-nam | U sùi thể nấm
+- lc-u-soi-than-kinh | U sợi thần kinh
+- lc-u-tuy-noi-tiet-insulinoma | U tụy nội tiết Insulinoma
+- lc-u-xo-tuyen-vu | U xơ tuyến vú
+- lc-u-xo-vom-mui-hong | U xơ vòm mũi họng
+- lc-u-xuong | U xương
+- lc-u-xuong-ham | U xương hàm
+
+===== ĐỢT C34 =====
+- lc-u-xuong-sun | U xương sụn
+- lc-u-dai-trang | U đại tràng
+- lc-viem-bao-hoat-dich-khop-vai | Viêm bao hoạt dịch khớp vai
+- lc-viem-chan-rang | Viêm chân răng
+- lc-viem-co-nhiem-khuan | Viêm cơ nhiễm khuẩn
+- lc-viem-cau-than-lupus | Viêm cầu thận Lupus
+- lc-viem-cau-than-tien-trien-nhanh-rpgn | Viêm cầu thận tiến triển nhanh (RPGN) (còn gọi: viem cau than tien trien nhanh rpgn)
+- lc-viem-da-do-anh-nang | Viêm da do ánh nắng
+- lc-viem-da-day-ta-trang | Viêm dạ dày tá tràng
+- lc-viem-gan-bi-an | Viêm gan bí ẩn​ (còn gọi: viem gan bi an)
+
+===== ĐỢT C35 =====
+- lc-viem-gan-cap | Viêm gan cấp
+- lc-viem-gan-g | Viêm gan G
+- lc-viem-gan-man | Viêm gan mạn
+- lc-viem-gan-thieu-mau-cuc-bo | Viêm gan thiếu máu cục bộ
+- lc-viem-giac-mac-cham-nong | Viêm giác mạc chấm nông
+- lc-viem-gan-banh-che | Viêm gân bánh chè
+- lc-viem-gan-gap-ngon-cai | Viêm gân gấp ngón cái
+- lc-viem-gan-nhi-dau-vai | Viêm gân nhị đầu vai
+- lc-viem-gan-tu-dau-dui | Viêm gân tứ đầu đùi
+- lc-viem-hang-vi-da-day | Viêm hang vị dạ dày
+
+===== ĐỢT C36 =====
+- lc-viem-hach-mac-treo | Viêm hạch mạc treo
+- lc-viem-hau-mon | Viêm hậu môn
+- lc-viem-hong-hat | Viêm họng hạt
+- lc-viem-hong-hat-man-tinh | Viêm họng hạt mãn tính
+- lc-viem-hong-man-tinh | Viêm họng mạn tính
+- lc-viem-khop-chau | Viêm khớp cùng chậu (còn gọi: viem khop chau)
+- lc-viem-khop-co | Viêm khớp cổ
+- lc-viem-khop-goi-o-tre-em | Viêm khớp gối ở trẻ em
+- lc-viem-khop-hang-o-tre-em | Viêm khớp háng ở trẻ em
+- lc-viem-khop-lien-cau | Viêm khớp liên cầu
+
+===== ĐỢT C37 =====
+- lc-viem-khop-thieu-nien | Viêm khớp thiếu niên
+- lc-viem-khop-tu-mien | Viêm khớp tự miễn
+- lc-viem-khop-dot-song | Viêm khớp đốt sống
+- lc-viem-khop-uc-don | Viêm khớp ức đòn
+- lc-viem-luoi | Viêm Lưỡi
+- lc-viem-luoi-ga | Viêm lưỡi gà
+- lc-viem-mui-cap-tinh | Viêm mũi cấp tính
+- lc-viem-mui-man-tinh | Viêm mũi mãn tính
+- lc-viem-mui-teo | Viêm mũi teo
+- lc-viem-mui-van-mach | Viêm mũi vận mạch
+
+===== ĐỢT C38 =====
+- lc-viem-mach | Viêm mạch
+- lc-viem-mach-bach-huyet | Viêm mạch bạch huyết
+- lc-viem-mu-noi-nhan | Viêm mủ nội nhãn
+- lc-viem-niem-mac-truc-trang | Viêm niêm mạc trực tràng
+- lc-viem-phuc-mac-nhiem-khuan-tien-phat | Viêm phúc mạc nhiễm khuẩn tiên phát
+- lc-viem-phe-quan-co-that | Viêm phế quản co thắt
+- lc-viem-phe-quan-cap-tinh | Viêm phế quản cấp tính
+- lc-viem-phe-quan-do-rsv | Viêm phế quản do RSV
+- lc-viem-phe-quan-phoi | Viêm phế quản phổi
+- lc-viem-phoi-do-metapneumovirus | Viêm phổi do Metapneumovirus
+
+===== ĐỢT C39 =====
+- lc-viem-phoi-do-mycoplasma-pneumonia-mp | Viêm phổi do Mycoplasma pneumonia (MP) (còn gọi: viem phoi do mycoplasma pneumonia mp)
+- lc-viem-phoi-do-nam | Viêm phổi do nấm
+- lc-viem-phoi-do-pneumocystis-jirovecii | Viêm phổi do Pneumocystis jirovecii
+- lc-viem-phoi-do-tu-cau | Viêm phổi do tụ cầu
+- lc-viem-phoi-ke-lympho-bao | Viêm phổi kẽ lympho bào
+- lc-viem-phoi-ke-troc-vay | Viêm phổi kẽ tróc vảy
+- lc-viem-phoi-ke | Viêm phổi kẽ​ (còn gọi: viem phoi ke)
+- lc-viem-phoi-man-tinh | Viêm phổi mãn tính
+- lc-viem-phoi-tang-bach-cau-ai-toan | Viêm phổi tăng bạch cầu ái toan
+- lc-viem-quanh-mong | Viêm quanh móng
+
+===== ĐỢT C40 =====
+- lc-viem-quanh-rang | Viêm quanh răng
+- lc-viem-ruot-gia | Viêm ruột già
+- lc-viem-ruot-man-tinh | Viêm ruột mạn tính
+- lc-viem-sun-suon | Viêm sụn sườn
+- lc-viem-tai-giua-thung-mang-nhi | Viêm tai giữa thủng màng nhĩ
+- lc-viem-tai-giua-u-mu | Viêm tai giữa ứ mủ
+- lc-viem-tai-ngoai-ac-tinh | Viêm tai ngoài ác tính
+- lc-viem-tai-xuong-chum | Viêm tai xương chũm
+- lc-viem-thanh-quan-man | Viêm thanh quản mạn
+- lc-viem-than-kinh-thi-giac | Viêm thần kinh thị giác
+
+===== ĐỢT C41 =====
+- lc-viem-than-ke | Viêm thận kẽ
+- lc-viem-thi-than-kinh | Viêm thị thần kinh
+- lc-viem-thuc-quan | Viêm thực quản
+- lc-viem-tuyen-giap-ban-cap | Viêm tuyến giáp bán cấp
+- lc-viem-tuyen-nuoc-bot | Viêm tuyến nước bọt
+- lc-viem-ta-trang | Viêm tá tràng
+- lc-viem-tac-tuyen-le | Viêm tắc tuyến lệ
+- lc-viem-tac-tinh-mach | Viêm tắc tĩnh mạch
+- lc-viem-tuy-cat-ngang | Viêm tủy cắt ngang
+- lc-viem-tuy-rang | Viêm tủy răng
+
+===== ĐỢT C42 =====
+- lc-viem-vong-mac | Viêm võng mạc
+- lc-viem-vong-mac-sac-to | Viêm võng mạc sắc tố
+- lc-viem-xoang-do-nam | Viêm xoang do nấm
+- lc-viem-xoang-man-tinh | Viêm xoang mạn tính
+- lc-viem-xung-huyet-nang-vi-da-day | Viêm xung huyết hang vị dạ dày (còn gọi: viem xung huyet nang vi da day)
+- lc-viem-xo-duong-mat | Viêm xơ đường mật
+- lc-viem-xuong-ham | Viêm xương hàm
+- lc-viem-xuong-so | Viêm xương sọ
+- lc-viem-da-khop | Viêm đa khớp
+- lc-viem-da-vi-mach | Viêm đa vi mạch
+
+===== ĐỢT C43 =====
+- lc-viem-diem-bam-gan | Viêm điểm bám gân
+- lc-viem-duong-ho-hap-duoi | Viêm đường hô hấp dưới
+- lc-viem-duong-ho-hap-tren | Viêm đường hô hấp trên
+- lc-viem-duong-ho-hap-tren-o-tre-em | Viêm đường hô hấp trên ở trẻ em
+- lc-viem-duong-nieu-dao-o-nam-gioi | Viêm đường niệu đạo ở nam giới
+- lc-viem-dai-trang-sigma | Viêm đại tràng sigma
+- lc-viem-dai-trang-thieu-mau-cuc-bo | Viêm đại tràng thiếu máu cục bộ
+- lc-viem-dau-xuong-got | Viêm đầu xương gót
+- lc-viem-dong-mach-chu | Viêm động mạch chủ
+- lc-viem-dong-mach-takayasu | Viêm động mạch takayasu
+
+===== ĐỢT C44 =====
+- lc-viem-ong-than-cap | Viêm ống thận cấp
+- lc-viem-dau-rang | Viêm, đau răng (còn gọi: viem dau rang)
+- lc-vang-da-tan-huyet | Vàng da tán huyết
+- lc-vong-that-chi-bam-sinh | Vòng thắt chi bẩm sinh
+- lc-voi-hoa-sun-khop | Vôi hóa sụn khớp
+- lc-voi-hoa-tinh-hoan | Vôi hóa tinh hoàn
+- lc-veo-vach-ngan-mui | Vẹo vách ngăn mũi
+- lc-veo-xuong-song-tu-phat | Vẹo xương sống tự phát
+- lc-vo-mam-chay | Vỡ mâm chày
+- lc-vo-mach-mau-nao | Vỡ mạch máu não
+
+===== ĐỢT C45 =====
+- lc-vo-tui-mat | Vỡ túi mật
+- lc-vo-xuong-hoc-mat | Vỡ xương hốc mắt
+- lc-xoan-xuong-chay | Xoắn xương chày
+- lc-xoan-xuong-dui | Xoắn xương đùi
+- lc-xuat-huyet-duoi-ket-mac | Xuất huyết dưới kết mạc
+- lc-xuat-huyet-nao-that | Xuất huyết não thất
+- lc-xuat-huyet-phe-nang-lan-toa | Xuất huyết phế nang lan tỏa
+- lc-xuat-huyet-phe-nang-vo-can | Xuất huyết phế nang vô căn
+- lc-xuat-huyet-vong-mac | Xuất huyết võng mạc
+- lc-xuat-tinh-muon | Xuất tinh muộn
+
+===== ĐỢT C46 =====
+- lc-xuat-tinh-nguoc-dong | Xuất tinh ngược dòng
+- lc-xo-cung-xuong | Xơ cứng xương
+- lc-xo-cung-dong-mach-khong-do-xo-vua | Xơ cứng động mạch không do xơ vữa
+- lc-xep-dot-song | Xẹp đốt sống
+- lc-xop-tuy-than | Xốp tủy thận
+- lc-xop-xo-tai | Xốp xơ tai
+- lc-a-sung | Á sừng
+- lc-a-vay-nen | Á vảy nến
+- lc-ap-xe-long-ban-tay | Áp xe lòng bàn tay
+- lc-ap-xe-than | Áp xe thận
+
+===== ĐỢT C47 =====
+- lc-ap-xe-tuyen-tien-liet | Áp xe tuyến tiền liệt
+- lc-ap-xe-phoi | Áp-xe phổi
+- lc-da-nieu | Đa niệu
+- lc-dau-co-tay-sau-sinh | Đau cổ tay sau sinh
+- lc-dau-day-than-kinh-thiet-hau | Đau dây thần kinh thiệt hầu
+- lc-dau-khop-khuyu-tay | Đau khớp khuỷu tay
+- lc-dau-mat-ca-chan | Đau mắt cá chân
+- lc-dau-vung-that-lung | Đau vùng thắt lưng
+- lc-dau-dui-di-cam | Đau đùi dị cảm
+- lc-dau-dau-man-tinh | Đau đầu mạn tính
+
+===== ĐỢT C48 =====
+- lc-dau-dau-van-mach | Đau đầu vận mạch
+- lc-dia-dem-mat-nuoc | Đĩa đệm mất nước
+- lc-dam-nieu | Đạm niệu
+- lc-doi-moi | Đồi mồi
+- lc-dong-kinh-thuy-thai-duong | Động kinh thùy thái dương
+- lc-dong-kinh-thuy-tran | Động kinh thùy trán
+- lc-dot-quy-thieu-mau-cuc-bo | Đột quỵ thiếu máu cục bộ
+- lc-dut-day-chang | Đứt dây chằng
+- lc-dut-day-chang-dau-goi | Đứt dây chằng đầu gối
+- lc-benh-baylisascariasis | Bệnh Baylisascariasis (còn gọi: Baylisascariasis)
+
+===== ĐỢT C49 =====
+- lc-benh-dirofilariasis | Bệnh Dirofilariasis (còn gọi: Dirofilariasis)
+- lc-benh-hot-xoai | Bệnh hột xoài (còn gọi: hột xoài)
+- lc-benh-lao-ruot | Bệnh lao ruột (còn gọi: lao ruột)
+- lc-benh-meo-cao | Bệnh mèo cào (còn gọi: mèo cào)
+- lc-benh-than-do-hiv | Bệnh thận do HIV (còn gọi: thận do HIV)
+- lc-benh-au-trung-da-di-chuyen | Bệnh ấu trùng da di chuyển (còn gọi: ấu trùng da di chuyển)
+- lc-chan-madura | Chân madura
+- lc-cum-a-h3-n2 | Cúm A H3N2 (còn gọi: cum a h3 n2)
+- lc-cum-a-h9 | Cúm A/H9 (còn gọi: cum a h9)
+- lc-cum-a-h1pdm | Cúm AH1PDM (còn gọi: cum a h1pdm)
+
+===== ĐỢT C50 =====
+- lc-cum-h1n1 | Cúm H1N1
+- lc-cum-h3-n8 | Cúm H3N8 (còn gọi: cum h3 n8)
+- lc-ghe-coc-do-nhiem-treponema-pertenue | Ghẻ cóc (do nhiễm Treponema pertenue) (còn gọi: ghe coc do nhiem treponema pertenue)
+- lc-giun-rong | Giun rồng
+- lc-giun-tim | Giun tim
+- lc-giun-tron | Giun tròn
+- lc-giun-dau-gai | Giun đầu gai
+- lc-herpes-hau-mon | Herpes hậu môn
+- lc-ha-cam-mem | Hạ cam mềm
+- lc-lao-cot-song | Lao cột sống
+
+===== ĐỢT C51 =====
+- lc-lao-da | Lao da
+- lc-lao-he-tiet-nieu-sinh-duc | Lao hệ tiết niệu-sinh dục
+- lc-lao-hong | Lao họng
+- lc-lao-khang-thuoc | Lao kháng thuốc
+- lc-lao-ke | Lao kê
+- lc-lao-vu | Lao vú
+- lc-lao-xuong | Lao xương
+- lc-metapneumovirus | Metapneumovirus
+- lc-nhiem-arbovirus | Nhiễm Arbovirus
+- lc-nhiem-balantidium | Nhiễm Balantidium
+
+===== ĐỢT C52 =====
+- lc-nhiem-echinococcus | Nhiễm Echinococcus
+- lc-nhiem-escherichia-coli | Nhiễm Escherichia coli
+- lc-nhiem-giun-chi | Nhiễm giun chỉ
+- lc-nhiem-giun-luon | Nhiễm giun lươn
+- lc-nhiem-khuan-listeria | Nhiễm khuẩn Listeria
+- lc-nhiem-ky-sinh-trung | Nhiễm ký sinh trùng
+- lc-nhiem-nocardia | Nhiễm Nocardia
+- lc-nhiem-nam-candida-o-nam-gioi | Nhiễm nấm candida ở nam giới
+- lc-nhiem-san-la-gan | Nhiễm sán lá gan (còn gọi: sán lá gan, bệnh sán lá gan, nhiễm sán gan)
+- lc-nhiem-toxoplasmosis-bam-sinh | Nhiễm Toxoplasmosis bẩm sinh
+
+===== ĐỢT C53 =====
+- lc-nhiem-trung-vet-thuong | Nhiễm trùng vết thương
+- lc-nhiem-trung-duong-ho-hap-duoi | Nhiễm trùng đường hô hấp dưới
+- lc-nhiem-trung-duong-ruot | Nhiễm trùng đường ruột
+- lc-nhiem-vi-khuan-salmonella | Nhiễm vi khuẩn Salmonella
+- lc-nhiem-au-trung-san-lon | Nhiễm ấu trùng sán lợn
+- lc-nam-tai | Nấm tai
+- lc-phong-te-thap | Phong tê thấp
+- lc-quai-bi-o-nu | Quai bị ở nữ
+- lc-sars-cov | Sars cov
+- lc-san-day-ca | Sán dây cá
+
+===== ĐỢT C54 =====
+- lc-san-la-ruot | Sán lá ruột
+- lc-san-lon-gao | Sán lợn gạo
+- lc-san-nao | Sán não
+- lc-sot-khong-ro-nguyen-nhan | Sốt không rõ nguyên nhân
+- lc-sot-xuat-huyet-o-tre-em | Sốt xuất huyết ở trẻ em
+- lc-sot-xuat-huyet-o-tre-so-sinh | Sốt xuất huyết ở trẻ sơ sinh
+- lc-tieu-chay-do-khang-sinh | Tiêu chảy do kháng sinh
+- lc-u-nhu-sinh-duc | U nhú sinh dục
+- lc-viem-da-day-ruot-cap-tinh | Viêm dạ dày ruột cấp tính
+- lc-viem-da-day-ruot-do-vi-rut | Viêm dạ dày ruột do virus (còn gọi: viem da day ruot do vi rut)
+
+===== ĐỢT C55 =====
+- lc-viem-giac-mac-do-acanthamoeba | Viêm giác mạc do Acanthamoeba
+- lc-viem-hong-viem-mieng-viem-tim-do-virus-coxsackie | Viêm họng, viêm miệng, viêm tim do virus Coxsackie (còn gọi: viem hong viem mieng viem tim do virus coxsackie)
+- lc-viem-mang-nao-do-lien-cau | Viêm màng não do liên cầu
+- lc-viem-mang-nao-do-phe-cau | Viêm màng não do phế cầu
+- lc-viem-mang-nao-mo-cau | Viêm màng não mô cầu
+- lc-viem-mang-nao-mo-cau-bc | Viêm màng não mô cầu BC
+- lc-viem-nao-dang-u-hat-do-amip | Viêm não dạng u hạt do amip
+- lc-viem-phoi-benh-vien | Viêm phổi bệnh viện
+- lc-bang-huyet-sau-sinh | Băng huyết sau sinh
+- lc-buou-huyet-thanh | Bướu huyết thanh
+
+===== ĐỢT C56 =====
+- lc-buou-soi-tuyen | Bướu sợi tuyến
+- lc-buou-soi-tuyen-birads | Bướu sợi tuyến Birads 4
+- lc-be-san-dich | Bế sản dịch
+- lc-chuyen-da-dinh-tre | Chuyển dạ đình trệ
+- lc-chit-hep-co-tu-cung | Chít hẹp cổ tử cung
+- lc-con-go-chuyen-da-gia | Cơn gò chuyển dạ giả
+- lc-day-ron-bam-mang | Dây rốn bám màng
+- lc-dinh-buong-tu-cung | Dính buồng tử cung
+- lc-hoi-chung-bung-qua-man | Hội chứng bụng quả mận
+- lc-hoi-chung-demons-meigs | Hội chứng Demons Meigs
+
+===== ĐỢT C57 =====
+- lc-hoi-chung-hellp | Hội chứng HELLP
+- lc-hoi-chung-hit-phan-su | Hội chứng hít phân su
+- lc-hoi-chung-swyer | Hội chứng Swyer
+- lc-hoi-chung-tien-man-kinh | Hội chứng tiền mãn kinh
+- lc-khong-co-tinh-trung | Không có tinh trùng
+- lc-khong-co-am-dao | Không có âm đạo
+- lc-loan-san-co-tu-cung | Loạn sản cổ tử cung
+- lc-lac-noi-mac-o-am-ho | Lạc nội mạc ở âm hộ
+- lc-lo-tieu-lech-thap | Lỗ tiểu lệch thấp
+- lc-man-kinh-nu | Mãn kinh nữ
+
+===== ĐỢT C58 =====
+- lc-mo-vu-day-dac | Mô vú dày đặc
+- lc-mat-can-bang-noi-tiet-to | Mất cân bằng nội tiết tố
+- lc-nang-naboth-co-tu-cung | Nang naboth cổ tử cung​ (còn gọi: nang naboth co tu cung)
+- lc-nang-vu | Nang vú
+- lc-nang-am-ho | Nang âm hộ
+- lc-nang-ong-tuyen-skene | Nang ống tuyến Skene
+- lc-nhau-bong-non | Nhau bong non
+- lc-nhau-bam-thap | Nhau bám thấp
+- lc-nhau-cai-rang-luoc | Nhau cài răng lược
+- lc-nhau-tien-dao | Nhau tiền đạo
+
+===== ĐỢT C59 =====
+- lc-nhiem-khuan-sau-sinh | Nhiễm khuẩn sau sinh
+- lc-nhiem-trung-oi | Nhiễm trùng ối
+- lc-nhiem-doc-thai-nghen | Nhiễm độc thai nghén
+- lc-nao-pha-thai | Nạo phá thai
+- lc-phi-dai-tuyen-vu | Phì đại tuyến vú
+- lc-polyp-buong-tu-cung | Polyp buồng tử cung
+- lc-polyp-long-tu-cung | Polyp lòng tử cung
+- lc-polyp-tu-cung | Polyp tử cung
+- lc-rau-bam-mep | Rau bám mép
+- lc-rong-kinh-tien-man-kinh | Rong kinh tiền mãn kinh
+
+===== ĐỢT C60 =====
+- lc-roi-loan-chuc-nang-tinh-duc | Rối loạn chức năng tình dục
+- lc-roi-loan-phong-noan | Rối loạn phóng noãn
+- lc-roi-loan-san-chau | Rối loạn sàn chậu
+- lc-sa-tinh-hoan | Sa tinh hoàn
+- lc-sa-tu-cung-khi-mang-thai | Sa tử cung khi mang thai
+- lc-suy-buong-trung | Suy buồng trứng
+- lc-suy-dinh-duong-bao-thai | Suy dinh dưỡng bào thai
+- lc-suy-thai | Suy thai
+- lc-teo-tinh-hoan | Teo tinh hoàn
+- lc-thai-luu | Thai lưu
+
+===== ĐỢT C61 =====
+- lc-tinh-hoan-lac-cho | Tinh hoàn lạc chỗ
+- lc-tinh-trung-loang | Tinh trùng loãng
+- lc-tran-dich-tinh-mac | Tràn dịch tinh mạc
+- lc-trung-roi-sinh-duc-nu | Trùng roi sinh dục nữ
+- lc-tac-mach-oi | Tắc mạch ối
+- lc-tac-voi-trung | Tắc vòi trứng
+- lc-tac-ong-dan-tinh | Tắc ống dẫn tinh
+- lc-u-bi-buong-trung | U bì buồng trứng
+- lc-u-la-c-no-i-ma-c-tu-cung | U lạc nội mạc tử cung (còn gọi: u la c no i ma c tu cung)
+- lc-viem-buong-trung | Viêm buồng trứng
+
+===== ĐỢT C62 =====
+- lc-viem-co-tu-cung | Viêm cổ tử cung
+- lc-viem-lo-tuyen-co-tu-cung | Viêm lộ tuyến cổ tử cung
+- lc-viem-noi-mac-tu-cung | Viêm nội mạc tử cung
+- lc-viem-phu-khoa | Viêm phụ khoa
+- lc-viem-tinh-hoan | Viêm tinh hoàn
+- lc-viem-tui-tinh | Viêm túi tinh
+- lc-viem-am-dao-do-trichomoniasis | Viêm âm đạo do Trichomoniasis
+- lc-vo-tui-nguc | Vỡ túi ngực
+- lc-vo-tu-cung | Vỡ tử cung
+- lc-xoan-tinh-hoan | Xoắn tinh hoàn
+
+===== ĐỢT C63 =====
+- lc-de-non | Đẻ non
+- lc-oi-vo-non | Ối vỡ non
+- lc-ong-phuc-tinh-mac | Ống phúc tinh mạc
+- lc-u-dich-voi-trung | Ứ dịch vòi trứng
+- lc-benh-madelung | Bệnh Madelung (còn gọi: Madelung)
+- lc-di-tinh-mong-tinh | Di tinh, mộng tinh (còn gọi: di tinh mong tinh)
+- lc-hoi-chung-cotard | Hội chứng Cotard
+- lc-hoi-chung-mat-tri-nho-korsakoff | Hội chứng mất trí nhớ Korsakoff
+- lc-hoi-chung-them-an | Hội chứng thèm ăn
+- lc-mnemophobia | Mnemophobia
+
+===== ĐỢT C64 =====
+- lc-pho-dam | Phô dâm
+- lc-roi-loan-nhan-cach-loai-phan-liet | Rối loạn nhân cách loại phân liệt
+- lc-roi-loan-nhan-cach-ne-tranh | Rối loạn nhân cách né tránh
+- lc-roi-loan-nhan-cach-phan-liet | Rối loạn nhân cách phân liệt
+- lc-roi-loan-nhan-cach-phu-thuoc | Rối loạn nhân cách phụ thuộc
+- lc-roi-loan-phat-trien-lan-toa | Rối loạn phát triển lan tỏa
+- lc-thoai-hoa-than-kinh | Thoái hóa thần kinh
+- lc-thi-dam | Thị dâm
+- lc-au-dam | Ấu dâm
+- lc-benh-sacom-co-van | Bệnh Sacôm cơ vân (còn gọi: Sacôm cơ vân)
+
+===== ĐỢT C65 =====
+- lc-sarcoma-mach-mau | Sarcoma mạch máu
+- lc-u-bach-huyet | U bạch huyết
+- lc-u-mang-nao | U màng não
+- lc-u-mang-ong-noi-tuy | U màng ống nội tủy
+- lc-u-nguyen-bao-than-kinh-dem | U nguyên bào thần kinh đệm
+- lc-u-nguyen-tuy-bao | U nguyên tủy bào
+- lc-u-nhay-ruot-thua | U nhầy ruột thừa
+- lc-u-phoi | U phổi
+- lc-u-rang | U răng
+- lc-u-than-kinh-noi-tiet | U thần kinh nội tiết
+
+===== ĐỢT C66 =====
+- lc-u-trong-ong-song | U trong ống sống
+- lc-u-tuyen-tung | U tuyến tùng
+- lc-u-te-bao-hac-to | U tế bào hắc tố
+- lc-u-te-bao-khong-lo | U tế bào khổng lồ
+- lc-u-te-bao-quanh-mach | U tế bào quanh mạch
+- lc-u-te-bao-than-kinh-dem-it-nhanh | U tế bào thần kinh đệm ít nhánh
+- lc-u-tuy-song | U tủy sống
+- lc-ung-thu-dai-trang-giai-doan-dau | Ung thu dai trang giai doan dau
+- lc-ung-thu-bieu-mo-te-bao-nhan | Ung thư biểu mô tế bào nhẫn
+- lc-ung-thu-bieu-mo-ong-dan-sua-tai-cho | Ung thư biểu mô ống dẫn sữa tại chỗ
+
+===== ĐỢT C67 =====
+- lc-ung-thu-buong-trung-giai-doan | Ung thư buồng trứng giai đoạn IV
+- lc-ung-thu-co-tu-cung-giai-doan-cuoi | Ung thư cổ tử cung giai đoạn cuối
+- lc-ung-thu-co-tu-cung-giai-doan | Ung thư cổ tử cung giai đoạn I (còn gọi: ung thu co tu cung giai doan)
+- lc-ung-thu-da-giai-doan-muon | Ung thư da giai đoạn muộn
+- lc-ung-thu-da-dau | Ung thư da đầu
+- lc-ung-thu-da-day-giai-doan | Ung thư dạ dày giai đoạn 3
+- lc-ung-thu-la-lach | Ung thư lá lách
+- lc-ung-thu-nhau-thai | Ung thư nhau thai
+- lc-ung-thu-phoi-khong-te-bao-nho-giai-doan | Ung thư phổi không tế bào nhỏ giai đoạn III
+- lc-ung-thu-rang | Ung thư răng
+
+===== ĐỢT C68 =====
+- lc-ung-thu-sun | Ung thư sụn
+- lc-ung-thu-tai | Ung thư tai
+- lc-ung-thu-tim | Ung thư tim
+- lc-ung-thu-truc-trang-giai-doan | Ung thư trực tràng giai đoạn 4
+- lc-ung-thu-ta-trang | Ung thư tá tràng
+- lc-ung-thu-tu-cung-giai-doan | Ung thư tử cung giai đoạn 2 (còn gọi: ung thu tu cung giai doan)
+- lc-ung-thu-vom-hong-giai-doan | Ung thư vòm họng giai đoạn III
+- lc-ung-thu-vom-hong-giai-doan-dau | Ung thư vòm họng giai đoạn đầu
+- lc-ung-thu-vu-giai-doan | Ung thư vú giai đoạn 4
+- lc-ung-thu-vu-the-tam-am | Ung thư vú thể tam âm
+
+===== ĐỢT C69 =====
+- lc-ung-thu-vu-tai-phat | Ung thư vú tái phát
+- lc-ung-thu-vu-da-o | Ung thư vú đa ổ
+- lc-ung-thu-xuong-ham | Ung thư xương hàm
+- lc-ung-thu-dai-trang-giai-doan | Ung thư đại tràng giai đoạn 1 (còn gọi: ung thu dai trang giai doan)
+- lc-da-u-mo-thua-duong-mat | Đa u mô thừa đường mật

@@ -8,43 +8,49 @@
  ],
  "about": [
   {
-   "text": "**U lạc nội mạc tử cung** — nhóm bệnh: sức khỏe sinh sản, ung thư.",
+   "text": "Lạc nội mạc tử cung là khi mô giống niêm mạc tử cung mọc ở nơi khác trong cơ thể, ảnh hưởng nhiều đến sinh hoạt; gặp ở nữ từ tuổi dậy thì đến mãn kinh.",
    "src": [
-    0
+    1
    ]
   }
  ],
  "signs": [
   {
-   "text": "Triệu chứng hay gặp: đau khi quan hệ, đau vùng chậu, xuất huyết, đau bụng, đau cổ, sốt, phù.",
+   "text": "Đau bụng kinh dữ dội đến mức không làm việc bình thường được, kinh nhiều; đau vùng chậu, đau khi hoặc sau quan hệ, đau khi đi vệ sinh; rất mệt.",
    "src": [
-    0
+    1
+   ]
+  },
+  {
+   "text": "Có thể khó có thai.",
+   "src": [
+    1
    ]
   }
  ],
  "causes": [
   {
-   "text": "Người dễ mắc hơn (theo nguồn): có kinh sớm, chưa từng mang thai, BMI thấp, tiếp xúc với nồng độ estrogen cao, mãn kinh muộn.",
+   "text": "Chưa biết nguyên nhân.",
    "src": [
-    0
+    1
    ]
   }
  ],
  "course": [],
  "care": [
   {
-   "text": "Lomi chỉ có **tóm tắt ngắn** cho bệnh này (muốn đọc bài đầy đủ thì hỏi Lomi “nguồn đâu” để lấy đường dẫn); việc chẩn đoán, điều trị cần **bác sĩ** quyết định.",
+   "text": "Chưa chữa khỏi nhưng điều trị giúp giảm đau: thuốc giảm đau, thuốc nội tiết, đôi khi phẫu thuật; khó có thai có thể được chuyển chuyên khoa hiếm muộn.",
    "src": [
-    0
+    1
    ]
   }
  ],
  "diet": null,
  "doctor": [
   {
-   "text": "Nên **đi khám** khi có các triệu chứng trên, triệu chứng kéo dài, nặng dần hoặc tái đi tái lại; **đi cấp cứu ngay** nếu khó thở, đau ngực, lơ mơ, co giật, chảy máu nhiều.",
+   "text": "Nghĩ mình bị lạc nội mạc tử cung, triệu chứng ảnh hưởng cuộc sống, công việc, hoặc điều trị không đỡ → đi khám.",
    "src": [
-    0
+    1
    ]
   }
  ],
@@ -55,7 +61,13 @@
    "publisher": "Nhà thuốc FPT Long Châu (bài được bác sĩ / dược sĩ duyệt)",
    "url": "https://nhathuoclongchau.com.vn/benh/u-la-c-no-i-ma-c-tu-cung-273.html",
    "reviewed": "2026-11-05"
+  },
+  {
+   "title": "Endometriosis",
+   "publisher": "NHS (Anh)",
+   "url": "https://www.nhs.uk/conditions/endometriosis/",
+   "reviewed": "2026-11-29"
   }
  ],
- "verifiedAt": "2026-11-05"
+ "verifiedAt": "2026-11-29"
 }

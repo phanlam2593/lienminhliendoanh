@@ -1,0 +1,466 @@
+{
+  "_note": "29/11 — Vòng LC 39 (đợt C58–C63, Claude tự làm từ cuối danh sách con-lai.txt): MedlinePlus 000900 (placenta previa), 000901 (abruption), 000517 (testicular torsion); NHS endometriosis (đã mở 26/11); dùng lại thẻ mãn kinh sớm — Claude đã mở kiểm. Thêm: MedlinePlus 000518 (hydrocele). Thêm: MedlinePlus 001286 (hypospadias).",
+  "lc-nhau-tien-dao": {
+    "addSources": [
+      {
+        "title": "Placenta previa",
+        "publisher": "MedlinePlus (NIH, Hoa Kỳ)",
+        "url": "https://medlineplus.gov/ency/article/000900.htm"
+      }
+    ],
+    "about": [
+      [
+        "Nhau tiền đạo (nhau bám thấp) là khi bánh nhau nằm thấp trong tử cung, che một phần hay toàn bộ cổ tử cung; bình thường nhau sẽ dịch lên khi tử cung lớn. Gặp khoảng 1 trên 200 thai kỳ.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "signs": [
+      [
+        "Dấu hiệu chính: ra máu âm đạo đột ngột, thường cuối quý 2 hoặc đầu quý 3; có thể kèm đau quặn; máu có thể nhiều, ngưng rồi ra lại.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "causes": [
+      [
+        "Nguy cơ cao hơn khi tử cung có hình dạng bất thường, mang thai nhiều lần, song thai, sẹo mổ tử cung cũ (mổ lấy thai, nạo hút), thụ tinh ống nghiệm, từng bị nhau tiền đạo; hút thuốc, mẹ lớn tuổi.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "care": [
+      [
+        "Chẩn đoán bằng siêu âm thai; hầu hết cần mổ lấy thai; tuỳ trường hợp: hạn chế vận động, nằm nghỉ, kiêng quan hệ, theo dõi ở bệnh viện, truyền máu, thuốc giúp phổi thai trưởng thành.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "emergency": [
+      [
+        "Đang mang thai mà ra máu âm đạo → báo bác sĩ ngay hoặc đến cấp cứu.",
+        [
+          "+0"
+        ]
+      ]
+    ]
+  },
+  "lc-nhau-bam-thap": {
+    "addSources": [
+      {
+        "title": "Placenta previa",
+        "publisher": "MedlinePlus (NIH, Hoa Kỳ)",
+        "url": "https://medlineplus.gov/ency/article/000900.htm"
+      }
+    ],
+    "about": [
+      [
+        "Nhau tiền đạo (nhau bám thấp) là khi bánh nhau nằm thấp trong tử cung, che một phần hay toàn bộ cổ tử cung; bình thường nhau sẽ dịch lên khi tử cung lớn. Gặp khoảng 1 trên 200 thai kỳ.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "signs": [
+      [
+        "Dấu hiệu chính: ra máu âm đạo đột ngột, thường cuối quý 2 hoặc đầu quý 3; có thể kèm đau quặn; máu có thể nhiều, ngưng rồi ra lại.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "causes": [
+      [
+        "Nguy cơ cao hơn khi tử cung có hình dạng bất thường, mang thai nhiều lần, song thai, sẹo mổ tử cung cũ (mổ lấy thai, nạo hút), thụ tinh ống nghiệm, từng bị nhau tiền đạo; hút thuốc, mẹ lớn tuổi.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "care": [
+      [
+        "Chẩn đoán bằng siêu âm thai; hầu hết cần mổ lấy thai; tuỳ trường hợp: hạn chế vận động, nằm nghỉ, kiêng quan hệ, theo dõi ở bệnh viện, truyền máu, thuốc giúp phổi thai trưởng thành.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "emergency": [
+      [
+        "Đang mang thai mà ra máu âm đạo → báo bác sĩ ngay hoặc đến cấp cứu.",
+        [
+          "+0"
+        ]
+      ]
+    ]
+  },
+  "lc-rau-bam-mep": {
+    "addSources": [
+      {
+        "title": "Placenta previa",
+        "publisher": "MedlinePlus (NIH, Hoa Kỳ)",
+        "url": "https://medlineplus.gov/ency/article/000900.htm"
+      }
+    ],
+    "about": [
+      [
+        "Nhau tiền đạo (nhau bám thấp) là khi bánh nhau nằm thấp trong tử cung, che một phần hay toàn bộ cổ tử cung; bình thường nhau sẽ dịch lên khi tử cung lớn. Gặp khoảng 1 trên 200 thai kỳ.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "signs": [
+      [
+        "Dấu hiệu chính: ra máu âm đạo đột ngột, thường cuối quý 2 hoặc đầu quý 3; có thể kèm đau quặn; máu có thể nhiều, ngưng rồi ra lại.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "causes": [
+      [
+        "Nguy cơ cao hơn khi tử cung có hình dạng bất thường, mang thai nhiều lần, song thai, sẹo mổ tử cung cũ (mổ lấy thai, nạo hút), thụ tinh ống nghiệm, từng bị nhau tiền đạo; hút thuốc, mẹ lớn tuổi.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "care": [
+      [
+        "Chẩn đoán bằng siêu âm thai; hầu hết cần mổ lấy thai; tuỳ trường hợp: hạn chế vận động, nằm nghỉ, kiêng quan hệ, theo dõi ở bệnh viện, truyền máu, thuốc giúp phổi thai trưởng thành.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "emergency": [
+      [
+        "Đang mang thai mà ra máu âm đạo → báo bác sĩ ngay hoặc đến cấp cứu.",
+        [
+          "+0"
+        ]
+      ]
+    ]
+  },
+  "lc-nhau-bong-non": {
+    "addSources": [
+      {
+        "title": "Placental abruption",
+        "publisher": "MedlinePlus (NIH, Hoa Kỳ)",
+        "url": "https://medlineplus.gov/ency/article/000901.htm"
+      }
+    ],
+    "about": [
+      [
+        "Nhau bong non là khi bánh nhau tách khỏi thành tử cung trước khi sinh; vì nhau nuôi bé bằng dưỡng chất và oxy nên ảnh hưởng cả mẹ và bé.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "signs": [
+      [
+        "Hay gặp nhất: ra máu âm đạo và cơn co tử cung gây đau; thai có thể suy do thiếu máu, oxy.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "causes": [
+      [
+        "Chưa rõ nguyên nhân; nguy cơ cao hơn khi huyết áp cao, tiểu đường, hút thuốc, dùng cocaine hoặc rượu, mẹ bị chấn thương, đa thai.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "care": [
+      [
+        "Điều trị tuỳ mức độ, từ nằm nghỉ đến mổ lấy thai cấp cứu.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "emergency": [
+      [
+        "Đang mang thai mà ra máu hoặc đau bụng → đến cơ sở y tế ngay.",
+        [
+          "+0"
+        ]
+      ]
+    ]
+  },
+  "lc-xoan-tinh-hoan": {
+    "addSources": [
+      {
+        "title": "Testicular torsion",
+        "publisher": "MedlinePlus (NIH, Hoa Kỳ)",
+        "url": "https://medlineplus.gov/ency/article/000517.htm"
+      }
+    ],
+    "about": [
+      [
+        "Xoắn tinh hoàn là khi thừng tinh bị xoắn, làm tắc máu nuôi tinh hoàn; hay gặp nhất ở năm đầu đời và lúc mới dậy thì, nhưng người lớn cũng có thể bị.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "signs": [
+      [
+        "Đau dữ dội đột ngột ở một bên tinh hoàn, thường không rõ lý do; sưng bìu một bên; buồn nôn, nôn; tinh hoàn có thể nằm cao hơn bình thường.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "causes": [
+      [
+        "Dễ bị hơn khi mô liên kết trong bìu có khiếm khuyết; chấn thương bìu gây sưng nhiều hoặc vận động mạnh có thể khởi phát; thường không tìm thấy nguyên nhân.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "care": [
+      [
+        "Thường phải mổ tháo xoắn và cố định tinh hoàn; mổ trong khoảng 6 giờ cho cơ hội giữ tinh hoàn cao nhất; bên còn lại thường cũng được cố định.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "emergency": [
+      [
+        "Đau tinh hoàn dữ dội đột ngột → đến phòng cấp cứu ngay (không chờ phòng khám thường).",
+        [
+          "+0"
+        ]
+      ]
+    ]
+  },
+  "lc-u-la-c-no-i-ma-c-tu-cung": {
+    "addSources": [
+      {
+        "title": "Endometriosis",
+        "publisher": "NHS (Anh)",
+        "url": "https://www.nhs.uk/conditions/endometriosis/"
+      }
+    ],
+    "about": [
+      [
+        "Lạc nội mạc tử cung là khi mô giống niêm mạc tử cung mọc ở nơi khác trong cơ thể, ảnh hưởng nhiều đến sinh hoạt; gặp ở nữ từ tuổi dậy thì đến mãn kinh.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "signs": [
+      [
+        "Đau bụng kinh dữ dội đến mức không làm việc bình thường được, kinh nhiều; đau vùng chậu, đau khi hoặc sau quan hệ, đau khi đi vệ sinh; rất mệt.",
+        [
+          "+0"
+        ]
+      ],
+      [
+        "Có thể khó có thai.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "causes": [
+      [
+        "Chưa biết nguyên nhân.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "care": [
+      [
+        "Chưa chữa khỏi nhưng điều trị giúp giảm đau: thuốc giảm đau, thuốc nội tiết, đôi khi phẫu thuật; khó có thai có thể được chuyển chuyên khoa hiếm muộn.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "doctor": [
+      [
+        "Nghĩ mình bị lạc nội mạc tử cung, triệu chứng ảnh hưởng cuộc sống, công việc, hoặc điều trị không đỡ → đi khám.",
+        [
+          "+0"
+        ]
+      ]
+    ]
+  },
+  "lc-suy-buong-trung": {
+    "addSources": [
+      {
+        "title": "Early menopause",
+        "publisher": "NHS (Anh)",
+        "url": "https://www.nhs.uk/conditions/early-menopause/"
+      }
+    ],
+    "about": [
+      [
+        "Mãn kinh sớm là khi hết kinh trước 45 tuổi; trước 40 tuổi gọi là mãn kinh rất sớm. Có thể tự nhiên hoặc do điều trị bệnh khác.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "signs": [
+      [
+        "Kinh không đều hoặc mất kinh trước 45 tuổi; bốc hoả, đổ mồ hôi đêm, khô âm đạo, khó ngủ, buồn hoặc lo âu, giảm ham muốn, giảm trí nhớ và tập trung.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "causes": [
+      [
+        "Nguy cơ cao hơn nếu gia đình có người bị, có kinh sớm, hút thuốc, thiếu cân; hoặc sau xạ trị, hoá trị, một số thuốc nội tiết, mổ cắt buồng trứng.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "course": [
+      [
+        "Mãn kinh sớm làm tăng nguy cơ loãng xương và bệnh tim mạch.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "care": [
+      [
+        "Chủ yếu bù hormone bằng thuốc tránh thai kết hợp hoặc liệu pháp hormone thay thế (HRT) theo bác sĩ; vận động đều, ăn thực phẩm giàu canxi như sữa chua.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "doctor": [
+      [
+        "Dưới 45 tuổi mà kinh thất thường, mất kinh hoặc có dấu hiệu mãn kinh → đi khám.",
+        [
+          "+0"
+        ]
+      ]
+    ]
+  },
+  "lc-tran-dich-tinh-mac": {
+    "addSources": [
+      {
+        "title": "Hydrocele",
+        "publisher": "MedlinePlus (NIH, Hoa Kỳ)",
+        "url": "https://medlineplus.gov/ency/article/000518.htm"
+      }
+    ],
+    "about": [
+      [
+        "Tràn dịch tinh mạc là túi chứa dịch trong bìu; hay gặp ở trẻ sơ sinh và đa số tự hết sau vài tháng.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "signs": [
+      [
+        "Bìu sưng không đau, sờ như bóng nước; một hoặc hai bên, hay ở bên phải.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "causes": [
+      [
+        "Ở trẻ: đường ống tinh hoàn đi xuống trước sinh không đóng lại, dịch ổ bụng dồn xuống bìu. Ở người lớn: dịch tinh hoàn tiết nhiều hoặc thoát kém, hoặc do viêm, chấn thương tinh hoàn, mào tinh; đôi khi kèm thoát vị bẹn.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "care": [
+      [
+        "Thường vô hại, chỉ điều trị khi nhiễm trùng hoặc khó chịu; kèm thoát vị bẹn thì cần mổ sớm; kéo dài vài tháng có thể mổ cắt túi dịch.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "doctor": [
+      [
+        "Bìu sưng hoặc có cục ở tinh hoàn → đi khám để loại trừ nguyên nhân khác.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "emergency": [
+      [
+        "Bìu to kèm đau tinh hoàn → đi khám ngay để tránh mất tinh hoàn.",
+        [
+          "+0"
+        ]
+      ]
+    ]
+  },
+  "lc-lo-tieu-lech-thap": {
+    "addSources": [
+      {
+        "title": "Hypospadias",
+        "publisher": "MedlinePlus (NIH, Hoa Kỳ)",
+        "url": "https://medlineplus.gov/ency/article/001286.htm"
+      }
+    ],
+    "about": [
+      [
+        "Lỗ tiểu lệch thấp là dị tật bẩm sinh: lỗ niệu đạo nằm ở mặt dưới dương vật thay vì ở đầu; đa số bé có lỗ tiểu gần đầu, ca nặng hơn ở giữa hoặc gốc dương vật.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "signs": [
+      [
+        "Dương vật cong khi cương; tia tiểu xịt sang bên hoặc xuống dưới, khó tiểu đứng; bao quy đầu trông như cái mũ trùm; một số bé kèm tinh hoàn chưa xuống bìu.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "causes": [
+      [
+        "Thường chưa rõ nguyên nhân; nguy cơ cao hơn khi gia đình có người bị, mẹ trên 35 tuổi, mẹ thừa cân, bé sinh non hoặc nhẹ cân.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "care": [
+      [
+        "Không cắt bao quy đầu cho bé vì cần dùng da bao quy đầu để sửa; thường mổ khi bé khoảng 6–12 tháng, trước 18 tháng; ca phức tạp có thể cần mổ nhiều lần; ca rất nhẹ, không cong có thể không cần mổ — bàn với bác sĩ.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "doctor": [
+      [
+        "Bé có dương vật cong khi cương, lỗ tiểu không ở đầu, hoặc bao quy đầu không trọn → đưa bé đi khám.",
+        [
+          "+0"
+        ]
+      ]
+    ]
+  }
+}
