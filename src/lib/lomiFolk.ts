@@ -166,6 +166,16 @@ const MP_ELEC: DrugSource = { title: "Electrical injury", publisher: "MedlinePlu
 const MP_DROWN: DrugSource = { title: "Non-fatal drowning", publisher: "MedlinePlus (NIH, Hoa Kỳ)", url: "https://medlineplus.gov/ency/article/000046.htm" };
 const MP_FRACTURE: DrugSource = { title: "Broken bone", publisher: "MedlinePlus (NIH, Hoa Kỳ)", url: "https://medlineplus.gov/ency/article/000001.htm" };
 const NHS_CUTS: DrugSource = { title: "Cuts and grazes", publisher: "NHS (Anh)", url: "https://www.nhs.uk/conditions/cuts-and-grazes/" };
+// 29/11 — nguồn cho mẹo đợt 7–8, Claude đọc ngày 29/11/2026
+const NHS_FALLS: DrugSource = { title: "Falls", publisher: "NHS (Anh)", url: "https://www.nhs.uk/conditions/falls/" };
+const CDC_FOODSAFE: DrugSource = { title: "Preventing food poisoning", publisher: "CDC (Hoa Kỳ)", url: "https://www.cdc.gov/food-safety/prevention/index.html" };
+const CDC_CHICKEN: DrugSource = { title: "Chicken and food poisoning", publisher: "CDC (Hoa Kỳ)", url: "https://www.cdc.gov/food-safety/foods/chicken.html" };
+const NCI_MEAT: DrugSource = { title: "Chemicals in meat cooked at high temperatures and cancer risk", publisher: "Viện Ung thư Quốc gia (NCI, Hoa Kỳ)", url: "https://www.cancer.gov/about-cancer/causes-prevention/risk/diet/cooked-meats-fact-sheet" };
+const MP_MUMPS: DrugSource = { title: "Mumps", publisher: "MedlinePlus (NIH, Hoa Kỳ)", url: "https://medlineplus.gov/ency/article/001557.htm" };
+const NHS_RINGWORM: DrugSource = { title: "Ringworm", publisher: "NHS (Anh)", url: "https://www.nhs.uk/conditions/ringworm/" };
+const NHS_BOILS: DrugSource = { title: "Boils", publisher: "NHS (Anh)", url: "https://www.nhs.uk/conditions/boils/" };
+const NHS_ECZEMA: DrugSource = { title: "Atopic eczema", publisher: "NHS (Anh)", url: "https://www.nhs.uk/conditions/atopic-eczema/" };
+const NHS_HIVES: DrugSource = { title: "Hives", publisher: "NHS (Anh)", url: "https://www.nhs.uk/conditions/hives/" };
 const LIVERTOX_BM: DrugSource = { title: "Bitter Melon — LiverTox (cập nhật 20/03/2023)", publisher: "LiverTox (NIDDK – NIH)", url: "https://www.ncbi.nlm.nih.gov/books/NBK590483/" };
 /** Lời dặn chung khi dùng thảo dược / thực phẩm chức năng. */
 export const WISELY: DrugSource = nccih("using-dietary-supplements-wisely", "Using Dietary Supplements Wisely", "01/2019");
@@ -7064,6 +7074,186 @@ export const FOLK: FolkEntry[] = [
     ],
     topics: [],
     sources: [NHS_CUTS],
+    verifiedAt: "2026-11-29",
+  },
+  // ── 29/11 (đợt 7 — người già, an toàn thực phẩm; đợt 8 — bệnh da, quai bị; Claude tự tra) ──
+  {
+    id: "te-nga-do-day-ngay",
+    name: "Người già té ngã: đỡ dậy ngay, xoa dầu, bóp?",
+    names: ["đỡ dậy", "đỡ dậy ngay", "kéo dậy", "nâng dậy", "bế dậy", "xốc dậy", "xoa dầu", "xoa bóp", "bóp chân", "đứng dậy ngay", "ngồi dậy ngay"],
+    ctx: VN(/\b(té ngã|bị té|bị ngã|ngã|té|trượt chân|ngã cầu thang|té cầu thang|té trong nhà tắm)\b/),
+    verdict: "risky",
+    tip: true,
+    belief: "Người già bị té thì vội đỡ, kéo dậy ngay, rồi xoa dầu, bóp chỗ đau.",
+    folk: [],
+    science: [
+      { text: "Người té nên **bình tĩnh, kiểm tra xem có đau, bị thương không trước khi cử động — đừng đứng dậy quá nhanh**.", src: [0] },
+      { text: "Có thể đã bị thương ở **đầu, lưng, cổ hoặc hông**, hoặc không tự đứng dậy được → gọi 115, **đừng tự nâng người đó lên**.", src: [0] },
+    ],
+    how: [
+      { text: "Tự đứng dậy: lăn nghiêng người, chống tay quỳ gối, vịn vào đồ vững chắc, đặt một bàn chân phẳng xuống sàn rồi từ từ đứng lên.", src: [0] },
+      { text: "Không dậy được: gọi điện / bấm chuông báo, la hoặc gõ vào tường, sàn; giữ ấm, cử động nhẹ, đổi tư thế khoảng mỗi 30 phút.", src: [0] },
+    ],
+    caution: [{ text: "Phòng té: vận động mỗi ngày, tập sức cơ và thăng bằng ít nhất hai lần mỗi tuần; dọn đồ vướng, dùng thảm chống trơn nhà tắm, tay vịn; dép có độ bám; khám mắt, tai; hỏi bác sĩ nếu thuốc làm chóng mặt, mất thăng bằng.", src: [0] }],
+    topics: [{ id: "te-nga", text: "đừng vội đỡ dậy — kiểm tra đau, nghi chấn thương đầu, cổ, lưng, hông thì gọi 115", src: [0], v: "risky" }],
+    sources: [NHS_FALLS],
+    verifiedAt: "2026-11-29",
+  },
+  {
+    id: "rua-thit-ga-song",
+    name: "Rửa thịt gà sống dưới vòi nước cho sạch?",
+    names: ["rửa thịt gà", "rửa gà", "rửa gà sống", "rửa thịt sống", "rửa thịt", "rửa thịt bằng nước", "rửa gà bằng muối", "chà muối gà", "rửa thịt heo", "rửa thịt bò", "xả nước thịt"],
+    verdict: "myth",
+    tip: true,
+    belief: "Thịt gà, thịt sống mua về phải rửa kỹ dưới vòi nước, chà muối cho sạch vi khuẩn.",
+    folk: [],
+    science: [{ text: "**Thịt gà sống không cần rửa** trước khi nấu; rửa dưới vòi có thể làm vi khuẩn văng ra bồn rửa, mặt bếp — có người rửa bồn xong vẫn còn vi khuẩn.", src: [0, 1] }],
+    how: [
+      { text: "Dùng thớt riêng cho thịt gà sống; nấu chín kỹ — muốn chắc thì dùng nhiệt kế thực phẩm, nhìn màu thịt không đáng tin.", src: [1, 0] },
+      { text: "Cất thức ăn thừa vào tủ lạnh hoặc tủ đông trong vòng 2 giờ (1 giờ nếu trời rất nóng).", src: [1] },
+    ],
+    caution: [{ text: "Giữ sạch tay, dụng cụ, mặt bếp; để riêng đồ sống với đồ chín.", src: [0] }],
+    topics: [{ id: "ngo-doc-thuc-pham", text: "không cần rửa gà sống (dễ làm văng vi khuẩn) — thớt riêng, nấu chín kỹ", src: [0], v: "myth" }],
+    sources: [CDC_FOODSAFE, CDC_CHICKEN],
+    verifiedAt: "2026-11-29",
+  },
+  {
+    id: "ra-dong-ngoai-bep",
+    name: "Rã đông thịt cá để ngoài bếp; đồ ăn để nguội hẳn mới cất tủ lạnh?",
+    names: ["rã đông", "rã đông ngoài", "để rã đông", "để ngoài cho mềm", "để ngoài bếp", "để nguội hẳn", "để nguội mới cất", "đợi nguội", "để qua đêm", "đồ ăn để qua đêm", "thức ăn thừa", "đồ ăn thừa", "để ngoài cả ngày"],
+    ctx: VN(/\b(thịt|cá|tôm|gà|đồ ăn|thức ăn|thức ăn thừa|đồ ăn thừa|cơm|canh|món ăn|tủ lạnh|tủ đông|đông lạnh)\b/),
+    verdict: "risky",
+    tip: true,
+    belief: "Thịt đông lạnh để ngoài bếp cho tự rã; đồ ăn nấu xong phải để nguội hẳn (có khi cả buổi, qua đêm) mới cho vào tủ lạnh.",
+    folk: [],
+    science: [
+      { text: "**Không rã đông trên mặt bếp** — vi khuẩn sinh sôi nhanh ở lớp ngoài khi ấm lên. Rã đông trong tủ lạnh, trong nước lạnh hoặc bằng lò vi sóng.", src: [0] },
+      { text: "Đồ dễ hỏng phải cho vào tủ lạnh **trong vòng 2 giờ** (1 giờ nếu trời trên khoảng 32°C); chia đồ nóng ra hộp nông cho mau nguội.", src: [0] },
+    ],
+    how: [{ text: "Hâm nóng lại đồ ăn thừa thật kỹ cho nóng đều; giữ 4 bước: sạch – để riêng sống/chín – nấu chín – làm lạnh kịp thời.", src: [0] }],
+    caution: [{ text: "Không chắc đồ ăn đã chín an toàn thì dùng nhiệt kế thực phẩm — màu sắc, độ mềm không đáng tin (trừ hải sản).", src: [0] }],
+    topics: [{ id: "ngo-doc-thuc-pham", text: "đừng rã đông ngoài bếp, đừng để đồ ăn ngoài quá 2 giờ — cất tủ lạnh sớm, chia hộp nông", src: [0], v: "risky" }],
+    sources: [CDC_FOODSAFE],
+    verifiedAt: "2026-11-29",
+  },
+  {
+    id: "do-nuong-chay",
+    name: "Ăn đồ nướng cháy khét gây ung thư?",
+    names: ["đồ nướng", "thịt nướng", "nướng cháy", "cháy khét", "cháy xém", "đồ chiên", "thịt chiên", "nướng than", "nướng lửa", "bbq", "thịt xém", "ăn cháy"],
+    ctx: VN(/\b(ung thư|gây ung thư|độc|có hại|hại|chất độc|ung thư dạ dày|ung thư đại tràng)\b/),
+    verdict: "mixed",
+    tip: true,
+    belief: "Ăn đồ nướng cháy khét, thịt chiên kỹ là chắc chắn gây ung thư.",
+    folk: [],
+    science: [
+      { text: "Thịt (bò, heo, cá, gà) nấu ở nhiệt độ cao, nướng trên lửa, chiên áp chảo — nhất là chín kỹ, cháy xém — sinh ra **chất HCA, PAH** gây đột biến trong phòng thí nghiệm.", src: [0] },
+      { text: "Nghiên cứu ở người cho kết quả không thống nhất; **chưa chứng minh chắc chắn** gây ung thư. Thịt đỏ được xếp là \"có thể gây ung thư\" ở người.", src: [0] },
+    ],
+    how: [{ text: "Bớt nguy cơ: tránh để thịt chạm trực tiếp lửa / mặt kim loại quá nóng, không nướng quá lâu; trở thịt thường xuyên; làm chín sơ bằng lò vi sóng trước; **cắt bỏ phần cháy**, không dùng nước mỡ chảy ra làm sốt.", src: [0] }],
+    caution: [{ text: "Không có giới hạn chính thức cho lượng HCA, PAH trong đồ ăn — ăn đa dạng, đừng ăn đồ nướng cháy thường xuyên.", src: [0] }],
+    topics: [],
+    sources: [NCI_MEAT],
+    verifiedAt: "2026-11-29",
+  },
+  {
+    id: "quai-bi-ve-muc",
+    name: "Quai bị: vẽ mực tàu, đắp vôi, bôi lá lên má?",
+    names: ["vẽ mực", "vẽ mực tàu", "mực tàu", "bôi mực", "đắp vôi", "bôi vôi", "đắp lá", "bôi lá", "đắp lá lốt", "chườm", "chườm nóng", "chườm lạnh", "kiêng gió", "kiêng tắm"],
+    ctx: VN(/\b(quai bị|bị quai bị|sưng mang tai|sưng má|viêm tuyến mang tai)\b/),
+    verdict: "myth",
+    belief: "Bị quai bị thì vẽ mực tàu, đắp vôi hoặc lá lên chỗ sưng; kiêng gió, kiêng tắm.",
+    unverified: ["vẽ mực tàu, đắp vôi làm quai bị mau xẹp"],
+    folk: [],
+    science: [
+      { text: "Quai bị do virus, lây qua giọt bắn từ mũi miệng và đồ vật dính nước bọt; **không có thuốc đặc trị**, đa số khỏi sau khoảng 7 ngày và được miễn dịch suốt đời. Nguồn không nhắc vẽ mực hay đắp vôi.", src: [0] },
+    ],
+    how: [{ text: "Cho dễ chịu: chườm lạnh hoặc chườm ấm vùng cổ; uống thuốc giảm đau paracetamol nếu cần; uống nhiều nước, ăn đồ mềm; súc họng nước muối ấm. **Người dưới 19 tuổi không dùng aspirin.**", src: [0] }],
+    caution: [
+      { text: "Đi khám nếu kèm đỏ mắt, lừ đừ liên tục, nôn hoặc đau bụng kéo dài, đau đầu dữ dội, đau hoặc sưng tinh hoàn; co giật thì gọi 115.", src: [0] },
+      { text: "Phòng bệnh bằng vắc xin sởi – quai bị – rubella (MMR); người lớn cũng tiêm được.", src: [0] },
+    ],
+    topics: [{ id: "quai-bi", text: "không vẽ mực, đắp vôi — chườm lạnh / ấm, uống nước, ăn mềm; sưng đau tinh hoàn thì đi khám", src: [0], v: "myth" }],
+    sources: [MP_MUMPS],
+    verifiedAt: "2026-11-29",
+  },
+  {
+    id: "hac-lao-boi-toi",
+    name: "Hắc lào, nấm da: bôi tỏi, chanh, lá muồng trâu, dầu gió?",
+    names: ["bôi tỏi", "tỏi", "bôi chanh", "chanh", "lá muồng trâu", "muồng trâu", "lá trầu", "bôi lá", "dầu gió", "bôi dầu", "bôi giấm", "giấm", "cồn", "bôi cồn", "rượu tỏi", "cạo", "gãi"],
+    ctx: VN(/\b(hắc lào|lác|lác đồng tiền|nấm da|nấm bẹn|nấm háng|vảy rồng|nấm da đầu)\b/),
+    verdict: "unclear",
+    tip: true,
+    belief: "Bị hắc lào, nấm da thì bôi tỏi, chanh, lá muồng trâu, dầu gió hoặc cồn cho \"cháy\" nấm.",
+    unverified: ["bôi tỏi, chanh, lá muồng trâu chữa hắc lào"],
+    folk: [],
+    science: [{ text: "Hắc lào là **nhiễm nấm** (không phải giun), lây khi tiếp xúc gần người hoặc thú bị bệnh, dùng chung khăn, lược, ga giường. Nguồn không nhắc tỏi, chanh hay lá cây.", src: [0] }],
+    how: [{ text: "Dược sĩ có thể khuyên thuốc kháng nấm (kem, gel, xịt hoặc viên tuỳ chỗ bị); bôi mỗi ngày có khi tới 4 tuần — **dùng đủ thời gian dù đã hết ban**.", src: [0] }],
+    caution: [
+      { text: "Không dùng chung khăn, lược, ga gối; giặt khăn, ga thường xuyên; rửa tay sau khi sờ thú nuôi, đất; tránh gãi.", src: [0] },
+      { text: "Đi khám nếu dùng thuốc không đỡ, bị nấm ở da đầu (thường cần thuốc uống), hoặc suy giảm miễn dịch, tiểu đường.", src: [0] },
+    ],
+    topics: [{ id: "nam-da", text: "nguồn không nhắc tỏi, chanh, lá cây — dùng thuốc kháng nấm đủ thời gian, không dùng chung khăn", src: [0], v: "unclear" }],
+    sources: [NHS_RINGWORM],
+    verifiedAt: "2026-11-29",
+  },
+  {
+    id: "mun-nhot-nan",
+    name: "Mụn nhọt: nặn, chích cho ra cồi, đắp lá?",
+    names: ["mụn nhọt", "cái nhọt", "nặn", "nặn nhọt", "nặn cồi", "chích", "chích nhọt", "lấy kim chích", "bóp", "đắp lá", "đắp lá bỏng", "đắp lá thuốc", "đắp nghệ", "đắp tỏi", "chườm ấm"],
+    ctx: VN(/\b(nhọt|mụn nhọt|đinh nhọt|nhọt độc|mụn mủ|mụn cóc mủ|áp xe|đầu đinh)\b/),
+    verdict: "risky",
+    tip: true,
+    belief: "Mụn nhọt thì nặn, lấy kim chích cho ra cồi, hoặc đắp lá giã cho mau vỡ.",
+    unverified: ["đắp lá giã làm nhọt mau vỡ, mau lành"],
+    folk: [],
+    science: [{ text: "**Không cạy, nặn hay chích nhọt.** Đắp khăn sạch nhúng nước ấm lên nhọt khoảng 10 phút, vài lượt mỗi ngày.", src: [0] }],
+    how: [{ text: "Nhọt chảy mủ thì rửa bằng xà phòng kháng khuẩn và dán băng tới khi lành; giặt khăn, ga ở nhiệt độ cao ít nhất mỗi tuần; không dùng chung khăn, không đi bơi, tập gym tới khi khỏi.", src: [0] }],
+    caution: [
+      { text: "Đi khám nếu nhọt kéo dài khoảng 2 tuần không đỡ, hay bị lại, hoặc nhiều nhọt mọc thành chùm.", src: [0] },
+      { text: "Đi khám sớm nếu nhọt ở mặt, da xung quanh nóng, đau, sưng; ớn lạnh, sốt; hoặc người tiểu đường, suy giảm miễn dịch.", src: [0] },
+    ],
+    topics: [{ id: "mun-nhot", text: "đừng nặn, chích nhọt — đắp khăn ấm, giữ sạch; nhọt ở mặt hoặc kèm sốt thì đi khám sớm", src: [0], v: "risky" }],
+    sources: [NHS_BOILS],
+    verifiedAt: "2026-11-29",
+  },
+  {
+    id: "cham-sua-kieng-tam",
+    name: "Chàm sữa, chàm da: kiêng tắm, tắm lá, bôi sữa mẹ?",
+    names: ["kiêng tắm", "không tắm", "tắm lá", "nước lá", "bôi sữa mẹ", "sữa mẹ", "tắm xà phòng", "xà phòng", "kiêng sữa", "kiêng trứng", "kiêng tôm", "đắp lá", "bôi lá"],
+    ctx: VN(/\b(chàm|chàm sữa|viêm da cơ địa|eczema|chàm thể tạng|lác sữa|da khô nứt)\b/),
+    verdict: "unclear",
+    tip: true,
+    belief: "Bé bị chàm sữa thì kiêng tắm, hoặc tắm nước lá, bôi sữa mẹ lên chỗ chàm.",
+    unverified: ["tắm nước lá, bôi sữa mẹ chữa chàm sữa"],
+    folk: [],
+    science: [{ text: "Chàm (viêm da cơ địa) **không lây**. Điều trị chính là **kem dưỡng ẩm bôi thường xuyên, càng nhiều lượt càng tốt** và kem steroid khi bác sĩ kê. Nguồn không nhắc kiêng tắm, tắm lá hay bôi sữa mẹ.", src: [0] }],
+    how: [{ text: "Rửa bằng sản phẩm dưỡng ẩm thay xà phòng; tránh thứ làm chàm nặng hơn như xà phòng, bột giặt, một số loại vải, thú nuôi.", src: [0] }],
+    caution: [{ text: "Đi khám sớm nếu chỗ chàm phồng rộp, đóng vảy, chảy dịch hoặc nổi mụn mủ (dấu hiệu nhiễm trùng).", src: [0] }],
+    topics: [],
+    sources: [NHS_ECZEMA],
+    verifiedAt: "2026-11-29",
+  },
+  {
+    id: "me-day-kieng-gio",
+    name: "Nổi mề đay: kiêng gió, kiêng tắm, tắm lá, chà muối?",
+    names: ["kiêng gió", "kiêng tắm", "tắm lá", "nước lá", "lá khế", "chà muối", "xoa muối", "chà rượu", "đánh gió", "cạo gió", "xoa dầu", "ủ ấm"],
+    ctx: VN(/\b(mề đay|nổi mề đay|mày đay|nổi mẩn|phát ban ngứa|nổi ban ngứa|dị ứng nổi mẩn)\b/),
+    verdict: "myth",
+    tip: true,
+    belief: "Nổi mề đay là do \"trúng gió\": phải kiêng gió, kiêng tắm, tắm nước lá, chà muối hoặc cạo gió.",
+    unverified: ["mề đay do trúng gió, phải kiêng gió, tắm lá"],
+    folk: [],
+    science: [
+      { text: "Mề đay xảy ra khi có tác nhân làm da tiết histamin: thức ăn, cây cỏ, thú, hoá chất, cao su, **lạnh, nóng, ra mồ hôi**, thuốc, côn trùng cắn, gãi / quần áo chật, nhiễm trùng. Nguồn không nhắc kiêng gió hay tắm lá.", src: [0] },
+      { text: "Mề đay thường tự đỡ trong vài ngày; dược sĩ có thể khuyên thuốc kháng histamin (có thể không hợp với trẻ nhỏ, người có bệnh mạn).", src: [0] },
+    ],
+    how: [{ text: "Tìm ra thứ làm nổi mề đay để tránh; mặc đồ rộng, tránh gãi.", src: [0] }],
+    caution: [
+      { text: "Đi khám nếu quá 2 ngày không đỡ, ban lan rộng, hay bị lại, sốt cao hoặc sưng dưới da.", src: [0] },
+      { text: "Gọi 115 nếu môi, miệng, họng, lưỡi sưng đột ngột; thở nhanh, khó thở; nghẹn họng, khó nuốt; da / môi tím tái; lơ mơ, chóng mặt; ngất; trẻ lả đi.", src: [0] },
+    ],
+    topics: [{ id: "me-day", text: "không phải do trúng gió — tránh tác nhân, mặc đồ rộng; sưng môi, lưỡi, khó thở thì gọi 115", src: [0], v: "myth" }],
+    sources: [NHS_HIVES],
     verifiedAt: "2026-11-29",
   },
 ];

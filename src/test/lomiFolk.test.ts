@@ -332,3 +332,23 @@ describe("lomiFolk — sơ cứu đợt 6 (29/11)", () => {
     expect(a.text).toMatch(/paracetamol/);
   });
 });
+
+// 29/11 (đợt 7–8) — người già, an toàn thực phẩm, bệnh da
+describe("lomiFolk — đợt 7–8 (29/11)", () => {
+  it("nhận đúng theo ngữ cảnh", () => {
+    const cases: [string, string][] = [
+      ["bà bị té ngã có nên đỡ dậy ngay không", "te-nga-do-day-ngay"],
+      ["có cần rửa thịt gà trước khi nấu không", "rua-thit-ga-song"],
+      ["rã đông thịt để ngoài bếp được không", "ra-dong-ngoai-bep"],
+      ["ăn đồ nướng cháy có bị ung thư không", "do-nuong-chay"],
+      ["quai bị vẽ mực tàu được không", "quai-bi-ve-muc"],
+      ["hắc lào bôi tỏi được không", "hac-lao-boi-toi"],
+      ["mụn nhọt có nên nặn không", "mun-nhot-nan"],
+      ["bé bị chàm sữa có nên kiêng tắm không", "cham-sua-kieng-tam"],
+      ["nổi mề đay có phải kiêng gió không", "me-day-kieng-gio"],
+    ];
+    for (const [q, id] of cases) expect(findFolk(q)?.id, q).toBe(id);
+    expect(findFolk("ăn thịt nướng có ngon không")).toBeNull();
+    expect(findFolk("tỏi có tác dụng gì")?.id).toBe("toi");
+  });
+});
