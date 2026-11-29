@@ -176,6 +176,11 @@ const NHS_RINGWORM: DrugSource = { title: "Ringworm", publisher: "NHS (Anh)", ur
 const NHS_BOILS: DrugSource = { title: "Boils", publisher: "NHS (Anh)", url: "https://www.nhs.uk/conditions/boils/" };
 const NHS_ECZEMA: DrugSource = { title: "Atopic eczema", publisher: "NHS (Anh)", url: "https://www.nhs.uk/conditions/atopic-eczema/" };
 const NHS_HIVES: DrugSource = { title: "Hives", publisher: "NHS (Anh)", url: "https://www.nhs.uk/conditions/hives/" };
+// 29/11 — nguồn cho mẹo đợt 9, Claude đọc ngày 29/11/2026
+const MAYO_SHAVE: DrugSource = { title: "Does shaving make hair grow back thicker?", publisher: "Mayo Clinic", url: "https://www.mayoclinic.org/healthy-lifestyle/adult-health/expert-answers/hair-removal/faq-20058427" };
+const MAYO_GUM: DrugSource = { title: "Is it harmful to swallow chewing gum?", publisher: "Mayo Clinic", url: "https://www.mayoclinic.org/healthy-lifestyle/nutrition-and-healthy-eating/expert-answers/chewing-gum/faq-20058446" };
+const CDC_BF_FLU: DrugSource = { title: "Breastfeeding and influenza (flu)", publisher: "CDC (Hoa Kỳ)", url: "https://www.cdc.gov/breastfeeding-special-circumstances/hcp/illnesses-conditions/flu.html" };
+const MP_SUPP: DrugSource = { title: "Dietary supplements", publisher: "MedlinePlus (NIH, Hoa Kỳ)", url: "https://medlineplus.gov/dietarysupplements.html" };
 const LIVERTOX_BM: DrugSource = { title: "Bitter Melon — LiverTox (cập nhật 20/03/2023)", publisher: "LiverTox (NIDDK – NIH)", url: "https://www.ncbi.nlm.nih.gov/books/NBK590483/" };
 /** Lời dặn chung khi dùng thảo dược / thực phẩm chức năng. */
 export const WISELY: DrugSource = nccih("using-dietary-supplements-wisely", "Using Dietary Supplements Wisely", "01/2019");
@@ -6158,7 +6163,7 @@ export const FOLK: FolkEntry[] = [
   {
     id: "chan-dat-cam",
     name: "Đi chân đất trên sàn lạnh gây cảm, đau bụng?",
-    names: ["đi chân đất", "chân đất", "đi chân trần", "chân trần", "lạnh chân", "sàn lạnh", "nền gạch lạnh", "gạch lạnh", "dẫm sàn lạnh"],
+    names: ["đi chân đất", "chân đất", "đi chân trần", "chân trần", "lạnh chân", "sàn lạnh", "nền gạch lạnh", "gạch lạnh", "dẫm sàn lạnh", "tóc ướt ra ngoài", "để tóc ướt", "tóc ướt đi ngủ", "dầm mưa bị cảm", "đi mưa bị cảm", "mắc mưa bị cảm", "ra gió bị cảm", "lạnh bị cảm"],
     verdict: "myth",
     tip: true,
     belief: "Đi chân đất trên nền gạch lạnh thì \"lạnh từ chân lên\", dễ bị cảm, đau bụng.",
@@ -7254,6 +7259,73 @@ export const FOLK: FolkEntry[] = [
     ],
     topics: [{ id: "me-day", text: "không phải do trúng gió — tránh tác nhân, mặc đồ rộng; sưng môi, lưỡi, khó thở thì gọi 115", src: [0], v: "myth" }],
     sources: [NHS_HIVES],
+    verifiedAt: "2026-11-29",
+  },
+  // ── 29/11 (đợt 9 — Claude tự tra) ──
+  {
+    id: "cao-long-moc-day",
+    name: "Cạo lông, cạo râu thì lông mọc lại dày, đen, nhanh hơn?",
+    names: ["cạo lông", "cạo râu", "cạo lông chân", "cạo lông nách", "cạo lông tay", "cạo tóc", "cạo đầu", "cạo trọc", "cạo lông mày", "cạo ria"],
+    ctx: VN(/\b(dày hơn|đen hơn|mọc nhanh|mọc dày|mọc nhiều|rậm hơn|cứng hơn|mọc lại|to sợi|thô hơn)\b/),
+    verdict: "myth",
+    tip: true,
+    belief: "Cạo lông, cạo râu, cạo trọc cho bé thì lông tóc mọc lại dày hơn, đen hơn, nhanh hơn.",
+    folk: [],
+    science: [{ text: "Cạo **không làm thay đổi độ dày, màu hay tốc độ mọc** của lông. Cạo làm đầu sợi lông bị bằng, nên lúc mọc lại sờ thấy lởm chởm, trông như đậm hơn, dày hơn.", src: [0] }],
+    caution: [{ text: "Lúc mới mọc lại, lông có thể trông rõ hơn, đậm hơn một thời gian — chỉ là cảm giác, sợi lông không đổi.", src: [0] }],
+    topics: [],
+    sources: [MAYO_SHAVE],
+    verifiedAt: "2026-11-29",
+  },
+  {
+    id: "nuot-keo-cao-su",
+    name: "Nuốt kẹo cao su thì dính ruột, nằm trong bụng 7 năm?",
+    names: ["nuốt kẹo cao su", "nuốt chewing gum", "nuốt bã kẹo", "nuốt kẹo sing gum", "nuốt singum", "lỡ nuốt kẹo cao su", "nuốt phải kẹo cao su", "kẹo cao su"],
+    ctx: VN(/\b(nuốt|lỡ nuốt|nuốt phải|nuốt vào|dính ruột|nằm trong bụng|tắc ruột)\b/),
+    verdict: "myth",
+    tip: true,
+    belief: "Lỡ nuốt kẹo cao su thì nó dính ruột, nằm trong bụng tới 7 năm.",
+    folk: [],
+    science: [{ text: "Nuốt một miếng kẹo cao su thường **không hại gì**; chuyện nằm trong bụng 7 năm là sai — kẹo đi qua đường tiêu hoá gần như nguyên vẹn rồi ra theo phân.", src: [0] }],
+    caution: [{ text: "Hiếm gặp: trẻ nuốt **rất nhiều** kẹo cao su kèm táo bón từng bị tắc ruột — đừng để trẻ hay nuốt kẹo cao su; trẻ đau bụng, nôn, không đi cầu được thì đi khám.", src: [0] }],
+    topics: [],
+    sources: [MAYO_GUM],
+    verifiedAt: "2026-11-29",
+  },
+  {
+    id: "me-sot-ngung-bu",
+    name: "Mẹ bị cúm, cảm, sốt thì phải ngưng cho con bú?",
+    names: ["ngưng cho bú", "ngừng cho bú", "ngưng cho con bú", "ngừng cho con bú", "cai sữa", "không cho bú", "cho bú được không", "có nên cho bú", "có nên cho con bú", "có được cho con bú", "cho con bú được không", "vắt bỏ sữa", "đổ sữa", "sữa bị nóng", "sữa có độc"],
+    ctx: VN(/\b(mẹ bị cúm|mẹ bị cảm|mẹ bị sốt|mẹ sốt|mẹ cảm|mẹ cúm|đang bị cúm|đang bị cảm|đang sốt|bị cúm|bị cảm|bị sốt|cảm cúm)\b/),
+    verdict: "myth",
+    tip: true,
+    belief: "Mẹ bị cúm, cảm, sốt thì sữa \"nóng\", có virus — phải ngưng cho bú, vắt bỏ sữa.",
+    folk: [],
+    science: [
+      { text: "**Kể cả khi mẹ bị cúm, sữa mẹ vẫn là nguồn dinh dưỡng được khuyên dùng cho bé**; sữa mẹ có kháng thể và chất tăng miễn dịch giúp bảo vệ bé khỏi cúm.", src: [0] },
+      { text: "Mẹ mệt quá không cho bú trực tiếp được thì vẫn nên vắt sữa cho bé.", src: [0] },
+    ],
+    how: [{ text: "Rửa tay kỹ bằng xà phòng trước khi bế bé, chạm đồ của bé, kể cả lúc cho bú; đeo khẩu trang giúp bớt lây.", src: [0] }],
+    caution: [{ text: "Cần thuốc thì hỏi bác sĩ, dược sĩ loại dùng được khi cho con bú — có thuốc kháng virus cúm dùng được khi cho bú.", src: [0] }],
+    topics: [],
+    sources: [CDC_BF_FLU],
+    verifiedAt: "2026-11-29",
+  },
+  {
+    id: "tpcn-thay-thuoc",
+    name: "Uống thực phẩm chức năng thay thuốc bác sĩ kê?",
+    names: ["thực phẩm chức năng", "tpcn", "thực phẩm bảo vệ sức khoẻ", "thực phẩm bảo vệ sức khỏe", "viên uống bổ sung", "thuốc bổ", "viên bổ", "hàng xách tay", "thuốc xách tay"],
+    ctx: VN(/\b(thay thuốc|thay cho thuốc|bỏ thuốc|ngưng thuốc|ngừng thuốc|thay thế thuốc|chữa khỏi|chữa dứt|chữa tận gốc|khỏi hẳn|không cần uống thuốc)\b/),
+    verdict: "risky",
+    belief: "Uống thực phẩm chức năng, thuốc bổ \"thiên nhiên\" là chữa khỏi bệnh, bỏ được thuốc bác sĩ kê.",
+    folk: [],
+    science: [
+      { text: "Thực phẩm bổ sung **không phải qua các bước kiểm nghiệm như thuốc**; \"tự nhiên\" không có nghĩa là an toàn hơn hay tốt hơn; thuốc và thực phẩm bổ sung có thể tương tác với nhau.", src: [0] },
+    ],
+    how: [{ text: "Báo bác sĩ mọi thực phẩm chức năng mình đang dùng; sắp phẫu thuật thì hỏi bác sĩ trước về những thứ đang uống.", src: [0] }],
+    caution: [{ text: "Thông tin về thực phẩm bổ sung không thay được tư vấn, chăm sóc của bác sĩ — muốn đổi, bỏ thuốc thì hỏi bác sĩ đang điều trị.", src: [0] }],
+    topics: [],
+    sources: [MP_SUPP],
     verifiedAt: "2026-11-29",
   },
 ];

@@ -352,3 +352,18 @@ describe("lomiFolk — đợt 7–8 (29/11)", () => {
     expect(findFolk("tỏi có tác dụng gì")?.id).toBe("toi");
   });
 });
+
+// 29/11 (đợt 9)
+describe("lomiFolk — đợt 9 (29/11)", () => {
+  it("nhận đúng theo ngữ cảnh", () => {
+    const cases: [string, string][] = [
+      ["cạo lông chân có mọc dày hơn không", "cao-long-moc-day"],
+      ["lỡ nuốt kẹo cao su có sao không", "nuot-keo-cao-su"],
+      ["mẹ bị cúm có nên cho con bú không", "me-sot-ngung-bu"],
+      ["uống thực phẩm chức năng thay thuốc được không", "tpcn-thay-thuoc"],
+      ["để tóc ướt đi ngủ có bị cảm không", "chan-dat-cam"],
+    ];
+    for (const [q, id] of cases) expect(findFolk(q)?.id, q).toBe(id);
+    expect(findFolk("collagen có tác dụng gì")?.id).toBe("collagen");
+  });
+});
