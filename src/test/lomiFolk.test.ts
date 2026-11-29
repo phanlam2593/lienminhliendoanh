@@ -220,3 +220,41 @@ describe("lomiFolk — mẹo dân gian M6–M10 (29/11)", () => {
     expect(folkReply("cho bé đeo vòng dâu tằm có tốt không", null, null)!.text).toMatch(/hóc/);
   });
 });
+
+// 29/11 (đợt 3) — mẹo M11–M15
+describe("lomiFolk — mẹo dân gian M11–M15 (29/11)", () => {
+  it("nhận đúng mẹo theo ngữ cảnh", () => {
+    const cases: [string, string][] = [
+      ["đánh răng bằng than hoạt tính cho trắng răng được không", "trang-rang-than-chanh"],
+      ["hôi miệng nhai lá ổi được không", "hoi-mieng-la-oi"],
+      ["hôi nách bôi phèn chua được không", "hoi-nach-phen-chua"],
+      ["xỉa răng bằng tăm có hại không", "xia-rang-tam"],
+      ["bầu bôi dầu dừa có hết rạn da không", "ran-da-dau-dua"],
+      ["nước ăn chân ngâm nước muối được không", "nam-chan-ngam-muoi"],
+      ["chai chân lấy dao gọt được không", "chai-chan-da-bot"],
+      ["đọc sách thiếu sáng có bị cận thị không", "can-thi-doc-sach"],
+      ["nước vào tai nhảy lò cò được không", "nuoc-vao-tai-ngoay"],
+      ["hút mũi cho bé bằng miệng được không", "hut-mui-tre-bang-mieng"],
+      ["cho bé nằm sấp ngủ có tốt không", "be-nam-sap-ngu"],
+      ["đầy bụng khó tiêu uống nước gừng được không", "kho-tieu-trung-thuc"],
+      ["say xe ngậm kẹo gừng được không", "say-xe-keo-gung"],
+      ["ăn no đi tắm có bị đột quỵ không", "an-no-tam-ngu"],
+      ["uống nước lạnh sau ăn có béo bụng không", "nuoc-lanh-sau-an"],
+      ["đau đầu bấm huyệt có đỡ không", "dau-dau-bam-huyet"],
+      ["sau sinh uống rượu nghệ được không", "sau-sinh-ruou-nghe"],
+      ["ngủ quạt thổi thẳng có bị méo miệng không", "quat-meo-mieng"],
+      ["bẻ cổ kêu rắc có hại không", "be-co-ve-lung"],
+    ];
+    for (const [q, id] of cases) expect(findFolk(q)?.id, q).toBe(id);
+  });
+  it("không bắt nhầm", () => {
+    expect(findFolk("bà bầu nằm nghiêng bên trái có tốt cho con không")?.id).not.toBe("be-nam-sap-ngu");
+    expect(findFolk("nghệ có tác dụng gì")?.id).toBe("nghe");
+    expect(findFolk("gừng có tác dụng gì")?.id).toBe("gung");
+  });
+  it("bé nằm sấp: nguy hiểm, dặn nằm ngửa", () => {
+    const a = folkReply("cho bé nằm sấp ngủ có tốt không", null, null)!;
+    expect(a.verdict).toBe("danger");
+    expect(a.text).toMatch(/nằm ngửa/);
+  });
+});
