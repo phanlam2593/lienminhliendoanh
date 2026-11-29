@@ -8,17 +8,17 @@
  ],
  "about": [
   {
-   "text": "**Bệnh khớp do thần kinh** — nhóm bệnh: cơ - xương - khớp.",
+   "text": "Bệnh khớp do thần kinh (khớp Charcot) là khi khớp bị hư dần vì tổn thương thần kinh, thường do biến chứng tiểu đường; chủ yếu ở bàn chân.",
    "src": [
-    0
+    1
    ]
   }
  ],
  "signs": [
   {
-   "text": "Triệu chứng hay gặp: xuất huyết, đau cổ, sưng, loét, nám, sốt, phù, ho.",
+   "text": "Tê, châm chích hoặc mất cảm giác; khớp nóng, đỏ, sưng, có thể lỏng lẻo hoặc biến dạng; thường không đau nhiều dù trông nặng.",
    "src": [
-    0
+    1
    ]
   }
  ],
@@ -36,27 +36,28 @@
    ]
   }
  ],
- "course": [],
+ "course": [
+  {
+   "text": "Phát hiện sớm có thể làm chậm bệnh tiến triển.",
+   "src": [
+    1
+   ]
+  }
+ ],
  "care": [
   {
-   "text": "Sinh hoạt / phòng ngừa: thực phẩm cần tăng cường bổ sung, kiểm soát lượng đường trong máu, duy trì cân nặng ở mức hợp lý.",
+   "text": "Hạn chế đi đứng, chịu lực lên khớp bị bệnh và dùng dụng cụ chỉnh hình nâng đỡ theo hướng dẫn bác sĩ.",
    "src": [
-    0
-   ]
-  },
-  {
-   "text": "Lomi chỉ có **tóm tắt ngắn** cho bệnh này (muốn đọc bài đầy đủ thì hỏi Lomi “nguồn đâu” để lấy đường dẫn); việc chẩn đoán, điều trị cần **bác sĩ** quyết định.",
-   "src": [
-    0
+    1
    ]
   }
  ],
  "diet": null,
  "doctor": [
   {
-   "text": "Nên **đi khám** khi có các triệu chứng trên, triệu chứng kéo dài, nặng dần hoặc tái đi tái lại; **đi cấp cứu ngay** nếu khó thở, đau ngực, lơ mơ, co giật, chảy máu nhiều.",
+   "text": "Người tiểu đường thấy bàn chân hoặc khớp nóng, đỏ, sưng, kể cả khi không đau → đi khám sớm.",
    "src": [
-    0
+    1
    ]
   }
  ],
@@ -67,7 +68,13 @@
    "publisher": "Nhà thuốc FPT Long Châu (bài được bác sĩ / dược sĩ duyệt)",
    "url": "https://nhathuoclongchau.com.vn/benh/benh-khop-do-than-kinh-41.html",
    "reviewed": "2026-11-05"
+  },
+  {
+   "title": "Diabetes complications: Charcot joint",
+   "publisher": "Mayo Clinic (Hoa Kỳ)",
+   "url": "https://www.mayoclinic.org/diseases-conditions/diabetes/in-depth/diabetes/art-20049314?pg=2",
+   "reviewed": "2026-11-29"
   }
  ],
- "verifiedAt": "2026-11-05"
+ "verifiedAt": "2026-11-29"
 }

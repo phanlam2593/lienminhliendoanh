@@ -8,49 +8,50 @@
  ],
  "about": [
   {
-   "text": "**Bệnh thận tắc nghẽn** — nhóm bệnh: thận - tiết niệu, bụng.",
+   "text": "Bệnh thận tắc nghẽn là khi dòng nước tiểu bị tắc, nước tiểu ứ ngược lên và có thể làm tổn thương một hoặc cả hai thận.",
    "src": [
-    0
+    1
    ]
   }
  ],
  "signs": [
   {
-   "text": "Triệu chứng hay gặp: đau bụng dưới, tiểu nhiều, khó tiêu, đau họng, buồn nôn, ớn lạnh, khối u, nôn, sốt, ho.",
+   "text": "Đau hông lưng từ nhẹ đến dữ dội, một hoặc hai bên; sốt; buồn nôn, nôn; tia tiểu yếu, tiểu nhỏ giọt, tiểu máu, tiểu đêm nhiều.",
    "src": [
-    0
+    1
    ]
   }
  ],
  "causes": [
   {
-   "text": "Nguyên nhân / yếu tố liên quan: trẻ em, thanh niên, người lớn tuổi, ung thư bàng quang, ung thư tuyến tiền liệt, sỏi bàng quang, sỏi thận, ung thư ruột kết.",
+   "text": "Sỏi thận, sỏi bàng quang; phì đại tuyến tiền liệt; một số ung thư; bệnh thần kinh ảnh hưởng bàng quang.",
    "src": [
-    0
-   ]
-  },
-  {
-   "text": "Người dễ mắc hơn (theo nguồn): sỏi thận.",
-   "src": [
-    0
+    1
    ]
   }
  ],
- "course": [],
+ "course": [
+  {
+   "text": "Tắc đột ngột mà phát hiện, xử lý ngay thì ít hại thận; tắc lâu dễ để lại tổn thương lâu dài, có thể suy thận; nếu hai thận đều suy có thể cần lọc máu hoặc ghép thận.",
+   "src": [
+    1
+   ]
+  }
+ ],
  "care": [
   {
-   "text": "Lomi chỉ có **tóm tắt ngắn** cho bệnh này (muốn đọc bài đầy đủ thì hỏi Lomi “nguồn đâu” để lấy đường dẫn); việc chẩn đoán, điều trị cần **bác sĩ** quyết định.",
+   "text": "Bác sĩ dẫn lưu nước tiểu tạm thời (ống thông, stent) rồi xử lý nguyên nhân, đôi khi bằng phẫu thuật.",
    "src": [
-    0
+    1
    ]
   }
  ],
  "diet": null,
  "doctor": [
   {
-   "text": "Nên **đi khám** khi có các triệu chứng trên, triệu chứng kéo dài, nặng dần hoặc tái đi tái lại; **đi cấp cứu ngay** nếu khó thở, đau ngực, lơ mơ, co giật, chảy máu nhiều.",
+   "text": "Có bất kỳ triệu chứng nào ở trên → đi khám.",
    "src": [
-    0
+    1
    ]
   }
  ],
@@ -61,7 +62,13 @@
    "publisher": "Nhà thuốc FPT Long Châu (bài được bác sĩ / dược sĩ duyệt)",
    "url": "https://nhathuoclongchau.com.vn/benh/benh-than-tac-nghen.html",
    "reviewed": "2026-11-05"
+  },
+  {
+   "title": "Obstructive uropathy",
+   "publisher": "MedlinePlus (NIH, Hoa Kỳ)",
+   "url": "https://medlineplus.gov/ency/article/000507.htm",
+   "reviewed": "2026-11-29"
   }
  ],
- "verifiedAt": "2026-11-05"
+ "verifiedAt": "2026-11-29"
 }

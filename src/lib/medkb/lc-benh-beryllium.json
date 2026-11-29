@@ -8,42 +8,56 @@
  ],
  "about": [
   {
-   "text": "**Bệnh Beryllium** — nhóm bệnh: hô hấp, ngực.",
+   "text": "Bệnh beryllium là tình trạng phổi viêm mạn tính do hít phải bụi hoặc khói chứa kim loại beryllium; chỉ người có phản ứng miễn dịch với beryllium mới mắc bệnh.",
    "src": [
-    0
+    1
    ]
   }
  ],
  "signs": [
   {
-   "text": "Triệu chứng hay gặp: đổ mồ hôi đêm, đổ mồ hôi, sụt cân, ho khan, mệt mỏi, khó thở, nám, sốt, phù, ho.",
+   "text": "Khó thở, hụt hơi; ho; mệt; đau ngực.",
    "src": [
-    0
-   ]
-  }
- ],
- "causes": [],
- "course": [],
- "care": [
-  {
-   "text": "Sinh hoạt / phòng ngừa: ngừng tiếp xúc với berili, theo dõi và tái khám định kỳ, tiêm ngừa, ngưng hút thuốc lá.",
-   "src": [
-    0
+    1
    ]
   },
   {
-   "text": "Lomi chỉ có **tóm tắt ngắn** cho bệnh này (muốn đọc bài đầy đủ thì hỏi Lomi “nguồn đâu” để lấy đường dẫn); việc chẩn đoán, điều trị cần **bác sĩ** quyết định.",
+   "text": "Có thể chán ăn, đau khớp, đổ mồ hôi đêm; nhiều người chưa có triệu chứng khi được phát hiện.",
    "src": [
-    0
+    1
+   ]
+  }
+ ],
+ "causes": [
+  {
+   "text": "Tiếp xúc beryllium và cơ thể sinh phản ứng miễn dịch với nó; gen có thể góp phần. Chủ yếu gặp ở người làm nghề phải tiếp xúc beryllium.",
+   "src": [
+    1
+   ]
+  }
+ ],
+ "course": [
+  {
+   "text": "Triệu chứng thường tăng dần, có thể xuất hiện hàng chục năm sau lần tiếp xúc cuối. Thể mạn tính chưa chữa khỏi; điều trị nhằm giảm triệu chứng và làm chậm bệnh, có thể cần thở oxy.",
+   "src": [
+    1
+   ]
+  }
+ ],
+ "care": [
+  {
+   "text": "Tránh tiếp xúc beryllium là cách phòng hiệu quả nhất: nơi làm việc thông gió tốt, dùng khẩu trang, mặt nạ bảo hộ; người đã nhạy cảm với beryllium nên khám định kỳ.",
+   "src": [
+    1
    ]
   }
  ],
  "diet": null,
  "doctor": [
   {
-   "text": "Nên **đi khám** khi có các triệu chứng trên, triệu chứng kéo dài, nặng dần hoặc tái đi tái lại; **đi cấp cứu ngay** nếu khó thở, đau ngực, lơ mơ, co giật, chảy máu nhiều.",
+   "text": "Có triệu chứng như ho, khó thở, nhất là khi từng làm việc với beryllium → đi khám.",
    "src": [
-    0
+    1
    ]
   }
  ],
@@ -54,7 +68,13 @@
    "publisher": "Nhà thuốc FPT Long Châu (bài được bác sĩ / dược sĩ duyệt)",
    "url": "https://nhathuoclongchau.com.vn/benh/benh-beryllium.html",
    "reviewed": "2026-11-05"
+  },
+  {
+   "title": "Beryllium Disease (Berylliosis)",
+   "publisher": "Cleveland Clinic (Hoa Kỳ)",
+   "url": "https://my.clevelandclinic.org/health/diseases/13807-beryllium-disease",
+   "reviewed": "2026-11-29"
   }
  ],
- "verifiedAt": "2026-11-05"
+ "verifiedAt": "2026-11-29"
 }

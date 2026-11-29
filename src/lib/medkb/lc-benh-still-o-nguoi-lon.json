@@ -8,55 +8,56 @@
  ],
  "about": [
   {
-   "text": "**Bệnh Still ở người lớn** — nhóm bệnh: cơ - xương - khớp, tứ chi.",
+   "text": "Bệnh Still ở người lớn là bệnh hiếm gây sốt cao, phát ban và đau khớp; nữ gặp nhiều hơn nam.",
    "src": [
-    0
+    1
    ]
   }
  ],
  "signs": [
   {
-   "text": "Triệu chứng hay gặp: sưng hạch, đau ngực, đau khớp, trầm cảm, mất ngủ, sốt cao, mệt mỏi, đau đầu, khó thở, ngứa.",
+   "text": "Hầu hết có sốt, đau khớp, đau họng, phát ban; sốt thường vọt lên mỗi ngày một lần, hay vào chiều tối, ban hồng cá hồi hiện rồi lặn theo cơn sốt.",
    "src": [
-    0
+    1
+   ]
+  },
+  {
+   "text": "Khớp sưng, cứng buổi sáng; có thể đau bụng, sụt cân, nổi hạch.",
+   "src": [
+    1
    ]
   }
  ],
  "causes": [
   {
-   "text": "Nguyên nhân / yếu tố liên quan: nhiễm trùng, di truyền, môi trường, suy giảm miễn dịch.",
+   "text": "Chưa rõ nguyên nhân, chưa tìm thấy yếu tố nguy cơ.",
    "src": [
-    0
-   ]
-  },
-  {
-   "text": "Người dễ mắc hơn (theo nguồn): có di truyền liên quan đến bệnh, nhiễm trùng.",
-   "src": [
-    0
+    1
    ]
   }
  ],
- "course": [],
+ "course": [
+  {
+   "text": "Triệu chứng thường tái lại vài lần trong vài năm; khoảng 1/3 người bị kéo dài. Biến chứng nặng hiếm: hội chứng hoạt hóa đại thực bào (có thể đe dọa tính mạng), bệnh gan, tràn dịch màng tim, màng phổi, lách to.",
+   "src": [
+    1
+   ]
+  }
+ ],
  "care": [
   {
-   "text": "Sinh hoạt / phòng ngừa: nghỉ ngơi đủ, tập thể dục nhẹ nhàng, uống đủ nước, khoảng 1, kiểm tra di truyền.",
+   "text": "Điều trị nhằm kiểm soát viêm khớp bằng thuốc kháng viêm theo chỉ định; ca nặng hoặc kéo dài cần thuốc mạnh hơn do bác sĩ chuyên khoa quyết định.",
    "src": [
-    0
-   ]
-  },
-  {
-   "text": "Lomi chỉ có **tóm tắt ngắn** cho bệnh này (muốn đọc bài đầy đủ thì hỏi Lomi “nguồn đâu” để lấy đường dẫn); việc chẩn đoán, điều trị cần **bác sĩ** quyết định.",
-   "src": [
-    0
+    1
    ]
   }
  ],
  "diet": null,
  "doctor": [
   {
-   "text": "Nên **đi khám** khi có các triệu chứng trên, triệu chứng kéo dài, nặng dần hoặc tái đi tái lại; **đi cấp cứu ngay** nếu khó thở, đau ngực, lơ mơ, co giật, chảy máu nhiều.",
+   "text": "Sốt cao tái đi tái lại kèm phát ban, đau khớp → đi khám để tìm nguyên nhân.",
    "src": [
-    0
+    1
    ]
   }
  ],
@@ -67,7 +68,13 @@
    "publisher": "Nhà thuốc FPT Long Châu (bài được bác sĩ / dược sĩ duyệt)",
    "url": "https://nhathuoclongchau.com.vn/benh/benh-still-o-nguoi-lon.html",
    "reviewed": "2026-11-05"
+  },
+  {
+   "title": "Adult Still disease",
+   "publisher": "MedlinePlus (NIH, Hoa Kỳ)",
+   "url": "https://medlineplus.gov/ency/article/000450.htm",
+   "reviewed": "2026-11-29"
   }
  ],
- "verifiedAt": "2026-11-05"
+ "verifiedAt": "2026-11-29"
 }

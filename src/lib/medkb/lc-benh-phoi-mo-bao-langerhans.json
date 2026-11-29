@@ -8,43 +8,50 @@
  ],
  "about": [
   {
-   "text": "**Bệnh phổi mô bào Langerhans** — nhóm bệnh: hô hấp, ngực.",
+   "text": "Bệnh mô bào Langerhans là khi tế bào miễn dịch Langerhans tích tụ quá mức, thường tạo thành u hạt; hay gặp nhất ở xương, ngoài ra ở da, tuyến yên, tuyến giáp, phổi, gan, tủy tạo máu.",
    "src": [
-    0
+    1
    ]
   }
  ],
  "signs": [
   {
-   "text": "Triệu chứng hay gặp: tiểu nhiều, đổ mồ hôi, sụt cân, ho khan, mệt mỏi, khó thở, khối u, nám, sốt, ho.",
+   "text": "Khi ở phổi: mô phổi cứng lại, khó thở, dễ nhiễm trùng.",
    "src": [
-    0
+    1
    ]
   }
  ],
  "causes": [
   {
-   "text": "Người dễ mắc hơn (theo nguồn): hút thuốc lá.",
+   "text": "Ở người lớn, đa số đang hoặc từng hút thuốc; khoảng 2/3 ca người lớn chỉ bệnh ở phổi. Khoảng một nửa số ca có biến đổi gen BRAF xảy ra trong đời, không di truyền.",
    "src": [
-    0
+    1
    ]
   }
  ],
- "course": [],
+ "course": [
+  {
+   "text": "Thường cải thiện và có thể hết khi điều trị phù hợp, nhưng một số tổn thương cơ quan có thể vĩnh viễn.",
+   "src": [
+    1
+   ]
+  }
+ ],
  "care": [
   {
-   "text": "Lomi chỉ có **tóm tắt ngắn** cho bệnh này (muốn đọc bài đầy đủ thì hỏi Lomi “nguồn đâu” để lấy đường dẫn); việc chẩn đoán, điều trị cần **bác sĩ** quyết định.",
+   "text": "Bỏ thuốc lá, tránh khói thuốc; tái khám theo lịch chuyên khoa.",
    "src": [
-    0
+    1
    ]
   }
  ],
  "diet": null,
  "doctor": [
   {
-   "text": "Nên **đi khám** khi có các triệu chứng trên, triệu chứng kéo dài, nặng dần hoặc tái đi tái lại; **đi cấp cứu ngay** nếu khó thở, đau ngực, lơ mơ, co giật, chảy máu nhiều.",
+   "text": "Ho kéo dài, khó thở, nhất là người hút thuốc → đi khám.",
    "src": [
-    0
+    1
    ]
   }
  ],
@@ -55,7 +62,13 @@
    "publisher": "Nhà thuốc FPT Long Châu (bài được bác sĩ / dược sĩ duyệt)",
    "url": "https://nhathuoclongchau.com.vn/benh/benh-phoi-mo-bao-langerhans.html",
    "reviewed": "2026-11-05"
+  },
+  {
+   "title": "Langerhans cell histiocytosis",
+   "publisher": "MedlinePlus (NIH, Hoa Kỳ)",
+   "url": "https://medlineplus.gov/genetics/condition/langerhans-cell-histiocytosis/",
+   "reviewed": "2026-11-29"
   }
  ],
- "verifiedAt": "2026-11-05"
+ "verifiedAt": "2026-11-29"
 }

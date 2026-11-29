@@ -8,29 +8,36 @@
  ],
  "about": [
   {
-   "text": "**Bệnh nang tủy thận** — nhóm bệnh: thận - tiết niệu, bụng.",
+   "text": "Bệnh nang tủy thận (nephronophthisis) là bệnh thận di truyền gây viêm và xơ hóa, làm thận suy giảm; nang chứa dịch thường ở vùng giữa vỏ và tủy thận.",
    "src": [
-    0
+    1
    ]
   }
  ],
  "signs": [
   {
-   "text": "Triệu chứng hay gặp: phân có máu, tiểu nhiều, nôn ra máu, chuột rút, thiếu máu, chảy máu, buồn nôn, co giật, sụt cân, bầm tím.",
+   "text": "Tiểu nhiều, khát nhiều, yếu, mệt; có thể thiếu máu.",
    "src": [
-    0
+    1
    ]
   }
  ],
  "causes": [
   {
-   "text": "Nguyên nhân / yếu tố liên quan: tăng acid uric máu.",
+   "text": "Do biến đổi một trong nhiều gen (hay gặp nhất là NPHP1); di truyền lặn: con bị khi nhận gen bệnh từ cả cha và mẹ, cha mẹ thường không triệu chứng.",
    "src": [
-    0
+    1
    ]
   }
  ],
- "course": [],
+ "course": [
+  {
+   "text": "Cuối cùng dẫn tới suy thận giai đoạn cuối; tuỳ thể mà khởi phát khoảng 1 tuổi, 13 tuổi hoặc 19 tuổi.",
+   "src": [
+    1
+   ]
+  }
+ ],
  "care": [
   {
    "text": "Lomi chỉ có **tóm tắt ngắn** cho bệnh này (muốn đọc bài đầy đủ thì hỏi Lomi “nguồn đâu” để lấy đường dẫn); việc chẩn đoán, điều trị cần **bác sĩ** quyết định.",
@@ -42,9 +49,9 @@
  "diet": null,
  "doctor": [
   {
-   "text": "Nên **đi khám** khi có các triệu chứng trên, triệu chứng kéo dài, nặng dần hoặc tái đi tái lại; **đi cấp cứu ngay** nếu khó thở, đau ngực, lơ mơ, co giật, chảy máu nhiều.",
+   "text": "Trẻ tiểu nhiều, khát nhiều, mệt kéo dài → đi khám, xét nghiệm chức năng thận.",
    "src": [
-    0
+    1
    ]
   }
  ],
@@ -55,7 +62,13 @@
    "publisher": "Nhà thuốc FPT Long Châu (bài được bác sĩ / dược sĩ duyệt)",
    "url": "https://nhathuoclongchau.com.vn/benh/benh-nang-tuy-than.html",
    "reviewed": "2026-11-05"
+  },
+  {
+   "title": "Nephronophthisis",
+   "publisher": "MedlinePlus (NIH, Hoa Kỳ)",
+   "url": "https://medlineplus.gov/genetics/condition/nephronophthisis/",
+   "reviewed": "2026-11-29"
   }
  ],
- "verifiedAt": "2026-11-05"
+ "verifiedAt": "2026-11-29"
 }

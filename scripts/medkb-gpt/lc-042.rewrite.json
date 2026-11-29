@@ -1,0 +1,1275 @@
+{
+  "_note": "29/11 — Vòng LC 40: kết quả ChatGPT đợt C1–C3 do Kir gửi, Claude mở từng trang nguồn và chỉ giữ ý có trên trang. File 2, 3 không có link → Claude tự tìm trang MedlinePlus. Chưa làm (trang không mở được / không đủ nguồn): Marchiafava-Bignami, Köhler (NCBI chặn captcha), tích protein phế nang, tắc tĩnh mạch võng mạc, tăng trương lực cơ thần kinh (ChatGPT không xác định được bệnh). Màng đáy mỏng: nguồn kidney.org không thuộc danh sách tin cậy → chưa làm.",
+  "lc-buou-mach-mau": {
+    "addSources": [
+      {
+        "title": "Hemangioma",
+        "publisher": "MedlinePlus (NIH, Hoa Kỳ)",
+        "url": "https://medlineplus.gov/ency/article/001459.htm"
+      }
+    ],
+    "about": [
+      [
+        "U (bướu) mạch máu là chỗ mạch máu tụ lại bất thường ở da hoặc cơ quan bên trong; khoảng 1/3 có từ lúc sinh, số còn lại xuất hiện trong vài tháng đầu đời.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "signs": [
+      [
+        "Ở nông: khối gồ màu đỏ đến đỏ tím trên da.",
+        [
+          "+0"
+        ]
+      ],
+      [
+        "Ở sâu: khối gồ to màu xanh tím, thấy mạch máu, hay ở đầu, cổ, tay chân.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "course": [
+      [
+        "U nhỏ, nông thường tự lặn: khoảng một nửa hết trước 5 tuổi, gần như tất cả hết trước 7 tuổi.",
+        [
+          "+0"
+        ]
+      ],
+      [
+        "Biến chứng có thể gặp: chảy máu (nhất là khi va chạm), loét, nhiễm trùng, khó thở, khó bú/ăn, ảnh hưởng thị lực.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "care": [
+      [
+        "U nhỏ, không biến chứng thường không cần điều trị; u lớn hoặc có biến chứng có thể được điều trị bằng laser hoặc thuốc theo chỉ định bác sĩ.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "doctor": [
+      [
+        "Mọi vết bớt nên được bác sĩ xem khi khám định kỳ.",
+        [
+          "+0"
+        ]
+      ],
+      [
+        "U chảy máu hoặc bị loét → đi khám sớm; u ở mí mắt che tầm nhìn, hoặc cản trở ăn uống, hít thở cần điều trị sớm.",
+        [
+          "+0"
+        ]
+      ]
+    ]
+  },
+  "lc-benh-beryllium": {
+    "addSources": [
+      {
+        "title": "Beryllium Disease (Berylliosis)",
+        "publisher": "Cleveland Clinic (Hoa Kỳ)",
+        "url": "https://my.clevelandclinic.org/health/diseases/13807-beryllium-disease"
+      }
+    ],
+    "about": [
+      [
+        "Bệnh beryllium là tình trạng phổi viêm mạn tính do hít phải bụi hoặc khói chứa kim loại beryllium; chỉ người có phản ứng miễn dịch với beryllium mới mắc bệnh.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "signs": [
+      [
+        "Khó thở, hụt hơi; ho; mệt; đau ngực.",
+        [
+          "+0"
+        ]
+      ],
+      [
+        "Có thể chán ăn, đau khớp, đổ mồ hôi đêm; nhiều người chưa có triệu chứng khi được phát hiện.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "causes": [
+      [
+        "Tiếp xúc beryllium và cơ thể sinh phản ứng miễn dịch với nó; gen có thể góp phần. Chủ yếu gặp ở người làm nghề phải tiếp xúc beryllium.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "course": [
+      [
+        "Triệu chứng thường tăng dần, có thể xuất hiện hàng chục năm sau lần tiếp xúc cuối. Thể mạn tính chưa chữa khỏi; điều trị nhằm giảm triệu chứng và làm chậm bệnh, có thể cần thở oxy.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "care": [
+      [
+        "Tránh tiếp xúc beryllium là cách phòng hiệu quả nhất: nơi làm việc thông gió tốt, dùng khẩu trang, mặt nạ bảo hộ; người đã nhạy cảm với beryllium nên khám định kỳ.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "doctor": [
+      [
+        "Có triệu chứng như ho, khó thở, nhất là khi từng làm việc với beryllium → đi khám.",
+        [
+          "+0"
+        ]
+      ]
+    ]
+  },
+  "lc-benh-cau-than-mang": {
+    "addSources": [
+      {
+        "title": "Membranous nephropathy",
+        "publisher": "MedlinePlus (NIH, Hoa Kỳ)",
+        "url": "https://medlineplus.gov/ency/article/000472.htm"
+      }
+    ],
+    "about": [
+      [
+        "Bệnh cầu thận màng là khi một lớp màng của bộ lọc thận dày lên, lọc không bình thường nên nhiều protein lọt ra nước tiểu; gặp ở mọi tuổi, hay hơn sau 40 tuổi.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "signs": [
+      [
+        "Thường xuất hiện từ từ: phù ở bất kỳ vùng nào, nước tiểu nhiều bọt, mệt, ăn kém, tiểu đêm, tăng cân.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "causes": [
+      [
+        "Chưa rõ vì sao màng dày lên; nguy cơ liên quan: một số ung thư (nhất là phổi, đại tràng), tiếp xúc độc chất như vàng, thủy ngân, một số nhiễm trùng, một số thuốc, bệnh tự miễn như lupus, viêm khớp dạng thấp.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "course": [
+      [
+        "Tiên lượng tuỳ lượng protein mất; triệu chứng có thể lúc có lúc không, một số ca tự khỏi; nhiều người bị tổn thương thận, một số tiến tới suy thận giai đoạn cuối.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "care": [
+      [
+        "Điều trị nhằm giảm triệu chứng và làm chậm bệnh; kiểm soát huyết áp là quan trọng nhất; bác sĩ có thể dùng thuốc huyết áp, thuốc ức chế miễn dịch, thuốc lợi tiểu tuỳ trường hợp.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "doctor": [
+      [
+        "Có triệu chứng, triệu chứng nặng lên hoặc không hết, có triệu chứng mới, hoặc tiểu ít đi → đi khám.",
+        [
+          "+0"
+        ]
+      ]
+    ]
+  },
+  "lc-benh-freiberg": {
+    "addSources": [
+      {
+        "title": "Freiberg's condition",
+        "publisher": "NHS Royal Berkshire (Anh)",
+        "url": "https://www.royalberkshire.nhs.uk/media/h20pukxs/freibergs-condition_apr25.pdf"
+      }
+    ],
+    "about": [
+      [
+        "Bệnh Freiberg là tổn thương đầu xương bàn chân, hay gặp nhất ở xương bàn thứ hai: một vùng xương nhỏ mất máu nuôi, chết đi và vỡ vụn, mặt khớp dẹt lại.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "signs": [
+      [
+        "Đau phía trước bàn chân, nhất là khi vận động; có thể sưng, ấn đau.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "causes": [
+      [
+        "Chưa rõ nguyên nhân; giả thuyết là máu nuôi vùng xương đó bị gián đoạn.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "course": [
+      [
+        "Đa số tự cải thiện không cần điều trị: máu nuôi trở lại, xương lành và tạo lại trong khoảng hai năm; ca phức tạp có thể bị viêm khớp sớm ở khớp đó. Chỉ khoảng 1 trên 10 người cần mổ.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "care": [
+      [
+        "Tránh hoạt động làm đau; dùng miếng lót giày để giảm áp lực; mang giày êm, có đệm, rộng mũi; tránh giày cao gót.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "doctor": [
+      [
+        "Đau, sưng phía trước bàn chân kéo dài → đi khám để chụp X-quang.",
+        [
+          "+0"
+        ]
+      ]
+    ]
+  },
+  "lc-benh-khop-do-than-kinh": {
+    "addSources": [
+      {
+        "title": "Diabetes complications: Charcot joint",
+        "publisher": "Mayo Clinic (Hoa Kỳ)",
+        "url": "https://www.mayoclinic.org/diseases-conditions/diabetes/in-depth/diabetes/art-20049314?pg=2"
+      }
+    ],
+    "about": [
+      [
+        "Bệnh khớp do thần kinh (khớp Charcot) là khi khớp bị hư dần vì tổn thương thần kinh, thường do biến chứng tiểu đường; chủ yếu ở bàn chân.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "signs": [
+      [
+        "Tê, châm chích hoặc mất cảm giác; khớp nóng, đỏ, sưng, có thể lỏng lẻo hoặc biến dạng; thường không đau nhiều dù trông nặng.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "course": [
+      [
+        "Phát hiện sớm có thể làm chậm bệnh tiến triển.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "care": [
+      [
+        "Hạn chế đi đứng, chịu lực lên khớp bị bệnh và dùng dụng cụ chỉnh hình nâng đỡ theo hướng dẫn bác sĩ.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "doctor": [
+      [
+        "Người tiểu đường thấy bàn chân hoặc khớp nóng, đỏ, sưng, kể cả khi không đau → đi khám sớm.",
+        [
+          "+0"
+        ]
+      ]
+    ]
+  },
+  "lc-benh-kienbock": {
+    "addSources": [
+      {
+        "title": "Kienbock's disease",
+        "publisher": "NHS Gloucestershire (Anh)",
+        "url": "https://www.gloshospitals.nhs.uk/our-services/services-we-offer/trauma-orthopaedics/hand-clinic/wrist-conditions/kienbocks-disease/"
+      }
+    ],
+    "about": [
+      [
+        "Bệnh Kienbock là khi xương nguyệt ở cổ tay mất máu nuôi, tế bào xương chết và xương bắt đầu hư; hay gặp ở nam 20–40 tuổi, hiếm ở trẻ em.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "signs": [
+      [
+        "Triệu chứng chính là đau cổ tay vùng xương nguyệt, thường âm ỉ liên tục, tăng khi dùng tay, đỡ khi nghỉ.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "causes": [
+      [
+        "Một số đặc điểm cấu trúc cổ tay (xương quay dài hơn xương trụ, mặt khớp dốc hơn, máu nuôi chỉ từ một phía) có thể làm xương nguyệt dễ thiếu máu.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "course": [
+      [
+        "Nhiều người ổn định khá lâu; đôi khi máu nuôi tự hồi phục, ít tổn hại; ở một số người xương xẹp xuống và thoái hóa khớp.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "care": [
+      [
+        "Hay dùng nhất là nẹp cổ tay, giảm đau khi cần và chụp lại sau vài tháng; giai đoạn muộn có thể phải mổ.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "doctor": [
+      [
+        "Đau cổ tay kéo dài, tăng khi dùng tay → đi khám chỉnh hình.",
+        [
+          "+0"
+        ]
+      ]
+    ]
+  },
+  "lc-benh-mat-ngu-o-nguoi-gia": {
+    "addSources": [
+      {
+        "title": "Aging changes in sleep",
+        "publisher": "MedlinePlus (NIH, Hoa Kỳ)",
+        "url": "https://medlineplus.gov/ency/article/004018.htm"
+      }
+    ],
+    "about": [
+      [
+        "Khi lớn tuổi, giấc ngủ nông hơn, khó vào giấc hơn, hay thức giấc giữa đêm và dậy sớm; tổng thời gian ngủ gần như không đổi hoặc giảm nhẹ.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "causes": [
+      [
+        "Hay gặp: ngủ sâu ít đi, tiểu đêm, lo âu, đau do bệnh mạn tính, trầm cảm, thuốc đang dùng (người lớn tuổi phản ứng với thuốc khác người trẻ), cà phê, rượu.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "care": [
+      [
+        "Đi ngủ và thức dậy giờ cố định; bỏ ngủ ngày; tập thể dục đều nhưng không sát giờ ngủ; tránh cà phê vài giờ trước khi ngủ, tránh thuốc lá.",
+        [
+          "+0"
+        ]
+      ],
+      [
+        "Hạn chế TV, điện thoại, trò chơi và để chúng ngoài phòng ngủ; nằm 20 phút không ngủ được thì dậy làm việc nhẹ nhàng, buồn ngủ mới vào lại giường.",
+        [
+          "+0"
+        ]
+      ],
+      [
+        "Rượu giúp buồn ngủ lúc đầu nhưng dễ làm thức giấc nửa đêm.",
+        [
+          "+0"
+        ]
+      ],
+      [
+        "Hỏi bác sĩ trước khi dùng bất kỳ thuốc ngủ nào; dùng lâu có thể gây lú lẫn, té ngã ở người lớn tuổi.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "doctor": [
+      [
+        "Mất ngủ kéo dài (để kiểm tra trầm cảm hoặc bệnh khác); ngáy, có lúc ngưng thở khi ngủ; muốn biết thuốc đang dùng có ảnh hưởng giấc ngủ không → đi khám.",
+        [
+          "+0"
+        ]
+      ]
+    ]
+  },
+  "lc-benh-nang-tuy-than": {
+    "addSources": [
+      {
+        "title": "Nephronophthisis",
+        "publisher": "MedlinePlus (NIH, Hoa Kỳ)",
+        "url": "https://medlineplus.gov/genetics/condition/nephronophthisis/"
+      }
+    ],
+    "about": [
+      [
+        "Bệnh nang tủy thận (nephronophthisis) là bệnh thận di truyền gây viêm và xơ hóa, làm thận suy giảm; nang chứa dịch thường ở vùng giữa vỏ và tủy thận.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "signs": [
+      [
+        "Tiểu nhiều, khát nhiều, yếu, mệt; có thể thiếu máu.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "causes": [
+      [
+        "Do biến đổi một trong nhiều gen (hay gặp nhất là NPHP1); di truyền lặn: con bị khi nhận gen bệnh từ cả cha và mẹ, cha mẹ thường không triệu chứng.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "course": [
+      [
+        "Cuối cùng dẫn tới suy thận giai đoạn cuối; tuỳ thể mà khởi phát khoảng 1 tuổi, 13 tuổi hoặc 19 tuổi.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "doctor": [
+      [
+        "Trẻ tiểu nhiều, khát nhiều, mệt kéo dài → đi khám, xét nghiệm chức năng thận.",
+        [
+          "+0"
+        ]
+      ]
+    ]
+  },
+  "lc-benh-nen-xuong": {
+    "addSources": [
+      {
+        "title": "Melorheostosis",
+        "publisher": "MedlinePlus (NIH, Hoa Kỳ)",
+        "url": "https://medlineplus.gov/genetics/condition/melorheostosis/"
+      }
+    ],
+    "about": [
+      [
+        "Bệnh nến xương (melorheostosis) là bệnh xương hiếm: xương mới mọc thêm trên bề mặt xương cũ; trên X-quang trông như sáp nến chảy.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "signs": [
+      [
+        "Đau mạn tính, khớp co rút biến dạng, giảm tầm vận động; chi bị bệnh có thể to dày, da phía trên đỏ, dày, bóng.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "causes": [
+      [
+        "Khoảng một nửa số ca do biến đổi gen MAP2K1 xảy ra trong đời ở một số tế bào xương; số còn lại thường chưa rõ. Không di truyền từ cha mẹ, không truyền cho con.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "course": [
+      [
+        "Thường bắt đầu ở tuổi thơ hoặc tuổi thiếu niên; là tổn thương lành tính, không phải ung thư, không lan sang xương khác.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "doctor": [
+      [
+        "Đau xương kéo dài, khớp co rút hoặc chi to dày bất thường → đi khám.",
+        [
+          "+0"
+        ]
+      ]
+    ]
+  },
+  "lc-benh-pellagra": {
+    "addSources": [
+      {
+        "title": "Pellagra",
+        "publisher": "MedlinePlus (NIH, Hoa Kỳ)",
+        "url": "https://medlineplus.gov/ency/article/000342.htm"
+      }
+    ],
+    "about": [
+      [
+        "Pellagra là bệnh do thiếu niacin (một vitamin nhóm B) hoặc tryptophan (một axit amin).",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "signs": [
+      [
+        "Lú lẫn hoặc hoang tưởng, tiêu chảy, yếu, chán ăn, đau bụng, viêm niêm mạc; da có vết tróc vảy, nhất là chỗ phơi nắng.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "causes": [
+      [
+        "Ăn thiếu hoặc cơ thể không hấp thu được các chất này; nguy cơ cao hơn khi có bệnh tiêu hóa, sau mổ giảm cân, chán ăn, uống nhiều rượu, dùng một số thuốc; hay gặp nơi thiếu ăn hoặc ăn chủ yếu ngô chưa qua xử lý.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "course": [
+      [
+        "Bổ sung niacin thường hồi phục tốt; không điều trị có thể tổn thương thần kinh, nhất là não, và tử vong; vết loét da có thể nhiễm trùng.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "care": [
+      [
+        "Bổ sung niacin đúng theo chỉ dẫn bác sĩ, chăm sóc vết loét da, điều trị bệnh nền. Phòng bệnh: ăn uống cân bằng, chữa các bệnh dễ gây thiếu chất.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "doctor": [
+      [
+        "Có bất kỳ dấu hiệu nào ở trên → đi khám ngay từ đầu.",
+        [
+          "+0"
+        ]
+      ]
+    ]
+  },
+  "lc-benh-phoi-ke": {
+    "addSources": [
+      {
+        "title": "Interstitial lung disease",
+        "publisher": "MedlinePlus (NIH, Hoa Kỳ)",
+        "url": "https://medlineplus.gov/ency/article/000128.htm"
+      }
+    ],
+    "about": [
+      [
+        "Bệnh phổi kẽ là nhóm bệnh làm mô phổi viêm rồi tổn thương; mô quanh túi khí cứng lại hoặc thành sẹo nên phổi không nở hết, ít oxy vào máu.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "signs": [
+      [
+        "Khó thở, lúc đầu khi gắng sức, dần cả khi sinh hoạt, nói, ăn; ho khan; lâu dần sụt cân, mệt, đau cơ khớp; giai đoạn muộn: ngón tay dùi trống, môi da tím.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "causes": [
+      [
+        "Không rõ nguyên nhân (hay gặp nhất là xơ phổi vô căn); bệnh tự miễn (lupus, viêm khớp dạng thấp, xơ cứng bì, sarcoidosis); hít bụi, nấm mốc; một số thuốc; xạ trị ngực; bụi nghề nghiệp (amiăng, than, bông, silic); nhiễm trùng.",
+        [
+          "+0"
+        ]
+      ],
+      [
+        "Hút thuốc làm tăng nguy cơ và bệnh nặng hơn.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "course": [
+      [
+        "Tiên lượng tuỳ nguyên nhân và mức độ lúc chẩn đoán; một số người bị suy tim hoặc tăng áp phổi.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "care": [
+      [
+        "Bỏ thuốc lá (nhờ bác sĩ hỗ trợ); dùng oxy tại nhà an toàn nếu được kê; phục hồi chức năng hô hấp; có thể tham gia nhóm hỗ trợ.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "doctor": [
+      [
+        "Thở khó hơn, nhanh hơn hoặc nông hơn; không hít sâu được, phải cúi người ra trước mới ngồi thoải mái; nhức đầu nhiều hơn; buồn ngủ, lú lẫn; sốt; ho đờm sẫm; đầu ngón tay, móng tím → liên hệ bác sĩ.",
+        [
+          "+0"
+        ]
+      ]
+    ]
+  },
+  "lc-benh-phoi-mo-bao-langerhans": {
+    "addSources": [
+      {
+        "title": "Langerhans cell histiocytosis",
+        "publisher": "MedlinePlus (NIH, Hoa Kỳ)",
+        "url": "https://medlineplus.gov/genetics/condition/langerhans-cell-histiocytosis/"
+      }
+    ],
+    "about": [
+      [
+        "Bệnh mô bào Langerhans là khi tế bào miễn dịch Langerhans tích tụ quá mức, thường tạo thành u hạt; hay gặp nhất ở xương, ngoài ra ở da, tuyến yên, tuyến giáp, phổi, gan, tủy tạo máu.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "signs": [
+      [
+        "Khi ở phổi: mô phổi cứng lại, khó thở, dễ nhiễm trùng.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "causes": [
+      [
+        "Ở người lớn, đa số đang hoặc từng hút thuốc; khoảng 2/3 ca người lớn chỉ bệnh ở phổi. Khoảng một nửa số ca có biến đổi gen BRAF xảy ra trong đời, không di truyền.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "course": [
+      [
+        "Thường cải thiện và có thể hết khi điều trị phù hợp, nhưng một số tổn thương cơ quan có thể vĩnh viễn.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "care": [
+      [
+        "Bỏ thuốc lá, tránh khói thuốc; tái khám theo lịch chuyên khoa.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "doctor": [
+      [
+        "Ho kéo dài, khó thở, nhất là người hút thuốc → đi khám.",
+        [
+          "+0"
+        ]
+      ]
+    ]
+  },
+  "lc-benh-scheuermann": {
+    "addSources": [
+      {
+        "title": "Kyphosis",
+        "publisher": "MedlinePlus (NIH, Hoa Kỳ)",
+        "url": "https://medlineplus.gov/ency/article/001240.htm"
+      }
+    ],
+    "about": [
+      [
+        "Bệnh Scheuermann là một dạng gù lưng ở tuổi thiếu niên, do nhiều đốt sống liền nhau bị vát hình nêm; bệnh ngừng tiến triển khi hết tuổi lớn.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "signs": [
+      [
+        "Hay gặp nhất là đau lưng giữa hoặc lưng dưới; lưng tròn gù; cột sống ấn đau, cứng; ca nặng có thể khó thở.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "causes": [
+      [
+        "Chưa rõ nguyên nhân.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "care": [
+      [
+        "Điều trị bằng áo nẹp và vật lý trị liệu theo chỉ định; đôi khi phải mổ khi đường cong lớn và đau.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "doctor": [
+      [
+        "Trẻ lưng gù rõ, đau lưng kéo dài, hoặc yếu, tê bì tay chân → đi khám.",
+        [
+          "+0"
+        ]
+      ]
+    ]
+  },
+  "lc-benh-still-o-nguoi-lon": {
+    "addSources": [
+      {
+        "title": "Adult Still disease",
+        "publisher": "MedlinePlus (NIH, Hoa Kỳ)",
+        "url": "https://medlineplus.gov/ency/article/000450.htm"
+      }
+    ],
+    "about": [
+      [
+        "Bệnh Still ở người lớn là bệnh hiếm gây sốt cao, phát ban và đau khớp; nữ gặp nhiều hơn nam.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "signs": [
+      [
+        "Hầu hết có sốt, đau khớp, đau họng, phát ban; sốt thường vọt lên mỗi ngày một lần, hay vào chiều tối, ban hồng cá hồi hiện rồi lặn theo cơn sốt.",
+        [
+          "+0"
+        ]
+      ],
+      [
+        "Khớp sưng, cứng buổi sáng; có thể đau bụng, sụt cân, nổi hạch.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "causes": [
+      [
+        "Chưa rõ nguyên nhân, chưa tìm thấy yếu tố nguy cơ.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "course": [
+      [
+        "Triệu chứng thường tái lại vài lần trong vài năm; khoảng 1/3 người bị kéo dài. Biến chứng nặng hiếm: hội chứng hoạt hóa đại thực bào (có thể đe dọa tính mạng), bệnh gan, tràn dịch màng tim, màng phổi, lách to.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "care": [
+      [
+        "Điều trị nhằm kiểm soát viêm khớp bằng thuốc kháng viêm theo chỉ định; ca nặng hoặc kéo dài cần thuốc mạnh hơn do bác sĩ chuyên khoa quyết định.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "doctor": [
+      [
+        "Sốt cao tái đi tái lại kèm phát ban, đau khớp → đi khám để tìm nguyên nhân.",
+        [
+          "+0"
+        ]
+      ]
+    ]
+  },
+  "lc-benh-tay-sachs": {
+    "addSources": [
+      {
+        "title": "Tay-Sachs disease",
+        "publisher": "MedlinePlus (NIH, Hoa Kỳ)",
+        "url": "https://medlineplus.gov/genetics/condition/tay-sachs-disease/"
+      }
+    ],
+    "about": [
+      [
+        "Tay-Sachs là bệnh di truyền hiếm, làm chết tế bào thần kinh ở não và tủy sống; thể hay gặp nhất là thể nhũ nhi.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "signs": [
+      [
+        "Bé phát triển bình thường đến khoảng 3–6 tháng, rồi chậm lại, yếu cơ, mất dần kỹ năng đã có (lật, ngồi, bò); giật mình quá mức với tiếng động.",
+        [
+          "+0"
+        ]
+      ],
+      [
+        "Về sau: giật cơ, co giật, khó nuốt, mất thị lực, thính lực, chậm phát triển trí tuệ; khám mắt thấy đốm đỏ anh đào.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "causes": [
+      [
+        "Biến đổi gen HEXA làm thiếu men phân giải một chất béo (GM2 ganglioside), chất này tích tụ gây độc tế bào thần kinh. Di truyền lặn: con bị khi nhận gen bệnh từ cả cha và mẹ, cha mẹ mang gen thường không có biểu hiện.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "course": [
+      [
+        "Trẻ thể nhũ nhi thường chỉ sống đến đầu tuổi thơ; thể thiếu niên và thể khởi phát muộn hiếm hơn, thường nhẹ hơn (yếu cơ, mất phối hợp, nói khó, triệu chứng tâm thần).",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "doctor": [
+      [
+        "Bé chậm phát triển hoặc mất kỹ năng đã có → đưa đi khám; gia đình có người bệnh nên được tư vấn di truyền trước khi có con.",
+        [
+          "+0"
+        ]
+      ]
+    ]
+  },
+  "lc-benh-than-kinh-quay": {
+    "addSources": [
+      {
+        "title": "Radial nerve dysfunction",
+        "publisher": "MedlinePlus (NIH, Hoa Kỳ)",
+        "url": "https://medlineplus.gov/ency/article/000790.htm"
+      }
+    ],
+    "about": [
+      [
+        "Bệnh thần kinh quay là tổn thương dây thần kinh quay — dây chạy từ nách xuống mặt sau cánh tay đến bàn tay, giúp cử động cánh tay, cổ tay, bàn tay.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "signs": [
+      [
+        "Tê hoặc cảm giác lạ ở mu tay phía ngón cái; yếu hoặc vụng các ngón; khó duỗi khuỷu tay; khó ngửa cổ tay lên.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "causes": [
+      [
+        "Gãy xương cánh tay, chấn thương; tiểu đường; ngộ độc chì; chống nạng sai gây đè vùng nách; cổ tay bị bó chặt lâu; đè tay lâu khi ngủ hoặc hôn mê; đôi khi không rõ nguyên nhân.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "course": [
+      [
+        "Tìm và xử lý được nguyên nhân thì nhiều khả năng hồi phục hoàn toàn; một số người còn mất một phần hoặc toàn bộ vận động, cảm giác. Có người tự đỡ không cần điều trị.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "care": [
+      [
+        "Nẹp cổ tay hoặc khuỷu theo hướng dẫn; tránh va chạm, tì khuỷu tay; vật lý trị liệu giữ sức cơ; điều chỉnh công việc nếu cần. Mổ khi triệu chứng nặng lên hoặc cơ teo.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "doctor": [
+      [
+        "Sau chấn thương tay mà tê, châm chích, đau hoặc yếu dọc mặt sau cánh tay xuống ngón cái và hai ngón kế → đi khám.",
+        [
+          "+0"
+        ]
+      ]
+    ]
+  },
+  "lc-benh-than-tac-nghen": {
+    "addSources": [
+      {
+        "title": "Obstructive uropathy",
+        "publisher": "MedlinePlus (NIH, Hoa Kỳ)",
+        "url": "https://medlineplus.gov/ency/article/000507.htm"
+      }
+    ],
+    "about": [
+      [
+        "Bệnh thận tắc nghẽn là khi dòng nước tiểu bị tắc, nước tiểu ứ ngược lên và có thể làm tổn thương một hoặc cả hai thận.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "signs": [
+      [
+        "Đau hông lưng từ nhẹ đến dữ dội, một hoặc hai bên; sốt; buồn nôn, nôn; tia tiểu yếu, tiểu nhỏ giọt, tiểu máu, tiểu đêm nhiều.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "causes": [
+      [
+        "Sỏi thận, sỏi bàng quang; phì đại tuyến tiền liệt; một số ung thư; bệnh thần kinh ảnh hưởng bàng quang.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "course": [
+      [
+        "Tắc đột ngột mà phát hiện, xử lý ngay thì ít hại thận; tắc lâu dễ để lại tổn thương lâu dài, có thể suy thận; nếu hai thận đều suy có thể cần lọc máu hoặc ghép thận.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "care": [
+      [
+        "Bác sĩ dẫn lưu nước tiểu tạm thời (ống thông, stent) rồi xử lý nguyên nhân, đôi khi bằng phẫu thuật.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "doctor": [
+      [
+        "Có bất kỳ triệu chứng nào ở trên → đi khám.",
+        [
+          "+0"
+        ]
+      ]
+    ]
+  },
+  "lc-benh-than-dai-thao-duong": {
+    "addSources": [
+      {
+        "title": "Diabetes - kidney disease",
+        "publisher": "MedlinePlus (NIH, Hoa Kỳ)",
+        "url": "https://medlineplus.gov/ency/article/000494.htm"
+      }
+    ],
+    "about": [
+      [
+        "Bệnh thận do đái tháo đường là tổn thương thận hình thành dần theo năm tháng ở người tiểu đường: đơn vị lọc dày lên, thành sẹo và rò protein (trước tiên là albumin) ra nước tiểu.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "signs": [
+      [
+        "Giai đoạn đầu thường không triệu chứng; tổn thương có thể bắt đầu 5–10 năm trước khi có triệu chứng.",
+        [
+          "+0"
+        ]
+      ],
+      [
+        "Giai đoạn muộn: mệt, buồn nôn, chán ăn, phù chân, khó thở, ngứa da, nhức đầu, nhịp tim không đều, hay nhiễm trùng.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "causes": [
+      [
+        "Nguy cơ cao hơn khi đường huyết không kiểm soát, béo phì, tăng huyết áp, tiểu đường type 1 khởi phát trước 20 tuổi, gia đình có người tiểu đường và bệnh thận, hút thuốc.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "course": [
+      [
+        "Tổn thương sớm có thể làm chậm lại nhờ điều trị; khi protein niệu nhiều, bệnh thường nặng dần và có thể phải lọc máu hoặc ghép thận.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "care": [
+      [
+        "Kiểm soát huyết áp tốt — một trong những cách làm chậm tổn thương thận tốt nhất; kiểm soát đường huyết bằng ăn uống lành mạnh, tập luyện, thuốc theo chỉ định và theo dõi đều.",
+        [
+          "+0"
+        ]
+      ],
+      [
+        "Không dùng thuốc kháng viêm giảm đau (như ibuprofen) thường xuyên — hỏi bác sĩ thuốc giảm đau an toàn hơn; báo mình bị tiểu đường trước khi chụp có thuốc cản quang; chữa sớm nhiễm trùng tiểu; không hút thuốc.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "doctor": [
+      [
+        "Người tiểu đường chưa từng xét nghiệm nước tiểu tìm protein → hỏi bác sĩ; nên xét nghiệm chức năng thận hằng năm.",
+        [
+          "+0"
+        ]
+      ]
+    ]
+  },
+  "lc-benh-to-cac-vien-cuc": {
+    "addSources": [
+      {
+        "title": "Acromegaly",
+        "publisher": "MedlinePlus (NIH, Hoa Kỳ)",
+        "url": "https://medlineplus.gov/ency/article/000321.htm"
+      }
+    ],
+    "about": [
+      [
+        "Bệnh to các viễn cực là khi cơ thể có quá nhiều hormone tăng trưởng, thường do khối u lành ở tuyến yên; ở trẻ em thì gây bệnh khổng lồ.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "signs": [
+      [
+        "Bàn tay, bàn chân to ra (phải đổi cỡ giày); hàm, lưỡi to, răng thưa; đau khớp, cứng khớp; đổ nhiều mồ hôi, da dầu, dày da.",
+        [
+          "+0"
+        ]
+      ],
+      [
+        "Nhức đầu, mệt, ngưng thở khi ngủ, tê tay (hội chứng ống cổ tay), giảm thị lực vùng ngoài; tim to có thể gây ngất, khó thở.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "causes": [
+      [
+        "Khối u (thường lành tính) của tuyến yên tiết quá nhiều hormone tăng trưởng; hiếm khi u có tính di truyền.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "course": [
+      [
+        "Không điều trị, triệu chứng nặng dần và có thể sinh tăng huyết áp, tiểu đường, bệnh tim. Phẫu thuật tuyến yên thành công ở đa số người.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "care": [
+      [
+        "Thường mổ lấy u; nếu không lấy hết được thì dùng thuốc hoặc xạ trị; cần tái khám định kỳ, thường mỗi năm.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "doctor": [
+      [
+        "Có các dấu hiệu trên hoặc điều trị mà không đỡ → đi khám.",
+        [
+          "+0"
+        ]
+      ]
+    ]
+  },
+  "lc-benh-vong-mac-tre-sinh-non": {
+    "addSources": [
+      {
+        "title": "Retinopathy of prematurity",
+        "publisher": "MedlinePlus (NIH, Hoa Kỳ)",
+        "url": "https://medlineplus.gov/ency/article/001618.htm"
+      }
+    ],
+    "about": [
+      [
+        "Bệnh võng mạc trẻ sinh non là khi mạch máu võng mạc phát triển bất thường ở trẻ sinh quá sớm; mạch dễ vỡ, rỉ máu, sẹo có thể kéo bong võng mạc.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "signs": [
+      [
+        "Mắt thường không thấy được thay đổi mạch máu, phải bác sĩ mắt khám; bệnh nặng có thể có cử động mắt bất thường, lác, cận nặng, đồng tử trắng.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "causes": [
+      [
+        "Trẻ sinh trước 30 tuần hoặc nặng dưới khoảng 1,4 kg có nguy cơ cao; trẻ càng nhỏ, càng nhiều bệnh càng dễ bị.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "course": [
+      [
+        "Chia 5 giai đoạn, nặng nhất là bong võng mạc hoàn toàn; khoảng 1 trên 10 trẻ có thay đổi sớm sẽ tiến triển nặng hơn. Phát hiện và điều trị sớm (laser) giúp trẻ có cơ hội nhìn bình thường.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "doctor": [
+      [
+        "Trẻ sinh non cần được khám mắt sàng lọc, thường lần đầu khoảng 4–9 tuần sau sinh; thấy đồng tử trắng hoặc mắt cử động bất thường → đưa trẻ đi khám mắt ngay.",
+        [
+          "+0"
+        ]
+      ]
+    ]
+  },
+  "lc-benh-wilson": {
+    "addSources": [
+      {
+        "title": "Wilson disease",
+        "publisher": "MedlinePlus (NIH, Hoa Kỳ)",
+        "url": "https://medlineplus.gov/ency/article/000785.htm"
+      }
+    ],
+    "about": [
+      [
+        "Bệnh Wilson là bệnh di truyền làm đồng tích tụ quá nhiều trong mô, gây hại gan và hệ thần kinh.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "signs": [
+      [
+        "Gan: vàng da, vàng mắt, bụng báng, nôn ra máu.",
+        [
+          "+0"
+        ]
+      ],
+      [
+        "Thần kinh: run, đi khó, cứng người, cử động chậm hoặc giật, nói khó, thay đổi tính cách, lú lẫn; khám mắt có thể thấy vòng nâu quanh mống mắt (vòng Kayser-Fleischer).",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "causes": [
+      [
+        "Do gen ATP7B; nếu cả cha và mẹ mang gen bệnh, mỗi lần mang thai con có 25% khả năng mắc.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "course": [
+      [
+        "Triệu chứng thường xuất hiện trước 40 tuổi, hay nhất ở tuổi thiếu niên, đầu tuổi 20. Cần điều trị suốt đời; không điều trị có thể tử vong do suy gan hoặc tổn thương thần kinh.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "care": [
+      [
+        "Dùng thuốc thải đồng suốt đời theo chỉ định; ăn ít đồng; có thể uống nước cất (nước máy có thể qua ống đồng), không dùng dụng cụ nấu bằng đồng.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "diet.avoid": [
+      [
+        "Tránh thực phẩm nhiều đồng: sô-cô-la, trái cây sấy, gan, nấm, các loại hạt, hải sản có vỏ.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "doctor": [
+      [
+        "Có triệu chứng → đi khám; gia đình có người bệnh và định có con → gặp chuyên gia tư vấn di truyền.",
+        [
+          "+0"
+        ]
+      ]
+    ]
+  },
+  "lc-benh-xuong-hoa-da": {
+    "addSources": [
+      {
+        "title": "Osteopetrosis",
+        "publisher": "MedlinePlus (NIH, Hoa Kỳ)",
+        "url": "https://medlineplus.gov/genetics/condition/osteopetrosis/"
+      }
+    ],
+    "about": [
+      [
+        "Bệnh xương hóa đá làm mô xương đặc, chắc bất thường nhưng lại giòn, dễ gãy.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "signs": [
+      [
+        "Thể nặng dễ gãy xương sau va chạm nhẹ; xương sọ đặc có thể chèn dây thần kinh gây giảm thị lực, thính lực, liệt mặt; tủy xương bị ảnh hưởng gây thiếu máu, dễ chảy máu, nhiễm trùng tái lại.",
+        [
+          "+0"
+        ]
+      ],
+      [
+        "Thể nhẹ có thể không triệu chứng, tình cờ thấy trên X-quang; có thể vẹo cột sống, viêm xương, thoái hóa khớp háng.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "causes": [
+      [
+        "Biến đổi ở ít nhất tám gen làm tế bào hủy xương hoạt động kém, xương cũ không được dọn đi; khoảng 30% chưa rõ nguyên nhân. Có thể di truyền trội hoặc lặn tuỳ thể.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "course": [
+      [
+        "Thể trội thường nhẹ nhất; thể lặn nặng hơn, biểu hiện từ nhũ nhi.",
+        [
+          "+0"
+        ]
+      ]
+    ],
+    "doctor": [
+      [
+        "Gãy xương nhiều lần sau va chạm nhẹ, hoặc giảm nhìn, giảm nghe → đi khám.",
+        [
+          "+0"
+        ]
+      ]
+    ]
+  }
+}

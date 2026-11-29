@@ -7,17 +7,23 @@
  ],
  "about": [
   {
-   "text": "**Bướu mạch máu** — nhóm bệnh: da - tóc - móng, da.",
+   "text": "U (bướu) mạch máu là chỗ mạch máu tụ lại bất thường ở da hoặc cơ quan bên trong; khoảng 1/3 có từ lúc sinh, số còn lại xuất hiện trong vài tháng đầu đời.",
    "src": [
-    0
+    1
    ]
   }
  ],
  "signs": [
   {
-   "text": "Triệu chứng hay gặp: liệt nửa người, giảm thính lực, khàn tiếng, ho ra máu, chảy máu, khó thở, khối u, đỏ da, loét, vảy.",
+   "text": "Ở nông: khối gồ màu đỏ đến đỏ tím trên da.",
    "src": [
-    0
+    1
+   ]
+  },
+  {
+   "text": "Ở sâu: khối gồ to màu xanh tím, thấy mạch máu, hay ở đầu, cổ, tay chân.",
+   "src": [
+    1
    ]
   }
  ],
@@ -35,27 +41,40 @@
    ]
   }
  ],
- "course": [],
- "care": [
+ "course": [
   {
-   "text": "Sinh hoạt / phòng ngừa: kiểm soát tâm lý căng thẳng, giảm tiêu thụ muối, tăng cường tiêu thụ rau củ và hoa quả, giảm tiêu thụ đường và đồ uống ngọt, tăng cường tiêu thụ nước, giảm tiêu thụ chất béo bão hòa.",
+   "text": "U nhỏ, nông thường tự lặn: khoảng một nửa hết trước 5 tuổi, gần như tất cả hết trước 7 tuổi.",
    "src": [
-    0
+    1
    ]
   },
   {
-   "text": "Lomi chỉ có **tóm tắt ngắn** cho bệnh này (muốn đọc bài đầy đủ thì hỏi Lomi “nguồn đâu” để lấy đường dẫn); việc chẩn đoán, điều trị cần **bác sĩ** quyết định.",
+   "text": "Biến chứng có thể gặp: chảy máu (nhất là khi va chạm), loét, nhiễm trùng, khó thở, khó bú/ăn, ảnh hưởng thị lực.",
    "src": [
-    0
+    1
+   ]
+  }
+ ],
+ "care": [
+  {
+   "text": "U nhỏ, không biến chứng thường không cần điều trị; u lớn hoặc có biến chứng có thể được điều trị bằng laser hoặc thuốc theo chỉ định bác sĩ.",
+   "src": [
+    1
    ]
   }
  ],
  "diet": null,
  "doctor": [
   {
-   "text": "Nên **đi khám** khi có các triệu chứng trên, triệu chứng kéo dài, nặng dần hoặc tái đi tái lại; **đi cấp cứu ngay** nếu khó thở, đau ngực, lơ mơ, co giật, chảy máu nhiều.",
+   "text": "Mọi vết bớt nên được bác sĩ xem khi khám định kỳ.",
    "src": [
-    0
+    1
+   ]
+  },
+  {
+   "text": "U chảy máu hoặc bị loét → đi khám sớm; u ở mí mắt che tầm nhìn, hoặc cản trở ăn uống, hít thở cần điều trị sớm.",
+   "src": [
+    1
    ]
   }
  ],
@@ -66,7 +85,13 @@
    "publisher": "Nhà thuốc FPT Long Châu (bài được bác sĩ / dược sĩ duyệt)",
    "url": "https://nhathuoclongchau.com.vn/benh/buou-mach-mau.html",
    "reviewed": "2026-11-05"
+  },
+  {
+   "title": "Hemangioma",
+   "publisher": "MedlinePlus (NIH, Hoa Kỳ)",
+   "url": "https://medlineplus.gov/ency/article/001459.htm",
+   "reviewed": "2026-11-29"
   }
  ],
- "verifiedAt": "2026-11-05"
+ "verifiedAt": "2026-11-29"
 }

@@ -8,55 +8,50 @@
  ],
  "about": [
   {
-   "text": "**Bệnh thần kinh quay** — nhóm bệnh: thần kinh - tinh thần.",
+   "text": "Bệnh thần kinh quay là tổn thương dây thần kinh quay — dây chạy từ nách xuống mặt sau cánh tay đến bàn tay, giúp cử động cánh tay, cổ tay, bàn tay.",
    "src": [
-    0
+    1
    ]
   }
  ],
  "signs": [
   {
-   "text": "Triệu chứng hay gặp: ngứa ran, ngứa, phù, ho.",
+   "text": "Tê hoặc cảm giác lạ ở mu tay phía ngón cái; yếu hoặc vụng các ngón; khó duỗi khuỷu tay; khó ngửa cổ tay lên.",
    "src": [
-    0
+    1
    ]
   }
  ],
  "causes": [
   {
-   "text": "Nguyên nhân / yếu tố liên quan: gãy xương cánh tay, tai nạn lao động, sử dụng cánh tay quá mức.",
+   "text": "Gãy xương cánh tay, chấn thương; tiểu đường; ngộ độc chì; chống nạng sai gây đè vùng nách; cổ tay bị bó chặt lâu; đè tay lâu khi ngủ hoặc hôn mê; đôi khi không rõ nguyên nhân.",
    "src": [
-    0
-   ]
-  },
-  {
-   "text": "Người dễ mắc hơn (theo nguồn): giới tính, bệnh lý, rủi ro nghề nghiệp, tiểu đường, đái tháo đường, trật khớp.",
-   "src": [
-    0
+    1
    ]
   }
  ],
- "course": [],
+ "course": [
+  {
+   "text": "Tìm và xử lý được nguyên nhân thì nhiều khả năng hồi phục hoàn toàn; một số người còn mất một phần hoặc toàn bộ vận động, cảm giác. Có người tự đỡ không cần điều trị.",
+   "src": [
+    1
+   ]
+  }
+ ],
  "care": [
   {
-   "text": "Sinh hoạt / phòng ngừa: duy trì tư thế tốt trong công việc, không hút thuốc lá, sử dụng rượu bia, tránh ăn mặn hay ăn ngọt, ngủ đủ giấc, hạn chế căng thẳng.",
+   "text": "Nẹp cổ tay hoặc khuỷu theo hướng dẫn; tránh va chạm, tì khuỷu tay; vật lý trị liệu giữ sức cơ; điều chỉnh công việc nếu cần. Mổ khi triệu chứng nặng lên hoặc cơ teo.",
    "src": [
-    0
-   ]
-  },
-  {
-   "text": "Lomi chỉ có **tóm tắt ngắn** cho bệnh này (muốn đọc bài đầy đủ thì hỏi Lomi “nguồn đâu” để lấy đường dẫn); việc chẩn đoán, điều trị cần **bác sĩ** quyết định.",
-   "src": [
-    0
+    1
    ]
   }
  ],
  "diet": null,
  "doctor": [
   {
-   "text": "Nên **đi khám** khi có các triệu chứng trên, triệu chứng kéo dài, nặng dần hoặc tái đi tái lại; **đi cấp cứu ngay** nếu khó thở, đau ngực, lơ mơ, co giật, chảy máu nhiều.",
+   "text": "Sau chấn thương tay mà tê, châm chích, đau hoặc yếu dọc mặt sau cánh tay xuống ngón cái và hai ngón kế → đi khám.",
    "src": [
-    0
+    1
    ]
   }
  ],
@@ -67,7 +62,13 @@
    "publisher": "Nhà thuốc FPT Long Châu (bài được bác sĩ / dược sĩ duyệt)",
    "url": "https://nhathuoclongchau.com.vn/benh/benh-than-kinh-quay.html",
    "reviewed": "2026-11-05"
+  },
+  {
+   "title": "Radial nerve dysfunction",
+   "publisher": "MedlinePlus (NIH, Hoa Kỳ)",
+   "url": "https://medlineplus.gov/ency/article/000790.htm",
+   "reviewed": "2026-11-29"
   }
  ],
- "verifiedAt": "2026-11-05"
+ "verifiedAt": "2026-11-29"
 }

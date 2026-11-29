@@ -8,43 +8,56 @@
  ],
  "about": [
   {
-   "text": "**Bệnh to các viễn cực** — nhóm bệnh: nội tiết - chuyển hóa, tứ chi.",
+   "text": "Bệnh to các viễn cực là khi cơ thể có quá nhiều hormone tăng trưởng, thường do khối u lành ở tuyến yên; ở trẻ em thì gây bệnh khổng lồ.",
    "src": [
-    0
+    1
    ]
   }
  ],
  "signs": [
   {
-   "text": "Triệu chứng hay gặp: nhức đầu, đau khớp, khối u.",
+   "text": "Bàn tay, bàn chân to ra (phải đổi cỡ giày); hàm, lưỡi to, răng thưa; đau khớp, cứng khớp; đổ nhiều mồ hôi, da dầu, dày da.",
    "src": [
-    0
+    1
+   ]
+  },
+  {
+   "text": "Nhức đầu, mệt, ngưng thở khi ngủ, tê tay (hội chứng ống cổ tay), giảm thị lực vùng ngoài; tim to có thể gây ngất, khó thở.",
+   "src": [
+    1
    ]
   }
  ],
  "causes": [
   {
-   "text": "Nguyên nhân / yếu tố liên quan: u tuyến yên.",
+   "text": "Khối u (thường lành tính) của tuyến yên tiết quá nhiều hormone tăng trưởng; hiếm khi u có tính di truyền.",
    "src": [
-    0
+    1
    ]
   }
  ],
- "course": [],
+ "course": [
+  {
+   "text": "Không điều trị, triệu chứng nặng dần và có thể sinh tăng huyết áp, tiểu đường, bệnh tim. Phẫu thuật tuyến yên thành công ở đa số người.",
+   "src": [
+    1
+   ]
+  }
+ ],
  "care": [
   {
-   "text": "Lomi chỉ có **tóm tắt ngắn** cho bệnh này (muốn đọc bài đầy đủ thì hỏi Lomi “nguồn đâu” để lấy đường dẫn); việc chẩn đoán, điều trị cần **bác sĩ** quyết định.",
+   "text": "Thường mổ lấy u; nếu không lấy hết được thì dùng thuốc hoặc xạ trị; cần tái khám định kỳ, thường mỗi năm.",
    "src": [
-    0
+    1
    ]
   }
  ],
  "diet": null,
  "doctor": [
   {
-   "text": "Nên **đi khám** khi có các triệu chứng trên, triệu chứng kéo dài, nặng dần hoặc tái đi tái lại; **đi cấp cứu ngay** nếu khó thở, đau ngực, lơ mơ, co giật, chảy máu nhiều.",
+   "text": "Có các dấu hiệu trên hoặc điều trị mà không đỡ → đi khám.",
    "src": [
-    0
+    1
    ]
   }
  ],
@@ -55,7 +68,13 @@
    "publisher": "Nhà thuốc FPT Long Châu (bài được bác sĩ / dược sĩ duyệt)",
    "url": "https://nhathuoclongchau.com.vn/benh/benh-to-cac-vien-cuc.html",
    "reviewed": "2026-11-05"
+  },
+  {
+   "title": "Acromegaly",
+   "publisher": "MedlinePlus (NIH, Hoa Kỳ)",
+   "url": "https://medlineplus.gov/ency/article/000321.htm",
+   "reviewed": "2026-11-29"
   }
  ],
- "verifiedAt": "2026-11-05"
+ "verifiedAt": "2026-11-29"
 }

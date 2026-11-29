@@ -8,49 +8,50 @@
  ],
  "about": [
   {
-   "text": "**Bệnh Pellagra** — nhóm bệnh: nội tiết - chuyển hóa.",
+   "text": "Pellagra là bệnh do thiếu niacin (một vitamin nhóm B) hoặc tryptophan (một axit amin).",
    "src": [
-    0
+    1
    ]
   }
  ],
  "signs": [
   {
-   "text": "Triệu chứng hay gặp: mất trí nhớ, hoang tưởng, châm chích, tiêu chảy, mất nước, khó tiêu, đau bụng, mụn nước, phát ban, buồn nôn.",
+   "text": "Lú lẫn hoặc hoang tưởng, tiêu chảy, yếu, chán ăn, đau bụng, viêm niêm mạc; da có vết tróc vảy, nhất là chỗ phơi nắng.",
    "src": [
-    0
+    1
    ]
   }
  ],
  "causes": [
   {
-   "text": "Nguyên nhân / yếu tố liên quan: HIV, chán ăn, bệnh đường tiêu hóa, rối loạn sử dụng rượu, phẫu thuật cắt dạ dày, thiếu máu thiếu sắt, bệnh Hartnup, khối u carcinoid.",
+   "text": "Ăn thiếu hoặc cơ thể không hấp thu được các chất này; nguy cơ cao hơn khi có bệnh tiêu hóa, sau mổ giảm cân, chán ăn, uống nhiều rượu, dùng một số thuốc; hay gặp nơi thiếu ăn hoặc ăn chủ yếu ngô chưa qua xử lý.",
    "src": [
-    0
-   ]
-  },
-  {
-   "text": "Người dễ mắc hơn (theo nguồn): người nghiện rượu, rối loạn ăn uống, chạy thận nhân tạo, nghiện rượu.",
-   "src": [
-    0
+    1
    ]
   }
  ],
- "course": [],
+ "course": [
+  {
+   "text": "Bổ sung niacin thường hồi phục tốt; không điều trị có thể tổn thương thần kinh, nhất là não, và tử vong; vết loét da có thể nhiễm trùng.",
+   "src": [
+    1
+   ]
+  }
+ ],
  "care": [
   {
-   "text": "Lomi chỉ có **tóm tắt ngắn** cho bệnh này (muốn đọc bài đầy đủ thì hỏi Lomi “nguồn đâu” để lấy đường dẫn); việc chẩn đoán, điều trị cần **bác sĩ** quyết định.",
+   "text": "Bổ sung niacin đúng theo chỉ dẫn bác sĩ, chăm sóc vết loét da, điều trị bệnh nền. Phòng bệnh: ăn uống cân bằng, chữa các bệnh dễ gây thiếu chất.",
    "src": [
-    0
+    1
    ]
   }
  ],
  "diet": null,
  "doctor": [
   {
-   "text": "Nên **đi khám** khi có các triệu chứng trên, triệu chứng kéo dài, nặng dần hoặc tái đi tái lại; **đi cấp cứu ngay** nếu khó thở, đau ngực, lơ mơ, co giật, chảy máu nhiều.",
+   "text": "Có bất kỳ dấu hiệu nào ở trên → đi khám ngay từ đầu.",
    "src": [
-    0
+    1
    ]
   }
  ],
@@ -61,7 +62,13 @@
    "publisher": "Nhà thuốc FPT Long Châu (bài được bác sĩ / dược sĩ duyệt)",
    "url": "https://nhathuoclongchau.com.vn/benh/benh-pellagra.html",
    "reviewed": "2026-11-05"
+  },
+  {
+   "title": "Pellagra",
+   "publisher": "MedlinePlus (NIH, Hoa Kỳ)",
+   "url": "https://medlineplus.gov/ency/article/000342.htm",
+   "reviewed": "2026-11-29"
   }
  ],
- "verifiedAt": "2026-11-05"
+ "verifiedAt": "2026-11-29"
 }

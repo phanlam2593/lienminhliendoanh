@@ -8,22 +8,42 @@
  ],
  "about": [
   {
-   "text": "**Bệnh xương hóa đá** — nhóm bệnh: cơ - xương - khớp, xem theo bộ phận cơ thể, nhóm bệnh.",
+   "text": "Bệnh xương hóa đá làm mô xương đặc, chắc bất thường nhưng lại giòn, dễ gãy.",
    "src": [
-    0
+    1
    ]
   }
  ],
  "signs": [
   {
-   "text": "Triệu chứng hay gặp: thiếu máu, co giật, yếu cơ, nám, phù.",
+   "text": "Thể nặng dễ gãy xương sau va chạm nhẹ; xương sọ đặc có thể chèn dây thần kinh gây giảm thị lực, thính lực, liệt mặt; tủy xương bị ảnh hưởng gây thiếu máu, dễ chảy máu, nhiễm trùng tái lại.",
    "src": [
-    0
+    1
+   ]
+  },
+  {
+   "text": "Thể nhẹ có thể không triệu chứng, tình cờ thấy trên X-quang; có thể vẹo cột sống, viêm xương, thoái hóa khớp háng.",
+   "src": [
+    1
    ]
   }
  ],
- "causes": [],
- "course": [],
+ "causes": [
+  {
+   "text": "Biến đổi ở ít nhất tám gen làm tế bào hủy xương hoạt động kém, xương cũ không được dọn đi; khoảng 30% chưa rõ nguyên nhân. Có thể di truyền trội hoặc lặn tuỳ thể.",
+   "src": [
+    1
+   ]
+  }
+ ],
+ "course": [
+  {
+   "text": "Thể trội thường nhẹ nhất; thể lặn nặng hơn, biểu hiện từ nhũ nhi.",
+   "src": [
+    1
+   ]
+  }
+ ],
  "care": [
   {
    "text": "Sinh hoạt / phòng ngừa: hoạt động thể chất, kiểm tra định kỳ, hỗ trợ tâm lý và xã hội, canxi, vitamin D, protein.",
@@ -41,9 +61,9 @@
  "diet": null,
  "doctor": [
   {
-   "text": "Nên **đi khám** khi có các triệu chứng trên, triệu chứng kéo dài, nặng dần hoặc tái đi tái lại; **đi cấp cứu ngay** nếu khó thở, đau ngực, lơ mơ, co giật, chảy máu nhiều.",
+   "text": "Gãy xương nhiều lần sau va chạm nhẹ, hoặc giảm nhìn, giảm nghe → đi khám.",
    "src": [
-    0
+    1
    ]
   }
  ],
@@ -54,7 +74,13 @@
    "publisher": "Nhà thuốc FPT Long Châu (bài được bác sĩ / dược sĩ duyệt)",
    "url": "https://nhathuoclongchau.com.vn/benh/benh-xuong-hoa-da.html",
    "reviewed": "2026-11-05"
+  },
+  {
+   "title": "Osteopetrosis",
+   "publisher": "MedlinePlus (NIH, Hoa Kỳ)",
+   "url": "https://medlineplus.gov/genetics/condition/osteopetrosis/",
+   "reviewed": "2026-11-29"
   }
  ],
- "verifiedAt": "2026-11-05"
+ "verifiedAt": "2026-11-29"
 }

@@ -8,35 +8,36 @@
  ],
  "about": [
   {
-   "text": "**Bệnh võng mạc trẻ sinh non** — nhóm bệnh: mắt, bệnh trẻ em.",
+   "text": "Bệnh võng mạc trẻ sinh non là khi mạch máu võng mạc phát triển bất thường ở trẻ sinh quá sớm; mạch dễ vỡ, rỉ máu, sẹo có thể kéo bong võng mạc.",
    "src": [
-    0
+    1
    ]
   }
  ],
  "signs": [
   {
-   "text": "Triệu chứng hay gặp: xuất huyết, nôn, cận thị, giai đoạn 1, giai đoạn 2, giai đoạn 3, giai đoạn 4, giải đoạn 5.",
+   "text": "Mắt thường không thấy được thay đổi mạch máu, phải bác sĩ mắt khám; bệnh nặng có thể có cử động mắt bất thường, lác, cận nặng, đồng tử trắng.",
    "src": [
-    0
+    1
    ]
   }
  ],
  "causes": [
   {
-   "text": "Nguyên nhân / yếu tố liên quan: bong võng mạc.",
+   "text": "Trẻ sinh trước 30 tuần hoặc nặng dưới khoảng 1,4 kg có nguy cơ cao; trẻ càng nhỏ, càng nhiều bệnh càng dễ bị.",
    "src": [
-    0
-   ]
-  },
-  {
-   "text": "Người dễ mắc hơn (theo nguồn): co giật.",
-   "src": [
-    0
+    1
    ]
   }
  ],
- "course": [],
+ "course": [
+  {
+   "text": "Chia 5 giai đoạn, nặng nhất là bong võng mạc hoàn toàn; khoảng 1 trên 10 trẻ có thay đổi sớm sẽ tiến triển nặng hơn. Phát hiện và điều trị sớm (laser) giúp trẻ có cơ hội nhìn bình thường.",
+   "src": [
+    1
+   ]
+  }
+ ],
  "care": [
   {
    "text": "Lomi chỉ có **tóm tắt ngắn** cho bệnh này (muốn đọc bài đầy đủ thì hỏi Lomi “nguồn đâu” để lấy đường dẫn); việc chẩn đoán, điều trị cần **bác sĩ** quyết định.",
@@ -48,9 +49,9 @@
  "diet": null,
  "doctor": [
   {
-   "text": "Nên **đi khám** khi có các triệu chứng trên, triệu chứng kéo dài, nặng dần hoặc tái đi tái lại; **đi cấp cứu ngay** nếu khó thở, đau ngực, lơ mơ, co giật, chảy máu nhiều.",
+   "text": "Trẻ sinh non cần được khám mắt sàng lọc, thường lần đầu khoảng 4–9 tuần sau sinh; thấy đồng tử trắng hoặc mắt cử động bất thường → đưa trẻ đi khám mắt ngay.",
    "src": [
-    0
+    1
    ]
   }
  ],
@@ -61,7 +62,13 @@
    "publisher": "Nhà thuốc FPT Long Châu (bài được bác sĩ / dược sĩ duyệt)",
    "url": "https://nhathuoclongchau.com.vn/benh/benh-vong-mac-tre-sinh-non-540.html",
    "reviewed": "2026-11-05"
+  },
+  {
+   "title": "Retinopathy of prematurity",
+   "publisher": "MedlinePlus (NIH, Hoa Kỳ)",
+   "url": "https://medlineplus.gov/ency/article/001618.htm",
+   "reviewed": "2026-11-29"
   }
  ],
- "verifiedAt": "2026-11-05"
+ "verifiedAt": "2026-11-29"
 }

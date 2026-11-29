@@ -8,49 +8,62 @@
  ],
  "about": [
   {
-   "text": "**Bệnh thận đái tháo đường** — nhóm bệnh: thận - tiết niệu, nội tiết - chuyển hóa.",
+   "text": "Bệnh thận do đái tháo đường là tổn thương thận hình thành dần theo năm tháng ở người tiểu đường: đơn vị lọc dày lên, thành sẹo và rò protein (trước tiên là albumin) ra nước tiểu.",
    "src": [
-    0
+    1
    ]
   }
  ],
  "signs": [
   {
-   "text": "Triệu chứng hay gặp: phù chân, buồn nôn, mệt mỏi, đau đầu, khô da, ngứa, vảy, nôn, nám, phù.",
+   "text": "Giai đoạn đầu thường không triệu chứng; tổn thương có thể bắt đầu 5–10 năm trước khi có triệu chứng.",
    "src": [
-    0
+    1
+   ]
+  },
+  {
+   "text": "Giai đoạn muộn: mệt, buồn nôn, chán ăn, phù chân, khó thở, ngứa da, nhức đầu, nhịp tim không đều, hay nhiễm trùng.",
+   "src": [
+    1
    ]
   }
  ],
  "causes": [
   {
-   "text": "Người dễ mắc hơn (theo nguồn): yếu tố di truyền, thời gian và mức độ tăng đường huyết, rối loạn lipid máu, hút thuốc lá, thừa cân hoặc béo phì.",
+   "text": "Nguy cơ cao hơn khi đường huyết không kiểm soát, béo phì, tăng huyết áp, tiểu đường type 1 khởi phát trước 20 tuổi, gia đình có người tiểu đường và bệnh thận, hút thuốc.",
    "src": [
-    0
+    1
    ]
   }
  ],
- "course": [],
+ "course": [
+  {
+   "text": "Tổn thương sớm có thể làm chậm lại nhờ điều trị; khi protein niệu nhiều, bệnh thường nặng dần và có thể phải lọc máu hoặc ghép thận.",
+   "src": [
+    1
+   ]
+  }
+ ],
  "care": [
   {
-   "text": "Sinh hoạt / phòng ngừa: giảm cân nếu bạn thừa cân hoặc béo phì, hạn chế ăn đạm.",
+   "text": "Kiểm soát huyết áp tốt — một trong những cách làm chậm tổn thương thận tốt nhất; kiểm soát đường huyết bằng ăn uống lành mạnh, tập luyện, thuốc theo chỉ định và theo dõi đều.",
    "src": [
-    0
+    1
    ]
   },
   {
-   "text": "Lomi chỉ có **tóm tắt ngắn** cho bệnh này (muốn đọc bài đầy đủ thì hỏi Lomi “nguồn đâu” để lấy đường dẫn); việc chẩn đoán, điều trị cần **bác sĩ** quyết định.",
+   "text": "Không dùng thuốc kháng viêm giảm đau (như ibuprofen) thường xuyên — hỏi bác sĩ thuốc giảm đau an toàn hơn; báo mình bị tiểu đường trước khi chụp có thuốc cản quang; chữa sớm nhiễm trùng tiểu; không hút thuốc.",
    "src": [
-    0
+    1
    ]
   }
  ],
  "diet": null,
  "doctor": [
   {
-   "text": "Nên **đi khám** khi có các triệu chứng trên, triệu chứng kéo dài, nặng dần hoặc tái đi tái lại; **đi cấp cứu ngay** nếu khó thở, đau ngực, lơ mơ, co giật, chảy máu nhiều.",
+   "text": "Người tiểu đường chưa từng xét nghiệm nước tiểu tìm protein → hỏi bác sĩ; nên xét nghiệm chức năng thận hằng năm.",
    "src": [
-    0
+    1
    ]
   }
  ],
@@ -61,7 +74,13 @@
    "publisher": "Nhà thuốc FPT Long Châu (bài được bác sĩ / dược sĩ duyệt)",
    "url": "https://nhathuoclongchau.com.vn/benh/benh-than-dai-thao-duong.html",
    "reviewed": "2026-11-05"
+  },
+  {
+   "title": "Diabetes - kidney disease",
+   "publisher": "MedlinePlus (NIH, Hoa Kỳ)",
+   "url": "https://medlineplus.gov/ency/article/000494.htm",
+   "reviewed": "2026-11-29"
   }
  ],
- "verifiedAt": "2026-11-05"
+ "verifiedAt": "2026-11-29"
 }

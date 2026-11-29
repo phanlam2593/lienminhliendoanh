@@ -8,9 +8,9 @@
  ],
  "about": [
   {
-   "text": "**Bệnh mất ngủ ở người già** — nhóm bệnh: thần kinh - tinh thần, bệnh người già.",
+   "text": "Khi lớn tuổi, giấc ngủ nông hơn, khó vào giấc hơn, hay thức giấc giữa đêm và dậy sớm; tổng thời gian ngủ gần như không đổi hoặc giảm nhẹ.",
    "src": [
-    0
+    1
    ]
   }
  ],
@@ -24,39 +24,45 @@
  ],
  "causes": [
   {
-   "text": "Nguyên nhân / yếu tố liên quan: thay đổi nhịp sinh học, thay đổi mức độ hoạt động, thay đổi về sức khỏe, thuốc, tâm thần phân liệt, viêm khớp.",
+   "text": "Hay gặp: ngủ sâu ít đi, tiểu đêm, lo âu, đau do bệnh mạn tính, trầm cảm, thuốc đang dùng (người lớn tuổi phản ứng với thuốc khác người trẻ), cà phê, rượu.",
    "src": [
-    0
-   ]
-  },
-  {
-   "text": "Người dễ mắc hơn (theo nguồn): lối sống tĩnh tại, thuốc chống trầm cảm.",
-   "src": [
-    0
+    1
    ]
   }
  ],
  "course": [],
  "care": [
   {
-   "text": "Sinh hoạt / phòng ngừa: thiết lập một không gian ngủ, kiểm soát việc tiếp xúc với ánh sáng, điều chỉnh lối sống.",
+   "text": "Đi ngủ và thức dậy giờ cố định; bỏ ngủ ngày; tập thể dục đều nhưng không sát giờ ngủ; tránh cà phê vài giờ trước khi ngủ, tránh thuốc lá.",
    "src": [
-    0
+    1
    ]
   },
   {
-   "text": "Lomi chỉ có **tóm tắt ngắn** cho bệnh này (muốn đọc bài đầy đủ thì hỏi Lomi “nguồn đâu” để lấy đường dẫn); việc chẩn đoán, điều trị cần **bác sĩ** quyết định.",
+   "text": "Hạn chế TV, điện thoại, trò chơi và để chúng ngoài phòng ngủ; nằm 20 phút không ngủ được thì dậy làm việc nhẹ nhàng, buồn ngủ mới vào lại giường.",
    "src": [
-    0
+    1
+   ]
+  },
+  {
+   "text": "Rượu giúp buồn ngủ lúc đầu nhưng dễ làm thức giấc nửa đêm.",
+   "src": [
+    1
+   ]
+  },
+  {
+   "text": "Hỏi bác sĩ trước khi dùng bất kỳ thuốc ngủ nào; dùng lâu có thể gây lú lẫn, té ngã ở người lớn tuổi.",
+   "src": [
+    1
    ]
   }
  ],
  "diet": null,
  "doctor": [
   {
-   "text": "Nên **đi khám** khi có các triệu chứng trên, triệu chứng kéo dài, nặng dần hoặc tái đi tái lại; **đi cấp cứu ngay** nếu khó thở, đau ngực, lơ mơ, co giật, chảy máu nhiều.",
+   "text": "Mất ngủ kéo dài (để kiểm tra trầm cảm hoặc bệnh khác); ngáy, có lúc ngưng thở khi ngủ; muốn biết thuốc đang dùng có ảnh hưởng giấc ngủ không → đi khám.",
    "src": [
-    0
+    1
    ]
   }
  ],
@@ -67,7 +73,13 @@
    "publisher": "Nhà thuốc FPT Long Châu (bài được bác sĩ / dược sĩ duyệt)",
    "url": "https://nhathuoclongchau.com.vn/benh/benh-mat-ngu-o-nguoi-gia.html",
    "reviewed": "2026-11-05"
+  },
+  {
+   "title": "Aging changes in sleep",
+   "publisher": "MedlinePlus (NIH, Hoa Kỳ)",
+   "url": "https://medlineplus.gov/ency/article/004018.htm",
+   "reviewed": "2026-11-29"
   }
  ],
- "verifiedAt": "2026-11-05"
+ "verifiedAt": "2026-11-29"
 }

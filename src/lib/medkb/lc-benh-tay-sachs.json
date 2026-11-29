@@ -8,29 +8,42 @@
  ],
  "about": [
   {
-   "text": "**Bệnh Tay-Sachs** — nhóm bệnh: nội tiết - chuyển hóa, bệnh trẻ em.",
+   "text": "Tay-Sachs là bệnh di truyền hiếm, làm chết tế bào thần kinh ở não và tủy sống; thể hay gặp nhất là thể nhũ nhi.",
    "src": [
-    0
+    1
    ]
   }
  ],
  "signs": [
   {
-   "text": "Triệu chứng hay gặp: nuốt khó, co giật, nói khó, yếu cơ, nám, ho.",
+   "text": "Bé phát triển bình thường đến khoảng 3–6 tháng, rồi chậm lại, yếu cơ, mất dần kỹ năng đã có (lật, ngồi, bò); giật mình quá mức với tiếng động.",
    "src": [
-    0
+    1
+   ]
+  },
+  {
+   "text": "Về sau: giật cơ, co giật, khó nuốt, mất thị lực, thính lực, chậm phát triển trí tuệ; khám mắt thấy đốm đỏ anh đào.",
+   "src": [
+    1
    ]
   }
  ],
  "causes": [
   {
-   "text": "Người dễ mắc hơn (theo nguồn): cộng đồng Do Thái Đông và Trung Âu, cộng đồng Cajun của Louisiana, cộng đồng Amish đầu tiên ở Pennsylvania.",
+   "text": "Biến đổi gen HEXA làm thiếu men phân giải một chất béo (GM2 ganglioside), chất này tích tụ gây độc tế bào thần kinh. Di truyền lặn: con bị khi nhận gen bệnh từ cả cha và mẹ, cha mẹ mang gen thường không có biểu hiện.",
    "src": [
-    0
+    1
    ]
   }
  ],
- "course": [],
+ "course": [
+  {
+   "text": "Trẻ thể nhũ nhi thường chỉ sống đến đầu tuổi thơ; thể thiếu niên và thể khởi phát muộn hiếm hơn, thường nhẹ hơn (yếu cơ, mất phối hợp, nói khó, triệu chứng tâm thần).",
+   "src": [
+    1
+   ]
+  }
+ ],
  "care": [
   {
    "text": "Sinh hoạt / phòng ngừa: thở, động kinh, kích thích giác quan.",
@@ -48,9 +61,9 @@
  "diet": null,
  "doctor": [
   {
-   "text": "Nên **đi khám** khi có các triệu chứng trên, triệu chứng kéo dài, nặng dần hoặc tái đi tái lại; **đi cấp cứu ngay** nếu khó thở, đau ngực, lơ mơ, co giật, chảy máu nhiều.",
+   "text": "Bé chậm phát triển hoặc mất kỹ năng đã có → đưa đi khám; gia đình có người bệnh nên được tư vấn di truyền trước khi có con.",
    "src": [
-    0
+    1
    ]
   }
  ],
@@ -61,7 +74,13 @@
    "publisher": "Nhà thuốc FPT Long Châu (bài được bác sĩ / dược sĩ duyệt)",
    "url": "https://nhathuoclongchau.com.vn/benh/benh-tay-sachs.html",
    "reviewed": "2026-11-05"
+  },
+  {
+   "title": "Tay-Sachs disease",
+   "publisher": "MedlinePlus (NIH, Hoa Kỳ)",
+   "url": "https://medlineplus.gov/genetics/condition/tay-sachs-disease/",
+   "reviewed": "2026-11-29"
   }
  ],
- "verifiedAt": "2026-11-05"
+ "verifiedAt": "2026-11-29"
 }

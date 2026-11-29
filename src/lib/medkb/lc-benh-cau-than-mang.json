@@ -8,49 +8,50 @@
  ],
  "about": [
   {
-   "text": "**Bệnh cầu thận màng** — nhóm bệnh: thận - tiết niệu, bụng.",
+   "text": "Bệnh cầu thận màng là khi một lớp màng của bộ lọc thận dày lên, lọc không bình thường nên nhiều protein lọt ra nước tiểu; gặp ở mọi tuổi, hay hơn sau 40 tuổi.",
    "src": [
-    0
+    1
    ]
   }
  ],
  "signs": [
   {
-   "text": "Triệu chứng hay gặp: thiếu máu, phát ban, đau khớp, tăng cân, mệt mỏi, khó thở, phù.",
+   "text": "Thường xuất hiện từ từ: phù ở bất kỳ vùng nào, nước tiểu nhiều bọt, mệt, ăn kém, tiểu đêm, tăng cân.",
    "src": [
-    0
+    1
    ]
   }
  ],
  "causes": [
   {
-   "text": "Nguyên nhân / yếu tố liên quan: bệnh cầu thận màng nguyên phát, bệnh cầu thận màng thứ phát, nhiễm trùng, khối u, thuốc, ngộ độc, bệnh lý miễn dịch, sốt rét.",
+   "text": "Chưa rõ vì sao màng dày lên; nguy cơ liên quan: một số ung thư (nhất là phổi, đại tràng), tiếp xúc độc chất như vàng, thủy ngân, một số nhiễm trùng, một số thuốc, bệnh tự miễn như lupus, viêm khớp dạng thấp.",
    "src": [
-    0
-   ]
-  },
-  {
-   "text": "Người dễ mắc hơn (theo nguồn): giới tính, tuổi, bệnh lý, giới tính nam, người da trắng, tuổi già, tăng huyết áp.",
-   "src": [
-    0
+    1
    ]
   }
  ],
- "course": [],
+ "course": [
+  {
+   "text": "Tiên lượng tuỳ lượng protein mất; triệu chứng có thể lúc có lúc không, một số ca tự khỏi; nhiều người bị tổn thương thận, một số tiến tới suy thận giai đoạn cuối.",
+   "src": [
+    1
+   ]
+  }
+ ],
  "care": [
   {
-   "text": "Lomi chỉ có **tóm tắt ngắn** cho bệnh này (muốn đọc bài đầy đủ thì hỏi Lomi “nguồn đâu” để lấy đường dẫn); việc chẩn đoán, điều trị cần **bác sĩ** quyết định.",
+   "text": "Điều trị nhằm giảm triệu chứng và làm chậm bệnh; kiểm soát huyết áp là quan trọng nhất; bác sĩ có thể dùng thuốc huyết áp, thuốc ức chế miễn dịch, thuốc lợi tiểu tuỳ trường hợp.",
    "src": [
-    0
+    1
    ]
   }
  ],
  "diet": null,
  "doctor": [
   {
-   "text": "Nên **đi khám** khi có các triệu chứng trên, triệu chứng kéo dài, nặng dần hoặc tái đi tái lại; **đi cấp cứu ngay** nếu khó thở, đau ngực, lơ mơ, co giật, chảy máu nhiều.",
+   "text": "Có triệu chứng, triệu chứng nặng lên hoặc không hết, có triệu chứng mới, hoặc tiểu ít đi → đi khám.",
    "src": [
-    0
+    1
    ]
   }
  ],
@@ -61,7 +62,13 @@
    "publisher": "Nhà thuốc FPT Long Châu (bài được bác sĩ / dược sĩ duyệt)",
    "url": "https://nhathuoclongchau.com.vn/benh/benh-cau-than-mang.html",
    "reviewed": "2026-11-05"
+  },
+  {
+   "title": "Membranous nephropathy",
+   "publisher": "MedlinePlus (NIH, Hoa Kỳ)",
+   "url": "https://medlineplus.gov/ency/article/000472.htm",
+   "reviewed": "2026-11-29"
   }
  ],
- "verifiedAt": "2026-11-05"
+ "verifiedAt": "2026-11-29"
 }
