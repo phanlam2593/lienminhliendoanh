@@ -76,3 +76,25 @@ Thứ tự mới (so với đề xuất trước: ngữ pháp + khôi phục d�
 
 Cổng cho mỗi bước: toàn bộ test qua + bộ độc lập không tụt + **tỉ lệ sai tự tin giảm**. Bộ độc lập phải lớn lên (~400 câu, có teencode viết tay) và tách một nửa
 giấu hẳn, không bao giờ dùng để chỉnh luật.
+
+## 5. Kết quả sau B1 + B4 + B5 (02/12, đã deploy)
+
+| Bộ đo | B0 (AI tắt) | Sau B1+B4+B5 |
+|---|---|---|
+| Bộ độc lập 187 câu (chấm máy) | 67,4% đúng · 17,1% sai tự tin | **74,3% · 11,8%** |
+| ↳ có dấu | 70,9% · 15,5% | 77,7% · 10,1% |
+| ↳ không dấu | 53,8% · 23,1% | 61,5% · 17,9% |
+| 50 câu giữ riêng của ChatGPT (chưa từng dùng để chỉnh) | 66% · 16% | **72% · 14%** |
+| Dev B1 ngữ pháp (34 câu, dùng để chỉnh) | 64,7% · 26,5% | 94,1% · 0% |
+| Dev B4 từ vựng (25 câu, dùng để chỉnh) | 60% · 8% | 88% · 4% |
+| Kiểm toán 985 câu / vibench 1.433 / giữ riêng 65 | 92,8% / 89,6% / 60–61 | 92,7% / 89,6% / 60 (không tụt) |
+| Toàn bộ test | 3.082 | 3.095 qua |
+
+Lưu ý trung thực: sau B1 Claude có sửa thêm vài lỗi CHUNG nhìn thấy trong bộ độc lập (đi làm ↔ kinh doanh, "shop online nhiều đơn") → bộ 187 câu
+không còn "sạch" hoàn toàn. Thước đo sạch nhất hiện là 50 câu ChatGPT. Cần thêm các đợt ChatGPT 51–300 để có bộ giữ riêng đủ lớn.
+
+Đã thử và BỎ (B2 sơ bộ): coi cách đoán dấu "chắc" (không cách đọc nào sát điểm) như câu có dấu → bộ độc lập tốt hơn chút nhưng hỏng 2 câu cũ
+("bon bung" → "bọn bụng", "thuoc para dung luong" → "dung lượng"): bộ đoán dấu tự tin cả khi sai vì thiếu từ. B2 thật sự cần dữ liệu đoán dấu tốt hơn.
+
+Còn lại (thứ tự): B3 định tuyến (FAQ / kinh doanh còn giành câu: "đưa cửa hàng lên app" → mẹo marketing), B2 dữ liệu đoán dấu,
+"cổ" (cổ họng / cô ấy) và các chữ đa nghĩa, ngữ cảnh nhiều lượt (G), dọn các file vá theo đợt QA.
