@@ -1,0 +1,78 @@
+# B0 — Lomi KHÔNG có AI: đo thật (02/12/2026)
+
+Kir (02/12): "Lomi chưa có người dùng, e cứ tạm tắt đi" + làm B0 trước, chưa làm B1–B6. Mục tiêu cuối: Lomi chạy hoàn toàn không cần mô hình AI.
+
+## 1. Tắt AI — một công tắc, kiểm mọi đường gọi
+
+`src/lib/lomiAi.ts` — `lomiAiOn()` (mặc định **TẮT**; bật lại: dựng app với `VITE_LOMI_AI=on`). Code AI giữ nguyên, không xoá.
+
+| Đường gọi AI thực tế (đã grep toàn bộ `src/` + `supabase/functions/`) | Chặn ở |
+|---|---|
+| `lomi-claude` mode `route` — AI đọc câu trước ở mọi tab (AiAssistant `routeAsk`) | `routeEligible` → false + `aiInvoke` |
+| `lomi-claude` mode `talk` — AI tâm sự tab Tâm sự (`askTalk`) | `talkEligible` → false + `aiInvoke` |
+| `lomi-claude` — câu bí → AI (`askClaude`, cả nhánh lạc chủ đề tab) | `claudeEligible`, `tabClaudeEligible` → false + `aiInvoke` |
+| `ai-assistant` — chế độ "Lomi AI" cũ (Gemini / cổng AI Lovable) | `AI_ENABLED = false` (sẵn) + `forceAi` bị tắt + `aiInvoke` |
+| `lomi-understand` — mô hình e5 (embedding) trên máy chủ | nguồn mặc định đã là `lomiFuzzy` trên máy; nhánh `remote` qua `aiInvoke` |
+| `lomi-eval` — chấm bằng AI | app không gọi (chỉ script đo) |
+
+Không thuộc Lomi, không đụng: `seed-quet-images` (ảnh mẫu Quẹt của admin).
+`lomiFuzzy` (so cụm 3 ký tự TF-IDF) và `lomiViRestore` (thống kê cặp chữ) là thống kê thuần, không phải mô hình AI → giữ.
+
+Kiểm: `src/test/lomiNoAi.test.tsx` — 10 hội thoại qua khung chat thật ở cả 7 tab, đã "đồng ý dùng AI", gồm đúng các câu trước đây đi đường AI.
+Hỏng nếu có lời gọi AI nào ra tới mạng HOẶC có chỗ nào còn định gọi AI. Đã thử ngược: bật `VITE_LOMI_AI=on` → 10/11 test hỏng (bắt được lời gọi).
+
+## 2. Kết quả đo (AI tắt)
+
+| Bộ đo | Ghi chú | Kết quả |
+|---|---|---|
+| Toàn bộ test (vitest) | 3.082 test | 3.082 qua |
+| vibench 1.433 câu | tự sinh, cùng kiểu bảng teencode của Lomi | 89,6% (có dấu 91,0 · không dấu 89,3 · teen 90,2) |
+| Kiểm toán 985 câu (Lovable) | đã dùng để chỉnh luật từ 13/11 | 92,8% (chọn đúng tab: 93,0%) |
+| Giữ riêng Fable 2 (65 câu) | các phiên sau có nhắc tới vài câu | 60/65 = 92,3% |
+| **Bộ ĐỘC LẬP mới (187 câu)** | viết mới 02/12, chưa từng dùng để chỉnh | **76,5% đúng · 12,8% sai tự tin** (sau vá an toàn mục 3: 77,0%) |
+| ↳ có dấu (148) | | 79,7% đúng · 9,5% sai tự tin |
+| ↳ không dấu (39) | | 64,1% đúng · 25,6% sai tự tin |
+
+→ Chênh ~15 điểm giữa bộ đã chỉnh và bộ chưa thấy = luật đang "học thuộc" bộ test. Không dấu chênh tới ~25 điểm.
+Bộ độc lập do Claude viết (biết hệ thống) nên vẫn có thiên lệch; chấm tay toàn bộ ca chưa đúng + đọc mẫu 30 ca "đúng" (2 ca chấm oan → đã sửa).
+
+Chạy lại: `bash scripts/lomi-audit/b0/run_b0.sh` rồi `python3 -I scripts/lomi-audit/b0/adjudicate.py`.
+
+## 3. Lỗi theo nguyên nhân (44 ca chưa đúng / 187)
+
+| Nguyên nhân | Số ca | Trong đó sai tự tin | Ví dụ |
+|---|---|---|---|
+| Ngữ pháp | 10 | **9** | "em chưa đói" → "ăn ngon miệng nha"; "quán BẠN TÔI đông khách" → "bạn xứng đáng"; "khởi nghiệp BÁN đồ ăn vặt" → tìm quán; "làm ở quán cà phê bị chủ chửi" → cách quảng bá quán; "đau lưng chút thôi, CÁI CHÍNH LÀ chia tay" → thẻ đau lưng |
+| Từ vựng | 11 | 2 | "hâm hấp nóng, sờ trán ấm", "ăn vào là nôn", "lòng trống trải", "quẻ bài" — đa số Lomi thật thà nói chưa biết |
+| Chuẩn hoá (khôi phục dấu) | 6 | **5** | "co hong rat" → "cô không rát" → "chúc mừng cổ"; "tim cu nhoi" → "tìm" → tìm cửa hàng; "e am" → "ê ẩm" (đau nhức) thay vì "ế ẩm" |
+| Ngữ nghĩa / sắc thái | 6 | 3 | "vui ghê, sinh nhật không ai nhớ 🙂" → "thấy bạn vui"; "buôn bán chậm" → app chậm; ⚠️ "nếu mình không còn nữa chắc mọi người nhẹ nhõm hơn" → chỉ "nghe nè" |
+| Định tuyến | 4 | **4** | "nên bán gì ở chợ ĐÊM" → FAQ giao diện sáng/tối; "đưa cửa hàng lên app" → mẹo marketing |
+| Ngữ cảnh nhiều lượt | 3 | 1 | "làm sao tăng đơn" sau "bán quần áo online" → hướng dẫn tạo hồ sơ |
+| Xử lý hội thoại | 2 | 0 | "lomi có biết tôi là ai" → gợi ý FAQ |
+| Thiếu kiến thức (không phải lỗi hiểu) | 2 | 0 | cách nấu chè đậu đen |
+
+Kết luận: **sai tự tin đến chủ yếu từ ngữ pháp (bỏ qua phủ định / chủ ngữ / động từ chính / vế chính), khôi phục dấu, và định tuyến** — không phải từ thiếu từ.
+Thiếu từ thì Lomi thường nói thật là chưa biết. Ngữ cảnh nhiều lượt đang khá (12/15).
+
+Đã vá ngay (an toàn, không chờ B1): `lomiChat.PASSIVE0` nhận "<mình/em/tôi…> (mà) không còn nữa / trên đời (thì) (chắc / có lẽ) mọi người … nhẹ nhõm hơn"
+— bắt buộc chủ ngữ là người nói để không bắt "dịch không còn nữa mọi người vui hơn". Test: `src/test/lomiB0Safety.test.ts`.
+
+## 4. Kế hoạch đã chỉnh theo số đo
+
+Thứ tự mới (so với đề xuất trước: ngữ pháp + khôi phục dấu lên đầu, ngữ cảnh xuống cuối):
+
+1. **B1 — Bản phân tích câu dùng chung, ưu tiên NGỮ PHÁP.** Tính `parseVi` (lomiParse) một lần mỗi lượt → `ViAnalysis` (chủ ngữ, phủ định + phạm vi,
+   loại câu kể/hỏi/xin, động từ chính, vế chính gồm cả "cái chính là / quan trọng là"). Các lớp tìm quán / kinh doanh / sức khoẻ / chúc mừng phải qua
+   cổng khung câu trước khi nhận câu (chủ ngữ người khác + câu kể → không tìm quán, không khen người dùng; triệu chứng bị phủ định → bỏ).
+   File: `src/lib/vi/analyze.ts` (mới, bọc lomiParse + lomiQShape + splitClauses), `lomiParse.ts`, `lomiFrame.ts`, `lomiRouter.ts`, `AiAssistant.tsx`.
+2. **B2 — Khôi phục dấu + hợp nhất chuẩn hoá.** Viterbi cặp chữ sai ở câu ngắn → thêm từ điển CỤM (từ ghép 2–3 âm tiết lấy từ kho y khoa, món ăn,
+   lời thoại), và khi không chắc giữ 2–3 cách đọc cho các lớp chấm thay vì chọn một. Gom 7 hàm chuẩn hoá + các bảng teencode rải rác vào một module.
+   File: `lomiViRestore.ts`, `scripts/vi-accent-build.py`, `src/lib/vi/normalize.ts` (mới), `lomiChat.expandTeen`, `lomiFaq.normalizeVi`, `lomiAccent`, `lomiSense.senseCanon`.
+3. **B3 — Định tuyến bằng bằng chứng.** Lớp FAQ / tìm quán chỉ được nhận câu khi bằng chứng nằm ở vế chính và đúng loại câu; tiếp tục chuyển nhóm vào
+   trọng tài theo HANDOFF_KIEN_TRUC. File: `lomiRouter.ts`, `lomiFaq.ts`, `lomiSearch.ts`, `lomiFuzzy.ts`.
+4. **B4 — Từ điển khái niệm** (dữ liệu, không thêm regex từng câu): triệu chứng, cảm xúc, hành động kinh doanh, cách nói Tarot. File: `src/lib/vi/lexicon.ts` + `data/*.json`.
+5. **B5 — Sắc thái**: mỉa mai (chữ khen + chuyện xấu + 🙂🙃 / "ghê ha"), nói bóng gió về an toàn theo khung câu thay cho regex liệt kê.
+6. **B6 — Ngữ cảnh + dọn**: gộp lomiConvo / lomiContext; gộp các file vá theo đợt QA (V4/V5/V8/V9, HeartV7–9) vào dữ liệu; bỏ nhánh e5 của lomiMeaning.
+
+Cổng cho mỗi bước: toàn bộ test qua + bộ độc lập không tụt + **tỉ lệ sai tự tin giảm**. Bộ độc lập phải lớn lên (~400 câu, có teencode viết tay) và tách một nửa
+giấu hẳn, không bao giờ dùng để chỉnh luật.

@@ -7,13 +7,15 @@ import type { StuckKind } from "@/lib/lomiStuckLog";
 import type { RiskScan } from "@/lib/lomiRouter";
 import { normalizeVi } from "@/lib/lomiFaq";
 import { LOMI_TABS, type LomiTab } from "@/lib/lomiTab";
+import { lomiAiOn } from "@/lib/lomiAi";
 
 /** Loại "bí" được chuyển cho Claude. "suggest" (đã gợi ý câu hỏi về app) và "generic_listen" (đang nghe kể) giữ nguyên trên máy. */
 const ASK_KINDS: ReadonlySet<StuckKind> = new Set<StuckKind>(["unknown_med", "unknown_care", "fallback", "kb_partial", "health_detail", "mismatch", "not_understood"]);
 
 // Máy chủ báo chưa cài key / hết tiền → tắt cho tới khi tải lại app (đỡ gọi vô ích mỗi câu bí).
 let offUntilReload = false;
-export const claudeOff = () => offUntilReload;
+// 02/12 (B0): công tắc AI tắt (lib/lomiAi) cũng tính là "tắt".
+export const claudeOff = () => !lomiAiOn() || offUntilReload;
 export const markClaudeOff = () => {
   offUntilReload = true;
 };
@@ -32,7 +34,7 @@ export const OFF_TOPIC_REPLY =
 export const offTopic = (q: string) => OFF_TOPIC.test(` ${normalizeVi(q)} `);
 
 export function claudeEligible(i: { stuck?: StuckKind; question: string; reply: string; risk: RiskScan | null; tarot?: boolean }): boolean {
-  if (offUntilReload || !i.stuck || i.tarot) return false;
+  if (!lomiAiOn() || offUntilReload || !i.stuck || i.tarot) return false;
   if (!ASK_KINDS.has(i.stuck)) return false;
   if (i.risk?.any) return false;
   // Câu đáp an toàn / cảnh báo / khủng hoảng soạn sẵn không bao giờ bị thay.
@@ -53,7 +55,7 @@ export const isHardOff = (code: unknown) => code === "AI_UNAVAILABLE" || code ==
  * câu trò chuyện chung → nhờ Claude đọc lại câu đó theo chủ đề. "Tâm sự" thì câu trò chuyện chung là đúng chỗ, không chuyển.
  */
 export function tabClaudeEligible(i: { tab: LomiTab | null; sense: boolean; question: string; risk: RiskScan | null }): boolean {
-  if (offUntilReload || !i.tab || i.tab === "heart" || !i.sense) return false;
+  if (!lomiAiOn() || offUntilReload || !i.tab || i.tab === "heart" || !i.sense) return false;
   if (i.risk?.any) return false;
   const q = i.question.trim();
   if (q.split(/\s+/).filter(Boolean).length < 3 || q.length > 1500) return false;
@@ -88,7 +90,7 @@ const structured = (m?: TalkMsg) =>
     m.places || m.search || m.searchAsk || m.dishPick || m.dishAsk || m.dish || m.faqId || m.med || m.drug || m.herb || m.diet || m.src || m.foodRev ||
     m.harm || m.risk || m.therapy || m.issue || m.taught);
 export function talkEligible(i: { tab: LomiTab | null; reply: TalkMsg; prev?: TalkMsg; question: string; risk: RiskScan | null }): boolean {
-  if (offUntilReload || i.tab !== "heart") return false;
+  if (!lomiAiOn() || offUntilReload || i.tab !== "heart") return false;
   if (i.risk?.any) return false;
   if (SAFETY_TEXT.test(i.reply.content) || (i.prev && SAFETY_TEXT.test(i.prev.content))) return false;
   if (structured(i.reply)) return false;
@@ -104,7 +106,7 @@ export function talkEligible(i: { tab: LomiTab | null; reply: TalkMsg; prev?: Ta
 //   Máy vẫn chạy TRƯỚC phần an toàn: câu nguy hiểm / khủng hoảng / cấp cứu / bị hại không gửi đi. Đang làm dở một luồng có cấu trúc
 //   (chọn loại hình, chọn món, rút bài, bài tập tâm lý…) hoặc bấm chip gợi ý → để máy đi tiếp như cũ.
 export function routeEligible(i: { tab: LomiTab | null; prev?: TalkMsg; typed: string; risk: RiskScan | null; danger: boolean }): boolean {
-  if (offUntilReload || i.tab === "heart") return false;
+  if (!lomiAiOn() || offUntilReload || i.tab === "heart") return false;
   if (i.danger || i.risk?.any) return false;
   if (i.prev && SAFETY_TEXT.test(i.prev.content)) return false;
   const p = i.prev;

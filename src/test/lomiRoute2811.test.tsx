@@ -3,6 +3,9 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { chat } from "./lomiChatHarness";
 import { parseRoute, routeEligible, routeKindOk } from "@/lib/lomiClaude";
+import { setLomiAi } from "@/lib/lomiAi";
+// 02/12 (B0): AI của Lomi mặc định TẮT (lib/lomiAi) — file này test chính phần AI nên bật lại.
+setLomiAi(true);
 
 type Body = { mode?: string; tab?: string; messages: { role: string; content: string }[] };
 let sent: Body[] = [];

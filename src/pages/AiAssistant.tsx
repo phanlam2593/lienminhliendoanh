@@ -11,6 +11,7 @@ import { speak, hasNameLetter } from "@/lib/lomiAddress";
 import { supabase } from "@/integrations/supabase/client";
 import { claudeEligible, isHardOff, markClaudeOff, OFF_TOPIC_REPLY, offTopic, parseRoute, routeEligible, routeKindOk, type RouteKind, tabClaudeEligible, talkConsent, talkEligible, withTabHint } from "@/lib/lomiClaude";
 import { useAuth } from "@/lib/auth";
+import { aiInvoke, lomiAiOn } from "@/lib/lomiAi";
 import { useLanguage } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { LomiMascot, type LomiMood } from "@/components/LomiMascot";
@@ -1734,7 +1735,7 @@ export function AiChat({
         .filter((m) => !m.note && !m.sticker && m.content?.trim())
         .slice(-8)
         .map((m) => ({ role: m.role, content: (m.role === "user" ? (m.raw ?? m.content) : (m.aiContent ?? m.content)).slice(0, 700) }));
-      const { data, error } = await supabase.functions.invoke("lomi-claude", { body: { mode: "route", tab: lomiTab.cur, messages: [...ctx, { role: "user", content: `[Mục đang chọn: ${tabL}] ${typed}` }] } });
+      const { data, error } = await aiInvoke("lomi-claude", { body: { mode: "route", tab: lomiTab.cur, messages: [...ctx, { role: "user", content: `[Mục đang chọn: ${tabL}] ${typed}` }] } });
       const r = !error ? parseRoute(data?.route) : null;
       if (r) return r;
       if (String(data?.error) !== "AI_LIMIT")
@@ -1757,7 +1758,7 @@ export function AiChat({
         .filter((m) => !m.note && !m.sticker && m.content?.trim())
         .slice(-11)
         .map((m) => ({ role: m.role, content: m.role === "user" ? (m.raw ?? m.content) : (m.aiContent ?? m.content) }));
-      const { data, error } = await supabase.functions.invoke("lomi-claude", { body: { mode: "talk", messages: [...ctx, { role: "user", content: q }] } });
+      const { data, error } = await aiInvoke("lomi-claude", { body: { mode: "talk", messages: [...ctx, { role: "user", content: q }] } });
       if (!error && typeof data?.reply === "string" && data.reply.trim()) text = data.reply.trim();
       else {
         if (String(data?.error) !== "AI_LIMIT")
@@ -1780,7 +1781,7 @@ export function AiChat({
         .filter((m) => !m.note && !m.sticker)
         .slice(-6)
         .map((m) => ({ role: m.role, content: m.role === "user" ? (m.raw ?? m.content) : (m.aiContent ?? m.content) }));
-      const { data, error } = await supabase.functions.invoke("lomi-claude", { body: { messages: [...ctx, { role: "user", content: tab ? withTabHint(q, tab) : q }], kind: kind ?? local.stuck } });
+      const { data, error } = await aiInvoke("lomi-claude", { body: { messages: [...ctx, { role: "user", content: tab ? withTabHint(q, tab) : q }], kind: kind ?? local.stuck } });
       if (!error && typeof data?.reply === "string" && data.reply.trim()) text = data.reply.trim();
       // 25/11: Claude không trả lời được (hết tiền, lỗi, quá tải…) → ghi lại mã lỗi cho admin xem, trước đây thất bại im lặng
       //   nên không biết vì sao Lomi vẫn đáp câu trên máy.
@@ -1935,7 +1936,9 @@ export function AiChat({
     return localReply(asked, { role: "assistant", content: res.text, local: true, places: res.places, quick: res.quick, dish: d.id, avoidIds, ...(place ? { dishPlace: place } : {}) });
   };
 
-  const send = async (text: string, forceAi = false, ro?: { show: string; kind?: RouteKind; alt?: string }) => {
+  const send = async (text: string, forceAi0 = false, ro?: { show: string; kind?: RouteKind; alt?: string }) => {
+    // 02/12 (B0): công tắc AI tắt (lib/lomiAi) → không lượt nào được ép đi đường AI.
+    const forceAi = forceAi0 && lomiAiOn();
     const typed = text.trim(); // câu NGUYÊN VĂN người dùng gõ — hiện trong bong bóng, gửi khi báo cáo / Dạy Lomi
     if (!typed || (busy && !ro)) return;
     // 28/11: lượt chạy lại sau khi AI viết lại câu (ro.show = câu người dùng thật sự gõ — bong bóng hiện câu đó, không hiện câu viết lại)
@@ -5033,7 +5036,7 @@ export function AiChat({
       .filter((m) => !m.note && !m.sticker)
       .slice(-12)
       .map(({ role, content, aiContent: ac }) => ({ role, content: ac ?? content }));
-    const { data, error } = await supabase.functions.invoke("ai-assistant", { body: { messages: ctx } });
+    const { data, error } = await aiInvoke("ai-assistant", { body: { messages: ctx } });
     setBusy(false);
     let code: string | null = null;
     if (error) {

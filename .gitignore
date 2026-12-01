@@ -25,3 +25,4 @@ dist-ssr
 
 # kết quả chạy bộ kiểm toán Lomi
 scripts/lomi-audit/out/
+scripts/lomi-audit/b0/out/

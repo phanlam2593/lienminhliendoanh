@@ -28,6 +28,8 @@ vi.mock("@/integrations/supabase/client", () => {
       //   test nào cần thì gán globalThis.__lomiInvoke để giả lời Claude và xem app gửi gì đi.
       functions: {
         invoke: (name: string, opts: unknown) => {
+          // 02/12 (B0): ghi lại mọi lời gọi edge function tới được "mạng" (test lomiNoAi kiểm không có function AI nào khi công tắc tắt).
+          ((globalThis as { __lomiNet?: string[] }).__lomiNet ??= []).push(name);
           const f = (globalThis as { __lomiInvoke?: (n: string, o: unknown) => unknown }).__lomiInvoke;
           return Promise.resolve(f ? f(name, opts) : { data: { fallback: true, error: "MEMBER_ONLY" }, error: null });
         },

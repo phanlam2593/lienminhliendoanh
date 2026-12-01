@@ -3,7 +3,7 @@
 // (suggestFaqs) để hỏi lại "Có phải bạn muốn hỏi…". KHÔNG dùng để tự trả lời. Lỗi / chậm / chưa đăng nhập → null (Lomi đáp như cũ).
 // 05/11: máy chủ không chạy được (thư viện mô hình nạp từ CDN → lỗi 500) và Kir muốn Lomi không phụ thuộc máy chủ →
 //   nguồn mặc định là bộ so khớp gần đúng TRÊN MÁY (lib/lomiFuzzy). Nguồn máy chủ vẫn giữ (remote) nếu sau này sửa xong.
-import { supabase } from "@/integrations/supabase/client";
+import { aiInvoke } from "@/lib/lomiAi";
 import { faqById, suggestFaqs } from "@/lib/lomiFaq";
 import { medNameOfId } from "@/lib/lomiMed";
 import { fuzzyTop } from "@/lib/lomiFuzzy";
@@ -21,7 +21,7 @@ export const localProvider: Provider = async (text) => fuzzyTop(text, 6).filter(
 
 export const remote: Provider = async (text) => {
   try {
-    const call = supabase.functions.invoke("lomi-understand", { body: { text, k: 6 } });
+    const call = aiInvoke("lomi-understand", { body: { text, k: 6 } });
     const res = await Promise.race([call, new Promise<null>((r) => setTimeout(() => r(null), TIMEOUT_MS))]);
     if (!res || res.error || !Array.isArray(res.data?.top)) return null;
     return (res.data.top as MeaningHit[]).filter((x) => typeof x?.id === "string" && typeof x?.score === "number");

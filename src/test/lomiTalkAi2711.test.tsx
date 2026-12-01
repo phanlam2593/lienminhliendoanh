@@ -4,6 +4,9 @@ import { afterEach, describe, expect, it } from "vitest";
 import { screen } from "@testing-library/react";
 import { chat } from "./lomiChatHarness";
 import { talkEligible } from "@/lib/lomiClaude";
+import { setLomiAi } from "@/lib/lomiAi";
+// 02/12 (B0): AI của Lomi mặc định TẮT (lib/lomiAi) — file này test chính phần AI nên bật lại.
+setLomiAi(true);
 
 type Sent = { name: string; body: { mode?: string; messages: { role: string; content: string }[] } };
 let sent: Sent[] = [];

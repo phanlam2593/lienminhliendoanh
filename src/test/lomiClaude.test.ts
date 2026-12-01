@@ -1,5 +1,8 @@
 import { describe, it, expect, beforeEach } from "vitest";
 import { claudeEligible, isHardOff, markClaudeOff, offTopic, resetClaudeOff } from "@/lib/lomiClaude";
+import { setLomiAi } from "@/lib/lomiAi";
+// 02/12 (B0): AI của Lomi mặc định TẮT (lib/lomiAi) — file này test chính phần AI nên bật lại.
+setLomiAi(true);
 
 const none = { crisis: null, denial: false, checkIn: false, urgent: false, harm: false, red: false, any: false };
 const base = { stuck: "fallback" as const, question: "cách trồng cây sen đá trong nhà", reply: "Câu này Lomi chưa biết", risk: none };

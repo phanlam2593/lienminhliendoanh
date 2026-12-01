@@ -4,6 +4,9 @@
 import { describe, expect, it } from "vitest";
 import { chat } from "./lomiChatHarness";
 import { tabClaudeEligible, withTabHint } from "@/lib/lomiClaude";
+import { setLomiAi } from "@/lib/lomiAi";
+// 02/12 (B0): AI của Lomi mặc định TẮT (lib/lomiAi) — file này test chính phần AI nên bật lại.
+setLomiAi(true);
 
 const T = 60000;
 
