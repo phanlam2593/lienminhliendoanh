@@ -35,7 +35,7 @@ describe("B0 — Lomi chạy KHÔNG có AI", () => {
     const risk = null;
     expect(claudeEligible({ stuck: "fallback", question: "có cách nào chữa dứt điểm không", reply: "…", risk })).toBe(false);
     expect(tabClaudeEligible({ tab: "health", sense: true, question: "a mệt mỏi quá trời luôn", risk })).toBe(false);
-    expect(talkEligible({ tab: "heart", reply: { content: "Lomi nghe nè" }, question: "a buồn quá", risk })).toBe(false);
+    expect(talkEligible({ tab: "heart", reply: { role: "assistant", content: "Lomi nghe nè" }, question: "a buồn quá", risk })).toBe(false);
     expect(routeEligible({ tab: "food", typed: "quán lẩu cho nhóm 6 người", risk, danger: false })).toBe(false);
   });
 
