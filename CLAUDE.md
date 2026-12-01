@@ -34,3 +34,7 @@
 ## Nội dung sức khoẻ có nguồn (29/11)
 22. Thẻ bệnh Long Châu (lc-*): viết file scripts/medkb-gpt/lc-NNN.rewrite.json → `python3 scripts/medkb-rewrite.py <file>` (CHỈ chạy 1 lần mỗi file) → `node scripts/medkb-check.mjs` (mốc 1075 lỗi, không được tăng). Ghi "lượt trong ngày", không ghi "lần/ngày". Không viết lại lc-di-vat-trong-tai.
 23. Mẹo dân gian (src/lib/lomiFolk.ts): mỗi ý phải có trong trang nguồn mà Claude TỰ MỞ đọc — kết quả ChatGPT chỉ là gợi ý. Mục mới thêm cuối mảng FOLK, dùng `ctx` để không giành câu hỏi thường; thêm test vào src/test/lomiFolk.test.ts.
+
+## Lomi không AI (02/12)
+24. AI của Lomi TẮT (Kir: "tạm tắt", mục tiêu Lomi chạy không cần mô hình AI). Công tắc duy nhất: src/lib/lomiAi.ts (bật lại: VITE_LOMI_AI=on). Mọi lời gọi lomi-claude / ai-assistant / lomi-understand PHẢI qua aiInvoke(); test src/test/lomiNoAi.test.tsx hỏng nếu có gọi AI lọt. Quy tắc 16–19 chỉ áp dụng khi bật lại.
+25. Hiểu tiếng Việt trên máy: đọc cấu trúc câu ở src/lib/viAnalyze.ts, cách nói theo khái niệm ở src/lib/viLexicon.ts — thêm DỮ LIỆU / nhóm từ ở đó thay vì thêm regex cho từng câu. Đo bằng scripts/lomi-audit/b0 (doclap.json, gpt_holdout.json là bộ giữ riêng — KHÔNG chỉnh luật theo câu trong đó; chỉnh theo dev_b*.json).
