@@ -11,6 +11,7 @@
 import { registerVi, VN } from "@/lib/viMatch";
 import { APP, maskStrict } from "@/lib/lomiAccent";
 import { VR } from "@/lib/viMatch";
+import { bizAct, otherOwner } from "@/lib/viAnalyze";
 export type FaqCat = "start" | "offers" | "explore" | "biz" | "quet" | "rides" | "chat" | "profile" | "account";
 export type Faq = { id: string; cat: FaqCat; q: { vi: string; en: string }; a: { vi: string; en: string }; kw: string[] };
 
@@ -562,6 +563,9 @@ export function matchFaq(text: string): Faq | null {
   //   ("ngon", "ngủ") từng khớp từ khoá "ngôn ngữ" của câu đổi giao diện. Không phải câu hỏi app → để lớp sức khoẻ trả lời.
   //   (so trên chữ CÓ DẤU — bỏ dấu thì "đâu" trùng "đau", "hồ" trùng "ho"; câu gõ không dấu thì bỏ qua bước này)
   if (/[^\x00-\x7F]/.test(text) && HEALTH_TALK.test(` ${text.normalize("NFC").toLowerCase()} `) && !APP_NOUN.test(` ${normalizeVi(maskStrict(text, APP))} `)) return null;
+  // 02/12 (B1 — lib/viAnalyze): câu nói chuyện KINH DOANH của người nói ("kinh doanh lẩu nướng có lời không", "nhập hàng để bán online"),
+  //   hoặc kể về quán / việc của NGƯỜI KHÁC ("nhà hàng anh họ mình được lên báo") mà không nhắc thứ gì của app → không phải hỏi cách dùng app.
+  if ((bizAct(text) || otherOwner(text)) && !APP_NOUN.test(` ${normalizeVi(maskStrict(text, APP))} `)) return null;
   // 01/11: "không / chưa" ĐỨNG CUỐI câu là từ hỏi có / không, không phải phủ định — "quán này có ưu đãi không" từng khớp
   //   "Quán KHÔNG giữ đúng ưu đãi thì sao" (báo cáo quán). Chỉ bỏ khi câu còn từ khác để chấm điểm.
   const qTail = text.replace(/\s+(?:không|ko|k|hông|hong|khum|chưa)\s*[?!.…]*\s*$/iu, " ").trim();

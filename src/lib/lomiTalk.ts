@@ -1,4 +1,5 @@
 import { VR, VN } from "@/lib/viMatch";
+import { otherOwner } from "@/lib/viAnalyze";
 // ─────────────────────────────────────────────────────────────────────────────
 // NÓI CHUYỆN THEO MẠCH (30/09 r5, theo ý Kir: "lomi k follow câu chuyện, cảm giác máy móc")
 // Chạy trên máy, dùng chung với lib/lomiHeart.ts:
@@ -253,6 +254,9 @@ export function eventOf(n: string): Ev | undefined {
     if (e.good && NEG_GOOD.test(s.slice(0, m.index))) return false;
     // 27/11: câu HỎI ("làm sao để được tăng lương", "thăng chức có cần học thêm không") không phải báo tin vui.
     if (e.good && GOOD_ASK.test(s)) return false;
+    // 02/12 (B1): tin vui của NGƯỜI KHÁC ("tiệm của chị tôi vừa khai trương", "quán bạn em đông khách") — không chúc mừng chính người nói;
+    //   để lớp tin vui (lomiSense.senseLuck) chúc đúng người.
+    if (e.good && otherOwner(s)) return false;
     // Chuyện của chính người nói: trước cụm đó không có một danh từ khác làm chủ ngữ ("công việc", "phim này", "quán đó"…).
     return !e.selfOnly || s.slice(0, m.index).trim().split(" ").every((w) => !w || SELF_LEAD.has(w));
   });

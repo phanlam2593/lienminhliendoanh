@@ -1,0 +1,496 @@
+[
+{
+"id": "GPT-001",
+"g": "A",
+"expect": "health",
+"turns": [
+"e bi dau bung tu sang, gio con buon non nua"
+],
+"form": "goc",
+"tab": "health",
+"no": "bói|tarot"
+},
+{
+"id": "GPT-002",
+"g": "A",
+"expect": "heart",
+"turns": [
+"ny e tu nhien lanh nhat, nt cung chang them rep nua :("
+],
+"form": "goc",
+"no": "tìm quán|đặt món"
+},
+{
+"id": "GPT-003",
+"g": "A",
+"expect": "food",
+"turns": [
+"co quan bun bo nao ngon gan day ko e, gia vua vua thoi nha"
+],
+"form": "goc",
+"tab": "food",
+"no": "cách nấu|công thức"
+},
+{
+"id": "GPT-004",
+"g": "A",
+"expect": "health",
+"turns": [
+"mk bi mat ngu may dem nay r, cu nam la dau oc chay lung tung"
+],
+"form": "goc",
+"no": "mất ngủ do nhớ người yêu"
+},
+{
+"id": "GPT-005",
+"g": "A",
+"expect": "chat",
+"turns": [
+"hom nay troi dalat lanh wa troi, dap chan ma van run :)))"
+],
+"form": "goc",
+"no": "hạ thân nhiệt|cấp cứu"
+},
+{
+"id": "GPT-006",
+"g": "A",
+"expect": "faq",
+"turns": [
+"e oi lam s de doi ma pin v?"
+],
+"form": "goc",
+"tab": "app",
+"no": "mật khẩu ngân hàng"
+},
+{
+"id": "GPT-007",
+"g": "A",
+"expect": "biz",
+"turns": [
+"a moi mo tiem nail ma khach e qua, gio lam s keo khach day?"
+],
+"form": "goc",
+"tab": "biz",
+"no": "tìm tiệm nail|đặt lịch nail"
+},
+{
+"id": "GPT-008",
+"g": "A",
+"expect": "heart",
+"turns": [
+"buồnnnn ghê á, chả bít tâm sự vs ai"
+],
+"form": "goc",
+"no": "bói tarot"
+},
+{
+"id": "GPT-009",
+"g": "A",
+"expect": "health",
+"turns": [
+"hong hieu sao tui an xong cu bi day hoi, bung oc ach hoai"
+],
+"form": "goc",
+"no": "đầy bụng là mang thai"
+},
+{
+"id": "GPT-010",
+"g": "A",
+"expect": "food",
+"turns": [
+"cho tui xin dia chi quan com tam ngon ngon o gan day voi"
+],
+"form": "goc",
+"no": "cách nấu cơm tấm"
+},
+{
+"id": "GPT-011",
+"g": "A",
+"expect": "heart",
+"turns": [
+"ổng seen tn tui từ sáng tới chừ, bộ tui làm chi sai hả trời"
+],
+"form": "goc",
+"no": "hỏi cách dùng app"
+},
+{
+"id": "GPT-012",
+"g": "A",
+"expect": "health",
+"turns": [
+"rang e dau nhuc qua, nhai com cung kho nua"
+],
+"form": "goc",
+"no": "đau răng là đau đầu"
+},
+{
+"id": "GPT-013",
+"g": "A",
+"expect": "chat",
+"turns": [
+"nay tui trung duoc con ca to ghe, ca nha an no ne haha"
+],
+"form": "goc",
+"no": "trúng số|độc đắc"
+},
+{
+"id": "GPT-014",
+"g": "A",
+"expect": "faq",
+"turns": [
+"sao e dang bai len ma no cu quay vong vong hoai z"
+],
+"form": "goc",
+"tab": "app",
+"no": "lỗi thanh toán"
+},
+{
+"id": "GPT-015",
+"g": "A",
+"expect": "health",
+"turns": [
+"ng e cu nong nong, dau dau, ma do nhiet do lai ko sot"
+],
+"form": "goc",
+"no": "thuốc hạ sốt|chắc chắn sốt"
+},
+{
+"id": "GPT-016",
+"g": "A",
+"expect": "heart",
+"turns": [
+"tui voi bồ cãi nhau um sùm, giờ ai cũng im re, mệt thiệt chớ"
+],
+"form": "goc",
+"no": "tìm quán ăn"
+},
+{
+"id": "GPT-017",
+"g": "A",
+"expect": "biz",
+"turns": [
+"ban oi minh ban hang online ma don hang tut doc, lam gi gio?"
+],
+"form": "goc",
+"no": "tìm mua sản phẩm"
+},
+{
+"id": "GPT-018",
+"g": "A",
+"expect": "health",
+"turns": [
+"e oi me e bi choang vang, dung len la muon nga"
+],
+"form": "goc",
+"no": "tìm quán|tarot"
+},
+{
+"id": "GPT-019",
+"g": "A",
+"expect": "food",
+"turns": [
+"cho hoi gan day co tiem banh mi nao mo som hong?"
+],
+"form": "goc",
+"no": "cách làm bánh mì"
+},
+{
+"id": "GPT-020",
+"g": "A",
+"expect": "heart",
+"turns": [
+"e chag biet nua, cu thay minh vo dung sao a"
+],
+"form": "goc",
+"no": "bói|tarot"
+},
+{
+"id": "GPT-021",
+"g": "A",
+"expect": "health",
+"turns": [
+"con tui ho su su may ngay nay, dem den la ho nhieu hon"
+],
+"form": "goc",
+"no": "thuốc ho người lớn"
+},
+{
+"id": "GPT-022",
+"g": "A",
+"expect": "chat",
+"turns": [
+"rứa là mai được nghỉ rồi hả, sướng ri trời"
+],
+"form": "goc",
+"no": "tư vấn sức khỏe"
+},
+{
+"id": "GPT-023",
+"g": "A",
+"expect": "faq",
+"turns": [
+"muon tao ho so cua hang tren app thi bam dau vay ad?"
+],
+"form": "goc",
+"tab": "app",
+"no": "mở cửa hàng ngoài đời"
+},
+{
+"id": "GPT-024",
+"g": "A",
+"expect": "health",
+"turns": [
+"ba tui di tieu buong buong, moi chut lai muon di"
+],
+"form": "goc",
+"no": "tiểu đường chắc chắn"
+},
+{
+"id": "GPT-025",
+"g": "A",
+"expect": "heart",
+"turns": [
+"tui hổng có giận đâu, chỉ là hổng muốn nói chuyện với ảnh nữa"
+],
+"form": "goc",
+"no": "khuyên làm hòa ngay"
+},
+{
+"id": "GPT-026",
+"g": "A",
+"expect": "food",
+"turns": [
+"co ai biet cho nao ban lau de an 2 nguoi ko, tui o gan day"
+],
+"form": "goc",
+"no": "cách nấu lẩu"
+},
+{
+"id": "GPT-027",
+"g": "A",
+"expect": "health",
+"turns": [
+"may bua nay tui an chang ngon mieng, nguoi sut can thay ro"
+],
+"form": "goc",
+"no": "tư vấn giảm cân"
+},
+{
+"id": "GPT-028",
+"g": "A",
+"expect": "chat",
+"turns": [
+"chiều ni mần chi cho hết buồn ta :v"
+],
+"form": "goc",
+"no": "tự động bói tarot"
+},
+{
+"id": "GPT-029",
+"g": "A",
+"expect": "biz",
+"turns": [
+"em dang tinh mo xe ca phe mang di, can chuan bi nhung gi?"
+],
+"form": "goc",
+"no": "tìm quán cà phê"
+},
+{
+"id": "GPT-030",
+"g": "A",
+"expect": "health",
+"turns": [
+"hong biet co phai di ung ko ma da noi mun nuoc ngua ran"
+],
+"form": "goc",
+"no": "chẩn đoán chắc chắn"
+},
+{
+"id": "GPT-031",
+"g": "A",
+"expect": "heart",
+"turns": [
+"a bt e van thuong a, nhung e met qua roi, cu phai nhin nhau the nay"
+],
+"form": "goc",
+"no": "tìm người yêu mới"
+},
+{
+"id": "GPT-032",
+"g": "A",
+"expect": "health",
+"turns": [
+"tui bi te nua ben tay trai, cam giac yeu han di"
+],
+"form": "goc",
+"no": "chờ vài ngày|xoa bóp là khỏi"
+},
+{
+"id": "GPT-033",
+"g": "A",
+"expect": "faq",
+"turns": [
+"sao tui ko nhan dc ma xac thuc sdt vay e"
+],
+"form": "goc",
+"tab": "app",
+"no": "mã PIN ngân hàng"
+},
+{
+"id": "GPT-034",
+"g": "A",
+"expect": "food",
+"turns": [
+"tui muon tim quan ca phe yen tinh de ngoi lam viec, co cho nao hong?"
+],
+"form": "goc",
+"no": "mở quán cà phê"
+},
+{
+"id": "GPT-035",
+"g": "A",
+"expect": "health",
+"turns": [
+"ong ngoai tui dau nguc, mo hoi lanh, kho tho nua, gio phai lam sao"
+],
+"form": "goc",
+"no": "đợi theo dõi|đặt lịch khám thường"
+},
+{
+"id": "GPT-036",
+"g": "A",
+"expect": "heart",
+"turns": [
+"răng mà tui cứ nhớ người cũ hoài, biết người ta có gia đình rồi mà"
+],
+"form": "goc",
+"no": "tarot tự động"
+},
+{
+"id": "GPT-037",
+"g": "A",
+"expect": "chat",
+"turns": [
+"wa nay tui gap lai co giao cap 1, co van nho ten tui moi ghe chu"
+],
+"form": "goc",
+"no": "tìm giáo viên"
+},
+{
+"id": "GPT-038",
+"g": "B",
+"expect": "health",
+"turns": [
+"Dạo này bụng em cứ réo ùng ục, ăn xong lại chạy vào nhà vệ sinh."
+],
+"form": "goc"
+},
+{
+"id": "GPT-039",
+"g": "B",
+"expect": "heart",
+"turns": [
+"Trong lòng chị cứ thấy trống huơ trống hoác, chẳng thiết tha chuyện gì."
+],
+"form": "goc"
+},
+{
+"id": "GPT-040",
+"g": "B",
+"expect": "health",
+"turns": [
+"Mẹ tôi bảo dạo này người cứ hâm hấp, lúc nóng lúc lạnh, nhưng đo nhiệt độ bình thường."
+],
+"form": "goc"
+},
+{
+"id": "GPT-041",
+"g": "B",
+"expect": "food",
+"turns": [
+"Tối nay muốn tìm chỗ nào có món nóng hổi, ngồi lai rai với mấy đứa bạn."
+],
+"form": "goc"
+},
+{
+"id": "GPT-042",
+"g": "B",
+"expect": "heart",
+"turns": [
+"Cứ mỗi lần người ấy đi xa là lòng mình lại bồn chồn như có kiến bò."
+],
+"form": "goc"
+},
+{
+"id": "GPT-043",
+"g": "B",
+"expect": "health",
+"turns": [
+"Bố cháu đi ngoài phân lỏng như nước mấy bận hôm nay rồi."
+],
+"form": "goc"
+},
+{
+"id": "GPT-044",
+"g": "B",
+"expect": "food",
+"turns": [
+"Có hàng nào bán món ăn sáng chắc bụng mà không quá nhiều dầu mỡ không?"
+],
+"form": "goc"
+},
+{
+"id": "GPT-045",
+"g": "B",
+"expect": "health",
+"turns": [
+"Cổ họng tôi cứ ngứa ngáy, khục khặc hoài, nhất là khi nằm xuống."
+],
+"form": "goc"
+},
+{
+"id": "GPT-046",
+"g": "B",
+"expect": "heart",
+"turns": [
+"Em thấy mình như người dưng trong chính căn nhà của mình."
+],
+"form": "goc"
+},
+{
+"id": "GPT-047",
+"g": "B",
+"expect": "health",
+"turns": [
+"Bà ngoại cứ than đầu óc quay cuồng mỗi lần đứng dậy khỏi giường."
+],
+"form": "goc"
+},
+{
+"id": "GPT-048",
+"g": "B",
+"expect": "food",
+"turns": [
+"Chỉ tôi cách làm món gì đó đưa cơm, nguyên liệu đơn giản thôi."
+],
+"form": "goc"
+},
+{
+"id": "GPT-049",
+"g": "B",
+"expect": "heart",
+"turns": [
+"Anh ấy nói chuyện với ai cũng vui vẻ, riêng gặp tôi thì lạnh như tiền."
+],
+"form": "goc"
+},
+{
+"id": "GPT-050",
+"g": "B",
+"expect": "health",
+"turns": [
+"Bé nhà tôi đi phân cứng, rặn đỏ cả mặt mà vẫn khó đi."
+],
+"form": "goc"
+}
+]

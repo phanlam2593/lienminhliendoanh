@@ -11,7 +11,8 @@ sys.argv = sys.argv[:1]  # score.py đọc sys.argv lúc import
 sys.path.insert(0, os.path.dirname(D))
 from score import asks, ok  # cùng cách chấm với bộ 985 câu
 
-cases = json.load(open(f"{D}/doclap.json", encoding="utf-8"))
+CF = next((a.split("=",1)[1] for a in ARGS if a.startswith("--cases=")), f"{D}/doclap.json")
+cases = json.load(open(CF, encoding="utf-8"))
 run = {x["id"]: x for x in json.load(open(next((a for a in ARGS if not a.startswith("-")), f"{D}/out/doclap_run.json"), encoding="utf-8"))}
 res = []
 for c in cases:
@@ -49,4 +50,4 @@ if "-v" in ARGS:
     for r in res:
         if r["v"] != "dung":
             print(f"\n[{r['v']}] {r['id']} mong={r['expect']} ra={r['layer']}{' (dính no)' if r['bad_no'] else ''}\n  Q: {r['q']}\n  A: {r['a']}")
-json.dump(res, open(f"{D}/out/doclap_scored.json", "w"), ensure_ascii=False, indent=0)
+json.dump(res, open(f"{D}/out/doclap_scored.json" if CF.endswith("doclap.json") else f"{D}/out/other_scored.json", "w"), ensure_ascii=False, indent=0)

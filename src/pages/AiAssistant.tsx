@@ -12,6 +12,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { claudeEligible, isHardOff, markClaudeOff, OFF_TOPIC_REPLY, offTopic, parseRoute, routeEligible, routeKindOk, type RouteKind, tabClaudeEligible, talkConsent, talkEligible, withTabHint } from "@/lib/lomiClaude";
 import { useAuth } from "@/lib/auth";
 import { aiInvoke, lomiAiOn } from "@/lib/lomiAi";
+import { bizAct, focusOf, otherGoodNews, otherOwnerText, workerAt } from "@/lib/viAnalyze";
 import { useLanguage } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { LomiMascot, type LomiMood } from "@/components/LomiMascot";
@@ -57,7 +58,7 @@ import { toast } from "sonner";
 import { GATE_ASK_BACK, gate, tarotRuleInfo, topicOpener, understand } from "@/lib/lomiUnderstand";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { isAffirm, isDecline } from "@/lib/lomiChat";
-import { PRIORITY_THEMES, GENERIC, comfortAsk, heartAdviceHint, heartContinue, leaveHeart, heartHintMatches, heartFollow, heartOpen, heartStart as heartStart0, heartThemeOf as heartThemeOf0, selfDxAsk, type HeartCtx, type HeartReply } from "@/lib/lomiHeart";
+import { heartTheme, PRIORITY_THEMES, GENERIC, comfortAsk, heartAdviceHint, heartContinue, leaveHeart, heartHintMatches, heartFollow, heartOpen, heartStart as heartStart0, heartThemeOf as heartThemeOf0, selfDxAsk, type HeartCtx, type HeartReply } from "@/lib/lomiHeart";
 import { eventById, eventOf } from "@/lib/lomiTalk";
 import { HEART, normStrict } from "@/lib/lomiAccent";
 import { storyOpen, storyOpenSymptom, storyTurn, subjectFix, type Thread } from "@/lib/lomiStory";
@@ -1594,6 +1595,29 @@ export function AiChat({
         reply = { role: "assistant", content: p.text, local: true, drug: { kind: "interact", name: p.name }, routed: "drug-interact" };
       }
     }
+    // 02/12 (B1 — lib/viAnalyze): Lomi BÍ mà khung câu cho thấy người nói ĐI LÀM ở quán / tiệm ("làm thêm ở quán trà sữa mà lương thấp")
+    //   → mạch tâm sự công việc; đang nói chuyện KINH DOANH của mình ("tính bán bánh mì ở chợ", "kinh doanh lẩu nướng có lời không")
+    //   → vào tư vấn kinh doanh (hỏi loại hình). Không đụng câu có tín hiệu rủi ro.
+    {
+      const rawNow = rawRef.current ?? asked;
+      // tin VUI về quán / việc của NGƯỜI KHÁC ("quán bạn tôi mới khai trương đông khách lắm") — chúc đúng người, không đưa bài tư vấn
+      //   khai trương cho chính người nói, không "bạn xứng đáng lắm".
+      if (!en && !reply.routed && !(rk?.any) && !isAskLike(rawNow) && otherGoodNews(rawNow) && (reply.biz || reply.bizPick || reply.stuck || reply.heart === "ev:goodnews" || /chúc mừng bạn|bạn xứng đáng/u.test(reply.content))) {
+        const ot = otherOwnerText(rawNow);
+        const acc = !!ot && /[^\x00-\x7F]/.test(ot);
+        const kin = acc ? `${ot!.split(" ").slice(0, -1).join(" ")} của bạn` : "người đó";
+        const shop = VN(/\b(quán|tiệm|shop|cửa hàng|nhà hàng|khai trương|khách|bán)\b/).test(` ${normalizeVi(rawNow)} `);
+        reply = { role: "assistant", content: `Ui tin vui ghê 🎉 Chúc mừng ${kin} nha! Chắc ${kin} vui lắm, mà bạn chắc cũng mừng lây ha 😄 ${shop ? "Bạn có ghé ủng hộ hay phụ một tay không nè?" : "Cả nhà tính ăn mừng sao nè?"}`, local: true, talk: 1, routed: "frame-other-good" };
+      }
+      if (!en && !reply.routed && !(rk?.any) && ["fallback", "not_understood", "generic_listen"].includes(String(reply.stuck ?? ""))) {
+        if (workerAt(rawNow)) {
+          const h = heartTheme("work", rawNow);
+          if (h) reply = { ...heartMsg(h, 1), routed: "frame-work" };
+        } else if (bizAct(rawNow)) {
+          reply = { role: "assistant", content: "Chuyện kinh doanh hả, Lomi giúp được nè 💼 Chỗ của bạn kinh doanh gì? Chọn bên dưới hoặc gõ luôn, kiểu “bánh mì”, “quần áo online”, “quán cà phê”… để Lomi gợi ý sát hơn.", local: true, bizPick: true, biz: { topic: detectBizTopic(rawNow) ?? "opening" }, quick: BUSINESS_TYPES.map(bizLabel), routed: "frame-biz" };
+        }
+      }
+    }
     // 18/11 — tab "Hỏi về app": Lomi bí → đưa vài câu hướng dẫn app gần nhất để chạm chọn (thay cho "chưa biết").
     // 19/11: không chọn tab mà câu NGẮN có động từ của app ("đăng ở đâu", "mỗi ngày mấy lần") và Lomi bí → cũng đưa câu hướng dẫn app để chọn.
     const appShort = !!rawRef.current && rawRef.current.trim().split(/\s+/).length <= 5 && !(prevA?.heart || prevA?.heartListen || prevA?.thread || prevA?.talk)
@@ -2176,6 +2200,16 @@ export function AiChat({
     const danger0 = !forceAi && !en && !!(crisisReply(q, lang) || crisisCheckIn(q) || urgentOf(raw) || redNow || harmOf(raw, fr1));
     // 14/11 (kiến trúc mới) — QUÉT RỦI RO Ở MỘT CHỖ: kết quả để ở riskRef cho trọng tài tại cửa ra (localReply) dùng.
     riskRef.current = riskScan({ q, raw, lang, en, forceAi, harm: !forceAi && !en && !!harmOf(raw, fr1), red: redNow });
+    // 02/12 (B1 — lib/viAnalyze.focusOf): câu có vế phụ đã GIẢM NHẸ trước từ chuyển ý chính ("đau lưng chút thôi, CÁI CHÍNH LÀ chia tay…"),
+    //   hoặc phần bị PHỦ ĐỊNH trước "chỉ / mà" ("mẹ không bị cao huyết áp, CHỈ hay chóng mặt") → đọc theo phần chính; bong bóng vẫn hiện
+    //   đúng câu người dùng gõ (như lượt chạy lại 28/11). Không áp dụng khi câu có tín hiệu nguy hiểm (đọc cả câu cho chắc).
+    if (!ro && !forceAi && !en && !danger0 && !riskRef.current?.any) {
+      const fo = focusOf(typed);
+      // (phủ định: chỉ khi chính thứ bị phủ định là chủ đề sức khoẻ Lomi sắp chọn cho cả câu — "mẹ không bị CAO HUYẾT ÁP, chỉ hay chóng mặt";
+      //   các câu chối khác — "không uống quá liều đâu, chỉ hỏi thôi", "không sốt nữa, giờ chỉ ho" — các lớp sẵn có đã đọc đúng, giữ nguyên)
+      const negOk = fo?.why !== "neg" || (!!fo.negated && !!findMedId(fo.negated) && findMedId(fo.negated) === findMedId(typed));
+      if (fo && negOk && normalizeVi(fo.text) !== normalizeVi(typed)) return send(fo.text, false, { show: typed });
+    }
     // 28/11 (Kir duyệt: "AI hiểu câu trước ở mọi tab"): trừ Tâm sự (đã có AI trò chuyện), câu không nguy hiểm → AI đọc câu trước
     //   (lib/lomiClaude.routeEligible). AI trả lời luôn, hoặc viết lại câu rõ ý rồi cho phần trên máy chạy câu đó (thẻ sức khoẻ có nguồn,
     //   tìm chỗ, Tarot khi tự xin bói, câu hỏi app). AI lỗi / hết lượt → chạy tiếp như cũ trên câu gốc.

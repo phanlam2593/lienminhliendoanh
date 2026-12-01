@@ -1133,6 +1133,11 @@ function emotionOf(n: string): string | undefined {
 }
 
 /** Mở màn tâm sự (nút "Tâm sự cùng Lomi"). */
+/** 02/12 (B1): mở mạch tâm sự theo một chủ đề đã biết (vd khung câu cho thấy chuyện đi làm → "work"), khi các mẫu của chủ đề chưa bắt được câu. */
+export function heartTheme(id: string, text: string): HeartReply | null {
+  const t = byId(id);
+  return t ? themeReply(t, normStrict(text, HEART), false) : null;
+}
 export function heartOpen(): HeartReply {
   return { text: pick("open", OPEN), quick: [], theme: "open" };
 }

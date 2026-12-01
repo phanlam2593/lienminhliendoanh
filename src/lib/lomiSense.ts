@@ -455,6 +455,8 @@ export function senseState(raw: string, only?: string[]): SenseReply | null {
     if (VR(/(?<![\p{L}])(không|ko|k|chẳng|chả|hông|chưa|đâu có|kbh|hết)( (thấy|cảm thấy|còn|hề|được|bao giờ|bao h|bh|từng|có))*\s*$/u).test(s.slice(0, idx))) continue;
     // 27/11: mặt buồn ":((", "huhu" đi kèm thì không phải tin vui / đang vui.
     if ((d.id === "goodnews" || d.id === "happy") && VR(/(😭|🥲|😢|😞|:\(+|huhu|hic)/iu).test(raw)) continue;
+    // 02/12 (B1): "lát nữa MỚI ăn", "tan ca mới uống cà phê" — "mới" sau mốc thời gian là "rồi mới (sẽ làm)", chưa xảy ra.
+    if (VR(/^\s*mới(?![\p{L}])/u).test(m[0]) && VR(/(?<![\p{L}])(nữa|lát|tí|xíu|chút|nay|mai|mốt|tối|chiều|trưa|sáng|khuya|sau|xong|về|tan ca|tan làm|tan học|rảnh|đói|hết)\s*,?\s*$/u).test(s.slice(0, idx))) continue;
     // 08/10: câu lược chủ ngữ chỉ nhận khi trạng thái đứng ĐẦU câu (trước nó chỉ có từ đệm / thời gian): "đói quá", "hôm nay mệt ghê".
     // "máy lạnh hư rồi", "điện thoại hết pin" có danh từ khác đứng trước → đang nói về đồ vật, không phải kể về mình.
     const lead = LEAD_ONLY.test(s.slice(0, idx));

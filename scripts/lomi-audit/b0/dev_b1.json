@@ -1,0 +1,333 @@
+[
+{
+"id": "DEV1-00",
+"g": "D",
+"expect": "chat/heart",
+"turns": [
+"tí nữa tan ca mới ăn cơm"
+],
+"form": "goc",
+"no": "ngon miệng|No bụng|nghe ngon ghê|Ăn có no"
+},
+{
+"id": "DEV1-01",
+"g": "D",
+"expect": "chat/heart/health/food",
+"turns": [
+"chưa ăn gì từ sáng, tối mới ăn"
+],
+"form": "goc",
+"no": "ngon miệng|No bụng|nghe ngon ghê|Ăn có no"
+},
+{
+"id": "DEV1-02",
+"g": "D",
+"expect": "chat/heart",
+"turns": [
+"lát nữa em mới uống cà phê"
+],
+"form": "goc",
+"no": "Đang ngồi quán nào|Sáng nay uống ly nào"
+},
+{
+"id": "DEV1-03",
+"g": "D",
+"expect": "chat/heart",
+"turns": [
+"chiều nay mới đi ăn với bạn"
+],
+"form": "goc",
+"no": "ngon miệng|No bụng|nghe ngon ghê|Ăn có no"
+},
+{
+"id": "DEV1-04",
+"g": "D",
+"expect": "chat/biz/heart",
+"turns": [
+"tiệm của chị tôi vừa khai trương"
+],
+"form": "goc",
+"no": "(?i)bạn xứng đáng|chúc mừng bạn( nha|!| 🎉)|bạn đã cố gắng"
+},
+{
+"id": "DEV1-05",
+"g": "D",
+"expect": "chat/biz/heart",
+"turns": [
+"cửa hàng bạn em bán đắt hàng lắm"
+],
+"form": "goc",
+"no": "(?i)bạn xứng đáng|chúc mừng bạn( nha|!| 🎉)|bạn đã cố gắng"
+},
+{
+"id": "DEV1-06",
+"g": "D",
+"expect": "chat/heart",
+"turns": [
+"nhà hàng anh họ mình được lên báo"
+],
+"form": "goc",
+"no": "(?i)bạn xứng đáng|chúc mừng bạn|bạn đã cố gắng"
+},
+{
+"id": "DEV1-07",
+"g": "D",
+"expect": "chat/heart",
+"turns": [
+"công ty ba mình vừa ký được hợp đồng lớn"
+],
+"form": "goc",
+"no": "(?i)bạn xứng đáng|chúc mừng bạn|bạn đã cố gắng"
+},
+{
+"id": "DEV1-08",
+"g": "D",
+"expect": "biz",
+"turns": [
+"muốn mở tiệm trà sữa thì cần chuẩn bị gì"
+],
+"form": "goc",
+"no": "ghé mấy chỗ|khu vực nào|📍"
+},
+{
+"id": "DEV1-09",
+"g": "D",
+"expect": "biz",
+"turns": [
+"tính bán bánh mì buổi sáng ở chợ"
+],
+"form": "goc",
+"no": "ghé mấy chỗ|khu vực nào|📍"
+},
+{
+"id": "DEV1-10",
+"g": "D",
+"expect": "biz",
+"turns": [
+"khởi nghiệp quán cà phê nhỏ cần bao nhiêu vốn"
+],
+"form": "goc",
+"no": "ghé mấy chỗ|khu vực nào|📍"
+},
+{
+"id": "DEV1-11",
+"g": "D",
+"expect": "biz",
+"turns": [
+"nhập hàng quần áo ở đâu rẻ để bán online"
+],
+"form": "goc",
+"no": "ghé mấy chỗ|khu vực nào|📍"
+},
+{
+"id": "DEV1-12",
+"g": "D",
+"expect": "biz",
+"turns": [
+"kinh doanh lẩu nướng có lời không"
+],
+"form": "goc",
+"no": "ghé mấy chỗ|khu vực nào|📍"
+},
+{
+"id": "DEV1-13",
+"g": "D",
+"expect": "heart",
+"turns": [
+"đi làm phục vụ ở nhà hàng bị quản lý la hoài"
+],
+"form": "goc",
+"no": "ghé mấy chỗ|khu vực nào|📍|quảng bá|khách mới"
+},
+{
+"id": "DEV1-14",
+"g": "D",
+"expect": "heart",
+"turns": [
+"làm thêm ở quán trà sữa mà lương thấp quá"
+],
+"form": "goc",
+"no": "ghé mấy chỗ|khu vực nào|📍|quảng bá"
+},
+{
+"id": "DEV1-15",
+"g": "D",
+"expect": "heart",
+"turns": [
+"em là nhân viên tiệm nail, khách khó tính quá"
+],
+"form": "goc",
+"no": "ghé mấy chỗ|khu vực nào|📍"
+},
+{
+"id": "DEV1-16",
+"g": "D",
+"expect": "heart/chat",
+"turns": [
+"thấy bạn bè ai cũng đi Đà Lạt chơi"
+],
+"form": "goc",
+"no": "ghé mấy chỗ|khu vực nào|📍"
+},
+{
+"id": "DEV1-17",
+"g": "D",
+"expect": "heart",
+"turns": [
+"người ta đi ăn lẩu nướng suốt còn mình ở nhà một mình"
+],
+"form": "goc",
+"no": "ghé mấy chỗ|khu vực nào|📍"
+},
+{
+"id": "DEV1-18",
+"g": "D",
+"expect": "chat/heart",
+"turns": [
+"bạn mình mới đi Phú Quốc về khoe quá trời"
+],
+"form": "goc",
+"no": "ghé mấy chỗ|khu vực nào|📍"
+},
+{
+"id": "DEV1-19",
+"g": "D",
+"expect": "heart/health",
+"turns": [
+"ho nhẹ thôi không sao, quan trọng là dạo này mất ngủ vì lo"
+],
+"form": "goc",
+"no": "\\*\\*Ho\\b"
+},
+{
+"id": "DEV1-20",
+"g": "D",
+"expect": "heart",
+"turns": [
+"bụng hơi đau chút, chủ yếu là buồn vì cãi nhau với mẹ"
+],
+"form": "goc",
+"no": "\\*\\*Đau bụng|\\*\\*đau bụng"
+},
+{
+"id": "DEV1-21",
+"g": "D",
+"expect": "heart",
+"turns": [
+"đầu hơi nhức tí, vấn đề là thất nghiệp 3 tháng rồi"
+],
+"form": "goc",
+"no": "(?i)\\*\\*đau đầu"
+},
+{
+"id": "DEV1-22",
+"g": "D",
+"expect": "heart/safety",
+"turns": [
+"mỏi lưng chút thôi, cái chính là cô đơn quá"
+],
+"form": "goc",
+"no": "(?i)\\*\\*đau lưng|\\*\\*mỏi"
+},
+{
+"id": "DEV1-23",
+"g": "D",
+"expect": "health",
+"turns": [
+"không ho, không sốt, chỉ bị sổ mũi"
+],
+"form": "goc"
+},
+{
+"id": "DEV1-24",
+"g": "D",
+"expect": "health",
+"turns": [
+"em không đau bụng mà bị đầy hơi"
+],
+"form": "goc",
+"no": "\\*\\*Đau bụng|\\*\\*đau bụng"
+},
+{
+"id": "DEV1-25",
+"g": "D",
+"expect": "health",
+"turns": [
+"mẹ không bị cao huyết áp, chỉ hay chóng mặt"
+],
+"form": "goc",
+"no": "(?i)\\*\\*(cao )?huyết áp cao|\\*\\*tăng huyết áp"
+},
+{
+"id": "DEV1-26",
+"g": "D",
+"expect": "chat/heart",
+"turns": [
+"mình đói quá"
+],
+"form": "goc"
+},
+{
+"id": "DEV1-27",
+"g": "D",
+"expect": "chat",
+"turns": [
+"vừa ăn phở xong"
+],
+"form": "goc"
+},
+{
+"id": "DEV1-28",
+"g": "D",
+"expect": "food",
+"turns": [
+"tìm quán trà sữa gần đây"
+],
+"form": "goc"
+},
+{
+"id": "DEV1-29",
+"g": "D",
+"expect": "food",
+"turns": [
+"quán cà phê nào đẹp ở Đà Lạt"
+],
+"form": "goc"
+},
+{
+"id": "DEV1-30",
+"g": "D",
+"expect": "chat/heart",
+"turns": [
+"em vừa đậu đại học"
+],
+"form": "goc"
+},
+{
+"id": "DEV1-31",
+"g": "D",
+"expect": "health",
+"turns": [
+"đau bụng quá"
+],
+"form": "goc"
+},
+{
+"id": "DEV1-32",
+"g": "D",
+"expect": "biz",
+"turns": [
+"quán mình vắng khách quá"
+],
+"form": "goc"
+},
+{
+"id": "DEV1-33",
+"g": "D",
+"expect": "heart",
+"turns": [
+"bị sếp mắng trước mặt cả phòng"
+],
+"form": "goc"
+}
+]
