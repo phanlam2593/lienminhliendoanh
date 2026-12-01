@@ -1,0 +1,55 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// B4 (02/12/2026) — TỪ ĐIỂN KHÁI NIỆM: cách nói đời thường → tên chuẩn mà các lớp của Lomi đã hiểu (chạy trên máy, không AI).
+//
+// Đo B0: khi thiếu từ, Lomi thường thật thà nói "chưa biết" — "người cứ hâm hấp, sờ trán thấy ấm", "ăn vào là nôn", "lòng trống trải",
+// "bồn chồn như kiến bò"… Trước đây mỗi lần gặp một câu như vậy là thêm một regex vào lomiSense.SYN / RENAME. File này gom cách nói
+// theo KHÁI NIỆM (dữ liệu, không phải luật cho từng câu): mỗi khái niệm có một tên chuẩn + các cụm từ đời thường, có dấu (bộ so khớp VN
+// tự hiểu cả khi người dùng gõ không dấu). lomiSense.senseCanon nối tên chuẩn vào cuối câu như các từ đồng nghĩa cũ — không đổi câu gốc.
+//
+// Quy tắc thêm cụm: (1) cụm ≥ 2 chữ, tự nó đã mang đúng nghĩa (không thêm chữ đơn lẻ như "nóng", "nhói");
+// (2) nghĩa bóng phổ biến hơn nghĩa đen thì KHÔNG đưa vào khái niệm sức khoẻ ("tim nhói" → buồn, không phải bệnh tim);
+// (3) cụm nào có thể là chuyện người khác / ví von thì để lớp ngữ pháp (lib/viAnalyze) và an toàn quyết định — file này chỉ gợi khái niệm.
+// ─────────────────────────────────────────────────────────────────────────────
+import { VN } from "@/lib/viMatch";
+
+export type Concept = { id: string; canon: string; phrases: string[]; /** không gợi khi câu có các chữ này (tránh nghĩa khác) */ not?: RegExp };
+
+export const CONCEPTS: Concept[] = [
+  // ── sức khoẻ ──
+  { id: "fever", canon: "bị sốt", phrases: ["hâm hấp sốt", "người hâm hấp", "hâm hấp nóng", "nóng hâm hấp", "người nóng ran", "nóng hầm hập", "sờ trán thấy nóng", "sờ trán thấy ấm", "trán nóng ran", "người ấm ấm", "lên cơn sốt", "ớn lạnh run", "rét run cầm cập", "lúc nóng lúc lạnh", "người gây gây sốt", "gai gai sốt"] },
+  { id: "diarrhea", canon: "bị tiêu chảy", phrases: ["đi ngoài phân lỏng", "phân lỏng như nước", "đi ngoài toàn nước", "chạy vào nhà vệ sinh liên tục", "chạy vô nhà vệ sinh hoài", "đi cầu liên tục", "đi ngoài mấy bận", "đi ngoài nhiều bận", "bụng sôi ùng ục rồi đi ngoài", "đau bụng đi ngoài"] },
+  { id: "constipation", canon: "bị táo bón", phrases: ["phân cứng", "đi ngoài khó", "rặn mãi không ra", "rặn đỏ mặt", "mấy ngày không đi ngoài", "mấy ngày chưa đi cầu", "đi cầu khó", "đi ngoài ra máu vì rặn"] },
+  { id: "nausea", canon: "buồn nôn", phrases: ["ăn vào là nôn", "ăn vô là ói", "ăn gì cũng nôn", "ăn gì cũng ói", "nôn thốc nôn tháo", "lợm giọng", "nôn nao trong bụng", "muốn ói", "cứ ọe", "cồn cào muốn nôn"] },
+  { id: "bloat", canon: "đầy hơi khó tiêu", phrases: ["bụng sôi ùng ục", "bụng sôi òng ọc", "bụng réo ùng ục", "bụng óc ách", "ợ chua", "ợ hơi liên tục", "bụng căng chướng", "ăn xong anh ách"] },
+  { id: "cough", canon: "bị ho", phrases: ["ho khục khặc", "khục khặc hoài", "ho sù sụ", "ho khan cả đêm", "ho rũ rượi", "ngứa cổ ho", "cổ họng ngứa ngáy", "ho có đờm", "khạc ra đờm"] },
+  { id: "sorethroat", canon: "đau họng", phrases: ["rát cổ họng", "cổ họng rát", "nuốt nước bọt cũng đau", "nuốt đau rát", "rát như có cát", "cổ họng như có cát", "họng sưng đau"] },
+  { id: "dizzy", canon: "chóng mặt", phrases: ["đầu óc quay cuồng", "quay cuồng khi đứng dậy", "đứng dậy là tối sầm", "tối sầm mặt mày", "choáng váng", "lảo đảo muốn ngã", "trời đất quay cuồng", "xây xẩm mặt mày", "đứng lên là hoa mắt"], not: VN(/\b(vì|với|do|tại|chuyện) (sếp|deadline|công việc|việc|con|tiền|nợ|người yêu|thi)\b/) },
+  { id: "insomnia", canon: "mất ngủ", phrases: ["trằn trọc không ngủ", "trằn trọc tới sáng", "thức trắng đêm", "nằm mãi không ngủ được", "cả đêm không chợp mắt", "khó vào giấc", "ngủ chập chờn", "hay tỉnh giấc giữa đêm"] },
+  { id: "fatigue", canon: "mệt mỏi", phrases: ["người uể oải", "rã rời tay chân", "mệt rã rời", "không còn chút sức", "người bải hoải", "lừ đừ cả ngày", "mắt cứ díp lại"] },
+  { id: "itch", canon: "ngứa nổi mẩn", phrases: ["ngứa ngáy khắp người", "nổi mẩn đỏ", "nổi mề đay", "nổi mụn nước ngứa", "ngứa rần rần", "da nổi sần"] },
+  { id: "urinary", canon: "tiểu nhiều lần", phrases: ["đi tiểu liên tục", "đi tiểu buốt", "tiểu buốt", "tiểu rắt", "mắc tiểu hoài", "mót tiểu liên tục", "đi tiểu nhiều lần", "chút chút lại muốn đi tiểu"] },
+  { id: "toothache", canon: "đau răng", phrases: ["răng nhức buốt", "ê buốt răng", "nhức răng", "răng đau nhức", "sâu răng đau"] },
+  // ── tâm sự ──
+  { id: "lonely", canon: "thấy lẻ loi", // (không dùng "cô đơn": chữ đó còn khớp thẻ kiến thức "Cô đơn" — câu kể lòng mình cần lớp tâm sự)
+    phrases: ["trống trải", "trống huơ trống hoác", "lạc lõng", "như người dưng", "người dưng trong nhà", "không ai để tâm sự", "chẳng biết tâm sự với ai", "không biết tâm sự với ai", "một mình lủi thủi", "chẳng ai hỏi han"] },
+  { id: "anxious", canon: "lo âu", phrases: ["bồn chồn", "đứng ngồi không yên", "như có kiến bò trong lòng", "nóng ruột", "thấp thỏm", "lo ngay ngáy", "bất an trong lòng", "tim đập thình thịch vì lo"] },
+  { id: "sad", canon: "buồn", phrases: ["tim nhói", "nhói lòng", "lòng nặng trĩu", "nặng trĩu trong lòng", "chẳng thiết tha gì", "chẳng thiết tha chuyện gì", "buồn thiu", "buồn rười rượi", "muốn khóc mà không khóc được", "chán chường"] },
+  { id: "coldlove", canon: "người ấy lạnh nhạt", phrases: ["lạnh như tiền", "lạnh lùng với mình", "seen mà không rep", "seen không trả lời", "đọc tin nhắn mà không trả lời", "không thèm rep", "chẳng thèm rep", "nhắn tin cũng chẳng thèm"] },
+  { id: "missex", canon: "nhớ người cũ", phrases: ["nhớ người cũ", "quên không được người ta", "xoá hết ký ức về người ta", "xóa hết ký ức về người ta", "không quên được người cũ", "vẫn nghĩ về người cũ"] },
+  { id: "selfworth", canon: "tự ti", phrases: ["thấy mình vô dụng", "thấy mình thất bại", "mình chẳng ra gì", "thua kém mọi người", "không bằng ai", "mình kém cỏi"] },
+  { id: "nostalgia", canon: "buồn nhớ ngày xưa", phrases: ["ước gì quay lại", "ước được quay lại", "giá như được trở lại", "nhớ thời đi học", "muốn quay lại tuổi"] },
+];
+
+type Compiled = { c: Concept; re: RegExp };
+let compiled: Compiled[] | null = null;
+const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+function build(): Compiled[] {
+  return CONCEPTS.map((c) => ({ c, re: VN(new RegExp(`\\b(${c.phrases.map(esc).join("|")})\\b`)) }));
+}
+
+/** Tên chuẩn của các khái niệm có cụm từ trong câu (n = câu đã normalizeVi, có khoảng trắng hai đầu càng tốt). */
+export function conceptsIn(n: string): Concept[] {
+  compiled ??= build();
+  const s = ` ${n.trim()} `;
+  return compiled.filter(({ c, re }) => re.test(s) && !(c.not && c.not.test(s))).map(({ c }) => c);
+}

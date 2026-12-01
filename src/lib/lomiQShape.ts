@@ -74,6 +74,8 @@ export function deviceSubject(q: string): string | null {
   if (!m) return null;
   // "máy đo huyết áp", "máy xông" là dụng cụ y tế — câu hỏi vẫn là sức khoẻ
   if (/^may (do|xong|thay|tro thinh|tao oxy|hut)\b/.test(n)) return null;
+  // 02/12 (B4 — dev): "mấy hôm nay đi ngoài toàn nước" — chữ "mấy" (bao nhiêu) bỏ dấu cũng ra "may" như "máy"; gõ có dấu khác "máy" thì không phải máy.
+  if (m[1] === "may" && /^m[ấầẩẫậâ]y(?!\p{L})/u.test(low0(q).replace(/^(?:(?:tôi|tui|mình|em|anh|chị|con|bé)\s+)?(?:(?:thấy|bị|hỏi)\s+)?/u, "").replace(/^(?:cái|con|chiếc)\s+/u, ""))) return null;
   return m[1];
 }
 

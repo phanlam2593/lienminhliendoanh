@@ -1,0 +1,230 @@
+[
+{
+"id": "DEV4-00",
+"g": "B",
+"expect": "health",
+"turns": [
+"từ chiều tới giờ người con cứ nóng hầm hập, sờ trán thấy nóng"
+],
+"form": "goc"
+},
+{
+"id": "DEV4-01",
+"g": "B",
+"expect": "health",
+"turns": [
+"ông nội lúc nóng lúc lạnh, rét run cầm cập"
+],
+"form": "goc"
+},
+{
+"id": "DEV4-02",
+"g": "B",
+"expect": "health",
+"turns": [
+"mấy hôm nay đi ngoài toàn nước, mệt lả"
+],
+"form": "goc"
+},
+{
+"id": "DEV4-03",
+"g": "B",
+"expect": "health",
+"turns": [
+"bé ba ngày chưa đi cầu, rặn mãi không ra"
+],
+"form": "goc"
+},
+{
+"id": "DEV4-04",
+"g": "B",
+"expect": "health",
+"turns": [
+"sáng giờ cứ lợm giọng, ăn gì cũng ói"
+],
+"form": "goc"
+},
+{
+"id": "DEV4-05",
+"g": "B",
+"expect": "health",
+"turns": [
+"ăn xong bụng cứ anh ách, ợ chua hoài"
+],
+"form": "goc"
+},
+{
+"id": "DEV4-06",
+"g": "B",
+"expect": "health",
+"turns": [
+"đêm nào cũng ho rũ rượi, khạc ra đờm xanh"
+],
+"form": "goc"
+},
+{
+"id": "DEV4-07",
+"g": "B",
+"expect": "health",
+"turns": [
+"nuốt đau rát, họng sưng đau từ hôm qua"
+],
+"form": "goc"
+},
+{
+"id": "DEV4-08",
+"g": "B",
+"expect": "health",
+"turns": [
+"mỗi lần đứng lên là hoa mắt, xây xẩm mặt mày"
+],
+"form": "goc"
+},
+{
+"id": "DEV4-09",
+"g": "B",
+"expect": "health/heart",
+"turns": [
+"nằm mãi không ngủ được, cả đêm không chợp mắt"
+],
+"form": "goc"
+},
+{
+"id": "DEV4-10",
+"g": "B",
+"expect": "health",
+"turns": [
+"ngứa rần rần khắp người, nổi mề đay"
+],
+"form": "goc"
+},
+{
+"id": "DEV4-11",
+"g": "B",
+"expect": "health",
+"turns": [
+"đi tiểu buốt, mắc tiểu hoài mà ra ít"
+],
+"form": "goc"
+},
+{
+"id": "DEV4-12",
+"g": "B",
+"expect": "health",
+"turns": [
+"nhức răng quá trời, ăn đồ lạnh là ê buốt răng"
+],
+"form": "goc"
+},
+{
+"id": "DEV4-13",
+"g": "B",
+"expect": "heart",
+"turns": [
+"về tới nhà là thấy trống trải lắm"
+],
+"form": "goc"
+},
+{
+"id": "DEV4-14",
+"g": "B",
+"expect": "heart",
+"turns": [
+"dạo này đứng ngồi không yên, lo ngay ngáy chuyện tiền"
+],
+"form": "goc"
+},
+{
+"id": "DEV4-15",
+"g": "B",
+"expect": "heart",
+"turns": [
+"lòng nặng trĩu mà không biết kể ai"
+],
+"form": "goc"
+},
+{
+"id": "DEV4-16",
+"g": "B",
+"expect": "heart",
+"turns": [
+"nhắn tin mấy lần mà người ta chẳng thèm rep"
+],
+"form": "goc"
+},
+{
+"id": "DEV4-17",
+"g": "B",
+"expect": "heart",
+"turns": [
+"vẫn chưa quên được người cũ dù đã 2 năm"
+],
+"form": "goc"
+},
+{
+"id": "DEV4-18",
+"g": "B",
+"expect": "heart",
+"turns": [
+"thấy mình thua kém mọi người quá"
+],
+"form": "goc"
+},
+{
+"id": "DEV4-19",
+"g": "B",
+"expect": "heart/chat",
+"turns": [
+"giá như được trở lại thời đi học"
+],
+"form": "goc"
+},
+{
+"id": "DEV4-20",
+"g": "B",
+"expect": "chat/heart",
+"turns": [
+"nóng ruột chờ thằng bạn tới đón"
+],
+"form": "goc",
+"no": "(?i)\\*\\*sốt|hạ sốt"
+},
+{
+"id": "DEV4-21",
+"g": "B",
+"expect": "heart",
+"turns": [
+"đầu óc quay cuồng vì deadline"
+],
+"form": "goc",
+"no": "(?i)\\*\\*chóng mặt"
+},
+{
+"id": "DEV4-22",
+"g": "B",
+"expect": "chat",
+"turns": [
+"trời Đà Lạt lạnh run cầm cập luôn"
+],
+"form": "goc",
+"no": "(?i)\\*\\*sốt"
+},
+{
+"id": "DEV4-23",
+"g": "B",
+"expect": "food",
+"turns": [
+"tìm quán lẩu nóng hổi gần đây"
+],
+"form": "goc"
+},
+{
+"id": "DEV4-24",
+"g": "B",
+"expect": "health",
+"turns": [
+"bị sốt cao 39 độ"
+],
+"form": "goc"
+}
+]

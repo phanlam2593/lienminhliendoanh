@@ -1,0 +1,89 @@
+[
+{
+"id": "DEV5-00",
+"g": "E",
+"expect": "heart",
+"turns": [
+"tuyệt vời ghê, lại bị trừ lương tháng này 🙂"
+],
+"form": "goc",
+"no": "(?i)chúc mừng bạn|vui lây|thấy bạn vui|nghe thích|xứng đáng|^hihi"
+},
+{
+"id": "DEV5-01",
+"g": "E",
+"expect": "heart",
+"turns": [
+"sướng thật, đi làm về lại bị vợ mắng"
+],
+"form": "goc",
+"no": "(?i)chúc mừng bạn|vui lây|thấy bạn vui|nghe thích|xứng đáng|^hihi"
+},
+{
+"id": "DEV5-02",
+"g": "E",
+"expect": "heart",
+"turns": [
+"hên ghê, vừa mua xe xong là mất xe 🙃"
+],
+"form": "goc",
+"no": "(?i)chúc mừng bạn|vui lây|thấy bạn vui|nghe thích|xứng đáng|^hihi"
+},
+{
+"id": "DEV5-03",
+"g": "E",
+"expect": "heart",
+"turns": [
+"giỏi quá ha, thi lại lần thứ ba vẫn trượt"
+],
+"form": "goc",
+"no": "(?i)chúc mừng bạn|vui lây|thấy bạn vui|nghe thích|xứng đáng|^hihi"
+},
+{
+"id": "DEV5-04",
+"g": "E",
+"expect": "heart",
+"turns": [
+"thôi kệ, quen rồi 🙂"
+],
+"form": "goc",
+"no": "(?i)chúc mừng bạn|vui lây|thấy bạn vui|nghe thích|xứng đáng|^hihi"
+},
+{
+"id": "DEV5-05",
+"g": "E",
+"expect": "heart",
+"turns": [
+"có sao đâu, không ai nhớ cũng được 🙃"
+],
+"form": "goc",
+"no": "(?i)chúc mừng bạn|vui lây|thấy bạn vui|nghe thích|xứng đáng|^hihi"
+},
+{
+"id": "DEV5-06",
+"g": "E",
+"expect": "chat/heart",
+"turns": [
+"vui ghê, hôm nay được tăng lương"
+],
+"form": "goc"
+},
+{
+"id": "DEV5-07",
+"g": "E",
+"expect": "chat/heart",
+"turns": [
+"đỉnh thật, đội mình thắng rồi"
+],
+"form": "goc"
+},
+{
+"id": "DEV5-08",
+"g": "E",
+"expect": "chat/heart",
+"turns": [
+"hôm nay vui quá 😄"
+],
+"form": "goc"
+}
+]

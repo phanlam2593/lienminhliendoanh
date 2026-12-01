@@ -17,6 +17,7 @@ import { detectDish } from "@/lib/lomiSearch";
 import { namedDish } from "@/lib/lomiCook";
 import { expandTeen, type ChatReply } from "@/lib/lomiChat";
 import { VR, VN } from "@/lib/viMatch";
+import { conceptsIn } from "@/lib/viLexicon";
 
 /** talk = câu đáp này mở / giữ mạch "nghe kể": tin kế tiếp của người dùng là kể tiếp, không phải câu độc lập (lib/lomiConvo). */
 export type SenseReply = ChatReply & { intent: string; talk?: boolean };
@@ -176,6 +177,8 @@ export function senseCanon(q0: string): string {
   const n = normalizeVi(q);
   const add: string[] = [];
   for (const [re, canon] of SYN) if (re.test(n) && !n.includes(normalizeVi(canon))) add.push(canon);
+  // 02/12 (B4): từ điển khái niệm (lib/viLexicon) — cách nói đời thường → tên chuẩn, dữ liệu theo khái niệm thay vì thêm regex từng câu.
+  for (const c of conceptsIn(n)) if (!n.includes(normalizeVi(c.canon)) && !add.includes(c.canon)) add.push(c.canon);
   // "sếp la a hoài": "la" = la mắng chỉ khi người dùng gõ đúng chữ "la" — chữ "là" bỏ dấu cũng thành "la" nhưng không phải bị mắng.
   if (VN(/\b(sếp|quản lý|trưởng phòng)\b.*\bla\b/).test(n) && VN(/(^|\s)la(\s|$)/).test(q.normalize("NFC").toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, " ")) && !add.includes("bị sếp mắng") && !n.includes("bi sep mang")) add.push("bị sếp mắng");
   // 11/10: "dạ dày e đau quá", "lưng a cứ đau hoài" — bộ phận đứng TRƯỚC chữ "đau" → thêm cụm chuẩn "đau <bộ phận>" cho lớp triệu chứng.

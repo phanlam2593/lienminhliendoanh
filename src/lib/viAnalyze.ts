@@ -43,7 +43,7 @@ export function otherOwner(raw: string): string | null {
 }
 
 // Người nói BUÔN BÁN: định / muốn / đang + mở quán, bán, kinh doanh; khởi nghiệp; nhập hàng; buôn
-const BIZ_RE = VN(/\b((tính|định|muốn|đang|sắp|sẽ|nên|mới|cần|để|chuẩn bị|dự định|tự) (mở|bán|kinh doanh|buôn bán|buôn|mở bán|bán thêm|làm ăn)|khởi nghiệp|kinh doanh|buôn bán|nhập hàng|lấy hàng|mở (quán|tiệm|shop|cửa hàng|nhà hàng|sạp|xe|quầy|homestay|cơ sở)|làm chủ (quán|tiệm|shop)|bán (online|hàng online|trên mạng)|bán hàng)\b/);
+const BIZ_RE = VN(/\b((tính|định|muốn|đang|sắp|sẽ|nên|mới|cần|để|chuẩn bị|dự định|tự) (mở|bán|kinh doanh|buôn bán|buôn|mở bán|bán thêm|làm ăn)|khởi nghiệp|kinh doanh|buôn bán|nhập hàng|lấy hàng|mở (quán|tiệm|shop|cửa hàng|nhà hàng|sạp|xe|quầy|homestay|cơ sở)|làm chủ (quán|tiệm|shop)|bán (online|hàng online|trên mạng)|bán hàng|(shop|tiệm|quán|cửa hàng|sạp)( online)? (của )?(mình|em|tôi|tui|anh|chị|e|a)( \S+){0,3} (có |được )?(nhiều|thêm|tăng|đông) (đơn|khách)|(tăng|kéo|thêm|có thêm) (đơn|khách)( hàng)?)\b/);
 // Câu vẫn là TÌM CHỖ dù có chữ "bán": "quán nào bán phở ngon", "chỗ nào bán áo mưa", "mua … ở đâu"
 const SEEK_RE = VN(/\b(tìm|kiếm|gợi ý|chỉ (mình|em|tui|tôi|giùm|giúp)|ở đâu (bán|có)|chỗ nào|quán nào|tiệm nào|nơi nào|đâu bán|mua ở đâu|gần đây|gần nhất|quanh đây)\b/);
 /** Người nói đang nói chuyện KINH DOANH của mình (mở quán, bán hàng, khởi nghiệp, nhập hàng) — không phải nhờ tìm chỗ ăn chơi. */
@@ -56,7 +56,7 @@ export function bizAct(raw: string): boolean {
 }
 
 const PLACE_N = "quán|tiệm|shop|cửa hàng|nhà hàng|khách sạn|homestay|công ty|xưởng|chợ|siêu thị|tiệm nail|spa|cây xăng|quầy";
-const WORK_RE = VN(new RegExp(`\\b((đi )?(làm|làm thêm|làm thuê|làm việc|làm part ?time|phục vụ|chạy bàn|pha chế|bưng bê|rửa chén|thu ngân|bán hàng|phụ bếp)( \\S+){0,2} (ở|tại|cho|trong) (cái |một |1 )?(${PLACE_N})|(là|làm) (nhân viên|phục vụ|pha chế|thu ngân|phụ bếp|bảo vệ|tạp vụ|quản lý)( \\S+){0,2} (${PLACE_N}|ở|tại)|(chủ|quản lý) (quán|tiệm|shop|nhà hàng|cửa hàng) (chửi|la|mắng|quát|trừ lương|ép|bắt|đuổi|nợ lương|không trả)|(lương|ca làm|tăng ca|bị trừ lương|đuổi việc|nghỉ việc))\\b`));
+const WORK_RE = VN(new RegExp(`\\b((đi làm|làm thêm|làm thuê|làm việc|làm part ?time|làm ca|phục vụ|chạy bàn|pha chế|bưng bê|rửa chén|thu ngân|bán hàng|phụ bếp)( \\S+){0,2} (ở|tại|cho|trong) (cái |một |1 )?(${PLACE_N})|(là|làm) (nhân viên|phục vụ|pha chế|thu ngân|phụ bếp|bảo vệ|tạp vụ|quản lý)( \\S+){0,2} (${PLACE_N}|ở|tại)|(chủ|quản lý) (quán|tiệm|shop|nhà hàng|cửa hàng) (chửi|la|mắng|quát|trừ lương|ép|bắt|đuổi|nợ lương|không trả)|(lương|ca làm|tăng ca|bị trừ lương|đuổi việc|nghỉ việc))\\b`));
 /** Người nói ĐI LÀM ở quán / tiệm (chuyện công việc), không phải đi ăn / uống / mua. */
 export function workerAt(raw: string): boolean {
   const n = n0(raw);
@@ -160,4 +160,17 @@ const BAD_NEWS = VN(/\b(sưng|đau|té|ngã|tai nạn|bị thương|chảy máu|
 export function otherGoodNews(raw: string): boolean {
   const n = n0(raw);
   return !!otherOwner(raw) && GOOD_BIZ_NEWS.test(n) && !BAD_NEWS.test(n);
+}
+
+// ── Mỉa mai / nói ngược (B5) ─────────────────────────────────────────────────
+// Chữ KHEN đi cùng chuyện XẤU ("vui ghê, sinh nhật mà không ai nhớ 🙂", "giỏi ghê ha, làm cả tháng được khen đúng một câu") hoặc giọng
+// cam chịu kèm mặt cười gượng ("haha không sao đâu, quen rồi 🙃") — câu nói ngược, người nói đang buồn / bực, không phải đang vui.
+const POS_W = VN(/\b(vui|tuyệt|tuyệt vời|giỏi|hay|sướng|đỉnh|hạnh phúc|may mắn|tốt số|xịn|hên)( (ghê|thật|quá|lắm|thiệt|dữ|ha|nhỉ|hen|luôn))*\b/);
+const NEG_EVT = VN(/\b(không ai|chẳng ai|chả ai|bị (đá|bỏ|mắng|chửi|lừa|đuổi|trừ lương|phạt|cắm sừng|bỏ rơi|quên)|lại (bị|thua|trượt|rớt|mất|hỏng|trễ|hết)|lần thứ (hai|ba|bốn|2|3|4|n)|mất (việc|tiền|ví|xe|điện thoại)|thua sạch|trượt|thi rớt|quên mất|đúng một (câu|lời)|tạm được|chẳng được gì|không được gì|công cốc)\b/);
+const RESIGNED = VN(/\b(không sao đâu|có sao đâu|chả sao|quen rồi|kệ đi|kệ nó|thôi kệ|có gì đâu)\b/);
+const FAKE_SMILE = /🙂|🙃|🙄|😒|😑/u;
+export function ironic(raw: string): boolean {
+  const n = n0(raw);
+  if (POS_W.test(n) && NEG_EVT.test(n)) return true;
+  return RESIGNED.test(n) && FAKE_SMILE.test(raw);
 }

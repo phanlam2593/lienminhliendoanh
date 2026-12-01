@@ -12,7 +12,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { claudeEligible, isHardOff, markClaudeOff, OFF_TOPIC_REPLY, offTopic, parseRoute, routeEligible, routeKindOk, type RouteKind, tabClaudeEligible, talkConsent, talkEligible, withTabHint } from "@/lib/lomiClaude";
 import { useAuth } from "@/lib/auth";
 import { aiInvoke, lomiAiOn } from "@/lib/lomiAi";
-import { bizAct, focusOf, otherGoodNews, otherOwnerText, workerAt } from "@/lib/viAnalyze";
+import { bizAct, focusOf, ironic, otherGoodNews, otherOwnerText, workerAt } from "@/lib/viAnalyze";
 import { useLanguage } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { LomiMascot, type LomiMood } from "@/components/LomiMascot";
@@ -1608,6 +1608,16 @@ export function AiChat({
         const kin = acc ? `${ot!.split(" ").slice(0, -1).join(" ")} của bạn` : "người đó";
         const shop = VN(/\b(quán|tiệm|shop|cửa hàng|nhà hàng|khai trương|khách|bán)\b/).test(` ${normalizeVi(rawNow)} `);
         reply = { role: "assistant", content: `Ui tin vui ghê 🎉 Chúc mừng ${kin} nha! Chắc ${kin} vui lắm, mà bạn chắc cũng mừng lây ha 😄 ${shop ? "Bạn có ghé ủng hộ hay phụ một tay không nè?" : "Cả nhà tính ăn mừng sao nè?"}`, local: true, talk: 1, routed: "frame-other-good" };
+      }
+      // B5: câu NÓI NGƯỢC (lib/viAnalyze.ironic — "vui ghê, sinh nhật mà không ai nhớ 🙂") mà Lomi lại mừng theo → đáp theo nỗi buồn thật.
+      if (!en && !reply.routed && !(rk?.any) && ironic(rawNow) && (/chúc mừng|vui lây|thấy bạn vui|nghe thích|nghe vui|tuyệt quá|tuyệt vời quá|xứng đáng|^hihi|^haha/iu.test(reply.content) || reply.heart === "ev:goodnews" || ["fallback", "not_understood", "generic_listen"].includes(String(reply.stuck ?? "")))) {
+        const h = heartTheme("sad", rawNow);
+        if (h) reply = { ...heartMsg({ ...h, text: `Nghe câu này Lomi đoán bạn không vui thật đâu ha 🫂 ${h.text}` }, 1), routed: "frame-irony" };
+      }
+      // người nói ĐI LÀM ở quán mà lớp kinh doanh lại đưa bài quảng bá quán ("làm việc ở quán cà phê bị chủ quán chửi hoài") → tâm sự công việc
+      if (!en && !reply.routed && !(rk?.any) && (reply.biz || reply.bizPick) && workerAt(rawNow) && !bizAct(rawNow)) {
+        const h = heartTheme("work", rawNow);
+        if (h) reply = { ...heartMsg(h, 1), routed: "frame-work" };
       }
       if (!en && !reply.routed && !(rk?.any) && ["fallback", "not_understood", "generic_listen"].includes(String(reply.stuck ?? ""))) {
         if (workerAt(rawNow)) {

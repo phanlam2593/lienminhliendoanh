@@ -1,6 +1,6 @@
 // 02/12 (B1): đọc cấu trúc câu dùng chung (lib/viAnalyze) — chủ ngữ là người khác, buôn bán, đi làm, kể chuyện người khác, vế chính.
 import { describe, expect, it } from "vitest";
-import { bizAct, focusOf, notPlaceSeek, otherGoodNews, otherOwner, reportOther, workerAt } from "@/lib/viAnalyze";
+import { bizAct, focusOf, ironic, notPlaceSeek, otherGoodNews, otherOwner, reportOther, workerAt } from "@/lib/viAnalyze";
 
 describe("viAnalyze", () => {
   it("chủ ngữ / chủ sở hữu là người khác", () => {
@@ -24,5 +24,12 @@ describe("viAnalyze", () => {
     expect(focusOf("mẹ không bị cao huyết áp, chỉ hay chóng mặt")?.text).toBe("mẹ hay chóng mặt");
     expect(focusOf("Không phải đau đầu do thiếu nước mà do thiếu ngủ thì làm gì?")).toBeNull();
     expect(focusOf("tôi không có kinh 2 tháng rồi, lo quá")).toBeNull();
+  });
+  it("không nhầm 'làm combo cho quán' là đi làm ở quán", () => {
+    expect(workerAt("làm combo gì cho quán ăn")).toBe(false);
+  });
+  it("nói ngược / cam chịu", () => {
+    for (const s of ["vui ghê, sinh nhật mà không ai nhớ 🙂", "ừ, tuyệt vời thật, lại bị đá lần thứ ba rồi :)", "haha không sao đâu, quen rồi 🙃"]) expect(ironic(s), s).toBe(true);
+    for (const s of ["vui ghê, hôm nay được tăng lương", "đỉnh thật sự 😂", "hôm nay vui quá 😄"]) expect(ironic(s), s).toBe(false);
   });
 });
