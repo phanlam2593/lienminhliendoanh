@@ -30,3 +30,7 @@
 19. Đo AI: chạy ÍT câu (chỉ câu từng sai), ưu tiên gói miễn phí (lomi-eval provider groq/gemini/openrouter). Ngày 28/11 bộ đo ~1.250 lượt đã làm hết tiền tài khoản Anthropic của Kir.
 20. Chữ hiện cho người dùng KHÔNG nêu tên nhà cung cấp AI — chỉ ghi "AI". Đổi cách gửi dữ liệu cho AI thì PHẢI sửa cả Điều khoản, Chính sách bảo mật, Chính sách cookie (i18n termsPage / privacyPage / cookiePage, cả VI và EN).
 21. Sửa file dưới supabase/functions/ rồi push KHÔNG tự deploy — phải nhờ Lovable deploy edge function.
+
+## Nội dung sức khoẻ có nguồn (29/11)
+22. Thẻ bệnh Long Châu (lc-*): viết file scripts/medkb-gpt/lc-NNN.rewrite.json → `python3 scripts/medkb-rewrite.py <file>` (CHỈ chạy 1 lần mỗi file) → `node scripts/medkb-check.mjs` (mốc 1075 lỗi, không được tăng). Ghi "lượt trong ngày", không ghi "lần/ngày". Không viết lại lc-di-vat-trong-tai.
+23. Mẹo dân gian (src/lib/lomiFolk.ts): mỗi ý phải có trong trang nguồn mà Claude TỰ MỞ đọc — kết quả ChatGPT chỉ là gợi ý. Mục mới thêm cuối mảng FOLK, dùng `ctx` để không giành câu hỏi thường; thêm test vào src/test/lomiFolk.test.ts.
