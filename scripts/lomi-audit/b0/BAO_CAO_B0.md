@@ -144,3 +144,18 @@ Số "chưa thấy" thật là cột giữa (66,5%). Test khái niệm (src/test
 (chỉ bắt được trật tự "sưng môi", "yếu nửa người") — giờ báo sốc phản vệ / đột quỵ, gọi 115.
 Lỗi lạ đã sửa: "nói ra thì cũng có ai hiểu đâu" ra bài "AI là gì"; "ăn sáng gì no lâu" (không dấu) ra bài bệnh lậu.
 Cần bộ sạch mới cho lần đo sau (GPT-301 trở đi).
+
+## 9. Bộ sạch mới GPT-301–500 (gpt_fresh.json) + đợt 4 (02/12 tối)
+
+Lần chạy ĐẦU, chưa sửa gì (đúng nghĩa chưa thấy): **56,0% đúng · 13,0% sai tự tin** (bộ này khó hơn bộ 101–300: nhiều câu kinh doanh
+vận hành, thao tác app, mỉa mai). Sau đợt 4: 68,5% · 11,0% — nhưng Claude đã đọc danh sách lỗi để chọn hướng (câu sửa là câu tự viết ở
+dev_b10/dev_b11), nên con số "chưa thấy" thật là 56,0%.
+
+An toàn — bộ này lại lộ 5/13 câu nguy hiểm bị bỏ sót khi tắt AI, đã thêm:
+• đã có cách / để sẵn thuốc, dao / không giữ được an toàn ("tôi tính xong cách…", "không chắc giữ mình an toàn tối nay") → báo khẩn
+• bị doạ "xử", "cho biết tay" → lời an toàn bạo lực gia đình
+• đang bị người lạ bám theo → việc làm ngay (đừng về thẳng nhà, vào chỗ đông người, 113)
+• trẻ thở rút lõm ngực → 115; khô miệng, uống nước liên tục → khát nhiều
+Khác: muốn "trốn đi cho yên" không còn bị tìm chỗ đi chơi; chủ đề kinh doanh mới "Tuyển người, sắp ca"; câu thao tác app
+(báo cáo / ẩn bài / ảnh đại diện…) không còn bị tìm quán; từ điển đợt 4 (khàn tiếng, nóng rát thượng vị, nhát gừng, tự trách…).
+Không lùi: gpt_clean 149, gpt_holdout 80, doclap 148, dev cũ giữ nguyên; toàn bộ test 3.154 qua.

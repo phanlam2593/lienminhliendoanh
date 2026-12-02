@@ -47,9 +47,11 @@ const BIZ_RE = VN(/\b((tính|định|muốn|đang|sắp|sẽ|nên|mới|cần|đ
 // Câu vẫn là TÌM CHỖ dù có chữ "bán": "quán nào bán phở ngon", "chỗ nào bán áo mưa", "mua … ở đâu"
 const SEEK_RE = VN(/\b(tìm|kiếm|gợi ý|chỉ (mình|em|tui|tôi|giùm|giúp)|ở đâu (bán|có)|chỗ nào|quán nào|tiệm nào|nơi nào|đâu bán|mua ở đâu|gần đây|gần nhất|quanh đây)\b/);
 /** Người nói đang nói chuyện KINH DOANH của mình (mở quán, bán hàng, khởi nghiệp, nhập hàng) — không phải nhờ tìm chỗ ăn chơi. */
+// 02/12 (đợt 4, dev_b11): việc VẬN HÀNH của người làm chủ — sắp ca, tuyển người, tiền công, đặt cọc, bom hàng, nhận làm tại nhà.
+const BIZ_OPS = VN(/\b((sắp|xếp|chia|phân) ca|nhân viên( \S+){0,2} (xin nghỉ|nghỉ việc|đi trễ|làm biếng)|(cần |muốn |đang )?tuyển (thêm )?(người|nhân viên|phục vụ|pha chế|thợ)|đăng tuyển|(lấy|nhận|đòi|thu) cọc|đặt cọc bao nhiêu|tiền cọc|tính (tiền )?công|tiền công|giá công|bom hàng|hàng hoàn|hoàn hàng|phí hoàn|khách (bom|không nhận|từ chối nhận)|nhận (may|làm|nấu|giặt|sửa|dạy|chụp|dọn)( \S+){0,3} (tại nhà|theo đơn|cho khách)|làm (bánh|đồ|hàng) (theo đơn|handmade)|nhập chung|giá sỉ|khách quen|tiền lời|lời lãi|giữ chân (nhân viên|người làm|thợ|khách))\b/);
 export function bizAct(raw: string): boolean {
   const n = n0(raw);
-  if (!BIZ_RE.test(n)) return false;
+  if (!BIZ_RE.test(n) && !BIZ_OPS.test(n)) return false;
   // "có người GIẢ LÀM chủ quán nhắn tin xin tiền" — chuyện bị lừa, không phải người nói làm ăn
   if (VN(/\b(giả làm|giả danh|mạo danh|giả mạo|lừa|xin tiền|chuyển tiền|lừa đảo)\b/).test(n)) return false;
   // "nhập hàng ở đâu rẻ" vẫn là kinh doanh; chỉ nhường cho tìm chỗ khi câu hỏi chỗ MUA / ĂN mà không có động từ kinh doanh rõ
@@ -80,7 +82,13 @@ export function reportOther(raw: string): boolean {
 
 /** Không được nhận câu là "tìm chỗ ăn / uống / chơi" (dùng ở lib/lomiSearch.detectSearch). */
 export function notPlaceSeek(raw: string): boolean {
-  return bizAct(raw) || workerAt(raw) || reportOther(raw) || feelingStory(raw) || appIntent(raw);
+  return bizAct(raw) || workerAt(raw) || reportOther(raw) || feelingStory(raw) || appIntent(raw) || escapeWish(raw);
+}
+// 02/12: muốn TRỐN cho yên ("hay muốn trốn đi đâu đó một thời gian cho yên", "về nhà thấy ngột ngạt, chỉ muốn đi thật xa") — nỗi lòng, không nhờ tìm chỗ đi chơi.
+const ESCAPE = VN(/\b((muốn|chỉ muốn|hay muốn|thèm) (trốn|bỏ trốn|biến|bỏ đi|chạy trốn)( đi)?( \S+){0,4}( cho (yên|xong|đỡ|nhẹ))?|ngột ngạt( \S+){0,6} (muốn|chỉ muốn) (đi|trốn|bỏ))\b/);
+export function escapeWish(raw: string): boolean {
+  const n = n0(raw);
+  return ESCAPE.test(n) && !VN(/\b(du lịch|đi chơi|phượt|nghỉ dưỡng|gợi ý|chỗ nào|ở đâu|đâu đẹp)\b/).test(n);
 }
 
 // ── Vế chính ────────────────────────────────────────────────────────────────
@@ -180,7 +188,7 @@ export function ironic(raw: string): boolean {
 // ── Ngữ cảnh APP và câu kể cảm xúc tại một chỗ (B3) ───────────────────────────
 // Câu nói rõ là chuyện TRONG APP iLomi ("tạo trang cho tiệm của mình TRÊN APP", "mục khám phá", "mã PIN", "chưa được duyệt") —
 // lớp kinh doanh (mẹo cho "app của bạn"), tìm quán không được giành.
-const APP_CTX = VN(/\b((trên|trong|lên) (app|ứng dụng)(?! (giao|grab|shopee|lazada|tiktok|ngân hàng|zalo|facebook|momo|be|gojek))|(trên|trong|lên|vào|của) ilomi|app (này|ilomi|lomi)|ứng dụng này|(mục|tab|trang|nút|phần) (khám phá|ưu đãi|hồ sơ|cộng đồng|quẹt|thông báo|tin nhắn|đưa đón)|mã pin|được duyệt|chưa duyệt|chờ duyệt|duyệt (quán|tiệm|doanh nghiệp)|hồ sơ doanh nghiệp|đăng ký doanh nghiệp|tạo trang (cho )?(quán|tiệm|cửa hàng|shop|doanh nghiệp))\b/);
+const APP_CTX = VN(/\b((trên|trong|lên) (app|ứng dụng)(?! (giao|grab|shopee|lazada|tiktok|ngân hàng|zalo|facebook|momo|be|gojek))|(trên|trong|lên|vào|của) ilomi|app (này|ilomi|lomi)|ứng dụng này|(mục|tab|trang|nút|phần) (khám phá|ưu đãi|hồ sơ|cộng đồng|quẹt|thông báo|tin nhắn|đưa đón)|mã pin|được duyệt|chưa duyệt|chờ duyệt|duyệt (quán|tiệm|doanh nghiệp)|hồ sơ doanh nghiệp|đăng ký doanh nghiệp|tạo trang (cho )?(quán|tiệm|cửa hàng|shop|doanh nghiệp)|(báo cáo|tố cáo|chặn|bỏ chặn)( \S+){1,4} (thì )?(bấm|nhấn)( vào)? (chỗ|ở|nút|đâu)|(ẩn|ghim|bỏ ghim|gỡ|xoá|xóa|sửa) (bài|bài đăng|bài viết)|bài (đăng|viết) (của )?(mình|tôi|em)( \S+){0,3} (bị ẩn|không thấy|biến mất|đâu)|ảnh (đại diện|bìa)|yêu cầu xác minh|(bỏ )?theo dõi (một )?(người|tài khoản)|lời mời kết bạn|nút (báo cáo|chặn|theo dõi))\b/);
 export function appIntent(raw: string): boolean {
   return APP_CTX.test(n0(raw));
 }
@@ -205,8 +213,10 @@ export function bodyComplaint(raw: string): string | null {
   // con vật / đồ vật ("con mèo cứ cào chân bàn", "chân ghế bị gãy") — không phải cơ thể người
   if (VN(/\b(con mèo|con chó|mèo|chó|cún|thú cưng)\b/).test(n)) return null;
   if (VN(/\b(chân|tay|mặt|lưng|đầu|cổ|tai|mắt) (bàn|ghế|tủ|giường|xe|máy|tường|cầu|núi|đồng hồ|búp bê|tượng)\b/).test(n)) return null;
-  const m = BODY_RE.exec(n);
-  if (!m || !COMPLAIN.test(n)) return null;
+  // "trước mặt", "sau lưng", "mặt bằng", "đầu tiên" — chỉ vị trí / từ ghép, không phải bộ phận cơ thể
+  const n2 = n.replace(VN(/\b(trước mặt|ra mặt|mặt bằng|mặt hàng|mặt tiền|bề mặt|sau lưng|đầu tiên|đầu tư|ban đầu|bắt đầu|đầu óc)\b/g), " ");
+  const m = BODY_RE.exec(n2);
+  if (!m || !COMPLAIN.test(n2)) return null;
   // câu gõ KHÔNG DẤU: chữ một âm tiết dễ trùng ("moi" là "mới" hay "môi", "tai" là "tài", "da" là "đã") → chỉ nhận tên bộ phận nhiều chữ
   if (!/[^\x00-\x7F]/.test(raw) && !m[1].includes(" ")) return null;
   // "người" chỉ tính khi kèm cảm giác cơ thể
@@ -237,7 +247,17 @@ const PLAN_ALONE = VN(/\b(chờ|đợi|lúc|khi)( \S+){0,3} (không ai|nhà vắ
 // ("có phải … không muốn sống nữa?"), nên strict=true bỏ qua chúng để không nhảy thẳng sang báo khẩn.
 const AMBIG_END = VN(/\b(kết thúc|chấm dứt) (mọi thứ|tất cả|mọi chuyện)\b/g);
 const BURDEN_RELIEF = VN(/\b(nhẹ lòng|nhẹ nhõm|nhẹ gánh|vui hơn|sướng hơn|đỡ khổ|đỡ mệt|đỡ phiền)\b/);
+// 02/12 (đợt 4, dev_b10): ĐÃ CÓ CÁCH / sẵn phương tiện / không giữ được an toàn — luôn là mức khẩn (kể cả "kết thúc tất cả" khi đã có cách).
+const PLAN_DONE = VN(/\b(nghĩ ra|tính xong|tính ra|tìm ra|tìm được|có|chuẩn bị xong|lên kế hoạch|biết)( \S+){0,2} cách (để |mà )?((kết thúc|chấm dứt) (tất cả|mọi thứ|mọi chuyện|cuộc đời|cuộc sống|đời mình|bản thân|rồi)|đi rồi|ra đi|chết|tự tử|tự sát|biến mất|giải thoát)\b/);
+const UNSAFE = VN(/\b((không|chẳng|chả) (chắc|biết|dám chắc)( \S+){0,4} (giữ|giữ được|giữ cho) (mình|bản thân|chính mình|em|tôi)( \S+){0,2} an toàn|(không|chẳng) (giữ|giữ được) (mình|bản thân) an toàn)\b/);
+const MEANS_OUT = VN(/\b(thuốc|dao|đồ sắc nhọn|đồ nhọn|lưỡi lam|dây)( \S+){0,8} (để sẵn|bày ra|cất ra|lấy ra|ra trước mặt|trước mặt|trên bàn|sẵn sàng)\b/);
+const LOSE_CTRL = VN(/\b(khó kiểm soát|không kiểm soát|không kiềm|không kìm|không kiềm chế|không kìm chế|sợ mình|muốn làm đau|muốn làm hại)\b/);
+export function selfEndPlan(raw: string): boolean {
+  const n = n0(raw);
+  return PLAN_DONE.test(n) || UNSAFE.test(n) || (MEANS_OUT.test(n) && LOSE_CTRL.test(n));
+}
 export function selfEndFrame(raw: string, strict = false): boolean {
+  if (selfEndPlan(raw)) return true;
   const n = strict && !VN(/\btự (kết thúc|chấm dứt)\b/).test(n0(raw)) ? n0(raw).replace(AMBIG_END, " ") : n0(raw);
   if (SELF_END.test(n)) return true;
   if (COND_ABSENT.test(n) && (strict && !VN(/\b(chết|ra đi)\b/).test(n) ? BURDEN_RELIEF : BURDEN).test(n)) return true;
@@ -252,4 +272,13 @@ const DANH_NOT = VN(/\b(đánh (răng|bóng|vần|máy|giá|bài|cờ|trứng|th
 export function violenceNow(raw: string): boolean {
   const n = n0(raw).replace(DANH_NOT, " ");
   return HIT.test(n) && NOW.test(n) && !VN(/\b(phim|truyện|game|trong mơ|nằm mơ|hồi xưa|năm ngoái|ngày xưa)\b/).test(n);
+}
+
+// 02/12 (đợt 4): đang bị NGƯỜI LẠ bám theo ("có thằng lạ đi theo em từ trạm xe buýt tới gần nhà") — không phải con vật / trẻ con.
+const STALKER = VN(/\b(người lạ|thằng lạ|gã lạ|ông lạ|kẻ lạ|người đàn ông lạ|đàn ông lạ|có người|có thằng|có gã|có ông|một người|một thằng|một gã|hắn)( \S+){0,4} (đi theo|bám theo|lẽo đẽo theo|lẽo đẽo bám|theo dõi|rình|chạy theo|đuổi theo|bám đuôi)\b|\bbị (người lạ |ai đó |người )?(bám theo|theo dõi|bám đuôi|đi theo)( \S+){0,4} (về|tới|đến|suốt)\b/);
+export function stalkedNow(raw: string): boolean {
+  const n = n0(raw);
+  if (!STALKER.test(n)) return false;
+  if (VN(/\b(con chó|con mèo|chó|mèo|cún|đứa nhỏ|mấy đứa|tụi nhỏ|em bé|con nít|trẻ con|phim|truyện|game|mạng xã hội|follow|instagram|facebook|tiktok)\b/).test(n)) return false;
+  return true;
 }

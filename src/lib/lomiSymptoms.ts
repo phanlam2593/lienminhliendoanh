@@ -30,7 +30,7 @@ const SYMPTOMS: Sym[] = [
   { id: "bodyache", label: "đau nhức mình mẩy", re: VN(/\b(đau nhức (người|mình|toàn thân|cơ)|nhức mỏi|đau mình mẩy|mỏi hết người|đau nhức|nhức xương|đau cơ bắp|ê ẩm)\b/) },
   { id: "sweat", label: "đổ mồ hôi nhiều", re: VN(/\b(đổ mồ hôi|ra mồ hôi nhiều|vã mồ hôi|mồ hôi đêm|toát mồ hôi)\b/) },
   { id: "weightloss", label: "sụt cân", re: VN(/\b(sụt cân|gầy sút|giảm cân không rõ lý do|tự nhiên gầy)\b/) },
-  { id: "thirst", label: "khát nước nhiều", re: VN(/\b(khát nước nhiều|hay khát|khát liên tục|lúc nào cũng khát)\b/) },
+  { id: "thirst", label: "khát nước nhiều", re: VN(/\b(khát nước nhiều|hay khát|khát liên tục|lúc nào cũng khát|cũng (vẫn )?khát|khô miệng|miệng khô|uống nước liên tục|uống (bao nhiêu|mấy) (nước )?cũng (khát|khô))\b/) },
   { id: "pale", label: "da xanh xao", re: VN(/\b(xanh xao|da xanh|nhợt nhạt|mặt xanh)\b/) },
   { id: "dizzy", label: "chóng mặt", re: VN(/\b((bị|hay|dễ|hơi) chóng mặt|chóng mặt (quá|hoa mắt|buồn nôn|khi đứng|khi quay|khi đổi tư thế)|hoa mắt|choáng váng|xây xẩm|quay cuồng|(tôi|mình|tui|tớ|tao|thấy|cứ|đang|tự nhiên|tự dưng|bỗng dưng|bỗng nhiên|đột nhiên) (\S+ )?chóng mặt|chóng mặt (mỗi (lần|khi|sáng|tối)|khi|lúc|sau khi|suốt|hoài|cả ngày|từ (sáng|hôm|tối)|mấy (ngày|hôm)))\b/) }, // 11/11: "tôi chóng mặt mỗi lần đứng dậy" (không có chữ "bị") trước đây không được nhận là triệu chứng
   { id: "faint", label: "ngất xỉu", re: VN(/\b(ngất xỉu|bị ngất|xỉu đi|ngất đi|bất tỉnh|lịm đi)\b/), red: "ngất, bất tỉnh" },
@@ -40,7 +40,7 @@ const SYMPTOMS: Sym[] = [
   { id: "chestpain", label: "đau ngực", re: VN(/\b(đau ngực|tức ngực|nặng ngực|đau thắt ngực|đau nhói ngực)\b/), red: "đau hoặc tức ngực" },
   { id: "palp", label: "tim đập nhanh", re: VN(/\b(tim đập nhanh|tim đập mạnh|tim đập loạn|hồi hộp đánh trống ngực|đánh trống ngực)\b/) },
   { id: "breath", label: "khó thở", re: VN(/\b(khó thở|thở dốc|hụt hơi|thở không nổi|nghẹt thở|thở khó khăn|thở (hơi |khá |rất |thấy |bị )?khó|thấy khó thở)\b/) },
-  { id: "severebreath", label: "khó thở nặng", re: VN(/\b(khó thở (nặng|dữ dội|lắm|quá)|tím tái|môi tím|không thở được|thở không (được|nổi)|không thở nổi|ngừng thở|tắt thở)\b/), red: "khó thở nặng, tím môi" },
+  { id: "severebreath", label: "khó thở nặng", re: VN(/\b(khó thở (nặng|dữ dội|lắm|quá)|tím tái|môi tím|không thở được|thở không (được|nổi)|không thở nổi|ngừng thở|tắt thở|rút lõm (lồng )?ngực|co rút (lồng )?ngực|lõm ngực|(hõm|lõm) (ức|dưới sườn|cổ|ngực)( \S+){0,2} (thụt|lõm|hõm)|thở (rút|lõm|hõm) (ngực|sườn)|cánh mũi phập phồng)\b/), red: "khó thở nặng, tím môi" },
   // 15/10 (audit sức khoẻ): "bà a lơ mơ gọi không tỉnh", "tự nhiên lú lẫn" từng rơi vào "chưa hiểu ý" — đây là dấu hiệu cấp cứu.
   //   ("lơ mơ cả ngày" là buồn ngủ, thuộc mục "sleepy" bên dưới.)
   { id: "unresp", label: "lơ mơ / khó đánh thức / lú lẫn đột ngột", re: VN(/\b(lơ mơ(?! cả ngày)|gọi không (tỉnh|dậy)|lay không (tỉnh|dậy)|đánh thức không (được|dậy)|khó đánh thức|mê man|li bì|lú lẫn đột ngột|tự nhiên lú lẫn|đột nhiên lú lẫn|bỗng nhiên lú lẫn|lẫn lộn đột ngột)\b/), red: "lơ mơ, khó đánh thức hoặc lú lẫn đột ngột" },

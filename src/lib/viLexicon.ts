@@ -48,7 +48,7 @@ export const CONCEPTS: Concept[] = [
   { id: "bloat2", canon: "đầy hơi khó tiêu", phrases: ["bụng lục bục", "bụng sôi sùng sục", "bụng réo sùng sục", "bụng căng như cái trống", "bụng căng như trống"] },
   { id: "chestp", canon: "tức ngực", phrases: ["cục đá đè lên ngực", "như có đá đè ngực", "nặng ngực", "thắt ngực", "ngực bị bóp nghẹt"], not: VN(/\b(lòng|tâm trạng|buồn|nhớ)\b/) },
   { id: "headheavy", canon: "nặng đầu chóng mặt", phrases: ["đầu nặng trịch", "đầu nặng như đeo đá", "mặt mày tối sầm", "tối sầm mặt mũi"] },
-  { id: "wheeze", canon: "thở khò khè", phrases: ["khò khè", "thở rít", "thở khò khè", "như kéo bễ"] },
+  { id: "wheeze", canon: "thở khò khè", phrases: ["khò khè", "thở rít", "thở … rít rít", "thở nghe rít", "rít lên khi thở", "thở khò khè", "như kéo bễ"] },
   { id: "numb", canon: "tê bì tay chân", phrases: ["tê rần", "tê như kiến bò", "tê bì", "kiến bò ở tay", "kiến bò ở chân", "tay chân tê"], not: VN(/\b(lòng|trong lòng|bồn chồn)\b/) },
   { id: "lonely2", canon: "thấy lẻ loi", phrases: ["hiu hắt", "bị bỏ lại phía sau", "chẳng có chỗ đứng", "không có chỗ đứng", "như người thừa", "lạc loài"] },
   { id: "sad2", canon: "buồn", phrases: ["lòng thắt lại", "thắt lòng", "thẫn thờ", "như người mất hồn", "chẳng còn háo hức", "không còn hứng thú", "mất hết động lực"] },
@@ -58,6 +58,17 @@ export const CONCEPTS: Concept[] = [
   { id: "fatigue2", canon: "mệt mỏi", phrases: ["không nhấc nổi người", "không nhấc nổi tay chân", "mệt rã người", "mệt muốn rã", "rã cả người", "mệt bã người"] },
   { id: "neglect", canon: "người ấy lạnh nhạt", phrases: ["chẳng hỏi han", "không hỏi han", "không thèm hỏi", "chẳng thèm hỏi", "không hỏi … một câu", "không hỏi … câu nào", "chẳng hỏi … câu nào", "còn quan tâm … hơn", "bắt người ta đoán", "để người ta đoán", "để người khác … đoán", "hết thương em", "hết thương anh", "hết thương tôi", "hết thương mình", "không còn thương", "chẳng còn thương"], not: VN(/\b(khách|khách hàng|sếp|giáo viên|cô giáo|thầy)\b/) },
   { id: "unheard", canon: "thấy lẻ loi", phrases: ["không ai thương", "chẳng ai thương", "chả ai thương", "được ai thương", "có ai hiểu đâu", "chẳng ai hiểu", "không ai hiểu mình", "không ai hiểu em", "không ai hiểu tôi", "nói ra cũng vậy thôi", "nói ra cũng chẳng", "đâu có muốn hiểu", "ổn tới mức", "ổn đến mức", "im lặng … người ta … buồn", "im lặng … người ta … đau"] },
+  { id: "escape", canon: "buồn", phrases: ["muốn trốn đi", "muốn trốn khỏi", "chỉ muốn trốn", "hay muốn trốn", "trốn đi đâu đó", "thấy ngột ngạt", "ngột ngạt quá"], not: VN(/\b(phòng kín|xe|thang máy|nóng|khói)\b/) },
+  // ── đợt 4 (02/12, dev_b11 Claude tự viết) ──
+  { id: "hoarse", canon: "khàn tiếng", phrases: ["khàn đặc", "giọng khàn", "khàn hẳn", "khàn cả giọng", "mất tiếng", "giọng … khàn", "nói không ra tiếng"] },
+  { id: "reflux2", canon: "trào ngược dạ dày", phrases: ["nóng rát … trên rốn", "rát … trên rốn", "nóng rát vùng thượng vị", "rát thượng vị", "nóng rát thượng vị", "đau thượng vị", "nóng rát … thượng vị"] },
+  { id: "bloat3", canon: "đầy hơi khó tiêu", phrases: ["bụng … chướng", "chướng bụng", "bụng trướng", "trướng bụng", "ậm ạch", "bụng căng tức"] },
+  { id: "constip2", canon: "bị táo bón", phrases: ["đi ngoài ít hẳn", "đi ngoài ít hơn", "ít đi ngoài", "lâu lâu mới đi ngoài"] },
+  { id: "coldlove2", canon: "người ấy lạnh nhạt", phrases: ["nhát gừng", "hỏi câu nào đáp câu đó", "hỏi gì đáp nấy", "hỏi gì đáp đó", "không còn kể", "chẳng còn kể", "không kể … nghe nữa", "về nhà là cáu", "về nhà lại cáu", "cáu gắt với em", "cáu gắt với tôi", "cáu gắt với mình", "trút giận lên", "né tránh em", "kiếm cớ đi chỗ khác"], not: VN(/\b(khách|khách hàng|sếp|nhân viên)\b/) },
+  { id: "trust", canon: "buồn", phrases: ["chưa tin lại", "chưa thể tin", "không tin lại được", "khó tin lại", "mất niềm tin vào"] },
+  { id: "selfblame", canon: "buồn", phrases: ["lỗi tại em hết", "lỗi tại tôi hết", "lỗi tại mình hết", "tại em hết", "thấy mình ngốc", "thấy mình ngu", "mình ngu khi", "em ngu khi", "luôn là người xin lỗi", "là người xin lỗi trước", "cứ phải xin lỗi", "có tài làm người khác thất vọng"] },
+  { id: "giveup", canon: "buồn", phrases: ["hết mong chờ", "không mong chờ gì", "chẳng mong chờ gì", "thôi không mong", "không mong gì nữa", "dành cho em … phút", "dành cho tôi … phút"] },
+  { id: "missyou", canon: "nhớ người yêu", phrases: ["nhớ muốn xỉu", "nhớ muốn khóc", "nhớ quá trời", "nhớ da diết", "nhớ phát điên"], not: VN(/\b(nhà|quê|mẹ|ba|bố|má|con|ngày xưa|hồi nhỏ)\b/) },
   { id: "fading", canon: "tình cảm nhạt dần", phrases: ["tình cảm nguội lạnh", "nguội lạnh như", "không còn mặn nồng"] },
 ];
 

@@ -11,7 +11,7 @@ import { BIZ, normStrict } from "@/lib/lomiAccent";
 import type { BusinessType } from "@/lib/types";
 import { VR, VN } from "@/lib/viMatch";
 
-export type BizTopic = "offer" | "slow" | "newcust" | "loyal" | "post" | "review" | "price" | "opening" | "holiday";
+export type BizTopic = "offer" | "slow" | "newcust" | "loyal" | "post" | "review" | "price" | "opening" | "holiday" | "staff";
 export type BizCtx = { type?: BusinessType; noun?: string; topic?: BizTopic; seen?: string[] };
 type Idea = { id: string; t: string; d: string };
 
@@ -195,6 +195,15 @@ const OFFERS: Record<BusinessType, Idea[]> = {
 
 // ── Mẹo theo chủ đề (dùng chung mọi loại hình; {n} = tên chỗ kinh doanh) ──
 const TIPS: Record<Exclude<BizTopic, "offer" | "post" | "holiday">, Idea[]> = {
+  // 02/12 (đợt 4): chuyện NGƯỜI LÀM — tuyển, sắp ca, giữ chân nhân viên (trước đây "sắp ca", "giữ chân nhân viên" rơi vào bài giữ khách / chưa biết)
+  staff: [
+    I("st1", "Lịch ca chốt sớm", "Chốt lịch ca tuần sau trước ít nhất vài ngày, cho đăng ký ngày muốn nghỉ trước hạn đó — đột xuất mới xin thì phải tự tìm người đổi ca."),
+    I("st2", "Cuối tuần luân phiên", "Ghi rõ mỗi ca cuối tuần cần tối thiểu mấy người, chia luân phiên cho công bằng; ai nhận ca cuối tuần thì có thêm phụ cấp nhỏ."),
+    I("st3", "Có người dự phòng", "Giữ liên lạc 1–2 bạn làm bán thời gian hoặc người quen có thể gọi khi thiếu người, đừng để cả quán phụ thuộc một người."),
+    I("st4", "Đăng tuyển rõ ràng", "Tin tuyển ghi rõ ca, giờ, mức lương, việc phải làm. Đăng ở Quẹt → Công việc trên iLomi, nhóm cộng đồng khu vực và tấm bảng trước {n}."),
+    I("st5", "Thử việc có lương", "Cho làm thử vài ca có trả công, kèm một tờ hướng dẫn việc từng ca (mở cửa, đóng cửa, dọn dẹp) — người mới vào việc nhanh, ít sai."),
+    I("st6", "Giữ chân người làm", "Trả lương đúng hẹn, thưởng chuyên cần, có bữa ăn ca, ghi nhận khi làm tốt — nhân viên ở lâu thì {n} đỡ tốn công đào tạo lại."),
+  ],
   slow: [
     I("sl1", "Ưu đãi đúng khung vắng", "Chọn đúng khung giờ vắng nhất rồi làm ưu đãi riêng cho khung đó — đừng giảm cả ngày, dễ lỗ."),
     I("sl2", "Đăng ưu đãi lên app", "Đăng ưu đãi giờ vắng lên iLomi (/uu-dai) để người quanh khu vực thấy ngay."),
@@ -253,6 +262,11 @@ const TIPS: Record<Exclude<BizTopic, "offer" | "post" | "holiday">, Idea[]> = {
 
 // 25/11 — SẢN PHẨM SỐ (app / web / phần mềm): mẹo riêng — mẹo của quán ("QR trước cửa", "ở quầy", "ghé chơi") không hợp.
 const DIGITAL: Record<Exclude<BizTopic, "post" | "holiday">, Idea[]> = {
+  staff: [
+    I("d-st1", "Việc rõ, giờ rõ", "Ghi rõ việc của từng người và khung giờ cần có mặt (trực tin nhắn, hỗ trợ khách) — làm từ xa càng cần lịch rõ."),
+    I("d-st2", "Đăng tuyển đúng chỗ", "Tin tuyển ghi rõ việc, giờ, cách tính công; đăng ở Quẹt → Công việc trên iLomi và các nhóm cộng đồng."),
+    I("d-st3", "Giữ chân người làm", "Trả công đúng hẹn, ghi nhận kết quả, cho người làm tốt thêm trách nhiệm — đỡ phải tuyển và dạy lại từ đầu."),
+  ],
   offer: [
     I("d-o1", "Dùng thử miễn phí", "Cho dùng thử đầy đủ 7–30 ngày — người dùng thấy được giá trị rồi mới phải quyết định trả tiền."),
     I("d-o2", "Mời bạn cùng được thưởng", "Người mời và người được mời cùng nhận thưởng (thêm ngày dùng, tính năng mở khoá…) — kênh lan truyền rẻ nhất."),
@@ -347,6 +361,7 @@ const TOPIC_RE: [BizTopic, RegExp][] = [
   ["holiday", VN(/\b(dịp lễ|ngày lễ|lễ tết|tết|noel|giáng sinh|valentine|8 3|20 10|20 11|trung thu|halloween|black friday|mùa lễ)\b/)],
   ["opening", VN(/\b(khai trương|mới mở|sắp mở|mở quán|mở tiệm|mở shop|mở cửa hàng|mới khai trương|mở (một |cái |thêm |1 )?(quán|tiệm|shop|cửa hàng|spa|salon|nhà hàng|tiệm nail|quán cà phê|quán cafe))\b/)],
   ["price", VN(/\b(định giá|tăng giá|bảng giá|đặt giá|giá bán|giá cả|combo)\b/)],
+  ["staff", VN(/\b(nhân viên|người làm|tuyển người|tuyển thêm|đăng tuyển|tuyển dụng|sắp ca|xếp ca|chia ca|lịch ca|ca làm|ca tối|ca sáng|đổi ca|giữ chân (nhân viên|người làm|thợ))\b/)],
   ["loyal", VN(/\b(khách quen|giữ khách|giữ chân|quay lại|trung thành|tích điểm|chăm sóc khách)\b/)],
   ["newcust", VN(/\b(khách mới|hút khách|thu hút|quảng bá|thêm khách|tăng khách|marketing|tiếp thị|nhiều khách|nổi tiếng|khách biết)\b/)],
   ["offer", VN(/\b(ưu đãi|khuyến mãi|giảm giá|voucher|sale|chương trình|ý tưởng)\b/)],
@@ -384,6 +399,7 @@ const OB_APP = /\b(ilomi|app(?! giao)|ung dung(?! giao)|trang doanh nghiep|ho so
 const OB_TOPIC: [BizTopic, RegExp][] = [
   ["review", /\b(che|review xau|phan hoi khach|danh gia|nhan xet|phuc vu cham|phan nan)\b/],
   ["price", /\b(dinh gia|tinh gia|bao gia|chinh gia|tang gia|gia ban|gia suat|tinh phi|phi giao|con loi|khong lo|so lo|loi it|bien loi nhuan|loi nhuan)\b/],
+  ["staff", /\b(nhan vien|nguoi lam|tuyen nguoi|tuyen them|dang tuyen|sap ca|xep ca|chia ca|lich ca|doi ca|giu chan nhan vien)\b/],
   ["loyal", /\b(quay lai|giu khach|giu chan|tich diem|khach quen|khach nho)\b/],
   ["slow", /\b(vang|e khach|e am|trong phong|it nguoi dat|it khach|let det|ton hang|ban cham|ngay thuong trong)\b/],
   ["newcust", /\b(keo khach|keo nguoi|keo dan|hut khach|khach moi|quang cao|marketing|dang anh|them khach)\b/],
@@ -466,6 +482,7 @@ export const TOPIC_LABEL: Record<BizTopic, string> = {
   price: "Định giá, làm combo",
   opening: "Chuẩn bị khai trương",
   holiday: "Dịp lễ sắp tới",
+  staff: "Tuyển người, sắp ca",
 };
 export const TOPIC_CHIPS = (Object.keys(TOPIC_LABEL) as BizTopic[]).map((k) => TOPIC_LABEL[k]);
 /** Chip gợi ý sau mỗi câu trả lời: "Thêm ý khác" + 3 chủ đề khác. */
@@ -508,6 +525,7 @@ const INTRO: Record<BizTopic, string[]> = {
     "Chúc mừng {n} sắp khai trương nha 🎉 Vài việc nên chuẩn bị nè:",
     "Khai trương là dịp tạo ấn tượng đầu tiên. Lomi gợi ý nha:",
   ],
+  staff: ["Chuyện người làm của {n} thì Lomi có mấy cách nhiều chỗ áp dụng nè:", "Người làm ổn định thì {n} mới chạy êm. Tham khảo nha:"],
   holiday: ["Sắp tới có mấy dịp lễ nè, {n} tranh thủ được đó:", "Dịp lễ là cơ hội tốt để hút khách. Lomi gợi ý cho {n} nha:"],
   post: ["Lomi viết thử vài mẫu cho {n} nè, bạn sửa lại theo ý mình nha ✍️", "Đây là vài mẫu bài đăng cho {n}, bạn chỉnh tên món/giá cho đúng nha ✍️"],
 };

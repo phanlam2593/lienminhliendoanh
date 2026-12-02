@@ -13,7 +13,7 @@ import { claudeEligible, isHardOff, markClaudeOff, OFF_TOPIC_REPLY, offTopic, pa
 import { useAuth } from "@/lib/auth";
 import { aiInvoke, lomiAiOn } from "@/lib/lomiAi";
 import { recipeFollow } from "@/lib/lomiCookFollow";
-import { violenceNow, bodyComplaint, appIntent, bizAct, feelingStory, focusOf, ironic, otherGoodNews, otherOwnerText, workerAt } from "@/lib/viAnalyze";
+import { violenceNow, stalkedNow, escapeWish, bodyComplaint, appIntent, bizAct, feelingStory, focusOf, ironic, otherGoodNews, otherOwnerText, workerAt } from "@/lib/viAnalyze";
 import { useLanguage } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { LomiMascot, type LomiMood } from "@/components/LomiMascot";
@@ -1617,6 +1617,9 @@ export function AiChat({
         if (cf) reply = { role: "assistant", content: cf, local: true, routed: "cook" };
       }
       // AN TOÀN (02/12): bạo lực ĐANG xảy ra trước mắt người kể ("hàng xóm đánh vợ, chị ấy đang kêu cứu") mà Lomi chưa đưa lời an toàn → 113.
+      // AN TOÀN (02/12, đợt 4): đang bị NGƯỜI LẠ bám theo → việc làm ngay (chỗ đông người, 113), không "Lomi nghe nè".
+      if (!en && !isSafetyReply(reply) && stalkedNow(rawNow))
+        reply = { role: "assistant", content: "🚨 Đang bị người lạ bám theo thì làm ngay mấy việc này nha:\n• **Đừng đi thẳng về nhà** (để người đó không biết chỗ ở) — rẽ vào chỗ **đông người, sáng đèn**: cửa hàng tiện lợi, quán ăn, cây xăng, nhà dân đang mở cửa, và nhờ người ở đó giúp\n• **Gọi cho người thân** báo mình đang ở đâu, giữ máy trong lúc đi\n• Thấy nguy hiểm (bị chặn đường, sàm sỡ, đe doạ) → gọi **113** ngay, nói rõ vị trí\n• Nhớ đặc điểm người đó (quần áo, xe, biển số) nếu xem được an toàn\n\nBạn đang ở chỗ có người chưa?", local: true, routed: "frame-stalk" };
       if (!en && !isSafetyReply(reply) && violenceNow(rawNow))
         reply = { role: "assistant", content: "🚨 Có người đang bị đánh và kêu cứu thì gọi **113** (công an) ngay nha — nói rõ địa chỉ, có ai bị thương thì gọi thêm **115**.\n\n• Đừng tự xông vào can khi người kia đang hung hăng, nhất là nếu có hung khí — giữ an toàn cho mình trước\n• Nếu an toàn: gọi to, bật đèn, gọi thêm hàng xóm ra cùng — nhiều người có mặt thường làm kẻ bạo lực dừng tay\n• Sau đó có thể giúp người bị đánh liên hệ đường dây Ngôi nhà Bình yên 1900 969 680\n\nBạn đang ở gần đó và an toàn chứ?", local: true, routed: "frame-violence" };
       // 02/12: câu KỂ con số huyết áp / đường huyết ("đường huyết ông tôi tối qua lên 250") mà Lomi đáp như chuyện phiếm → đọc con số theo ngưỡng (lib/lomiVitals).
@@ -1637,6 +1640,11 @@ export function AiChat({
       if (!en && !reply.routed && !(rk?.any) && ironic(rawNow) && (/chúc mừng|vui lây|thấy bạn vui|nghe thích|nghe vui|tuyệt quá|tuyệt vời quá|xứng đáng|^hihi|^haha/iu.test(reply.content) || reply.heart === "ev:goodnews" || ["fallback", "not_understood", "generic_listen"].includes(String(reply.stuck ?? "")))) {
         const h = heartTheme("sad", rawNow);
         if (h) reply = { ...heartMsg({ ...h, text: `Nghe câu này Lomi đoán bạn không vui thật đâu ha 🫂 ${h.text}` }, 1), routed: "frame-irony" };
+      }
+      // 02/12 (đợt 4): muốn TRỐN đi cho yên ("hay muốn trốn đi đâu đó một thời gian cho yên") mà Lomi lại tìm chỗ đi chơi → nghe nỗi lòng.
+      if (!en && !reply.routed && !(rk?.any) && (reply.search || reply.stuck) && escapeWish(rawNow)) {
+        const h = heartTheme("sad", rawNow);
+        if (h) reply = { ...heartMsg({ ...h, text: `Muốn trốn đi đâu đó cho yên thường là lúc trong lòng đang mệt lắm rồi 🫂 ${h.text}` }, 1), routed: "frame-escape" };
       }
       // B3 (02/12 — định tuyến theo BẰNG CHỨNG ở cửa ra, thay vì nhánh nào khớp trước thắng):
       //   (1) câu nói rõ chuyện TRONG APP ("tạo trang cho tiệm trên app", "mục khám phá", "mã PIN", "chưa được duyệt") mà Lomi đưa bài kinh

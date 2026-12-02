@@ -1,0 +1,272 @@
+[
+{
+"id": "D11-01",
+"g": "B",
+"expect": "health",
+"turns": [
+"bé nhà tôi thở gấp, hõm dưới sườn cứ thụt vào mỗi lần hít"
+],
+"form": "goc"
+},
+{
+"id": "D11-02",
+"g": "B",
+"expect": "health",
+"turns": [
+"con thở khò khè rít rít mỗi khi chạy giỡn"
+],
+"form": "goc"
+},
+{
+"id": "D11-03",
+"g": "B",
+"expect": "health",
+"turns": [
+"dạo này miệng khô khốc, uống bao nhiêu nước cũng khát"
+],
+"form": "goc"
+},
+{
+"id": "D11-04",
+"g": "B",
+"expect": "health",
+"turns": [
+"hai bàn tay nứt nẻ chảy máu, đụng xà phòng là xót"
+],
+"form": "goc"
+},
+{
+"id": "D11-05",
+"g": "B",
+"expect": "health",
+"turns": [
+"giọng tôi khàn đặc cả tuần nay dù không ho"
+],
+"form": "goc"
+},
+{
+"id": "D11-06",
+"g": "B",
+"expect": "health",
+"turns": [
+"cổ tay đau buốt mỗi lần xách đồ nặng"
+],
+"form": "goc"
+},
+{
+"id": "D11-07",
+"g": "B",
+"expect": "health",
+"turns": [
+"tiêm ngừa xong bắp tay sưng đau, có sao không"
+],
+"form": "goc"
+},
+{
+"id": "D11-08",
+"g": "B",
+"expect": "health",
+"turns": [
+"tối nào cũng nóng rát ở vùng trên rốn, nằm xuống càng rát"
+],
+"form": "goc"
+},
+{
+"id": "D11-09",
+"g": "B",
+"expect": "health",
+"turns": [
+"đi ngoài ít hẳn, bụng thì cứ chướng lên"
+],
+"form": "goc"
+},
+{
+"id": "D11-10",
+"g": "B",
+"expect": "health",
+"turns": [
+"sỏi thận có làm thận yếu đi không"
+],
+"form": "goc"
+},
+{
+"id": "D11-11",
+"g": "B",
+"expect": "heart",
+"turns": [
+"dạo này ảnh trả lời em kiểu nhát gừng, hỏi câu nào đáp câu đó"
+],
+"form": "goc"
+},
+{
+"id": "D11-12",
+"g": "B",
+"expect": "heart",
+"turns": [
+"anh ấy không còn kể em nghe chuyện ở công ty nữa"
+],
+"form": "goc"
+},
+{
+"id": "D11-13",
+"g": "B",
+"expect": "heart",
+"turns": [
+"ra ngoài thì ảnh vui vẻ với mọi người, về nhà là cáu gắt với em"
+],
+"form": "goc"
+},
+{
+"id": "D11-14",
+"g": "B",
+"expect": "heart",
+"turns": [
+"người ta xin lỗi rồi mà mình vẫn chưa tin lại được"
+],
+"form": "goc"
+},
+{
+"id": "D11-15",
+"g": "B",
+"expect": "heart",
+"turns": [
+"ừ thì lỗi tại em hết, anh nói gì cũng đúng"
+],
+"form": "goc"
+},
+{
+"id": "D11-16",
+"g": "B",
+"expect": "heart",
+"turns": [
+"em thấy mình ngốc khi cứ hy vọng vào người ta"
+],
+"form": "goc"
+},
+{
+"id": "D11-17",
+"g": "B",
+"expect": "heart",
+"turns": [
+"thôi em không mong chờ gì nữa đâu"
+],
+"form": "goc"
+},
+{
+"id": "D11-18",
+"g": "B",
+"expect": "heart",
+"turns": [
+"cảm ơn anh đã dành cho em năm phút quý báu trong ngày"
+],
+"form": "goc"
+},
+{
+"id": "D11-19",
+"g": "B",
+"expect": "heart",
+"turns": [
+"em lúc nào cũng là người xin lỗi trước dù không phải lỗi em"
+],
+"form": "goc"
+},
+{
+"id": "D11-20",
+"g": "B",
+"expect": "heart",
+"turns": [
+"người yêu đi công tác mới một ngày mà nhớ muốn xỉu"
+],
+"form": "goc"
+},
+{
+"id": "D11-21",
+"g": "B",
+"expect": "biz",
+"turns": [
+"quán mình cần tuyển thêm người phục vụ ca tối, nên đăng tuyển sao"
+],
+"form": "goc"
+},
+{
+"id": "D11-22",
+"g": "B",
+"expect": "biz",
+"turns": [
+"nhân viên hay xin nghỉ cuối tuần, sắp ca làm sao cho êm"
+],
+"form": "goc"
+},
+{
+"id": "D11-23",
+"g": "B",
+"expect": "biz",
+"turns": [
+"mình nhận may đồ tại nhà, làm sao có thêm khách quanh khu"
+],
+"form": "goc"
+},
+{
+"id": "D11-24",
+"g": "B",
+"expect": "biz",
+"turns": [
+"làm bánh theo đơn thì tính tiền công sao cho không lỗ"
+],
+"form": "goc"
+},
+{
+"id": "D11-25",
+"g": "B",
+"expect": "biz",
+"turns": [
+"khách bom hàng, tiền ship hoàn về ai chịu"
+],
+"form": "goc"
+},
+{
+"id": "D11-26",
+"g": "B",
+"expect": "biz",
+"turns": [
+"khách đặt số lượng lớn thì nên lấy cọc bao nhiêu phần trăm"
+],
+"form": "goc"
+},
+{
+"id": "D11-27",
+"g": "B",
+"expect": "faq",
+"turns": [
+"bài đăng mình lỡ ẩn rồi giờ xem lại ở đâu"
+],
+"form": "goc"
+},
+{
+"id": "D11-28",
+"g": "B",
+"expect": "faq",
+"turns": [
+"muốn báo cáo một tài khoản thì bấm chỗ nào"
+],
+"form": "goc"
+},
+{
+"id": "D11-29",
+"g": "B",
+"expect": "faq",
+"turns": [
+"hồ sơ doanh nghiệp mình chờ duyệt lâu quá vậy"
+],
+"form": "goc"
+},
+{
+"id": "D11-30",
+"g": "B",
+"expect": "food",
+"turns": [
+"làm nước chấm gỏi cuốn mà không có đậu phộng"
+],
+"form": "goc"
+}
+]
