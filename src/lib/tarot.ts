@@ -409,7 +409,7 @@ export function detectTarot(text: string): { question: string; daily: boolean } 
   const f = fold(text);
   const m = findTrigger(text, f);
   // 05/11: "lá bài hôm nay của tôi", "quẻ hôm nay của mình" — không có chữ bói / rút nhưng rõ là xin lá bài trong ngày
-  if (!m && VN(/^(lá bài|quẻ|quẻ bói) (hôm nay|của tôi|của tui|của mình|cho tôi|cho mình|ngày hôm nay)( của (tôi|tui|mình|em|anh))?\s*\??$/).test(f.trim())) return { question: "", daily: true };
+  if (!m && VN(/^(lá bài|quẻ|quẻ bói) (hôm nay|của tôi|của tui|của mình|cho tôi|cho mình|ngày hôm nay)( của (tôi|tui|mình|em|anh))?( là gì| là lá nào| là lá gì| thế nào| ra sao| sao)?( (vậy|ta|nè|đây|nhỉ))?\s*\??$/).test(f.trim())) return { question: "", daily: true }; // (02/12: "… là gì")
   // 05/11: "hôm nay bài gì", "hôm nay quẻ gì" (bộ đề "nói kiểu khác")
   if (!m && VN(/^(hôm nay|nay) (bài|lá bài|lá|quẻ) (gì|nào|sao)( (vậy|ta|đây|nè|nhỉ))?\s*\??$/).test(f.trim())) return { question: "", daily: true };
   if (!m) return null;

@@ -419,7 +419,8 @@ const STATES: StateDef[] = [
     id: "biz_state",
     re: W("(đông|vắng|ít|nhiều|hết|ế|ế ẩm|lỗ|lời|bán chạy|bán ế|chậm|lụt|ngập) ?(khách|hàng|đơn|doanh thu|tiệm|quán)?|không có khách|chưa có khách|ế quá|vắng tanh|đông nghẹt"),
     reply: (m, s) => {
-      const slow = VR(/ế|vắng|ít khách|không có khách|chưa có khách|lỗ|chậm|hết khách/).test(s);
+      // (02/12 — B3 dev: "tiệm tạp hoá bị hàng TỒN nhiều quá" từng được đáp "buôn may bán đắt": hàng tồn / ứ / nợ / bị … là chuyện xấu)
+      const slow = VR(/ế|vắng|ít khách|không có khách|chưa có khách|lỗ|chậm|hết khách|tồn|ứ đọng|ế ẩm|nợ|thua lỗ|bị (trả hàng|bom hàng|hủy đơn|huỷ đơn)|bom hàng/).test(s);
       return {
         text: slow
           ? pick(["Nghe vắng khách là thấy lo thiệt 🥺 Một cách hay là tạo ưu đãi nhỏ đúng giờ vắng để kéo khách. Bạn kinh doanh gì để Lomi gợi ý ý tưởng nha?", "Quán có giờ đông giờ vắng là chuyện thường gặp 😊 Mình thử ưu đãi theo khung giờ xem sao nha. Bạn bán gì vậy?"])
@@ -1102,6 +1103,9 @@ export function senseLuck(raw: string, opt: { tarot?: boolean; thread?: boolean;
   // Có rồi mà mất — "a từng trúng mà giờ mất hết rồi"
   if ((hasGood || VN(/\b(trúng|đậu|đỗ|thắng)\b/).test(n)) && LK.lostAfter.test(n)) return out("lostAfter", "Có rồi mà mất hết thì còn tiếc hơn chưa từng có nữa 😔 Chuyện sao vậy bạn, kể Lomi nghe với?");
   if (ask) return null;
+  // 02/12 (B2 — chữ đa nghĩa khi bỏ dấu): "co hong rat nhu co cat, nuot nuoc bot cung DAU" — "dau" cuối câu đọc thành "đậu" (thi đậu)
+  //   → "chúc mừng cổ". Câu có bộ phận cơ thể / triệu chứng là chuyện sức khoẻ, không phải tin vui.
+  if (VN(/\b(cổ họng|họng|nuốt|rát|nhức|sốt|bụng|ngực|lưng|răng|tai|mũi|chóng mặt|buồn nôn|ói|tiêu chảy|ho khan|ho có đờm)\b/).test(n)) return null;
   if (LK.bareGood.test(t))
     return out("good", pick(["Thật hả 🎉🥳 Chúc mừng bạn nha! Vụ gì vậy, kể Lomi nghe với!", "Wow chúc mừng bạn 🎊 Nghe mà Lomi vui lây! Kể Lomi nghe chi tiết đi nào!"]));
   if (!LK.pos.test(n)) return null;

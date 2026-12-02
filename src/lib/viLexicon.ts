@@ -34,10 +34,25 @@ export const CONCEPTS: Concept[] = [
     phrases: ["trống trải", "trống huơ trống hoác", "lạc lõng", "như người dưng", "người dưng trong nhà", "không ai để tâm sự", "chẳng biết tâm sự với ai", "không biết tâm sự với ai", "một mình lủi thủi", "chẳng ai hỏi han"] },
   { id: "anxious", canon: "lo âu", phrases: ["bồn chồn", "đứng ngồi không yên", "như có kiến bò trong lòng", "nóng ruột", "thấp thỏm", "lo ngay ngáy", "bất an trong lòng", "tim đập thình thịch vì lo"] },
   { id: "sad", canon: "buồn", phrases: ["tim nhói", "nhói lòng", "lòng nặng trĩu", "nặng trĩu trong lòng", "chẳng thiết tha gì", "chẳng thiết tha chuyện gì", "buồn thiu", "buồn rười rượi", "muốn khóc mà không khóc được", "chán chường"] },
-  { id: "coldlove", canon: "người ấy lạnh nhạt", phrases: ["lạnh như tiền", "lạnh lùng với mình", "seen mà không rep", "seen không trả lời", "đọc tin nhắn mà không trả lời", "không thèm rep", "chẳng thèm rep", "nhắn tin cũng chẳng thèm"] },
+  { id: "coldlove", canon: "người ấy lạnh nhạt", phrases: ["lạnh như tiền", "lạnh lùng với mình", "seen mà không rep", "seen không trả lời", "đọc tin nhắn mà không trả lời", "không thèm rep", "chẳng thèm rep", "nhắn tin cũng chẳng thèm", "chẳng còn quan tâm mình"] },
   { id: "missex", canon: "nhớ người cũ", phrases: ["nhớ người cũ", "quên không được người ta", "xoá hết ký ức về người ta", "xóa hết ký ức về người ta", "không quên được người cũ", "vẫn nghĩ về người cũ"] },
   { id: "selfworth", canon: "tự ti", phrases: ["thấy mình vô dụng", "thấy mình thất bại", "mình chẳng ra gì", "thua kém mọi người", "không bằng ai", "mình kém cỏi"] },
   { id: "nostalgia", canon: "buồn nhớ ngày xưa", phrases: ["ước gì quay lại", "ước được quay lại", "giá như được trở lại", "nhớ thời đi học", "muốn quay lại tuổi"] },
+
+  // ── 02/12 đợt 2 (mở rộng chung — sau đợt này 100 câu ChatGPT đầu coi như "đã thấy"; bộ giữ riêng sạch là GPT-101 trở đi) ──
+  { id: "tinnitus", canon: "ù tai", phrases: ["tai kêu", "trong tai có tiếng", "tiếng ve kêu trong tai", "tai cứ ù ù", "ù ù trong tai", "lùng bùng lỗ tai", "tai lùng bùng"] },
+  { id: "reflux", canon: "trào ngược dạ dày", phrases: ["ợ chua", "miệng chua", "chua loét", "nóng rát sau xương ức", "cổ nóng rát sau khi ăn", "ợ nóng"] },
+  { id: "infantspit", canon: "trẻ nôn trớ", phrases: ["ọc sữa", "trớ sữa", "nôn trớ", "bé trớ", "ói sữa", "trớ cả mũi"] },
+  { id: "gait", canon: "đi lại khó khăn chóng mặt", phrases: ["đi đứng loạng choạng", "xiêu xiêu vẹo vẹo", "đi không vững", "bước đi lảo đảo", "phải vịn mới đi được"] },
+  { id: "anemia", canon: "thiếu máu", phrases: ["xanh như tàu lá", "da xanh xao", "mặt xanh lét", "người xanh xao", "môi nhợt nhạt"] },
+  { id: "bloat2", canon: "đầy hơi khó tiêu", phrases: ["bụng lục bục", "bụng sôi sùng sục", "bụng réo sùng sục", "bụng căng như cái trống", "bụng căng như trống"] },
+  { id: "chestp", canon: "tức ngực", phrases: ["cục đá đè lên ngực", "như có đá đè ngực", "nặng ngực", "thắt ngực", "ngực bị bóp nghẹt"], not: VN(/\b(lòng|tâm trạng|buồn|nhớ)\b/) },
+  { id: "headheavy", canon: "nặng đầu chóng mặt", phrases: ["đầu nặng trịch", "đầu nặng như đeo đá", "mặt mày tối sầm", "tối sầm mặt mũi"] },
+  { id: "wheeze", canon: "thở khò khè", phrases: ["khò khè", "thở rít", "thở khò khè", "như kéo bễ"] },
+  { id: "numb", canon: "tê bì tay chân", phrases: ["tê rần", "tê như kiến bò", "tê bì", "kiến bò ở tay", "kiến bò ở chân", "tay chân tê"], not: VN(/\b(lòng|trong lòng|bồn chồn)\b/) },
+  { id: "lonely2", canon: "thấy lẻ loi", phrases: ["hiu hắt", "bị bỏ lại phía sau", "chẳng có chỗ đứng", "không có chỗ đứng", "như người thừa", "lạc loài"] },
+  { id: "sad2", canon: "buồn", phrases: ["lòng thắt lại", "thắt lòng", "thẫn thờ", "như người mất hồn", "chẳng còn háo hức", "không còn hứng thú", "mất hết động lực"] },
+  { id: "fading", canon: "tình cảm nhạt dần", phrases: ["tình cảm nguội lạnh", "nguội lạnh như", "không còn mặn nồng"] },
 ];
 
 type Compiled = { c: Concept; re: RegExp };

@@ -12,7 +12,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { claudeEligible, isHardOff, markClaudeOff, OFF_TOPIC_REPLY, offTopic, parseRoute, routeEligible, routeKindOk, type RouteKind, tabClaudeEligible, talkConsent, talkEligible, withTabHint } from "@/lib/lomiClaude";
 import { useAuth } from "@/lib/auth";
 import { aiInvoke, lomiAiOn } from "@/lib/lomiAi";
-import { bizAct, focusOf, ironic, otherGoodNews, otherOwnerText, workerAt } from "@/lib/viAnalyze";
+import { recipeFollow } from "@/lib/lomiCookFollow";
+import { appIntent, bizAct, feelingStory, focusOf, ironic, otherGoodNews, otherOwnerText, workerAt } from "@/lib/viAnalyze";
 import { useLanguage } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { LomiMascot, type LomiMood } from "@/components/LomiMascot";
@@ -1609,10 +1610,47 @@ export function AiChat({
         const shop = VN(/\b(quán|tiệm|shop|cửa hàng|nhà hàng|khai trương|khách|bán)\b/).test(` ${normalizeVi(rawNow)} `);
         reply = { role: "assistant", content: `Ui tin vui ghê 🎉 Chúc mừng ${kin} nha! Chắc ${kin} vui lắm, mà bạn chắc cũng mừng lây ha 😄 ${shop ? "Bạn có ghé ủng hộ hay phụ một tay không nè?" : "Cả nhà tính ăn mừng sao nè?"}`, local: true, talk: 1, routed: "frame-other-good" };
       }
+      // B6: câu hỏi NỐI sau một công thức nấu ("không có dứa thì thay bằng gì", "nấu bao lâu", "không có lò thì sao") mà Lomi bí
+      //   → đọc cùng công thức vừa đưa (lib/lomiCookFollow).
+      if (!en && !(rk?.any) && prevA && /^🍳 \*\*/u.test(prevA.content) && ["fallback", "not_understood", "generic_listen", "suggest"].includes(String(reply.stuck ?? ""))) {
+        const cf = recipeFollow(rawNow, prevA.content);
+        if (cf) reply = { role: "assistant", content: cf, local: true, routed: "cook" };
+      }
       // B5: câu NÓI NGƯỢC (lib/viAnalyze.ironic — "vui ghê, sinh nhật mà không ai nhớ 🙂") mà Lomi lại mừng theo → đáp theo nỗi buồn thật.
       if (!en && !reply.routed && !(rk?.any) && ironic(rawNow) && (/chúc mừng|vui lây|thấy bạn vui|nghe thích|nghe vui|tuyệt quá|tuyệt vời quá|xứng đáng|^hihi|^haha/iu.test(reply.content) || reply.heart === "ev:goodnews" || ["fallback", "not_understood", "generic_listen"].includes(String(reply.stuck ?? "")))) {
         const h = heartTheme("sad", rawNow);
         if (h) reply = { ...heartMsg({ ...h, text: `Nghe câu này Lomi đoán bạn không vui thật đâu ha 🫂 ${h.text}` }, 1), routed: "frame-irony" };
+      }
+      // B3 (02/12 — định tuyến theo BẰNG CHỨNG ở cửa ra, thay vì nhánh nào khớp trước thắng):
+      //   (1) câu nói rõ chuyện TRONG APP ("tạo trang cho tiệm trên app", "mục khám phá", "mã PIN", "chưa được duyệt") mà Lomi đưa bài kinh
+      //       doanh / tìm quán / chưa biết → câu trả lời hướng dẫn app (lomiFaq) nếu có;
+      //   (2) chuyện làm ăn của CHÍNH người nói (bizAdvisor.ownerBizAsk) hoặc câu hỏi kinh doanh rõ (looksLikeBizQuestion: định giá, quảng cáo,
+      //       giữ chân khách…) mà Lomi đưa công thức nấu / thẻ thực phẩm / tìm quán / chưa biết → tư vấn kinh doanh.
+      //   Chỉ THAY những câu đáp rõ là lạc mảng (bài kinh doanh, tìm quán, công thức nấu, chưa biết) — câu đáp đặc thù của các lớp khác
+      //   (sổ tiền nhiều lượt, từ chối đánh giá giả, con số giới hạn, Lomi là ai…) giữ nguyên.
+      const rr = reply as { search?: unknown; places?: unknown; searchAsk?: unknown; sense?: unknown };
+      const isSearchR = !!(rr.search || rr.places || rr.searchAsk);
+      const isStuckR = ["fallback", "not_understood", "generic_listen", "suggest"].includes(String(reply.stuck ?? ""));
+      if (!en && !reply.routed && !(rk?.any) && !reply.faqId && !isSafetyReply(reply) && (reply.biz || reply.bizPick || isSearchR || isStuckR) && appIntent(rawNow)) {
+        const fA = matchFaq(rawNow);
+        if (fA) reply = { role: "assistant", content: fA.a.vi, local: true, quick: relatedFaqs(fA, 2).map((x) => x.q.vi), faqId: fA.id, routed: "frame-app" };
+        else {
+          const sugA = suggestFaqs(rawNow, 3);
+          if (sugA.length) reply = { role: "assistant", content: "Bạn đang hỏi phần nào của app nè? Chạm câu gần đúng nhất nha 👇", local: true, quick: sugA.map((f) => f.q.vi), routed: "frame-app" };
+        }
+      } else if (!en && (!reply.routed || reply.routed === "cook") && !(rk?.any) && !reply.biz && !reply.bizPick && (!reply.faqId || (bizAct(rawNow) && !appIntent(rawNow) && !/\b(app|ilomi|ứng dụng)\b/iu.test(rawNow))) && !isSafetyReply(reply) && !reply.med && !reply.drug && !reply.tarot
+        && (reply.routed === "cook" || isStuckR || !!reply.faqId || (isSearchR && !!ownerBizAsk(rawNow)?.topic) || (/^(🌿|🥗|☕|🍵|🍺)/u.test(reply.content) && !!reply.health))
+        && (!!ownerBizAsk(rawNow)?.topic || bizAct(rawNow) || (looksLikeBizQuestion(rawNow) && !isStuckR && !isSearchR)) && !feelingStory(rawNow) && !appIntent(rawNow)) {
+        // (ngữ cảnh: câu nối cụt "làm sao để tăng đơn" → loại hình lấy từ câu kể ngay trước — "mình bán quần áo online")
+        const prevUB = [...msgs].reverse().find((m) => m.role === "user");
+        const prevUT = prevUB ? (prevUB.raw ?? prevUB.content) : "";
+        const kB0 = detectBizKind(rawNow);
+        const kB = kB0.type ? kB0 : prevUT && (bizAct(prevUT) || ownerBizStory(prevUT)) ? detectBizKind(prevUT) : kB0;
+        const tB = ownerBizAsk(rawNow)?.topic ?? detectBizTopic(rawNow) ?? (kB.type && bizAct(rawNow) ? "newcust" : undefined);
+        const body = bizPractical(rawNow, kB) || (tB ? bizAnswer(kB, tB) : null);
+        if (body) reply = { role: "assistant", content: body, local: true, biz: { type: kB.type, noun: kB.noun, topic: tB ?? "newcust" }, quick: followUpChips(tB ?? "newcust"), routed: "frame-biz" };
+        else
+          reply = { role: "assistant", content: "Chuyện kinh doanh hả, Lomi giúp được nè 💼 Chỗ của bạn kinh doanh gì? Chọn bên dưới hoặc gõ luôn, kiểu “bánh mì”, “quần áo online”, “quán cà phê”… để Lomi gợi ý sát hơn.", local: true, bizPick: true, biz: { topic: tB ?? "newcust" }, quick: BUSINESS_TYPES.map(bizLabel), routed: "frame-biz" };
       }
       // người nói ĐI LÀM ở quán mà lớp kinh doanh lại đưa bài quảng bá quán ("làm việc ở quán cà phê bị chủ quán chửi hoài") → tâm sự công việc
       if (!en && !reply.routed && !(rk?.any) && (reply.biz || reply.bizPick) && workerAt(rawNow) && !bizAct(rawNow)) {
@@ -4830,7 +4868,10 @@ export function AiChat({
     // Câu hỏi xin LỜI KHUYÊN kinh doanh (giữ khách, hút khách lúc vắng, giá, khai trương, dịp lễ, bài đăng)
     // thì để tư vấn kinh doanh trả lời — trừ FAQ về cách dùng app rõ ràng (APP_HOWTO_FAQ).
     const advisory = bizQ && ["loyal", "slow", "newcust", "price", "opening", "holiday", "post", "offer"].includes(detectBizTopic(q) ?? "");
-    if (faq && (!advisory || APP_HOWTO_FAQ.has(faq.id))) {
+    // 02/12 (B6): câu nối là chuyện KINH DOANH của người nói ("mình bán quần áo online" → "làm sao để tăng đơn") mà không nhắc app →
+    //   không trả lời bằng hướng dẫn app (từng ra "Tạo hồ sơ doanh nghiệp"); để lớp kinh doanh / cửa ra lo.
+    const bizNotApp = bizAct(rawRef.current ?? q) && !appIntent(rawRef.current ?? q) && !/\b(app|ilomi|ứng dụng)\b/iu.test(rawRef.current ?? q);
+    if (faq && (!advisory || APP_HOWTO_FAQ.has(faq.id)) && !bizNotApp) {
       // Lomi vừa bí câu trước, giờ người dùng chọn gợi ý / hỏi lại trúng → ghi nhớ để lần sau trả lời luôn.
       // Khoá học = câu đã chuẩn hoá (unkKey); lịch sử cũ chỉ có unk thì dùng tạm unk.
       const uk = lastA?.unkKey ?? lastA?.unk;

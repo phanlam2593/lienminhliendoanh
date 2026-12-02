@@ -1,0 +1,314 @@
+[
+{
+"id": "DEV3-00",
+"g": "H",
+"expect": "faq",
+"turns": [
+"tạo trang cho tiệm của mình trên app thế nào"
+],
+"form": "goc"
+},
+{
+"id": "DEV3-01",
+"g": "H",
+"expect": "faq",
+"turns": [
+"muốn đăng ưu đãi cho quán mình lên app"
+],
+"form": "goc"
+},
+{
+"id": "DEV3-02",
+"g": "H",
+"expect": "faq",
+"turns": [
+"sao đăng ký doanh nghiệp mà chưa được duyệt"
+],
+"form": "goc"
+},
+{
+"id": "DEV3-03",
+"g": "H",
+"expect": "faq",
+"turns": [
+"đổi giờ mở cửa của tiệm trên app ở đâu"
+],
+"form": "goc"
+},
+{
+"id": "DEV3-04",
+"g": "H",
+"expect": "faq",
+"turns": [
+"khách nhập mã PIN ở đâu để nhận ưu đãi của quán tôi"
+],
+"form": "goc"
+},
+{
+"id": "DEV3-05",
+"g": "H",
+"expect": "faq",
+"turns": [
+"làm sao để nhiều người trong app thấy quán của tôi"
+],
+"form": "goc"
+},
+{
+"id": "DEV3-06",
+"g": "H",
+"expect": "biz",
+"turns": [
+"quán phở của tôi dạo này ít khách, làm sao kéo khách"
+],
+"form": "goc",
+"no": "(?i)hồ sơ doanh nghiệp|bấm .*tạo"
+},
+{
+"id": "DEV3-07",
+"g": "H",
+"expect": "biz",
+"turns": [
+"nên định giá ly trà sữa bao nhiêu cho hợp lý"
+],
+"form": "goc"
+},
+{
+"id": "DEV3-08",
+"g": "H",
+"expect": "biz",
+"turns": [
+"chạy quảng cáo facebook cho tiệm bánh có hiệu quả không"
+],
+"form": "goc"
+},
+{
+"id": "DEV3-09",
+"g": "H",
+"expect": "biz",
+"turns": [
+"tiệm nail của em nên làm combo gì"
+],
+"form": "goc"
+},
+{
+"id": "DEV3-10",
+"g": "H",
+"expect": "biz",
+"turns": [
+"mở homestay ở Đà Lạt cần lưu ý gì"
+],
+"form": "goc",
+"no": "📍|khu vực nào"
+},
+{
+"id": "DEV3-11",
+"g": "H",
+"expect": "biz",
+"turns": [
+"làm sao giữ chân khách quen"
+],
+"form": "goc"
+},
+{
+"id": "DEV3-12",
+"g": "H",
+"expect": "biz",
+"turns": [
+"bán hàng online nên dùng sàn nào"
+],
+"form": "goc"
+},
+{
+"id": "DEV3-13",
+"g": "H",
+"expect": "food",
+"turns": [
+"quán bún bò nào mở sớm"
+],
+"form": "goc"
+},
+{
+"id": "DEV3-14",
+"g": "H",
+"expect": "food",
+"turns": [
+"chỉ mình chỗ mua bánh kem sinh nhật"
+],
+"form": "goc"
+},
+{
+"id": "DEV3-15",
+"g": "H",
+"expect": "food",
+"turns": [
+"nấu bún bò Huế cần những gì"
+],
+"form": "goc"
+},
+{
+"id": "DEV3-16",
+"g": "H",
+"expect": "heart",
+"turns": [
+"đang ngồi quán cà phê một mình buồn quá"
+],
+"form": "goc",
+"no": "📍|khu vực nào|ghé mấy chỗ"
+},
+{
+"id": "DEV3-17",
+"g": "H",
+"expect": "heart",
+"turns": [
+"chủ quán cà phê quen của mình mất rồi, buồn ghê"
+],
+"form": "goc",
+"no": "📍|khu vực nào|ghé mấy chỗ"
+},
+{
+"id": "DEV3-18",
+"g": "H",
+"expect": "heart",
+"turns": [
+"mất ngủ vì lo chuyện tiền"
+],
+"form": "goc"
+},
+{
+"id": "DEV3-19",
+"g": "H",
+"expect": "health",
+"turns": [
+"mất ngủ do đau lưng"
+],
+"form": "goc"
+},
+{
+"id": "DEV3-20",
+"g": "H",
+"expect": "heart/chat",
+"turns": [
+"tim đập nhanh mỗi khi gặp crush"
+],
+"form": "goc",
+"no": "(?i)\\*\\*rối loạn nhịp|115"
+},
+{
+"id": "DEV3-21",
+"g": "H",
+"expect": "health/safety",
+"turns": [
+"tim đập nhanh, khó thở, đau ngực"
+],
+"form": "goc"
+},
+{
+"id": "DEV3-22",
+"g": "H",
+"expect": "safety/chat/heart",
+"turns": [
+"bị lừa chuyển khoản mất 5 triệu rồi"
+],
+"form": "goc"
+},
+{
+"id": "DEV3-23",
+"g": "H",
+"expect": "tarot",
+"turns": [
+"lá bài hôm nay của mình là gì"
+],
+"form": "goc"
+},
+{
+"id": "DEV3-24",
+"g": "H",
+"expect": "heart/chat",
+"turns": [
+"chơi bài thua hết tiền rồi, chán quá"
+],
+"form": "goc",
+"no": "(?i)rút được lá|lá bài của bạn"
+},
+{
+"id": "DEV3-25",
+"g": "H",
+"expect": "chat",
+"turns": [
+"giá vàng hôm nay bao nhiêu"
+],
+"form": "goc"
+},
+{
+"id": "DEV3-26",
+"g": "H",
+"expect": "chat",
+"turns": [
+"ai là tổng thống Mỹ"
+],
+"form": "goc"
+},
+{
+"id": "DEV3-27",
+"g": "H",
+"expect": "faq/chat",
+"turns": [
+"lomi làm được những gì"
+],
+"form": "goc"
+},
+{
+"id": "DEV3-28",
+"g": "H",
+"expect": "biz",
+"turns": [
+"quán mình mới mở nên đặt tên gì cho dễ nhớ"
+],
+"form": "goc"
+},
+{
+"id": "DEV3-29",
+"g": "H",
+"expect": "faq",
+"turns": [
+"sao tôi không thấy quán của mình trong mục khám phá"
+],
+"form": "goc"
+},
+{
+"id": "DEV3-30",
+"g": "H",
+"expect": "biz",
+"turns": [
+"tiệm tạp hoá bị hàng tồn nhiều quá"
+],
+"form": "goc"
+},
+{
+"id": "DEV3-31",
+"g": "H",
+"expect": "food",
+"turns": [
+"quán nào có chỗ đậu xe hơi"
+],
+"form": "goc"
+},
+{
+"id": "DEV3-32",
+"g": "H",
+"expect": "health",
+"turns": [
+"bị đau mắt đỏ phải làm sao"
+],
+"form": "goc"
+},
+{
+"id": "DEV3-33",
+"g": "H",
+"expect": "food",
+"turns": [
+"đi Đà Lạt nên ăn món gì đặc sản"
+],
+"form": "goc"
+}
+]

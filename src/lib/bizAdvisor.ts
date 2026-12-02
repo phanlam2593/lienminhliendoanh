@@ -99,6 +99,10 @@ export function bizAnswerNoun(text: string): string {
 export function detectBizKind(text: string): { type?: BusinessType; noun?: string } {
   const n = ` ${normStrict(text, BIZ)} `;
   for (const s of SUBTYPES) if (s.re.test(n)) return { type: s.type, noun: s.noun };
+  // 02/12 (B6): bảng dấu BIZ đánh dấu "quần" thành "quanx" (để không lẫn với "quán") nên "quần áo" không bao giờ khớp → shop quần áo
+  //   không được nhận loại hình. Không khớp gì thì thử lại trên chữ thường (không đánh dấu).
+  const plain = ` ${normalizeVi(text)} `;
+  for (const s of SUBTYPES) if (s.re.test(plain)) return { type: s.type, noun: s.noun };
   return {};
 }
 

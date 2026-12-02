@@ -1,0 +1,185 @@
+[
+{
+"id": "DEV6-00",
+"g": "G",
+"expect": "food",
+"turns": [
+"cách nấu canh chua cá lóc",
+"không có dứa thì thay bằng gì"
+],
+"form": "goc"
+},
+{
+"id": "DEV6-01",
+"g": "G",
+"expect": "biz",
+"turns": [
+"mình làm nail tại nhà",
+"làm sao để có thêm khách"
+],
+"form": "goc",
+"no": "(?i)hồ sơ doanh nghiệp|📍"
+},
+{
+"id": "DEV6-02",
+"g": "G",
+"expect": "biz",
+"turns": [
+"mình bán bánh tráng trộn online",
+"nên chạy quảng cáo ở đâu"
+],
+"form": "goc",
+"no": "📍|khu vực nào"
+},
+{
+"id": "DEV6-03",
+"g": "G",
+"expect": "health",
+"turns": [
+"bé nhà mình bị tiêu chảy",
+"cho uống oresol được không"
+],
+"form": "goc"
+},
+{
+"id": "DEV6-04",
+"g": "G",
+"expect": "health",
+"turns": [
+"mình bị viêm họng",
+"ăn kem được không"
+],
+"form": "goc"
+},
+{
+"id": "DEV6-05",
+"g": "G",
+"expect": "food",
+"turns": [
+"tìm quán lẩu ở Đà Lạt",
+"có chỗ nào rẻ hơn không"
+],
+"form": "goc"
+},
+{
+"id": "DEV6-06",
+"g": "G",
+"expect": "heart",
+"turns": [
+"con trai mình 16 tuổi hay cãi lại bố mẹ",
+"nó còn hay đóng cửa phòng cả ngày"
+],
+"form": "goc"
+},
+{
+"id": "DEV6-07",
+"g": "G",
+"expect": "heart",
+"turns": [
+"mình vừa chia tay",
+"người ta có người mới rồi"
+],
+"form": "goc"
+},
+{
+"id": "DEV6-08",
+"g": "G",
+"expect": "faq",
+"turns": [
+"làm sao nhận ưu đãi",
+"nhập mã ở đâu"
+],
+"form": "goc"
+},
+{
+"id": "DEV6-09",
+"g": "G",
+"expect": "tarot/heart",
+"turns": [
+"bói cho mình chuyện tình cảm",
+"vậy tháng sau thì sao"
+],
+"form": "goc"
+},
+{
+"id": "DEV6-10",
+"g": "G",
+"expect": "food",
+"turns": [
+"nấu phở bò thế nào",
+"nấu bao lâu thì được"
+],
+"form": "goc"
+},
+{
+"id": "DEV6-11",
+"g": "G",
+"expect": "health",
+"turns": [
+"mẹ mình bị cao huyết áp",
+"có nên ăn mặn không"
+],
+"form": "goc"
+},
+{
+"id": "DEV6-12",
+"g": "G",
+"expect": "biz",
+"turns": [
+"mình mở quán cà phê nhỏ",
+"giờ vắng khách buổi trưa"
+],
+"form": "goc"
+},
+{
+"id": "DEV6-13",
+"g": "G",
+"expect": "heart",
+"turns": [
+"sếp giao việc quá nhiều",
+"mình muốn nghỉ việc"
+],
+"form": "goc"
+},
+{
+"id": "DEV6-14",
+"g": "G",
+"expect": "health",
+"turns": [
+"bị đau dạ dày",
+"uống sữa được không"
+],
+"form": "goc"
+},
+{
+"id": "DEV6-15",
+"g": "G",
+"expect": "food",
+"turns": [
+"cách làm bánh flan",
+"không có lò thì sao"
+],
+"form": "goc"
+},
+{
+"id": "DEV6-16",
+"g": "G",
+"expect": "biz",
+"turns": [
+"mình bán quần áo online",
+"làm sao để tăng đơn"
+],
+"form": "goc",
+"no": "(?i)hồ sơ doanh nghiệp|Hồ sơ →"
+},
+{
+"id": "DEV6-17",
+"g": "G",
+"expect": "health",
+"turns": [
+"con mình bị sốt",
+"bao lâu thì hết"
+],
+"form": "goc"
+}
+]

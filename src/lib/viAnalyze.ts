@@ -43,13 +43,15 @@ export function otherOwner(raw: string): string | null {
 }
 
 // Người nói BUÔN BÁN: định / muốn / đang + mở quán, bán, kinh doanh; khởi nghiệp; nhập hàng; buôn
-const BIZ_RE = VN(/\b((tính|định|muốn|đang|sắp|sẽ|nên|mới|cần|để|chuẩn bị|dự định|tự) (mở|bán|kinh doanh|buôn bán|buôn|mở bán|bán thêm|làm ăn)|khởi nghiệp|kinh doanh|buôn bán|nhập hàng|lấy hàng|mở (quán|tiệm|shop|cửa hàng|nhà hàng|sạp|xe|quầy|homestay|cơ sở)|làm chủ (quán|tiệm|shop)|bán (online|hàng online|trên mạng)|bán hàng|(shop|tiệm|quán|cửa hàng|sạp)( online)? (của )?(mình|em|tôi|tui|anh|chị|e|a)( \S+){0,3} (có |được )?(nhiều|thêm|tăng|đông) (đơn|khách)|(tăng|kéo|thêm|có thêm) (đơn|khách)( hàng)?)\b/);
+const BIZ_RE = VN(/\b((tính|định|muốn|đang|sắp|sẽ|nên|mới|cần|để|chuẩn bị|dự định|tự) (mở|bán|kinh doanh|buôn bán|buôn|mở bán|bán thêm|làm ăn)|khởi nghiệp|kinh doanh|buôn bán|nhập hàng|lấy hàng|mở (quán|tiệm|shop|cửa hàng|nhà hàng|sạp|xe|quầy|homestay|cơ sở)|làm chủ (quán|tiệm|shop)|bán (online|hàng online|trên mạng)|bán hàng|(shop|tiệm|quán|cửa hàng|sạp)( online)? (của )?(mình|em|tôi|tui|anh|chị|e|a)( \S+){0,3} (có |được )?(nhiều|thêm|tăng|đông) (đơn|khách)|(tăng|kéo|thêm|có thêm) (đơn|khách)( hàng)?|(mình|em|tôi|tui|chị|anh|nhà mình|e|mk)( đang| có| hay| chuyên)? (bán|buôn|kinh doanh)( \S+){1,3} (online|trên mạng|tại nhà|ở nhà|ở chợ|qua mạng)|chạy quảng cáo|quảng cáo (facebook|fb|tiktok|zalo|google|online)|định giá|giá bán|tính giá bán|hàng tồn|tồn kho|giữ chân khách|chốt đơn|tăng doanh thu|doanh thu|doanh số|lợi nhuận|sàn (thương mại|tmđt|shopee|lazada|tiktok shop)|(bán|mở shop) (trên|ở) sàn|sàn nào)\b/);
 // Câu vẫn là TÌM CHỖ dù có chữ "bán": "quán nào bán phở ngon", "chỗ nào bán áo mưa", "mua … ở đâu"
 const SEEK_RE = VN(/\b(tìm|kiếm|gợi ý|chỉ (mình|em|tui|tôi|giùm|giúp)|ở đâu (bán|có)|chỗ nào|quán nào|tiệm nào|nơi nào|đâu bán|mua ở đâu|gần đây|gần nhất|quanh đây)\b/);
 /** Người nói đang nói chuyện KINH DOANH của mình (mở quán, bán hàng, khởi nghiệp, nhập hàng) — không phải nhờ tìm chỗ ăn chơi. */
 export function bizAct(raw: string): boolean {
   const n = n0(raw);
   if (!BIZ_RE.test(n)) return false;
+  // "có người GIẢ LÀM chủ quán nhắn tin xin tiền" — chuyện bị lừa, không phải người nói làm ăn
+  if (VN(/\b(giả làm|giả danh|mạo danh|giả mạo|lừa|xin tiền|chuyển tiền|lừa đảo)\b/).test(n)) return false;
   // "nhập hàng ở đâu rẻ" vẫn là kinh doanh; chỉ nhường cho tìm chỗ khi câu hỏi chỗ MUA / ĂN mà không có động từ kinh doanh rõ
   if (SEEK_RE.test(n) && !VN(/\b(khởi nghiệp|kinh doanh|nhập hàng|lấy hàng|mở (quán|tiệm|shop|cửa hàng|nhà hàng)|(tính|định|muốn|dự định) (mở|bán|kinh doanh|buôn))\b/).test(n)) return false;
   return true;
@@ -78,7 +80,7 @@ export function reportOther(raw: string): boolean {
 
 /** Không được nhận câu là "tìm chỗ ăn / uống / chơi" (dùng ở lib/lomiSearch.detectSearch). */
 export function notPlaceSeek(raw: string): boolean {
-  return bizAct(raw) || workerAt(raw) || reportOther(raw);
+  return bizAct(raw) || workerAt(raw) || reportOther(raw) || feelingStory(raw) || appIntent(raw);
 }
 
 // ── Vế chính ────────────────────────────────────────────────────────────────
@@ -173,4 +175,18 @@ export function ironic(raw: string): boolean {
   const n = n0(raw);
   if (POS_W.test(n) && NEG_EVT.test(n)) return true;
   return RESIGNED.test(n) && FAKE_SMILE.test(raw);
+}
+
+// ── Ngữ cảnh APP và câu kể cảm xúc tại một chỗ (B3) ───────────────────────────
+// Câu nói rõ là chuyện TRONG APP iLomi ("tạo trang cho tiệm của mình TRÊN APP", "mục khám phá", "mã PIN", "chưa được duyệt") —
+// lớp kinh doanh (mẹo cho "app của bạn"), tìm quán không được giành.
+const APP_CTX = VN(/\b((trên|trong|lên) (app|ứng dụng)(?! (giao|grab|shopee|lazada|tiktok|ngân hàng|zalo|facebook|momo|be|gojek))|(trên|trong|lên|vào|của) ilomi|app (này|ilomi|lomi)|ứng dụng này|(mục|tab|trang|nút|phần) (khám phá|ưu đãi|hồ sơ|cộng đồng|quẹt|thông báo|tin nhắn|đưa đón)|mã pin|được duyệt|chưa duyệt|chờ duyệt|duyệt (quán|tiệm|doanh nghiệp)|hồ sơ doanh nghiệp|đăng ký doanh nghiệp|tạo trang (cho )?(quán|tiệm|cửa hàng|shop|doanh nghiệp))\b/);
+export function appIntent(raw: string): boolean {
+  return APP_CTX.test(n0(raw));
+}
+// Kể cảm xúc đang ở một chỗ / về một chỗ ("đang ngồi quán cà phê một mình buồn quá", "chủ quán quen mất rồi") — không nhờ tìm chỗ.
+const EMO = VN(/\b(buồn|chán|cô đơn|khóc|nhớ|tủi|tủi thân|mất rồi|qua đời|đã mất|mới mất|thất tình|stress|áp lực|tâm trạng|nặng lòng)\b/);
+export function feelingStory(raw: string): boolean {
+  const n = n0(raw);
+  return EMO.test(n) && !SEEK_RE.test(n) && !VN(/\b(đi đâu|ăn gì|uống gì|ở đâu|chỗ nào|quán nào|nào ngon|nào đẹp|nào yên tĩnh|cho đỡ|cho vui|giải khuây|khuây khoả)\b/).test(n);
 }
