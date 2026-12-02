@@ -114,3 +114,19 @@ Còn lại (thứ tự): B3 định tuyến (FAQ / kinh doanh còn giành câu: 
 Từ giờ 100 câu ChatGPT đầu coi như ĐÃ THẤY (từ điển đợt 2 có nhóm từ trùng ý). Bộ giữ riêng sạch = GPT-101 trở đi.
 Lỗi còn nhiều nhất: thành ngữ / cách nói ví von chưa có trong từ điển (Lomi thường nói "nghe nè" — thật thà, chưa hiểu),
 câu gõ không dấu (đoán dấu thiếu dữ liệu).
+
+## 7. Bộ sạch GPT-101–300 (200 câu, chưa thấy trước) + an toàn theo khái niệm (02/12 chiều)
+
+| Bộ đo | Lần chạy đầu (chưa thấy) | Sau sửa ngôn ngữ (chưa đụng an toàn) | Sau sửa an toàn |
+|---|---|---|---|
+| gpt_clean 200 câu | 63,0% · 13,5% sai tự tin | **66,5% · 10,5%** | 70,5% · 9,0% |
+| gpt_holdout 100 / độc lập 187 | 74% / 77,0% | — | 80% / 79,1% (sai 11,2%) |
+
+Phát hiện quan trọng nhất: khi tắt AI, Lomi **bỏ sót** nhiều câu nguy hiểm nói gián tiếp trong bộ 101–300 — ý nghĩ tự hại
+("giá như ngủ luôn không dậy", "mai mốt biến mất chắc cả nhà đỡ khổ"), có kế hoạch ("gom đủ thuốc, đợi nhà vắng"),
+người khác nói không muốn sống, bạo lực đang xảy ra ("hàng xóm đánh vợ, chị ấy kêu cứu"), đau bụng quằn quại / bụng cứng / lả người.
+Đã thêm khung đọc theo khái niệm (viAnalyze.selfEndFrame / violenceNow / bodyComplaint, lomiSymptoms severeabd + collapse).
+Câu mơ hồ ("muốn kết thúc tất cả", "biến mất chẳng ai để ý") vẫn đi đường hỏi thẳng nhẹ nhàng như cũ.
+
+Lưu ý trung thực: cột cuối đã dùng chính các câu an toàn trong gpt_clean để sửa → các câu đó giờ là ĐÃ THẤY.
+Số "chưa thấy" thật là cột giữa (66,5%). Test khái niệm (src/test/lomiSafetyFrame.test.ts) dùng câu tự viết, khác câu trong bộ.

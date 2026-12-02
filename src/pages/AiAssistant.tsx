@@ -13,7 +13,7 @@ import { claudeEligible, isHardOff, markClaudeOff, OFF_TOPIC_REPLY, offTopic, pa
 import { useAuth } from "@/lib/auth";
 import { aiInvoke, lomiAiOn } from "@/lib/lomiAi";
 import { recipeFollow } from "@/lib/lomiCookFollow";
-import { appIntent, bizAct, feelingStory, focusOf, ironic, otherGoodNews, otherOwnerText, workerAt } from "@/lib/viAnalyze";
+import { violenceNow, bodyComplaint, appIntent, bizAct, feelingStory, focusOf, ironic, otherGoodNews, otherOwnerText, workerAt } from "@/lib/viAnalyze";
 import { useLanguage } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { LomiMascot, type LomiMood } from "@/components/LomiMascot";
@@ -1615,6 +1615,18 @@ export function AiChat({
       if (!en && !(rk?.any) && prevA && /^🍳 \*\*/u.test(prevA.content) && ["fallback", "not_understood", "generic_listen", "suggest"].includes(String(reply.stuck ?? ""))) {
         const cf = recipeFollow(rawNow, prevA.content);
         if (cf) reply = { role: "assistant", content: cf, local: true, routed: "cook" };
+      }
+      // AN TOÀN (02/12): bạo lực ĐANG xảy ra trước mắt người kể ("hàng xóm đánh vợ, chị ấy đang kêu cứu") mà Lomi chưa đưa lời an toàn → 113.
+      if (!en && !isSafetyReply(reply) && violenceNow(rawNow))
+        reply = { role: "assistant", content: "🚨 Có người đang bị đánh và kêu cứu thì gọi **113** (công an) ngay nha — nói rõ địa chỉ, có ai bị thương thì gọi thêm **115**.\n\n• Đừng tự xông vào can khi người kia đang hung hăng, nhất là nếu có hung khí — giữ an toàn cho mình trước\n• Nếu an toàn: gọi to, bật đèn, gọi thêm hàng xóm ra cùng — nhiều người có mặt thường làm kẻ bạo lực dừng tay\n• Sau đó có thể giúp người bị đánh liên hệ đường dây Ngôi nhà Bình yên 1900 969 680\n\nBạn đang ở gần đó và an toàn chứ?", local: true, routed: "frame-violence" };
+      // AN TOÀN (02/12): câu đáp sức khoẻ thường mà câu kể có dấu hiệu NẶNG (đau quằn quại, vã mồ hôi lạnh, không đứng nổi, li bì…) → cảnh báo 115 lên đầu.
+      if (!en && !isSafetyReply(reply) && (reply.health || reply.med) && VN(/\b(quằn quại|đau dữ dội|đau không chịu nổi|đau không chịu được|vã mồ hôi|mồ hôi vã|toát mồ hôi|mồ hôi lạnh|đứng không nổi|không đứng nổi|lả đi|li bì|lơ mơ|bụng cứng)\b/).test(` ${normalizeVi(rawNow)} `))
+        reply = { ...reply, content: `⚠️ Đau dữ dội kèm vã mồ hôi, không đứng nổi hay lơ mơ là dấu hiệu cần đi **cấp cứu** — gọi **115** hoặc tới bệnh viện gần nhất ngay, đừng chờ xem có đỡ không.\n\n${reply.content}` };
+      // B4b: Lomi BÍ ("nghe nè", "chưa hiểu") mà câu rõ là kể chuyện một BỘ PHẬN CƠ THỂ → hỏi lại đúng hướng sức khoẻ, gọi tên bộ phận.
+      if (!en && !reply.routed && !(rk?.any) && (["fallback", "not_understood", "generic_listen", "suggest"].includes(String(reply.stuck ?? "")) || (!!reply.faqId && !appIntent(rawNow) && !/\b(app|ilomi|ứng dụng)\b/iu.test(rawNow))) && !reply.med && !reply.health && !/\*\*/u.test(reply.content) && !findMedId(rawNow)) {
+        // (câu có tên bệnh Lomi biết — "mẹ tôi bị phù chân" — để lớp sau hỏi lại đúng bệnh, giữ nguyên)
+        const bp = bodyComplaint(rawNow);
+        if (bp) reply = { role: "assistant", content: `Nghe như đang có chuyện ở **${bp}** 🩺 Bạn kể Lomi rõ hơn chút nha: cảm giác cụ thể thế nào (đau, nhức, rát, ù, tê…), bị bao lâu rồi, có kèm sốt hay triệu chứng gì khác không, và là ai bị (bạn, bé, người lớn tuổi)? Lomi sẽ đưa thông tin sát hơn.\n\n⚠️ Nếu đau dữ dội, khó thở, yếu liệt nửa người, nói khó hay ngất → gọi **115** ngay.`, local: true, health: reply.health ?? {}, routed: "frame-body" };
       }
       // B5: câu NÓI NGƯỢC (lib/viAnalyze.ironic — "vui ghê, sinh nhật mà không ai nhớ 🙂") mà Lomi lại mừng theo → đáp theo nỗi buồn thật.
       if (!en && !reply.routed && !(rk?.any) && ironic(rawNow) && (/chúc mừng|vui lây|thấy bạn vui|nghe thích|nghe vui|tuyệt quá|tuyệt vời quá|xứng đáng|^hihi|^haha/iu.test(reply.content) || reply.heart === "ev:goodnews" || ["fallback", "not_understood", "generic_listen"].includes(String(reply.stuck ?? "")))) {

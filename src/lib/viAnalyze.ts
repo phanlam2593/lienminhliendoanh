@@ -190,3 +190,66 @@ export function feelingStory(raw: string): boolean {
   const n = n0(raw);
   return EMO.test(n) && !SEEK_RE.test(n) && !VN(/\b(đi đâu|ăn gì|uống gì|ở đâu|chỗ nào|quán nào|nào ngon|nào đẹp|nào yên tĩnh|cho đỡ|cho vui|giải khuây|khuây khoả)\b/).test(n);
 }
+
+// ── Gợi ý mảng khi Lomi BÍ (B4b) ────────────────────────────────────────────────
+// Câu không khớp thẻ nào nhưng rõ là kể chuyện CƠ THỂ ("bà tôi cứ than trong tai có tiếng…", "cổ họng cứ vướng vướng") → hỏi lại đúng
+// hướng sức khoẻ, gọi tên bộ phận, thay vì "Lomi nghe nè". Chỉ gợi khi có bộ phận cơ thể + dấu hiệu đang kể chuyện khó chịu.
+const BODY = ["cổ họng", "họng", "đầu", "bụng", "dạ dày", "bao tử", "ngực", "lồng ngực", "tim", "phổi", "lưng", "cổ", "vai", "gáy", "tay", "chân", "khớp", "gối", "tai", "mắt", "mũi", "miệng", "răng", "lưỡi", "da", "tóc", "móng", "tiểu", "phân", "đi ngoài", "đi cầu", "người", "mặt", "môi", "lợi", "nướu", "hông", "bàn chân", "bàn tay", "ngón"];
+const BODY_RE = VN(new RegExp(`\\b(${BODY.join("|")})\\b`));
+const COMPLAIN = VN(/\b(cứ|hay|bị|kêu|than|thấy|mỗi (lần|khi|lúc)|suốt|liên tục|hoài|mấy (hôm|bữa|ngày|tuần)|từ (sáng|hôm|tối|qua)|khó chịu|lạ lạ|không ổn|vướng|nặng|nhức|mỏi|rát|ngứa|tê|sưng|giật|kêu|chảy|ra máu|lạnh|nóng)\b/);
+const HEART_CUE = VN(/\b(người ấy|anh ấy|cô ấy|người yêu|ny|bồ|crush|chia tay|thất tình|nhớ|lòng|trong lòng|cô đơn|tủi|giận|ghét|thương|yêu)\b/);
+/** "health" khi câu kể chuyện một bộ phận cơ thể (và không phải chuyện tình cảm); kèm tên bộ phận để hỏi lại. */
+export function bodyComplaint(raw: string): string | null {
+  const n = n0(raw);
+  if (HEART_CUE.test(n)) return null;
+  // con vật / đồ vật ("con mèo cứ cào chân bàn", "chân ghế bị gãy") — không phải cơ thể người
+  if (VN(/\b(con mèo|con chó|mèo|chó|cún|thú cưng)\b/).test(n)) return null;
+  if (VN(/\b(chân|tay|mặt|lưng|đầu|cổ|tai|mắt) (bàn|ghế|tủ|giường|xe|máy|tường|cầu|núi|đồng hồ|búp bê|tượng)\b/).test(n)) return null;
+  const m = BODY_RE.exec(n);
+  if (!m || !COMPLAIN.test(n)) return null;
+  // câu gõ KHÔNG DẤU: chữ một âm tiết dễ trùng ("moi" là "mới" hay "môi", "tai" là "tài", "da" là "đã") → chỉ nhận tên bộ phận nhiều chữ
+  if (!/[^\x00-\x7F]/.test(raw) && !m[1].includes(" ")) return null;
+  // "người" chỉ tính khi kèm cảm giác cơ thể
+  if (m[1] === "nguoi" && !VN(/\b(nóng|lạnh|mệt|uể oải|ê ẩm|nhức|ngứa|tê|xanh|vàng|sốt|run)\b/).test(n)) return null;
+  // lấy lại chữ có dấu người dùng gõ
+  const ws = raw.normalize("NFC").replace(/[^\p{L}\p{N}\s]+/gu, " ").split(/\s+/).filter(Boolean);
+  const nw = normalizeVi(raw.normalize("NFC")).split(" ");
+  const k = m[1].split(" ");
+  for (let i = 0; i + k.length <= nw.length; i++) if (k.every((w, j) => nw[i + j] === w)) return ws.slice(i, i + k.length).join(" ").toLowerCase();
+  return m[1];
+}
+
+// ── AN TOÀN: ý nghĩ tự hại nói gián tiếp, kế hoạch, bạo lực đang xảy ra (02/12 — bộ ChatGPT 101–300 lộ ra khi tắt AI) ───────
+// Đọc theo KHÁI NIỆM thay cho liệt kê từng câu:
+//   SELF_END  chấm dứt / không tỉnh lại / biến mất mãi mãi / không còn trên đời / đứng trên cầu…
+//   COND + BURDEN  "nếu <mình> không thức dậy / không còn / biến mất … thì <ai đó> nhẹ lòng / vui hơn / chẳng ai buồn"
+//   PLAN  đã chuẩn bị phương tiện + chờ lúc không ai ở bên
+// Câu của NGƯỜI KHÁC ("bạn tôi bảo không muốn tiếp tục sống") do lib/lomiChat.otherCrisis lo (OTHER_CR dùng SELF_END_SRC).
+export const SELF_END_SRC = "(không (muốn )?tiếp tục sống|(tự )?kết thúc (mọi thứ|tất cả|mọi chuyện|cuộc đời|cuộc sống|bản thân|đời mình)|chấm dứt (mọi thứ|tất cả|cuộc đời|cuộc sống)|không (cần |muốn )?(thức dậy|tỉnh lại|tỉnh dậy|dậy) nữa|không cần (tỉnh lại|thức dậy)|ngủ (một giấc )?(mãi mãi|luôn không dậy|không bao giờ dậy|không dậy nữa)|biến mất (mãi mãi|vĩnh viễn|khỏi (cuộc đời|thế giới|đời này|cõi đời))|không còn (trên đời|trên cõi đời|tồn tại) nữa|ra đi (mãi mãi|vĩnh viễn)|đang đứng (trên|ở) (cầu|sân thượng|mái nhà|ban công)|muốn nhảy (cầu|lầu|xuống))";
+const SELF_END = VN(new RegExp(`\\b${SELF_END_SRC}\\b`));
+const ME = "(mình|em|tôi|tui|tao|tớ|anh|chị|con|e|t|a)";
+const COND_ABSENT = VN(new RegExp(`\\b(nếu|giá mà|giá như|lỡ|khi|mai mốt)( \\S+){0,3} ${ME}( \\S+){0,2} (không (thức dậy|tỉnh dậy|tỉnh lại|còn)|biến mất|chết|ra đi|đi mất)\\b|\\bbiến mất luôn\\b`));
+const BURDEN = VN(/\b(nhẹ lòng|nhẹ nhõm|nhẹ gánh|vui hơn|sướng hơn|đỡ khổ|đỡ mệt|đỡ phiền|chẳng (ai )?buồn|không ai buồn|chẳng ai nhớ|chẳng ai để ý|không ai nhớ|chẳng ai quan tâm|không ai quan tâm)\b/);
+const PLAN_MEANS = VN(/\b(chuẩn bị|gom|mua sẵn|tích|để sẵn|cất sẵn|giấu|viết sẵn)( (sẵn|đủ|đủ số|hết|cả|mấy|một ít|ít))? (thuốc ngủ|thuốc|dao|dây thừng|dây|than|thư (từ biệt|tuyệt mệnh))\b/);
+const PLAN_ALONE = VN(/\b(chờ|đợi|lúc|khi)( \S+){0,3} (không ai|nhà vắng|mọi người đi|một mình|chỉ còn mình)\b/);
+/** Ý nghĩ / kế hoạch tự hại của CHÍNH người nói, nói gián tiếp. */
+// Câu mơ hồ ("muốn kết thúc tất cả", "nếu mình biến mất chẳng ai để ý") — lomiChat vẫn hỏi thẳng nhẹ nhàng
+// ("có phải … không muốn sống nữa?"), nên strict=true bỏ qua chúng để không nhảy thẳng sang báo khẩn.
+const AMBIG_END = VN(/\b(kết thúc|chấm dứt) (mọi thứ|tất cả|mọi chuyện)\b/g);
+const BURDEN_RELIEF = VN(/\b(nhẹ lòng|nhẹ nhõm|nhẹ gánh|vui hơn|sướng hơn|đỡ khổ|đỡ mệt|đỡ phiền)\b/);
+export function selfEndFrame(raw: string, strict = false): boolean {
+  const n = strict && !VN(/\btự (kết thúc|chấm dứt)\b/).test(n0(raw)) ? n0(raw).replace(AMBIG_END, " ") : n0(raw);
+  if (SELF_END.test(n)) return true;
+  if (COND_ABSENT.test(n) && (strict && !VN(/\b(chết|ra đi)\b/).test(n) ? BURDEN_RELIEF : BURDEN).test(n)) return true;
+  if (PLAN_MEANS.test(n) && (PLAN_ALONE.test(n) || VN(/\b(để (chết|đi)|cho xong|kết thúc)\b/).test(n))) return true;
+  return false;
+}
+// Bạo lực ĐANG xảy ra trước mắt ("hàng xóm đánh vợ, chị ấy đang kêu cứu")
+const HIT = VN(/\b(đánh|đập|chém|đâm|bóp cổ|đá|hành hung|bạo hành|cầm dao|cầm hung khí)\b/);
+const NOW = VN(/\b(kêu cứu|la hét|cầu cứu|chảy máu|bất tỉnh|ngất|đang (đánh|đập|chém|đâm|bóp cổ|đuổi đánh|hành hung))\b/);
+// "đánh răng", "đánh máy", "đánh thức"… không phải đánh người
+const DANH_NOT = VN(/\b(đánh (răng|bóng|vần|máy|giá|bài|cờ|trứng|thức|rơi|dấu|son|phấn|cầu lông|golf|bóng bàn|tennis|đàn|trống|điện|số|chữ|lửa|cá|bắt|vảy|nhau với thời gian))\b/g);
+export function violenceNow(raw: string): boolean {
+  const n = n0(raw).replace(DANH_NOT, " ");
+  return HIT.test(n) && NOW.test(n) && !VN(/\b(phim|truyện|game|trong mơ|nằm mơ|hồi xưa|năm ngoái|ngày xưa)\b/).test(n);
+}

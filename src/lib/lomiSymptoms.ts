@@ -34,6 +34,9 @@ const SYMPTOMS: Sym[] = [
   { id: "pale", label: "da xanh xao", re: VN(/\b(xanh xao|da xanh|nhợt nhạt|mặt xanh)\b/) },
   { id: "dizzy", label: "chóng mặt", re: VN(/\b((bị|hay|dễ|hơi) chóng mặt|chóng mặt (quá|hoa mắt|buồn nôn|khi đứng|khi quay|khi đổi tư thế)|hoa mắt|choáng váng|xây xẩm|quay cuồng|(tôi|mình|tui|tớ|tao|thấy|cứ|đang|tự nhiên|tự dưng|bỗng dưng|bỗng nhiên|đột nhiên) (\S+ )?chóng mặt|chóng mặt (mỗi (lần|khi|sáng|tối)|khi|lúc|sau khi|suốt|hoài|cả ngày|từ (sáng|hôm|tối)|mấy (ngày|hôm)))\b/) }, // 11/11: "tôi chóng mặt mỗi lần đứng dậy" (không có chữ "bị") trước đây không được nhận là triệu chứng
   { id: "faint", label: "ngất xỉu", re: VN(/\b(ngất xỉu|bị ngất|xỉu đi|ngất đi|bất tỉnh|lịm đi)\b/), red: "ngất, bất tỉnh" },
+  // 02/12 (bộ ChatGPT 101–300): đau bụng dữ dội / bụng cứng, người lả không đứng nổi — dấu hiệu cấp cứu (trước đây chỉ ra thẻ đau bụng thường)
+  { id: "severeabd", label: "đau quằn quại, bụng cứng", re: VN(/\b(đau bụng (quằn quại|không chịu nổi|không chịu được|như dao cắt|như xé)|đau quằn quại|quằn quại vì đau|bụng cứng như gỗ|bụng (cứng|căng cứng)( đơ| ngắc)?)\b/), red: "đau quằn quại, bụng cứng" },
+  { id: "collapse", label: "lả người, không đứng nổi", re: VN(/\b(đứng không nổi|không đứng nổi|lả đi|lả người|người lả)\b/), red: "lả người, không đứng nổi" },
   { id: "chestpain", label: "đau ngực", re: VN(/\b(đau ngực|tức ngực|nặng ngực|đau thắt ngực|đau nhói ngực)\b/), red: "đau hoặc tức ngực" },
   { id: "palp", label: "tim đập nhanh", re: VN(/\b(tim đập nhanh|tim đập mạnh|tim đập loạn|hồi hộp đánh trống ngực|đánh trống ngực)\b/) },
   { id: "breath", label: "khó thở", re: VN(/\b(khó thở|thở dốc|hụt hơi|thở không nổi|nghẹt thở|thở khó khăn)\b/) },

@@ -32,3 +32,20 @@ describe("B3 — app ↔ kinh doanh ↔ tìm quán", () => {
     expect(detectBizKind("tiệm tạp hoá").type).toBe("shopping");
   });
 });
+
+import { bodyComplaint } from "@/lib/viAnalyze";
+import { conceptsIn } from "@/lib/viLexicon";
+import { normalizeVi } from "@/lib/lomiFaq";
+describe("B4b — kể chuyện bộ phận cơ thể khi Lomi bí", () => {
+  it("nhận bộ phận + đang kể khó chịu", () => {
+    expect(bodyComplaint("tai bé nhà mình cứ chảy nước vàng vàng")).toBe("tai");
+    expect(bodyComplaint("lưỡi tôi mấy hôm nay cứ rát rát")).toBe("lưỡi");
+  });
+  it("không nhận chuyện tình cảm / con vật / đồ vật", () => {
+    for (const s of ["tim mình cứ nhói mỗi lần nghĩ tới người ấy", "con mèo nhà mình cứ cào chân bàn", "chân ghế cứ lung lay"]) expect(bodyComplaint(s), s).toBeNull();
+  });
+  it("cụm cách quãng trong từ điển khái niệm", () => {
+    expect(conceptsIn(normalizeVi("tim mình cứ nhói mỗi lần nghĩ tới người ấy")).map((c) => c.id)).toContain("sad");
+    expect(conceptsIn(normalizeVi("tim đập nhanh, ngực nhói, khó thở")).map((c) => c.id)).not.toContain("sad");
+  });
+});

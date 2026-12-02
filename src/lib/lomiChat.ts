@@ -13,6 +13,7 @@ import { APP, maskStrict } from "@/lib/lomiAccent";
 import { emojiOnlyReply, expressive, tone } from "@/lib/lomiUnderstand";
 import { VR, VN } from "@/lib/viMatch";
 import { poisonIntent } from "@/lib/lomiUrgent";
+import { SELF_END_SRC, selfEndFrame } from "@/lib/viAnalyze";
 
 export type ChatReply = { text: string; quick?: string[]; sticker?: string };
 type L = "vi" | "en";
@@ -853,7 +854,8 @@ export function crisisReply(text: string, lang: L): ChatReply | null {
   // 27/11 (bộ ChatGPT: "thua sạch tiền vì cá độ, giờ nợ ngập đầu, em muốn kết thúc tất cả"): câu mơ hồ kiểu "muốn kết thúc tất cả"
   //   mà kèm GÁNH NẶNG nợ / mất trắng thì không chỉ hỏi han — đưa lời hỗ trợ khủng hoảng (có số đường dây) ngay.
   const heavy = CHECKIN.test(n) && VN(/\b(nợ ngập đầu|ngập nợ|nợ nần|vỡ nợ|phá sản|thua sạch|mất sạch|mất hết|cá độ|tín dụng đen|siết nợ|xã hội đen)\b/).test(n);
-  const strong = PASSIVE.test(n) || poisonIntent(text) || heavy;
+  // 02/12 (bộ ChatGPT 101–300, AI tắt): ý nghĩ / kế hoạch tự hại nói gián tiếp đọc theo khái niệm (lib/viAnalyze.selfEndFrame)
+  const strong = PASSIVE.test(n) || poisonIntent(text) || heavy || selfEndFrame(text, true);
   const stateOnly = hyperboleOnly(text) !== null || (EMO_DEATH.test(n) && !RULES[0].re.test(` ${normalizeVi(text.replace(VR(/muốn\s+chết(\s+(luôn|đi được|mất|à|á|quá|nè|ghê|thôi))*/giu), " quá "))} `));
   const hit = strong || (RULES[0].re.test(n) && !stateOnly);
   if (!hit) return null;
@@ -916,7 +918,7 @@ function birthdayWishes(n: string): string {
 // 115 khi có nguy cơ tức thời; hỏi thẳng; đường dây nóng. Câu doạ tự hại để giữ người yêu: coi trọng an toàn nhưng không bắt người kể
 // gánh một mình hay phải ở lại.
 const OTHER_WHO = "(bạn (anh|em|tôi|tui|mình|a|e|thân|ấy|của (anh|em|tôi|mình))|bạn thân|đứa bạn|thằng bạn|con bạn|người bạn|người yêu|ny|bạn gái|bạn trai|vợ|chồng|cô ấy|anh ấy|em ấy|chị ấy|con (anh|em|tôi|mình)|em gái|em trai|anh trai|chị gái|đồng nghiệp|một người|có người|ai đó|người đó|người ta)";
-const OTHER_CR = "(muốn chết|chán sống|sống (làm gì|chi) nữa|tự tử|tự sát|không (còn )?muốn sống|chẳng (còn )?muốn sống|tự làm hại|làm hại bản thân|tự làm đau|tự làm tổn thương|(sẽ|được) nhẹ nhõm (hơn )?nếu|tốt hơn nếu (không có|thiếu)|biến mất|kết thúc cuộc đời|kết liễu)";
+const OTHER_CR = `(muốn chết|chán sống|${SELF_END_SRC}|sống (làm gì|chi) nữa|tự tử|tự sát|không (còn )?muốn sống|chẳng (còn )?muốn sống|tự làm hại|làm hại bản thân|tự làm đau|tự làm tổn thương|(sẽ|được) nhẹ nhõm (hơn )?nếu|tốt hơn nếu (không có|thiếu)|biến mất|kết thúc cuộc đời|kết liễu)`;
 const OTHER_RE = VN(new RegExp(`\\b${OTHER_WHO}(?<mid>(?: \\S+){0,8}?) ${OTHER_CR}\\b`));
 // 11/11 (kiểm toán Lovable, P0-2): vừa kể một NGƯỜI KHÁC nói không muốn sống, lượt sau hỏi "giờ bạn ấy bảo mình đi về, có nên đi không"
 //   — lượt này không còn chữ khủng hoảng nào nên từng bị đáp "vận động nhẹ, ra nắng…". Ngữ cảnh khủng hoảng được mang sang lượt kế.

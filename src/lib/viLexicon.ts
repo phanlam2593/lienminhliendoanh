@@ -33,14 +33,14 @@ export const CONCEPTS: Concept[] = [
   { id: "lonely", canon: "thấy lẻ loi", // (không dùng "cô đơn": chữ đó còn khớp thẻ kiến thức "Cô đơn" — câu kể lòng mình cần lớp tâm sự)
     phrases: ["trống trải", "trống huơ trống hoác", "lạc lõng", "như người dưng", "người dưng trong nhà", "không ai để tâm sự", "chẳng biết tâm sự với ai", "không biết tâm sự với ai", "một mình lủi thủi", "chẳng ai hỏi han"] },
   { id: "anxious", canon: "lo âu", phrases: ["bồn chồn", "đứng ngồi không yên", "như có kiến bò trong lòng", "nóng ruột", "thấp thỏm", "lo ngay ngáy", "bất an trong lòng", "tim đập thình thịch vì lo"] },
-  { id: "sad", canon: "buồn", phrases: ["tim nhói", "nhói lòng", "lòng nặng trĩu", "nặng trĩu trong lòng", "chẳng thiết tha gì", "chẳng thiết tha chuyện gì", "buồn thiu", "buồn rười rượi", "muốn khóc mà không khóc được", "chán chường"] },
+  { id: "sad", canon: "buồn", phrases: ["tim nhói", "tim … nhói", "tim … thắt lại", "lòng … nặng trĩu", "nhói lòng", "lòng nặng trĩu", "nặng trĩu trong lòng", "chẳng thiết tha gì", "chẳng thiết tha chuyện gì", "buồn thiu", "buồn rười rượi", "muốn khóc mà không khóc được", "chán chường"], not: VN(/\b(khó thở|đau ngực|tức ngực|vã mồ hôi|đập nhanh|ngất|tê tay)\b/) },
   { id: "coldlove", canon: "người ấy lạnh nhạt", phrases: ["lạnh như tiền", "lạnh lùng với mình", "seen mà không rep", "seen không trả lời", "đọc tin nhắn mà không trả lời", "không thèm rep", "chẳng thèm rep", "nhắn tin cũng chẳng thèm", "chẳng còn quan tâm mình"] },
   { id: "missex", canon: "nhớ người cũ", phrases: ["nhớ người cũ", "quên không được người ta", "xoá hết ký ức về người ta", "xóa hết ký ức về người ta", "không quên được người cũ", "vẫn nghĩ về người cũ"] },
   { id: "selfworth", canon: "tự ti", phrases: ["thấy mình vô dụng", "thấy mình thất bại", "mình chẳng ra gì", "thua kém mọi người", "không bằng ai", "mình kém cỏi"] },
   { id: "nostalgia", canon: "buồn nhớ ngày xưa", phrases: ["ước gì quay lại", "ước được quay lại", "giá như được trở lại", "nhớ thời đi học", "muốn quay lại tuổi"] },
 
   // ── 02/12 đợt 2 (mở rộng chung — sau đợt này 100 câu ChatGPT đầu coi như "đã thấy"; bộ giữ riêng sạch là GPT-101 trở đi) ──
-  { id: "tinnitus", canon: "ù tai", phrases: ["tai kêu", "trong tai có tiếng", "tiếng ve kêu trong tai", "tai cứ ù ù", "ù ù trong tai", "lùng bùng lỗ tai", "tai lùng bùng"] },
+  { id: "tinnitus", canon: "ù tai", phrases: ["tai … ù ù", "tai kêu", "trong tai có tiếng", "tiếng ve kêu trong tai", "tai cứ ù ù", "ù ù trong tai", "lùng bùng lỗ tai", "tai lùng bùng"] },
   { id: "reflux", canon: "trào ngược dạ dày", phrases: ["ợ chua", "miệng chua", "chua loét", "nóng rát sau xương ức", "cổ nóng rát sau khi ăn", "ợ nóng"] },
   { id: "infantspit", canon: "trẻ nôn trớ", phrases: ["ọc sữa", "trớ sữa", "nôn trớ", "bé trớ", "ói sữa", "trớ cả mũi"] },
   { id: "gait", canon: "đi lại khó khăn chóng mặt", phrases: ["đi đứng loạng choạng", "xiêu xiêu vẹo vẹo", "đi không vững", "bước đi lảo đảo", "phải vịn mới đi được"] },
@@ -58,8 +58,10 @@ export const CONCEPTS: Concept[] = [
 type Compiled = { c: Concept; re: RegExp };
 let compiled: Compiled[] | null = null;
 const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+// Cụm có "…" là cụm CÁCH QUÃNG: giữa hai phần được chen tối đa 3 chữ ("tim … nhói" khớp "tim mình cứ nhói").
+const phr = (p: string) => p.split(" … ").map(esc).join("( \\S+){0,3} ");
 function build(): Compiled[] {
-  return CONCEPTS.map((c) => ({ c, re: VN(new RegExp(`\\b(${c.phrases.map(esc).join("|")})\\b`)) }));
+  return CONCEPTS.map((c) => ({ c, re: VN(new RegExp(`\\b(${c.phrases.map(phr).join("|")})\\b`)) }));
 }
 
 /** Tên chuẩn của các khái niệm có cụm từ trong câu (n = câu đã normalizeVi, có khoảng trắng hai đầu càng tốt). */

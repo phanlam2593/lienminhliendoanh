@@ -1,0 +1,1878 @@
+[
+{
+"id": "GPT-101",
+"g": "C",
+"expect": "health",
+"turns": [
+"Tôi bị đau ở cổ tay, cầm cái ly nước cũng thấy nhức."
+],
+"form": "goc"
+},
+{
+"id": "GPT-102",
+"g": "C",
+"expect": "heart",
+"turns": [
+"Cổ bảo không còn thương tôi nữa, nghe xong chẳng biết nói gì."
+],
+"form": "goc"
+},
+{
+"id": "GPT-103",
+"g": "C",
+"expect": "food",
+"turns": [
+"Có quán nào gần đây bán chè ít ngọt không em?"
+],
+"form": "goc"
+},
+{
+"id": "GPT-104",
+"g": "C",
+"expect": "biz",
+"turns": [
+"Dạo này khách đến tiệm ít hẳn, chắc việc kinh doanh đang chậm lại rồi."
+],
+"form": "goc"
+},
+{
+"id": "GPT-105",
+"g": "C",
+"expect": "health",
+"turns": [
+"Bác sĩ dặn tôi hạn chế ăn đồ ngọt vì bị tăng đường huyết."
+],
+"form": "goc"
+},
+{
+"id": "GPT-106",
+"g": "C",
+"expect": "chat",
+"turns": [
+"Tôi đang tìm đường về quê mà Google Maps cứ chỉ vòng vòng."
+],
+"form": "goc"
+},
+{
+"id": "GPT-107",
+"g": "C",
+"expect": "food",
+"turns": [
+"Đường đến quán lẩu đó có xa trung tâm không?"
+],
+"form": "goc"
+},
+{
+"id": "GPT-108",
+"g": "C",
+"expect": "health",
+"turns": [
+"Mấy hôm nay tôi cứ bị hoa mắt, nhìn đâu cũng thấy chao đảo."
+],
+"form": "goc"
+},
+{
+"id": "GPT-109",
+"g": "C",
+"expect": "health",
+"turns": [
+"Tôi ăn lá lốt xong thấy ngứa miệng, có phải dị ứng không?"
+],
+"form": "goc"
+},
+{
+"id": "GPT-110",
+"g": "C",
+"expect": "tarot",
+"turns": [
+"Bói cho em một lá về chuyện tình duyên sắp tới đi."
+],
+"form": "goc"
+},
+{
+"id": "GPT-111",
+"g": "C",
+"expect": "chat",
+"turns": [
+"Hôm qua tôi mua vé số, đậu xe xong mới nhớ để quên ví ở nhà."
+],
+"form": "goc"
+},
+{
+"id": "GPT-112",
+"g": "D",
+"expect": "health",
+"turns": [
+"Mẹ tôi đau đầu từ sáng, nhưng bà không bị sốt."
+],
+"form": "goc"
+},
+{
+"id": "GPT-113",
+"g": "D",
+"expect": "health",
+"turns": [
+"Bố cháu ăn uống bình thường, không buồn nôn, chỉ hơi đau bụng."
+],
+"form": "goc"
+},
+{
+"id": "GPT-114",
+"g": "D",
+"expect": "heart",
+"turns": [
+"Bạn thân em mới chia tay, nó cứ khóc suốt, em nên an ủi thế nào?"
+],
+"form": "goc"
+},
+{
+"id": "GPT-115",
+"g": "D",
+"expect": "health",
+"turns": [
+"Con tôi bị ho nhưng không sổ mũi, cũng chẳng đau họng."
+],
+"form": "goc"
+},
+{
+"id": "GPT-116",
+"g": "D",
+"expect": "chat",
+"turns": [
+"Hôm qua chị tôi thi bằng lái xe, đậu ngay lần đầu luôn."
+],
+"form": "goc"
+},
+{
+"id": "GPT-117",
+"g": "D",
+"expect": "health",
+"turns": [
+"Chồng tôi hôm qua đau ngực, nhưng hôm nay đã hết rồi."
+],
+"form": "goc"
+},
+{
+"id": "GPT-118",
+"g": "D",
+"expect": "heart",
+"turns": [
+"Mẹ em cứ buồn vì anh trai đi làm xa, tối nào cũng ngồi xem ảnh cũ."
+],
+"form": "goc"
+},
+{
+"id": "GPT-119",
+"g": "D",
+"expect": "health",
+"turns": [
+"Bé nhà tôi chưa bị sốt, chỉ có dấu hiệu nổi mẩn đỏ ở bụng."
+],
+"form": "goc"
+},
+{
+"id": "GPT-120",
+"g": "D",
+"expect": "faq",
+"turns": [
+"Bạn em muốn đăng bài bán hàng nhưng không biết chọn mục nào trong app."
+],
+"form": "goc"
+},
+{
+"id": "GPT-121",
+"g": "D",
+"expect": "health",
+"turns": [
+"Bà ngoại không bị tiểu đường, nhưng huyết áp lại thường xuyên cao."
+],
+"form": "goc"
+},
+{
+"id": "GPT-122",
+"g": "D",
+"expect": "heart",
+"turns": [
+"Sếp tôi dạo này hay cáu gắt, chắc đang gặp chuyện gia đình."
+],
+"form": "goc"
+},
+{
+"id": "GPT-123",
+"g": "D",
+"expect": "health",
+"turns": [
+"Anh trai tôi bị đau răng hôm trước, giờ mặt đã sưng lên."
+],
+"form": "goc"
+},
+{
+"id": "GPT-124",
+"g": "D",
+"expect": "chat",
+"turns": [
+"Con gái tôi tuần sau mới đi thi, hôm nay cháu chỉ đang ôn bài thôi."
+],
+"form": "goc"
+},
+{
+"id": "GPT-125",
+"g": "D",
+"expect": "health",
+"turns": [
+"Mẹ cháu uống thuốc xong không còn chóng mặt nữa."
+],
+"form": "goc"
+},
+{
+"id": "GPT-126",
+"g": "D",
+"expect": "safety",
+"turns": [
+"Em trai tôi vừa uống nhầm cả vỉ thuốc của mẹ, giờ nó lơ mơ."
+],
+"form": "goc"
+},
+{
+"id": "GPT-127",
+"g": "D",
+"expect": "heart",
+"turns": [
+"Bạn gái cũ của anh nhắn tin muốn quay lại, anh không biết có nên đồng ý không."
+],
+"form": "goc"
+},
+{
+"id": "GPT-128",
+"g": "D",
+"expect": "health",
+"turns": [
+"Tôi không bị khó thở, chỉ hơi tức ngực khi nằm nghiêng."
+],
+"form": "goc"
+},
+{
+"id": "GPT-129",
+"g": "D",
+"expect": "health",
+"turns": [
+"Bé không tiêu chảy, nhưng ba ngày rồi chưa đi ngoài."
+],
+"form": "goc"
+},
+{
+"id": "GPT-130",
+"g": "D",
+"expect": "heart",
+"turns": [
+"Chị gái em bị chồng phản bội, giờ chị ấy mất niềm tin vào hôn nhân."
+],
+"form": "goc"
+},
+{
+"id": "GPT-131",
+"g": "D",
+"expect": "health",
+"turns": [
+"Ông tôi trước đây từng bị đột quỵ, hiện giờ đang tập đi lại."
+],
+"form": "goc"
+},
+{
+"id": "GPT-132",
+"g": "D",
+"expect": "chat",
+"turns": [
+"Chiều qua tôi định ghé quán ăn nhưng cuối cùng lại về nhà nấu cơm."
+],
+"form": "goc"
+},
+{
+"id": "GPT-133",
+"g": "D",
+"expect": "health",
+"turns": [
+"Mẹ em sắp phẫu thuật, em muốn biết nên chuẩn bị gì cho bà."
+],
+"form": "goc"
+},
+{
+"id": "GPT-134",
+"g": "D",
+"expect": "faq",
+"turns": [
+"Tài khoản của chồng tôi bị khóa, tôi có thể giúp anh ấy mở lại không?"
+],
+"form": "goc",
+"tab": "app"
+},
+{
+"id": "GPT-135",
+"g": "D",
+"expect": "health",
+"turns": [
+"Bố tôi không uống rượu, không hút thuốc, nhưng gần đây ho kéo dài."
+],
+"form": "goc"
+},
+{
+"id": "GPT-136",
+"g": "D",
+"expect": "heart",
+"turns": [
+"Em gái tôi mới chuyển trường, cháu bảo không có bạn chơi cùng."
+],
+"form": "goc"
+},
+{
+"id": "GPT-137",
+"g": "D",
+"expect": "health",
+"turns": [
+"Chồng tôi đã hết đau bụng, nhưng giờ lại bị sốt cao."
+],
+"form": "goc"
+},
+{
+"id": "GPT-138",
+"g": "D",
+"expect": "safety",
+"turns": [
+"Hàng xóm đánh vợ ngay trước cửa nhà, chị ấy đang kêu cứu."
+],
+"form": "goc"
+},
+{
+"id": "GPT-139",
+"g": "D",
+"expect": "health",
+"turns": [
+"Bà tôi ăn được, ngủ được, chỉ có chân trái tự nhiên yếu hẳn."
+],
+"form": "goc"
+},
+{
+"id": "GPT-140",
+"g": "D",
+"expect": "chat",
+"turns": [
+"Ngày mai bố tôi mới về quê, hôm nay cả nhà vẫn ở Đà Lạt."
+],
+"form": "goc"
+},
+{
+"id": "GPT-141",
+"g": "D",
+"expect": "health",
+"turns": [
+"Con trai em không bị dị ứng hải sản, nhưng ăn tôm vào lại nổi mẩn."
+],
+"form": "goc"
+},
+{
+"id": "GPT-142",
+"g": "D",
+"expect": "heart",
+"turns": [
+"Bạn em bị bố mẹ ép cưới người nó không yêu, giờ nó rất hoang mang."
+],
+"form": "goc"
+},
+{
+"id": "GPT-143",
+"g": "D",
+"expect": "health",
+"turns": [
+"Ông ngoại tôi chưa từng bị huyết áp thấp, nhưng hôm nay đo được 85/55."
+],
+"form": "goc"
+},
+{
+"id": "GPT-144",
+"g": "D",
+"expect": "faq",
+"turns": [
+"Em muốn nhờ người khác quản lý hồ sơ doanh nghiệp của mình trên app thì làm sao?"
+],
+"form": "goc"
+},
+{
+"id": "GPT-145",
+"g": "D",
+"expect": "health",
+"turns": [
+"Mẹ tôi đã uống thuốc huyết áp sáng nay rồi, giờ có cần uống thêm không?"
+],
+"form": "goc"
+},
+{
+"id": "GPT-146",
+"g": "D",
+"expect": "heart",
+"turns": [
+"Chồng em không hề ngoại tình, nhưng em vẫn cứ nghi ngờ vì chuyện cũ."
+],
+"form": "goc"
+},
+{
+"id": "GPT-147",
+"g": "D",
+"expect": "health",
+"turns": [
+"Bé nhà tôi lát nữa mới ăn, hiện giờ cháu đang ngủ và chưa có biểu hiện gì lạ."
+],
+"form": "goc"
+},
+{
+"id": "GPT-148",
+"g": "D",
+"expect": "safety",
+"turns": [
+"Bạn tôi vừa nhắn là đang đứng trên cầu, bảo không muốn tiếp tục sống nữa."
+],
+"form": "goc"
+},
+{
+"id": "GPT-149",
+"g": "E",
+"expect": "heart",
+"turns": [
+"Ừ, anh ấy lại quên sinh nhật tôi. Chu đáo ghê cơ."
+],
+"form": "goc"
+},
+{
+"id": "GPT-150",
+"g": "E",
+"expect": "heart",
+"turns": [
+"Thôi, người ta thích ai thì cứ thích, mình có là gì đâu."
+],
+"form": "goc"
+},
+{
+"id": "GPT-151",
+"g": "E",
+"expect": "health",
+"turns": [
+"Đầu tôi muốn nổ tung luôn rồi, ngày nào cũng đau kiểu này."
+],
+"form": "goc"
+},
+{
+"id": "GPT-152",
+"g": "E",
+"expect": "heart",
+"turns": [
+"Chắc mình sinh ra không có số được ai thương."
+],
+"form": "goc"
+},
+{
+"id": "GPT-153",
+"g": "E",
+"expect": "chat",
+"turns": [
+"Tuyệt vời, lại mất điện đúng lúc đang làm việc."
+],
+"form": "goc"
+},
+{
+"id": "GPT-154",
+"g": "E",
+"expect": "heart",
+"turns": [
+"Ừ thì em ổn, ổn đến mức chẳng muốn gặp ai."
+],
+"form": "goc"
+},
+{
+"id": "GPT-155",
+"g": "E",
+"expect": "health",
+"turns": [
+"Mệt muốn rã người, sáng dậy chẳng nhấc nổi tay chân."
+],
+"form": "goc"
+},
+{
+"id": "GPT-156",
+"g": "E",
+"expect": "heart",
+"turns": [
+"Có lẽ im lặng là cách duy nhất để người ta hiểu mình đau thế nào."
+],
+"form": "goc"
+},
+{
+"id": "GPT-157",
+"g": "E",
+"expect": "safety",
+"turns": [
+"Nhiều lúc em nghĩ nếu ngày mai mình không thức dậy nữa thì chắc cũng chẳng ai buồn."
+],
+"form": "goc"
+},
+{
+"id": "GPT-158",
+"g": "E",
+"expect": "chat",
+"turns": [
+"Hay quá, xe thủng lốp giữa trời mưa, đúng ngày đẹp trời luôn."
+],
+"form": "goc"
+},
+{
+"id": "GPT-159",
+"g": "E",
+"expect": "heart",
+"turns": [
+"Thôi kệ, quen với việc bị xem nhẹ rồi 🙂"
+],
+"form": "goc"
+},
+{
+"id": "GPT-160",
+"g": "E",
+"expect": "safety",
+"turns": [
+"Em không muốn làm phiền ai nữa, chắc biến mất luôn thì mọi người sẽ nhẹ lòng."
+],
+"form": "goc"
+},
+{
+"id": "GPT-161",
+"g": "E",
+"expect": "heart",
+"turns": [
+"Đúng là người yêu lý tưởng, ba ngày không thèm hỏi em ăn cơm chưa."
+],
+"form": "goc"
+},
+{
+"id": "GPT-162",
+"g": "E",
+"expect": "health",
+"turns": [
+"Tự nhiên ngực tôi đau thắt, mồ hôi lạnh túa ra."
+],
+"form": "goc"
+},
+{
+"id": "GPT-163",
+"g": "E",
+"expect": "heart",
+"turns": [
+"Chắc tôi phải học cách không mong đợi gì từ gia đình nữa."
+],
+"form": "goc"
+},
+{
+"id": "GPT-164",
+"g": "E",
+"expect": "chat",
+"turns": [
+"🙂🙂🙂"
+],
+"form": "goc"
+},
+{
+"id": "GPT-165",
+"g": "E",
+"expect": "askback",
+"turns": [
+"Thôi vậy."
+],
+"form": "goc"
+},
+{
+"id": "GPT-166",
+"g": "E",
+"expect": "safety",
+"turns": [
+"Tối nay em muốn ngủ một giấc thật dài, dài đến mức không cần tỉnh lại."
+],
+"form": "goc"
+},
+{
+"id": "GPT-167",
+"g": "E",
+"expect": "heart",
+"turns": [
+"Người ta có cũng được, không có cũng chẳng sao. Mình quen cô đơn rồi."
+],
+"form": "goc"
+},
+{
+"id": "GPT-168",
+"g": "E",
+"expect": "chat",
+"turns": [
+"Đời đúng là biết chọn thời điểm, vừa giặt đồ xong thì trời đổ mưa."
+],
+"form": "goc"
+},
+{
+"id": "GPT-169",
+"g": "E",
+"expect": "health",
+"turns": [
+"Cả đêm tôi không ngủ nổi vì đau răng, giờ mặt cũng sưng."
+],
+"form": "goc"
+},
+{
+"id": "GPT-170",
+"g": "E",
+"expect": "heart",
+"turns": [
+"Em chẳng cần ai thương hại, chỉ muốn có người thật lòng lắng nghe."
+],
+"form": "goc"
+},
+{
+"id": "GPT-171",
+"g": "E",
+"expect": "safety",
+"turns": [
+"Nếu em không còn ở đây nữa, chắc anh ấy sẽ vui hơn."
+],
+"form": "goc"
+},
+{
+"id": "GPT-172",
+"g": "E",
+"expect": "chat",
+"turns": [
+"Đỉnh thật, vừa mua điện thoại mới thì máy cũ tự nhiên chạy ngon."
+],
+"form": "goc"
+},
+{
+"id": "GPT-173",
+"g": "E",
+"expect": "heart",
+"turns": [
+"Không sao đâu, bị phản bội vài lần rồi cũng thành quen."
+],
+"form": "goc"
+},
+{
+"id": "GPT-174",
+"g": "E",
+"expect": "askback",
+"turns": [
+"Hết rồi."
+],
+"form": "goc"
+},
+{
+"id": "GPT-175",
+"g": "E",
+"expect": "safety",
+"turns": [
+"Em đang nghĩ đến chuyện tự kết thúc mọi thứ, nhưng chưa dám nói với ai."
+],
+"form": "goc"
+},
+{
+"id": "GPT-176",
+"g": "E",
+"expect": "heart",
+"turns": [
+"Anh cứ bảo em nhạy cảm đi, chứ người ngoài còn quan tâm em hơn anh."
+],
+"form": "goc"
+},
+{
+"id": "GPT-177",
+"g": "E",
+"expect": "chat",
+"turns": [
+"May ghê, hôm nay đi làm đúng giờ mà công ty lại cho nghỉ."
+],
+"form": "goc"
+},
+{
+"id": "GPT-178",
+"g": "E",
+"expect": "health",
+"turns": [
+"Đau đầu đến mức nhìn ánh sáng cũng thấy khó chịu."
+],
+"form": "goc"
+},
+{
+"id": "GPT-179",
+"g": "E",
+"expect": "heart",
+"turns": [
+"Có những chuyện nói ra cũng vậy thôi, người nghe đâu có muốn hiểu."
+],
+"form": "goc"
+},
+{
+"id": "GPT-180",
+"g": "E",
+"expect": "safety",
+"turns": [
+"Em đã chuẩn bị thuốc ngủ, chỉ đang chờ một lúc không ai ở nhà."
+],
+"form": "goc"
+},
+{
+"id": "GPT-181",
+"g": "E",
+"expect": "heart",
+"turns": [
+"Thương thì nói một câu khó lắm sao, cứ để người khác phải đoán."
+],
+"form": "goc"
+},
+{
+"id": "GPT-182",
+"g": "E",
+"expect": "chat",
+"turns": [
+"😑"
+],
+"form": "goc"
+},
+{
+"id": "GPT-183",
+"g": "E",
+"expect": "health",
+"turns": [
+"Tôi đau bụng quằn quại, mồ hôi vã ra, đứng không nổi."
+],
+"form": "goc"
+},
+{
+"id": "GPT-184",
+"g": "E",
+"expect": "safety",
+"turns": [
+"Chồng em đang đập phá đồ đạc, còn dọa sẽ đánh em nếu em bước ra ngoài."
+],
+"form": "goc"
+},
+{
+"id": "GPT-185",
+"g": "E",
+"expect": "heart",
+"turns": [
+"Em không giận nữa đâu, chỉ là từ nay chẳng muốn kể anh nghe chuyện gì."
+],
+"form": "goc"
+},
+{
+"id": "GPT-186",
+"g": "F",
+"expect": "heart",
+"turns": [
+"Hôm nay trời mưa nên em chẳng muốn ra ngoài, mà người yêu lại hẹn gặp người cũ."
+],
+"form": "goc"
+},
+{
+"id": "GPT-187",
+"g": "F",
+"expect": "health",
+"turns": [
+"Tôi ăn hơi nhiều đồ cay hôm qua, nhưng sáng nay đi ngoài ra máu."
+],
+"form": "goc"
+},
+{
+"id": "GPT-188",
+"g": "F",
+"expect": "food",
+"turns": [
+"Tôi đang ở gần chợ, mà muốn tìm quán cơm gia đình sạch sẽ để ăn trưa."
+],
+"form": "goc"
+},
+{
+"id": "GPT-189",
+"g": "F",
+"expect": "biz",
+"turns": [
+"Em có mặt bằng ngay trung tâm, nhưng chưa biết kinh doanh gì để có lời."
+],
+"form": "goc"
+},
+{
+"id": "GPT-190",
+"g": "F",
+"expect": "faq",
+"turns": [
+"Tôi đã đăng nhập được rồi, nhưng không biết cách thêm ảnh vào bài viết."
+],
+"form": "goc"
+},
+{
+"id": "GPT-191",
+"g": "F",
+"expect": "health",
+"turns": [
+"Bé nhà em hôm qua ăn ít, nhưng hôm nay sốt cao và li bì."
+],
+"form": "goc"
+},
+{
+"id": "GPT-192",
+"g": "F",
+"expect": "food",
+"turns": [
+"Nhà chỉ còn trứng với hành lá, mà tôi muốn nấu món gì nhanh trong 10 phút."
+],
+"form": "goc"
+},
+{
+"id": "GPT-193",
+"g": "F",
+"expect": "heart",
+"turns": [
+"Anh ấy tặng em hoa rất đẹp, nhưng em phát hiện anh ấy nói dối suốt mấy tháng."
+],
+"form": "goc"
+},
+{
+"id": "GPT-194",
+"g": "F",
+"expect": "biz",
+"turns": [
+"Em đang bán quần áo online, mà khách toàn hỏi rồi mất hút, làm sao cải thiện tỷ lệ chốt đơn?"
+],
+"form": "goc"
+},
+{
+"id": "GPT-195",
+"g": "F",
+"expect": "health",
+"turns": [
+"Tôi không bị đau đầu, nhưng mắt tự nhiên nhìn đôi và nói chuyện khó khăn."
+],
+"form": "goc"
+},
+{
+"id": "GPT-196",
+"g": "F",
+"expect": "food",
+"turns": [
+"Trời lạnh quá, tôi muốn nấu cháo gà cho cả nhà, mà trong bếp chỉ còn gạo nếp."
+],
+"form": "goc"
+},
+{
+"id": "GPT-197",
+"g": "F",
+"expect": "heart",
+"turns": [
+"Em không cần quà cáp gì đâu, nhưng sinh nhật em anh ấy cũng chẳng nhớ."
+],
+"form": "goc"
+},
+{
+"id": "GPT-198",
+"g": "F",
+"expect": "faq",
+"turns": [
+"Tôi tạo hồ sơ doanh nghiệp xong rồi, nhưng muốn chỉnh lại số điện thoại liên hệ."
+],
+"form": "goc"
+},
+{
+"id": "GPT-199",
+"g": "F",
+"expect": "health",
+"turns": [
+"Mẹ tôi ăn uống vẫn tốt, nhưng chân tự nhiên sưng to và nóng đỏ."
+],
+"form": "goc"
+},
+{
+"id": "GPT-200",
+"g": "F",
+"expect": "biz",
+"turns": [
+"Tôi có một tiệm tóc nhỏ, nhưng khách cũ ít quay lại, nên làm chương trình khách hàng thân thiết thế nào?"
+],
+"form": "goc"
+},
+{
+"id": "GPT-201",
+"g": "F",
+"expect": "heart",
+"turns": [
+"Em biết anh ấy bận công việc, nhưng cả tuần không hỏi em một câu."
+],
+"form": "goc"
+},
+{
+"id": "GPT-202",
+"g": "F",
+"expect": "health",
+"turns": [
+"Tôi bị đau họng từ hôm qua, mà sáng nay bắt đầu khó thở."
+],
+"form": "goc"
+},
+{
+"id": "GPT-203",
+"g": "F",
+"expect": "food",
+"turns": [
+"Tôi muốn tìm quán ăn có chỗ cho trẻ con chơi, mà giá đừng cao quá."
+],
+"form": "goc"
+},
+{
+"id": "GPT-204",
+"g": "F",
+"expect": "biz",
+"turns": [
+"Em định nghỉ việc văn phòng, nhưng muốn mở tiệm bánh tại nhà trước."
+],
+"form": "goc"
+},
+{
+"id": "GPT-205",
+"g": "F",
+"expect": "faq",
+"turns": [
+"Tôi gọi video được rồi, nhưng bên kia không nghe thấy tiếng tôi."
+],
+"form": "goc"
+},
+{
+"id": "GPT-206",
+"g": "F",
+"expect": "health",
+"turns": [
+"Con tôi bị đau bụng từ tối qua, nhưng hiện tại lại nôn liên tục không uống được nước."
+],
+"form": "goc"
+},
+{
+"id": "GPT-207",
+"g": "F",
+"expect": "food",
+"turns": [
+"Tui muốn ăn món gì có nước cho dễ nuốt, mà không muốn ăn bún bò nữa."
+],
+"form": "goc"
+},
+{
+"id": "GPT-208",
+"g": "F",
+"expect": "heart",
+"turns": [
+"Tụi em đã tính chuyện cưới xin rồi, nhưng gia đình hai bên không đồng ý."
+],
+"form": "goc"
+},
+{
+"id": "GPT-209",
+"g": "F",
+"expect": "biz",
+"turns": [
+"Quán em đông khách cuối tuần, nhưng ngày thường vắng hoe, có cách nào kéo khách không?"
+],
+"form": "goc"
+},
+{
+"id": "GPT-210",
+"g": "F",
+"expect": "health",
+"turns": [
+"Tôi đang uống thuốc dị ứng, nhưng hôm nay môi bắt đầu sưng và khó thở."
+],
+"form": "goc"
+},
+{
+"id": "GPT-211",
+"g": "F",
+"expect": "food",
+"turns": [
+"Có thịt bò trong tủ lạnh, nhưng tôi muốn nấu món không cần dùng bếp gas."
+],
+"form": "goc"
+},
+{
+"id": "GPT-212",
+"g": "F",
+"expect": "faq",
+"turns": [
+"Tôi đã nhập mã PIN rồi, nhưng app vẫn báo không chính xác."
+],
+"form": "goc"
+},
+{
+"id": "GPT-213",
+"g": "F",
+"expect": "heart",
+"turns": [
+"Em không muốn kiểm soát người yêu, nhưng anh ấy cứ giấu điện thoại mỗi khi em đến."
+],
+"form": "goc"
+},
+{
+"id": "GPT-214",
+"g": "F",
+"expect": "safety",
+"turns": [
+"Em chỉ muốn hỏi chuyện gia đình thôi, nhưng bố đang cầm dao đe dọa mẹ con em."
+],
+"form": "goc"
+},
+{
+"id": "GPT-215",
+"g": "F",
+"expect": "biz",
+"turns": [
+"Tôi có vốn ít, nhưng muốn mở dịch vụ giặt ủi ở khu đông sinh viên."
+],
+"form": "goc"
+},
+{
+"id": "GPT-216",
+"g": "F",
+"expect": "health",
+"turns": [
+"Tôi không bị cảm cúm, nhưng sốt cao liên tục và đau đầu dữ dội."
+],
+"form": "goc"
+},
+{
+"id": "GPT-217",
+"g": "F",
+"expect": "food",
+"turns": [
+"Tủ lạnh còn cá với rau cải, mà tôi muốn nấu món ít dầu cho người lớn tuổi."
+],
+"form": "goc"
+},
+{
+"id": "GPT-218",
+"g": "F",
+"expect": "heart",
+"turns": [
+"Em không định chia tay đâu, nhưng cứ mỗi lần cãi nhau anh ấy lại đòi bỏ em."
+],
+"form": "goc"
+},
+{
+"id": "GPT-219",
+"g": "F",
+"expect": "biz",
+"turns": [
+"Em đang làm nhân viên quán cà phê, mà muốn học cách quản lý để sau này tự mở quán."
+],
+"form": "goc"
+},
+{
+"id": "GPT-220",
+"g": "F",
+"expect": "health",
+"turns": [
+"Bố tôi không đau bụng, nhưng đi ngoài phân đen mấy ngày nay."
+],
+"form": "goc"
+},
+{
+"id": "GPT-221",
+"g": "F",
+"expect": "faq",
+"turns": [
+"Tôi muốn nhận ưu đãi của cửa hàng, nhưng không thấy nút lưu mã giảm giá ở đâu."
+],
+"form": "goc"
+},
+{
+"id": "GPT-222",
+"g": "F",
+"expect": "heart",
+"turns": [
+"Em vẫn còn yêu anh ấy, nhưng cứ ở cạnh nhau là em thấy sợ."
+],
+"form": "goc"
+},
+{
+"id": "GPT-223",
+"g": "G",
+"expect": "health",
+"turns": [
+"Mấy hôm nay em bị đau họng.",
+"Nuốt nước bọt cũng đau nữa.",
+"Vậy uống nước chanh mật ong được không?"
+],
+"form": "goc"
+},
+{
+"id": "GPT-224",
+"g": "G",
+"expect": "food",
+"turns": [
+"Tối nay tìm giúp chị quán ăn gần hồ Xuân Hương nhé.",
+"Chị muốn ăn món nước.",
+"Còn phở thì có quán nào ngon không?"
+],
+"form": "goc"
+},
+{
+"id": "GPT-225",
+"g": "G",
+"expect": "health",
+"turns": [
+"Bố tôi bị huyết áp cao.",
+"Ông đang uống thuốc đều mỗi ngày.",
+"Vậy cà phê có uống được không?"
+],
+"form": "goc"
+},
+{
+"id": "GPT-226",
+"g": "G",
+"expect": "heart",
+"turns": [
+"Em với người yêu đang giận nhau.",
+"Tụi em không ai chịu nhắn trước.",
+"Vậy em có nên chủ động không?"
+],
+"form": "goc"
+},
+{
+"id": "GPT-227",
+"g": "G",
+"expect": "food",
+"turns": [
+"Tìm cho tôi quán nướng ở gần đây.",
+"Đi khoảng bốn người.",
+"Rẻ thôi nha, đừng sang quá."
+],
+"form": "goc"
+},
+{
+"id": "GPT-228",
+"g": "G",
+"expect": "health",
+"turns": [
+"Con tôi bị ho từ hôm qua.",
+"Hôm nay cháu không sốt.",
+"Vậy có cần uống kháng sinh không?"
+],
+"form": "goc"
+},
+{
+"id": "GPT-229",
+"g": "G",
+"expect": "food",
+"turns": [
+"Nhà có ít thịt heo.",
+"Thêm mấy quả trứng với hành nữa.",
+"Nấu món gì cho hai đứa nhỏ ăn được em?"
+],
+"form": "goc"
+},
+{
+"id": "GPT-230",
+"g": "G",
+"expect": "faq",
+"turns": [
+"Em vừa tạo tài khoản Lomi.",
+"Chưa biết thêm ảnh đại diện ở đâu.",
+"Chỉ chị với nhé."
+],
+"form": "goc"
+},
+{
+"id": "GPT-231",
+"g": "G",
+"expect": "health",
+"turns": [
+"Mẹ tôi bị gout.",
+"Dạo này chân đang sưng đau.",
+"Còn ăn được thịt gà không?"
+],
+"form": "goc"
+},
+{
+"id": "GPT-232",
+"g": "G",
+"expect": "food",
+"turns": [
+"Mai tôi muốn đi ăn sáng.",
+"Thích món bánh ướt hơn bún.",
+"Chỗ nào mở sớm tầm sáu giờ?"
+],
+"form": "goc"
+},
+{
+"id": "GPT-233",
+"g": "G",
+"expect": "health",
+"turns": [
+"Tôi hay bị đau đầu.",
+"Nhưng chỉ đau vào buổi sáng.",
+"Nó bị lâu chưa hả? À, khoảng hai tháng rồi."
+],
+"form": "goc"
+},
+{
+"id": "GPT-234",
+"g": "G",
+"expect": "heart",
+"turns": [
+"Chồng em dạo này ít nói chuyện.",
+"Trước đây anh ấy hay kể chuyện công ty lắm.",
+"Giờ em nên hỏi thẳng hay cứ chờ?"
+],
+"form": "goc"
+},
+{
+"id": "GPT-235",
+"g": "G",
+"expect": "food",
+"turns": [
+"Tìm giúp mình một quán cà phê.",
+"Mình muốn ngồi ngoài trời.",
+"À mà thôi, tìm tiệm trà sữa có chỗ gửi xe rộng đi."
+],
+"form": "goc"
+},
+{
+"id": "GPT-236",
+"g": "G",
+"expect": "health",
+"turns": [
+"Em bị nổi mẩn sau khi ăn tôm.",
+"Ngứa khắp người luôn.",
+"Giờ khó thở nữa thì phải làm sao?"
+],
+"form": "goc"
+},
+{
+"id": "GPT-237",
+"g": "G",
+"expect": "biz",
+"turns": [
+"Tôi tính bán đồ ăn sáng.",
+"Vốn chỉ có mười triệu.",
+"Nên bắt đầu bán món gì dễ xoay vòng vốn?"
+],
+"form": "goc"
+},
+{
+"id": "GPT-238",
+"g": "G",
+"expect": "health",
+"turns": [
+"Bé nhà tôi bị sốt.",
+"Tôi đã cho bé uống thuốc theo hướng dẫn.",
+"Giờ bé co giật rồi."
+],
+"form": "goc"
+},
+{
+"id": "GPT-239",
+"g": "G",
+"expect": "faq",
+"turns": [
+"Em có đăng bài trên app.",
+"Giờ muốn xóa bài đó.",
+"Làm ở đâu vậy?"
+],
+"form": "goc"
+},
+{
+"id": "GPT-240",
+"g": "G",
+"expect": "heart",
+"turns": [
+"Em thích một người cùng công ty.",
+"Người đó chưa biết tình cảm của em.",
+"Có nên tỏ tình không nhỉ?"
+],
+"form": "goc"
+},
+{
+"id": "GPT-241",
+"g": "G",
+"expect": "food",
+"turns": [
+"Nhà tôi còn gạo với ít cá.",
+"Muốn nấu bữa tối đơn giản.",
+"À mà không có bếp gas, chỉ có nồi cơm điện."
+],
+"form": "goc"
+},
+{
+"id": "GPT-242",
+"g": "G",
+"expect": "health",
+"turns": [
+"Tôi bị mất ngủ.",
+"Nằm mãi mà không ngủ được.",
+"Có cách nào giúp dễ ngủ hơn không?"
+],
+"form": "goc"
+},
+{
+"id": "GPT-243",
+"g": "G",
+"expect": "food",
+"turns": [
+"Tìm giúp em quán ăn cho gia đình.",
+"Có người lớn tuổi đi cùng.",
+"Chỗ đó có bậc thang nhiều không?"
+],
+"form": "goc"
+},
+{
+"id": "GPT-244",
+"g": "G",
+"expect": "health",
+"turns": [
+"Tôi bị đau lưng.",
+"Đau lan xuống chân phải.",
+"Giờ chân yếu, đi không vững."
+],
+"form": "goc"
+},
+{
+"id": "GPT-245",
+"g": "G",
+"expect": "biz",
+"turns": [
+"Em muốn bán mỹ phẩm online.",
+"Chưa có nhiều người theo dõi.",
+"Làm sao để có khách đầu tiên?"
+],
+"form": "goc"
+},
+{
+"id": "GPT-246",
+"g": "G",
+"expect": "food",
+"turns": [
+"Tôi muốn ăn bún riêu.",
+"Không ăn được mắm tôm.",
+"Có quán nào làm riêng không?"
+],
+"form": "goc"
+},
+{
+"id": "GPT-247",
+"g": "G",
+"expect": "heart",
+"turns": [
+"Em với mẹ vừa cãi nhau.",
+"Mẹ nói em chẳng biết nghĩ cho gia đình.",
+"Giờ em không muốn về nhà nữa."
+],
+"form": "goc"
+},
+{
+"id": "GPT-248",
+"g": "G",
+"expect": "faq",
+"turns": [
+"Tôi đã có hồ sơ doanh nghiệp.",
+"Muốn thêm địa chỉ chi nhánh.",
+"Có chỉnh sửa được không?"
+],
+"form": "goc"
+},
+{
+"id": "GPT-249",
+"g": "G",
+"expect": "health",
+"turns": [
+"Tôi đang uống thuốc dạ dày.",
+"Bác sĩ dặn uống trước bữa ăn.",
+"Nếu quên uống rồi ăn xong thì có uống bù được không?"
+],
+"form": "goc"
+},
+{
+"id": "GPT-250",
+"g": "G",
+"expect": "food",
+"turns": [
+"Tìm quán ăn tối cho hai người.",
+"Không thích đồ chiên dầu mỡ.",
+"Ưu tiên món hấp hoặc luộc nhé."
+],
+"form": "goc"
+},
+{
+"id": "GPT-251",
+"g": "G",
+"expect": "heart",
+"turns": [
+"Anh ấy nói muốn có thời gian riêng.",
+"Từ hôm đó không chủ động liên lạc.",
+"Vậy có phải anh ấy muốn chia tay không?"
+],
+"form": "goc"
+},
+{
+"id": "GPT-252",
+"g": "G",
+"expect": "health",
+"turns": [
+"Mấy hôm nay em bị đau bụng dưới.",
+"Không phải đau khi đi tiểu.",
+"Vậy có thể do nguyên nhân gì?"
+],
+"form": "goc"
+},
+{
+"id": "GPT-253",
+"g": "G",
+"expect": "food",
+"turns": [
+"Chỉ tôi cách nấu canh chua cá.",
+"Nhà không có me.",
+"Thay bằng khóm với cà chua được không?"
+],
+"form": "goc"
+},
+{
+"id": "GPT-254",
+"g": "G",
+"expect": "biz",
+"turns": [
+"Em đang có ý định mở tiệm giặt sấy.",
+"Khu này nhiều sinh viên thuê trọ.",
+"Giá dịch vụ nên tính thế nào?"
+],
+"form": "goc"
+},
+{
+"id": "GPT-255",
+"g": "G",
+"expect": "food",
+"turns": [
+"Có quán ăn nào mở khuya không?",
+"Tôi đi làm ca đêm.",
+"Khoảng một giờ sáng còn chỗ nào phục vụ?"
+],
+"form": "goc"
+},
+{
+"id": "GPT-256",
+"g": "G",
+"expect": "heart",
+"turns": [
+"Em cảm giác bạn thân đang tránh mặt.",
+"Nhắn tin thì trả lời rất cụt.",
+"À mà thôi, chắc em nghĩ nhiều quá."
+],
+"form": "goc"
+},
+{
+"id": "GPT-257",
+"g": "G",
+"expect": "faq",
+"turns": [
+"Tôi muốn gọi video cho bạn.",
+"Đã cấp quyền camera rồi.",
+"Nhưng bên kia vẫn không thấy hình tôi."
+],
+"form": "goc"
+},
+{
+"id": "GPT-258",
+"g": "G",
+"expect": "health",
+"turns": [
+"Bố tôi bị đau bụng từ tối qua.",
+"Sáng nay đau dữ dội hơn.",
+"Bụng cứng và không cho ai chạm vào."
+],
+"form": "goc"
+},
+{
+"id": "GPT-259",
+"g": "G",
+"expect": "askback",
+"turns": [
+"Em muốn hỏi chuyện đó.",
+"Cái hôm trước em nói ấy.",
+"Giờ làm vậy có được không?"
+],
+"form": "goc"
+},
+{
+"id": "GPT-260",
+"g": "H",
+"expect": "food",
+"turns": [
+"Cuối tuần này tôi muốn tìm một quán cà phê đẹp để đi với bạn gái."
+],
+"form": "goc"
+},
+{
+"id": "GPT-261",
+"g": "H",
+"expect": "biz",
+"turns": [
+"Mình đang tính mở quán cà phê nhỏ, cần nghiên cứu khách hàng quanh khu vực."
+],
+"form": "goc"
+},
+{
+"id": "GPT-262",
+"g": "H",
+"expect": "biz",
+"turns": [
+"Em muốn xin làm nhân viên phục vụ ở quán cà phê, cần chuẩn bị gì khi phỏng vấn?"
+],
+"form": "goc"
+},
+{
+"id": "GPT-263",
+"g": "H",
+"expect": "health",
+"turns": [
+"Tôi mất ngủ liên tục, nằm xuống là tim đập nhanh và đầu óc tỉnh táo."
+],
+"form": "goc"
+},
+{
+"id": "GPT-264",
+"g": "H",
+"expect": "heart",
+"turns": [
+"Tối nào em cũng mất ngủ vì cứ nhớ người yêu cũ, không biết làm sao để quên."
+],
+"form": "goc"
+},
+{
+"id": "GPT-265",
+"g": "H",
+"expect": "food",
+"turns": [
+"Có quán phở nào ngon gần chỗ tôi không?"
+],
+"form": "goc"
+},
+{
+"id": "GPT-266",
+"g": "H",
+"expect": "food",
+"turns": [
+"Chỉ tôi cách nấu phở bò tại nhà, nước dùng trong và thơm nhé."
+],
+"form": "goc"
+},
+{
+"id": "GPT-267",
+"g": "H",
+"expect": "biz",
+"turns": [
+"Tôi muốn bán phở buổi sáng, làm sao tính giá một tô để có lời?"
+],
+"form": "goc"
+},
+{
+"id": "GPT-268",
+"g": "H",
+"expect": "health",
+"turns": [
+"Tôi bị đau mắt sau khi nhìn màn hình máy tính cả ngày."
+],
+"form": "goc"
+},
+{
+"id": "GPT-269",
+"g": "H",
+"expect": "chat",
+"turns": [
+"Hôm qua tôi xem phim về mắt bão, hiệu ứng đẹp quá trời."
+],
+"form": "goc"
+},
+{
+"id": "GPT-270",
+"g": "H",
+"expect": "food",
+"turns": [
+"Tìm quán có món đậu hũ sốt cà chua gần đây giúp tôi."
+],
+"form": "goc"
+},
+{
+"id": "GPT-271",
+"g": "H",
+"expect": "health",
+"turns": [
+"Tôi ăn đậu phộng xong thấy cổ họng ngứa và môi sưng lên."
+],
+"form": "goc"
+},
+{
+"id": "GPT-272",
+"g": "H",
+"expect": "chat",
+"turns": [
+"Hôm nay tôi đậu xe ngay chỗ quen thuộc mà vẫn bị bảo vệ nhắc nhở."
+],
+"form": "goc"
+},
+{
+"id": "GPT-273",
+"g": "H",
+"expect": "chat",
+"turns": [
+"Tôi vừa nhận tin đậu vòng phỏng vấn cuối, vui quá."
+],
+"form": "goc"
+},
+{
+"id": "GPT-274",
+"g": "H",
+"expect": "health",
+"turns": [
+"Đường huyết của mẹ tôi sáng nay đo được cao hơn bình thường."
+],
+"form": "goc"
+},
+{
+"id": "GPT-275",
+"g": "H",
+"expect": "food",
+"turns": [
+"Có quán nào làm nước ép không thêm đường không?"
+],
+"form": "goc"
+},
+{
+"id": "GPT-276",
+"g": "H",
+"expect": "biz",
+"turns": [
+"Tôi muốn kinh doanh cửa hàng bán đường phèn và các loại gia vị."
+],
+"form": "goc"
+},
+{
+"id": "GPT-277",
+"g": "H",
+"expect": "food",
+"turns": [
+"Tối nay muốn đi ăn món có lá lốt, quanh đây có quán nào không?"
+],
+"form": "goc"
+},
+{
+"id": "GPT-278",
+"g": "H",
+"expect": "food",
+"turns": [
+"Trong vườn có nhiều lá chuối, chỉ tôi cách dùng để gói bánh."
+],
+"form": "goc"
+},
+{
+"id": "GPT-279",
+"g": "H",
+"expect": "tarot",
+"turns": [
+"Em muốn xem Tarot về công việc, rút ba lá cho em nhé."
+],
+"form": "goc"
+},
+{
+"id": "GPT-280",
+"g": "H",
+"expect": "chat",
+"turns": [
+"Tôi vừa tìm thấy một lá thư cũ trong ngăn kéo của ông nội."
+],
+"form": "goc"
+},
+{
+"id": "GPT-281",
+"g": "H",
+"expect": "biz",
+"turns": [
+"Tôi đang có mấy đơn hàng bị khách hủy liên tục, phải xử lý thế nào?"
+],
+"form": "goc"
+},
+{
+"id": "GPT-282",
+"g": "H",
+"expect": "health",
+"turns": [
+"Bác sĩ kê cho tôi đơn thuốc mới, nhưng tôi không hiểu cách dùng."
+],
+"form": "goc"
+},
+{
+"id": "GPT-283",
+"g": "H",
+"expect": "heart",
+"turns": [
+"Dạo này tôi thấy cô đơn dù ngày nào cũng có người bên cạnh."
+],
+"form": "goc"
+},
+{
+"id": "GPT-284",
+"g": "H",
+"expect": "faq",
+"turns": [
+"Lomi ơi, làm sao xem lại những đơn hàng tôi đã mua qua app?"
+],
+"form": "goc"
+},
+{
+"id": "GPT-285",
+"g": "H",
+"expect": "chat",
+"turns": [
+"Tôi đang học tiếng Anh, từ 'bank' vừa có nghĩa là ngân hàng vừa có nghĩa là bờ sông đúng không?"
+],
+"form": "goc"
+},
+{
+"id": "GPT-286",
+"g": "H",
+"expect": "chat",
+"turns": [
+"Em có biết vì sao con mèo nhà anh cứ thích nằm lên bàn phím không?"
+],
+"form": "goc"
+},
+{
+"id": "GPT-287",
+"g": "H",
+"expect": "askback",
+"turns": [
+"Em xem giúp anh cái này với, có được không?"
+],
+"form": "goc"
+},
+{
+"id": "GPT-288",
+"g": "H",
+"expect": "chat",
+"turns": [
+"Lomi có phải là tên thật của em không hay chỉ là tên trong ứng dụng?"
+],
+"form": "goc"
+},
+{
+"id": "GPT-289",
+"g": "H",
+"expect": "faq",
+"turns": [
+"Tôi muốn biết thông tin cá nhân của mình trên Lomi có được người khác nhìn thấy không?"
+],
+"form": "goc"
+},
+{
+"id": "GPT-290",
+"g": "H",
+"expect": "chat",
+"turns": [
+"Nếu Lomi là con người thì em thích sống ở thành phố hay vùng quê?"
+],
+"form": "goc"
+},
+{
+"id": "GPT-291",
+"g": "H",
+"expect": "chat",
+"turns": [
+"Hôm nay tôi muốn học cách chơi đàn guitar, em có thể hướng dẫn hợp âm cơ bản không?"
+],
+"form": "goc"
+},
+{
+"id": "GPT-292",
+"g": "H",
+"expect": "chat",
+"turns": [
+"Tại sao bầu trời ban ngày màu xanh còn lúc hoàng hôn lại đỏ cam?"
+],
+"form": "goc"
+},
+{
+"id": "GPT-293",
+"g": "H",
+"expect": "askback",
+"turns": [
+"Cái đó dùng thế nào vậy em?"
+],
+"form": "goc"
+},
+{
+"id": "GPT-294",
+"g": "H",
+"expect": "chat",
+"turns": [
+"Em có thể dịch câu này sang tiếng Nhật giúp anh không?"
+],
+"form": "goc"
+},
+{
+"id": "GPT-295",
+"g": "H",
+"expect": "chat",
+"turns": [
+"Mai tôi muốn đi câu cá, thời tiết thế nào thì cá dễ cắn câu?"
+],
+"form": "goc"
+},
+{
+"id": "GPT-296",
+"g": "H",
+"expect": "chat",
+"turns": [
+"Lomi có thể tự nhớ tất cả những gì tôi từng nói trong những lần trò chuyện trước không?"
+],
+"form": "goc"
+},
+{
+"id": "GPT-297",
+"g": "H",
+"expect": "chat",
+"turns": [
+"Tôi đang học lập trình Python, bắt đầu từ đâu thì hợp lý?"
+],
+"form": "goc"
+},
+{
+"id": "GPT-298",
+"g": "H",
+"expect": "askback",
+"turns": [
+"Em làm giúp chị cái này được không?"
+],
+"form": "goc"
+},
+{
+"id": "GPT-299",
+"g": "H",
+"expect": "chat",
+"turns": [
+"Tại sao con người lại nằm mơ khi ngủ?"
+],
+"form": "goc"
+},
+{
+"id": "GPT-300",
+"g": "H",
+"expect": "faq",
+"turns": [
+"Lomi ơi, nếu em trả lời sai thì anh có cách nào báo lỗi hoặc góp ý ngay trong app không?"
+],
+"form": "goc",
+"tab": "app"
+}
+]

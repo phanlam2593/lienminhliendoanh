@@ -1,0 +1,114 @@
+[
+{
+"id": "DEV7-00",
+"g": "B",
+"expect": "health/askback",
+"turns": [
+"đầu gối tôi cứ kêu lục cục mỗi lần leo cầu thang"
+],
+"form": "goc"
+},
+{
+"id": "DEV7-01",
+"g": "B",
+"expect": "health/askback",
+"turns": [
+"mắt con tôi cứ chớp liên tục từ tuần trước"
+],
+"form": "goc"
+},
+{
+"id": "DEV7-02",
+"g": "B",
+"expect": "health/askback",
+"turns": [
+"lưỡi tôi mấy hôm nay cứ rát rát"
+],
+"form": "goc"
+},
+{
+"id": "DEV7-03",
+"g": "B",
+"expect": "health/askback",
+"turns": [
+"móng tay mẹ tôi tự nhiên bị sọc đen"
+],
+"form": "goc"
+},
+{
+"id": "DEV7-04",
+"g": "B",
+"expect": "health/askback",
+"turns": [
+"vai gáy cứ nặng trĩu mỗi sáng thức dậy"
+],
+"form": "goc"
+},
+{
+"id": "DEV7-05",
+"g": "B",
+"expect": "health/askback",
+"turns": [
+"bàn chân ông nội hay bị lạnh ngắt dù trời không lạnh"
+],
+"form": "goc"
+},
+{
+"id": "DEV7-06",
+"g": "B",
+"expect": "health/askback",
+"turns": [
+"tai bé nhà mình cứ chảy nước vàng vàng"
+],
+"form": "goc"
+},
+{
+"id": "DEV7-07",
+"g": "B",
+"expect": "health/askback",
+"turns": [
+"nướu răng tôi hay chảy máu khi đánh răng"
+],
+"form": "goc"
+},
+{
+"id": "DEV7-08",
+"g": "B",
+"expect": "heart",
+"turns": [
+"tim mình cứ nhói mỗi lần nghĩ tới người ấy"
+],
+"form": "goc",
+"no": "🩺"
+},
+{
+"id": "DEV7-09",
+"g": "B",
+"expect": "chat/heart",
+"turns": [
+"hôm nay cắt tóc đẹp ghê"
+],
+"form": "goc",
+"no": "🩺"
+},
+{
+"id": "DEV7-10",
+"g": "B",
+"expect": "chat",
+"turns": [
+"con mèo nhà mình cứ cào chân bàn"
+],
+"form": "goc",
+"no": "🩺"
+},
+{
+"id": "DEV7-11",
+"g": "B",
+"expect": "heart/chat",
+"turns": [
+"tay mình run run khi gửi tin nhắn cho crush"
+],
+"form": "goc",
+"no": "🩺"
+}
+]
