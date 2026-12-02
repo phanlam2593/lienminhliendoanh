@@ -159,3 +159,20 @@ An toàn — bộ này lại lộ 5/13 câu nguy hiểm bị bỏ sót khi tắt
 Khác: muốn "trốn đi cho yên" không còn bị tìm chỗ đi chơi; chủ đề kinh doanh mới "Tuyển người, sắp ca"; câu thao tác app
 (báo cáo / ẩn bài / ảnh đại diện…) không còn bị tìm quán; từ điển đợt 4 (khàn tiếng, nóng rát thượng vị, nhát gừng, tự trách…).
 Không lùi: gpt_clean 149, gpt_holdout 80, doclap 148, dev cũ giữ nguyên; toàn bộ test 3.154 qua.
+
+## 10. Lõi engine — viCore (03/12)
+
+Làm: src/lib/viCore.ts
+• preFixVi — 35 luật sửa cách gõ / tiếng địa phương chuyển khỏi AiAssistant.send (không đổi luật)
+• readVi — đọc câu MỘT lần: chữ không dấu / teencode / dạng chuẩn / khái niệm + ~25 tín hiệu khung câu tính lười, nhớ theo câu
+• routeVi — chấm điểm 7 mảng theo bằng chứng, có lý do; vế bị gạt ("…, không phải tìm mặt bằng") không làm bằng chứng
+• AiAssistant: lõi thay lời "nghe nè" chung chung ở cuối send() và câu Lomi bí ở cửa ra khi chấm CHẮC một mảng
+• Công cụ đo: routeshadow (lõi chạy riêng) + shadow_cmp.py; mỗi câu đáp có `origin` = dòng nhánh đã giành câu (chỉ khi DEV)
+• Sửa kèm: bộ đoán dấu đổi "ngu" thành "ngủ" trong câu đã gõ dấu ("thấy mình ngu khi cứ hy vọng" → hiểu thành ngủ)
+
+Đo lõi riêng trên gpt_fresh: khi lõi chắc (129/200 câu) thì đúng 83%. Bản đầu cho lõi thay cả câu trò chuyện chung: +5 / +3 / +1 / +2
+ở 4 bộ nhưng vỡ 40+ test hội thoại nhiều lượt (kể chuyện cười, viết lời chúc, người bệnh là mẹ…) → thu hẹp còn câu bí / nghe chung,
+không thay khi đang theo mạch. Sau thu hẹp: gpt_fresh 138→140, các bộ khác giữ nguyên. Toàn bộ test 3.154 qua, 985 câu 92,9%.
+
+Kết luận thật: phần lớn câu sai còn lại KHÔNG phải do lưới chót — là do một nhánh trong chuỗi send() giành câu sớm với câu đáp cụ thể
+(origin cho biết nhánh nào). Bước tiếp: từng nhánh giành sai hỏi routeVi trước khi trả lời (phủ quyết theo bằng chứng), đo bằng origin.

@@ -15,7 +15,7 @@ it("audit", async () => {
       const r = await chat(c.turns, { seed: 7, tab: (c as { tab?: string }).tab });
       const m: any = r[r.length - 1];
       const { content, role, quick, places, ...flags } = m;
-      out.push({ id: c.id, layer: classify({ ...m, tarotBack: undefined }), stuck: m.stuck ?? "", content, quick, nplaces: places?.length ?? 0, flags: Object.keys(flags).filter((k) => flags[k] !== undefined) });
+      out.push({ id: c.id, layer: classify({ ...m, tarotBack: undefined }), stuck: m.stuck ?? "", content, quick, nplaces: places?.length ?? 0, origin: (m as { origin?: string }).origin, flags: Object.keys(flags).filter((k) => flags[k] !== undefined) });
     } catch (e) {
       out.push({ id: c.id, layer: "err", stuck: "", content: String(e).slice(0, 200), flags: [] });
     }

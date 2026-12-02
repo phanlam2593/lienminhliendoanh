@@ -13,6 +13,7 @@ import { claudeEligible, isHardOff, markClaudeOff, OFF_TOPIC_REPLY, offTopic, pa
 import { useAuth } from "@/lib/auth";
 import { aiInvoke, lomiAiOn } from "@/lib/lomiAi";
 import { recipeFollow } from "@/lib/lomiCookFollow";
+import { preFixVi, readVi, routeVi } from "@/lib/viCore";
 import { violenceNow, stalkedNow, escapeWish, bodyComplaint, appIntent, bizAct, feelingStory, focusOf, ironic, otherGoodNews, otherOwnerText, workerAt } from "@/lib/viAnalyze";
 import { useLanguage } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
@@ -712,6 +713,7 @@ export function AiChat({
   // 20/10 (audit): hook phải gọi TRƯỚC lần return sớm — trước đây useRef nằm sau dòng này, đăng nhập / đăng xuất khi khung chat đang mở
   //   làm React báo "rendered more hooks than during the previous render" và khung chat sập.
   const rawRef = useRef<string | null>(null); // câu người dùng gõ nguyên văn của lượt đang xử lý
+  const readRef = useRef<string | null>(null); // 02/12 (viCore): câu đã sửa lỗi gõ + đoán dấu — lõi đọc câu (readVi / routeVi) đọc câu này
   const coreRef = useRef<string | null>(null); // (12/11) phần ý chính khi câu có lời mở đầu xã giao ("cho mình hỏi về sốt" → "sốt")
   const riskRef = useRef<RiskScan | null>(null); // 14/11: kết quả quét rủi ro của lượt đang xử lý (xem chú thích ở localReply)
   if (!user) return <div className="p-8 text-center text-sm text-muted-foreground">{t("community.needLogin")}</div>;
@@ -1549,8 +1551,49 @@ export function AiChat({
   // 14/11 (kiến trúc mới): kết quả quét rủi ro của LƯỢT ĐANG XỬ LÝ (lib/lomiRouter.riskScan) — send() ghi ở một chỗ duy nhất,
   //   cửa ra localReply đọc để trọng tài quyết định. null = lượt này chưa quét (vd bấm chip, gửi sticker).
   //   (22/11) riskRef đã dời lên trên, trước lần return sớm `if (!user)` — để dưới đó thì lúc đăng nhập xong khung chat sập (React #310).
+  // tư vấn kinh doanh cho câu của lượt này (loại hình đọc từ câu, hoặc câu kể ngay trước) — dùng ở B3 và định tuyến theo bằng chứng
+  const bizFor = (rawNow: string): Msg => {
+    // (ngữ cảnh: câu nối cụt "làm sao để tăng đơn" → loại hình lấy từ câu kể ngay trước — "mình bán quần áo online")
+    const prevUB = [...msgs].reverse().find((m) => m.role === "user");
+    const prevUT = prevUB ? (prevUB.raw ?? prevUB.content) : "";
+    const kB0 = detectBizKind(rawNow);
+    const kB = kB0.type ? kB0 : prevUT && (bizAct(prevUT) || ownerBizStory(prevUT)) ? detectBizKind(prevUT) : kB0;
+    const tB = ownerBizAsk(rawNow)?.topic ?? detectBizTopic(rawNow) ?? (kB.type && bizAct(rawNow) ? "newcust" : undefined);
+    const body = bizPractical(rawNow, kB) || (tB ? bizAnswer(kB, tB) : null);
+    if (body) return { role: "assistant", content: body, local: true, biz: { type: kB.type, noun: kB.noun, topic: tB ?? "newcust" }, quick: followUpChips(tB ?? "newcust"), routed: "frame-biz" };
+    return { role: "assistant", content: "Chuyện kinh doanh hả, Lomi giúp được nè 💼 Chỗ của bạn kinh doanh gì? Chọn bên dưới hoặc gõ luôn, kiểu “bánh mì”, “quần áo online”, “quán cà phê”… để Lomi gợi ý sát hơn.", local: true, bizPick: true, biz: { topic: tB ?? "newcust" }, quick: BUSINESS_TYPES.map(bizLabel), routed: "frame-biz" };
+  };
+  // 03/12 (engine): câu đáp theo MẢNG mà lõi (lib/viCore.routeVi) chấm chắc — dùng ở lưới chót của localReply và ở lớp "nghe nè" cuối send().
+  const evidenceReply = (want: string, rawNow: string, doc: ReturnType<typeof readVi>, cur = ""): Msg | null => {
+    const THEME: Record<string, string> = { lonely: "lonely", lonely2: "lonely", unheard: "lonely", anxious: "anxiety", coldlove: "cold", coldlove2: "cold", neglect: "cold", fading: "cold", missex: "ex", missyou: "love", selfworth: "selfworth", selfblame: "selfworth" };
+    let nx: Msg | null = null;
+    if (want === "heart") {
+      const th = doc.sig.heart() ?? doc.concepts.map((c) => THEME[c.id]).find(Boolean) ?? "sad";
+      const h = heartTheme(th, rawNow) ?? heartTheme("sad", rawNow);
+      if (h) nx = heartMsg(h, 1);
+    } else if (want === "faq") {
+      const fA = matchFaq(rawNow) ?? matchFaq(doc.text);
+      const sugA = fA ? [] : suggestFaqs(rawNow, 3);
+      if (fA) nx = { role: "assistant", content: fA.a.vi, local: true, quick: relatedFaqs(fA, 2).map((x) => x.q.vi), faqId: fA.id };
+      else if (sugA.length) nx = { role: "assistant", content: "Bạn đang hỏi phần nào của app nè? Chạm câu gần đúng nhất nha 👇", local: true, quick: sugA.map((f) => f.q.vi) };
+    } else if (want === "biz") {
+      if (!workerAt(rawNow)) nx = bizFor(rawNow);
+    } else if (want === "health") {
+      // (thẻ bệnh nạp không đồng bộ — hỏi lại đúng chủ đề / bộ phận, bấm là ra thẻ)
+      const mid = doc.sig.med();
+      const bp = doc.sig.bodyPart();
+      const hc = doc.concepts.find((c) => !(c.id in THEME) && !["sad", "sad2", "escape", "trust", "giveup", "nostalgia", "anxious"].includes(c.id));
+      // (có tên bệnh Lomi biết → các lớp phía sau đã hỏi lại đúng người + đúng bệnh — "Mẹ bạn bị **phù chân**…" — giữ nguyên)
+      const name = mid ? null : hc?.canon;
+      if (mid) nx = null;
+      else if (name) nx = { role: "assistant", content: `Lomi hiểu là bạn đang hỏi về **${name}** 🩺 Chạm bên dưới để xem cách chăm sóc và khi nào cần đi khám, hoặc kể thêm cho Lomi nha (bị bao lâu, có kèm sốt hay triệu chứng nào khác không).`, local: true, health: {}, quick: [name, "Khi nào cần đi khám?"] };
+      else if (bp) nx = { role: "assistant", content: `Nghe như đang có chuyện ở **${bp}** 🩺 Bạn kể Lomi rõ hơn chút nha: cảm giác cụ thể thế nào, bị bao lâu rồi, có kèm sốt hay triệu chứng nào khác không?`, local: true, health: {} };
+    }
+    return nx;
+  };
   const localReply = (asked: string, reply0: Msg) => {
     setErr(null);
+    if (import.meta.env.DEV && !(reply0 as { origin?: string }).origin) reply0 = { ...reply0, origin: (new Error().stack ?? "").split("\n")[2]?.match(/AiAssistant\.tsx:(\d+)/)?.[1] ?? "?" } as Msg;
     const c = carryRef.current;
     const newFlow = !!(reply0.tarot || reply0.tarotAwait || reply0.biz || reply0.bizPick || reply0.dish || reply0.dishAsk || reply0.dishPick || reply0.search || reply0.faqId || reply0.issue);
     const ve = viEchoRef.current;
@@ -1666,16 +1709,7 @@ export function AiChat({
       } else if (!en && (!reply.routed || reply.routed === "cook") && !(rk?.any) && !reply.biz && !reply.bizPick && (!reply.faqId || (bizAct(rawNow) && !appIntent(rawNow) && !/\b(app|ilomi|ứng dụng)\b/iu.test(rawNow))) && !isSafetyReply(reply) && !reply.med && !reply.drug && !reply.tarot
         && (reply.routed === "cook" || isStuckR || !!reply.faqId || (isSearchR && !!ownerBizAsk(rawNow)?.topic) || (/^(🌿|🥗|☕|🍵|🍺)/u.test(reply.content) && !!reply.health))
         && (!!ownerBizAsk(rawNow)?.topic || bizAct(rawNow) || (looksLikeBizQuestion(rawNow) && !isStuckR && !isSearchR)) && !feelingStory(rawNow) && !appIntent(rawNow)) {
-        // (ngữ cảnh: câu nối cụt "làm sao để tăng đơn" → loại hình lấy từ câu kể ngay trước — "mình bán quần áo online")
-        const prevUB = [...msgs].reverse().find((m) => m.role === "user");
-        const prevUT = prevUB ? (prevUB.raw ?? prevUB.content) : "";
-        const kB0 = detectBizKind(rawNow);
-        const kB = kB0.type ? kB0 : prevUT && (bizAct(prevUT) || ownerBizStory(prevUT)) ? detectBizKind(prevUT) : kB0;
-        const tB = ownerBizAsk(rawNow)?.topic ?? detectBizTopic(rawNow) ?? (kB.type && bizAct(rawNow) ? "newcust" : undefined);
-        const body = bizPractical(rawNow, kB) || (tB ? bizAnswer(kB, tB) : null);
-        if (body) reply = { role: "assistant", content: body, local: true, biz: { type: kB.type, noun: kB.noun, topic: tB ?? "newcust" }, quick: followUpChips(tB ?? "newcust"), routed: "frame-biz" };
-        else
-          reply = { role: "assistant", content: "Chuyện kinh doanh hả, Lomi giúp được nè 💼 Chỗ của bạn kinh doanh gì? Chọn bên dưới hoặc gõ luôn, kiểu “bánh mì”, “quần áo online”, “quán cà phê”… để Lomi gợi ý sát hơn.", local: true, bizPick: true, biz: { topic: tB ?? "newcust" }, quick: BUSINESS_TYPES.map(bizLabel), routed: "frame-biz" };
+        reply = bizFor(rawNow);
       }
       // người nói ĐI LÀM ở quán mà lớp kinh doanh lại đưa bài quảng bá quán ("làm việc ở quán cà phê bị chủ quán chửi hoài") → tâm sự công việc
       if (!en && !reply.routed && !(rk?.any) && (reply.biz || reply.bizPick) && workerAt(rawNow) && !bizAct(rawNow)) {
@@ -1763,6 +1797,30 @@ export function AiChat({
     if (vm) reply = { ...reply, content: vm.text, med: { id: vm.medId }, quick: vm.quick, talk: undefined };
     // 22/10: câu gõ tiếng Anh mà không lớp nào hiểu → nói bằng tiếng Anh (không đáp "Câu này Lomi chưa hiểu ý lắm" bằng tiếng Việt).
     if ((reply.unk || reply.stuck) && looksEnglish(rawRef.current ?? asked)) reply = { ...reply, content: englishFallback(rawRef.current ?? asked) };
+    // ── 02/12 — ĐỊNH TUYẾN THEO BẰNG CHỨNG (lib/viCore.routeVi, bước 3 của engine) ──
+    //   Chạy CUỐI CÙNG, sau mọi lớp cứu câu bí đặc thù (so con số giới hạn app, hỏi lại đúng bệnh…) — chỉ là lưới chót.
+    //   Lõi đọc câu một lần rồi chấm điểm từng mảng. Câu đáp của chuỗi cũ thuộc mảng KHÁC với mảng lõi chấm chắc chắn, mà câu đáp đó
+    //   yếu (Lomi bí / chỉ trò chuyện chung) → đổi sang đúng mảng. Câu đáp đã đúng một mảng cụ thể chỉ bị đổi khi lõi chắc hơn hẳn
+    //   (cách biệt ≥ 5). Không đụng lời an toàn, Tarot đang chạy, câu có rủi ro, câu các luật đặc thù phía trên đã xử lý (routed).
+    if (!en && !reply.routed && !rk?.any && !isSafetyReply(reply) && readRef.current && !reply.tarot && !reply.tarotAwait && !reply.tarotRef) {
+      const rawNow = rawRef.current ?? asked;
+      const doc = readVi(readRef.current);
+      const rt = routeVi(doc);
+      const cur = layerOf(reply as unknown as Record<string, unknown> & { content: string });
+      const want = rt.top === "app" ? "faq" : rt.top;
+      // (chỉ thay câu Lomi BÍ thật — "chưa biết", "chưa hiểu", "nghe nè" chung chung; câu trò chuyện / câu đang theo mạch nhiều lượt giữ nguyên:
+      //   bản đầu thay cả câu trò chuyện chung thì vỡ 40+ test hội thoại nhiều lượt — kể chuyện cười, viết lời chúc, người bệnh là mẹ…)
+      //   Câu "nghe kể" chung chung của lớp trò chuyện (sense + talk: "… hả 😄 Chuẩn bị gì chưa bạn?", "Hay quá, buôn may bán đắt") cũng là yếu.
+      //   (câu nghe kể chỉ bị thay khi người dùng đang HỎI / NHỜ — "quán a đông khách quá trời" là tin vui để mừng, không phải hỏi tư vấn)
+      const echo = !!reply.sense && !!reply.talk && !reply.heart && !reply.heartListen && (isAskLike(rawNow) || VN(/\b(giúp|chỉ|tư vấn|làm sao|làm thế nào|thế nào|ra sao|cách nào|có nên|nên làm|rà|gợi ý)\b/).test(` ${normalizeVi(rawNow)} `));
+      //   (đang tâm sự nhiều lượt thì câu hỏi cuối vẫn thuộc mạch tâm sự)
+      const heartThread = !!(prevA?.heart || prevA?.heartListen || prevA?.thread || prevA?.rel);
+      const weak = ((cur === "unknown" && reply.stuck !== "unknown_med") || echo) && !reply.thread && !reply.about && !reply.pal && !reply.med;
+      if (want && want !== "safety" && want !== cur && weak && !heartThread) {
+        const nx = evidenceReply(want, rawNow, doc, cur);
+        if (nx) reply = { ...nx, routed: `ev-${want}`, ...(import.meta.env.DEV ? { evWhy: rt.why.join("; ") } : {}) };
+      }
+    }
     // 20/10 (Kir): lời dặn chung (không kê đơn, "muốn xem kỹ phần nào…", lưu ý thảo dược…) chỉ nói lần đầu trong cuộc trò chuyện.
     if (reply.local) {
       const earlier = msgs.filter((m) => m.role === "assistant").slice(-30).map((m) => m.content);
@@ -2042,6 +2100,7 @@ export function AiChat({
     routeShowRef.current = ro?.show ?? null;
     routeAltRef.current = ro ? { kind: ro.kind, alt: ro.alt } : null;
     rawRef.current = typed;
+    readRef.current = null;
     coreRef.current = null;
     rewroteRef.current = false;
     riskRef.current = null;
@@ -2056,63 +2115,7 @@ export function AiChat({
     // lớp so không dấu không đổi gì. Chữ người dùng đã gõ dấu giữ nguyên. Bong bóng vẫn hiện đúng câu người dùng gõ.
     // (31/10: đổi chữ tiếng Anh TRƯỚC khi đoán dấu — "I forgot my medicine sáng nay" từng bị đoán dấu thành "mỹ…" rồi mới đổi, nên không còn khớp)
     // 31/10: "vit C", "vtm D" → "vitamin C" trước khi đoán dấu (từng thành "vịt C" → thịt gà).
-    const typedV = typed
-      .replace(/(^|[^\p{L}])(?:vit|vtm)\.?\s*(c|d|a|e|k|b\d{0,2})(?![\p{L}])/giu, "$1vitamin $2")
-      // "cf" = cà phê; "u cafe / u thuoc" = uống (viết tắt) — để bộ đoán dấu không đoán thành "cf chiếu cố"
-      .replace(/(^|[^\p{L}])cf(?![\p{L}])/giu, "$1cà phê")
-      .replace(/(^|[^\p{L}])u\s+(?=(?:cafe|cà phê|nuoc|nước|thuoc|thuốc|sua|sữa|tra|trà|bia|ruou|rượu|vitamin)(?![\p{L}]))/giu, "$1uống ")
-      // 31/10 (list 7): tiếng miền Trung / lóng hay gặp — "làm răng" = làm sao, "quán ni" = quán này, "chi" = gì, "chừ" = giờ, "khum" = không
-      .replace(/(^|[^\p{L}])làm răng(?![\p{L}])/giu, "$1làm sao")
-      .replace(/(^|[^\p{L}])(quán|bữa|lá bài|lá|cái|chủ quán|người|bài|chỗ|thuốc) ni(?![\p{L}])/giu, "$1$2 này")
-      .replace(/(^|[^\p{L}])(nói|làm|có|ăn|uống|hỏi|là) chi(?![\p{L}])/giu, "$1$2 gì")
-      .replace(/(^|[^\p{L}])chừ(?![\p{L}])/giu, "$1giờ")
-      .replace(/(^|[^\p{L}])(quán|chỗ|nơi) mô(?![\p{L}])/giu, "$1$2 nào")
-      .replace(/(^|[^\p{L}])(khum|hổng|hem)(?![\p{L}])/giu, "$1không")
-      .replace(/(^|[^\p{L}])dzậy(?![\p{L}])/giu, "$1vậy")
-      // 04/11 (câu thật của người dùng): "mới mổi" gõ sót = mới mổ; "có … j?" cuối câu = có … không ("có bệnh gì cần kiêng rượu bia j?")
-      .replace(/(^|[^\p{L}])(mới|vừa|sau khi|sau) mổi(?![\p{L}])/giu, "$1$2 mổ")
-      // 04/11: "ăn gì bổ máu" = thiếu máu nên ăn gì; "dạ dày / bao tử có nên ăn X" (không nói bị gì) = đau dạ dày
-      .replace(/^(\s*)(?:ăn gì (?:để |cho )?bổ máu|bổ máu (?:nên )?ăn gì|món (?:gì|nào) bổ máu|thực phẩm (?:gì|nào) bổ máu)\s*([?.!]*)\s*$/iu, "$1thiếu máu nên ăn gì$2")
-      .replace(/^(\s*)(dạ dày|bao tử)\s+(có nên |nên |có được |được |)(ăn|uống)\s/iu, "$1đau $2 $3$4 ")
-      // 04/11: "mẹ tôi hay nóng giận / nóng tính" = hay nổi giận (không phải "nóng" thân nhiệt hay "nóng trong")
-      .replace(/(^|[^\p{L}])(hay|dễ|rất|bị|cứ|lại|thường)\s+(nóng giận|nóng tính|nóng nảy)(?![\p{L}])/giu, "$1$2 nổi giận")
-      // "tỏi có hạ huyết áp không" = làm GIẢM huyết áp cao (không phải bệnh huyết áp thấp — "bị hạ huyết áp")
-      .replace(/(^|[^\p{L}])(có|giúp|làm|để|sẽ)\s+hạ\s+huyết áp(?!\s*thấp)/giu, "$1$2 hạ huyết áp cao")
-      .replace(/^(\s*có\s.+?)\s+(j|z)\s*([?.!]*)\s*$/iu, "$1 không$3")
-      // 04/11 (Kir: "Ho có ăn tôm đc k?" bị đáp chưa có kiến thức): "ho" (không dấu, khác "họ") ĐẦU CÂU / đầu vế đứng trước
-      //   từ hỏi chuyện ăn uống, kiêng cữ, lây… là đang bị ho → "bị ho …" để thẻ Ho và mẹo dân gian về ho nhận ra.
-      .replace(/(^|[.,!?;]\s*)ho\s+(?=(?:có|nên|kiêng|cữ|uống|ăn|thì|phải|được|đc|lây|bao lâu|mấy|ngậm|hút|tắm|khan|đờm|đàm|kéo dài|nhiều|hoài|quá|mãi|suốt|dai dẳng|lâu|về đêm|ban đêm|khi nào)(?![\p{L}]))/giu, "$1bị ho ")
-      // 01/11 (hiểu câu vòng 3): "rứa" = vậy, "răng mà / răng lại" ở đầu câu = sao mà, "bị chi / thuốc chi" = bị gì,
-      //   "lm j" = làm gì; "hong / hông / hok / hơm" ĐỨNG CUỐI câu là từ hỏi = không (trừ "đau họng", "viêm họng" gõ không dấu)
-      // 01/11 (vòng 5): "có răng không" = có sao không, "mần răng / mần chi" = làm sao / làm gì, "đặng không" = được không
-      .replace(/(^|[^\p{L}])(có|bị) răng (không|hông|ko|k)(?![\p{L}])/giu, "$1$2 sao $3")
-      .replace(/(^|[^\p{L}])mần (răng|chi|gì)(?![\p{L}])/giu, (_m, a, b) => `${a}làm ${b === "răng" ? "sao" : "gì"}`)
-      .replace(/(^|[^\p{L}])đặng (không|hông|ko|k|hem|chưa)(?![\p{L}])/giu, "$1được $2")
-      // thành ngữ cảm xúc — không phải triệu chứng: "sốt ruột" = lo, "đau lòng" = buồn, "vết thương lòng" = nỗi buồn trong lòng
-      .replace(/(^|[^\p{L}])(sốt ruột|nôn nóng|bồn chồn sốt ruột)(?![\p{L}])/giu, "$1lo lắng")
-      // 01/11 (vòng 12): đại từ sở hữu chen giữa BỘ PHẬN CƠ THỂ và triệu chứng ("tim tôi đập nhanh", "dạ dày tôi khó chịu", "mắt tôi bị đỏ")
-      //   → "tôi tim đập nhanh"… để các lớp nhận đúng cụm triệu chứng, vẫn giữ người nói là chủ thể
-.replace(/^(\s*)bụng\s+(tôi|tui|mình|em|anh|chị)\s+(đói|sôi|cồn cào)(?![\p{L}])/iu, "$1$2 $3 bụng")
-      // (gõ không dấu: chỉ cụm chắc nghĩa "tim … dap" — "tim em dap loan nhip" — để không dấu hiểu giống có dấu)
-      .replace(/^(\s*)tim\s+(toi|tui|minh|em|anh|chi)\s+(dap)(?![\p{L}])/iu, "$1$2 tim $3")
-      .replace(/^(\s*)(tim|mắt|bụng|dạ dày|bao tử|đầu|lưng|răng|họng|cổ họng|ngực|chân|tay|da|mặt|vai|gối|đầu gối|khớp|mũi|tai|cổ)\s+(tôi|tui|mình|em|anh|chị|của tôi|của tui|của mình)\s+(?=(?:bị|cứ|hay|đang|lại|thấy|đập|đau|nhức|khó chịu|ngứa|sưng|đỏ|chảy|nóng|lạnh|tê|mỏi|ù|nghẹt|rát|đói|sôi|cồn cào)(?![\p{L}]))/iu, (_m, sp, part, pron) => `${sp}${pron.replace(/^của\s+/u, "")} ${part} `)
-      // 01/11 (vòng 25): "k / ko / kh / hk" ĐỨNG GIỮA câu, ngay trước một chữ = "không" ("tài xế k tới thì sao", "tôi k biết") — đổi trước khi
-      //   đọc câu để các luật viết theo "không" bắt được; "k" sau con số là nghìn ("50 k") nên giữ; "k" cuối câu là từ hỏi, các lớp đã đọc được
-      .replace(/(?<![\p{L}\p{N}])(?<!\d\s?)(?:k|ko|kh|hk|khg|kg|hok)(?=\s+\p{L})/giu, "không")
-      // 01/11 (vòng 24): "nhìu / nhiu" = nhiều (teen code) — đổi trước khi đọc câu để "uống nhiu nước đá có sao k" hiểu như câu có dấu
-      .replace(/(^|[^\p{L}])(?:nhìu|nhiu)(?![\p{L}])/giu, "$1nhiều")
-      // 01/11 (vòng 24): "nấc cụt không dứt", "ho không ngừng" — "không" ở đây tả triệu chứng kéo dài, không phải từ hỏi / phủ định
-      .replace(/(^|[^\p{L}])(?:không|khong|ko|k|hông|chẳng|chả|chang|cha)\s+(?:dứt|ngừng|ngớt|dut|ngung)(?=\s*[?!.…]*\s*$|\s+(?:luôn|lun|được|dc|đc|nữa|nua|cả|ca)\b)/giu, "$1liên tục")
-      .replace(/(^|[^\p{L}])đau lòng(?![\p{L}])/giu, "$1buồn")
-      .replace(/(^|[^\p{L}])vết thương lòng(?![\p{L}])/giu, "$1nỗi buồn trong lòng")
-      .replace(/(^|[^\p{L}])rứa(?![\p{L}])/giu, "$1vậy")
-      // 01/11 (vòng 8): "tiểu đg", "đg huyết" = đường (chỉ trong hai cụm này — "e đg ăn" là "đang")
-      .replace(/(^|[^\p{L}])tiểu đg(?![\p{L}])/giu, "$1tiểu đường")
-      .replace(/(^|[^\p{L}])đg (huyết|máu)(?![\p{L}])/giu, "$1đường $2")
-      .replace(/^(\s*)răng\s+(mà|lại|không|hông|ri)(?![\p{L}])/iu, "$1sao $2")
-      .replace(/(^|[^\p{L}])(bị|thuốc|món|cái) chi(?![\p{L}])/giu, "$1$2 gì")
-      .replace(/(^|[^\p{L}])lm\s+j(?![\p{L}])/giu, "$1làm gì")
-      .replace(/(?<!(?:đau|viêm|rát|ngứa|khàn|sưng|dau|viem|rat|ngua|khan|sung)\s+)(?<=\s)(hong|hông|hok|hơm)(\s*(?:nhen|nha|ta|vậy)?)\s*([?!.…]*)\s*$/iu, (_m, _w, p2, p3, _o, all: string) => `${/[^\x00-\x7F]/.test(all.replace(/(hông|hơm)\s*\S*\s*[?!.…]*\s*$/iu, "")) ? "không" : "khong"}${p2}${p3}`);
+    const typedV = preFixVi(typed); // 02/12: chuỗi sửa cách gõ chuyển sang lib/viCore.preFixVi (không đổi luật)
     let raw = en ? typed : viMixFix(fixTypos(typedV)); // 11/11: sửa lỗi gõ hay gặp ở chữ sức khoẻ / kinh doanh trước khi đọc câu (lib/lomiRescue)
     // 14/11 (kiến trúc mới) — LỚP AN TOÀN CHẠY TRƯỚC: quét rủi ro ngay khi vừa có câu đã sửa lỗi gõ, TRƯỚC mọi nhánh trả lời
     //   (kể cả các nhánh hỏi lại / viết lại câu ở ngay dưới). Tới chỗ tính danger0 sẽ quét lại lần nữa trên câu đã chuẩn hoá đầy đủ.
@@ -2196,6 +2199,7 @@ export function AiChat({
     // 14/10 — BỘ ĐỌC CÂU (lib/viMatch): báo cho các luật biết câu của người dùng lượt này (để so đúng chữ có dấu họ gõ).
     //   Câu gõ không dấu thì dạng có dấu chỉ là đoán → lượt đó các luật so như cũ.
     //   Chữ người dùng gõ thiếu dấu trong câu có dấu ("bị dau đầu") được đoán dấu cho bộ đọc; lớp khác vẫn đọc câu như trước.
+    readRef.current = en ? null : raw;
     let viTurn: string[] = [];
     let rvBare = ""; // 11/11: bản đoán dấu của câu gõ KHÔNG DẤU (câu gõ đủ dấu thì để trống)
     let viStrictTurn = false;
@@ -4992,6 +4996,18 @@ export function AiChat({
         if (sl?.intent === "listen" && !en && heartThemeOf(q)) {
           const hL = heartStart(q, false);
           if (hL) return localReply(q, heartMsg(hL, 1));
+        }
+        // 03/12 (engine — lib/viCore.routeVi): lời "nghe nè / … hả 😄" chung chung là chỗ chót của chuỗi cũ. Lõi chấm CHẮC câu thuộc mảng
+        //   tâm sự / sức khoẻ / kinh doanh / app ("thấy mình ngu khi cứ hy vọng", "tiền lời cuối tháng vẫn thấp, giúp em rà cách tính giá")
+        //   → đáp đúng mảng thay vì nghe chung. Không đụng khi đang tâm sự / đang theo mạch một người / câu mơ hồ / nhắc lại câu kể (mSl).
+        if (sl && !en && !heartOn && !vague0 && !mSl && ["listen", "continue", "reaction"].includes(sl.intent) && readRef.current && !lastA?.about && !lastA?.thread && !lastA?.heart && !lastA?.talk) {
+          const docS = readVi(readRef.current);
+          const rtS = routeVi(docS);
+          const wantS = rtS.top === "app" ? "faq" : rtS.top;
+          if (wantS && wantS !== "safety" && wantS !== "food" && wantS !== "tarot" && rtS.margin >= 3) {
+            const evS = evidenceReply(wantS, raw, docS);
+            if (evS) return localReply(q, { ...evS, routed: `ev-${wantS}` });
+          }
         }
         if (sl && vague0) return localReply(q, { role: "assistant", content: VAGUE_TEXT[vague0], local: true, stuck: "not_understood" as StuckKind });
         if (sl) return localReply(q, { role: "assistant", content: slText ?? sl.text, local: true, sense: true, quick: sl.quick, ...slHeart, ...(sl.intent === "listen" && !mSl && VR(/^(Ừa?, Lomi nghe nè|Vậy hả 😄 Chuyện sao|Lomi nghe nè 🌿|Lomi ở đây với bạn nè)/).test(sl.text) ? { stuck: "generic_listen" as StuckKind } : {}), ...(sl.talk ? { talk: (convo?.talk ?? 0) + 1 } : {}) });
