@@ -52,6 +52,12 @@ export const CONCEPTS: Concept[] = [
   { id: "numb", canon: "tê bì tay chân", phrases: ["tê rần", "tê như kiến bò", "tê bì", "kiến bò ở tay", "kiến bò ở chân", "tay chân tê"], not: VN(/\b(lòng|trong lòng|bồn chồn)\b/) },
   { id: "lonely2", canon: "thấy lẻ loi", phrases: ["hiu hắt", "bị bỏ lại phía sau", "chẳng có chỗ đứng", "không có chỗ đứng", "như người thừa", "lạc loài"] },
   { id: "sad2", canon: "buồn", phrases: ["lòng thắt lại", "thắt lòng", "thẫn thờ", "như người mất hồn", "chẳng còn háo hức", "không còn hứng thú", "mất hết động lực"] },
+  // ── đợt 3 (02/12, bộ dev_b8 Claude tự viết) ──
+  { id: "headache2", canon: "đau đầu", phrases: ["đầu như búa bổ", "đau như búa bổ", "nhức như búa bổ", "đầu muốn nổ tung", "đầu như muốn nổ", "đầu như sắp nổ", "đầu như có ai gõ", "đầu như bị bóp"] },
+  { id: "eyestrain", canon: "mỏi mắt", phrases: ["mắt mỏi", "mắt cay xè", "mắt … cay xè", "mỏi mắt", "nhìn màn hình … đau mắt", "nhìn máy tính … đau mắt", "đau mắt sau khi nhìn"] },
+  { id: "fatigue2", canon: "mệt mỏi", phrases: ["không nhấc nổi người", "không nhấc nổi tay chân", "mệt rã người", "mệt muốn rã", "rã cả người", "mệt bã người"] },
+  { id: "neglect", canon: "người ấy lạnh nhạt", phrases: ["chẳng hỏi han", "không hỏi han", "không thèm hỏi", "chẳng thèm hỏi", "không hỏi … một câu", "không hỏi … câu nào", "chẳng hỏi … câu nào", "còn quan tâm … hơn", "bắt người ta đoán", "để người ta đoán", "để người khác … đoán", "hết thương em", "hết thương anh", "hết thương tôi", "hết thương mình", "không còn thương", "chẳng còn thương"], not: VN(/\b(khách|khách hàng|sếp|giáo viên|cô giáo|thầy)\b/) },
+  { id: "unheard", canon: "thấy lẻ loi", phrases: ["không ai thương", "chẳng ai thương", "chả ai thương", "được ai thương", "có ai hiểu đâu", "chẳng ai hiểu", "không ai hiểu mình", "không ai hiểu em", "không ai hiểu tôi", "nói ra cũng vậy thôi", "nói ra cũng chẳng", "đâu có muốn hiểu", "ổn tới mức", "ổn đến mức", "im lặng … người ta … buồn", "im lặng … người ta … đau"] },
   { id: "fading", canon: "tình cảm nhạt dần", phrases: ["tình cảm nguội lạnh", "nguội lạnh như", "không còn mặn nồng"] },
 ];
 

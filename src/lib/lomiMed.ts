@@ -191,7 +191,7 @@ const COMPOUND: Record<string, { before: Set<string>; after: Set<string> }> = {
     after: set("nắng ơn xúc giác thấy nhận động tình thông hứng kích phục mến thương tưởng quan tính ứng biến nghĩ tạ hóa hoá thụ tác thán khái tử hoài phiền thấu ứng"),
   },
   lao: { before: set("cần gian công nhọc"), after: set("động công lực đao tù vào tới xuống ra lên xao đầu tâm khổ") },
-  lậu: { before: set("hàng buôn trốn nhập rượu xăng thuốc đồ phim nhạc sách"), after: set("thuế vé") },
+  lậu: { before: set("hàng buôn trốn nhập rượu xăng thuốc đồ phim nhạc sách no nó"), after: set("thuế vé đói") }, // "no lâu / nó lâu" gõ không dấu từng bị đoán thành "nó lậu"
   ghẻ: { before: set("mẹ dì con cha bố bà"), after: set("lạnh") },
   bỏng: { before: set("nóng"), after: set("ngô gạo mắt") },
   trĩ: { before: set("ấu"), after: set("") },

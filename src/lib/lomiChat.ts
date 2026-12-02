@@ -476,7 +476,8 @@ const RULES: Rule[] = [
   },
   // 21/10 (QA Q30): "AI là gì, nói đơn giản thôi" → giải thích ngắn, dễ hiểu.
   {
-    re: VN(/\b((giải thích|cho (anh|a|em|e|mình|tôi|tui|chị|c) hiểu|nói)( \S+){0,4} (ai|trí tuệ nhân tạo)( là gì)?|^(ai|trí tuệ nhân tạo|a i) là (gì|cái gì)|trí tuệ nhân tạo là (gì|cái gì))\b/),
+    // 02/12: "nói ra thì cũng có ai hiểu đâu" / "không muốn nói chuyện với ai" — "ai" (đại từ) ≠ AI: chữ "ai" sau giải thích / nói phải kèm "là gì" hoặc đứng cuối câu.
+    re: VN(/\b((giải thích|cho (anh|a|em|e|mình|tôi|tui|chị|c) hiểu|nói)( \S+){0,4} ((về )?ai là (gì|cái gì)|(về )?trí tuệ nhân tạo( là gì)?)|(giải thích|cho (anh|a|em|e|mình|tôi|tui|chị|c) hiểu)( \S+){0,3} (về )?ai$|^(ai|trí tuệ nhân tạo|a i) là (gì|cái gì)|trí tuệ nhân tạo là (gì|cái gì))\b/),
     max: 20,
     reply: () => ({
       text:

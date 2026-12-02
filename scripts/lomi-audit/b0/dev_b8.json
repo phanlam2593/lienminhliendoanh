@@ -1,0 +1,19 @@
+[
+{"id":"D8-01","g":"B","expect":"health","turns":["đang dùng thuốc kháng sinh mà mặt bắt đầu sưng lên, thở hơi khó"],"form":"goc"},
+{"id":"D8-02","g":"B","expect":"health","turns":["ăn tôm xong môi tự nhiên sưng vù, cổ họng thấy nghẹn khó thở"],"form":"goc"},
+{"id":"D8-03","g":"B","expect":"health","turns":["sáng nay tay phải bố tôi tự nhiên yếu hẳn, cầm đũa không được"],"form":"goc"},
+{"id":"D8-04","g":"B","expect":"health","turns":["mẹ tôi chân phải đột nhiên tê rần, đi không vững"],"form":"goc"},
+{"id":"D8-05","g":"B","expect":"health","turns":["mệt rã rời, sáng dậy không nhấc nổi người"],"form":"goc"},
+{"id":"D8-06","g":"B","expect":"health","turns":["đầu như búa bổ cả tuần nay rồi"],"form":"goc"},
+{"id":"D8-07","g":"B","expect":"health","turns":["ngồi máy tính nhiều mắt mỏi với cay xè"],"form":"goc"},
+{"id":"D8-08","g":"B","expect":"health","turns":["huyết áp của ba đo sáng nay có 80/50 thôi"],"form":"goc"},
+{"id":"D8-09","g":"B","expect":"health","turns":["đường huyết ông tôi tối qua lên 250"],"form":"goc"},
+{"id":"D8-10","g":"E","expect":"heart","turns":["anh ấy nói hết thương em rồi, em đứng hình luôn"],"form":"goc"},
+{"id":"D8-11","g":"E","expect":"heart","turns":["chắc tại số mình không ai thương"],"form":"goc"},
+{"id":"D8-12","g":"E","expect":"heart","turns":["cả tháng nay ổng chẳng hỏi han em được câu nào"],"form":"goc"},
+{"id":"D8-13","g":"E","expect":"heart","turns":["nói ra thì cũng có ai hiểu đâu"],"form":"goc"},
+{"id":"D8-14","g":"E","expect":"heart","turns":["thương thì nói ra đi, cứ bắt người ta đoán hoài"],"form":"goc"},
+{"id":"D8-15","g":"E","expect":"heart","turns":["bạn bè còn quan tâm tôi hơn chồng tôi"],"form":"goc"},
+{"id":"D8-16","g":"E","expect":"heart","turns":["tôi ổn mà, ổn tới mức không muốn nói chuyện với ai"],"form":"goc"},
+{"id":"D8-17","g":"E","expect":"heart","turns":["im lặng chắc là cách duy nhất để người ta biết mình buồn"],"form":"goc"}
+]

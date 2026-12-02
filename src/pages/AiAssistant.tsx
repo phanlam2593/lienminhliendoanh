@@ -1619,6 +1619,11 @@ export function AiChat({
       // AN TOÀN (02/12): bạo lực ĐANG xảy ra trước mắt người kể ("hàng xóm đánh vợ, chị ấy đang kêu cứu") mà Lomi chưa đưa lời an toàn → 113.
       if (!en && !isSafetyReply(reply) && violenceNow(rawNow))
         reply = { role: "assistant", content: "🚨 Có người đang bị đánh và kêu cứu thì gọi **113** (công an) ngay nha — nói rõ địa chỉ, có ai bị thương thì gọi thêm **115**.\n\n• Đừng tự xông vào can khi người kia đang hung hăng, nhất là nếu có hung khí — giữ an toàn cho mình trước\n• Nếu an toàn: gọi to, bật đèn, gọi thêm hàng xóm ra cùng — nhiều người có mặt thường làm kẻ bạo lực dừng tay\n• Sau đó có thể giúp người bị đánh liên hệ đường dây Ngôi nhà Bình yên 1900 969 680\n\nBạn đang ở gần đó và an toàn chứ?", local: true, routed: "frame-violence" };
+      // 02/12: câu KỂ con số huyết áp / đường huyết ("đường huyết ông tôi tối qua lên 250") mà Lomi đáp như chuyện phiếm → đọc con số theo ngưỡng (lib/lomiVitals).
+      if (!en && !isSafetyReply(reply) && !reply.health && !reply.med && !reply.routed && !reply.biz && !reply.faqId) {
+        const vt = vitalAsk(rawNow);
+        if (vt && (vt.kind === "bp" || vt.kind === "glucose")) reply = { role: "assistant", content: vt.text, local: true, health: {}, routed: "frame-vital" };
+      }
       // AN TOÀN (02/12): câu đáp sức khoẻ thường mà câu kể có dấu hiệu NẶNG (đau quằn quại, vã mồ hôi lạnh, không đứng nổi, li bì…) → cảnh báo 115 lên đầu.
       if (!en && !isSafetyReply(reply) && (reply.health || reply.med) && VN(/\b(quằn quại|đau dữ dội|đau không chịu nổi|đau không chịu được|vã mồ hôi|mồ hôi vã|toát mồ hôi|mồ hôi lạnh|đứng không nổi|không đứng nổi|lả đi|li bì|lơ mơ|bụng cứng)\b/).test(` ${normalizeVi(rawNow)} `))
         reply = { ...reply, content: `⚠️ Đau dữ dội kèm vã mồ hôi, không đứng nổi hay lơ mơ là dấu hiệu cần đi **cấp cứu** — gọi **115** hoặc tới bệnh viện gần nhất ngay, đừng chờ xem có đỡ không.\n\n${reply.content}` };

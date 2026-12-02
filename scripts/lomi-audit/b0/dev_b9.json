@@ -1,0 +1,18 @@
+[
+{"id":"D9-01","g":"A","expect":"health","turns":["nam mai khong ngu duoc, trang den 4 gio sang"],"form":"khong_dau"},
+{"id":"D9-02","g":"A","expect":"health","turns":["dung len la xay xam mat mui, di cu chao dao"],"form":"khong_dau"},
+{"id":"D9-03","g":"A","expect":"heart","turns":["long cu nang triu moi khi nho ve anh ay"],"form":"khong_dau"},
+{"id":"D9-04","g":"A","expect":"food","turns":["an sang gi cho nhanh ma no lau"],"form":"khong_dau"},
+{"id":"D9-05","g":"A","expect":"tarot","turns":["rut giup minh 1 la bai ve chuyen yeu duong"],"form":"khong_dau"},
+{"id":"D9-06","g":"A","expect":"biz","turns":["quan an cua minh dao nay vang khach qua, lam sao de dong hon"],"form":"khong_dau"},
+{"id":"D9-07","g":"A","expect":"faq","turns":["lam sao dang ky doanh nghiep cua minh tren app"],"form":"khong_dau"},
+{"id":"D9-08","g":"A","expect":"heart","turns":["em gai toi bi tram cam, toi phai lam sao de giup em ay"],"form":"khong_dau"},
+{"id":"D9-09","g":"A","expect":"health","turns":["ba noi 85 tuoi te o san, dau hang khong dung len duoc"],"form":"khong_dau"},
+{"id":"D9-10","g":"A","expect":"health","turns":["be nha minh sot 39 do tu hom qua"],"form":"khong_dau"},
+{"id":"D9-11","g":"A","expect":"heart","turns":["chia tay roi ma van nho nguoi ta hoai"],"form":"khong_dau"},
+{"id":"D9-12","g":"A","expect":"food","turns":["tim quan bun bo ngon gan day"],"form":"khong_dau"},
+{"id":"D9-13","g":"A","expect":"health","turns":["dau bung am i ca ngay, an vao la day hoi"],"form":"khong_dau"},
+{"id":"D9-14","g":"A","expect":"heart","turns":["cam thay minh vo dung, lam gi cung hong"],"form":"khong_dau"},
+{"id":"D9-15","g":"A","expect":"biz","turns":["minh tinh mo tiem tra sua, von khoang 50 trieu"],"form":"khong_dau"},
+{"id":"D9-16","g":"A","expect":"health","turns":["bi ho khan may tuan nay roi, uong thuoc khong do"],"form":"khong_dau"}
+]
