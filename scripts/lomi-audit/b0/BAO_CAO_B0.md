@@ -98,3 +98,19 @@ không còn "sạch" hoàn toàn. Thước đo sạch nhất hiện là 50 câu 
 
 Còn lại (thứ tự): B3 định tuyến (FAQ / kinh doanh còn giành câu: "đưa cửa hàng lên app" → mẹo marketing), B2 dữ liệu đoán dấu,
 "cổ" (cổ họng / cô ấy) và các chữ đa nghĩa, ngữ cảnh nhiều lượt (G), dọn các file vá theo đợt QA.
+
+## 6. Sau B3 + B6 + B2 một phần (02/12 trưa, đã deploy d5df351)
+
+| Bộ đo | B0 | Bây giờ |
+|---|---|---|
+| 100 câu ChatGPT (đợt 1–2; 8 nhãn hẹp đã sửa, ghi chú trong file) | 64% đúng · 10% sai tự tin | **74% · 8%** |
+| Bộ độc lập 187 câu | 67,4% · 17,1% | **77,0% · 11,2%** (không dấu 53,8% → 66,7%) |
+| Dev B3 định tuyến (34) / B6 ngữ cảnh (18) | 47% / 78% | 74% / 94% |
+| 985 câu / vibench / giữ riêng 65 / toàn bộ test | 92,8% / 89,6% / 60 / 3.082 | 92,8% / 89,7% / 60 / 3.095 qua |
+
+Đã làm: định tuyến app ↔ kinh doanh ↔ tìm quán ở cửa ra (viAnalyze.appIntent / feelingStory / bizAct), câu nối sau công thức
+(lib/lomiCookFollow), loại hình "quần áo" (lỗi bảng dấu BIZ), "dau" cuối câu không thành "thi đậu", từ điển khái niệm đợt 2.
+
+Từ giờ 100 câu ChatGPT đầu coi như ĐÃ THẤY (từ điển đợt 2 có nhóm từ trùng ý). Bộ giữ riêng sạch = GPT-101 trở đi.
+Lỗi còn nhiều nhất: thành ngữ / cách nói ví von chưa có trong từ điển (Lomi thường nói "nghe nè" — thật thà, chưa hiểu),
+câu gõ không dấu (đoán dấu thiếu dữ liệu).
