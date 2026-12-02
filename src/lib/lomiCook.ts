@@ -140,13 +140,15 @@ export function isCookAsk(text: string): boolean {
   if (named && /\b(biet (nau|lam)|bit (nau|lam)|cach (nau|lam)|nau (sao|the nao|ra sao|nhu nao)|lam (sao|the nao|ra sao|nhu nao)|(nem|uop|kho) (sao|the nao|ra sao|nhu nao)( cho vua)?)\b/.test(n)) return true;
   return (COOK_VERB.test(n) && ASK_DISH.test(n)) || (ing && /\b(tu (lanh )?(con|co)|nha (con|co)|o nha co|trong tu)\b/.test(n) && (COOK_VERB.test(n) || ASK_DISH.test(n)))
     || /\bmon (chay|hap|xao|kho|canh)\b(?: \S+){0,4} (de lam|nhanh|don gian|gon)\b/.test(n)
-    || /\b(do an|mon an|mon)\b(?: \S+){0,4} (mang theo|mang di|de chia phan)\b/.test(n);
+    || /\b(do an|mon an|mon)\b(?: \S+){0,4} (mang theo|mang di|de chia phan)\b/.test(n)
+    // 03/12 (dev_b13): "có trứng với mì gói, làm bữa sáng gì cho nhanh" — có nguyên liệu + hỏi làm bữa / món gì
+    || (ing && /\b(lam|nau) (bua sang|bua trua|bua toi|bua com|mon|do an)( \S+){0,2} (gi|nao)\b/.test(n));
 }
 
 /** 20/11: hỏi CÁCH NẤU một món mà thư viện chưa có ("cách nấu cà ri gà") — để AiAssistant chuyển câu này đi hỏi thay vì đoán sang lớp khác. */
 export function isUnknownDishAsk(text: string): boolean {
   const n = ` ${normalizeVi(text)} `;
-  return /\b(cach nau|nau mon|cach lam mon|cong thuc (nau|lam|mon))\b/.test(n) && !/\b(tim quan|quan nao|o dau|gan day|dat ban|giao tan noi|com tho|nau com dien)\b/.test(n);
+  return /\b(cach nau|nau mon|cach lam mon|cong thuc (nau|lam|mon)|cach pha (nuoc mam|nuoc cham|nuoc sot|sot))\b/.test(n) && !/\b(tim quan|quan nao|o dau|gan day|dat ban|giao tan noi|com tho|nau com dien)\b/.test(n);
 }
 
 /** Câu có nhắc nguyên liệu nấu ăn không */

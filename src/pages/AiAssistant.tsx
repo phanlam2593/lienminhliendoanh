@@ -13,7 +13,7 @@ import { claudeEligible, isHardOff, markClaudeOff, OFF_TOPIC_REPLY, offTopic, pa
 import { useAuth } from "@/lib/auth";
 import { aiInvoke, lomiAiOn } from "@/lib/lomiAi";
 import { recipeFollow } from "@/lib/lomiCookFollow";
-import { preFixVi, readVi, routeVi } from "@/lib/viCore";
+import { preFixVi, readVi, resetViDocs, routeVi } from "@/lib/viCore";
 import { violenceNow, stalkedNow, escapeWish, bodyComplaint, appIntent, bizAct, feelingStory, focusOf, ironic, otherGoodNews, otherOwnerText, workerAt } from "@/lib/viAnalyze";
 import { useLanguage } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
@@ -1565,7 +1565,7 @@ export function AiChat({
   };
   // 03/12 (engine): câu đáp theo MẢNG mà lõi (lib/viCore.routeVi) chấm chắc — dùng ở lưới chót của localReply và ở lớp "nghe nè" cuối send().
   const evidenceReply = (want: string, rawNow: string, doc: ReturnType<typeof readVi>, cur = ""): Msg | null => {
-    const THEME: Record<string, string> = { lonely: "lonely", lonely2: "lonely", unheard: "lonely", anxious: "anxiety", coldlove: "cold", coldlove2: "cold", neglect: "cold", fading: "cold", missex: "ex", missyou: "love", selfworth: "selfworth", selfblame: "selfworth" };
+    const THEME: Record<string, string> = { lonely: "lonely", lonely2: "lonely", unheard: "lonely", anxious: "anxiety", coldlove: "cold", coldlove2: "cold", neglect: "cold", fading: "cold", missex: "ex", missyou: "love", selfworth: "selfworth", selfblame: "selfworth", drained: "tired" };
     let nx: Msg | null = null;
     if (want === "heart") {
       const th = doc.sig.heart() ?? doc.concepts.map((c) => THEME[c.id]).find(Boolean) ?? "sad";
@@ -2213,6 +2213,7 @@ export function AiChat({
       viTurn = [rv, expandTeen(rv), senseCanon(expandTeen(rv))];
     }
     beginViTurn(viTurn, viStrictTurn);
+    resetViDocs();
     // 11/11 (kiểm toán Lovable): "ba ngoai minh moi mat" (gõ KHÔNG DẤU) từng ra bài MỎI MẮT, "ong noi e vua mat" ra "Ông nội em mới mắt hả?".
     //   Bộ đoán dấu không phân biệt được mới mất / mỏi mắt / vừa mắt sau một NGƯỜI THÂN, nên đọc theo cấu trúc:
     //   • "<người thân> … vừa mat", hoặc "… moi mat" kèm mốc thời gian (rồi, hôm qua, tuần trước, năm ngoái…) → mất người thân;
@@ -2915,7 +2916,8 @@ export function AiChat({
           rewroteRef.current = true;
         }
         //   (h) 05/11 (rà hiểu sai): tìm NHÀ THUỐC / BỆNH VIỆN gần đây ("nhà thuốc nào mở cửa khuya" từng ra bài mở nhà thuốc để kinh doanh)
-        if (VN(/\b(nhà thuốc|tiệm thuốc|hiệu thuốc|quầy thuốc|bệnh viện|phòng khám|trạm y tế|chỗ khám|mua thuốc)\b/).test(` ${normalizeVi(q)} `) && VN(/\b(gần|gần đây|gần nhất|ở đâu|chỗ nào|nào|mở cửa|còn mở|trực|24h|24 giờ|khuya|ban đêm)\b/).test(` ${normalizeVi(q)} `) && !VN(/\b(mở (một |cái )?(nhà thuốc|tiệm thuốc|quầy thuốc|phòng khám)|kinh doanh|giấy phép|vốn|thủ tục)\b/).test(` ${normalizeVi(q)} `) && lowQ.split(/\s+/).length <= 14) {
+        // (03/12: "chỗ ăn trưa / quán cháo GẦN bệnh viện" là tìm chỗ ĂN, không phải tìm bệnh viện)
+        if (!VN(/\b(chỗ ăn|quán ăn|quán|ăn sáng|ăn trưa|ăn tối|cháo|cơm|phở|bún|cà phê|nhà nghỉ|khách sạn|chỗ ở)( \S+){0,4} gần (bệnh viện|phòng khám|nhà thuốc)\b/).test(` ${normalizeVi(q)} `) && VN(/\b(nhà thuốc|tiệm thuốc|hiệu thuốc|quầy thuốc|bệnh viện|phòng khám|trạm y tế|chỗ khám|mua thuốc)\b/).test(` ${normalizeVi(q)} `) && VN(/\b(gần|gần đây|gần nhất|ở đâu|chỗ nào|nào|mở cửa|còn mở|trực|24h|24 giờ|khuya|ban đêm)\b/).test(` ${normalizeVi(q)} `) && !VN(/\b(mở (một |cái )?(nhà thuốc|tiệm thuốc|quầy thuốc|phòng khám)|kinh doanh|giấy phép|vốn|thủ tục)\b/).test(` ${normalizeVi(q)} `) && lowQ.split(/\s+/).length <= 14) {
           const hosp = VN(/\b(bệnh viện|phòng khám|trạm y tế|chỗ khám)\b/).test(` ${normalizeVi(q)} `);
           return localReply(q, { role: "assistant", content: `Lomi chưa có danh sách ${hosp ? "bệnh viện / phòng khám" : "nhà thuốc"} trong app nên không chỉ chỗ cụ thể được 🙏\n• Mở **Google Maps** (hoặc bản đồ trên điện thoại) gõ “${hosp ? "bệnh viện gần đây" : "nhà thuốc gần đây"}” — xem giờ mở cửa và gọi trước cho chắc\n• ${hosp ? "Cần cấp cứu (khó thở, đau ngực, ngất, chảy máu nhiều…) → gọi **115** ngay, đừng tự đi tìm" : "Đêm khuya cần thuốc gấp thì các bệnh viện thường có nhà thuốc trực; dấu hiệu nặng (khó thở, đau ngực, sốt cao li bì…) → gọi **115**"}`, local: true, health: {} });
         }
@@ -5000,6 +5002,7 @@ export function AiChat({
         // 03/12 (engine — lib/viCore.routeVi): lời "nghe nè / … hả 😄" chung chung là chỗ chót của chuỗi cũ. Lõi chấm CHẮC câu thuộc mảng
         //   tâm sự / sức khoẻ / kinh doanh / app ("thấy mình ngu khi cứ hy vọng", "tiền lời cuối tháng vẫn thấp, giúp em rà cách tính giá")
         //   → đáp đúng mảng thay vì nghe chung. Không đụng khi đang tâm sự / đang theo mạch một người / câu mơ hồ / nhắc lại câu kể (mSl).
+        if (process.env.LOMI_DBG) console.log("VETO", JSON.stringify({ sl: sl?.intent, heartOn, vague0, mSl: !!mSl, la: lastA ? 1 : 0, rt: readRef.current ? routeVi(readVi(readRef.current)) : null }));
         if (sl && !en && !heartOn && !vague0 && !mSl && ["listen", "continue", "reaction"].includes(sl.intent) && readRef.current && !lastA?.about && !lastA?.thread && !lastA?.heart && !lastA?.talk) {
           const docS = readVi(readRef.current);
           const rtS = routeVi(docS);

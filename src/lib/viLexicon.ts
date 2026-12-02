@@ -69,6 +69,11 @@ export const CONCEPTS: Concept[] = [
   { id: "selfblame", canon: "buồn", phrases: ["lỗi tại em hết", "lỗi tại tôi hết", "lỗi tại mình hết", "tại em hết", "thấy mình ngốc", "thấy mình ngu", "mình ngu khi", "em ngu khi", "luôn là người xin lỗi", "là người xin lỗi trước", "cứ phải xin lỗi", "có tài làm người khác thất vọng"] },
   { id: "giveup", canon: "buồn", phrases: ["hết mong chờ", "không mong chờ gì", "chẳng mong chờ gì", "thôi không mong", "không mong gì nữa", "dành cho em … phút", "dành cho tôi … phút"] },
   { id: "missyou", canon: "nhớ người yêu", phrases: ["nhớ muốn xỉu", "nhớ muốn khóc", "nhớ quá trời", "nhớ da diết", "nhớ phát điên"], not: VN(/\b(nhà|quê|mẹ|ba|bố|má|con|ngày xưa|hồi nhỏ)\b/) },
+  // ── đợt 5 (03/12, dev_b12 Claude tự viết) ──
+  { id: "kidneystone", canon: "sỏi thận", phrases: ["sỏi trong thận", "sỏi ở thận", "thận có sỏi", "thận bị sỏi"] },
+  { id: "bpup", canon: "cao huyết áp", phrases: ["huyết áp … tăng", "huyết áp … lên cao", "huyết áp … cao lên"], not: VN(/\b(thuốc tăng|hạ huyết áp|huyết áp thấp)\b/) },
+  { id: "liverenz", canon: "men gan cao", phrases: ["men gan cao", "men gan tăng", "men gan … cao", "tăng men gan"] },
+  { id: "drained", canon: "buồn", phrases: ["cạn năng lượng", "hết năng lượng", "cạn kiệt năng lượng", "chẳng còn sức mà vui", "không còn sức mà vui", "ai cũng dựa vào"] },
   { id: "fading", canon: "tình cảm nhạt dần", phrases: ["tình cảm nguội lạnh", "nguội lạnh như", "không còn mặn nồng"] },
 ];
 

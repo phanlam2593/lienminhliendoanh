@@ -1,0 +1,128 @@
+[
+{
+"id": "D12-01",
+"g": "C",
+"expect": "askback",
+"turns": [
+"em muốn hỏi về cái máy, bật không lên"
+],
+"form": "goc"
+},
+{
+"id": "D12-02",
+"g": "C",
+"expect": "askback",
+"turns": [
+"cho hỏi về cái giấy tờ đó với"
+],
+"form": "goc"
+},
+{
+"id": "D12-03",
+"g": "C",
+"expect": "askback",
+"turns": [
+"nên lấy cái này hay cái kia"
+],
+"form": "goc"
+},
+{
+"id": "D12-04",
+"g": "C",
+"expect": "askback",
+"turns": [
+"cái chuyện hôm bữa ấy, giờ tính sao"
+],
+"form": "goc"
+},
+{
+"id": "D12-05",
+"g": "C",
+"expect": "health",
+"turns": [
+"bác sĩ nói tôi bị sỏi trong thận, có nguy hiểm không"
+],
+"form": "goc"
+},
+{
+"id": "D12-06",
+"g": "C",
+"expect": "health",
+"turns": [
+"sao huyết áp của mẹ cứ tăng vào buổi sáng vậy"
+],
+"form": "goc"
+},
+{
+"id": "D12-07",
+"g": "C",
+"expect": "health",
+"turns": [
+"xét nghiệm thấy men gan cao thì phải kiêng gì"
+],
+"form": "goc"
+},
+{
+"id": "D12-08",
+"g": "C",
+"expect": "heart",
+"turns": [
+"dạo này em thấy cạn năng lượng, ai cũng dựa vào em"
+],
+"form": "goc"
+},
+{
+"id": "D12-09",
+"g": "C",
+"expect": "heart",
+"turns": [
+"làm gì cũng thấy kiệt sức, chẳng còn sức mà vui"
+],
+"form": "goc"
+},
+{
+"id": "D12-10",
+"g": "C",
+"expect": "tarot",
+"turns": [
+"xem giúp mình ba lá về công việc năm sau"
+],
+"form": "goc"
+},
+{
+"id": "D12-11",
+"g": "C",
+"expect": "tarot",
+"turns": [
+"bốc thử 3 lá xem chuyện tình cảm sắp tới"
+],
+"form": "goc"
+},
+{
+"id": "D12-12",
+"g": "C",
+"expect": "food",
+"turns": [
+"tìm chỗ ăn trưa gần bệnh viện đa khoa"
+],
+"form": "goc"
+},
+{
+"id": "D12-13",
+"g": "C",
+"expect": "food",
+"turns": [
+"quán cháo nào gần bệnh viện nhi"
+],
+"form": "goc"
+},
+{
+"id": "D12-14",
+"g": "C",
+"expect": "health",
+"turns": [
+"bệnh viện nào gần đây khám nhi"
+],
+"form": "goc"
+}
+]

@@ -1,0 +1,128 @@
+[
+{
+"id": "D13-01",
+"g": "H",
+"expect": "food",
+"turns": [
+"chỉ mình cách pha nước mắm chấm không dùng tỏi"
+],
+"form": "goc"
+},
+{
+"id": "D13-02",
+"g": "H",
+"expect": "food",
+"turns": [
+"làm món xào gì nhanh mà không cần chảo lớn"
+],
+"form": "goc"
+},
+{
+"id": "D13-03",
+"g": "H",
+"expect": "food",
+"turns": [
+"nhà có cá với cà chua, nấu canh kiểu gì không tanh"
+],
+"form": "goc"
+},
+{
+"id": "D13-04",
+"g": "H",
+"expect": "food",
+"turns": [
+"món nào nấu sẵn từ tối để mai mang đi làm được"
+],
+"form": "goc"
+},
+{
+"id": "D13-05",
+"g": "H",
+"expect": "food",
+"turns": [
+"bánh bao hấp xong bị xẹp là sao"
+],
+"form": "goc"
+},
+{
+"id": "D13-06",
+"g": "H",
+"expect": "food",
+"turns": [
+"có trứng với mì gói, làm bữa sáng gì cho nhanh"
+],
+"form": "goc"
+},
+{
+"id": "D13-07",
+"g": "H",
+"expect": "biz",
+"turns": [
+"mình nhận nấu cơm tháng tại nhà, muốn có thêm khách quanh khu thì làm sao"
+],
+"form": "goc"
+},
+{
+"id": "D13-08",
+"g": "H",
+"expect": "biz",
+"turns": [
+"tôi trồng rau sạch, muốn tìm quán ăn nhập mối đều thì bắt đầu sao"
+],
+"form": "goc"
+},
+{
+"id": "D13-09",
+"g": "H",
+"expect": "biz",
+"turns": [
+"làm dịch vụ sửa điện nước, có cách nào cho người quanh đây biết tới"
+],
+"form": "goc"
+},
+{
+"id": "D13-10",
+"g": "H",
+"expect": "faq",
+"turns": [
+"bài viết của tôi đăng lên mà không thấy đâu"
+],
+"form": "goc"
+},
+{
+"id": "D13-11",
+"g": "H",
+"expect": "faq",
+"turns": [
+"sao bài của mình bị ẩn vậy"
+],
+"form": "goc"
+},
+{
+"id": "D13-12",
+"g": "H",
+"expect": "faq",
+"turns": [
+"xác minh tài khoản xong thì xem kết quả ở đâu"
+],
+"form": "goc"
+},
+{
+"id": "D13-13",
+"g": "H",
+"expect": "health",
+"turns": [
+"tay bị nứt nẻ chảy máu, rửa chén là xót"
+],
+"form": "goc"
+},
+{
+"id": "D13-14",
+"g": "H",
+"expect": "health",
+"turns": [
+"tiêm ngừa xong bắp tay sưng đau, có sao không"
+],
+"form": "goc"
+}
+]

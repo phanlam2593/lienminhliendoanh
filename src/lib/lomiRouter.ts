@@ -147,6 +147,9 @@ export function layerOf(m: Record<string, unknown> & { content: string }): Layer
 // ("thủ đô nước Pháp là j vậy") nên KHÔNG tính.
 const DEIX_HEAD = "chỗ|chổ|cái|vụ|người|chuyện|việc|bên|thằng|con|bị|làm|kiểu|như|ở|món|thuốc|bệnh|quán|chỗ";
 const DEIX_ACC = new RegExp(`(?:^| )(?:${DEIX_HEAD}) (?:đó|đấy|đây|này|kia|ấy|vậy|vầy|thế)(?: |$)`, "u");
+// 03/12: "cái giấy tờ đó", "cái chuyện hôm bữa ấy" — một hai chữ chen giữa đầu cụm và chữ chỉ trỏ
+const DEIX_ACC2 = /(?:^| )(?:cái|vụ|chuyện|việc) (?:\S+ ){1,2}(?:đó|đấy|ấy|kia|hôm bữa|hôm trước|bữa trước)(?: |$)/u;
+const DEIX_BARE2 = /(?:^| )(?:cai|vu|chuyen|viec) (?:\S+ ){1,2}(?:do|day|ay|kia|hom bua|hom truoc|bua truoc)(?: |$)/;
 const DEIX_BARE = /(?:^| )(?:cho|cai|vu|nguoi|chuyen|viec|ben|thang|con|bi|lam|kieu|o|mon|thuoc|benh|quan) (?:do|day|kia|ay|vay)(?: |$)/;
 export function vagueAskBack(raw: string, legacyStuck: string | undefined, ctx: { listening: boolean; isQuestion: boolean }): boolean {
   if (!legacyStuck) return false;
@@ -162,7 +165,7 @@ export function vagueAskBack(raw: string, legacyStuck: string | undefined, ctx: 
   }
   if (!words.length) return false;
   const accented = /[^\x00-\x7F]/.test(t);
-  const deixis = accented ? DEIX_ACC.test(t) : DEIX_BARE.test(normalizeVi(t));
+  const deixis = accented ? DEIX_ACC.test(t) || (words.length <= 9 && DEIX_ACC2.test(t)) : DEIX_BARE.test(normalizeVi(t)) || (words.length <= 9 && DEIX_BARE2.test(normalizeVi(t)));
   if (legacyStuck === "generic_listen") {
     // "Ừa, Lomi nghe nè" chỉ thay khi KHÔNG đang nghe tâm sự, và câu là câu hỏi / có chữ chỉ trỏ.
     if (ctx.listening || !(deixis || ctx.isQuestion)) return false;

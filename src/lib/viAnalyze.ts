@@ -48,14 +48,14 @@ const BIZ_RE = VN(/\b((tính|định|muốn|đang|sắp|sẽ|nên|mới|cần|đ
 const SEEK_RE = VN(/\b(tìm|kiếm|gợi ý|chỉ (mình|em|tui|tôi|giùm|giúp)|ở đâu (bán|có)|chỗ nào|quán nào|tiệm nào|nơi nào|đâu bán|mua ở đâu|gần đây|gần nhất|quanh đây)\b/);
 /** Người nói đang nói chuyện KINH DOANH của mình (mở quán, bán hàng, khởi nghiệp, nhập hàng) — không phải nhờ tìm chỗ ăn chơi. */
 // 02/12 (đợt 4, dev_b11): việc VẬN HÀNH của người làm chủ — sắp ca, tuyển người, tiền công, đặt cọc, bom hàng, nhận làm tại nhà.
-const BIZ_OPS = VN(/\b((sắp|xếp|chia|phân) ca|nhân viên( \S+){0,2} (xin nghỉ|nghỉ việc|đi trễ|làm biếng)|(cần |muốn |đang )?tuyển (thêm )?(người|nhân viên|phục vụ|pha chế|thợ)|đăng tuyển|(lấy|nhận|đòi|thu) cọc|đặt cọc bao nhiêu|tiền cọc|tính (tiền )?công|tiền công|giá công|bom hàng|hàng hoàn|hoàn hàng|phí hoàn|khách (bom|không nhận|từ chối nhận)|nhận (may|làm|nấu|giặt|sửa|dạy|chụp|dọn)( \S+){0,3} (tại nhà|theo đơn|cho khách)|làm (bánh|đồ|hàng) (theo đơn|handmade)|nhập chung|giá sỉ|khách quen|tiền lời|lời lãi|giữ chân (nhân viên|người làm|thợ|khách))\b/);
+const BIZ_OPS = VN(/\b((sắp|xếp|chia|phân) ca|nhân viên( \S+){0,2} (xin nghỉ|nghỉ việc|đi trễ|làm biếng)|(cần |muốn |đang )?tuyển (thêm )?(người|nhân viên|phục vụ|pha chế|thợ)|đăng tuyển|(lấy|nhận|đòi|thu) cọc|đặt cọc bao nhiêu|tiền cọc|tính (tiền )?công|tiền công|giá công|bom hàng|hàng hoàn|hoàn hàng|phí hoàn|khách (bom|không nhận|từ chối nhận)|nhận (may|làm|nấu|giặt|sửa|dạy|chụp|dọn)( \S+){0,3} (tại nhà|theo đơn|cho khách)|làm (bánh|đồ|hàng) (theo đơn|handmade)|nhập chung|giá sỉ|khách quen|tiền lời|lời lãi|giữ chân (nhân viên|người làm|thợ|khách)|(tìm|kiếm) (quán|nhà hàng|mối|đầu ra|chỗ)( \S+){0,4} (nhập|lấy hàng|lấy mối|nhập mối|mua sỉ)|nhập mối|đầu ra cho|(làm|mở|nhận) dịch vụ( \S+){0,8} (cho|để) (người|khách|bà con)( \S+){0,3} biết|(làm|có) dịch vụ( \S+){0,4} (kiếm|tìm|có) (thêm )?khách|(nhận|làm) (may|nấu|sửa|dọn|giặt|chụp)( \S+){0,4} (tại nhà|cơm tháng|theo đơn)( \S+){0,6} (khách|đơn))\b/);
 export function bizAct(raw: string): boolean {
   const n = n0(raw);
   if (!BIZ_RE.test(n) && !BIZ_OPS.test(n)) return false;
   // "có người GIẢ LÀM chủ quán nhắn tin xin tiền" — chuyện bị lừa, không phải người nói làm ăn
   if (VN(/\b(giả làm|giả danh|mạo danh|giả mạo|lừa|xin tiền|chuyển tiền|lừa đảo)\b/).test(n)) return false;
   // "nhập hàng ở đâu rẻ" vẫn là kinh doanh; chỉ nhường cho tìm chỗ khi câu hỏi chỗ MUA / ĂN mà không có động từ kinh doanh rõ
-  if (SEEK_RE.test(n) && !VN(/\b(khởi nghiệp|kinh doanh|nhập hàng|lấy hàng|mở (quán|tiệm|shop|cửa hàng|nhà hàng)|(tính|định|muốn|dự định) (mở|bán|kinh doanh|buôn))\b/).test(n)) return false;
+  if (SEEK_RE.test(n) && !VN(/\b(khởi nghiệp|kinh doanh|nhập hàng|lấy hàng|nhập mối|lấy mối|đầu ra|làm dịch vụ|nhận (may|nấu|sửa|dọn)|mở (quán|tiệm|shop|cửa hàng|nhà hàng)|(tính|định|muốn|dự định) (mở|bán|kinh doanh|buôn))\b/).test(n)) return false;
   return true;
 }
 
@@ -188,7 +188,7 @@ export function ironic(raw: string): boolean {
 // ── Ngữ cảnh APP và câu kể cảm xúc tại một chỗ (B3) ───────────────────────────
 // Câu nói rõ là chuyện TRONG APP iLomi ("tạo trang cho tiệm của mình TRÊN APP", "mục khám phá", "mã PIN", "chưa được duyệt") —
 // lớp kinh doanh (mẹo cho "app của bạn"), tìm quán không được giành.
-const APP_CTX = VN(/\b((trên|trong|lên) (app|ứng dụng)(?! (giao|grab|shopee|lazada|tiktok|ngân hàng|zalo|facebook|momo|be|gojek))|(trên|trong|lên|vào|của) ilomi|app (này|ilomi|lomi)|ứng dụng này|(mục|tab|trang|nút|phần) (khám phá|ưu đãi|hồ sơ|cộng đồng|quẹt|thông báo|tin nhắn|đưa đón)|mã pin|được duyệt|chưa duyệt|chờ duyệt|duyệt (quán|tiệm|doanh nghiệp)|hồ sơ doanh nghiệp|đăng ký doanh nghiệp|tạo trang (cho )?(quán|tiệm|cửa hàng|shop|doanh nghiệp)|(báo cáo|tố cáo|chặn|bỏ chặn)( \S+){1,4} (thì )?(bấm|nhấn)( vào)? (chỗ|ở|nút|đâu)|(ẩn|ghim|bỏ ghim|gỡ|xoá|xóa|sửa) (bài|bài đăng|bài viết)|bài (đăng|viết) (của )?(mình|tôi|em)( \S+){0,3} (bị ẩn|không thấy|biến mất|đâu)|ảnh (đại diện|bìa)|yêu cầu xác minh|(bỏ )?theo dõi (một )?(người|tài khoản)|lời mời kết bạn|nút (báo cáo|chặn|theo dõi))\b/);
+const APP_CTX = VN(/\b((trên|trong|lên) (app|ứng dụng)(?! (giao|grab|shopee|lazada|tiktok|ngân hàng|zalo|facebook|momo|be|gojek))|(trên|trong|lên|vào|của) ilomi|app (này|ilomi|lomi)|ứng dụng này|(mục|tab|trang|nút|phần) (khám phá|ưu đãi|hồ sơ|cộng đồng|quẹt|thông báo|tin nhắn|đưa đón)|mã pin|được duyệt|chưa duyệt|chờ duyệt|duyệt (quán|tiệm|doanh nghiệp)|hồ sơ doanh nghiệp|đăng ký doanh nghiệp|tạo trang (cho )?(quán|tiệm|cửa hàng|shop|doanh nghiệp)|(báo cáo|tố cáo|chặn|bỏ chặn)( \S+){1,4} (thì )?(bấm|nhấn)( vào)? (chỗ|ở|nút|đâu)|(ẩn|ghim|bỏ ghim|gỡ|xoá|xóa|sửa) (bài|bài đăng|bài viết)|bài (đăng |viết )?(của )?(mình|tôi|em|tui)( \S+){0,3} (bị ẩn|không thấy|biến mất|đâu|không hiện)|bài (viết|đăng)( \S+){0,5} (không thấy đâu|không hiện|bị ẩn)|ảnh (đại diện|bìa)|yêu cầu xác minh|(bỏ )?theo dõi (một )?(người|tài khoản)|lời mời kết bạn|nút (báo cáo|chặn|theo dõi))\b/);
 export function appIntent(raw: string): boolean {
   return APP_CTX.test(n0(raw));
 }

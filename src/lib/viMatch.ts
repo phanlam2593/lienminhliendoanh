@@ -77,11 +77,19 @@ const USER = new Map<string, string>();
 const REG_MAX = 150;
 const lookCache = new Map<string, string | null>();
 
+// 03/12 (engine — đọc một lần): cùng một câu được ghi sổ hàng chục lần mỗi lượt (mỗi lần một lớp gọi normalizeVi) → câu đã ghi
+//   ở lượt này và vẫn còn là dạng mới nhất thì bỏ qua, khỏi tính lại dạng có dấu.
+const PUT_SEEN = new Map<Map<string, string>, Map<string, string>>();
 function put(map: Map<string, string>, text: string, bare: string): void {
   if (!bare || !/[^\x00-\x7f]/.test(text)) return; // câu không có chữ nào có dấu → không có thông tin gì thêm
+  let seen = PUT_SEEN.get(map);
+  if (!seen) PUT_SEEN.set(map, (seen = new Map()));
+  if (seen.get(bare) === text && map.get(bare) !== undefined) return;
   const c = canonVi(text);
   if (c === null || !hasMark(c) || stripCanon(c) !== bare) return;
   const old = map.get(bare);
+  seen.set(bare, text);
+  if (seen.size > REG_MAX * 4) seen.clear();
   if (old === c) return;
   map.delete(bare);
   map.set(bare, c); // cùng một chuỗi không dấu mà dấu khác → câu mới nhất thắng
@@ -97,6 +105,7 @@ export function beginViTurn(texts: string[], strict?: boolean): void {
   USER.clear();
   REG.clear(); // mỗi lượt đọc lại từ đầu: không lẫn dấu của câu ở lượt trước
   lookCache.clear();
+  PUT_SEEN.clear();
   if (strict !== undefined) strictOn = strict;
   for (const t of texts) {
     const b = stripCanon(canonVi(t) ?? "");
@@ -182,6 +191,7 @@ export function typedWithAccents(typed: string, restored: string): boolean {
 export function resetViRegistry() {
   REG.clear();
   USER.clear();
+  PUT_SEEN.clear();
   lookCache.clear();
 }
 

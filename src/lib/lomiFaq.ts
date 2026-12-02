@@ -374,8 +374,23 @@ export const FAQS: Faq[] = [
 // ── Chuẩn hoá chữ (không dấu, chữ thường) ──
 // 14/10: đồng thời ghi lại dạng CÓ DẤU của câu vào sổ của bộ đọc câu (lib/viMatch) — các luật bọc VR(/…/) so chuỗi không dấu
 // này nhưng vẫn phân biệt được "là" / "lá", "đau" / "đầu"… theo đúng chữ người dùng gõ.
+// 03/12 (engine — đọc một lần): ~600 chỗ gọi normalizeVi, nhiều lớp đọc lại cùng một câu nhiều lần trong một lượt → nhớ kết quả
+//   (vẫn ghi sổ dạng có dấu mỗi lần gọi, vì sổ của bộ đọc câu đổi theo lượt).
+const NORM_CACHE = new Map<string, string>();
 export function normalizeVi(s: string): string {
-  const out = s
+  const hit = NORM_CACHE.get(s);
+  if (hit !== undefined) {
+    registerVi(s, hit);
+    return hit;
+  }
+  const out = normalizeViRaw(s);
+  if (NORM_CACHE.size > 4000) NORM_CACHE.clear();
+  NORM_CACHE.set(s, out);
+  registerVi(s, out);
+  return out;
+}
+function normalizeViRaw(s: string): string {
+  return s
     .toLowerCase()
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
@@ -383,8 +398,6 @@ export function normalizeVi(s: string): string {
     .replace(/[^a-z0-9\s]/g, " ")
     .replace(/\s+/g, " ")
     .trim();
-  registerVi(s, out);
-  return out;
 }
 
 // Từ đồng nghĩa / viết tắt hay gặp → quy về một cách viết.

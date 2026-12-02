@@ -94,7 +94,7 @@ export function preFixVi(typed: string): string {
 /** Khái niệm thuộc mảng TÂM SỰ (còn lại là triệu chứng → sức khoẻ). */
 const HEART_CONCEPTS = new Set([
   "lonely", "lonely2", "anxious", "sad", "sad2", "coldlove", "coldlove2", "missex", "missyou", "selfworth", "nostalgia",
-  "neglect", "unheard", "escape", "trust", "selfblame", "giveup", "fading",
+  "neglect", "unheard", "escape", "trust", "selfblame", "giveup", "fading", "drained",
 ]);
 
 export type ViDoc = {
@@ -163,6 +163,10 @@ function makeSig(text0: string, canon: string) {
 }
 
 const DOCS = new Map<string, ViDoc>();
+/** Gọi khi bắt đầu một lượt mới (cùng lúc beginViTurn): bộ so dấu đổi theo lượt nên bảng đọc của lượt trước không dùng lại. */
+export function resetViDocs(): void {
+  DOCS.clear();
+}
 /** Đọc câu (đã sửa lỗi gõ / đoán dấu) thành bảng phân tích dùng chung. Cùng câu → cùng một bảng (nhớ 200 câu gần nhất). */
 export function readVi(text: string): ViDoc {
   const key = text.normalize("NFC").trim();
