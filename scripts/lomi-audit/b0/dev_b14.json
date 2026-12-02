@@ -1,0 +1,128 @@
+[
+{
+"id": "D14-01",
+"g": "E",
+"expect": "heart",
+"turns": [
+"ừ, anh cứ đi chơi với bạn đi, em ở nhà một mình quen rồi"
+],
+"form": "goc"
+},
+{
+"id": "D14-02",
+"g": "E",
+"expect": "heart",
+"turns": [
+"cảm ơn đã nhớ ra em sau cả tuần im lặng nhé"
+],
+"form": "goc"
+},
+{
+"id": "D14-03",
+"g": "E",
+"expect": "heart",
+"turns": [
+"thôi khỏi nói nữa, ai hiểu thì đã hiểu"
+],
+"form": "goc"
+},
+{
+"id": "D14-04",
+"g": "E",
+"expect": "heart",
+"turns": [
+"em ổn mà, chỉ là không còn mong gì nữa thôi"
+],
+"form": "goc"
+},
+{
+"id": "D14-05",
+"g": "E",
+"expect": "heart",
+"turns": [
+"ừ lỗi tại tôi hết, vậy được chưa"
+],
+"form": "goc"
+},
+{
+"id": "D14-06",
+"g": "E",
+"expect": "heart",
+"turns": [
+"chắc tôi sinh ra để làm người khác thất vọng"
+],
+"form": "goc"
+},
+{
+"id": "D14-07",
+"g": "E",
+"expect": "chat",
+"turns": [
+"tuyệt vời, vừa rửa xe xong thì trời đổ mưa"
+],
+"form": "goc"
+},
+{
+"id": "D14-08",
+"g": "E",
+"expect": "chat",
+"turns": [
+"hay ghê, đi chợ về mới nhớ quên mua đúng món cần mua"
+],
+"form": "goc"
+},
+{
+"id": "D14-09",
+"g": "E",
+"expect": "chat",
+"turns": [
+"đúng là ngày may mắn, kẹt xe cả tiếng đồng hồ"
+],
+"form": "goc"
+},
+{
+"id": "D14-10",
+"g": "E",
+"expect": "health",
+"turns": [
+"khỏe như voi luôn, leo có hai tầng lầu mà thở không ra hơi"
+],
+"form": "goc"
+},
+{
+"id": "D14-11",
+"g": "E",
+"expect": "health",
+"turns": [
+"tuyệt thật, vừa khỏi ho thì giờ tới sổ mũi"
+],
+"form": "goc"
+},
+{
+"id": "D14-12",
+"g": "E",
+"expect": "askback",
+"turns": [
+"cái đó dùng được không"
+],
+"form": "goc"
+},
+{
+"id": "D14-13",
+"g": "E",
+"expect": "askback",
+"turns": [
+"có nên làm vậy không ta"
+],
+"form": "goc"
+},
+{
+"id": "D14-14",
+"g": "E",
+"expect": "askback",
+"turns": [
+"em không biết nên bắt đầu từ đâu nữa"
+],
+"form": "goc"
+}
+]

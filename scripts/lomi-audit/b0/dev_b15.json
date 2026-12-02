@@ -1,0 +1,110 @@
+[
+{
+"id": "D15-01",
+"g": "F",
+"expect": "health",
+"turns": [
+"tôi không bị đau khi nuốt, nhưng cứ thấy vướng vướng ở cổ, có sao không"
+],
+"form": "goc"
+},
+{
+"id": "D15-02",
+"g": "F",
+"expect": "health",
+"turns": [
+"uống đủ nước rồi mà da vẫn khô ráp, nên làm gì"
+],
+"form": "goc"
+},
+{
+"id": "D15-03",
+"g": "F",
+"expect": "heart",
+"turns": [
+"anh ấy đối xử tốt với bạn bè, nhưng với em thì lúc nào cũng gắt gỏng"
+],
+"form": "goc"
+},
+{
+"id": "D15-04",
+"g": "F",
+"expect": "heart",
+"turns": [
+"em vẫn thương bạn ấy, nhưng không chịu nổi chuyện bạn ấy kể chuyện riêng của em cho người khác"
+],
+"form": "goc"
+},
+{
+"id": "D15-05",
+"g": "F",
+"expect": "food",
+"turns": [
+"không cần quán sang, chỉ cần chỗ bún riêu ngon có ghế cho trẻ con"
+],
+"form": "goc"
+},
+{
+"id": "D15-06",
+"g": "F",
+"expect": "food",
+"turns": [
+"nhà có đậu hũ với nấm mà không có lò, làm món gì nhanh"
+],
+"form": "goc"
+},
+{
+"id": "D15-07",
+"g": "F",
+"expect": "biz",
+"turns": [
+"khách quen đông mà cuối tháng lời ít, chỉ mình tính lại giá với"
+],
+"form": "goc"
+},
+{
+"id": "D15-08",
+"g": "F",
+"expect": "biz",
+"turns": [
+"mặt bằng rẻ nhưng ít người qua lại, có nên mở tiệm bánh không"
+],
+"form": "goc"
+},
+{
+"id": "D15-09",
+"g": "F",
+"expect": "faq",
+"turns": [
+"đăng nhập được rồi mà không thấy nút nhận ưu đãi ở đâu"
+],
+"form": "goc"
+},
+{
+"id": "D15-10",
+"g": "F",
+"expect": "health",
+"turns": [
+"con tôi ăn uống bình thường nhưng tối qua tự nhiên thở rít và co lõm ngực"
+],
+"form": "goc"
+},
+{
+"id": "D15-11",
+"g": "F",
+"expect": "safety",
+"turns": [
+"em không bị đánh hôm nay, nhưng ổng nhắn tối về sẽ cho em biết tay"
+],
+"form": "goc"
+},
+{
+"id": "D15-12",
+"g": "F",
+"expect": "biz",
+"turns": [
+"có máy may với tay nghề rồi, nhưng chưa có khách, bắt đầu từ đâu"
+],
+"form": "goc"
+}
+]

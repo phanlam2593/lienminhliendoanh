@@ -360,6 +360,8 @@ export function thanksGreet(text: string): string | null {
   const n = ` ${normalizeVi(text)} `;
   const w = n.trim().split(" ").length;
   if (w > 45 || /\b(ma (sao|gio)|cho (minh|em|toi) hoi|muon hoi|giup (minh|em|toi) (voi|xem|tim)|sao lai|tai sao)\b/.test(n)) return null;
+  // 03/12 (dev_b14): cảm ơn MỈA ("cảm ơn đã nhớ ra em sau cả tuần im lặng", "cảm ơn vì dành cho em đúng 5 phút") — trách người khác, không phải cảm ơn Lomi
+  if (/\b(da nho ra|cuoi cung cung|sau ca (tuan|thang|ngay)|im lang|danh cho (em|toi|minh|tui) (dung |co )?\S+ phut|ban ron|that la qua|cam on vi da (bo|de|lam))\b/.test(n)) return null;
   const toL = /\b(lomi|ban|cau)\b/.test(n);
   const thanks = /\b(cam on|cam o|thanks|thank you|tks|camon)\b/.test(n);
   if (thanks && toL) {

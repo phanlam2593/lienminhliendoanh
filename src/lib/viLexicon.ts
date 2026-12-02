@@ -57,7 +57,7 @@ export const CONCEPTS: Concept[] = [
   { id: "eyestrain", canon: "mỏi mắt", phrases: ["mắt mỏi", "mắt cay xè", "mắt … cay xè", "mỏi mắt", "nhìn màn hình … đau mắt", "nhìn máy tính … đau mắt", "đau mắt sau khi nhìn"] },
   { id: "fatigue2", canon: "mệt mỏi", phrases: ["không nhấc nổi người", "không nhấc nổi tay chân", "mệt rã người", "mệt muốn rã", "rã cả người", "mệt bã người"] },
   { id: "neglect", canon: "người ấy lạnh nhạt", phrases: ["chẳng hỏi han", "không hỏi han", "không thèm hỏi", "chẳng thèm hỏi", "không hỏi … một câu", "không hỏi … câu nào", "chẳng hỏi … câu nào", "còn quan tâm … hơn", "bắt người ta đoán", "để người ta đoán", "để người khác … đoán", "hết thương em", "hết thương anh", "hết thương tôi", "hết thương mình", "không còn thương", "chẳng còn thương"], not: VN(/\b(khách|khách hàng|sếp|giáo viên|cô giáo|thầy)\b/) },
-  { id: "unheard", canon: "thấy lẻ loi", phrases: ["không ai thương", "chẳng ai thương", "chả ai thương", "được ai thương", "có ai hiểu đâu", "chẳng ai hiểu", "không ai hiểu mình", "không ai hiểu em", "không ai hiểu tôi", "nói ra cũng vậy thôi", "nói ra cũng chẳng", "đâu có muốn hiểu", "ổn tới mức", "ổn đến mức", "im lặng … người ta … buồn", "im lặng … người ta … đau"] },
+  { id: "unheard", canon: "thấy lẻ loi", phrases: ["ai hiểu thì đã hiểu", "hiểu thì đã hiểu", "khỏi giải thích", "thôi khỏi nói", "không ai thương", "chẳng ai thương", "chả ai thương", "được ai thương", "có ai hiểu đâu", "chẳng ai hiểu", "không ai hiểu mình", "không ai hiểu em", "không ai hiểu tôi", "nói ra cũng vậy thôi", "nói ra cũng chẳng", "đâu có muốn hiểu", "ổn tới mức", "ổn đến mức", "im lặng … người ta … buồn", "im lặng … người ta … đau"] },
   { id: "escape", canon: "buồn", phrases: ["muốn trốn đi", "muốn trốn khỏi", "chỉ muốn trốn", "hay muốn trốn", "trốn đi đâu đó", "thấy ngột ngạt", "ngột ngạt quá"], not: VN(/\b(phòng kín|xe|thang máy|nóng|khói)\b/) },
   // ── đợt 4 (02/12, dev_b11 Claude tự viết) ──
   { id: "hoarse", canon: "khàn tiếng", phrases: ["khàn đặc", "giọng khàn", "khàn hẳn", "khàn cả giọng", "mất tiếng", "giọng … khàn", "nói không ra tiếng"] },
@@ -67,13 +67,15 @@ export const CONCEPTS: Concept[] = [
   { id: "coldlove2", canon: "người ấy lạnh nhạt", phrases: ["nhát gừng", "hỏi câu nào đáp câu đó", "hỏi gì đáp nấy", "hỏi gì đáp đó", "không còn kể", "chẳng còn kể", "không kể … nghe nữa", "về nhà là cáu", "về nhà lại cáu", "cáu gắt với em", "cáu gắt với tôi", "cáu gắt với mình", "trút giận lên", "né tránh em", "kiếm cớ đi chỗ khác"], not: VN(/\b(khách|khách hàng|sếp|nhân viên)\b/) },
   { id: "trust", canon: "buồn", phrases: ["chưa tin lại", "chưa thể tin", "không tin lại được", "khó tin lại", "mất niềm tin vào"] },
   { id: "selfblame", canon: "buồn", phrases: ["lỗi tại em hết", "lỗi tại tôi hết", "lỗi tại mình hết", "tại em hết", "thấy mình ngốc", "thấy mình ngu", "mình ngu khi", "em ngu khi", "luôn là người xin lỗi", "là người xin lỗi trước", "cứ phải xin lỗi", "có tài làm người khác thất vọng"] },
-  { id: "giveup", canon: "buồn", phrases: ["hết mong chờ", "không mong chờ gì", "chẳng mong chờ gì", "thôi không mong", "không mong gì nữa", "dành cho em … phút", "dành cho tôi … phút"] },
+  { id: "giveup", canon: "buồn", phrases: ["không còn mong", "chẳng còn mong", "hết mong chờ", "không mong chờ gì", "chẳng mong chờ gì", "thôi không mong", "không mong gì nữa", "dành cho em … phút", "dành cho tôi … phút"] },
   { id: "missyou", canon: "nhớ người yêu", phrases: ["nhớ muốn xỉu", "nhớ muốn khóc", "nhớ quá trời", "nhớ da diết", "nhớ phát điên"], not: VN(/\b(nhà|quê|mẹ|ba|bố|má|con|ngày xưa|hồi nhỏ)\b/) },
   // ── đợt 5 (03/12, dev_b12 Claude tự viết) ──
   { id: "kidneystone", canon: "sỏi thận", phrases: ["sỏi trong thận", "sỏi ở thận", "thận có sỏi", "thận bị sỏi"] },
   { id: "bpup", canon: "cao huyết áp", phrases: ["huyết áp … tăng", "huyết áp … lên cao", "huyết áp … cao lên"], not: VN(/\b(thuốc tăng|hạ huyết áp|huyết áp thấp)\b/) },
   { id: "liverenz", canon: "men gan cao", phrases: ["men gan cao", "men gan tăng", "men gan … cao", "tăng men gan"] },
   { id: "drained", canon: "buồn", phrases: ["cạn năng lượng", "hết năng lượng", "cạn kiệt năng lượng", "chẳng còn sức mà vui", "không còn sức mà vui", "ai cũng dựa vào"] },
+  { id: "sarcthanks", canon: "người ấy lạnh nhạt", phrases: ["cảm ơn đã nhớ ra", "cảm ơn vì đã nhớ ra", "sau cả tuần im lặng", "dành cho em đúng", "dành cho tôi đúng"] },
+  { id: "exertion", canon: "khó thở khi gắng sức", phrases: ["thở không ra hơi", "leo … thở không nổi", "đi bộ … đã thở dốc", "mới đi … đã mệt thở", "leo cầu thang … thở dốc"] },
   { id: "fading", canon: "tình cảm nhạt dần", phrases: ["tình cảm nguội lạnh", "nguội lạnh như", "không còn mặn nồng"] },
 ];
 

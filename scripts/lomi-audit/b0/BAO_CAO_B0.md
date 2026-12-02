@@ -176,3 +176,12 @@ không thay khi đang theo mạch. Sau thu hẹp: gpt_fresh 138→140, các bộ
 
 Kết luận thật: phần lớn câu sai còn lại KHÔNG phải do lưới chót — là do một nhánh trong chuỗi send() giành câu sớm với câu đáp cụ thể
 (origin cho biết nhánh nào). Bước tiếp: từng nhánh giành sai hỏi routeVi trước khi trả lời (phủ quyết theo bằng chứng), đo bằng origin.
+
+## 11. Đợt 5–6 trên lõi (03/12 rạng sáng)
+
+• Lõi hỏi trước lớp "nghe nè" cuối send(); bảng đọc làm mới mỗi lượt; đo lõi đúng điều kiện trong app (bộ so dấu theo lượt):
+  khi lõi chắc thì đúng 92% (116/126 câu gpt_fresh).
+• Bộ dev mới (Claude tự viết): dev_b12 (từ vựng / định tuyến), dev_b13 (nấu với đồ có sẵn, chủ shop, app), dev_b14 (nói ngược),
+  dev_b15 (nhiều ý). Lần đầu 2/14, 8/14, 6/14, 8/12 → 10/14, 11/14, 10/14, 10/12.
+• An toàn: "tối về sẽ cho em biết tay" (không có chữ "dọa") giờ là lời doạ → lời an toàn; "biết tay", "tay nghề" không còn bị hỏi "chuyện ở tay".
+• gpt_fresh 140 → 146 (73,0%); gpt_clean 149, gpt_holdout 80, doclap 148 giữ nguyên. Toàn bộ test 3.187 qua, 985 câu 93%.

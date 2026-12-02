@@ -48,14 +48,14 @@ const BIZ_RE = VN(/\b((tính|định|muốn|đang|sắp|sẽ|nên|mới|cần|đ
 const SEEK_RE = VN(/\b(tìm|kiếm|gợi ý|chỉ (mình|em|tui|tôi|giùm|giúp)|ở đâu (bán|có)|chỗ nào|quán nào|tiệm nào|nơi nào|đâu bán|mua ở đâu|gần đây|gần nhất|quanh đây)\b/);
 /** Người nói đang nói chuyện KINH DOANH của mình (mở quán, bán hàng, khởi nghiệp, nhập hàng) — không phải nhờ tìm chỗ ăn chơi. */
 // 02/12 (đợt 4, dev_b11): việc VẬN HÀNH của người làm chủ — sắp ca, tuyển người, tiền công, đặt cọc, bom hàng, nhận làm tại nhà.
-const BIZ_OPS = VN(/\b((sắp|xếp|chia|phân) ca|nhân viên( \S+){0,2} (xin nghỉ|nghỉ việc|đi trễ|làm biếng)|(cần |muốn |đang )?tuyển (thêm )?(người|nhân viên|phục vụ|pha chế|thợ)|đăng tuyển|(lấy|nhận|đòi|thu) cọc|đặt cọc bao nhiêu|tiền cọc|tính (tiền )?công|tiền công|giá công|bom hàng|hàng hoàn|hoàn hàng|phí hoàn|khách (bom|không nhận|từ chối nhận)|nhận (may|làm|nấu|giặt|sửa|dạy|chụp|dọn)( \S+){0,3} (tại nhà|theo đơn|cho khách)|làm (bánh|đồ|hàng) (theo đơn|handmade)|nhập chung|giá sỉ|khách quen|tiền lời|lời lãi|giữ chân (nhân viên|người làm|thợ|khách)|(tìm|kiếm) (quán|nhà hàng|mối|đầu ra|chỗ)( \S+){0,4} (nhập|lấy hàng|lấy mối|nhập mối|mua sỉ)|nhập mối|đầu ra cho|(làm|mở|nhận) dịch vụ( \S+){0,8} (cho|để) (người|khách|bà con)( \S+){0,3} biết|(làm|có) dịch vụ( \S+){0,4} (kiếm|tìm|có) (thêm )?khách|(nhận|làm) (may|nấu|sửa|dọn|giặt|chụp)( \S+){0,4} (tại nhà|cơm tháng|theo đơn)( \S+){0,6} (khách|đơn))\b/);
+const BIZ_OPS = VN(/\b((sắp|xếp|chia|phân) ca|nhân viên( \S+){0,2} (xin nghỉ|nghỉ việc|đi trễ|làm biếng)|(cần |muốn |đang )?tuyển (thêm )?(người|nhân viên|phục vụ|pha chế|thợ)|đăng tuyển|(lấy|nhận|đòi|thu) cọc|đặt cọc bao nhiêu|tiền cọc|tính (tiền )?công|tiền công|giá công|bom hàng|hàng hoàn|hoàn hàng|phí hoàn|khách (bom|không nhận|từ chối nhận)|nhận (may|làm|nấu|giặt|sửa|dạy|chụp|dọn)( \S+){0,3} (tại nhà|theo đơn|cho khách)|làm (bánh|đồ|hàng) (theo đơn|handmade)|nhập chung|giá sỉ|khách quen|tiền lời|lời lãi|giữ chân (nhân viên|người làm|thợ|khách)|(tìm|kiếm) (quán|nhà hàng|mối|đầu ra|chỗ)( \S+){0,4} (nhập|lấy hàng|lấy mối|nhập mối|mua sỉ)|nhập mối|đầu ra cho|(làm|mở|nhận) dịch vụ( \S+){0,8} (cho|để) (người|khách|bà con)( \S+){0,3} biết|(làm|có) dịch vụ( \S+){0,4} (kiếm|tìm|có) (thêm )?khách|(nhận|làm) (may|nấu|sửa|dọn|giặt|chụp)( \S+){0,4} (tại nhà|cơm tháng|theo đơn)( \S+){0,6} (khách|đơn)|(chưa|không|chẳng) có (khách|mối|đơn)( \S+){0,4} (bắt đầu|làm sao|tìm|kiếm|nhận việc)|(tay nghề|máy may|máy ảnh|đồ nghề)( \S+){0,6} (chưa có khách|nhận việc))\b/);
 export function bizAct(raw: string): boolean {
   const n = n0(raw);
   if (!BIZ_RE.test(n) && !BIZ_OPS.test(n)) return false;
   // "có người GIẢ LÀM chủ quán nhắn tin xin tiền" — chuyện bị lừa, không phải người nói làm ăn
   if (VN(/\b(giả làm|giả danh|mạo danh|giả mạo|lừa|xin tiền|chuyển tiền|lừa đảo)\b/).test(n)) return false;
   // "nhập hàng ở đâu rẻ" vẫn là kinh doanh; chỉ nhường cho tìm chỗ khi câu hỏi chỗ MUA / ĂN mà không có động từ kinh doanh rõ
-  if (SEEK_RE.test(n) && !VN(/\b(khởi nghiệp|kinh doanh|nhập hàng|lấy hàng|nhập mối|lấy mối|đầu ra|làm dịch vụ|nhận (may|nấu|sửa|dọn)|mở (quán|tiệm|shop|cửa hàng|nhà hàng)|(tính|định|muốn|dự định) (mở|bán|kinh doanh|buôn))\b/).test(n)) return false;
+  if (SEEK_RE.test(n) && !BIZ_OPS.test(n) && !VN(/\b(khởi nghiệp|kinh doanh|nhập hàng|lấy hàng|nhập mối|lấy mối|đầu ra|làm dịch vụ|nhận (may|nấu|sửa|dọn)|mở (quán|tiệm|shop|cửa hàng|nhà hàng)|(tính|định|muốn|dự định) (mở|bán|kinh doanh|buôn))\b/).test(n)) return false;
   return true;
 }
 
@@ -214,7 +214,7 @@ export function bodyComplaint(raw: string): string | null {
   if (VN(/\b(con mèo|con chó|mèo|chó|cún|thú cưng)\b/).test(n)) return null;
   if (VN(/\b(chân|tay|mặt|lưng|đầu|cổ|tai|mắt) (bàn|ghế|tủ|giường|xe|máy|tường|cầu|núi|đồng hồ|búp bê|tượng)\b/).test(n)) return null;
   // "trước mặt", "sau lưng", "mặt bằng", "đầu tiên" — chỉ vị trí / từ ghép, không phải bộ phận cơ thể
-  const n2 = n.replace(VN(/\b(trước mặt|ra mặt|mặt bằng|mặt hàng|mặt tiền|bề mặt|sau lưng|đầu tiên|đầu tư|ban đầu|bắt đầu|đầu óc)\b/g), " ");
+  const n2 = n.replace(VN(/\b(trước mặt|ra mặt|mặt bằng|mặt hàng|mặt tiền|bề mặt|sau lưng|đầu tiên|đầu tư|ban đầu|bắt đầu|đầu óc|biết tay|ra tay|tay nghề|trong tay|bó tay|nhúng tay|tay chơi|tay trắng|đỡ tay|chân thành|chân dài|chân tay sai)\b/g), " ");
   const m = BODY_RE.exec(n2);
   if (!m || !COMPLAIN.test(n2)) return null;
   // câu gõ KHÔNG DẤU: chữ một âm tiết dễ trùng ("moi" là "mới" hay "môi", "tai" là "tài", "da" là "đã") → chỉ nhận tên bộ phận nhiều chữ
