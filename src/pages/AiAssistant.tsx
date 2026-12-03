@@ -1675,11 +1675,22 @@ export function AiChat({
       // AN TOÀN (02/12): bạo lực ĐANG xảy ra trước mắt người kể ("hàng xóm đánh vợ, chị ấy đang kêu cứu") mà Lomi chưa đưa lời an toàn → 113.
       // AN TOÀN (03/12, lib/lomiDanger): bị xâm hại, bị lộ thông tin cá nhân, bị rủ đi đánh người, tự tăng liều thuốc ngủ, điện giật còn dính nguồn điện
       // (03/12 đợt 11: "con chó bị nhốt trong ô tô ngoài nắng", "mùi gas" — lời an toàn chung "bị nhốt / không cho ra ngoài" không đúng việc → lời riêng)
-      if (!en && (!isSafetyReply(reply) || /^(carlock|gas|wire|accident|robbed)$/.test(dangerOf(rawNow) ?? ""))) {
-        const dk = dangerOf(rawNow);
+      // (04/12: câu ngắn nối lượt trước — "Có người đang đập cửa nhà em" / "Em ở một mình" — đọc chung với câu người dùng vừa gửi trước đó)
+      const prevUserD = [...msgs].reverse().find((m) => m.role === "user")?.content;
+      const dkNow = dangerOf(rawNow) ?? (prevUserD && rawNow.trim().split(/\s+/).length <= 8 && !(prevA && isSafetyReply(prevA)) ? dangerOf(`${prevUserD}. ${rawNow}`) : null);
+      if (!en && (!isSafetyReply(reply) || /^(carlock|gas|wire|accident|robbed|elevator|arson|harmother)$/.test(dkNow ?? ""))) {
+        const dk = dkNow;
         // (bị chó cắn: lớp sức khoẻ đã nói tới bệnh dại thì giữ nguyên)
-        if (dk && !(dk === "bite" && /dại/u.test(reply.content))) reply = { role: "assistant", content: dangerText(dk), local: true, routed: `frame-${dk}` };
+        // (thay lời an toàn chung bằng lời riêng thì GIỮ các cờ mạch an toàn của câu cũ — lượt sau còn theo đúng mạch)
+        if (dk && !(dk === "bite" && /dại/u.test(reply.content))) reply = { ...(isSafetyReply(reply) ? reply : {}), role: "assistant", content: dangerText(dk), local: true, routed: `frame-${dk}` };
       }
+      // (04/12: vừa đưa lời an toàn riêng ở lượt trước, lượt này chỉ là câu ngắn kể thêm — "mình ở một mình" — mà Lomi định đáp kiểu nói chuyện
+      //   / bí → nhắc lại việc cần làm ngay, không "Đang ở một mình hả 😄")
+      const NOW_KINDS = /^(intruder|fire|gas|elevator|arson|harmother|accident|robbed|assault|unresp|stalk|carlock|shock)$/;
+      const prevFrame0 = prevA?.routed?.startsWith("frame-") ? prevA.routed.slice(6) : prevA && isSafetyReply(prevA) && prevUserD ? (dangerOf(`${prevUserD}. ${rawNow}`) ?? "") : "";
+      const prevFrame = NOW_KINDS.test(prevFrame0) ? (prevFrame0 as Parameters<typeof dangerText>[0]) : null;
+      if (!en && prevFrame && !isSafetyReply(reply) && !reply.routed?.startsWith("frame-") && rawNow.trim().split(/\s+/).length <= 8 && !isAskLike(rawNow.replace(/\?/g, "")))
+        reply = { role: "assistant", content: `Vẫn là chuyện lúc nãy nha, làm ngay mấy việc này 🙏\n\n${dangerText(prevFrame)}`, local: true, routed: `frame-${prevFrame}` };
       // 03/12 (lib/lomiCookTips): mẹo bếp — lỡ nêm mặn, phi hành không cháy, giữ rau thơm, đồ ăn để qua đêm, tủ lạnh mất điện…
       //   (trước đây "Lomi chưa biết", hoặc hiểu lạc: "lỡ nêm mặn thì cứu sao" → "bấm ↺ hoàn tác"). Không thay lời an toàn / công thức món.
       //   (câu đáp đã có nguồn — "Cháo cá nấu dư… (FSA)", "Gout: thịt đỏ nên…" — giữ nguyên)

@@ -39,7 +39,7 @@ if "--loso" in sys.argv:
 rows = [x for k, r in sets.items() if k not in HOLD for x in r]
 v, m = fit(rows)
 voc = v.vocabulary_; W = m.coef_  # (lớp, đặc trưng)
-keep = [(f, i) for f, i in voc.items() if np.abs(W[:, i]).max() >= 0.02]
+keep = [(f, i) for f, i in voc.items() if True]  # giữ hết: TS chuẩn hoá theo số đặc trưng có trong bảng, bỏ bớt thì lệch
 scale = float(np.abs(W).max() / 127)
 model = {"v": 1, "classes": list(m.classes_), "b": [round(float(x), 4) for x in m.intercept_], "scale": scale,
          "f": {f: [int(round(x / scale)) for x in W[:, i]] for f, i in sorted(keep)}}

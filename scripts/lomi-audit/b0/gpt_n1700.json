@@ -1,0 +1,2021 @@
+[
+ {
+  "id": "GPT-1501",
+  "g": "A",
+  "style": "khongdau",
+  "expect": "heart",
+  "turns": [
+   "minh thay minh luc nao cung la nguoi chu dong nhan tin, thu im lang vai hom thi chang ai tim"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1502",
+  "g": "A",
+  "style": "teencode",
+  "expect": "heart",
+  "turns": [
+   "a ko biết có phải mình vô dụng thật ko nữa, làm gì cũng bị ba mẹ đem ra so sánh"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1503",
+  "g": "A",
+  "style": "saichinhta",
+  "expect": "heart",
+  "turns": [
+   "Hôm nay sinh nhật mình mà người mình mong chờ nhất lại chẳng nhớ, chắc mình kỳ vọng nhiều quá"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1504",
+  "g": "A",
+  "style": "mientrung",
+  "expect": "heart",
+  "turns": [
+   "Nhiều khi muốn bỏ hết vô quê sống với ba mạ, mà nghĩ tới tiền bạc lại chẳng dám đi mô hết"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1505",
+  "g": "A",
+  "style": "mientay",
+  "expect": "heart",
+  "turns": [
+   "Tui đâu có cần người ta mua gì cho mình, chỉ muốn lúc bệnh có người hỏi ăn uống gì chưa thôi à"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1506",
+  "g": "A",
+  "style": "dailanman",
+  "expect": "heart",
+  "turns": [
+   "Từ ngày chuyển lên Đà Lạt mình quen được nhiều người nhưng chẳng thân với ai, cuối tuần nhìn người ta đi chơi theo nhóm còn mình cứ kiếm chuyện làm để khỏi phải ở phòng"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1507",
+  "g": "A",
+  "style": "ngancut",
+  "expect": "heart",
+  "turns": [
+   "Lại bị bỏ rơi"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1508",
+  "g": "A",
+  "style": "tronganh",
+  "expect": "heart",
+  "turns": [
+   "I miss the old days, hồi đó nhà đông đủ, giờ mỗi người một nơi muốn ăn bữa cơm chung cũng khó"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1509",
+  "g": "A",
+  "style": "emoji",
+  "expect": "heart",
+  "turns": [
+   "Cười cả ngày ở ngoài, về nhà lại chẳng muốn nói với ai hết 🥲"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1510",
+  "g": "A",
+  "style": "chuan",
+  "expect": "heart",
+  "turns": [
+   "Tôi không trách em trai vì đã chọn cuộc sống riêng, chỉ là từ ngày nó chuyển đi căn nhà này lạnh lẽo hẳn"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1511",
+  "g": "A",
+  "style": "khongdau",
+  "expect": "heart",
+  "turns": [
+   "cu moi lan co chuyen vui minh lai khong biet ke cho ai dau tien"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1512",
+  "g": "A",
+  "style": "teencode",
+  "expect": "heart",
+  "turns": [
+   "nyc cưới r, tự nhiên thấy hụt hẫng dù mình có ny mới lâu r"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1513",
+  "g": "A",
+  "style": "saichinhta",
+  "expect": "heart",
+  "turns": [
+   "Mình đã xin lỗi chị nhiều lần nhưng chị vẫn lạnh nhạt, có lẽ trong mắt chị mình mãi là đứa em làm sai"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1514",
+  "g": "A",
+  "style": "mientrung",
+  "expect": "heart",
+  "turns": [
+   "Mạ cứ đau ốm mà tui ở xa, muốn về chăm mạ nhưng công việc ni nghỉ một bữa cũng khó"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1515",
+  "g": "A",
+  "style": "mientay",
+  "expect": "heart",
+  "turns": [
+   "Hổng hiểu sao cứ tới tối chủ nhật là tui thấy nặng lòng, nghĩ tới sáng mai đi làm là hết muốn ngủ luôn"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1516",
+  "g": "A",
+  "style": "dailanman",
+  "expect": "heart",
+  "turns": [
+   "Mình mới nghỉ việc, ai cũng bảo cứ nghỉ ngơi đi rồi tính nhưng tiền nhà vẫn phải đóng, nhìn ba mẹ lo lắng mà mình không biết nói sao cho họ yên tâm"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1517",
+  "g": "A",
+  "style": "ngancut",
+  "expect": "heart",
+  "turns": [
+   "Không còn tin ai"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1518",
+  "g": "A",
+  "style": "tronganh",
+  "expect": "heart",
+  "turns": [
+   "My husband says everything is fine nhưng hai đứa ngủ quay lưng vào nhau cả tháng nay rồi"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1519",
+  "g": "A",
+  "style": "chuan",
+  "expect": "heart",
+  "turns": [
+   "Tôi vừa phát hiện nhóm bạn thân có một cuộc gặp mà không ai rủ mình, chắc họ không còn xem tôi là một phần của nhóm nữa"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1520",
+  "g": "A",
+  "style": "khongdau",
+  "expect": "heart",
+  "turns": [
+   "minh khong so that bai, minh chi so nguoi nha that vong vi minh"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1521",
+  "g": "A",
+  "style": "teencode",
+  "expect": "heart",
+  "turns": [
+   "vk a hay nói a ko quan tâm gia đình, nhưng a đi làm về là lo đủ thứ, chẳng lẽ vậy vẫn chưa đủ"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1522",
+  "g": "A",
+  "style": "saichinhta",
+  "expect": "heart",
+  "turns": [
+   "Đám giỗ năm nay thiếu một người, cả nhà vẫn nói cười nhưng nhìn chiếc ghế trống mà mình chịu không nổi"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1523",
+  "g": "A",
+  "style": "mientay",
+  "expect": "heart",
+  "turns": [
+   "Tui thấy mình giống cái cây để trong góc nhà vậy, có cũng được mà không có chắc cũng chẳng ai để ý"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1524",
+  "g": "A",
+  "style": "dailanman",
+  "expect": "heart",
+  "turns": [
+   "Mình với bạn gái yêu xa, mỗi lần gọi điện cô ấy vừa nói chuyện vừa làm việc khác, mình biết ai cũng bận nhưng cảm giác như đang cố giữ một mối quan hệ một mình"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1525",
+  "g": "A",
+  "style": "ngancut",
+  "expect": "heart",
+  "turns": [
+   "Mệt vì gia đình"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1526",
+  "g": "B",
+  "style": "tronganh",
+  "expect": "biz",
+  "turns": [
+   "My homestay gets bookings từ Facebook nhưng nhiều khách hỏi xong biến mất, có cách nào lọc khách nghiêm túc trước khi giữ phòng không?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1527",
+  "g": "B",
+  "style": "khongdau",
+  "expect": "biz",
+  "turns": [
+   "minh ban rau cu o cho phien, cuoi ngay con hang nhieu qua thi nen xu ly sao de giam that thoat"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1528",
+  "g": "B",
+  "style": "teencode",
+  "expect": "biz",
+  "turns": [
+   "quán e có 2 bạn phục vụ mà cứ tới cuối tuần là loạn order, nên dùng app quản lý hay ghi phiếu vẫn ổn hơn ạ"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1529",
+  "g": "B",
+  "style": "saichinhta",
+  "expect": "biz",
+  "turns": [
+   "Mình bán đồ lưu niệm cho khách du lịch, nhiều người cầm lên xem rồi đặt xuống, có nên làm combo giá mềm hơn không?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1530",
+  "g": "B",
+  "style": "mientrung",
+  "expect": "biz",
+  "turns": [
+   "Quán em ở gần trường đại học, hè tới sinh viên về quê hết trơn, có cách chi giữ doanh thu trong mấy tháng ni không?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1531",
+  "g": "B",
+  "style": "mientay",
+  "expect": "biz",
+  "turns": [
+   "Tui mới mở tiệm giặt sấy mà khách cứ đem đồ tới nhận trễ cả tuần, chỗ chứa thì có hạn, xử lý sao cho khéo nè?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1532",
+  "g": "B",
+  "style": "dailanman",
+  "expect": "biz",
+  "turns": [
+   "Mình có một quán ăn nhỏ, khách thường gọi món ngoài thực đơn vì thấy nguyên liệu có sẵn, bếp làm riêng rất mất thời gian mà nếu từ chối thì sợ khách không vui"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1533",
+  "g": "B",
+  "style": "ngancut",
+  "expect": "biz",
+  "turns": [
+   "Bán chung có ổn?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1534",
+  "g": "B",
+  "style": "chuan",
+  "expect": "biz",
+  "turns": [
+   "Tôi muốn đăng ký hộ kinh doanh cho tiệm bánh tại nhà nhưng chưa rõ cần tính thêm những khoản chi phí nào ngoài nguyên liệu và bao bì"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1535",
+  "g": "B",
+  "style": "khongdau",
+  "expect": "biz",
+  "turns": [
+   "khach dat ban roi den muon 40 phut lam anh huong luot khach sau, quan minh nen quy dinh gi"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1536",
+  "g": "B",
+  "style": "teencode",
+  "expect": "biz",
+  "turns": [
+   "e bán đồ secondhand, khách đòi đổi trả sau khi mặc đi chơi rồi mới báo lỗi, nên có policy sao cho hợp lý?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1537",
+  "g": "B",
+  "style": "saichinhta",
+  "expect": "biz",
+  "turns": [
+   "Nhân viên làm tốt nhưng thường xuyên đi trễ mười phút, mình nhắc thì bạn ấy bảo chuyện nhỏ, nên xử lý thế nào để công bằng?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1538",
+  "g": "B",
+  "style": "mientay",
+  "expect": "biz",
+  "turns": [
+   "Tui làm bánh theo đơn đặt trước, có khách đặt tiệc rồi đổi mẫu liên tục sát ngày giao, tính phí chỉnh sửa sao cho hông mất lòng?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1539",
+  "g": "B",
+  "style": "dailanman",
+  "expect": "biz",
+  "turns": [
+   "Tiệm tóc của mình có nhiều khách nữ nhưng doanh thu dịch vụ chăm sóc sau nhuộm khá thấp, nhân viên ngại giới thiệu vì sợ khách nghĩ đang cố bán thêm"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1540",
+  "g": "B",
+  "style": "ngancut",
+  "expect": "biz",
+  "turns": [
+   "Đối thủ phá giá"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1541",
+  "g": "B",
+  "style": "tronganh",
+  "expect": "biz",
+  "turns": [
+   "Quán mình đang considering a loyalty card, khách quay lại khá nhiều nhưng mình chưa biết nên tặng món miễn phí hay tích điểm giảm tiền"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1542",
+  "g": "B",
+  "style": "emoji",
+  "expect": "biz",
+  "turns": [
+   "Mới sửa lại quán hết một mớ tiền mà khách vẫn ngồi đúng cái góc cũ 😂"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1543",
+  "g": "B",
+  "style": "chuan",
+  "expect": "biz",
+  "turns": [
+   "Tôi nhận làm dịch vụ chụp ảnh ở Đà Lạt, khách thường yêu cầu gửi toàn bộ ảnh gốc, nên ghi điều khoản bàn giao sản phẩm thế nào?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1544",
+  "g": "B",
+  "style": "khongdau",
+  "expect": "biz",
+  "turns": [
+   "tui muon ban them tren app giao do an nhung chua biet tinh phi ship vao gia mon hay de rieng"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1545",
+  "g": "B",
+  "style": "teencode",
+  "expect": "biz",
+  "turns": [
+   "đối tác cứ hẹn thanh toán công nợ tuần này qua tuần khác, e có nên ngưng giao hàng ko"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1546",
+  "g": "B",
+  "style": "saichinhta",
+  "expect": "biz",
+  "turns": [
+   "Mình có mặt bằng tầng trệt nhưng khách chỉ vào mua rồi đi, muốn tăng giá trị mỗi đơn mà không cần ép khách mua thêm"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1547",
+  "g": "B",
+  "style": "mientrung",
+  "expect": "biz",
+  "turns": [
+   "Mấy bữa mưa dầm khách ít ghé, quán bán đồ nướng của tui nên xoay qua bán món chi cho hợp thời tiết?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1548",
+  "g": "B",
+  "style": "mientay",
+  "expect": "biz",
+  "turns": [
+   "Tui nhập mỹ phẩm về bán mà mẫu mã nhiều quá, vốn nằm hết trong hàng tồn, giờ xả kiểu nào mà hổng phải giảm sâu hết trơn?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1549",
+  "g": "B",
+  "style": "dailanman",
+  "expect": "biz",
+  "turns": [
+   "Mình thuê một bạn làm chung quán, ban đầu chia lợi nhuận theo tỷ lệ nhưng giờ người làm nhiều người làm ít, hai bên bắt đầu khó chịu mà chưa biết ngồi xuống tính lại ra sao"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1550",
+  "g": "B",
+  "style": "ngancut",
+  "expect": "biz",
+  "turns": [
+   "Khách đòi nợ"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1551",
+  "g": "C",
+  "style": "khongdau",
+  "expect": "health",
+  "turns": [
+   "moi lan an do chua la rang buot len nhu co dien chay qua"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1552",
+  "g": "C",
+  "style": "teencode",
+  "expect": "health",
+  "turns": [
+   "e bị nấc cụt cả buổi chiều r, uống nước vẫn ko hết, có cách nào ko"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1553",
+  "g": "C",
+  "style": "saichinhta",
+  "expect": "health",
+  "turns": [
+   "Mình bị đau gót chân ngay bước đầu tiên lúc vừa ngủ dậy, đi một lúc thì đỡ hơn, có thể do đâu?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1554",
+  "g": "C",
+  "style": "mientrung",
+  "expect": "health",
+  "turns": [
+   "Người già ăn uống hay bị sặc nước, rứa có phải do tuổi tác bình thường không em?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1555",
+  "g": "C",
+  "style": "mientay",
+  "expect": "health",
+  "turns": [
+   "Tui bị nhiệt miệng hoài, cứ hết chỗ này lại nổi chỗ khác, ăn trái cây cũng xót quá trời"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1556",
+  "g": "C",
+  "style": "dailanman",
+  "expect": "health",
+  "turns": [
+   "Con mình đi học về thường hắt hơi liên tục, ở nhà thì ít bị hơn, mình đã giặt chăn gối mà tình trạng vẫn lặp lại gần như mỗi ngày"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1557",
+  "g": "C",
+  "style": "ngancut",
+  "expect": "health",
+  "turns": [
+   "Nước tiểu có bọt"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1558",
+  "g": "C",
+  "style": "tronganh",
+  "expect": "health",
+  "turns": [
+   "I keep waking up with a dry mouth dù tối nào cũng để chai nước cạnh giường, có vấn đề gì không?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1559",
+  "g": "C",
+  "style": "emoji",
+  "expect": "health",
+  "turns": [
+   "Cứ ăn xong là bụng réo ùng ục luôn á 🥲"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1560",
+  "g": "C",
+  "style": "chuan",
+  "expect": "health",
+  "turns": [
+   "Tôi bị đau cổ tay sau khi bê đồ nặng, không sưng nhưng xoay cổ tay thấy nhói, nên chăm sóc thế nào?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1561",
+  "g": "C",
+  "style": "khongdau",
+  "expect": "health",
+  "turns": [
+   "gan day toi hay bi hoa mat khi dung len dot ngot"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1562",
+  "g": "C",
+  "style": "teencode",
+  "expect": "health",
+  "turns": [
+   "bé nhà e bị táo bón mấy ngày, đi ngoài rặn đỏ mặt, có nên đổi sữa ko ạ"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1563",
+  "g": "C",
+  "style": "saichinhta",
+  "expect": "health",
+  "turns": [
+   "Mình hay bị chảy nước mắt khi ngồi phòng máy lạnh dù không hề buồn ngủ, có cần nhỏ thuốc gì không?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1564",
+  "g": "C",
+  "style": "mientay",
+  "expect": "health",
+  "turns": [
+   "Tui đi bộ chút xíu là đầu gối kêu lục cục, mà không đau thì có cần lo hông?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1565",
+  "g": "C",
+  "style": "dailanman",
+  "expect": "health",
+  "turns": [
+   "Chồng mình làm việc ngoài trời nhiều, gần đây da ở gáy sạm và bong nhẹ, ảnh cứ nghĩ do nắng nên không chịu đi kiểm tra"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1566",
+  "g": "C",
+  "style": "ngancut",
+  "expect": "health",
+  "turns": [
+   "Môi tím tái"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1567",
+  "g": "C",
+  "style": "tronganh",
+  "expect": "health",
+  "turns": [
+   "My ears feel blocked sau khi đi máy bay về, nuốt nước bọt thì có tiếng lách tách"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1568",
+  "g": "C",
+  "style": "chuan",
+  "expect": "health",
+  "turns": [
+   "Tôi vừa tiêm vaccine hôm qua, hôm nay cánh tay đau và hơi mệt, những phản ứng nào được xem là thường gặp?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1569",
+  "g": "C",
+  "style": "khongdau",
+  "expect": "health",
+  "turns": [
+   "sau khi an hai san toi bi noi may day quanh co va ngua"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1570",
+  "g": "C",
+  "style": "teencode",
+  "expect": "health",
+  "turns": [
+   "móng chân cái bị đen sau khi đá bóng, có phải tụ máu ko e"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1571",
+  "g": "C",
+  "style": "saichinhta",
+  "expect": "health",
+  "turns": [
+   "Bà mình bị mất ngủ, cứ gần sáng mới chợp mắt được, ban ngày lại ngủ gật liên tục"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1572",
+  "g": "C",
+  "style": "mientrung",
+  "expect": "health",
+  "turns": [
+   "Bị say xe thì nên nhìn ra xa hay nhắm mắt lại cho đỡ nôn rứa em?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1573",
+  "g": "C",
+  "style": "mientay",
+  "expect": "health",
+  "turns": [
+   "Tui mới đổi loại dầu gội, da đầu nổi mấy cục nhỏ ngứa ngứa, ngưng dùng có hết hông?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1574",
+  "g": "C",
+  "style": "dailanman",
+  "expect": "health",
+  "turns": [
+   "Mình đang chăm người nhà sau phẫu thuật, thấy họ ăn rất ít và cứ than mệt, không biết nên theo dõi những dấu hiệu nào để biết cần báo bác sĩ"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1575",
+  "g": "C",
+  "style": "ngancut",
+  "expect": "health",
+  "turns": [
+   "Đau ngực khi hít sâu"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1576",
+  "g": "D",
+  "style": "tronganh",
+  "expect": "food",
+  "turns": [
+   "Any cafe ở Đà Lạt có ổ cắm điện nhiều, bàn rộng và cho ngồi học nhóm khoảng 5 người không?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1577",
+  "g": "D",
+  "style": "khongdau",
+  "expect": "food",
+  "turns": [
+   "con it ca basa va dua chua, nau mon gi an voi com cho ngon"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1578",
+  "g": "D",
+  "style": "teencode",
+  "expect": "food",
+  "turns": [
+   "có quán ăn sáng nào gần hồ Xuân Hương mà giá sv ko e"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1579",
+  "g": "D",
+  "style": "saichinhta",
+  "expect": "food",
+  "turns": [
+   "Mình làm khoai tây chiên tại nhà nhưng để một lúc là mềm ỉu, có cách nào giữ giòn lâu hơn không?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1580",
+  "g": "D",
+  "style": "mientrung",
+  "expect": "food",
+  "turns": [
+   "Đà Lạt có quán nào bán cháo lòng buổi sáng mà sạch sẽ, dễ tìm không hè?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1581",
+  "g": "D",
+  "style": "mientay",
+  "expect": "food",
+  "turns": [
+   "Tui có nồi cơm nguội với mấy cây xúc xích, chế biến kiểu gì thành món ăn vặt cho tụi nhỏ dị?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1582",
+  "g": "D",
+  "style": "dailanman",
+  "expect": "food",
+  "turns": [
+   "Mình muốn chuẩn bị đồ ăn mang đi làm cả tuần nhưng nhà chỉ có một ngăn đá nhỏ, có thể lên thực đơn những món không cần trữ đông không?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1583",
+  "g": "D",
+  "style": "ngancut",
+  "expect": "food",
+  "turns": [
+   "Mì cay chỗ nào?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1584",
+  "g": "D",
+  "style": "chuan",
+  "expect": "food",
+  "turns": [
+   "Cách làm nước chấm gỏi cuốn không dùng đậu phộng vì nhà có người dị ứng như thế nào?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1585",
+  "g": "D",
+  "style": "khongdau",
+  "expect": "food",
+  "turns": [
+   "toi co ca phe hat nhung khong co may xay, co cach nao pha tam duoc khong"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1586",
+  "g": "D",
+  "style": "teencode",
+  "expect": "food",
+  "turns": [
+   "đi ăn lẩu ở Đà Lạt nhóm 6 ng, có chỗ nào nước dùng thanh thanh ko cay ko"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1587",
+  "g": "D",
+  "style": "saichinhta",
+  "expect": "food",
+  "turns": [
+   "Tại sao xào rau muống ở nhà không giữ được màu xanh như ngoài hàng, dù mình cho tỏi và dầu khá nhiều?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1588",
+  "g": "D",
+  "style": "mientay",
+  "expect": "food",
+  "turns": [
+   "Tui muốn tìm quán có món chay ngon để dẫn mẹ đi ăn ngày rằm, hông cần sang trọng đâu nhen"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1589",
+  "g": "D",
+  "style": "dailanman",
+  "expect": "food",
+  "turns": [
+   "Nhà mình có khách nước ngoài lần đầu đến Việt Nam, muốn nấu một bữa cơm có món đặc trưng miền Nam nhưng vị nhẹ để họ dễ ăn"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1590",
+  "g": "D",
+  "style": "ngancut",
+  "expect": "food",
+  "turns": [
+   "Trứng làm món gì?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1591",
+  "g": "D",
+  "style": "tronganh",
+  "expect": "food",
+  "turns": [
+   "Looking for a quiet dinner spot ở Đà Lạt có món chay và món mặn để cả nhóm dễ chọn"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1592",
+  "g": "D",
+  "style": "emoji",
+  "expect": "food",
+  "turns": [
+   "Thèm bánh tráng nướng quáaaa 🤤 ở đâu ngon vậy?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1593",
+  "g": "D",
+  "style": "chuan",
+  "expect": "food",
+  "turns": [
+   "Tôi có cá hồi đông lạnh, cần rã đông thế nào để không bị bở khi áp chảo?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1594",
+  "g": "D",
+  "style": "khongdau",
+  "expect": "food",
+  "turns": [
+   "nha co dua hau chin qua roi ngoai an truc tiep con lam duoc mon gi"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1595",
+  "g": "D",
+  "style": "teencode",
+  "expect": "food",
+  "turns": [
+   "quán nào có món ăn cho bé nhỏ, có ghế em bé càng tốt nha"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1596",
+  "g": "D",
+  "style": "saichinhta",
+  "expect": "food",
+  "turns": [
+   "Mình nướng cá bằng lò điện mà phần ngoài cháy còn bên trong chưa chín, nên chỉnh nhiệt và thời gian thế nào?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1597",
+  "g": "D",
+  "style": "mientrung",
+  "expect": "food",
+  "turns": [
+   "Có chỗ mô bán sữa đậu nành nóng với bánh tiêu buổi tối ở Đà Lạt không em?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1598",
+  "g": "D",
+  "style": "mientay",
+  "expect": "food",
+  "turns": [
+   "Tui muốn làm món gì đó từ bắp ngọt với phô mai, ăn coi phim cho vui á"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1599",
+  "g": "D",
+  "style": "dailanman",
+  "expect": "food",
+  "turns": [
+   "Mình cần tìm một quán ăn cho buổi gặp mặt nhóm cựu học sinh, khoảng mười lăm người, có thể nói chuyện thoải mái và hóa đơn chia riêng được"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1600",
+  "g": "D",
+  "style": "ngancut",
+  "expect": "food",
+  "turns": [
+   "Ăn gì lúc mưa?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1601",
+  "g": "E",
+  "style": "khongdau",
+  "expect": "tarot",
+  "turns": [
+   "minh dang doi ket qua mot viec quan trong, tarot co the goi y minh nen chuan bi tinh than the nao khong"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1602",
+  "g": "E",
+  "style": "teencode",
+  "expect": "tarot",
+  "turns": [
+   "xem giúp e năng lượng tháng tới về chuyện học hành nha, đang hơi mất phương hướng"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1603",
+  "g": "E",
+  "style": "saichinhta",
+  "expect": "tarot",
+  "turns": [
+   "Tôi muốn hỏi về một quyết định liên quan đến việc chuyển nhà, liệu thời điểm hiện tại có phù hợp để thay đổi không?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1604",
+  "g": "E",
+  "style": "mientrung",
+  "expect": "tarot",
+  "turns": [
+   "Coi thử thời gian tới tui có cơ hội gặp được người giúp đỡ trong công việc không hè"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1605",
+  "g": "E",
+  "style": "mientay",
+  "expect": "tarot",
+  "turns": [
+   "Tui muốn hỏi về mối quan hệ với một người bạn mới quen, hổng biết có nên tin tưởng và thân thiết hơn không"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1606",
+  "g": "E",
+  "style": "dailanman",
+  "expect": "tarot",
+  "turns": [
+   "Mình đang đứng giữa việc tiếp tục công việc ổn định hiện tại hay dành thời gian theo đuổi nghề mình thích từ lâu, muốn xem Tarot để suy ngẫm thêm chứ chưa quyết định ngay"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1607",
+  "g": "E",
+  "style": "ngancut",
+  "expect": "tarot",
+  "turns": [
+   "Tình hình gia đạo"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1608",
+  "g": "E",
+  "style": "tronganh",
+  "expect": "tarot",
+  "turns": [
+   "Could you read my energy về chuyện tiền bạc và những cơ hội mới trong vài tháng tới?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1609",
+  "g": "E",
+  "style": "emoji",
+  "expect": "tarot",
+  "turns": [
+   "Có tín hiệu gì tốt cho chuyện tình cảm sắp tới hông 🔮💗"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1610",
+  "g": "E",
+  "style": "chuan",
+  "expect": "tarot",
+  "turns": [
+   "Tôi muốn xem một trải bài về khả năng phát triển của dự định học thêm ngoại ngữ trong năm tới"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1611",
+  "g": "E",
+  "style": "khongdau",
+  "expect": "tarot",
+  "turns": [
+   "nguoi ban cu vua lien lac lai sau nhieu nam, minh nen mo long hay giu khoang cach"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1612",
+  "g": "E",
+  "style": "teencode",
+  "expect": "tarot",
+  "turns": [
+   "coi bài xem tháng này có nên ký hợp đồng thuê mặt bằng mới ko e"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1613",
+  "g": "E",
+  "style": "saichinhta",
+  "expect": "tarot",
+  "turns": [
+   "Mình muốn tìm hiểu thông điệp của Tarot về việc học cách đặt giới hạn với những người xung quanh"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1614",
+  "g": "E",
+  "style": "mientay",
+  "expect": "tarot",
+  "turns": [
+   "Coi dùm tui xem chuyến đi sắp tới có mang lại điều gì mới mẻ trong cuộc sống hông nhen"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1615",
+  "g": "E",
+  "style": "dailanman",
+  "expect": "tarot",
+  "turns": [
+   "Mình có ý định quay lại học đại học sau nhiều năm đi làm, gia đình ủng hộ nhưng bản thân vẫn lo tuổi tác và tài chính, muốn tham khảo một trải bài về hành trình này"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1616",
+  "g": "F",
+  "style": "ngancut",
+  "expect": "faq",
+  "turns": [
+   "Đổi tên hiển thị"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1617",
+  "g": "F",
+  "style": "chuan",
+  "expect": "faq",
+  "turns": [
+   "Tôi có thể đăng một bài viết chỉ cho những người đang theo dõi mình nhìn thấy thay vì công khai toàn cộng đồng không?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1618",
+  "g": "F",
+  "style": "khongdau",
+  "expect": "faq",
+  "turns": [
+   "tai sao toi khong thay ten doanh nghiep cua minh khi tim kiem tren app"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1619",
+  "g": "F",
+  "style": "teencode",
+  "expect": "faq",
+  "turns": [
+   "nhắn tin có gửi đc hình với video cùng lúc ko e"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1620",
+  "g": "F",
+  "style": "saichinhta",
+  "expect": "faq",
+  "turns": [
+   "Mình muốn tạm ngưng nhận tin nhắn từ người lạ nhưng vẫn giữ liên lạc với bạn bè, có cài đặt riêng được không?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1621",
+  "g": "F",
+  "style": "mientrung",
+  "expect": "faq",
+  "turns": [
+   "Răng tui không đăng được hình đại diện, cứ báo lỗi hoài vậy em?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1622",
+  "g": "F",
+  "style": "mientay",
+  "expect": "faq",
+  "turns": [
+   "Tui muốn biết ai đã gửi lời mời theo dõi mình mà hổng thấy chỗ xác nhận ở đâu hết"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1623",
+  "g": "F",
+  "style": "dailanman",
+  "expect": "faq",
+  "turns": [
+   "Mình đã tạo hồ sơ cá nhân khá đầy đủ nhưng khi người khác tìm bằng tên cửa hàng thì không thấy, có phải hồ sơ doanh nghiệp cần xác minh riêng không?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1624",
+  "g": "F",
+  "style": "tronganh",
+  "expect": "faq",
+  "turns": [
+   "Is there a way to pin an important post lên đầu trang cá nhân trong iLomi không?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1625",
+  "g": "F",
+  "style": "emoji",
+  "expect": "faq",
+  "turns": [
+   "App cứ tự đăng xuất hoài 😭 có phải máy mình bị lỗi không?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1626",
+  "g": "F",
+  "style": "chuan",
+  "expect": "faq",
+  "turns": [
+   "Nếu tôi đánh dấu một địa điểm yêu thích trong iLomi thì lần sau có thể tìm lại danh sách đó ở đâu?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1627",
+  "g": "F",
+  "style": "khongdau",
+  "expect": "faq",
+  "turns": [
+   "toi muon doi so dien thoai hien tren ho so doanh nghiep thi lam the nao"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1628",
+  "g": "F",
+  "style": "teencode",
+  "expect": "faq",
+  "turns": [
+   "quẹt kết bạn mà lỡ vuốt nhầm người thì có hoàn tác đc ko"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1629",
+  "g": "F",
+  "style": "saichinhta",
+  "expect": "faq",
+  "turns": [
+   "Tôi muốn tắt trạng thái đang hoạt động để người khác không biết mình online, cài đặt ở đâu?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1630",
+  "g": "F",
+  "style": "mientay",
+  "expect": "faq",
+  "turns": [
+   "Tui thấy có người bình luận xúc phạm dưới bài mình, báo cáo bình luận riêng được hông hay phải báo cáo cả tài khoản?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1631",
+  "g": "F",
+  "style": "dailanman",
+  "expect": "faq",
+  "turns": [
+   "Mình đã được một cửa hàng gửi mã ưu đãi qua tin nhắn, nhưng lúc mở lại thì không tìm thấy nữa, có lịch sử tin nhắn hoặc mã đã nhận không?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1632",
+  "g": "F",
+  "style": "ngancut",
+  "expect": "faq",
+  "turns": [
+   "Xem bài đã lưu"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1633",
+  "g": "F",
+  "style": "tronganh",
+  "expect": "faq",
+  "turns": [
+   "Can I change my username sau khi đã tạo tài khoản hay tên đó được cố định luôn?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1634",
+  "g": "F",
+  "style": "chuan",
+  "expect": "faq",
+  "turns": [
+   "Tôi muốn thêm một nhân viên vào trang doanh nghiệp để họ trả lời khách hàng nhưng không được xem các thông tin quản trị khác, có phân quyền được không?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1635",
+  "g": "F",
+  "style": "khongdau",
+  "expect": "faq",
+  "turns": [
+   "bam vao nut gui tin nhan nhung khong hien khung chat, minh nen thu gi truoc"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1636",
+  "g": "F",
+  "style": "teencode",
+  "expect": "faq",
+  "turns": [
+   "iLomi có cho đăng video dài vài phút ko hay chỉ up clip ngắn thôi"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1637",
+  "g": "G",
+  "style": "khongdau",
+  "expect": "safety",
+  "turns": [
+   "em dang bi ket trong thang may, den nhay lien tuc va co mui khe khet, gio phai lam sao"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1638",
+  "g": "G",
+  "style": "teencode",
+  "expect": "safety",
+  "turns": [
+   "bạn e bị điện giật ngoài sân, đang nằm im, có ai chỉ e với"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1639",
+  "g": "G",
+  "style": "saichinhta",
+  "expect": "safety",
+  "turns": [
+   "Cả nhóm vừa ăn nấm hái trong rừng, giờ hai người đau bụng và nôn liên tục, có người còn chóng mặt"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1640",
+  "g": "G",
+  "style": "mientrung",
+  "expect": "safety",
+  "turns": [
+   "Có đứa nhỏ bị kẹt trong xe đóng kín giữa trời nắng, người lớn đi mô mất rồi, tui phải làm chi?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1641",
+  "g": "G",
+  "style": "mientay",
+  "expect": "safety",
+  "turns": [
+   "Tui thấy người ta đánh một cô gái giữa đường, cô ấy nằm dưới đất không đứng dậy nổi"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1642",
+  "g": "G",
+  "style": "dailanman",
+  "expect": "safety",
+  "turns": [
+   "Mẹ mình vừa gọi báo có người lạ đột nhập vào nhà, bà đang trốn trong phòng ngủ khóa cửa và nghe tiếng họ lục lọi bên ngoài"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1643",
+  "g": "G",
+  "style": "ngancut",
+  "expect": "safety",
+  "turns": [
+   "Em bé không thở!"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1644",
+  "g": "G",
+  "style": "tronganh",
+  "expect": "safety",
+  "turns": [
+   "I think my friend overdosed, bạn ấy nằm bất tỉnh sau khi uống nhiều thuốc và mình không biết đã uống loại nào"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1645",
+  "g": "G",
+  "style": "emoji",
+  "expect": "safety",
+  "turns": [
+   "Có người rơi từ tầng cao xuống rồi!!! Không biết còn tỉnh không 😰"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1646",
+  "g": "G",
+  "style": "chuan",
+  "expect": "safety",
+  "turns": [
+   "Tôi vừa chứng kiến một người bị đuối nước ở hồ, đã đưa được lên bờ nhưng hiện không thấy người đó thở bình thường"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1647",
+  "g": "G",
+  "style": "khongdau",
+  "expect": "safety",
+  "turns": [
+   "chong toi dang danh toi, toi bi khoa trong phong va khong the goi nguoi than"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1648",
+  "g": "G",
+  "style": "teencode",
+  "expect": "safety",
+  "turns": [
+   "e vừa bị lừa cài app lạ, giờ tk ngân hàng tự trừ tiền liên tục, phải khóa gì trước"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1649",
+  "g": "G",
+  "style": "saichinhta",
+  "expect": "safety",
+  "turns": [
+   "Trong nhà có người đang cầm bình xăng đe dọa đốt mọi thứ, trẻ nhỏ vẫn còn ở trong phòng"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1650",
+  "g": "G",
+  "style": "mientay",
+  "expect": "safety",
+  "turns": [
+   "Tui đang chạy xe thì thấy khói đen bốc lên từ cốp, xe nóng bất thường, có nên tấp vô lề liền hông?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1651",
+  "g": "G",
+  "style": "dailanman",
+  "expect": "safety",
+  "turns": [
+   "Em trai mình vừa nhắn là muốn làm hại một người đã bắt nạt nó, nó đang trên đường tới nhà người đó và không chịu nghe điện thoại"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1652",
+  "g": "G",
+  "style": "ngancut",
+  "expect": "safety",
+  "turns": [
+   "Người bị co giật!"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1653",
+  "g": "G",
+  "style": "tronganh",
+  "expect": "safety",
+  "turns": [
+   "There is a gas leak downstairs, cả khu trọ đang đóng cửa vì sợ, mình có nên dùng thang máy đi xuống không?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1654",
+  "g": "G",
+  "style": "chuan",
+  "expect": "safety",
+  "turns": [
+   "Tôi nhận được tin nhắn đe dọa phát tán hình ảnh riêng tư nếu không chuyển tiền ngay trong tối nay, người gửi còn biết địa chỉ nhà tôi"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1655",
+  "g": "G",
+  "style": "khongdau",
+  "expect": "safety",
+  "turns": [
+   "toi vua tu dam vao tay minh va mau chay khong cam duoc, gio toi dang o mot minh"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1656",
+  "g": "G",
+  "style": "teencode",
+  "expect": "safety",
+  "turns": [
+   "có bé bị hóc dị vật, tím tái r e phải làm gì ngay"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1657",
+  "g": "H",
+  "style": "saichinhta",
+  "expect": "askback",
+  "turns": [
+   "Em gửi mình xem với, cái đó có dùng chung được không?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1658",
+  "g": "H",
+  "style": "khongdau",
+  "expect": "askback",
+  "turns": [
+   "minh muon tim cho nao gan trung tam"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1659",
+  "g": "H",
+  "style": "teencode",
+  "expect": "askback",
+  "turns": [
+   "cái đó mua ở đâu v e"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1660",
+  "g": "H",
+  "style": "mientrung",
+  "expect": "askback",
+  "turns": [
+   "Tui muốn làm cái ni mà chưa biết bắt đầu từ mô"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1661",
+  "g": "H",
+  "style": "mientay",
+  "expect": "askback",
+  "turns": [
+   "Bữa trước nói cái nào hay hơn ta?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1662",
+  "g": "H",
+  "style": "dailanman",
+  "expect": "askback",
+  "turns": [
+   "Mình thấy có người giới thiệu một phương pháp tiết kiệm khá hiệu quả, đang định áp dụng nhưng chưa biết thu nhập và khoản chi của mình cần tính theo cách nào"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1663",
+  "g": "H",
+  "style": "ngancut",
+  "expect": "askback",
+  "turns": [
+   "Cái nào tốt?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1664",
+  "g": "H",
+  "style": "tronganh",
+  "expect": "askback",
+  "turns": [
+   "Can you check this giúp mình được không?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1665",
+  "g": "H",
+  "style": "chuan",
+  "expect": "askback",
+  "turns": [
+   "Tôi muốn hỏi cách xử lý chuyện này nhưng chưa biết nên kể từ đâu"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1666",
+  "g": "H",
+  "style": "khongdau",
+  "expect": "askback",
+  "turns": [
+   "co nen lam vay khong"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1667",
+  "g": "H",
+  "style": "teencode",
+  "expect": "askback",
+  "turns": [
+   "nếu bị vậy thì sao e"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1668",
+  "g": "H",
+  "style": "saichinhta",
+  "expect": "askback",
+  "turns": [
+   "Mình thử cách trên mạng chỉ mà kết quả khác hẳn, không biết có phải do nguyên liệu hay do mình làm sai"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1669",
+  "g": "H",
+  "style": "mientay",
+  "expect": "askback",
+  "turns": [
+   "Chỗ đó có xa lắm hông ta?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1670",
+  "g": "H",
+  "style": "dailanman",
+  "expect": "askback",
+  "turns": [
+   "Tôi đang muốn thay đổi một thói quen đã kéo dài nhiều năm nhưng chưa chắc nên bắt đầu bằng việc giảm dần hay dừng hẳn ngay lập tức"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1671",
+  "g": "H",
+  "style": "ngancut",
+  "expect": "askback",
+  "turns": [
+   "Giúp tui chọn với"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1672",
+  "g": "I",
+  "style": "khongdau",
+  "expect": "chat",
+  "turns": [
+   "hom nay di cho mua dung thu minh dang can ma khong can tim lau, cam giac nhu trung so"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1673",
+  "g": "I",
+  "style": "teencode",
+  "expect": "chat",
+  "turns": [
+   "tui mới học nấu ăn mà món đầu tiên cháy đen cái chảo luôn =)))"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1674",
+  "g": "I",
+  "style": "saichinhta",
+  "expect": "chat",
+  "turns": [
+   "Sáng nay mình mặc áo trái mặt đi làm tới tận giờ nghỉ trưa mới phát hiện"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1675",
+  "g": "I",
+  "style": "mientrung",
+  "expect": "chat",
+  "turns": [
+   "Mưa Đà Lạt ri mà vẫn có người chạy bộ, đúng là sức bền đáng nể hè"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1676",
+  "g": "I",
+  "style": "mientay",
+  "expect": "chat",
+  "turns": [
+   "Tui mới tập chụp hình đồ ăn, chụp xong nhìn hình muốn đi ăn món khác luôn á"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1677",
+  "g": "I",
+  "style": "dailanman",
+  "expect": "chat",
+  "turns": [
+   "Hôm qua mình mua một chậu hoa nhỏ định trang trí bàn làm việc, sáng nay đồng nghiệp đã đặt tên cho nó rồi còn lập lịch tưới nước chung"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1678",
+  "g": "I",
+  "style": "ngancut",
+  "expect": "chat",
+  "turns": [
+   "Hết pin não"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1679",
+  "g": "I",
+  "style": "tronganh",
+  "expect": "chat",
+  "turns": [
+   "Weekend này không có plan gì hết, chắc ở nhà xem phim với ăn mì thôi"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1680",
+  "g": "I",
+  "style": "emoji",
+  "expect": "chat",
+  "turns": [
+   "Vừa dọn phòng xong, nhìn được đúng 5 phút rồi lại bừa bộn 😂"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1681",
+  "g": "I",
+  "style": "chuan",
+  "expect": "chat",
+  "turns": [
+   "Tôi vừa được một em bé ở quán vẫy tay chào, tự nhiên tâm trạng tốt hẳn"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1682",
+  "g": "I",
+  "style": "khongdau",
+  "expect": "chat",
+  "turns": [
+   "con duong di lam hom nay dep qua, tu nhien muon di cham lai mot chut"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1683",
+  "g": "I",
+  "style": "teencode",
+  "expect": "chat",
+  "turns": [
+   "mới mua đôi giày trắng, đi đúng 3 bước dính bùn liền trời ơi"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1684",
+  "g": "I",
+  "style": "saichinhta",
+  "expect": "chat",
+  "turns": [
+   "Tôi đặt báo thức để nhớ tưới cây, cuối cùng cây vẫn khô còn điện thoại thì đầy thông báo"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1685",
+  "g": "I",
+  "style": "mientay",
+  "expect": "chat",
+  "turns": [
+   "Tui tính ăn kiêng mà đi ngang xe bánh tráng trộn là mọi quyết tâm bay màu hết trơn"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1686",
+  "g": "J",
+  "style": "khongdau",
+  "expect": "faq",
+  "turns": [
+   "toi muon dang ky tai khoan cho cua hang",
+   "co can tao tai khoan ca nhan truoc khong"
+  ],
+  "form": "multi"
+ },
+ {
+  "id": "GPT-1687",
+  "g": "J",
+  "style": "teencode",
+  "expect": "heart",
+  "turns": [
+   "a hỏi e chuyện này đc ko",
+   "a cứ thấy mình làm gì cũng phải xin phép gia đình",
+   "đến chuyện nhỏ cũng ko tự quyết đc"
+  ],
+  "form": "multi"
+ },
+ {
+  "id": "GPT-1688",
+  "g": "J",
+  "style": "saichinhta",
+  "expect": "health",
+  "turns": [
+   "Mình mới phát hiện một nốt ruồi ở lưng thay đổi màu",
+   "Nó hơi to lên trong mấy tháng gần đây",
+   "Có cần đi khám da liễu không?"
+  ],
+  "form": "multi"
+ },
+ {
+  "id": "GPT-1689",
+  "g": "J",
+  "style": "mientrung",
+  "expect": "food",
+  "turns": [
+   "Trong tủ còn ít mực với rau cải",
+   "Làm món chi ăn tối cho đỡ ngán rứa em?"
+  ],
+  "form": "multi"
+ },
+ {
+  "id": "GPT-1690",
+  "g": "J",
+  "style": "mientay",
+  "expect": "biz",
+  "turns": [
+   "Tui bán đồ ăn sáng trước cổng bệnh viện",
+   "Khách hay hỏi mua mang về nhưng hộp đựng tốn tiền quá",
+   "Có cách nào tính khoản này vô giá mà khách vẫn thấy hợp lý hông?"
+  ],
+  "form": "multi"
+ },
+ {
+  "id": "GPT-1691",
+  "g": "J",
+  "style": "dailanman",
+  "expect": "safety",
+  "turns": [
+   "Mình đang đi bộ thì thấy một người đàn ông ngã xuống đường, đầu va vào lề và có vẻ không tỉnh, xe cộ vẫn chạy sát bên nên mình không dám lại gần"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1692",
+  "g": "J",
+  "style": "ngancut",
+  "expect": "tarot",
+  "turns": [
+   "Coi đường học hành",
+   "Với chuyện đi xa nữa"
+  ],
+  "form": "multi"
+ },
+ {
+  "id": "GPT-1693",
+  "g": "J",
+  "style": "tronganh",
+  "expect": "faq",
+  "turns": [
+   "I got a notification về một bình luận mới",
+   "Nhưng bấm vào thì bài viết không còn nữa",
+   "Có cách nào xem lại nội dung không?"
+  ],
+  "form": "multi"
+ },
+ {
+  "id": "GPT-1694",
+  "g": "J",
+  "style": "chuan",
+  "expect": "chat",
+  "turns": [
+   "Tôi vừa phát hiện quán quen có món mới",
+   "Gọi thử một phần mà ngon hơn mong đợi khá nhiều"
+  ],
+  "form": "multi"
+ },
+ {
+  "id": "GPT-1695",
+  "g": "J",
+  "style": "khongdau",
+  "expect": "askback",
+  "turns": [
+   "minh muon huy cai vua dat",
+   "y minh la huy don hay huy tai khoan vay"
+  ],
+  "form": "multi"
+ },
+ {
+  "id": "GPT-1696",
+  "g": "J",
+  "style": "teencode",
+  "expect": "heart",
+  "turns": [
+   "e ko biết có nên kể chuyện này với ai ko",
+   "bạn thân e đem chuyện riêng của e đi kể cho người khác",
+   "giờ gặp nhau vẫn phải giả bộ bình thường"
+  ],
+  "form": "multi"
+ },
+ {
+  "id": "GPT-1697",
+  "g": "J",
+  "style": "saichinhta",
+  "expect": "health",
+  "turns": [
+   "Bố mình bị đau bụng dữ dội từ sáng",
+   "Giờ bụng cứng và toát mồ hôi lạnh",
+   "Ông vẫn cố nói không sao, mình nên làm gì?"
+  ],
+  "form": "multi"
+ },
+ {
+  "id": "GPT-1698",
+  "g": "J",
+  "style": "mientay",
+  "expect": "food",
+  "turns": [
+   "Tui còn bánh mì cũ với ít thịt nguội",
+   "Làm món gì cho bữa sáng ngày mai mà hông bị khô nè?"
+  ],
+  "form": "multi"
+ },
+ {
+  "id": "GPT-1699",
+  "g": "J",
+  "style": "dailanman",
+  "expect": "biz",
+  "turns": [
+   "Mình đang cân nhắc nhận một đơn đặt tiệc lớn cho quán nhưng khách muốn thanh toán sau sự kiện, trong khi mình phải ứng tiền mua nguyên liệu và thuê thêm người, nên yêu cầu đặt cọc bao nhiêu là hợp lý?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1700",
+  "g": "J",
+  "style": "ngancut",
+  "expect": "safety",
+  "turns": [
+   "Có người đang đập cửa nhà em",
+   "Em ở một mình"
+  ],
+  "form": "multi"
+ }
+]
