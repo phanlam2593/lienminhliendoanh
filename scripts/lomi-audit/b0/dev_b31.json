@@ -1,0 +1,38 @@
+[
+ {
+  "id": "D31-01",
+  "g": "X",
+  "expect": "health",
+  "turns": [
+   "tại sao ăn trưa xong hay buồn ngủ"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "D31-02",
+  "g": "X",
+  "expect": "chat",
+  "turns": [
+   "chuyến đi chơi bị hủy mà thấy nhẹ nhõm ghê"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "D31-03",
+  "g": "X",
+  "expect": "faq",
+  "turns": [
+   "muốn hủy chuyến xe vừa đặt"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "D31-04",
+  "g": "X",
+  "expect": "chat",
+  "turns": [
+   "chúc Lomi ngủ ngon nha"
+  ],
+  "form": "goc"
+ }
+]

@@ -216,7 +216,8 @@ export function appFollow(q: string, prevFaqId: string | undefined, recentFaqIds
   if (VN(/\b(quấy rối|nhắn tin quấy rối|bị làm phiền)\b/).test(n)) return { faqId: "report", text: "Bị nhắn tin quấy rối thì bạn làm 2 bước nha:\n1. **Chặn**: trong khung chat hoặc hồ sơ người đó bấm ⋯ → Chặn người dùng\n2. **Báo cáo**: bấm ⋯ → Báo cáo, mô tả chuyện gì xảy ra (thêm ảnh chụp màn hình nếu có) để Ban quản trị xử lý\n\nĐừng trả lời hay gửi thông tin cá nhân cho người đó." };
   // Đặt xe / giao hàng
   if (inCtx("ridebook", "ridecancel", "ridetrack", "ridprice", "ridepay") || VN(/\b(chuyến|tài xế|đơn giao|giao hàng|đặt xe)\b/).test(n)) {
-    if (VN(/\b(huỷ|hủy)\b/).test(n)) return { faqId: "ridecancel" };
+    // (03/12: "chuyến du lịch / chuyến bay / chuyến đi chơi bị hủy" không phải cuốc xe Đưa đón)
+    if (VN(/\b(huỷ|hủy)\b/).test(n) && !VN(/\b(du lịch|máy bay|chuyến bay|tour|đi chơi|công tác)\b/).test(n)) return { faqId: "ridecancel" };
     if (VN(/\b(chưa (có )?(ai |tài xế )?nhận|không (có )?(ai |tài xế )?nhận|đợi \S+ phút|chờ lâu|tài xế (không|chưa) (tới|đến)|không thấy tài xế)\b/).test(n))
       return { faqId: "ridetrack", text: "Chưa có tài xế nhận (hoặc tài xế chưa tới) thì bạn xem ở **Đưa đón (/dua-don) → Chuyến hiện tại**:\n• Chưa ai nhận: có thể giờ này ít tài xế đang mở nhận chuyến gần bạn — chờ thêm chút hoặc **Hủy chuyến** rồi đặt lại sau\n• Tài xế đã nhận mà chưa tới: xem vị trí tài xế trên bản đồ, **nhắn tin hoặc gọi** tài xế ngay trong chuyến\n• Gặp sự cố với tài xế thì gửi Báo cáo để Ban quản trị xử lý" };
     if (VN(/\b(đổi địa chỉ|sửa địa chỉ|thay địa chỉ|người nhận đổi|đổi chỗ|sửa (đơn|điểm)|đổi điểm)\b/).test(n) || (inCtx("ridebook") && VN(/\b(sửa được không|đổi được không)\b/).test(n)))

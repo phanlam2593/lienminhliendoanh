@@ -1225,7 +1225,7 @@ export function AiChat({
         }
         const pre = detail && !tpNow && !ownerNow ? `Dạ, Lomi ghi nhận thêm (${raw.replace(/[.!?]+$/u, "")}) 📝 Vậy mấy ý hợp hơn cho ${noun} nè:\n\n` : "";
         const prac = bizPractical(raw, { ...ctx, topic });
-        const ans = bizAnswer({ ...ctx, topic }, topic, !!prevBiz && !tpNow);
+        const ans = bizAnswer({ ...ctx, topic }, topic, !!prevBiz && !tpNow, prevBiz && !tpNow ? undefined : raw);
         return out(prac ?? `${pre}${pre && ans.includes("①") ? ans.slice(ans.indexOf("①")) : ans}`, topic);
       }
     }
@@ -1561,7 +1561,7 @@ export function AiChat({
     const kB0 = detectBizKind(rawNow);
     const kB = kB0.type ? kB0 : prevUT && (bizAct(prevUT) || ownerBizStory(prevUT)) ? detectBizKind(prevUT) : kB0;
     const tB = ownerBizAsk(rawNow)?.topic ?? detectBizTopic(rawNow) ?? (kB.type && bizAct(rawNow) ? "newcust" : undefined);
-    const body = bizPractical(rawNow, kB) || (tB ? bizAnswer(kB, tB) : null);
+    const body = bizPractical(rawNow, kB) || (tB ? bizAnswer(kB, tB, false, rawNow) : null);
     if (body) return { role: "assistant", content: body, local: true, biz: { type: kB.type, noun: kB.noun, topic: tB ?? "newcust" }, quick: followUpChips(tB ?? "newcust"), routed: "frame-biz" };
     return { role: "assistant", content: "Chuyện kinh doanh hả, Lomi giúp được nè 💼 Chỗ của bạn kinh doanh gì? Chọn bên dưới hoặc gõ luôn, kiểu “bánh mì”, “quần áo online”, “quán cà phê”… để Lomi gợi ý sát hơn.", local: true, bizPick: true, biz: { topic: tB ?? "newcust" }, quick: BUSINESS_TYPES.map(bizLabel), routed: "frame-biz" };
   };
@@ -1982,7 +1982,7 @@ export function AiChat({
         ...(asked ? [{ role: "user" as const, content: asked, local: true }] : []),
         {
           role: "assistant",
-          content: `Lomi nhớ bạn đang kinh doanh ${nounFor(ctx.type, ctx.noun)} nè 😊 (khác thì bấm “Đổi loại hình” nha)\n\n${bizAnswer(ctx, tp, false)}`,
+          content: `Lomi nhớ bạn đang kinh doanh ${nounFor(ctx.type, ctx.noun)} nè 😊 (khác thì bấm “Đổi loại hình” nha)\n\n${bizAnswer(ctx, tp, false, asked)}`,
           local: true,
           biz: { ...ctx, topic: tp },
           quick: [...followUpChips(tp), "Đổi loại hình"],
@@ -2010,7 +2010,7 @@ export function AiChat({
     return localReply(asked, {
       role: "assistant",
       // (read: câu ghép với câu kể trước — 19/11, hỏi nối cụt về quán của mình)
-      content: (!more && bizPractical(read ?? asked, ctx)) || bizAnswer(ctx, topic, more),
+      content: (!more && bizPractical(read ?? asked, ctx)) || bizAnswer(ctx, topic, more, more ? undefined : read ?? asked),
       local: true,
       biz: { type: ctx.type, noun: ctx.noun, topic },
       quick: followUpChips(topic),
@@ -2413,7 +2413,7 @@ export function AiChat({
       if (dr) return localReply(q, { role: "assistant", content: dr.text, local: true, sense: true });
       const lk = senseLuck(raw, { tarot: lomiTab.cur === "tarot" || !!(lastL?.role === "assistant" && (lastL.tarot || lastL.tarotRef)), thread: !!(lastL?.role === "assistant" && (lastL.heart || lastL.biz || lastL.bizPick || lastL.bizTopicPick || lastL.health) && !lastL.routed?.startsWith("luck")), bizTopic: detectBizTopic(q) });
       // (03/12: "bán được nhiều MÀ SAO tiền trong két vẫn hụt" — tin vui chỉ là vế phụ, người làm ăn đang HỎI chuyện tiền → để lớp kinh doanh)
-      if (lk && !(/^luck:(good|bizGood)/.test(lk.intent) && bizAct(raw) && (isAskLike(raw) || VN(/\b(mà sao|nhưng|vẫn)\b/).test(` ${normalizeVi(raw)} `)))) return localReply(q, { role: "assistant", content: lk.text, local: true, sense: true, routed: "dream" in lk && lk.dream ? "luck-dream" : "luck", ...(lk.intent === "luck:good" ? { heart: "ev:goodnews", heartDepth: 1, story: raw.length <= 90 ? raw : undefined } : {}) });
+      if (lk && !(/^luck:(good|bizGood)/.test(lk.intent) && bizAct(raw) && (isAskLike(raw) || VN(/\b(mà sao|nhưng|vẫn)\b|\bmà( \S+){0,2} (ít|không|chẳng|vắng|lỗ|chậm)\b/).test(` ${normalizeVi(raw)} `)))) return localReply(q, { role: "assistant", content: lk.text, local: true, sense: true, routed: "dream" in lk && lk.dream ? "luck-dream" : "luck", ...(lk.intent === "luck:good" ? { heart: "ev:goodnews", heartDepth: 1, story: raw.length <= 90 ? raw : undefined } : {}) });
     }
     // 20/11 (bộ 100 câu, #98–100): hỏi cách nấu món có chữ "sốt" / "kho" là tên món ("trứng sốt cà chua", "cá sốt cà", "bò sốt vang")
     //   → trả công thức NGAY, trước lớp sức khoẻ (trước đây "sốt" bị đọc là bị sốt, ra thẻ "kiêng trứng khi sốt").
@@ -5127,7 +5127,9 @@ export function AiChat({
         // 11/11 (kiểm toán Lovable, P1): "chuyện đó có nghiêm trọng không" khi CHƯA nói chuyện gì → câu mơ hồ thật, hỏi lại một câu ngắn
         //   (trước đây đáp "Lomi chưa biết cái này" kèm nút 💡 Dạy Lomi — như thể đó là kiến thức còn thiếu).
         const ctxA = lastA && (lastA.med || lastA.heart || lastA.health || lastA.tarot || lastA.tarotRef || lastA.search || lastA.dish || lastA.harm || lastA.faqId);
-        const anaphQ = !careUnk && !medUnk && !ctxA && isAsk && q.trim().split(/\s+/).length <= 10 && VN(/\b(chuyện|cái|việc|vụ|điều|bệnh|thuốc|món) (đó|này|ấy|kia|đấy)\b/).test(` ${normalizeVi(q)} `);
+        const anaphQ = !careUnk && !medUnk && !ctxA && isAsk && q.trim().split(/\s+/).length <= 14 && (VN(/\b(chuyện|cái|việc|vụ|điều|bệnh|thuốc|món) (đó|này|ấy|kia|đấy)\b/).test(` ${normalizeVi(q)} `) ||
+          // (03/12: câu nối không có lượt trước — "nếu làm ngược lại thì sao", "cái trước em nói", "vậy người lớn tuổi thì sao", "cái nào nhanh hơn mà vẫn an toàn")
+          VN(/\b((làm|đổi) (ngược lại|thứ tự)|cái (trước|hồi nãy|lúc nãy|vừa rồi|nào)|(trường hợp|người|cách|chỗ) (này|đó|kia|vừa rồi)|còn (cách|lựa chọn) (nào|khác)( \S+){0,5} (hơn|không)|một nửa|ở nhà (thì )?(có )?tự (làm|xử lý|chữa)|(nhanh|rẻ|tốt|dễ) hơn (nhưng|mà) vẫn)\b|^ (vậy|thế|còn|nếu)( \S+){1,8} thì sao\b/).test(` ${normalizeVi(q)} `));
         if (vague0) return localReply(q, { role: "assistant", content: VAGUE_TEXT[vague0], local: true, stuck: "not_understood" as StuckKind });
         if (anaphQ) return localReply(q, { role: "assistant", content: "Bạn đang nói tới chuyện nào ha 🤔 Bạn kể cụ thể hơn một chút (đang bị gì, hay chuyện gì đã xảy ra) để Lomi trả lời đúng ý nha.", local: true, stuck: "not_understood" as StuckKind });
         const notGot = !careUnk && !medUnk && !isAsk && !keepHealth.health && !askHealth

@@ -1,0 +1,20 @@
+[
+ {
+  "id": "D33-01",
+  "g": "B",
+  "expect": "biz",
+  "turns": [
+   "tiệm sửa điện thoại của mình nên ghi bảo hành thế nào cho rõ"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "D33-02",
+  "g": "B",
+  "expect": "biz",
+  "turns": [
+   "nhân viên thu ngân cứ tự ý giảm giá cho người quen"
+  ],
+  "form": "goc"
+ }
+]

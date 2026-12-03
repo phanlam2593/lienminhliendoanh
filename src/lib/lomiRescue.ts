@@ -417,8 +417,8 @@ export function foodChat(text: string, seed = 0): string | null {
     return cookReply(text) ?? "Món này Lomi chưa có cách làm chắc chắn nên không dám chỉ bừa 🙏 Bạn kể Lomi nghe đang có nguyên liệu gì (vd “trứng, cà chua, rau cải”), Lomi gợi ý món nhà làm nhanh gọn nha.\n\nCòn ngại nấu thì nói món hoặc khu vực, Lomi tìm quán có ưu đãi cho bạn liền 🍜";
   const ch = n.match(/\b(an|uong|nau|di an)\s+(.{2,22}?)\s+hay\s+(?:la\s+)?(.{2,22}?)(?=\s+(?:thi|nhi|ta|day|di|ha|hon|ne|a)\b|\s*$)/);
   // ("uống sau ăn hay trước ăn" là hỏi cách dùng thuốc; "uống buổi sáng hay buổi tối" là hỏi giờ — không phải chọn món)
-  const TIMEY = /^(sau|truoc|luc|khi|buoi|ban|moi|1|mot|2|hai|3|ba|bao)\b|\b(an|doi|no|sang|trua|chieu|toi|dem|ngay|tuan|lan|vien|lieu|thuoc)$/;
-  if (ch && !/\b(tim|o dau|quan nao|thuoc|vien|lieu|giao|ho tro|app|ung dung|dich vu|tinh nang|lomi)\b/.test(n) && !TIMEY.test(ch[2].trim()) && !TIMEY.test(ch[3].trim())) {
+  const TIMEY = /^(sau|truoc|luc|khi|buoi|ban|moi|1|mot|2|hai|3|ba|bao)\b|\b(an|doi|no|sang|trua|chieu|toi|dem|ngay|tuan|lan|vien|lieu|thuoc|xong)$/;
+  if (ch && !/\b(tai sao|vi sao|sao lai|co phai|buon ngu)\b/.test(n) && !/\b(tim|o dau|quan nao|thuoc|vien|lieu|giao|ho tro|app|ung dung|dich vu|tinh nang|lomi)\b/.test(n) && !TIMEY.test(ch[2].trim()) && !TIMEY.test(ch[3].trim())) {
     const pick = [ch[2], ch[3]][Math.abs(seed) % 2].trim();
     const raw = text.normalize("NFC");
     // (lấy lại đúng chữ có dấu người dùng gõ — "phở", không phải "pho")

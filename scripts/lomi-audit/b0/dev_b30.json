@@ -1,0 +1,74 @@
+[
+ {
+  "id": "D30-01",
+  "g": "F",
+  "expect": "faq",
+  "turns": [
+   "sao mình up video lên tường không được"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "D30-02",
+  "g": "F",
+  "expect": "faq",
+  "turns": [
+   "lỡ xoá bài viết rồi lấy lại được không"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "D30-03",
+  "g": "F",
+  "expect": "faq",
+  "turns": [
+   "bỏ một quán ra khỏi danh sách đã lưu"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "D30-04",
+  "g": "F",
+  "expect": "faq",
+  "turns": [
+   "giờ trong app bị lệch so với giờ thật"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "D30-05",
+  "g": "F",
+  "expect": "faq",
+  "turns": [
+   "không muốn cho app biết vị trí của mình"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "D30-06",
+  "g": "F",
+  "expect": "faq",
+  "turns": [
+   "đổi app sang tiếng anh ở đâu"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "D30-07",
+  "g": "F",
+  "expect": "faq",
+  "turns": [
+   "muốn báo lỗi app cho ban quản trị"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "D30-08",
+  "g": "F",
+  "expect": "faq",
+  "turns": [
+   "app đòi quyền định vị mà mình không thích chia sẻ"
+  ],
+  "form": "goc"
+ }
+]

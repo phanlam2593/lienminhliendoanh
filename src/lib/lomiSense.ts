@@ -420,7 +420,7 @@ const STATES: StateDef[] = [
     re: W("(đông|vắng|ít|nhiều|hết|ế|ế ẩm|lỗ|lời|bán chạy|bán ế|chậm|lụt|ngập) ?(khách|hàng|đơn|doanh thu|tiệm|quán)?|không có khách|chưa có khách|ế quá|vắng tanh|đông nghẹt"),
     reply: (m, s) => {
       // (02/12 — B3 dev: "tiệm tạp hoá bị hàng TỒN nhiều quá" từng được đáp "buôn may bán đắt": hàng tồn / ứ / nợ / bị … là chuyện xấu)
-      const slow = VR(/ế|vắng|ít khách|không có khách|chưa có khách|lỗ|chậm|hết khách|tồn|ứ đọng|ế ẩm|nợ|thua lỗ|bị (trả hàng|bom hàng|hủy đơn|huỷ đơn)|bom hàng/).test(s);
+      const slow = VR(/ít (người |ai )?(mua|chốt)|không (ai |người )?(mua|chốt)|chốt (đơn )?(thấp|ít|khó)|ế|vắng|ít khách|không có khách|chưa có khách|lỗ|chậm|hết khách|tồn|ứ đọng|ế ẩm|nợ|thua lỗ|bị (trả hàng|bom hàng|hủy đơn|huỷ đơn)|bom hàng/).test(s);
       return {
         text: slow
           ? pick(["Nghe vắng khách là thấy lo thiệt 🥺 Một cách hay là tạo ưu đãi nhỏ đúng giờ vắng để kéo khách. Bạn kinh doanh gì để Lomi gợi ý ý tưởng nha?", "Quán có giờ đông giờ vắng là chuyện thường gặp 😊 Mình thử ưu đãi theo khung giờ xem sao nha. Bạn bán gì vậy?"])

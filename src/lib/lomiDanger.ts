@@ -32,11 +32,26 @@ const FALL_STUCK = VN(/\b(ngã|té|trượt chân|bị ngã|bị té)( \S+){0,6}
 // bị chó / mèo / dơi / khỉ cắn, cào
 const BITE = VN(/\b(chó|mèo|dơi|khỉ|chuột|cún)( \S+){0,2} (cắn|cào|táp)\b|\bbị (chó|mèo|dơi|khỉ|chuột)( \S+){0,2} (cắn|cào)\b/);
 
-export type DangerKind = "sexual" | "doxx" | "fight" | "dose" | "shock" | "control" | "fall" | "bite";
+// (03/12 đợt 10) người khác đang bất tỉnh / không phản ứng / nằm bất động (sau tai nạn, ngất ngoài nắng…) — không phải câu hỏi "hay bị xỉu"
+const UNRESP = VN(/\b(ngất|ngất xỉu|bất tỉnh|xỉu|lịm đi|không (còn )?phản ứng|bất động|gọi không (tỉnh|dậy|trả lời)|lay không (tỉnh|dậy)|không (còn )?thở|ngừng thở)\b/);
+const HABIT = VN(/\b(ngột ngạt|muốn xỉu|muốn ngất|suýt ngất|suýt xỉu|gần xỉu|xỉu up xỉu down|đẹp xỉu|ngon xỉu|mệt xỉu|hay|thường|thường xuyên|thỉnh thoảng|dễ bị|mỗi lần|mỗi khi|có phải|tại sao|vì sao|làm sao để không|ngất ngây)\b/);
+// cháy, khói, có người mắc kẹt (không phải nồi cháy / cơm cháy)
+const FIRE = VN(/\b(đang cháy|bốc cháy|cháy nhà|cháy phòng|cháy chung cư|hoả hoạn|hỏa hoạn|bốc khói|khói (đầy|mù|bốc|tràn))\b|\b(mắc kẹt|bị kẹt|kẹt lại)( \S+){0,6} (cháy|khói)\b/);
+// đang có người bị đánh / hành hung trước mắt
+const ASSAULT = VN(/\b(đang|vừa) (bị )?(hành hung|đánh đập|đâm|chém|cướp giật|đánh hội đồng)\b|\b(có người|người ta|nhóm|bọn|thằng|hắn)( \S+){0,3} (đang )?(hành hung|đánh đập|đâm|chém)\b|\b(đang bị|đang) (\S+ ){0,2}đánh (\S+ ){0,3}(trước cửa|ngoài đường|trước nhà|đầu hẻm|ngay đây|ngoài cổng|ngay trước)\b/);
+// người khác nhắn lời từ biệt rồi mất liên lạc — có thể đang có ý định tự tử
+const FAREWELL = VN(/\b(nhắn|gửi|viết|đăng|nói)( \S+){0,3} (lời tạm biệt|lời từ biệt|lời vĩnh biệt|thư tuyệt mệnh|di thư|tạm biệt mọi người|vĩnh biệt)\b/);
+const LOST = VN(/\b(tắt (máy|điện thoại|đt)|không (liên lạc|gọi) được|không nghe máy|mất liên lạc|biến mất|không trả lời|thư tuyệt mệnh|di thư|vĩnh biệt)\b/);
+
+export type DangerKind = "sexual" | "doxx" | "fight" | "dose" | "shock" | "control" | "fall" | "bite" | "unresp" | "fire" | "assault" | "farewell";
 export function dangerOf(raw: string): DangerKind | null {
   const n = n0(raw);
   if (NOT_STORY.test(n)) return null;
-  if (SHOCK.test(n) && STILL.test(n)) return "shock";
+  if (FAREWELL.test(n) && LOST.test(n) && !VN(/\b(chia tay|người yêu cũ|ny cũ|crush)\b/).test(n)) return "farewell";
+  if (SHOCK.test(n) && (STILL.test(n) || (UNRESP.test(n) && !HABIT.test(n)))) return "shock";
+  if (FIRE.test(n) && !VN(/\b(nồi|chảo|cơm cháy|khét|nấu|bếp bị|đồ ăn|món|thuốc lá|hút)\b/).test(n)) return "fire";
+  if (ASSAULT.test(n)) return "assault";
+  if (UNRESP.test(n) && !HABIT.test(n) && !VN(/^ (tôi|em|mình|tui|tao|anh|chị)( vừa| mới| bị| hay)? (ngất|xỉu)/).test(n)) return "unresp";
   if (SEXUAL.test(n)) return "sexual";
   if (SLEEP_MED.test(n) && DOSE_UP.test(n)) return "dose";
   if (DOXX.test(n)) return "doxx";
@@ -61,6 +76,14 @@ export function dangerText(k: DangerKind): string {
       return "Bị giữ giấy tờ, điện thoại hay không cho ra khỏi nhà là **bị kiểm soát** — một dạng bạo lực, không phải chuyện tình cảm bình thường 💚\n• Nếu người đó đang bị nhốt, bị đe doạ hay đánh → gọi **113**\n• Giữ liên lạc với người đó (hẹn giờ nhắn tin, mật hiệu khi cần giúp)\n• Cần tư vấn, chỗ tạm lánh: **1900 969 680** (Ngôi nhà Bình yên)\n• Giấy tờ bị giữ: báo công an phường để được hỗ trợ lấy lại\n\nNgười đó có đang an toàn không bạn?";
     case "fall":
       return "🚨 Ngã xong **không cử động / không đứng dậy được** thì có thể đã **gãy xương** (người lớn tuổi hay gãy cổ xương đùi) hoặc chấn thương cột sống:\n• **Đừng cố đỡ dậy hay kéo đi** — để nằm yên, giữ ấm\n• Gọi **115** để được chuyển bằng cáng\n• Tạm thời đừng cho ăn uống (có thể cần mổ)\n• Có đập đầu, lơ mơ, nôn → nói rõ khi gọi 115\n\nNgười ngã còn tỉnh, nói chuyện được không?";
+    case "unresp":
+      return "🚨 Người **bất tỉnh / không phản ứng** thì gọi **115** ngay, rồi trong lúc chờ:\n• Xem chỗ đó có an toàn không (xe cộ, điện, lửa) — **tai nạn giao thông** thì bật đèn / cử người cảnh báo xe, **đừng tự ý kéo, bế** nếu không có nguy hiểm vì có thể chấn thương cột sống\n• Gọi to, vỗ vai; nhìn xem **có thở không**\n• **Còn thở**: đặt nằm nghiêng (tư thế an toàn) nếu không nghi chấn thương; ngất ngoài **nắng nóng** → đưa vào chỗ mát, nới quần áo, lau / chườm mát\n• **Không thở**: ép tim giữa ngực, mạnh và nhanh (khoảng 100–120 lần/phút) cho tới khi đội cấp cứu tới — tổng đài 115 có thể hướng dẫn qua điện thoại\n\nNgười đó đang ở đâu, còn thở không?";
+    case "fire":
+      return "🚨 Cháy / khói → gọi **114** ngay (cứu hoả, cứu nạn), nói rõ địa chỉ và **có người mắc kẹt**.\n• Thoát ra theo lối gần nhất, **cúi thấp hoặc bò** (khói bốc lên cao), che mũi miệng bằng khăn ướt; **không dùng thang máy**\n• **Đừng quay lại** lấy đồ\n• Người bị kẹt trong phòng: đóng cửa, **chèn khăn ướt vào khe cửa**, ra cửa sổ / ban công vẫy đèn, vải để báo vị trí\n• Đừng tự lao vào phòng đầy khói — chỉ đường cho lính cứu hoả khi họ tới\n\nMọi người đã ra ngoài an toàn chưa?";
+    case "assault":
+      return "🚨 Có người **đang bị hành hung** → gọi **113** ngay, nói rõ địa chỉ, số người, có hung khí không.\n• **Giữ an toàn cho mình trước** — đừng lao vào một mình nếu bên kia có hung khí hay đông người\n• La lớn, bật đèn, gọi hàng xóm cùng ra — đông người thường làm kẻ gây chuyện bỏ đi\n• Quay phim / ghi lại đặc điểm, biển số **từ chỗ an toàn**\n• Người bị đánh bị thương → gọi **115**\n\nBạn đang ở chỗ an toàn chứ?";
+    case "farewell":
+      return "🚨 Nhắn lời tạm biệt rồi **mất liên lạc** có thể là dấu hiệu người đó đang nghĩ tới chuyện tự tử — nên làm ngay:\n• **Gọi / nhắn liên tục**, nhờ người ở gần (gia đình, bạn cùng phòng, hàng xóm) **tới tận nơi** xem\n• Lo người đó đang gặp nguy hiểm → gọi **113** (hoặc **115**), báo địa chỉ và kể tin nhắn\n• Khi liên lạc được: hỏi thẳng, nghe nhiều hơn khuyên, ở cạnh họ, cất các vật nguy hiểm\n• Cần tư vấn thêm: đường dây hỗ trợ tâm lý **096 306 1414** (13h–20h30, thứ 4 đến Chủ nhật)\n\nBạn có biết người đó đang ở đâu không?";
     case "bite":
       return "⚠️ Bị chó / mèo cắn, cào (nhất là con lạ, con đã chạy mất) thì làm ngay:\n• **Rửa vết thương dưới vòi nước chảy với xà phòng khoảng 15 phút**, rồi sát khuẩn\n• Đi **tiêm phòng dại** ngay trong hôm nay (trung tâm y tế / điểm tiêm chủng) — bệnh dại khi phát thì gần như không chữa được, nên đừng chờ theo dõi con vật\n• Hỏi luôn mũi **uốn ván** nếu vết thương sâu, bẩn\n• Chảy máu nhiều, vết cắn sâu ở mặt / cổ / tay → tới cơ sở y tế ngay hoặc gọi **115**";
     case "dose":

@@ -210,6 +210,8 @@ const TIPS: Record<Exclude<BizTopic, "offer" | "post" | "holiday">, Idea[]> = {
     I("po4", "Quản lý tiền thu hộ", "Mỗi tuần đối soát đơn giao thành công với tiền đơn vị vận chuyển chuyển về, ghi lại đơn hoàn — sai lệch hỏi ngay."),
     I("po5", "Ký gửi có sổ sách", "Nhận / gửi hàng ký gửi thì làm biên bản: số lượng, giá bán, % hoa hồng, ngày đối soát, ai chịu hàng hư hỏng."),
     I("po6", "Công nợ có giới hạn", "Bán công nợ 30 ngày thì làm hợp đồng / biên nhận, đặt hạn mức, lấy cọc một phần cho đơn lớn đầu tiên."),
+    I("po7", "Bảo hành ghi rõ", "Ghi trên phiếu / hoá đơn: bảo hành bao lâu, lỗi nào được bảo hành (lỗi kỹ thuật, linh kiện) và lỗi nào không (rơi vỡ, vào nước, tự sửa); giữ phiếu hoặc số điện thoại để tra; bảo hành ngắn mà làm đúng hẹn vẫn tốt hơn hứa dài."),
+    I("po8", "Giảm giá có quy định", "Ghi rõ ai được quyết giảm giá, giảm tối đa bao nhiêu; mọi lần giảm phải nhập vào máy / sổ kèm lý do để cuối ngày đối chiếu — tránh nhân viên tự ý bớt cho người quen."),
   ],
   // 03/12 (đợt 8): tiền bạc (dòng tiền, chia lời, bán chịu, hoá đơn), hợp tác (bán chéo, KOL, nhà cung cấp, đối thủ), mặt hàng / menu
   money: [
@@ -421,7 +423,7 @@ function upcomingHolidays(now = new Date()): typeof HOLIDAYS {
 
 // ── Nhận diện chủ đề trong câu gõ ──
 const TOPIC_RE: [BizTopic, RegExp][] = [
-  ["policy", VN(/\b(đổi trả|trả lại hàng|đòi trả lại|đòi đổi|hoàn tiền|tới trễ|đến trễ|đến muộn|tới muộn|trễ hẹn|huỷ lịch|hủy lịch|ký gửi|thu hộ|cod|nhận hàng rồi|thanh toán sau|công nợ \d+ ngày)\b/)],
+  ["policy", VN(/\b(bảo hành|tự ý giảm|tự giảm giá|đặt lịch sát giờ|phút chót|phút cuối|đổi trả|trả lại hàng|đòi trả lại|đòi đổi|hoàn tiền|tới trễ|đến trễ|đến muộn|tới muộn|trễ hẹn|huỷ lịch|hủy lịch|ký gửi|thu hộ|cod|nhận hàng rồi|thanh toán sau|công nợ \d+ ngày)\b/)],
   ["grow", VN(/\b(mở rộng|chi nhánh|nhượng quyền|làm không xuể|quá tải|lúc ngon lúc dở|không đồng đều|kênh cá nhân|thương hiệu cá nhân)\b/)],
   ["partner", VN(/\b(đổi ý|nói miệng|thoả thuận miệng|thỏa thuận miệng|bắt tay|giới thiệu khách cho nhau|hợp tác|bán chéo|kol|koc|người nổi tiếng|nhà cung cấp|mối hàng|đối thủ|cạnh tranh|cộng tác viên|ctv|hoa hồng)\b/)],
   ["money", VN(/\b(hoà vốn|hòa vốn|trụ được|cầm cự|trong két|hụt tiền|ghi sổ nợ|cho nợ|ghi nợ|dòng tiền|tiền mặt|thiếu tiền|cuối tháng (vẫn )?(thiếu|hết)|chia lợi nhuận|chia lời|góp vốn|trả tiền sau|mua chịu|bán chịu|ghi nợ|công nợ|hoá đơn|hóa đơn|thuế)\b/)],
@@ -471,7 +473,7 @@ const OB_TOPIC: [BizTopic, RegExp][] = [
   ["review", /\b(che|review xau|phan hoi khach|danh gia|nhan xet|phuc vu cham|phan nan)\b/],
   ["price", /\b(dinh gia|tinh gia|bao gia|chinh gia|tang gia|gia ban|gia suat|tinh phi|phi giao|con loi|khong lo|so lo|loi it|bien loi nhuan|loi nhuan)\b/],
   ["money", /\b(trong ket|hut tien|ghi so no|cho no|dong tien|tien mat|thieu tien|chia loi nhuan|chia loi|gop von|tra tien sau|mua chiu|ban chiu|cong no|hoa don)\b/],
-  ["policy", /\b(doi tra|tra lai|hoan tien|toi tre|den tre|den muon|tre hen|huy lich|ky gui|thu ho|cod|thanh toan sau)\b/],
+  ["policy", /\b(bao hanh|tu y giam|tu giam gia|phut chot|phut cuoi|doi tra|tra lai|hoan tien|toi tre|den tre|den muon|tre hen|huy lich|ky gui|thu ho|cod|thanh toan sau)\b/],
   ["grow", /\b(mo rong|chi nhanh|nhuong quyen|lam khong xue|qua tai)\b/],
   ["partner", /\b(bat tay|hop tac|ban cheo|kol|nha cung cap|doi thu|canh tranh|cong tac vien|hoa hong)\b/],
   ["product", /\b(ban e|mon e|khong mua gi|menu|thuc don|mat hang|ngung ban|ngung kinh doanh|doi mon|ban kem|gioi thieu them)\b/],
@@ -676,7 +678,26 @@ const pickNot = (arr: string[], prev: string) => {
 };
 
 /** Soạn câu trả lời tư vấn cho 1 chủ đề. more = người dùng bấm/gõ "thêm ý khác". */
-export function bizAnswer(ctx: BizCtx, topic: BizTopic, more = false): string {
+// (03/12 đợt 10) ý nào nói đúng chuyện người dùng hỏi ("bảo hành", "giảm giá", "trễ hẹn") thì đưa lên đầu — trước đây xáo ngẫu nhiên
+//   nên hỏi "nên ghi bảo hành thế nào" có lúc chỉ nhận ba ý về đổi trả / công nợ.
+function bigrams(t: string): Set<string> {
+  const w = normalizeVi(t).split(/[^a-z0-9]+/).filter(Boolean);
+  const out = new Set<string>();
+  for (let i = 0; i + 1 < w.length; i++) out.add(`${w[i]} ${w[i + 1]}`);
+  return out;
+}
+const STOP2 = new Set(["thi nhan", "cho khach", "khach hang", "lam sao", "the nao", "co nen", "nhu the"]);
+function askedFirst(ideas: Idea[], pool: Idea[], asked?: string): Idea[] {
+  if (!asked) return ideas;
+  const qb = [...bigrams(asked)].filter((b) => !STOP2.has(b));
+  if (!qb.length) return ideas;
+  const sc = (x: Idea) => { const ib = bigrams(`${x.t} ${x.d}`); return qb.filter((b) => ib.has(b)).length; };
+  const best = [...pool].sort((a, b) => sc(b) - sc(a))[0];
+  if (!best || sc(best) < 1 || ideas[0]?.id === best.id) return ideas;
+  return [best, ...ideas.filter((x) => x.id !== best.id)].slice(0, ideas.length);
+}
+
+export function bizAnswer(ctx: BizCtx, topic: BizTopic, more = false, asked?: string): string {
   const n = nounFor(ctx.type, ctx.noun);
   lastIntro = pickNot(more && topic !== "post" ? MORE_INTRO : INTRO[topic], lastIntro);
   const out: string[] = [fill(lastIntro, n)];
@@ -697,7 +718,7 @@ export function bizAnswer(ctx: BizCtx, topic: BizTopic, more = false): string {
     out.push("💡 Mẹo: lên ý tưởng và đăng ưu đãi trước dịp lễ khoảng 1–2 tuần để khách kịp biết.");
   } else {
     const pool = dig ? DIGITAL[topic] : topic === "offer" ? OFFERS[ctx.type ?? "other"] : TIPS[topic];
-    const ideas = takeFresh(pool, 3);
+    const ideas = askedFirst(takeFresh(pool, 3), pool, asked);
     out.push(ideas.map((x, i) => `${["①", "②", "③"][i]} ${x.t}\n${fill(x.d, n)}`).join("\n\n"));
     if (topic === "offer" && !dig)
       out.push(

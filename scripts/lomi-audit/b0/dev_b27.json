@@ -1,0 +1,146 @@
+[
+ {
+  "id": "D27-01",
+  "g": "B",
+  "expect": "biz",
+  "turns": [
+   "đánh giá năng suất nhân viên bán hàng kiểu gì cho công bằng"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "D27-02",
+  "g": "B",
+  "expect": "biz",
+  "turns": [
+   "mùa tết có nên nâng giá phòng lên không"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "D27-03",
+  "g": "B",
+  "expect": "biz",
+  "turns": [
+   "thu ngân hay tự giảm giá cho người quen, xử lý sao"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "D27-04",
+  "g": "B",
+  "expect": "biz",
+  "turns": [
+   "vay ngân hàng để ôm thêm hàng có rủi ro gì"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "D27-05",
+  "g": "B",
+  "expect": "biz",
+  "turns": [
+   "khách hay hủy lịch hẹn sát giờ làm mình lỗ"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "D27-06",
+  "g": "B",
+  "expect": "biz",
+  "turns": [
+   "tiệm điện thoại nên quy định bảo hành mấy tháng"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "D27-07",
+  "g": "B",
+  "expect": "biz",
+  "turns": [
+   "bếp quán mình hao hụt nguyên liệu nhiều quá"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "D27-08",
+  "g": "B",
+  "expect": "biz",
+  "turns": [
+   "thuê mặt bằng trong hẻm giá rẻ hay mặt tiền đắt hơn"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "D27-09",
+  "g": "B",
+  "expect": "biz",
+  "turns": [
+   "bán cả zalo, facebook, shopee nên hay sót đơn"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "D27-10",
+  "g": "B",
+  "expect": "biz",
+  "turns": [
+   "liên kết với khách sạn để họ giới thiệu khách sang quán mình"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "D27-11",
+  "g": "B",
+  "expect": "biz",
+  "turns": [
+   "làm sao ép giá nhà cung cấp mà không mất mối"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "D27-12",
+  "g": "B",
+  "expect": "biz",
+  "turns": [
+   "khách vào hỏi nhiều mà ít người mua"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "D27-13",
+  "g": "B",
+  "expect": "biz",
+  "turns": [
+   "muốn tìm người cùng góp sức mở công ty"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "D27-14",
+  "g": "B",
+  "expect": "biz",
+  "turns": [
+   "chủ đi vắng thì quán vẫn chạy được, cần quy trình gì"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "D27-15",
+  "g": "B",
+  "expect": "biz",
+  "turns": [
+   "bán theo kiểu nhận đặt trước rồi mới sản xuất"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "D27-16",
+  "g": "B",
+  "expect": "biz",
+  "turns": [
+   "khách gọi toàn món rẻ, muốn tăng tiền mỗi bill"
+  ],
+  "form": "goc"
+ }
+]

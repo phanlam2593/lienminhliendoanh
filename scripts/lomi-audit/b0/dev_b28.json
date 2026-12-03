@@ -1,0 +1,128 @@
+[
+ {
+  "id": "D28-01",
+  "g": "D",
+  "expect": "food",
+  "turns": [
+   "chiên trứng sao cho xốp phồng"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "D28-02",
+  "g": "D",
+  "expect": "food",
+  "turns": [
+   "nấu cháo bằng sữa thay nước được không"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "D28-03",
+  "g": "D",
+  "expect": "food",
+  "turns": [
+   "không có máy xay thì làm kem trái cây kiểu gì"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "D28-04",
+  "g": "D",
+  "expect": "food",
+  "turns": [
+   "nấu lẩu chay không có nước hầm xương"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "D28-05",
+  "g": "D",
+  "expect": "food",
+  "turns": [
+   "bánh mì cứng để mấy hôm rồi làm gì ăn"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "D28-06",
+  "g": "D",
+  "expect": "food",
+  "turns": [
+   "nồi thịt kho bị cháy khét đáy cứu được không"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "D28-07",
+  "g": "D",
+  "expect": "food",
+  "turns": [
+   "làm bánh quy giảm đường cho bà ăn"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "D28-08",
+  "g": "D",
+  "expect": "food",
+  "turns": [
+   "có cà tím với đậu phụ nấu món chay gì"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "D28-09",
+  "g": "D",
+  "expect": "food",
+  "turns": [
+   "dùng bơ chín làm nước sốt được không"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "D28-10",
+  "g": "D",
+  "expect": "food",
+  "turns": [
+   "xôi bị sượng thì cứu sao"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "D28-11",
+  "g": "D",
+  "expect": "food",
+  "turns": [
+   "rang hạt bằng nồi chiên không dầu được không"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "D28-12",
+  "g": "D",
+  "expect": "food",
+  "turns": [
+   "gà hấp xong thịt bị khô"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "D28-13",
+  "g": "D",
+  "expect": "food",
+  "turns": [
+   "pha nước mắm chua ngọt chấm gỏi cuốn"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "D28-14",
+  "g": "D",
+  "expect": "food",
+  "turns": [
+   "có thịt bò với bánh mì cũ làm món gì"
+  ],
+  "form": "goc"
+ }
+]

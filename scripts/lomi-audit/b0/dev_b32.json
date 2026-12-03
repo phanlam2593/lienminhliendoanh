@@ -1,0 +1,65 @@
+[
+ {
+  "id": "D32-01",
+  "g": "H",
+  "expect": "askback",
+  "turns": [
+   "Vậy nếu đổi thứ tự thì có sao không?"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "D32-02",
+  "g": "H",
+  "expect": "askback",
+  "turns": [
+   "Cái hồi nãy áp dụng cho mình được không?"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "D32-03",
+  "g": "H",
+  "expect": "askback",
+  "turns": [
+   "Còn cách nào dễ hơn cho người mới không?"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "D32-04",
+  "g": "H",
+  "expect": "askback",
+  "turns": [
+   "Thế người già thì sao?"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "D32-05",
+  "g": "H",
+  "expect": "askback",
+  "turns": [
+   "Nếu chỉ có một nửa thời gian thì sao?"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "D32-06",
+  "g": "H",
+  "expect": "askback",
+  "turns": [
+   "Cái nào rẻ hơn mà vẫn ổn?"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "D32-07",
+  "g": "H",
+  "expect": "askback",
+  "turns": [
+   "Ở nhà tự xử lý được không?"
+  ],
+  "form": "goc"
+ }
+]

@@ -1307,7 +1307,8 @@ export function heartStart(text: string, appQuestion: boolean): HeartReply | nul
   return k ? { ...r, text: k } : r;
 }
 const ADVICE_ONLY = VN(/\b(muốn|cần|xin) (\S+ ){0,2}(lời khuyên|góp ý|tư vấn|cách giải quyết|giải pháp|cách xử lý)( \S+){0,2} (chứ )?(không|chẳng|khỏi) (cần )?(an ủi|động viên|nghe|dỗ)\b/);
-const NO_TALK = VN(/\b(không|chưa|chẳng|chả) (muốn|thích|cần) (tâm sự|kể|chia sẻ|nói chuyện đó|nói chuyện này|nói về chuyện đó)\b/);
+// (03/12: "không muốn chia sẻ VỊ TRÍ / số điện thoại / ảnh" là chuyện quyền riêng tư trong app, không phải từ chối tâm sự)
+const NO_TALK = VN(/\b(không|chưa|chẳng|chả) (muốn|thích|cần) (tâm sự|kể|chia sẻ|nói chuyện đó|nói chuyện này|nói về chuyện đó)\b(?! (vị trí|định vị|địa chỉ|số điện thoại|sđt|ảnh|hình|thông tin|màn hình|link|bài))/);
 const HOW_COMFORT = VN(/\b(cách|làm sao|làm thế nào|nên làm gì|nên nói gì|nói gì|sao để|thế nào để)( \S+){0,2} (để )?(an ủi|động viên|dỗ|dỗ dành|vỗ về)\b/);
 const OTHER_WHO = VN(/\b(bạn gái|bạn trai|người yêu|ny|vợ|chồng|bạn thân|đứa bạn|bạn|mẹ|má|ba|bố|con|em gái|em trai|anh trai|chị gái|đồng nghiệp|crush)\b/);
 const OTHER_LEAD = /^\s*(bạn thân|bạn|đứa bạn|em gái|em trai|anh trai|chị gái|con gái|con trai)(\s+(a|anh|e|em|c|chị|tôi|tui|mình|tớ))?\s+(đang |bị |vừa |mới |cứ )*(buồn|thất tình|chia tay|bị (bồ|người yêu|ny|bạn trai|bạn gái) (đá|bỏ|chia tay))/iu;
@@ -1364,7 +1365,7 @@ function heartStart0(text: string, appQuestion: boolean): HeartReply | null {
   if (ADVICE_ONLY.test(` ${n} `))
     return { text: "Okie, vậy Lomi đi thẳng vào cách xử lý nha, không vòng vo 👍 Bạn kể ngắn giúp Lomi: chuyện gì đang xảy ra, và bạn muốn nó đi theo hướng nào?", quick: [], theme: "open" };
   // "a chán nhưng không muốn tâm sự" → tôn trọng, không hỏi dồn "có chuyện gì vậy".
-  if (NO_TALK.test(` ${n} `)) {
+  if (NO_TALK.test(` ${n} `) && !VN(/\b(vị trí|định vị|quyền (truy cập|vị trí|camera|micro)|app đòi|app yêu cầu|ứng dụng yêu cầu)\b/).test(` ${n} `)) {
     const bored = VN(/\b(chán|rảnh)\b/).test(` ${n} `);
     return bored
       ? { text: "Okie, không muốn kể thì mình không kể 😊 Lomi không hỏi dồn đâu.\n\nChán thì đôi khi chỉ cần đổi không khí một chút — bạn muốn Lomi gợi ý vài thứ nhẹ nhàng cho đỡ chán, hay tám chuyện linh tinh với Lomi?", quick: [], theme: "ev:bored", story: "đang chán, không có gì làm" }

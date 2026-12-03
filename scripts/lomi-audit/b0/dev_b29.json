@@ -1,0 +1,56 @@
+[
+ {
+  "id": "D29-01",
+  "g": "E",
+  "expect": "tarot",
+  "turns": [
+   "lá bài hôm nay muốn nhắn gì với mình"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "D29-02",
+  "g": "E",
+  "expect": "tarot",
+  "turns": [
+   "bài có gợi ý gì cho người sắp đổi việc không"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "D29-03",
+  "g": "E",
+  "expect": "tarot",
+  "turns": [
+   "thông điệp nào dành cho người vừa thất tình"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "D29-04",
+  "g": "E",
+  "expect": "tarot",
+  "turns": [
+   "xem thử vận may tuần này của mình"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "D29-05",
+  "g": "E",
+  "expect": "tarot",
+  "turns": [
+   "rút một lá cho chuyện nhà cửa tháng tới"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "D29-06",
+  "g": "E",
+  "expect": "tarot",
+  "turns": [
+   "trải bài cho mình về hướng đi năm sau"
+  ],
+  "form": "goc"
+ }
+]

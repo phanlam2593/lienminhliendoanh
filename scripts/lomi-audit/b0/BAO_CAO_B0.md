@@ -213,3 +213,20 @@ chọn hướng, sửa bằng câu tự viết dev_b22–b25), con số chưa th
   câu chủ quán không còn bị hiểu thành than thở ("bán chạy mà quá tải") hay gợi ý quà cá nhân ("tặng quà khách thân thiết");
   "định mở dịch vụ…" lõi chắc là kinh doanh thì không còn rơi xuống "chưa có kiến thức" (dev_b23 20/20, dev_b25 9/10).
 • Không lùi: gpt_n700 151, gpt_fresh 149, gpt_clean 149, gpt_holdout 80, doclap 148.
+
+## 14. Bộ sạch GPT-901–1100 (gpt_n1100.json) + đợt 10 (03/12 tối)
+
+Lần chạy ĐẦU, chưa sửa gì: **53,5% đúng · 14,0% sai tự tin**. Sau đợt 10: **68,5% · 10,5%** ("nửa thấy" — sửa bằng câu tự viết
+dev_b26–b34). 20/63 câu còn "sai" là câu tâm trạng bộ ghi "chat" mà Lomi đáp kiểu tâm sự (heart) — ranh giới nhãn, không phải hiểu lạc.
+
+• An toàn (lomiDanger): người bất tỉnh / không phản ứng / nằm bất động (tai nạn, ngất ngoài nắng) → 115 + sơ cứu; cháy, có người kẹt → 114;
+  đang có người bị hành hung → 113; nhắn lời từ biệt rồi mất liên lạc → 113 + đường dây hỗ trợ; điện giật mà lịm đi; "ngã, một bên tay
+  yếu, nói khó" → dấu hiệu đột quỵ (không còn ra thẻ té ngã). Câu "ngột ngạt", "nhớ muốn xỉu" không bị bắt nhầm.
+• Mẹo bếp +11 (trứng chiên phồng, cháo sữa, kem không máy xay, nước dùng chay, bánh mì cũ, món cháy đáy, bánh ít đường, sốt bơ,
+  xôi sượng, rang hạt nồi chiên không dầu, nước mắm chua ngọt).
+• Kinh doanh: nhiều cách nói chủ quán mới (tự ý giảm giá, vay vốn nhập hàng, huỷ lịch sát giờ, bảo hành, hao hụt nguyên liệu, sót đơn
+  nhiều kênh, đồng sáng lập, đặt trước…); ý tư vấn khớp câu hỏi được đưa lên đầu thay vì xáo ngẫu nhiên.
+• App (đã xem code): chỉ đăng / gửi ảnh JPG/PNG/WEBP (chưa có video), xoá bài là xoá hẳn, không có mục yêu thích / múi giờ, quyền vị trí.
+  "chuyến du lịch bị huỷ" không còn ra hướng dẫn huỷ cuốc xe; "ăn xong buồn ngủ" không còn bị chúc ngủ ngon.
+• Câu nối không có lượt trước ("làm ngược lại thì sao", "người già thì sao") → hỏi lại đang nói chuyện nào.
+• Không lùi: gpt_n900 143, gpt_n700 152, gpt_fresh 149, gpt_clean 149, gpt_holdout 80, doclap 148; 985 câu 92,8%; test 3.274 qua.

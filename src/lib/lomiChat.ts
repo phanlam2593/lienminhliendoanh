@@ -498,7 +498,7 @@ const RULES: Rule[] = [
     // (31/10: "magie có giúp ngủ ngon không", "uống gì cho dễ ngủ ngon" là câu hỏi, không phải chúc ngủ ngon)
     // (01/11: "sau khi ăn có nên đi ngủ liền không", "trước khi đi ngủ uống gì" — hỏi về giấc ngủ, không phải chào đi ngủ)
     // (01/11 vòng 24: "ăn cơm xong buồn ngủ", "uống thuốc vào là buồn ngủ" — kể chuyện buồn ngủ SAU một việc, không phải chào đi ngủ)
-    re: VN(/\b(?<!(giúp|cho|để|dễ|khó|mới|được|làm|gây|bị|hay|thuốc|nên|khi|trước|sau|lúc|xong|vào|là|ăn|uống|cứ|thấy|rất|hơi) )(ngủ ngon|đi ngủ|chúc ngủ ngon|good night|gn|ngủ thôi|buồn ngủ)(?! (không|ko|hơn|được|hả|chưa|vậy|thì|liền không|liền được|ngay không|ngay được))\b/),
+    re: VN(/\b(?<!(giúp|cho|để|dễ|khó|mới|được|làm|gây|bị|hay|thuốc|nên|khi|trước|sau|lúc|xong|vào|là|ăn|uống|cứ|thấy|rất|hơi|xuyên|lại|vẫn|cũng|dễ|no) )(ngủ ngon|đi ngủ|chúc ngủ ngon|good night|gn|ngủ thôi|buồn ngủ)(?! (không|ko|hơn|được|hả|chưa|vậy|thì|liền không|liền được|ngay không|ngay được))\b/),
     reply: () => ({
       text: pick([
         "Ngủ ngon nha 🌙 Mơ đẹp, mai gặp lại Lomi nè!",

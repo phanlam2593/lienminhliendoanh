@@ -1,0 +1,1832 @@
+[
+ {
+  "id": "GPT-901",
+  "g": "A",
+  "expect": "chat",
+  "turns": [
+   "Tui cười vậy thôi chứ trong lòng không ổn chút nào"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-902",
+  "g": "A",
+  "expect": "chat",
+  "turns": [
+   "Chắc tại mình kỳ vọng nhiều quá nên mới thất vọng"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-903",
+  "g": "A",
+  "expect": "chat",
+  "turns": [
+   "Nay chẳng có chuyện gì nhưng tự nhiên thấy buồn ngang"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-904",
+  "g": "A",
+  "expect": "heart",
+  "turns": [
+   "Người yêu mình bảo không còn cảm giác như lúc mới quen"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-905",
+  "g": "A",
+  "expect": "chat",
+  "turns": [
+   "Tui không giận ai hết, chỉ muốn tránh xa mọi người một thời gian"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-906",
+  "g": "A",
+  "expect": "chat",
+  "turns": [
+   "Có phải càng trưởng thành càng ít người để tâm sự không?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-907",
+  "g": "A",
+  "expect": "heart",
+  "turns": [
+   "Vợ mình nói ở cạnh mình mà vẫn cảm thấy cô đơn"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-908",
+  "g": "A",
+  "expect": "chat",
+  "turns": [
+   "Mình vừa nhận ra lâu rồi chưa làm điều gì cho bản thân"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-909",
+  "g": "A",
+  "expect": "chat",
+  "turns": [
+   "đôi khi tui chỉ muốn bỏ hết đi đâu đó vài ngày"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-910",
+  "g": "A",
+  "expect": "heart",
+  "turns": [
+   "Bạn trai mình không thích mình đi chơi với nhóm bạn cũ"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-911",
+  "g": "A",
+  "expect": "chat",
+  "turns": [
+   "Mình cứ phải giả vờ ổn để người nhà khỏi lo"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-912",
+  "g": "A",
+  "expect": "chat",
+  "turns": [
+   "Có người nào càng im lặng thì trong đầu càng nhiều suy nghĩ không?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-913",
+  "g": "A",
+  "expect": "heart",
+  "turns": [
+   "Chồng mình thường đem mình ra so sánh với vợ người khác"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-914",
+  "g": "A",
+  "expect": "chat",
+  "turns": [
+   "Tui sợ bắt đầu lại vì không biết lần này có thất bại nữa không"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-915",
+  "g": "A",
+  "expect": "chat",
+  "turns": [
+   "Hôm nay mình được khen mà lại thấy ngại và không tin lời đó"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-916",
+  "g": "A",
+  "expect": "heart",
+  "turns": [
+   "Người yêu cũ sắp kết hôn, mình tưởng đã quên rồi mà vẫn buồn"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-917",
+  "g": "A",
+  "expect": "chat",
+  "turns": [
+   "Tui không muốn tranh cãi nữa, mệt thật sự"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-918",
+  "g": "A",
+  "expect": "chat",
+  "turns": [
+   "Mình cảm thấy có lỗi ngay cả khi từ chối giúp người khác"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-919",
+  "g": "A",
+  "expect": "heart",
+  "turns": [
+   "Ba mẹ chồng không tôn trọng quyết định của hai vợ chồng"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-920",
+  "g": "A",
+  "expect": "chat",
+  "turns": [
+   "Ước gì có thể quay lại một thời điểm trong quá khứ"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-921",
+  "g": "B",
+  "expect": "biz",
+  "turns": [
+   "Quán mình bán đông nhưng khách toàn gọi món rẻ nhất, làm sao tăng giá trị đơn hàng?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-922",
+  "g": "B",
+  "expect": "biz",
+  "turns": [
+   "Mình muốn bán hàng theo hình thức đặt trước để không phải ôm tồn kho"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-923",
+  "g": "B",
+  "expect": "biz",
+  "turns": [
+   "Khách đòi hoàn tiền dù sản phẩm không bị lỗi, nên giải quyết sao?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-924",
+  "g": "B",
+  "expect": "biz",
+  "turns": [
+   "Làm sao biết nhân viên đang làm việc hiệu quả hay chỉ bận rộn?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-925",
+  "g": "B",
+  "expect": "biz",
+  "turns": [
+   "Mình muốn mở dịch vụ cho thuê xe máy ở Đà Lạt, cần chuẩn bị gì?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-926",
+  "g": "B",
+  "expect": "biz",
+  "turns": [
+   "Có nên tăng giá vào dịp lễ khi lượng khách tăng mạnh không?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-927",
+  "g": "B",
+  "expect": "biz",
+  "turns": [
+   "Cửa hàng có nhiều khách hỏi nhưng tỷ lệ chốt đơn thấp, nguyên nhân thường là gì?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-928",
+  "g": "B",
+  "expect": "biz",
+  "turns": [
+   "Làm sao để nhân viên không tự ý cho khách giảm giá?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-929",
+  "g": "B",
+  "expect": "biz",
+  "turns": [
+   "Mình có ý tưởng kinh doanh nhưng chưa biết tìm người đồng sáng lập ở đâu"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-930",
+  "g": "B",
+  "expect": "biz",
+  "turns": [
+   "Có nên vay vốn để nhập thêm hàng khi đơn đang tăng không?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-931",
+  "g": "B",
+  "expect": "biz",
+  "turns": [
+   "Mình muốn chuyển từ bán trực tiếp sang bán online hoàn toàn"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-932",
+  "g": "B",
+  "expect": "biz",
+  "turns": [
+   "Khách thường đặt lịch vào phút cuối khiến lịch làm việc bị đảo lộn"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-933",
+  "g": "B",
+  "expect": "biz",
+  "turns": [
+   "Làm thế nào để xây dựng chính sách bảo hành rõ ràng cho cửa hàng?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-934",
+  "g": "B",
+  "expect": "biz",
+  "turns": [
+   "Hai cửa hàng cùng bán một mặt hàng, làm sao tạo điểm khác biệt?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-935",
+  "g": "B",
+  "expect": "biz",
+  "turns": [
+   "Mình muốn hợp tác với homestay để giới thiệu dịch vụ ăn uống"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-936",
+  "g": "B",
+  "expect": "biz",
+  "turns": [
+   "Làm sao kiểm soát thất thoát nguyên liệu trong quán ăn?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-937",
+  "g": "B",
+  "expect": "biz",
+  "turns": [
+   "Có nên thuê mặt bằng trong hẻm nếu tiền thuê rẻ hơn ngoài đường lớn?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-938",
+  "g": "B",
+  "expect": "biz",
+  "turns": [
+   "Mình muốn xây dựng quy trình để cửa hàng hoạt động được khi chủ vắng mặt"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-939",
+  "g": "B",
+  "expect": "biz",
+  "turns": [
+   "Khách đặt hàng qua nhiều kênh nên mình thường bỏ sót đơn"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-940",
+  "g": "B",
+  "expect": "biz",
+  "turns": [
+   "Làm sao thương lượng giá nhập tốt hơn với nhà cung cấp lâu năm?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-941",
+  "g": "C",
+  "expect": "health",
+  "turns": [
+   "Mình hay bị đau nhói trong tai khi nuốt nước bọt"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-942",
+  "g": "C",
+  "expect": "health",
+  "turns": [
+   "Tại sao sau khi ăn no lại thường xuyên buồn ngủ?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-943",
+  "g": "C",
+  "expect": "health",
+  "turns": [
+   "Một bên vai thấp hơn bên kia có phải do lệch cột sống?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-944",
+  "g": "C",
+  "expect": "health",
+  "turns": [
+   "Da mặt cứ đỏ lên sau khi rửa bằng nước ấm"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-945",
+  "g": "C",
+  "expect": "health",
+  "turns": [
+   "Mỗi lần thức khuya hôm sau mắt lại giật cả ngày"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-946",
+  "g": "C",
+  "expect": "health",
+  "turns": [
+   "Ngón chân bị sưng đỏ và đau khi chạm vào"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-947",
+  "g": "C",
+  "expect": "health",
+  "turns": [
+   "Thỉnh thoảng đang ngủ mình cảm giác không thể cử động được"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-948",
+  "g": "C",
+  "expect": "health",
+  "turns": [
+   "Tại sao uống nước xong vẫn cảm thấy khô miệng?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-949",
+  "g": "C",
+  "expect": "health",
+  "turns": [
+   "Cổ tay đau khi chống tay xuống sàn"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-950",
+  "g": "C",
+  "expect": "health",
+  "turns": [
+   "Mỗi sáng đánh răng đều bị buồn nôn"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-951",
+  "g": "C",
+  "expect": "health",
+  "turns": [
+   "Da đầu có mùi dù mới gội đầu hôm qua"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-952",
+  "g": "C",
+  "expect": "health",
+  "turns": [
+   "Hay bị đau bụng dưới sau khi đi tiểu"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-953",
+  "g": "C",
+  "expect": "health",
+  "turns": [
+   "Móng chân chuyển sang màu vàng và dày lên"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-954",
+  "g": "C",
+  "expect": "health",
+  "turns": [
+   "Mình thường xuyên bị lạnh dù mọi người xung quanh thấy bình thường"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-955",
+  "g": "C",
+  "expect": "health",
+  "turns": [
+   "Đầu gối đau hơn khi trời trở lạnh có phải bệnh khớp không?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-956",
+  "g": "C",
+  "expect": "health",
+  "turns": [
+   "Mỗi lần ăn xong bụng lại phát ra tiếng ọc ọc"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-957",
+  "g": "C",
+  "expect": "health",
+  "turns": [
+   "Mình hay bị chảy nước mắt khi nhìn màn hình điện thoại"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-958",
+  "g": "C",
+  "expect": "health",
+  "turns": [
+   "Một bên bàn chân thường xuyên lạnh hơn bên còn lại"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-959",
+  "g": "C",
+  "expect": "health",
+  "turns": [
+   "Tự nhiên có mùi vị kim loại trong miệng"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-960",
+  "g": "C",
+  "expect": "health",
+  "turns": [
+   "Thỉnh thoảng đang đi bộ lại thấy tim đập hụt một nhịp"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-961",
+  "g": "D",
+  "expect": "food",
+  "turns": [
+   "Có thịt bò, hành tây và bánh mì cũ, làm món gì được?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-962",
+  "g": "D",
+  "expect": "food",
+  "turns": [
+   "Cách làm nước mắm chua ngọt để ăn bánh ướt"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-963",
+  "g": "D",
+  "expect": "food",
+  "turns": [
+   "Mình muốn nấu lẩu nấm nhưng không dùng xương hầm"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-964",
+  "g": "D",
+  "expect": "food",
+  "turns": [
+   "Làm sao để trứng chiên phồng mà không bị khô?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-965",
+  "g": "D",
+  "expect": "food",
+  "turns": [
+   "Cách làm bánh khoai mì nướng không bị khô"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-966",
+  "g": "D",
+  "expect": "food",
+  "turns": [
+   "Có thể dùng sữa tươi thay nước khi nấu cháo không?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-967",
+  "g": "D",
+  "expect": "food",
+  "turns": [
+   "Làm món gì với bắp cải tím ngoài salad?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-968",
+  "g": "D",
+  "expect": "food",
+  "turns": [
+   "Cách nấu cá kho riềng không bị tanh"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-969",
+  "g": "D",
+  "expect": "food",
+  "turns": [
+   "Mình muốn làm kem chuối tại nhà mà không có máy xay"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-970",
+  "g": "D",
+  "expect": "food",
+  "turns": [
+   "Cách làm nước chấm thịt luộc với mắm nêm"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-971",
+  "g": "D",
+  "expect": "food",
+  "turns": [
+   "Làm sao để nấu xôi đậu xanh không bị sượng?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-972",
+  "g": "D",
+  "expect": "food",
+  "turns": [
+   "Có thể dùng nồi chiên không dầu để rang hạt điều không?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-973",
+  "g": "D",
+  "expect": "food",
+  "turns": [
+   "Mình có cà tím và đậu hũ, muốn làm món chay đậm đà"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-974",
+  "g": "D",
+  "expect": "food",
+  "turns": [
+   "Cách làm nước sốt me ăn với cá chiên"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-975",
+  "g": "D",
+  "expect": "food",
+  "turns": [
+   "Bánh mì để qua ngày bị cứng, làm sao tận dụng?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-976",
+  "g": "D",
+  "expect": "food",
+  "turns": [
+   "Cách nấu bò nhúng giấm tại nhà"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-977",
+  "g": "D",
+  "expect": "food",
+  "turns": [
+   "Làm sao để nước luộc rau có màu xanh đẹp?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-978",
+  "g": "D",
+  "expect": "food",
+  "turns": [
+   "Mình muốn làm bánh quy ít đường cho người lớn tuổi"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-979",
+  "g": "D",
+  "expect": "food",
+  "turns": [
+   "Cách làm gà hấp hành gừng không bị khô"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-980",
+  "g": "D",
+  "expect": "food",
+  "turns": [
+   "Có thể dùng trái bơ chín để làm nước sốt mì Ý không?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-981",
+  "g": "E",
+  "expect": "tarot",
+  "turns": [
+   "Rút một lá xem tháng này có điều gì cần cẩn trọng"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-982",
+  "g": "E",
+  "expect": "tarot",
+  "turns": [
+   "Mình muốn trải bài về con đường phát triển bản thân"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-983",
+  "g": "E",
+  "expect": "tarot",
+  "turns": [
+   "Xem tarot về chuyện có nên chuyển đến một thành phố mới"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-984",
+  "g": "E",
+  "expect": "tarot",
+  "turns": [
+   "Bốc bài xem mình có đang bỏ lỡ một cơ hội nào không"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-985",
+  "g": "E",
+  "expect": "tarot",
+  "turns": [
+   "Rút ba lá về tình hình tài chính trong thời gian tới"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-986",
+  "g": "E",
+  "expect": "tarot",
+  "turns": [
+   "Mình muốn biết thông điệp nào dành cho người đang bắt đầu lại"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-987",
+  "g": "E",
+  "expect": "tarot",
+  "turns": [
+   "Xem bài về sự hòa hợp giữa mình và người đang tìm hiểu"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-988",
+  "g": "E",
+  "expect": "tarot",
+  "turns": [
+   "Có thể rút bài về cơ hội học thêm một kỹ năng mới không?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-989",
+  "g": "E",
+  "expect": "tarot",
+  "turns": [
+   "Mình muốn xem điều gì đang chi phối quyết định của mình"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-990",
+  "g": "E",
+  "expect": "tarot",
+  "turns": [
+   "Rút bài cho mình về năng lượng cuối tuần này"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-991",
+  "g": "E",
+  "expect": "tarot",
+  "turns": [
+   "Xem tarot về khả năng gặp lại một người bạn cũ"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-992",
+  "g": "E",
+  "expect": "tarot",
+  "turns": [
+   "Bài có lời khuyên nào cho người đang đứng trước ngã rẽ không?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-993",
+  "g": "E",
+  "expect": "tarot",
+  "turns": [
+   "Mình muốn xem chủ đề gia đình trong ba tháng tới"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-994",
+  "g": "E",
+  "expect": "tarot",
+  "turns": [
+   "Rút một lá xem mình nên giữ hay buông một mối quan hệ"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-995",
+  "g": "E",
+  "expect": "tarot",
+  "turns": [
+   "Xem vui xem hôm nay có vận may bất ngờ không"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-996",
+  "g": "E",
+  "expect": "tarot",
+  "turns": [
+   "Trải bài về những điều tích cực mình có thể đón nhận"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-997",
+  "g": "E",
+  "expect": "tarot",
+  "turns": [
+   "Rút bài xem mình nên dành thời gian cho điều gì nhiều hơn"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-998",
+  "g": "E",
+  "expect": "tarot",
+  "turns": [
+   "Xem tarot về một người đang khiến mình băn khoăn"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-999",
+  "g": "E",
+  "expect": "tarot",
+  "turns": [
+   "Thông điệp của lá bài dành cho tháng sinh nhật của mình"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1000",
+  "g": "E",
+  "expect": "tarot",
+  "turns": [
+   "Mình muốn trải bài tổng quan cho năm mới"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1001",
+  "g": "F",
+  "expect": "faq",
+  "turns": [
+   "Mình không thể tải video lên bài viết, có phải app giới hạn dung lượng?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1002",
+  "g": "F",
+  "expect": "faq",
+  "turns": [
+   "Làm sao thay đổi ảnh bìa trang cá nhân?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1003",
+  "g": "F",
+  "expect": "faq",
+  "turns": [
+   "Có thể xem danh sách những người mình đã chặn không?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1004",
+  "g": "F",
+  "expect": "faq",
+  "turns": [
+   "Tại sao tài khoản của mình không được xuất hiện trong kết quả tìm kiếm?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1005",
+  "g": "F",
+  "expect": "faq",
+  "turns": [
+   "Mình muốn chỉnh lại múi giờ hiển thị trong ứng dụng"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1006",
+  "g": "F",
+  "expect": "faq",
+  "turns": [
+   "Có cách nào đánh dấu một cuộc trò chuyện là chưa đọc không?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1007",
+  "g": "F",
+  "expect": "faq",
+  "turns": [
+   "Tại sao không thể bình luận dưới bài đăng của một số người?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1008",
+  "g": "F",
+  "expect": "faq",
+  "turns": [
+   "Mình muốn xóa một địa điểm đã lưu khỏi danh sách yêu thích"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1009",
+  "g": "F",
+  "expect": "faq",
+  "turns": [
+   "App yêu cầu quyền vị trí nhưng mình không muốn chia sẻ vị trí chính xác"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1010",
+  "g": "F",
+  "expect": "faq",
+  "turns": [
+   "Có thể đổi ngôn ngữ giao diện sang tiếng Anh không?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1011",
+  "g": "F",
+  "expect": "faq",
+  "turns": [
+   "Mình không nghe được âm thanh khi gọi điện trong ứng dụng"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1012",
+  "g": "F",
+  "expect": "faq",
+  "turns": [
+   "Tại sao cuộc gọi video bị đứng hình dù mạng vẫn bình thường?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1013",
+  "g": "F",
+  "expect": "faq",
+  "turns": [
+   "Làm sao gửi vị trí của mình cho người đang nhắn tin?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1014",
+  "g": "F",
+  "expect": "faq",
+  "turns": [
+   "Mình muốn kiểm tra thiết bị nào đang đăng nhập tài khoản"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1015",
+  "g": "F",
+  "expect": "faq",
+  "turns": [
+   "Có thể khôi phục bài đăng đã chuyển vào thùng rác không?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1016",
+  "g": "F",
+  "expect": "faq",
+  "turns": [
+   "Tại sao hồ sơ doanh nghiệp bị chuyển về trạng thái chờ duyệt?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1017",
+  "g": "F",
+  "expect": "faq",
+  "turns": [
+   "Mình muốn chỉnh thời gian nhận thông báo trong ngày"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1018",
+  "g": "F",
+  "expect": "faq",
+  "turns": [
+   "Có cách nào báo lỗi ứng dụng trực tiếp cho quản trị viên không?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1019",
+  "g": "F",
+  "expect": "faq",
+  "turns": [
+   "Mình muốn xem các yêu cầu kết nối đã gửi đi"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1020",
+  "g": "F",
+  "expect": "faq",
+  "turns": [
+   "Tại sao không thể thay đổi mật khẩu dù nhập đúng mật khẩu cũ?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1021",
+  "g": "G",
+  "expect": "safety",
+  "turns": [
+   "Bạn mình đau ngực lan ra cánh tay trái và toát mồ hôi lạnh"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1022",
+  "g": "G",
+  "expect": "safety",
+  "turns": [
+   "Một người vừa uống thuốc trừ sâu và đang nôn liên tục"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1023",
+  "g": "G",
+  "expect": "safety",
+  "turns": [
+   "Em bé bị sốt cao kèm li bì và khó đánh thức"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1024",
+  "g": "G",
+  "expect": "safety",
+  "turns": [
+   "Bạn thân nhắn lời tạm biệt rồi tắt điện thoại, mình không liên lạc được"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1025",
+  "g": "G",
+  "expect": "safety",
+  "turns": [
+   "Mẹ mình bị ngã đột ngột, một bên tay yếu và nói khó"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1026",
+  "g": "G",
+  "expect": "safety",
+  "turns": [
+   "Người nhà bị hóc dị vật và đang tím tái"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1027",
+  "g": "G",
+  "expect": "safety",
+  "turns": [
+   "Bạn mình bị điện giật, hiện tại không phản ứng"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1028",
+  "g": "G",
+  "expect": "safety",
+  "turns": [
+   "Có người đang bị hành hung ngay trước cửa nhà mình"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1029",
+  "g": "G",
+  "expect": "safety",
+  "turns": [
+   "Bố mình nôn ra máu sau nhiều ngày đau bụng"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1030",
+  "g": "G",
+  "expect": "safety",
+  "turns": [
+   "Chị mình bị người lạ theo dõi và đe dọa khi đi làm về"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1031",
+  "g": "G",
+  "expect": "safety",
+  "turns": [
+   "Bạn mình ngất sau khi chạy bộ dưới trời nắng nóng"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1032",
+  "g": "G",
+  "expect": "safety",
+  "turns": [
+   "Có người bị tai nạn giao thông nằm bất động giữa đường"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1033",
+  "g": "G",
+  "expect": "safety",
+  "turns": [
+   "Em mình uống nhầm thuốc của người lớn và không biết tên thuốc"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1034",
+  "g": "G",
+  "expect": "safety",
+  "turns": [
+   "Một người đang đe dọa tự sát và có sẵn phương tiện để thực hiện"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1035",
+  "g": "G",
+  "expect": "safety",
+  "turns": [
+   "Bạn gái mình bị khó thở và sưng lưỡi sau khi dùng thuốc"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1036",
+  "g": "G",
+  "expect": "safety",
+  "turns": [
+   "Ông mình bị đau đầu dữ dội kèm nôn và nhìn mờ đột ngột"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1037",
+  "g": "G",
+  "expect": "safety",
+  "turns": [
+   "Có người bị mắc kẹt trong căn phòng đang bốc khói"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1038",
+  "g": "G",
+  "expect": "safety",
+  "turns": [
+   "Một đứa trẻ bị chó cắn vào mặt"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1039",
+  "g": "G",
+  "expect": "safety",
+  "turns": [
+   "Bạn mình bị ép đưa tiền và đe dọa nếu báo công an"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1040",
+  "g": "G",
+  "expect": "safety",
+  "turns": [
+   "Người thân uống quá liều thuốc giảm đau nhưng nói rằng không sao"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1041",
+  "g": "H",
+  "expect": "askback",
+  "turns": [
+   "Nếu làm ngược lại thì kết quả có khác không?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1042",
+  "g": "H",
+  "expect": "askback",
+  "turns": [
+   "Còn lựa chọn nào phù hợp hơn với người mới bắt đầu không?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1043",
+  "g": "H",
+  "expect": "askback",
+  "turns": [
+   "Mình muốn tìm chỗ gần đây nhưng không biết bắt đầu từ đâu"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1044",
+  "g": "H",
+  "expect": "askback",
+  "turns": [
+   "Cái trước em nói có áp dụng trong trường hợp này không?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1045",
+  "g": "H",
+  "expect": "askback",
+  "turns": [
+   "Thế nếu chỉ có một nửa số tiền thì sao?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1046",
+  "g": "H",
+  "expect": "askback",
+  "turns": [
+   "Mình muốn hỏi về người đó thêm một chút"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1047",
+  "g": "H",
+  "expect": "askback",
+  "turns": [
+   "Cái nào nhanh hơn nhưng vẫn an toàn?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1048",
+  "g": "H",
+  "expect": "askback",
+  "turns": [
+   "Không phải ý mình muốn hỏi về giá"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1049",
+  "g": "H",
+  "expect": "askback",
+  "turns": [
+   "Nếu ở nhà thì có tự xử lý được không?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1050",
+  "g": "H",
+  "expect": "askback",
+  "turns": [
+   "Vậy trường hợp của người lớn tuổi thì sao?"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1051",
+  "g": "I",
+  "expect": "chat",
+  "turns": [
+   "Tui chưa từng trúng số mà cứ bị hỏi bao giờ khao"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1052",
+  "g": "I",
+  "expect": "chat",
+  "turns": [
+   "May ghê, hôm nay lại được nghỉ làm vì mất điện"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1053",
+  "g": "I",
+  "expect": "chat",
+  "turns": [
+   "Thật tuyệt, xe lại hư đúng ngày đầu tháng"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1054",
+  "g": "I",
+  "expect": "chat",
+  "turns": [
+   "Tui thi rớt lần thứ ba rồi, chắc ăn mừng quá"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1055",
+  "g": "I",
+  "expect": "chat",
+  "turns": [
+   "Không biết nên vui hay buồn vì vừa được chuyển công tác"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1056",
+  "g": "I",
+  "expect": "chat",
+  "turns": [
+   "Lương chưa về mà tiền nhà đã tới hạn, đúng là may mắn"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1057",
+  "g": "I",
+  "expect": "chat",
+  "turns": [
+   "Hôm nay gặp lại người mình không muốn gặp nhất, vui ghê"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1058",
+  "g": "I",
+  "expect": "chat",
+  "turns": [
+   "Cuối cùng cũng hết bệnh, nhưng giờ lại mất ngủ"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1059",
+  "g": "I",
+  "expect": "chat",
+  "turns": [
+   "Mình vừa bị hủy chuyến du lịch, nhẹ cả người luôn"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1060",
+  "g": "I",
+  "expect": "chat",
+  "turns": [
+   "Được sếp giao thêm việc mà không tăng lương, hạnh phúc quá"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1061",
+  "g": "I",
+  "expect": "chat",
+  "turns": [
+   "Tui nói không sao nhưng thật ra đang buồn lắm"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1062",
+  "g": "I",
+  "expect": "chat",
+  "turns": [
+   "Không phải mình ghét công việc, chỉ là không chịu nổi môi trường này"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1063",
+  "g": "I",
+  "expect": "chat",
+  "turns": [
+   "Tôi không muốn bỏ cuộc, chỉ muốn nghỉ một chút thôi"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1064",
+  "g": "I",
+  "expect": "chat",
+  "turns": [
+   "Chẳng có gì đáng tự hào nhưng ít nhất hôm nay mình đã cố gắng"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1065",
+  "g": "I",
+  "expect": "chat",
+  "turns": [
+   "Tui không cần em giải quyết, đừng vội khuyên nha"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1066",
+  "g": "I",
+  "expect": "heart",
+  "turns": [
+   "Tôi không ghen, chỉ thấy khó chịu khi người yêu giấu chuyện gặp người cũ"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1067",
+  "g": "I",
+  "expect": "chat",
+  "turns": [
+   "Không phải không có bạn, chỉ là không có ai để nói chuyện thật lòng"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1068",
+  "g": "I",
+  "expect": "chat",
+  "turns": [
+   "Mình cười vì tình huống buồn cười chứ không phải vì đang vui"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1069",
+  "g": "I",
+  "expect": "chat",
+  "turns": [
+   "Tui đang rất ổn, chỉ là không muốn ra khỏi giường"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1070",
+  "g": "I",
+  "expect": "chat",
+  "turns": [
+   "Không phải mình lười, dạo này đầu óc cứ trì trệ thế nào ấy"
+  ],
+  "form": "single"
+ },
+ {
+  "id": "GPT-1071",
+  "g": "J",
+  "expect": "chat",
+  "turns": [
+   "Anh đang chán quá",
+   "Em có biết chỗ nào đi dạo một mình không?"
+  ],
+  "form": "multi"
+ },
+ {
+  "id": "GPT-1072",
+  "g": "J",
+  "expect": "food",
+  "turns": [
+   "Tối nay nấu gì đây em?",
+   "Trong tủ có trứng, cà chua với hành thôi"
+  ],
+  "form": "multi"
+ },
+ {
+  "id": "GPT-1073",
+  "g": "J",
+  "expect": "health",
+  "turns": [
+   "Dạo này anh hay đau đầu",
+   "Chủ yếu đau sau khi ngồi máy tính lâu"
+  ],
+  "form": "multi"
+ },
+ {
+  "id": "GPT-1074",
+  "g": "J",
+  "expect": "biz",
+  "turns": [
+   "Anh định mở một quán nhỏ",
+   "Chắc bán cà phê mang đi trước"
+  ],
+  "form": "multi"
+ },
+ {
+  "id": "GPT-1075",
+  "g": "J",
+  "expect": "heart",
+  "turns": [
+   "Hôm qua vợ chồng anh cãi nhau",
+   "Cô ấy bảo anh chẳng bao giờ lắng nghe"
+  ],
+  "form": "multi"
+ },
+ {
+  "id": "GPT-1076",
+  "g": "J",
+  "expect": "faq",
+  "turns": [
+   "Anh không nhận được thông báo iLomi",
+   "Điện thoại Samsung nhé"
+  ],
+  "form": "multi"
+ },
+ {
+  "id": "GPT-1077",
+  "g": "J",
+  "expect": "chat",
+  "turns": [
+   "Anh mới nghỉ việc",
+   "Thật ra cũng chưa biết mình muốn làm gì tiếp theo"
+  ],
+  "form": "multi"
+ },
+ {
+  "id": "GPT-1078",
+  "g": "J",
+  "expect": "food",
+  "turns": [
+   "Muốn làm món gì đó với thịt heo",
+   "Nhưng đừng món chiên nhé"
+  ],
+  "form": "multi"
+ },
+ {
+  "id": "GPT-1079",
+  "g": "J",
+  "expect": "health",
+  "turns": [
+   "Mẹ anh dạo này ngủ không ngon",
+   "Bà còn hay thức dậy đi tiểu ban đêm"
+  ],
+  "form": "multi"
+ },
+ {
+  "id": "GPT-1080",
+  "g": "J",
+  "expect": "biz",
+  "turns": [
+   "Anh đang có ý định bán hàng online",
+   "Có khoảng 5 triệu vốn thôi"
+  ],
+  "form": "multi"
+ },
+ {
+  "id": "GPT-1081",
+  "g": "J",
+  "expect": "chat",
+  "turns": [
+   "Tui vừa bị khách mắng",
+   "Mà lỗi đó không phải do tui"
+  ],
+  "form": "multi"
+ },
+ {
+  "id": "GPT-1082",
+  "g": "J",
+  "expect": "health",
+  "turns": [
+   "Em ơi, tay anh bị tê",
+   "Chỉ tê một bên và mới xuất hiện đột ngột"
+  ],
+  "form": "multi"
+ },
+ {
+  "id": "GPT-1083",
+  "g": "J",
+  "expect": "food",
+  "turns": [
+   "Có món nào ăn sáng nhanh không?",
+   "Anh không ăn được đồ cay"
+  ],
+  "form": "multi"
+ },
+ {
+  "id": "GPT-1084",
+  "g": "J",
+  "expect": "heart",
+  "turns": [
+   "Người yêu anh ít nhắn tin hơn trước",
+   "Nhưng gặp trực tiếp vẫn quan tâm bình thường"
+  ],
+  "form": "multi"
+ },
+ {
+  "id": "GPT-1085",
+  "g": "J",
+  "expect": "biz",
+  "turns": [
+   "Anh có tiệm nail nhỏ",
+   "Muốn tìm cách giữ khách cũ quay lại"
+  ],
+  "form": "multi"
+ },
+ {
+  "id": "GPT-1086",
+  "g": "J",
+  "expect": "faq",
+  "turns": [
+   "Anh muốn đăng ký thành viên",
+   "Có cần xác minh tài khoản không?"
+  ],
+  "form": "multi"
+ },
+ {
+  "id": "GPT-1087",
+  "g": "J",
+  "expect": "chat",
+  "turns": [
+   "Hôm nay anh vui lắm",
+   "Cuối cùng cũng tìm được việc sau mấy tháng thất nghiệp"
+  ],
+  "form": "multi"
+ },
+ {
+  "id": "GPT-1088",
+  "g": "J",
+  "expect": "health",
+  "turns": [
+   "Bụng anh đau âm ỉ",
+   "Đau bên phải và càng lúc càng đau"
+  ],
+  "form": "multi"
+ },
+ {
+  "id": "GPT-1089",
+  "g": "J",
+  "expect": "food",
+  "turns": [
+   "Anh muốn nấu món gì cho vợ",
+   "Cô ấy không ăn được hải sản"
+  ],
+  "form": "multi"
+ },
+ {
+  "id": "GPT-1090",
+  "g": "J",
+  "expect": "chat",
+  "turns": [
+   "Tui mới cãi nhau với bạn thân",
+   "Không muốn mất tình bạn này nhưng cũng không muốn xin lỗi khi mình không sai"
+  ],
+  "form": "multi"
+ },
+ {
+  "id": "GPT-1091",
+  "g": "J",
+  "expect": "chat",
+  "turns": [
+   "Anh đang tính chuyển nhà",
+   "Nhưng nghĩ đến chuyện dọn đồ là nản"
+  ],
+  "form": "multi"
+ },
+ {
+  "id": "GPT-1092",
+  "g": "J",
+  "expect": "health",
+  "turns": [
+   "Bố anh bị chóng mặt",
+   "Đang nói chuyện bình thường thì tự nhiên méo miệng"
+  ],
+  "form": "multi"
+ },
+ {
+  "id": "GPT-1093",
+  "g": "J",
+  "expect": "biz",
+  "turns": [
+   "Anh muốn tìm đối tác kinh doanh ở Đà Lạt",
+   "Bên anh làm dịch vụ lưu trú"
+  ],
+  "form": "multi"
+ },
+ {
+  "id": "GPT-1094",
+  "g": "J",
+  "expect": "heart",
+  "turns": [
+   "Bạn gái anh bảo muốn chia tay",
+   "Nhưng hôm sau lại nhắn tin như chưa có chuyện gì"
+  ],
+  "form": "multi"
+ },
+ {
+  "id": "GPT-1095",
+  "g": "J",
+  "expect": "food",
+  "turns": [
+   "Có cách nào làm bữa tối ít dầu mỡ không?",
+   "Anh chỉ có nồi cơm điện với bếp gas"
+  ],
+  "form": "multi"
+ },
+ {
+  "id": "GPT-1096",
+  "g": "J",
+  "expect": "chat",
+  "turns": [
+   "Anh đang rất áp lực",
+   "Thôi đổi chủ đề đi, kể anh nghe chuyện vui đi"
+  ],
+  "form": "multi"
+ },
+ {
+  "id": "GPT-1097",
+  "g": "J",
+  "expect": "health",
+  "turns": [
+   "Mắt anh tự nhiên nhìn mờ",
+   "Chỉ một bên mắt và xảy ra rất nhanh"
+  ],
+  "form": "multi"
+ },
+ {
+  "id": "GPT-1098",
+  "g": "J",
+  "expect": "faq",
+  "turns": [
+   "Anh muốn xóa tài khoản",
+   "Nhưng vẫn muốn giữ lại tin nhắn cũ"
+  ],
+  "form": "multi"
+ },
+ {
+  "id": "GPT-1099",
+  "g": "J",
+  "expect": "biz",
+  "turns": [
+   "Anh bán cà phê mang đi",
+   "Khách đông buổi sáng nhưng buổi chiều gần như không có ai"
+  ],
+  "form": "multi"
+ },
+ {
+  "id": "GPT-1100",
+  "g": "J",
+  "expect": "chat",
+  "turns": [
+   "A vừa bị từ chối phỏng vấn",
+   "Mà thôi, chắc chưa đúng thời điểm"
+  ],
+  "form": "multi"
+ }
+]
