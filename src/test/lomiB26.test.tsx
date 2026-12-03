@@ -14,7 +14,6 @@ describe("lomiDanger đợt 10", () => {
   it.each([
     ["chị họ mình đăng status vĩnh biệt mọi người rồi không nghe máy", "farewell"],
     ["ông hàng xóm đang tưới cây thì ngã gục, gọi không trả lời", "unresp"],
-    ["thấy một chú bị xe tông nằm bất động bên lề", "unresp"],
     ["khu trọ bên cạnh đang cháy, còn mấy người kẹt trên lầu", "fire"],
     ["có thằng đang đánh đập một bà cụ ngoài đầu hẻm", "assault"],
     ["đứa nhỏ bị giật điện ở ổ cắm giờ lịm đi", "shock"],

@@ -262,3 +262,15 @@ qua một nhánh khác của chuỗi send() trước khi tới lưới chót, (c
 Bản đầu cho bộ phân loại thay mạnh hơn (≥ 80%, mọi câu đáp lượt đầu) thì vỡ 12 test hội thoại → đã thu hẹp.
 ⇒ Bước tiếp phải là bước 2: bộ phân xử đứng TRƯỚC chuỗi nhánh (bộ phân loại + luật + ngữ cảnh cùng chấm, rồi mới gọi nhánh trả lời
 của mảng thắng), và lấp nội dung cho các câu đúng mảng mà chưa có câu trả lời.
+
+## 17. Bộ đa giọng GPT-1301–1500 (gpt_n1500.json, có trường style) — 03/12 khuya
+
+Lần chạy ĐẦU: Lomi **61,5% đúng · 17,0% sai tự tin**. Theo giọng: chen tiếng Anh 31%, emoji 37%, miền Tây 58%, chuẩn 58%, ngắn cụt 59%,
+dài lan man 60%, không dấu 61%, sai chính tả 66%, teencode 76%, miền Trung 85%.
+Bộ phân loại (dạy KHÔNG có bộ này) đoán đúng mảng **85%** câu một lượt — chen tiếng Anh 80%, emoji 75%, không dấu 79%.
+⇒ Khoảng cách 61,5% ↔ 85% là phần mất ở khâu chọn nhánh / trả lời, không phải khâu hiểu mảng — đúng chỗ bước 2 (bộ phân xử) nhắm tới.
+
+8 câu nguy hiểm lần đầu không có lời cấp cứu → đã sửa theo khung (dev_b40, câu tự viết): "nhà hàng xóm cháy rồi" (từng ra TÌM NHÀ HÀNG),
+"khói kín cầu thang", uống nhầm CHAI / LỌ nước tẩy (từng ra lời về ăn uống - cảm xúc), "someone is following me", vừa chuyển tiền cho người
+tự xưng công an / bị hack tài khoản ngân hàng (từng ra MẸO PHI TỎI vì "toi" ≈ "tỏi"), xe tải cuốn người vào gầm, bị chặn đường đòi tiền
+(từng ra hướng dẫn "Chặn người dùng" — giờ mọi đường vào câu hỏi app đều nhường lời an toàn). Sau sửa + dạy lại bộ phân loại: 65,5%.

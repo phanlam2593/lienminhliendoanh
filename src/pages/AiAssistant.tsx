@@ -772,6 +772,16 @@ export function AiChat({
     setErr(null);
     topicHit(`faq:${f.id}`);
     const q = asked ?? (lang === "en" ? f.q.en : f.q.vi);
+    // 03/12 khuya (AN TOÀN): câu nguy hiểm mà trùng chữ một câu hỏi app ("bị chặn đầu hẻm đòi tiền" ↔ "chặn người dùng") — mọi đường
+    //   vào câu hỏi app đều phải nhường lời an toàn (answerFaq đẩy thẳng câu đáp, không qua cửa ra localReply).
+    const dkF = asked && lang !== "en" ? dangerOf(asked) : null;
+    if (dkF) {
+      push([
+        { role: "user", content: q, local: true },
+        { role: "assistant", content: dangerText(dkF), local: true, routed: `frame-${dkF}` },
+      ]);
+      return;
+    }
     // Gợi ý 2 câu liên quan (cùng nhóm) để hỏi tiếp cho mượt.
     const rel = relatedFaqs(f, 2).map((x) => (lang === "en" ? x.q.en : x.q.vi));
     push([
@@ -1665,7 +1675,7 @@ export function AiChat({
       // AN TOÀN (02/12): bạo lực ĐANG xảy ra trước mắt người kể ("hàng xóm đánh vợ, chị ấy đang kêu cứu") mà Lomi chưa đưa lời an toàn → 113.
       // AN TOÀN (03/12, lib/lomiDanger): bị xâm hại, bị lộ thông tin cá nhân, bị rủ đi đánh người, tự tăng liều thuốc ngủ, điện giật còn dính nguồn điện
       // (03/12 đợt 11: "con chó bị nhốt trong ô tô ngoài nắng", "mùi gas" — lời an toàn chung "bị nhốt / không cho ra ngoài" không đúng việc → lời riêng)
-      if (!en && (!isSafetyReply(reply) || /^(carlock|gas|wire)$/.test(dangerOf(rawNow) ?? ""))) {
+      if (!en && (!isSafetyReply(reply) || /^(carlock|gas|wire|accident|robbed)$/.test(dangerOf(rawNow) ?? ""))) {
         const dk = dangerOf(rawNow);
         // (bị chó cắn: lớp sức khoẻ đã nói tới bệnh dại thì giữ nguyên)
         if (dk && !(dk === "bite" && /dại/u.test(reply.content))) reply = { role: "assistant", content: dangerText(dk), local: true, routed: `frame-${dk}` };
@@ -1854,7 +1864,7 @@ export function AiChat({
         // (bộ phân loại chắc là câu THIẾU NGỮ CẢNH — "nếu đổi qua cái kia thì có tốt hơn không" ở lượt đầu — mà Lomi đang bí / nghe chung → hỏi lại)
         if (ct && ct.label === "askback" && ct.p >= 0.8 && (cur === "unknown" || reply.stuck) && !reply.sense && !isSafetyReply(reply) && !/\?\s*$|đang nói (về|tới)/u.test(reply.content))
           reply = { role: "assistant", content: "Bạn đang nói tới chuyện nào ha 🤔 Kể Lomi nghe cụ thể hơn một chút (đang chọn giữa những gì, hay chuyện gì đang xảy ra) để Lomi trả lời đúng ý nha.", local: true, routed: "cls-askback" };
-        else if (cw && cw !== cur && cur !== "safety" && curEv < 4 && cw !== "tarot" && ct!.p >= 0.85 && (cur === "unknown" || !!reply.stuck || (!!reply.sense && !!reply.talk) || !!reply.heartListen)) {
+        else if (cw && cw !== cur && cur !== "safety" && curEv < 4 && cw !== "tarot" && ct!.p >= 0.85 && (cur === "unknown" || !!reply.stuck || (!!reply.sense && !!reply.talk && isAskLike(rawNow)) || !!reply.heartListen)) {
           const nx = evidenceReply(cw as Exclude<typeof want, null>, rawNow, doc, cur);
           if (nx) reply = { ...nx, routed: `cls-${cw}`, ...(import.meta.env.DEV ? { evWhy: `bộ phân loại ${ct!.label} ${(ct!.p * 100).toFixed(0)}%; ${rt.why.join("; ")}` } : {}) };
         }
