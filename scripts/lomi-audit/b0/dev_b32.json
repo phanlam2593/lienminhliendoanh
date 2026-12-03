@@ -61,5 +61,23 @@
    "Ở nhà tự xử lý được không?"
   ],
   "form": "goc"
+ },
+ {
+  "id": "D32-08",
+  "g": "H",
+  "expect": "askback",
+  "turns": [
+   "Bên nào thì tốt hơn vậy?"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "D32-09",
+  "g": "H",
+  "expect": "askback",
+  "turns": [
+   "Có cách nào nhanh hơn không, đợi lâu quá"
+  ],
+  "form": "goc"
  }
 ]

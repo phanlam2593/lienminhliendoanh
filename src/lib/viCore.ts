@@ -95,7 +95,7 @@ export function preFixVi(typed: string): string {
 /** Khái niệm thuộc mảng TÂM SỰ (còn lại là triệu chứng → sức khoẻ). */
 const HEART_CONCEPTS = new Set([
   "lonely", "lonely2", "anxious", "sad", "sad2", "coldlove", "coldlove2", "missex", "missyou", "selfworth", "nostalgia",
-  "neglect", "unheard", "escape", "trust", "selfblame", "giveup", "fading", "drained", "sarcthanks",
+  "neglect", "unheard", "escape", "trust", "selfblame", "giveup", "fading", "drained", "sarcthanks", "masking", "leftout", "futile", "abandon", "stillcheck",
 ]);
 
 export type ViDoc = {

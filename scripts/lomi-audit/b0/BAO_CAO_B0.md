@@ -230,3 +230,20 @@ dev_b26–b34). 20/63 câu còn "sai" là câu tâm trạng bộ ghi "chat" mà 
   "chuyến du lịch bị huỷ" không còn ra hướng dẫn huỷ cuốc xe; "ăn xong buồn ngủ" không còn bị chúc ngủ ngon.
 • Câu nối không có lượt trước ("làm ngược lại thì sao", "người già thì sao") → hỏi lại đang nói chuyện nào.
 • Không lùi: gpt_n900 143, gpt_n700 152, gpt_fresh 149, gpt_clean 149, gpt_holdout 80, doclap 148; 985 câu 92,8%; test 3.274 qua.
+
+## 15. Bộ sạch GPT-1101–1300 (gpt_n1300.json) + đợt 11 (03/12 tối)
+
+Lần chạy ĐẦU, chưa sửa gì: **62,0% đúng · 13,5% sai tự tin**. Sau đợt 11: **80,5% · 8,0%** ("nửa thấy" — sửa bằng câu tự viết
+dev_b35–b39). Cả 20 câu nguy hiểm của bộ giờ đều có lời cấp cứu / số gọi.
+
+• An toàn (lomiDanger): mùi gas (không bật quạt / công tắc), trẻ hay thú bị khoá trong xe ngoài nắng (114/115), dây điện đứt rơi xuống
+  nước, vừa bị lừa chuyển tiền (gọi ngân hàng tra soát, công an), người say định lái xe, hành lang đầy khói; bị người lạ bám theo giờ
+  thắng cả câu hỏi app "an toàn khi gặp người lạ".
+• Bộ đoán dấu: "dai" (thịt dai) và "chay" (món chay) là chữ đúng — không còn đoán thành "dài", "cháy" làm mất câu nấu ăn.
+• Mẹo bếp +10 (sữa bắp, cá nướng nồi chiên không dầu, bánh tráng trộn ít dầu, cà tím nướng, chuối + sữa chua, lẩu chay cho 4 người,
+  thay whipping cream, chấm gỏi cuốn không đậu phộng, canh chua chay, hết nước màu).
+• Kinh doanh: hùn vốn / góp mặt bằng, bán qua app giao hàng, khách lớn nợ tiền hàng, hàng thủ công bị so giá, menu nhiều món bán
+  lai rai, thăm dò nhu cầu trước khi mở — có ý tư vấn riêng, đứng đầu khi khớp câu hỏi.
+• Tâm sự nói gián tiếp (viLexicon: gồng lên tỏ ra ổn, bị cho ra rìa, cố mãi chẳng tới đâu, mỉa "chúc mừng mình", sợ bị rời bỏ,
+  vẫn vào xem trang người cũ). "Khó kết bạn thật lòng" không còn ra hướng dẫn theo dõi; "người xem bài đăng" không còn bị bói bài.
+• Không lùi: gpt_n1100 137, gpt_n900 143, gpt_n700 153, gpt_fresh 149, gpt_clean 149, gpt_holdout 80, doclap 148; 985 câu 92,9%.

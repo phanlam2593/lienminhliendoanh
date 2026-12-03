@@ -13,13 +13,17 @@ type Tip = { id: string; topic: RegExp; issue: RegExp; text: string };
 const T = (id: string, topic: RegExp, issue: RegExp, text: string): Tip => ({ id, topic, issue, text });
 
 const TIPS: Tip[] = [
+  T("hotpot-veg", VN(/\b(lẩu chay|lẩu nấm)\b/), VN(/\b(chuẩn bị|cần (mua|gì)|mua (những )?gì|cho \d+ người|cho (bốn|năm|ba|sáu) người|bao nhiêu)\b/),
+    "🍲 **Lẩu chay cho khoảng 4 người** chuẩn bị:\n• Nước dùng: 2–2,5 lít — hầm củ cải, cà rốt, bắp, su su, nấm khô 30–45 phút\n• Nấm các loại 500–700 g (kim châm, đùi gà, bào ngư, rơm), đậu hũ 2–3 bìa (chiên / non), tàu hũ ky\n• Rau 600–800 g (cải thảo, cải ngọt, rau muống, mồng tơi, tần ô), bắp, khoai môn\n• Bún / mì 600–800 g\n• Chấm: chao, nước tương ớt\n💡 Nêm muối, đường phèn, nước tương; nấm tươi và rau nhúng sau cùng."),
+  T("banana-dessert", VN(/\b(chuối|chuối chín)\b/), VN(/\b(sữa chua|tráng miệng|món ngọt|ăn vặt)\b/),
+    "🍌 **Tráng miệng chuối + sữa chua**: • **Ly sữa chua chuối**: chuối cắt lát + sữa chua + granola / hạt + chút mật ong • **Kem chuối sữa chua**: chuối cắt khoanh đông đá, dầm hoặc xay với sữa chua rồi để đông tiếp 1 tiếng • **Chuối nhúng sữa chua đông**: xiên chuối, nhúng sữa chua, lăn dừa nạo, để ngăn đá."),
   T("salty", VN(/\b(canh|súp|nồi|món|kho|thịt kho|cá kho|nước dùng|nước lèo|xào|đồ ăn)\b/), VN(/\b(lỡ (tay )?(nêm|cho|bỏ)|nêm (hơi |quá )?mặn|bị mặn|mặn quá (thì|phải|làm sao|cứu|rồi)|quá mặn (thì|rồi)|cứu sao|cứu thế nào|cân bằng vị)\b/),
     "🧂 **Lỡ nêm mặn** thì cứu vầy nè:\n• Món nước (canh, súp): thêm **nước lọc / nước dùng chưa nêm**, thêm rau củ (bí, khoai, cà chua) cho ngọt lại\n• Món kho: thêm **nước dừa**, trứng luộc, đậu hũ hoặc củ cải để \"chia\" bớt vị mặn, kho thêm chút\n• Một chút đường hoặc vị chua (chanh, cà chua) giúp vị bớt gắt\n• Mẹo bỏ vài lát khoai tây vào nấu chỉ đỡ chút ít, chủ yếu vẫn là pha loãng nha"),
   T("spicy", VN(/\b(canh|súp|nồi|món|sốt|nước sốt|lẩu)\b/), VN(/\b(cay quá|quá cay|lỡ (tay )?(cho|bỏ) (nhiều |quá nhiều )?(tiêu|ớt|sa tế)|nhiều tiêu quá|nhiều ớt quá)\b/),
     "🌶️ **Lỡ cho nhiều tiêu / ớt**:\n• Pha loãng thêm nước dùng, thêm rau củ hoặc nguyên liệu chính\n• Thêm chút **sữa tươi, kem, nước cốt dừa** (hợp món súp, cà ri) để dịu cay\n• Chút đường hoặc vị chua giúp cân lại\n• Tiêu nguyên hạt thì vớt bớt ra được"),
   T("fried-shallot", VN(/\b(hành phi|tỏi phi|phi hành|phi tỏi|hành khô|tỏi)\b/), VN(/\b(giòn|cháy|đắng|vàng đều|không cháy|bị cháy|bị đắng|bị mềm|mềm)\b/),
     "🧅 **Phi hành / tỏi giòn mà không cháy, không đắng**:\n• Thái **mỏng đều**, để thật ráo nước\n• Cho vào chảo khi **dầu còn ấm** (dầu ngập hành), lửa vừa, đảo đều tay\n• Thấy **vàng nhạt** là vớt ngay — ra ngoài hành vẫn vàng thêm; để vàng đậm trong chảo là sẽ đắng\n• Trải lên giấy thấm dầu, để nguội rồi mới cho vào hũ kín"),
-  T("herbs", VN(/\b(rau thơm|hành lá|ngò|rau mùi|húng|tía tô|rau|rau sống|xà lách|ngò rí)\b/), VN(/\b(bảo quản|giữ (được )?lâu|để lâu|giữ tươi|tươi lâu|héo|bị úng|bị dập)\b/),
+  T("herbs", VN(/\b(rau thơm|hành lá|ngò|rau mùi|húng|tía tô|rau|rau sống|xà lách|ngò rí)\b/), VN(/\b(bảo quản|giữ (được )?lâu|để lâu|giữ tươi|tươi lâu|héo|bị úng|úng|bị dập|cất)\b/),
     "🌿 **Giữ rau thơm, hành lá tươi lâu**:\n• Nhặt bỏ lá úng, **để thật ráo** (rửa rồi thì thấm khô hẳn)\n• Quấn **khăn giấy** rồi cho vào hộp kín / túi zip, để ngăn rau củ tủ lạnh\n• Hành lá, ngò: có thể **cắm gốc vào ly nước** để trong tủ, thay nước 2–3 ngày một lần\n• Húng quế không thích lạnh — cắm ly nước để ngoài chỗ mát"),
   T("boil-greens", VN(/\b(rau muống|rau|cải|bông cải|súp lơ|đậu que|rau lang)\b/), VN(/\b(luộc( \S+){0,4} (xanh|thâm|vàng|đen)|xanh mướt|giữ màu xanh|luộc sao|luộc thế nào|bị thâm|bị đen)\b/),
     "🥬 **Luộc rau xanh mướt**:\n• Nước **thật nhiều, sôi bùng**, thêm chút muối\n• Cho rau vào, **mở nắp**, đảo cho chín đều — rau vừa chín tới là vớt\n• Vớt ra thả ngay vào **thau nước đá / nước lạnh** cho rau giữ màu và giòn"),
@@ -139,6 +143,23 @@ const TIPS: Tip[] = [
     "🥜 **Rang hạt bằng nồi chiên không dầu** được: trải một lớp mỏng, **140–160°C khoảng 8–12 phút**, cứ 3–4 phút lắc giỏ một lần; hạt nhỏ dễ bay nên có thể đậy bằng lá nhôm có đục lỗ. Lấy ra hạt còn hơi mềm, nguội sẽ giòn — đừng để quá vì cháy rất nhanh ở phút cuối."),
   T("nuoc-cham", VN(/^(?!.*\b(chiên|kho|rim|xào|nướng|đậu phộng|tương|sốt) nước mắm|.*\b(đậu phộng|tương đen|bơ đậu)\b).*\b(nước mắm chua ngọt|nước chấm|mắm nêm|pha nước mắm|nước mắm pha|nước mắm)\b/), VN(/\b(chua ngọt|pha|tỉ lệ|chấm (gỏi|bánh|bún|thịt|chả|nem))\b/),
     "🥢 **Nước mắm chua ngọt** (chấm gỏi cuốn, bánh ướt, bún): tỉ lệ dễ nhớ **1 mắm : 1 đường : 1 chanh (hoặc giấm) : 3–4 nước ấm**; khuấy tan đường rồi mới cho tỏi ớt băm để nổi đẹp. Mắm nêm: mắm nêm lọc + đường + nước thơm (dứa) xay + tỏi ớt, khuấy đều; nếm lại theo khẩu vị nhà mình."),
+  // (03/12 đợt 11)
+  T("corn-milk", VN(/\b(sữa bắp|sữa ngô)\b/), VN(/\b(cách làm|làm|nấu|máy xay|xay)\b/),
+    "🌽 **Sữa bắp tại nhà** (máy xay yếu vẫn làm được): bào hoặc cắt sát hạt bắp, **luộc lõi bắp lấy nước** cho ngọt; xay hạt từng mẻ nhỏ với nước luộc, xay lâu hơn chút rồi **lọc qua rây / khăn mỏng 2 lần**; nấu lửa nhỏ, khuấy đều 10–15 phút, thêm đường, chút muối, sữa đặc hoặc nước cốt dừa tuỳ thích. Không có máy xay: bào hạt thật nhuyễn bằng bàn nạo rồi nấu và lọc."),
+  T("airfryer-fish", VN(/\b(cá|cá nướng|nướng cá)\b/), VN(/\b(nồi chiên không dầu|air fryer)\b/),
+    "🐟 **Nướng cá bằng nồi chiên không dầu**: cá khứa vài đường, thấm khô, phết chút dầu; **lót giấy nến / giấy bạc có đục lỗ** cho cá khỏi dính (bọc kín thì cá mềm như hấp, không vàng da). Khoảng **180°C, 12–18 phút** tuỳ độ dày, giữa chừng lật một lần; 3–5 phút cuối mở giấy cho da vàng giòn."),
+  T("banh-trang-tron", VN(/\b(bánh tráng trộn|bánh tráng)\b/), VN(/\b(ít dầu|không (muốn )?(trộn )?(quá )?nhiều dầu|ít mỡ|bớt dầu|healthy|ăn vặt)\b/),
+    "🥢 **Bánh tráng trộn ít dầu**: thay dầu sa tế / mỡ hành bằng **nước sốt tắc (quất) + nước mắm + chút đường + ớt**, thêm **xoài xanh, rau răm, trứng cút luộc, khô bò / mực xé, đậu phộng rang**; muốn thơm thì chỉ cần 1 thìa hành phi. Hoặc làm **bánh tráng cuốn** rau, trứng, chà bông — đỡ dầu hơn nhiều."),
+  T("eggplant-grill", VN(/\b(cà tím)\b/), VN(/\b(nướng|mềm|cháy|cháy đen|mỡ hành)\b/),
+    "🍆 **Cà tím nướng mềm ruột, không cháy vỏ**: nướng lửa vừa (lò / nồi chiên không dầu ~200°C 20–25 phút), **châm vài lỗ** hoặc rạch dọc, xoay đều; trên bếp than / gas thì bọc giấy bạc. Cà xẹp, bấm mềm là được; lột vỏ hoặc bổ đôi, rưới **mỡ hành + nước mắm chua ngọt**, rắc đậu phộng."),
+  T("cream-sub", VN(/\b(whipping|whipping cream|kem tươi|kem béo|heavy cream)\b/), VN(/\b(không có|thay|thay bằng|hết)\b/),
+    "🥛 **Không có whipping cream**: sốt (như sốt trứng muối, sốt kem) thay bằng **sữa tươi không đường + bơ** (khoảng 3 phần sữa : 1 phần bơ, đun lửa nhỏ), hoặc sữa tươi + chút **phô mai con bò cười / cream cheese**, thêm 1 thìa bột năng hoà nước nếu cần sánh. Muốn đánh bông thì không thay được — dùng sữa dừa béo để lạnh qua đêm lấy phần đặc."),
+  T("dip-no-peanut", VN(/\b(nước chấm|tương chấm)\b/), VN(/\b(không (có |dùng )?đậu phộng|không có lạc|không dùng lạc|dị ứng đậu phộng|hết đậu phộng)\b/),
+    "🥢 **Chấm gỏi cuốn không đậu phộng**: • **Nước mắm chua ngọt** (1 mắm : 1 đường : 1 chanh : 3–4 nước, tỏi ớt) • **Tương đen** pha chút nước, đường, tỏi phi, thêm **mè rang giã** cho bùi • Dị ứng đậu phộng thì xem kỹ nhãn tương / sốt mua sẵn vì có thể có lạc."),
+  T("canh-chua-chay", VN(/\b(canh chua chay|canh chua)\b/), VN(/\b(chay|đậm|đậm đà|thanh)\b/),
+    "🥣 **Canh chua chay đậm vị**: nước dùng hầm **thơm (dứa), cà chua, củ cải, nấm** cho ngọt; chua bằng **me** (dầm lấy nước) — nêm cân **chua – ngọt – mặn** bằng đường, muối, nước tương / nước mắm chay; phi **tỏi + chút sả** cho thơm; cho đậu hũ chiên, bạc hà (dọc mùng), đậu bắp, giá; tắt bếp mới thả rau om, ngò gai. Nhạt thường do thiếu ngọt từ rau củ hoặc thiếu chút béo — thêm đậu hũ chiên hay vài muỗng dầu phi."),
+  T("caramel-sub", VN(/\b(nước màu|kho cá|cá kho|thịt kho)\b/), VN(/\b(không có nước màu|hết nước màu|thay nước màu|không (dùng )?nước màu|thay bằng)\b/),
+    "🍯 **Hết nước màu** thì tự thắng nhanh: 2–3 thìa đường + ít dầu, lửa vừa, để yên tới khi chuyển **màu cánh gián** (đừng để đen, sẽ đắng) rồi chế chút nước sôi. Không muốn thắng đường: dùng **nước dừa tươi** (kho lâu tự lên màu), chút **nước tương / hắc xì dầu**, hoặc màu điều (hạt điều màu phi dầu)."),
 ];
 
 /** Mẹo bếp cho câu này (cần cả chủ đề lẫn vấn đề); null nếu không có. */

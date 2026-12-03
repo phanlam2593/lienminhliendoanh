@@ -583,7 +583,7 @@ const FAQ_NEED: Record<string, RegExp> = {
   // 01/11: "quán này có ưu đãi không" là hỏi quán có ưu đãi, không phải phàn nàn quán không giữ đúng ưu đãi
   // 12/11 (bộ 1.000 câu): "mình cần THEO DÕI những dấu hiệu gì", "mẫu CHÍNH SÁCH đặt cọc cho quán", "chạy quảng cáo TỐN TIỀN",
   //   "thẻ TÍCH ĐIỂM hay ưu đãi lần sau" — chữ trùng câu hỏi app nhưng không nói về app
-  friends: /\b(ban be|follow|nguoi theo doi|dang theo doi|theo doi( duoc)? (ai|nguoi|ho|ban|minh|toi|lai)|khong theo doi duoc|ket ban|huy theo doi|bo theo doi)\b/,
+  friends: /^(?!.*\b(that long|kho ket ban|cang lon|ban than|tri ky)\b).*\b(ban be|follow|nguoi theo doi|dang theo doi|theo doi( duoc)? (ai|nguoi|ho|ban|minh|toi|lai)|khong theo doi duoc|ket ban|huy theo doi|bo theo doi)\b/,
   privacy: /\b(bao mat|du lieu|thong tin (ca nhan|cua minh|cua toi)|rieng tu|ngay sinh|lo thong tin|ban du lieu)\b/,
   free: /\b(app|ung dung|ilomi|lomi|membership|hoi vien|thanh vien|tai khoan|dung app|xai app|thu phi|phi dich vu|mat phi)\b/,
   points: /\b(cap bac|len hang|hang (dong|bac|vang|kim cuong)|huy hieu|diem (cua minh|cua toi|hoat dong|thuong|ilomi)|bao nhieu diem|diem (va|vs|voi) (bac|cap)|ilomi|app)\b/,

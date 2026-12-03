@@ -1,0 +1,56 @@
+[
+ {
+  "id": "D38-01",
+  "g": "F",
+  "expect": "faq",
+  "turns": [
+   "không muốn một người xem bài đăng của mình thì chặn sao"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "D38-02",
+  "g": "F",
+  "expect": "faq",
+  "turns": [
+   "danh sách mình đang theo dõi xem ở đâu"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "D38-03",
+  "g": "F",
+  "expect": "faq",
+  "turns": [
+   "đăng doanh nghiệp lên rồi có phải chờ duyệt mới hiện không"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "D38-04",
+  "g": "F",
+  "expect": "faq",
+  "turns": [
+   "lọc quán theo khu vực gần mình được không"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "D38-05",
+  "g": "F",
+  "expect": "tarot",
+  "turns": [
+   "xem năng lượng tình yêu tuần này của mình"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "D38-06",
+  "g": "F",
+  "expect": "faq",
+  "turns": [
+   "muốn đổi tên hiển thị mà giữ tên đăng nhập"
+  ],
+  "form": "goc"
+ }
+]

@@ -221,6 +221,8 @@ const TIPS: Record<Exclude<BizTopic, "offer" | "post" | "holiday">, Idea[]> = {
     I("mo4", "Chia lời có thoả thuận", "Góp vốn chung thì ghi giấy: ai góp bao nhiêu, ai làm việc gì, công làm được tính lương riêng rồi mới chia lời theo phần vốn — nói rõ từ đầu đỡ mất lòng."),
     I("mo5", "Quỹ dự phòng", "Để riêng một khoản đủ trả mặt bằng + lương 1–2 tháng, đừng dồn hết tiền vào nhập hàng hay mở rộng."),
     I("mo6", "Hoá đơn, thuế hỏi đúng chỗ", "Khách cần xuất hoá đơn thì hỏi chi cục thuế / bộ phận một cửa ở phường, hoặc đơn vị làm dịch vụ kế toán gần {n} — quy định tuỳ hình thức kinh doanh."),
+    I("mo9", "Bán qua app giao hàng có lời không", "Lấy giá bán trừ chiết khấu của app (thường vài chục %), trừ giá vốn món + hộp, túi; còn dương mới bán. Không đủ lời thì làm giá riêng trên app hoặc menu app ít món, món lời cao."),
+    I("mo10", "Khách lớn hay nợ tiền hàng", "Khách sỉ / khách lớn chiếm phần lớn doanh thu mà trả trễ, nợ tiền hàng thì đặt hạn mức nợ, hạn trả rõ (vd 15 ngày); quá hạn thì tạm ngưng giao đơn mới tới khi thanh toán; dần tìm thêm khách để không lệ thuộc một mối."),
   ],
   partner: [
     I("pa1", "Bán chéo với quán hàng xóm", "Tìm một chỗ bán thứ bổ sung cho {n} (cà phê ↔ tiệm bánh, tiệm tóc ↔ tiệm nail): đặt danh thiếp / voucher chéo, khách bên này giảm giá bên kia."),
@@ -229,6 +231,7 @@ const TIPS: Record<Exclude<BizTopic, "offer" | "post" | "holiday">, Idea[]> = {
     I("pa4", "Đối thủ giảm giá thì đừng đua", "Giữ giá, làm rõ chỗ hơn của {n} (chất lượng, phục vụ, quà nhỏ cho khách quen). Có giảm thì giảm theo combo / giờ vắng, không giảm cả menu."),
     I("pa5", "Ghi giấy khi hợp tác", "Hợp tác hay góp vốn đều ghi lại: ai làm gì, chia tiền thế nào, khi nào dừng — một trang giấy cũng đỡ hiểu lầm về sau."),
     I("pa6", "Cộng tác viên tính hoa hồng rõ", "Cộng tác viên bán hàng: hoa hồng theo % đơn đã giao thành công (không tính đơn bị huỷ / bom), trả theo tuần, có bảng giá chung để không phá giá."),
+    I("pa9", "Hùn vốn, góp mặt bằng có giấy tờ", "Trước khi hùn: ghi ra giấy ai góp gì (tiền, mặt bằng, công sức, kinh nghiệm) quy ra bao nhiêu phần, chia lời / chịu lỗ thế nào, ai quyết việc gì, rút vốn hay chấm dứt thì tính sao — hai bên ký, có người làm chứng; lớn thì nhờ luật sư / công chứng."),
   ],
   product: [
     I("pr1", "Đổi menu theo mùa từ món bán chạy", "Giữ 70–80% món bán chạy, thay vài món theo mùa; bán thử 1–2 tuần, món nào ít người gọi thì bỏ."),
@@ -237,6 +240,7 @@ const TIPS: Record<Exclude<BizTopic, "offer" | "post" | "holiday">, Idea[]> = {
     I("pr4", "Bán cho khách du lịch", "Khu nhiều khách du lịch thì ưu tiên đặc sản địa phương nhỏ gọn, dễ mang đi, có câu chuyện về nguồn gốc, bảng giá rõ ràng (có tiếng Anh)."),
     I("pr5", "Nhân viên giới thiệu thêm mà không chèo kéo", "Dạy nhân viên một câu gợi ý duy nhất theo món khách gọi (\"cà phê thì có bánh mới ra lò\"), không nài thêm lần hai; thưởng nhỏ theo món giới thiệu được."),
     I("pr6", "Khách hỏi giá xong đi", "Ghi lại khách hỏi món nào rồi đi; đặt bảng giá rõ ở chỗ dễ thấy, có lựa chọn giá mềm hơn, và chủ động giới thiệu điểm khác của {n} trước khi báo giá."),
+    I("pd9", "Menu nhiều món mà bán lai rai", "Xem số bán 4–8 tuần: giữ khoảng 20% món bán chạy nhất làm trụ, bỏ bớt món bán chậm hoặc tốn nguyên liệu riêng; menu gọn thì pha nhanh hơn, ít hao hụt và khách dễ chọn hơn."),
   ],
   // 02/12 (đợt 4): chuyện NGƯỜI LÀM — tuyển, sắp ca, giữ chân nhân viên (trước đây "sắp ca", "giữ chân nhân viên" rơi vào bài giữ khách / chưa biết)
   staff: [
@@ -292,6 +296,8 @@ const TIPS: Record<Exclude<BizTopic, "offer" | "post" | "holiday">, Idea[]> = {
     I("pr4", "Tính đủ chi phí", "Tính đủ nguyên liệu, mặt bằng, công trước khi giảm giá — giảm quá sâu rất dễ lỗ."),
     I("pr5", "Gợi ý mua kèm", "Gợi ý thêm một món/dịch vụ nhỏ ở quầy — tăng giá trị đơn nhẹ nhàng."),
     I("pr6", "Giá theo khung giờ", "Giờ đông giữ giá, giờ vắng giá mềm hơn."),
+    I("pr9", "Hàng thủ công bị so với hàng công nghiệp", "Đừng đua giá — kể rõ cái khác: làm tay từng món, chất liệu, làm theo yêu cầu, bảo hành; chụp quá trình làm; có thêm vài món nhỏ giá mềm để khách mới thử."),
+    I("pr10", "Tính giá dịch vụ nhiều công", "Giá = tiền công theo giờ (lương mong muốn ÷ số giờ làm) × số giờ + vật liệu + chi phí chung (mặt bằng, điện, đồ nghề) + lời; so thêm giá chỗ khác cùng tay nghề rồi chỉnh."),
   ],
   opening: [
     I("op1", "Ưu đãi khai trương có hạn", "Tuần đầu ưu đãi mạnh nhưng chỉ 3–7 ngày để tạo cảm giác “phải đi ngay”."),
@@ -300,6 +306,7 @@ const TIPS: Record<Exclude<BizTopic, "offer" | "post" | "holiday">, Idea[]> = {
     I("op4", "Góc check-in", "Chuẩn bị một góc chụp ảnh đẹp — khách sẽ tự chụp và đăng giúp bạn."),
     I("op5", "Đếm ngược", "Đăng bài đếm ngược 3–5 ngày trước khai trương."),
     I("op6", "Quà cho khách đầu tiên", "Tặng quà nhỏ cho 50 khách đầu tiên."),
+    I("op9", "Thăm dò nhu cầu trước khi mở", "Đứng đếm người qua lại giờ cao điểm, hỏi 20–30 người trong khu muốn gì, giá bao nhiêu; bán thử online / bán sáng sớm vài tuần hoặc gửi bán ở chỗ quen để thử trước khi thuê mặt bằng."),
   ],
 };
 
@@ -425,15 +432,15 @@ function upcomingHolidays(now = new Date()): typeof HOLIDAYS {
 const TOPIC_RE: [BizTopic, RegExp][] = [
   ["policy", VN(/\b(bảo hành|tự ý giảm|tự giảm giá|đặt lịch sát giờ|phút chót|phút cuối|đổi trả|trả lại hàng|đòi trả lại|đòi đổi|hoàn tiền|tới trễ|đến trễ|đến muộn|tới muộn|trễ hẹn|huỷ lịch|hủy lịch|ký gửi|thu hộ|cod|nhận hàng rồi|thanh toán sau|công nợ \d+ ngày)\b/)],
   ["grow", VN(/\b(mở rộng|chi nhánh|nhượng quyền|làm không xuể|quá tải|lúc ngon lúc dở|không đồng đều|kênh cá nhân|thương hiệu cá nhân)\b/)],
-  ["partner", VN(/\b(đổi ý|nói miệng|thoả thuận miệng|thỏa thuận miệng|bắt tay|giới thiệu khách cho nhau|hợp tác|bán chéo|kol|koc|người nổi tiếng|nhà cung cấp|mối hàng|đối thủ|cạnh tranh|cộng tác viên|ctv|hoa hồng)\b/)],
-  ["money", VN(/\b(hoà vốn|hòa vốn|trụ được|cầm cự|trong két|hụt tiền|ghi sổ nợ|cho nợ|ghi nợ|dòng tiền|tiền mặt|thiếu tiền|cuối tháng (vẫn )?(thiếu|hết)|chia lợi nhuận|chia lời|góp vốn|trả tiền sau|mua chịu|bán chịu|ghi nợ|công nợ|hoá đơn|hóa đơn|thuế)\b/)],
+  ["partner", VN(/\b(hùn vốn|hùn làm ăn|góp vốn|có mặt bằng|người có mặt bằng|đổi ý|nói miệng|thoả thuận miệng|thỏa thuận miệng|bắt tay|giới thiệu khách cho nhau|hợp tác|bán chéo|kol|koc|người nổi tiếng|nhà cung cấp|mối hàng|đối thủ|cạnh tranh|cộng tác viên|ctv|hoa hồng)\b/)],
+  ["money", VN(/\b(nợ tiền hàng|trả chậm|thanh toán trễ|nợ hoài|chiết khấu|grabfood|shopeefood|befood|app giao hàng|app giao đồ ăn|hoà vốn|hòa vốn|trụ được|cầm cự|trong két|hụt tiền|ghi sổ nợ|cho nợ|ghi nợ|dòng tiền|tiền mặt|thiếu tiền|cuối tháng (vẫn )?(thiếu|hết)|chia lợi nhuận|chia lời|góp vốn|trả tiền sau|mua chịu|bán chịu|ghi nợ|công nợ|hoá đơn|hóa đơn|thuế)\b/)],
   ["post", VN(/\b(viết|caption|bài đăng|đăng bài|content|nội dung|slogan|quảng cáo cho)\b/)],
-  ["review", VN(/\b(đánh giá|review|phàn nàn|chê |bị chê|feedback|góp ý)\b/)],
+  ["review", VN(/\b(đánh giá|review|phàn nàn|chê (?!đắt|mắc)|bị chê (?!đắt|mắc)|feedback|góp ý)\b/)],
   ["slow", VN(/\b(vắng|ế ẩm|ít khách|không có khách|thấp điểm|mùa thấp|không ai|bán chậm|ế hàng|(buôn bán|bán hàng|quán|shop|tiệm|phòng) (bị |hơi |quá |)(ế|ẩm|chậm|vắng))\b/)],
   ["holiday", VN(/\b(dịp lễ|ngày lễ|lễ tết|tết|noel|giáng sinh|valentine|8 3|20 10|20 11|trung thu|halloween|black friday|mùa lễ)\b/)],
-  ["opening", VN(/\b(khai trương|mới mở|sắp mở|mở quán|mở tiệm|mở shop|mở cửa hàng|mới khai trương|mở (một |cái |thêm |1 )?(quán|tiệm|shop|cửa hàng|spa|salon|nhà hàng|tiệm nail|quán cà phê|quán cafe))\b/)],
-  ["price", VN(/\b(định giá|tăng giá|bảng giá|đặt giá|giá bán|giá cả|combo)\b/)],
-  ["product", VN(/\b(bán ế|món ế|không mua gì|xem rồi đi|menu|thực đơn|mặt hàng|sản phẩm nào|bán (mặt hàng|món|thứ) gì|ngừng (bán|kinh doanh)|đổi món|món mới|giới thiệu thêm|bán kèm|hỏi giá (xong|rồi) (đi|bỏ đi))\b/)],
+  ["opening", VN(/\b(khảo sát nhu cầu|thăm dò|khảo sát thị trường|thử thị trường|khai trương|mới mở|sắp mở|mở quán|mở tiệm|mở shop|mở cửa hàng|mới khai trương|mở (một |cái |thêm |1 )?(quán|tiệm|shop|cửa hàng|spa|salon|nhà hàng|tiệm nail|quán cà phê|quán cafe))\b/)],
+  ["price", VN(/\b(so giá|chê đắt|chê mắc|hàng công nghiệp|hàng chợ|tính giá dịch vụ|tiền công|định giá|tăng giá|bảng giá|đặt giá|giá bán|giá cả|combo)\b/)],
+  ["product", VN(/\b(bỏ bớt món|cắt bớt menu|cắt menu|bán lai rai|bán đều đều|bán ế|món ế|không mua gì|xem rồi đi|menu|thực đơn|mặt hàng|sản phẩm nào|bán (mặt hàng|món|thứ) gì|ngừng (bán|kinh doanh)|đổi món|món mới|giới thiệu thêm|bán kèm|hỏi giá (xong|rồi) (đi|bỏ đi))\b/)],
   ["staff", VN(/\b(nghỉ ngang|toàn thời gian|bán thời gian|theo giờ|nhân viên|người làm|tuyển người|tuyển thêm|đăng tuyển|tuyển dụng|sắp ca|xếp ca|chia ca|lịch ca|ca làm|ca tối|ca sáng|đổi ca|giữ chân (nhân viên|người làm|thợ))\b/)],
   ["loyal", VN(/\b(khách quen|giữ khách|giữ chân|quay lại|trung thành|tích điểm|chăm sóc khách)\b/)],
   ["newcust", VN(/\b(khách mới|hút khách|thu hút|quảng bá|thêm khách|tăng khách|marketing|tiếp thị|nhiều khách|nổi tiếng|khách biết)\b/)],

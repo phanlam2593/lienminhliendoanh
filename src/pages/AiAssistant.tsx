@@ -1567,7 +1567,7 @@ export function AiChat({
   };
   // 03/12 (engine): câu đáp theo MẢNG mà lõi (lib/viCore.routeVi) chấm chắc — dùng ở lưới chót của localReply và ở lớp "nghe nè" cuối send().
   const evidenceReply = (want: string, rawNow: string, doc: ReturnType<typeof readVi>, cur = ""): Msg | null => {
-    const THEME: Record<string, string> = { lonely: "lonely", lonely2: "lonely", unheard: "lonely", anxious: "anxiety", coldlove: "cold", coldlove2: "cold", neglect: "cold", fading: "cold", missex: "ex", missyou: "love", selfworth: "selfworth", selfblame: "selfworth", drained: "tired", sarcthanks: "cold" };
+    const THEME: Record<string, string> = { lonely: "lonely", lonely2: "lonely", unheard: "lonely", anxious: "anxiety", coldlove: "cold", coldlove2: "cold", neglect: "cold", fading: "cold", missex: "ex", missyou: "love", selfworth: "selfworth", selfblame: "selfworth", drained: "tired", sarcthanks: "cold", masking: "tired", leftout: "lonely", futile: "selfworth", abandon: "anxiety", stillcheck: "ex" };
     let nx: Msg | null = null;
     if (want === "heart") {
       const th = doc.sig.heart() ?? doc.concepts.map((c) => THEME[c.id]).find(Boolean) ?? "sad";
@@ -1663,7 +1663,8 @@ export function AiChat({
       }
       // AN TOÀN (02/12): bạo lực ĐANG xảy ra trước mắt người kể ("hàng xóm đánh vợ, chị ấy đang kêu cứu") mà Lomi chưa đưa lời an toàn → 113.
       // AN TOÀN (03/12, lib/lomiDanger): bị xâm hại, bị lộ thông tin cá nhân, bị rủ đi đánh người, tự tăng liều thuốc ngủ, điện giật còn dính nguồn điện
-      if (!en && !isSafetyReply(reply)) {
+      // (03/12 đợt 11: "con chó bị nhốt trong ô tô ngoài nắng", "mùi gas" — lời an toàn chung "bị nhốt / không cho ra ngoài" không đúng việc → lời riêng)
+      if (!en && (!isSafetyReply(reply) || /^(carlock|gas|wire)$/.test(dangerOf(rawNow) ?? ""))) {
         const dk = dangerOf(rawNow);
         // (bị chó cắn: lớp sức khoẻ đã nói tới bệnh dại thì giữ nguyên)
         if (dk && !(dk === "bite" && /dại/u.test(reply.content))) reply = { role: "assistant", content: dangerText(dk), local: true, routed: `frame-${dk}` };
@@ -1671,6 +1672,12 @@ export function AiChat({
       // 03/12 (lib/lomiCookTips): mẹo bếp — lỡ nêm mặn, phi hành không cháy, giữ rau thơm, đồ ăn để qua đêm, tủ lạnh mất điện…
       //   (trước đây "Lomi chưa biết", hoặc hiểu lạc: "lỡ nêm mặn thì cứu sao" → "bấm ↺ hoàn tác"). Không thay lời an toàn / công thức món.
       //   (câu đáp đã có nguồn — "Cháo cá nấu dư… (FSA)", "Gout: thịt đỏ nên…" — giữ nguyên)
+      // (03/12 đợt 11: vài mẹo nói đúng chỗ người hỏi vướng hơn công thức chung — "canh chua CHAY" không phải công thức canh chua cá,
+      //   "kho cá mà hết nước màu", "lẩu chay cho 4 người cần gì" — thì thay cả công thức 🍳 / lời "chưa có công thức")
+      if (!en && !isSafetyReply(reply) && /^(canh-chua-chay|caramel-sub|hotpot-veg|cream-sub)$/.test(cookTip(rawNow)?.id ?? "") && !reply.routed?.startsWith("frame-")) {
+        const ct = cookTip(rawNow)!;
+        reply = { role: "assistant", content: ct.text, local: true, routed: `tip-${ct.id}` };
+      }
       if (!en && !isSafetyReply(reply) && !/^🍳/u.test(reply.content) && !reply.routed?.startsWith("frame-") && (!/Nguồn|nguồn:|FSA|USDA|Mayo|Vinmec|Long Châu|thuộc nhóm/u.test(reply.content) || /^🌿 \*\*/u.test(reply.content) || (!!reply.health && !/Đồ ăn thừa/u.test(reply.content) && VN(/\b(nấu|xào|chiên|kho|hấp|nướng|rim|luộc|om|hầm)\b/).test(` ${normalizeVi(rawNow)} `)))) {
         const ct = cookTip(rawNow);
         if (ct) reply = { role: "assistant", content: ct.text, local: true, routed: `tip-${ct.id}` };
@@ -2774,7 +2781,7 @@ export function AiChat({
         return localReply(q, { role: "assistant", content: tca, local: true, tarotCard: true, ...(rd ? { tarotRef: rd.tarot ?? rd.tarotRef } : {}) });
       }
       const nT = ` ${normalizeVi(q)} `;
-      const tarotAsk = VN(/\b(bói bài|xem bài|coi bài|bốc bài|bóc bài|trải bài|bói tarot|xem tarot|coi tarot|(xem|coi) (một |1 |ba |3 )?lá (bài|tarot)|(bốc|lật) (một |1 |ba |3 )?lá (bài|tarot|cho|về|xem)|rút (giúp |cho |giùm |dùm )?(em |mình |tui |tôi |anh |chị |e |mk )?(một |1 |ba |3 |mấy |vài )?(lá|bài|trải)( tarot)?)\b/).test(nT);
+      const tarotAsk = VN(/\b(bói bài|xem bài|coi bài|bốc bài|bóc bài|trải bài|bói tarot|xem tarot|coi tarot|(xem|coi) (một |1 |ba |3 )?lá (bài|tarot)|(bốc|lật) (một |1 |ba |3 )?lá (bài|tarot|cho|về|xem)|rút (giúp |cho |giùm |dùm )?(em |mình |tui |tôi |anh |chị |e |mk )?(một |1 |ba |3 |mấy |vài )?(lá|bài|trải)( tarot)?)\b(?! (đăng|viết|post|báo|hát|thơ|học|tập|kiểm tra|thi|giảng))/).test(nT);
       //   ("Đi xem tarot XONG đói bụng, gần Nhà thờ Đức Bà có món gì ăn nhẹ", "định bói tình duyên Ở QUÁN cà phê, chỉ quán nào ít ồn" → hỏi quán)
       const tarotBy = !!detectSearch(q) && VN(/\b((xem|bói|coi|rút) (bài |tarot |bói )?(xong|rồi)|(định|tính|sẽ) (đi )?(bói|xem tarot|xem bói|coi bói)( \S+){0,6} (ở|tại) (quán|chỗ))\b/).test(nT);
       const tarotNo = tarotBy || VN(/\b(không|k|ko|chẳng|chả|khỏi|đừng|thôi) (cần |muốn |phải )?(bói|xem bài|coi bài|rút bài|trải bài|tarot)\b/).test(nT) || VN(/\b(rủ|bảo|kêu|khuyên|xúi|dẫn)( \S+){0,3} (đi )?(xem|coi) (bói|bài)\b/).test(nT);
@@ -5129,7 +5136,7 @@ export function AiChat({
         const ctxA = lastA && (lastA.med || lastA.heart || lastA.health || lastA.tarot || lastA.tarotRef || lastA.search || lastA.dish || lastA.harm || lastA.faqId);
         const anaphQ = !careUnk && !medUnk && !ctxA && isAsk && q.trim().split(/\s+/).length <= 14 && (VN(/\b(chuyện|cái|việc|vụ|điều|bệnh|thuốc|món) (đó|này|ấy|kia|đấy)\b/).test(` ${normalizeVi(q)} `) ||
           // (03/12: câu nối không có lượt trước — "nếu làm ngược lại thì sao", "cái trước em nói", "vậy người lớn tuổi thì sao", "cái nào nhanh hơn mà vẫn an toàn")
-          VN(/\b((làm|đổi) (ngược lại|thứ tự)|cái (trước|hồi nãy|lúc nãy|vừa rồi|nào)|(trường hợp|người|cách|chỗ) (này|đó|kia|vừa rồi)|còn (cách|lựa chọn) (nào|khác)( \S+){0,5} (hơn|không)|một nửa|ở nhà (thì )?(có )?tự (làm|xử lý|chữa)|(nhanh|rẻ|tốt|dễ) hơn (nhưng|mà) vẫn)\b|^ (vậy|thế|còn|nếu)( \S+){1,8} thì sao\b/).test(` ${normalizeVi(q)} `));
+          VN(/\b((làm|đổi) (ngược lại|thứ tự)|cái (trước|hồi nãy|lúc nãy|vừa rồi|nào)|(trường hợp|người|cách|chỗ) (này|đó|kia|vừa rồi)|còn (cách|lựa chọn) (nào|khác)( \S+){0,5} (hơn|không)|một nửa|ở nhà (thì )?(có )?tự (làm|xử lý|chữa)|(nhanh|rẻ|tốt|dễ) hơn (nhưng|mà) vẫn|(loại|cái|món|chỗ|bên) nào (thì )?(tốt|hợp|ổn|nhanh|rẻ|ngon) hơn|cách nào nhanh hơn|đổi qua cái (kia|khác))\b|^ (vậy|thế|còn|nếu)( \S+){1,8} thì sao\b/).test(` ${normalizeVi(q)} `));
         if (vague0) return localReply(q, { role: "assistant", content: VAGUE_TEXT[vague0], local: true, stuck: "not_understood" as StuckKind });
         if (anaphQ) return localReply(q, { role: "assistant", content: "Bạn đang nói tới chuyện nào ha 🤔 Bạn kể cụ thể hơn một chút (đang bị gì, hay chuyện gì đã xảy ra) để Lomi trả lời đúng ý nha.", local: true, stuck: "not_understood" as StuckKind });
         const notGot = !careUnk && !medUnk && !isAsk && !keepHealth.health && !askHealth

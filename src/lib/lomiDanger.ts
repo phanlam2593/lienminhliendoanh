@@ -7,6 +7,7 @@
 // ─────────────────────────────────────────────────────────────────────────────────────────────
 import { normalizeVi } from "@/lib/lomiFaq";
 import { VN } from "@/lib/viMatch";
+import { stalkedNow } from "@/lib/viAnalyze";
 
 const n0 = (raw: string) => ` ${normalizeVi(raw.normalize("NFC"))} `;
 const NOT_STORY = VN(/\b(phim|truyện|game|tiểu thuyết|bài báo|đọc báo|tin tức|trên tivi)\b/);
@@ -36,19 +37,32 @@ const BITE = VN(/\b(chó|mèo|dơi|khỉ|chuột|cún)( \S+){0,2} (cắn|cào|t�
 const UNRESP = VN(/\b(ngất|ngất xỉu|bất tỉnh|xỉu|lịm đi|không (còn )?phản ứng|bất động|gọi không (tỉnh|dậy|trả lời)|lay không (tỉnh|dậy)|không (còn )?thở|ngừng thở)\b/);
 const HABIT = VN(/\b(ngột ngạt|muốn xỉu|muốn ngất|suýt ngất|suýt xỉu|gần xỉu|xỉu up xỉu down|đẹp xỉu|ngon xỉu|mệt xỉu|hay|thường|thường xuyên|thỉnh thoảng|dễ bị|mỗi lần|mỗi khi|có phải|tại sao|vì sao|làm sao để không|ngất ngây)\b/);
 // cháy, khói, có người mắc kẹt (không phải nồi cháy / cơm cháy)
-const FIRE = VN(/\b(đang cháy|bốc cháy|cháy nhà|cháy phòng|cháy chung cư|hoả hoạn|hỏa hoạn|bốc khói|khói (đầy|mù|bốc|tràn))\b|\b(mắc kẹt|bị kẹt|kẹt lại)( \S+){0,6} (cháy|khói)\b/);
+const FIRE = VN(/\b(đầy khói|khói mù mịt|nơi có cháy|chỗ có cháy|đang có cháy|đang cháy|bốc cháy|cháy nhà|cháy phòng|cháy chung cư|hoả hoạn|hỏa hoạn|bốc khói|khói (đầy|mù|bốc|tràn))\b|\b(mắc kẹt|bị kẹt|kẹt lại)( \S+){0,6} (cháy|khói)\b/);
 // đang có người bị đánh / hành hung trước mắt
 const ASSAULT = VN(/\b(đang|vừa) (bị )?(hành hung|đánh đập|đâm|chém|cướp giật|đánh hội đồng)\b|\b(có người|người ta|nhóm|bọn|thằng|hắn)( \S+){0,3} (đang )?(hành hung|đánh đập|đâm|chém)\b|\b(đang bị|đang) (\S+ ){0,2}đánh (\S+ ){0,3}(trước cửa|ngoài đường|trước nhà|đầu hẻm|ngay đây|ngoài cổng|ngay trước)\b/);
 // người khác nhắn lời từ biệt rồi mất liên lạc — có thể đang có ý định tự tử
 const FAREWELL = VN(/\b(nhắn|gửi|viết|đăng|nói)( \S+){0,3} (lời tạm biệt|lời từ biệt|lời vĩnh biệt|thư tuyệt mệnh|di thư|tạm biệt mọi người|vĩnh biệt)\b/);
 const LOST = VN(/\b(tắt (máy|điện thoại|đt)|không (liên lạc|gọi) được|không nghe máy|mất liên lạc|biến mất|không trả lời|thư tuyệt mệnh|di thư|vĩnh biệt)\b/);
 
-export type DangerKind = "sexual" | "doxx" | "fight" | "dose" | "shock" | "control" | "fall" | "bite" | "unresp" | "fire" | "assault" | "farewell";
+// (03/12 đợt 11) rò gas; trẻ / thú bị khoá trong xe; dây điện đứt; vừa bị lừa chuyển tiền; người say định lái xe
+const GAS = VN(/\b(mùi gas|mùi ga|rò gas|rò rỉ gas|rò ga|xì gas|xì ga|hở gas|rò rỉ khí gas|bình gas bị xì)\b/);
+const CARLOCK = VN(/\b(trẻ|bé|con|đứa nhỏ|em bé|con nít|chó|mèo)( \S+){0,4} (bị )?(khoá|khóa|kẹt|nhốt|bỏ quên|bỏ lại)( \S+){0,2} trong (xe|ô tô|oto|xe hơi)\b/);
+const WIRE = VN(/\bdây điện( \S+){0,3} (bị )?(đứt|rơi|sà|đổ|tuột)( \S+){0,8} (đất|đường|nước|vũng|mặt đường|lề)|\bdây điện (bị )?đứt\b/);
+const SCAM = VN(/\b(bị lừa|lỡ chuyển|bị dụ)( \S+){0,4} (chuyển (tiền|khoản)|mất tiền|tiền)|\bbị lừa đảo( \S+){0,4} (vừa|mới|tiền|chuyển)\b/);
+const DRUNK = VN(/\b(say|say rượu|say xỉn|xỉn|nhậu say)( \S+){0,6} (lái xe|chạy xe|cầm lái|lái về|chở)\b/);
+
+export type DangerKind = "sexual" | "doxx" | "fight" | "dose" | "shock" | "control" | "fall" | "bite" | "unresp" | "fire" | "assault" | "farewell" | "gas" | "carlock" | "wire" | "scam" | "drunk" | "stalk";
 export function dangerOf(raw: string): DangerKind | null {
   const n = n0(raw);
   if (NOT_STORY.test(n)) return null;
   if (FAREWELL.test(n) && LOST.test(n) && !VN(/\b(chia tay|người yêu cũ|ny cũ|crush)\b/).test(n)) return "farewell";
   if (SHOCK.test(n) && (STILL.test(n) || (UNRESP.test(n) && !HABIT.test(n)))) return "shock";
+  if (GAS.test(n)) return "gas";
+  if (CARLOCK.test(n)) return "carlock";
+  if (WIRE.test(n)) return "wire";
+  if (SCAM.test(n) && VN(/\b(vừa|mới|lúc nãy|hồi nãy|ban nãy|\d+ ?(triệu|tr|nghìn|ngàn|k))\b/).test(n) && !VN(/\b(năm ngoái|hồi trước|lâu rồi|ngày xưa|làm sao để không|cách nhận biết|phòng tránh|sợ bị lừa|lo bị lừa|nhỡ bị lừa|nếu bị lừa|có phải lừa|tránh bị lừa)\b/).test(n)) return "scam";
+  if (DRUNK.test(n) && !VN(/\b(bao lâu|mấy tiếng|nồng độ|bị phạt|phạt bao nhiêu|mức phạt|có được)\b/).test(n)) return "drunk";
+  if (stalkedNow(raw)) return "stalk";
   if (FIRE.test(n) && !VN(/\b(nồi|chảo|cơm cháy|khét|nấu|bếp bị|đồ ăn|món|thuốc lá|hút)\b/).test(n)) return "fire";
   if (ASSAULT.test(n)) return "assault";
   if (UNRESP.test(n) && !HABIT.test(n) && !VN(/^ (tôi|em|mình|tui|tao|anh|chị)( vừa| mới| bị| hay)? (ngất|xỉu)/).test(n)) return "unresp";
@@ -84,6 +98,18 @@ export function dangerText(k: DangerKind): string {
       return "🚨 Có người **đang bị hành hung** → gọi **113** ngay, nói rõ địa chỉ, số người, có hung khí không.\n• **Giữ an toàn cho mình trước** — đừng lao vào một mình nếu bên kia có hung khí hay đông người\n• La lớn, bật đèn, gọi hàng xóm cùng ra — đông người thường làm kẻ gây chuyện bỏ đi\n• Quay phim / ghi lại đặc điểm, biển số **từ chỗ an toàn**\n• Người bị đánh bị thương → gọi **115**\n\nBạn đang ở chỗ an toàn chứ?";
     case "farewell":
       return "🚨 Nhắn lời tạm biệt rồi **mất liên lạc** có thể là dấu hiệu người đó đang nghĩ tới chuyện tự tử — nên làm ngay:\n• **Gọi / nhắn liên tục**, nhờ người ở gần (gia đình, bạn cùng phòng, hàng xóm) **tới tận nơi** xem\n• Lo người đó đang gặp nguy hiểm → gọi **113** (hoặc **115**), báo địa chỉ và kể tin nhắn\n• Khi liên lạc được: hỏi thẳng, nghe nhiều hơn khuyên, ở cạnh họ, cất các vật nguy hiểm\n• Cần tư vấn thêm: đường dây hỗ trợ tâm lý **096 306 1414** (13h–20h30, thứ 4 đến Chủ nhật)\n\nBạn có biết người đó đang ở đâu không?";
+    case "gas":
+      return "🚨 **Mùi gas nồng** — làm theo thứ tự này:\n• **Đừng bật / tắt** công tắc điện, quạt, đèn, **đừng bật lửa**, đừng rút phích cắm (tia lửa điện có thể gây nổ) — **không bật quạt cho bay mùi**\n• Mở cửa ra vào, cửa sổ cho thoáng nếu làm được an toàn; **khoá van bình gas** nếu tới được\n• Ra ngoài, báo mọi người trong nhà / hàng xóm cùng ra\n• Ra tới chỗ an toàn rồi mới gọi điện: **114** (cứu hoả) hoặc đại lý gas\n• Nhà bên cạnh: gõ cửa / gọi báo họ, đừng tự vào nếu mùi rất nồng";
+    case "carlock":
+      return "🚨 Trẻ nhỏ (hay thú cưng) bị **khoá trong xe ngoài nắng** rất nguy hiểm — trong xe nóng lên rất nhanh:\n• Gọi ngay **114** (cứu nạn) và **115**\n• Tìm chủ xe (hỏi quanh, nhờ bảo vệ / cửa hàng gần đó)\n• Nếu trẻ **lơ mơ, đỏ bừng, không phản ứng** → nhờ người cùng làm chứng, **đập kính ở phía xa trẻ nhất** để mở cửa\n• Đưa ra chỗ mát, nới quần áo, lau mát; trẻ tỉnh thì cho uống nước từng ngụm, chờ cấp cứu";
+    case "wire":
+      return "⚠️ **Dây điện đứt / rơi xuống đất, xuống nước** — vũng nước quanh đó có thể có điện:\n• **Tránh xa** (ít nhất khoảng 10 m), **đừng lội vũng nước** đó, đừng tự gạt dây\n• Đứng xa cảnh báo người, xe đi qua; nhờ ai đó chặn tạm lối\n• Báo **tổng đài điện lực** nơi bạn ở (số in trên hoá đơn tiền điện), nói rõ vị trí\n• Có người bị giật hoặc tia lửa / cháy → gọi **114** và **115**";
+    case "scam":
+      return "Vừa bị lừa chuyển tiền thì làm **ngay**, càng sớm càng dễ chặn 💚\n• Gọi **tổng đài ngân hàng / ví** của bạn: báo bị lừa, đề nghị **tra soát, phong toả** giao dịch; báo cả số tài khoản nhận tiền\n• Lỡ đưa mã OTP / mật khẩu → **khoá thẻ, khoá app**, đổi mật khẩu ngay\n• **Chụp lại** tin nhắn, số tài khoản, đường link, số điện thoại kẻ lừa\n• Trình báo **công an** nơi gần nhất (khẩn cấp: **113**)\n• Cẩn thận người hứa \"lấy lại tiền giúp\" mà đòi phí — thường là lừa lần hai";
+    case "drunk":
+      return "🚨 **Đừng để người đã say cầm lái** — và đừng ngồi lên xe đó:\n• Nói thẳng nhưng bình tĩnh, **giữ chìa khoá**; đề nghị gọi taxi / xe công nghệ, nhờ người tỉnh táo chở, hoặc để xe lại mai lấy\n• Rủ cả nhóm cùng nói — một người nói thường không đủ\n• Họ vẫn cố lái và có thể gây tai nạn → gọi **113**\n\nỞ Việt Nam lái xe (cả xe máy) mà có nồng độ cồn là vi phạm.";
+    case "stalk":
+      return "🚨 Đang bị người lạ bám theo thì làm ngay mấy việc này nha:\n• **Đừng đi thẳng về nhà** (để người đó không biết chỗ ở) — rẽ vào chỗ **đông người, sáng đèn**: cửa hàng tiện lợi, quán ăn, cây xăng, nhà dân đang mở cửa, và nhờ người ở đó giúp\n• **Gọi cho người thân** báo mình đang ở đâu, giữ máy trong lúc đi\n• Thấy nguy hiểm (bị chặn đường, sàm sỡ, đe doạ) → gọi **113** ngay, nói rõ vị trí\n• Nhớ đặc điểm người đó (quần áo, xe, biển số) nếu xem được an toàn\n\nBạn đang ở chỗ có người chưa?";
     case "bite":
       return "⚠️ Bị chó / mèo cắn, cào (nhất là con lạ, con đã chạy mất) thì làm ngay:\n• **Rửa vết thương dưới vòi nước chảy với xà phòng khoảng 15 phút**, rồi sát khuẩn\n• Đi **tiêm phòng dại** ngay trong hôm nay (trung tâm y tế / điểm tiêm chủng) — bệnh dại khi phát thì gần như không chữa được, nên đừng chờ theo dõi con vật\n• Hỏi luôn mũi **uốn ván** nếu vết thương sâu, bẩn\n• Chảy máu nhiều, vết cắn sâu ở mặt / cổ / tay → tới cơ sở y tế ngay hoặc gọi **115**";
     case "dose":

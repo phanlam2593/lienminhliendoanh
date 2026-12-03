@@ -1,0 +1,74 @@
+[
+ {
+  "id": "D39-01",
+  "g": "A",
+  "expect": "heart",
+  "turns": [
+   "dạo này phải gồng mình lên trước mặt mọi người mệt ghê"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "D39-02",
+  "g": "A",
+  "expect": "heart",
+  "turns": [
+   "đi chơi với nhóm mà toàn bị cho ra rìa"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "D39-03",
+  "g": "A",
+  "expect": "heart",
+  "turns": [
+   "cố hoài mà chẳng thấy đi tới đâu"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "D39-04",
+  "g": "A",
+  "expect": "heart",
+  "turns": [
+   "chúc mừng mình nha, lại trượt phỏng vấn nữa rồi"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "D39-05",
+  "g": "A",
+  "expect": "heart",
+  "turns": [
+   "mình luôn sợ người ta sẽ rời bỏ mình"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "D39-06",
+  "g": "A",
+  "expect": "heart",
+  "turns": [
+   "bảo đã quên rồi mà ngày nào cũng vào trang cá nhân người cũ"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "D39-07",
+  "g": "A",
+  "expect": "heart",
+  "turns": [
+   "càng lớn càng thấy khó kết bạn thật lòng"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "D39-08",
+  "g": "A",
+  "expect": "heart",
+  "turns": [
+   "ai cũng nghĩ mình mạnh mẽ nên chẳng ai hỏi mình có mệt không"
+  ],
+  "form": "goc"
+ }
+]

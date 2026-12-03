@@ -77,6 +77,12 @@ export const CONCEPTS: Concept[] = [
   { id: "sarcthanks", canon: "người ấy lạnh nhạt", phrases: ["cảm ơn đã nhớ ra", "cảm ơn vì đã nhớ ra", "sau cả tuần im lặng", "dành cho em đúng", "dành cho tôi đúng"] },
   { id: "exertion", canon: "khó thở khi gắng sức", phrases: ["thở không ra hơi", "leo … thở không nổi", "đi bộ … đã thở dốc", "mới đi … đã mệt thở", "leo cầu thang … thở dốc"] },
   { id: "fading", canon: "tình cảm nhạt dần", phrases: ["tình cảm nguội lạnh", "nguội lạnh như", "không còn mặn nồng"] },
+  // ── đợt 11 (03/12 tối, dev_b39 Claude tự viết): nói gián tiếp — gồng lên tỏ ra ổn, bị cho ra rìa, cố mãi chẳng tới đâu, mỉa "chúc mừng mình" ──
+  { id: "masking", canon: "buồn", phrases: ["gồng lên", "gồng mình", "tỏ ra ổn", "giả vờ ổn", "cố tỏ ra", "ổn trước mặt", "cười vậy thôi chứ", "cười thôi chứ trong lòng", "ai cũng bảo mình mạnh mẽ", "ai cũng nghĩ mình mạnh mẽ", "chẳng ai hỏi … có mệt", "không ai hỏi … có mệt", "không còn muốn giải thích", "chẳng muốn giải thích nữa"] },
+  { id: "leftout", canon: "thấy lẻ loi", phrases: ["cho ra rìa", "bị ra rìa", "bỏ lại phía sau", "bị bỏ lại", "một người để nói chuyện", "ai để nói chuyện", "đứng sau cổ vũ", "người đứng sau", "ai cũng có đôi", "ai cũng có nhóm"] },
+  { id: "futile", canon: "buồn", phrases: ["cố mãi", "cố hoài", "chẳng thấy đi tới đâu", "không đi tới đâu", "chúc mừng mình … lại", "tuyệt vời … lại thêm", "màu hồng của hoá đơn", "màu hồng của hóa đơn", "lại vừa bỏ lỡ", "lại bỏ lỡ"] },
+  { id: "abandon", canon: "lo âu", phrases: ["sắp rời đi", "sắp bỏ đi", "sẽ rời bỏ", "sợ bị bỏ rơi", "sợ người ta bỏ", "sợ họ bỏ"] },
+  { id: "stillcheck", canon: "nhớ người cũ", phrases: ["đăng gì … vẫn vào xem", "vẫn vào xem trang", "vẫn lén xem", "vẫn vào trang cá nhân", "bảo đã quên … vẫn"] },
 ];
 
 type Compiled = { c: Concept; re: RegExp };

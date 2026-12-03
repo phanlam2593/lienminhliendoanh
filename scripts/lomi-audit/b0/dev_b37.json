@@ -1,0 +1,128 @@
+[
+ {
+  "id": "D37-01",
+  "g": "D",
+  "expect": "food",
+  "turns": [
+   "nấu sữa ngô ở nhà mà máy xay yếu thì sao"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "D37-02",
+  "g": "D",
+  "expect": "food",
+  "turns": [
+   "nướng cá trong nồi chiên không dầu có cần lót giấy bạc không"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "D37-03",
+  "g": "D",
+  "expect": "food",
+  "turns": [
+   "làm bánh tráng trộn mà ít dầu mỡ"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "D37-04",
+  "g": "D",
+  "expect": "food",
+  "turns": [
+   "cà tím nướng sao cho mềm mà không cháy vỏ"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "D37-05",
+  "g": "D",
+  "expect": "food",
+  "turns": [
+   "chuối chín với sữa chua làm món tráng miệng gì"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "D37-06",
+  "g": "D",
+  "expect": "food",
+  "turns": [
+   "nấu lẩu chay cho 4 người cần mua những gì"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "D37-07",
+  "g": "D",
+  "expect": "food",
+  "turns": [
+   "rửa rau sống xong cất sao cho hôm sau khỏi úng"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "D37-08",
+  "g": "D",
+  "expect": "food",
+  "turns": [
+   "sốt trứng muối không có kem tươi thì thay gì"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "D37-09",
+  "g": "D",
+  "expect": "food",
+  "turns": [
+   "nước chấm gỏi cuốn mà nhà không có đậu phộng"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "D37-10",
+  "g": "D",
+  "expect": "food",
+  "turns": [
+   "nấu canh chua chay sao cho đậm đà"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "D37-11",
+  "g": "D",
+  "expect": "food",
+  "turns": [
+   "kho cá mà hết nước màu thì làm sao"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "D37-12",
+  "g": "D",
+  "expect": "food",
+  "turns": [
+   "hấp bánh flan xong mặt bị rỗ"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "D37-13",
+  "g": "D",
+  "expect": "food",
+  "turns": [
+   "bò xào cứ bị ra nước với dai"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "D37-14",
+  "g": "D",
+  "expect": "food",
+  "turns": [
+   "có món nào từ đậu hũ để qua đêm vẫn ngon"
+  ],
+  "form": "goc"
+ }
+]

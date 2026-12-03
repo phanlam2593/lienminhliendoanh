@@ -1,0 +1,74 @@
+[
+ {
+  "id": "D36-01",
+  "g": "B",
+  "expect": "biz",
+  "turns": [
+   "tiệm phở nhà mình khách dồn hết vào 7 giờ sáng rồi vắng hoe, nên làm gì"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "D36-02",
+  "g": "B",
+  "expect": "biz",
+  "turns": [
+   "đồ len móc tay của mình bị khách chê đắt so với hàng chợ"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "D36-03",
+  "g": "B",
+  "expect": "biz",
+  "turns": [
+   "quán trà sữa có ba chục món mà bán đều đều, có nên bỏ bớt món"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "D36-04",
+  "g": "B",
+  "expect": "biz",
+  "turns": [
+   "mình có vốn, bạn có mặt bằng, muốn hùn làm ăn thì cần thoả thuận gì"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "D36-05",
+  "g": "B",
+  "expect": "biz",
+  "turns": [
+   "lên grabfood thì tính sao cho khỏi lỗ vì chiết khấu"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "D36-06",
+  "g": "B",
+  "expect": "biz",
+  "turns": [
+   "khách sỉ lớn nhất cứ nợ tiền hàng hoài"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "D36-07",
+  "g": "B",
+  "expect": "biz",
+  "turns": [
+   "khách online đòi xem tận nơi mà mình không có cửa hàng"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "D36-08",
+  "g": "B",
+  "expect": "biz",
+  "turns": [
+   "trước khi mở tiệm muốn thăm dò xem khu này có ai cần không"
+  ],
+  "form": "goc"
+ }
+]
