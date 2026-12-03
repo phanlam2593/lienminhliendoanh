@@ -11,6 +11,7 @@
 // Chuỗi nhánh cũ trong send() vẫn chạy; cửa ra (localReply) dùng routeVi để sửa câu đáp lạc mảng (xem AiAssistant).
 // ─────────────────────────────────────────────────────────────────────────────────────────────
 import { normalizeVi, matchFaq } from "@/lib/lomiFaq";
+import { VN } from "@/lib/viMatch";
 import { senseCanon } from "@/lib/lomiSense";
 import { expandTeen, crisisReply } from "@/lib/lomiChat";
 import { conceptsIn, type Concept } from "@/lib/viLexicon";
@@ -181,6 +182,7 @@ export function readVi(text: string): ViDoc {
 }
 
 // ── 3. chấm điểm mảng theo bằng chứng ───────────────────────────────────────────────────────
+const OWN_BIZ = VN(/\b((quán|tiệm|shop|homestay|cửa hàng|cơ sở|xưởng|lò|sạp|quầy) (của )?(mình|em|tôi|tui|tớ|tao)|khách (của|ở|bên) (quán|tiệm|shop|homestay|cửa hàng|mình|em|tôi))\b/);
 export type Domain = "safety" | "health" | "heart" | "food" | "biz" | "app" | "tarot";
 export type Route = { top: Domain | null; score: Record<Domain, number>; why: string[]; margin: number };
 
@@ -228,6 +230,12 @@ export function routeVi(doc: ViDoc): Route {
   if (g.faq()) add("app", 2, `câu hỏi app ${g.faq()}`);
   // Tarot
   if (g.tarot()) add("tarot", 6, "xin bói / rút bài");
+  // câu kể về QUÁN / KHÁCH của chính mình ("khách của homestay mình chủ yếu đi theo gia đình") — chữ "gia đình", "buồn"… trong đó
+  //   là chuyện làm ăn, không phải tâm sự (03/12: lời "nghe nè" từng bị đổi thành "Chuyện gia đình là chuyện khó nói")
+  if (OWN_BIZ.test(` ${doc.bare} `) && !g.feeling()) {
+    if (s.heart) add("heart", -4, "chuyện quán / khách của mình");
+    add("biz", 2, "quán / khách của mình");
+  }
   // kể chuyện người khác (tin vui / tin buồn của họ) — không phải mình cần tìm quán / tư vấn
   if (g.other()) {
     if (s.food) add("food", -3, "chuyện của người khác");

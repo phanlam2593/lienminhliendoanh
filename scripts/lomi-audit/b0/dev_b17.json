@@ -1,0 +1,122 @@
+[
+{
+"id": "D17-01",
+"g": "G",
+"expect": "health",
+"turns": [
+"mẹ tôi bị đau đầu gối",
+"đi bộ nhiều có sao không"
+],
+"form": "goc"
+},
+{
+"id": "D17-02",
+"g": "G",
+"expect": "health",
+"turns": [
+"bé nhà mình sốt 38 độ",
+"có nên cho uống hạ sốt luôn không"
+],
+"form": "goc"
+},
+{
+"id": "D17-03",
+"g": "G",
+"expect": "food",
+"turns": [
+"tìm quán phở gần chợ",
+"quán nào có chỗ đậu ô tô"
+],
+"form": "goc"
+},
+{
+"id": "D17-04",
+"g": "G",
+"expect": "food",
+"turns": [
+"nhà có thịt gà với nấm",
+"nấu món nước nha, không cay"
+],
+"form": "goc"
+},
+{
+"id": "D17-05",
+"g": "G",
+"expect": "heart",
+"turns": [
+"mình với bạn thân giận nhau",
+"giờ mình nhắn trước có kỳ không"
+],
+"form": "goc"
+},
+{
+"id": "D17-06",
+"g": "G",
+"expect": "heart",
+"turns": [
+"chồng tôi dạo này hay cáu",
+"tôi nên nói chuyện lúc nào thì hợp"
+],
+"form": "goc"
+},
+{
+"id": "D17-07",
+"g": "G",
+"expect": "biz",
+"turns": [
+"mình bán bánh mì ở đầu hẻm",
+"làm sao để có thêm khách buổi sáng"
+],
+"form": "goc"
+},
+{
+"id": "D17-08",
+"g": "G",
+"expect": "biz",
+"turns": [
+"tiệm tóc của mình mới mở",
+"nên chạy khuyến mãi gì"
+],
+"form": "goc"
+},
+{
+"id": "D17-09",
+"g": "G",
+"expect": "faq",
+"turns": [
+"mình mới đăng ký tài khoản",
+"bao lâu thì được duyệt"
+],
+"form": "goc"
+},
+{
+"id": "D17-10",
+"g": "G",
+"expect": "faq",
+"turns": [
+"mình muốn đăng doanh nghiệp",
+"cần những giấy tờ gì"
+],
+"form": "goc"
+},
+{
+"id": "D17-11",
+"g": "G",
+"expect": "health",
+"turns": [
+"tôi bị ho cả tuần nay",
+"ban đêm ho nhiều hơn là sao"
+],
+"form": "goc"
+},
+{
+"id": "D17-12",
+"g": "G",
+"expect": "heart",
+"turns": [
+"em mới chia tay",
+"sao em cứ nhớ người ta hoài vậy"
+],
+"form": "goc"
+}
+]

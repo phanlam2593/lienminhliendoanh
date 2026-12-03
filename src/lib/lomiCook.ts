@@ -141,6 +141,9 @@ export function isCookAsk(text: string): boolean {
   return (COOK_VERB.test(n) && ASK_DISH.test(n)) || (ing && /\b(tu (lanh )?(con|co)|nha (con|co)|o nha co|trong tu)\b/.test(n) && (COOK_VERB.test(n) || ASK_DISH.test(n)))
     || /\bmon (chay|hap|xao|kho|canh)\b(?: \S+){0,4} (de lam|nhanh|don gian|gon)\b/.test(n)
     || /\b(do an|mon an|mon)\b(?: \S+){0,4} (mang theo|mang di|de chia phan)\b/.test(n)
+    // 03/12 (dev_b16): "chỉ em cách làm trứng chiên nước mắm" — hỏi cách làm một MÓN (có chữ chỉ món / cách nấu)
+    || /\bcach (nau|chien|xao|kho|hap|nuong|ran|luoc|rim|ham|muoi|ngam)\b/.test(n)
+    || /\bcach (lam|do) (mon )?(\S+ ){0,2}(trung|ga|ca|thit|bo|heo|tom|muc|rau|canh|chao|banh|che|xoi|com|bun|pho|mi|nuoc mam|nuoc cham|sot|dua|kim chi|sua chua|tra sua|sinh to)\b/.test(n)
     // 03/12 (dev_b13): "có trứng với mì gói, làm bữa sáng gì cho nhanh" — có nguyên liệu + hỏi làm bữa / món gì
     || (ing && /\b(lam|nau) (bua sang|bua trua|bua toi|bua com|mon|do an)( \S+){0,2} (gi|nao)\b/.test(n));
 }

@@ -3272,7 +3272,8 @@ export function AiChat({
       // 01/11 (vòng 22): hỏi con số của một thứ trong app ("mật khẩu tối thiểu mấy ký tự", "nhập sai PIN mấy lần") → đúng câu có con số
       const nf = en ? null : numFact(raw);
       if (nf) return localReply(q, { role: "assistant", content: `Dạ 🙂 ${nf}`, local: true });
-      const tp = en ? null : trapReply(raw);
+      // (03/12: "nên đặt tên quán sao cho dễ nhớ" — hỏi cách ĐẶT TÊN cho quán của mình là chuyện làm ăn, không phải sửa tên trong app)
+      const tp = en || (bizAct(raw) && !appIntent(raw) && VN(/\bđặt tên\b/).test(` ${normalizeVi(raw)} `)) ? null : trapReply(raw);
       if (tp) {
         const rf = tp.retry ? matchFaq(tp.retry) : null;
         if (rf) return localReply(q, { role: "assistant", content: `Lomi hiểu là bạn đang hỏi chuyện app nha 😄\n\n${rf.a.vi}`, local: true, faqId: rf.id });

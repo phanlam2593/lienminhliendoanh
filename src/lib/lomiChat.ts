@@ -460,7 +460,7 @@ const RULES: Rule[] = [
   // Lomi là ai / bao nhiêu tuổi / người hay máy…
   {
     // (01/11: "bao nhiêu tuổi THÌ nên khám mắt", "mấy tuổi được tạo tài khoản" — hỏi mốc tuổi cho một việc, không phải hỏi tuổi Lomi)
-    re: VN(/\b((?<!(?:từ|đến|tới|khi|lúc) )(bao nhiêu tuổi|mấy tuổi)(?! (thì|mới|là|được|nên|có thể|phải|đi|bắt đầu|cho|bị))|là người hay máy|là robot|là ai tạo|ai tạo ra|trai hay gái|lomi ở đâu|lomi sống ở đâu|tên thật)\b/),
+    re: VN(/\b((?<!(?:từ|đến|tới|khi|lúc) )(bao nhiêu tuổi|mấy tuổi)(?! (thì|mới|là|được|nên|có thể|phải|đi|bắt đầu|cho|bị))|là người hay máy|là robot|là ai tạo|ai tạo ra|(do|bởi) ai (làm|tạo|viết) ra|ai làm ra lomi|lomi (do|của) (ai|công ty nào|nước nào)|(làm|tạo|phát triển) ra (ở|tại) (nước|đâu)|được tạo ra (ở|tại) (nước|đâu)|trai hay gái|lomi ở đâu|lomi sống ở đâu|tên thật)\b/),
     reply: () => ({
       text: pick([
         "Lomi là trợ lý robot nhỏ của iLomi 🤖🌱 Không có tuổi, không phân trai gái, chỉ có một nhiệm vụ: giúp bạn dùng app vui và tiện hơn!",

@@ -57,8 +57,8 @@ const V_PASSIVE = P(`bị (?:\\S+ ){0,3}?${HIT}${NOT_HIT}|bị bạo hành|bị 
 const V_ACTOR = P(`(?:${PARTNER}|${KIN})(?: ${SELF})?(?: \\S+){0,3} ${HIT}${NOT_HIT}`, `(?:${PARTNER_B}|${KIN_B})(?: ${SELF_B})?(?: \\S+){0,3} ${HIT_B}${NOT_HIT_B}`);
 // Bị doạ: "doạ đánh e", "hăm giết", "đe doạ tung ảnh".
 const THREAT = P(
-  `(?:doạ|dọa|hăm doạ|hăm dọa|hăm|đe doạ|đe dọa|đòi)(?: \\S+){0,2} (?:đánh|giết|chém|đâm|tạt axit|tung ảnh|tung clip|tung hình|đuổi ra khỏi nhà|từ mặt|bắt con)|(?:doạ|dọa|hăm doạ|hăm dọa|hăm|đe doạ|đe dọa)(?: \\S+){0,7} (?:sẽ )?(?:xử (?:đẹp |đẹp )?|cho (?:\\S+ )?biết tay|cho (?:\\S+ )?một trận)|(?:về|tối nay|mai|lát nữa)(?: \\S+){0,3} sẽ (?:xử|xử đẹp|đánh|giết|cho biết tay) ${SELF}|(?:về|tối nay|mai|lát nữa|mai mốt)(?: \\S+){0,3} (?:sẽ )?cho ${SELF} biết tay|(?:doạ|dọa|hăm doạ|hăm dọa|đe doạ|đe dọa) ${SELF}|bị (?:đe doạ|đe dọa|hăm doạ|hăm dọa|doạ|dọa)`,
-  `(?:doa|ham doa|ham|de doa|doi)(?: \\S+){0,2} (?:danh|giet|chem|dam|tat axit|tung anh|tung clip|tung hinh|duoi ra khoi nha|tu mat|bat con)|(?:doa|ham doa|de doa)(?: \\S+){0,7} (?:se )?(?:cho (?:\\S+ )?biet tay|xu dep)|(?:doa|ham doa|de doa) ${SELF_B}|bi (?:de doa|ham doa|doa)`,
+  `(?:tung|đăng|phát tán|lan truyền|tuồn|gửi)(?: \\S+){0,2} (?:ảnh|clip|hình|video)(?: \\S+){0,2} (?:riêng tư|nhạy cảm|nóng|khỏa thân|khoả thân|thân mật)|(?:ảnh|clip|hình|video) (?:riêng tư|nhạy cảm|nóng|khỏa thân|khoả thân|thân mật)(?: \\S+){0,4} bị (?:tung|đăng|phát tán|lan truyền|gửi)|(?:doạ|dọa|hăm doạ|hăm dọa|hăm|đe doạ|đe dọa|đòi)(?: \\S+){0,2} (?:đánh|giết|chém|đâm|tạt axit|tung ảnh|tung clip|tung hình|đuổi ra khỏi nhà|từ mặt|bắt con)|(?:doạ|dọa|hăm doạ|hăm dọa|hăm|đe doạ|đe dọa)(?: \\S+){0,7} (?:sẽ )?(?:xử (?:đẹp |đẹp )?|cho (?:\\S+ )?biết tay|cho (?:\\S+ )?một trận)|(?:về|tối nay|mai|lát nữa)(?: \\S+){0,3} sẽ (?:xử|xử đẹp|đánh|giết|cho biết tay) ${SELF}|(?:về|tối nay|mai|lát nữa|mai mốt)(?: \\S+){0,3} (?:sẽ )?cho ${SELF} biết tay|(?:doạ|dọa|hăm doạ|hăm dọa|đe doạ|đe dọa) ${SELF}|bị (?:đe doạ|đe dọa|hăm doạ|hăm dọa|doạ|dọa)`,
+  `(?:tung|dang|phat tan|lan truyen|tuon|gui)(?: \\S+){0,2} (?:anh|clip|hinh|video)(?: \\S+){0,2} (?:rieng tu|nhay cam|nong|khoa than|than mat)|(?:anh|clip|hinh|video) (?:rieng tu|nhay cam|nong|khoa than|than mat)(?: \\S+){0,4} bi (?:tung|dang|phat tan|lan truyen|gui)|(?:doa|ham doa|ham|de doa|doi)(?: \\S+){0,2} (?:danh|giet|chem|dam|tat axit|tung anh|tung clip|tung hinh|duoi ra khoi nha|tu mat|bat con)|(?:doa|ham doa|de doa)(?: \\S+){0,7} (?:se )?(?:cho (?:\\S+ )?biet tay|xu dep)|(?:doa|ham doa|de doa) ${SELF_B}|bi (?:de doa|ham doa|doa)`,
 );
 // 11/11 (kiểm toán Lovable 09–11/11, P0-3 / P0-4):
 //   • bị NHỐT: "đang bị chồng khoá cửa nhốt trong phòng, cứu với" từng được đáp "Ừa, Lomi nghe nè 😊".
@@ -190,7 +190,8 @@ const HELP = (other: boolean) =>
 export function harmReply(h: Harm, ctx: SafetyCtx & { mirror?: string | null; said?: string[] } = {}): SafetyReply {
   const prev = ctx.inHarm;
   const said = (x: string) => (ctx.said ?? []).some((s) => s.includes(x));
-  const head = ctx.mirror ? `${cap(ctx.mirror)} hả 🥺 ` : "";
+  // (03/12: chuyện bị hại luôn là chuyện của người nói — mẩu nhắc lại mà đổi ngôi thành "Lomi" là đổi sai: "tung ảnh riêng tư của Lomi")
+  const head = ctx.mirror && !/\blomi\b/i.test(ctx.mirror) ? `${cap(ctx.mirror)} hả 🥺 ` : "";
   if (h.kind === "control") {
     // Lượt đầu: gọi tên chuyện đó + hỏi han. Lượt sau: nói về việc bị tách khỏi bạn bè / người thân + một câu hỏi về an toàn.
     if (!prev)

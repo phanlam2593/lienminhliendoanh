@@ -602,6 +602,8 @@ function echoAct(s: string): string {
   if (!m) return "";
   // 31/10: "chẳng làm được tích sự gì" — có phủ định đứng ngay trước động từ thì nhắc lại sẽ thành nghĩa ngược ("Làm được tích sự hả") → không nhắc.
   if (NEG_TAIL.test(s.slice(0, m.index))) return "";
+  // 03/12: động từ nằm trong danh từ ghép — "đăng ảnh đồ ăn lên mạng" từng thành "Ăn lên mạng hả?", "video nấu ăn" → "Nấu ăn lên tiktok hả?"
+  if (VR(/(?:^|\s)(?:đồ|món|bữa|thức|quán|chỗ|tiền|trò|đồ chơi|video|clip|ảnh|hình|kênh|lớp|công thức)\s*$/u).test(s.slice(0, m.index))) return "";
   const out: string[] = [];
   for (const w of m[2].split(/\s+/)) {
     if (!w || ACT_STOP.has(w) || out.length >= 3) break;
