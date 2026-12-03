@@ -11,7 +11,7 @@ import { BIZ, normStrict } from "@/lib/lomiAccent";
 import type { BusinessType } from "@/lib/types";
 import { VR, VN } from "@/lib/viMatch";
 
-export type BizTopic = "offer" | "slow" | "newcust" | "loyal" | "post" | "review" | "price" | "opening" | "holiday" | "staff";
+export type BizTopic = "offer" | "slow" | "newcust" | "loyal" | "post" | "review" | "price" | "opening" | "holiday" | "staff" | "money" | "partner" | "product";
 export type BizCtx = { type?: BusinessType; noun?: string; topic?: BizTopic; seen?: string[] };
 type Idea = { id: string; t: string; d: string };
 
@@ -195,6 +195,31 @@ const OFFERS: Record<BusinessType, Idea[]> = {
 
 // ── Mẹo theo chủ đề (dùng chung mọi loại hình; {n} = tên chỗ kinh doanh) ──
 const TIPS: Record<Exclude<BizTopic, "offer" | "post" | "holiday">, Idea[]> = {
+  // 03/12 (đợt 8): tiền bạc (dòng tiền, chia lời, bán chịu, hoá đơn), hợp tác (bán chéo, KOL, nhà cung cấp, đối thủ), mặt hàng / menu
+  money: [
+    I("mo1", "Tách tiền quán khỏi tiền nhà", "Dùng một tài khoản / một ví riêng cho {n}, rút \"lương\" cố định cho mình — lẫn tiền nhà vào là không biết thật sự lời hay lỗ."),
+    I("mo2", "Ghi thu chi mỗi ngày", "Cuối ngày ghi 3 dòng: thu bao nhiêu, chi bao nhiêu, nhập hàng bao nhiêu. Doanh thu tăng mà cuối tháng vẫn thiếu tiền thường do hàng tồn, bán chịu hoặc chi lặt vặt không ghi."),
+    I("mo3", "Hạn chế bán chịu", "Bán chịu thì ghi sổ rõ tên, số tiền, hẹn ngày trả; đặt mức tối đa mỗi người. Khách mới hay đơn lớn thì lấy cọc trước."),
+    I("mo4", "Chia lời có thoả thuận", "Góp vốn chung thì ghi giấy: ai góp bao nhiêu, ai làm việc gì, công làm được tính lương riêng rồi mới chia lời theo phần vốn — nói rõ từ đầu đỡ mất lòng."),
+    I("mo5", "Quỹ dự phòng", "Để riêng một khoản đủ trả mặt bằng + lương 1–2 tháng, đừng dồn hết tiền vào nhập hàng hay mở rộng."),
+    I("mo6", "Hoá đơn, thuế hỏi đúng chỗ", "Khách cần xuất hoá đơn thì hỏi chi cục thuế / bộ phận một cửa ở phường, hoặc đơn vị làm dịch vụ kế toán gần {n} — quy định tuỳ hình thức kinh doanh."),
+  ],
+  partner: [
+    I("pa1", "Bán chéo với quán hàng xóm", "Tìm một chỗ bán thứ bổ sung cho {n} (cà phê ↔ tiệm bánh, tiệm tóc ↔ tiệm nail): đặt danh thiếp / voucher chéo, khách bên này giảm giá bên kia."),
+    I("pa2", "KOL nhỏ ở địa phương", "Ngân sách thấp thì mời vài người có lượng theo dõi vừa phải ở khu mình tới trải nghiệm miễn phí, đổi lại một bài đăng thật lòng — hiệu quả hơn trả tiền một người nổi tiếng."),
+    I("pa3", "Thử nhà cung cấp trước", "Nhập thử lượng nhỏ, hỏi vài khách quen của họ, xem giấy tờ / nguồn gốc, đừng chuyển hết tiền trước cho mối mới."),
+    I("pa4", "Đối thủ giảm giá thì đừng đua", "Giữ giá, làm rõ chỗ hơn của {n} (chất lượng, phục vụ, quà nhỏ cho khách quen). Có giảm thì giảm theo combo / giờ vắng, không giảm cả menu."),
+    I("pa5", "Ghi giấy khi hợp tác", "Hợp tác hay góp vốn đều ghi lại: ai làm gì, chia tiền thế nào, khi nào dừng — một trang giấy cũng đỡ hiểu lầm về sau."),
+    I("pa6", "Cộng tác viên tính hoa hồng rõ", "Cộng tác viên bán hàng: hoa hồng theo % đơn đã giao thành công (không tính đơn bị huỷ / bom), trả theo tuần, có bảng giá chung để không phá giá."),
+  ],
+  product: [
+    I("pr1", "Đổi menu theo mùa từ món bán chạy", "Giữ 70–80% món bán chạy, thay vài món theo mùa; bán thử 1–2 tuần, món nào ít người gọi thì bỏ."),
+    I("pr2", "Combo có món kéo", "Ghép một món bán chạy với một món muốn đẩy, giá combo rẻ hơn mua lẻ một chút; khách không thích thì vẫn cho mua lẻ bình thường."),
+    I("pr3", "Biết lúc nên ngừng một món", "Ghi số bán mỗi món trong tháng: món bán ít, tốn nguyên liệu, khó làm thì ngừng hoặc đổi công thức."),
+    I("pr4", "Bán cho khách du lịch", "Khu nhiều khách du lịch thì ưu tiên đặc sản địa phương nhỏ gọn, dễ mang đi, có câu chuyện về nguồn gốc, bảng giá rõ ràng (có tiếng Anh)."),
+    I("pr5", "Nhân viên giới thiệu thêm mà không chèo kéo", "Dạy nhân viên một câu gợi ý duy nhất theo món khách gọi (\"cà phê thì có bánh mới ra lò\"), không nài thêm lần hai; thưởng nhỏ theo món giới thiệu được."),
+    I("pr6", "Khách hỏi giá xong đi", "Ghi lại khách hỏi món nào rồi đi; đặt bảng giá rõ ở chỗ dễ thấy, có lựa chọn giá mềm hơn, và chủ động giới thiệu điểm khác của {n} trước khi báo giá."),
+  ],
   // 02/12 (đợt 4): chuyện NGƯỜI LÀM — tuyển, sắp ca, giữ chân nhân viên (trước đây "sắp ca", "giữ chân nhân viên" rơi vào bài giữ khách / chưa biết)
   staff: [
     I("st1", "Lịch ca chốt sớm", "Chốt lịch ca tuần sau trước ít nhất vài ngày, cho đăng ký ngày muốn nghỉ trước hạn đó — đột xuất mới xin thì phải tự tìm người đổi ca."),
@@ -262,6 +287,21 @@ const TIPS: Record<Exclude<BizTopic, "offer" | "post" | "holiday">, Idea[]> = {
 
 // 25/11 — SẢN PHẨM SỐ (app / web / phần mềm): mẹo riêng — mẹo của quán ("QR trước cửa", "ở quầy", "ghé chơi") không hợp.
 const DIGITAL: Record<Exclude<BizTopic, "post" | "holiday">, Idea[]> = {
+  money: [
+    I("d-mo1", "Tách tiền và ghi thu chi", "Ví / tài khoản riêng cho việc kinh doanh, ghi thu chi mỗi ngày — biết thật sự lời bao nhiêu."),
+    I("d-mo2", "Cọc trước, không bán chịu", "Đơn lớn hay khách mới thì lấy cọc trước; hạn chế cho nợ."),
+    I("d-mo3", "Chia lời có giấy", "Làm chung thì ghi rõ phần góp, phần việc, cách chia lời từ đầu."),
+  ],
+  partner: [
+    I("d-pa1", "Hợp tác chéo", "Kết hợp với người làm dịch vụ bổ sung, giới thiệu khách cho nhau."),
+    I("d-pa2", "KOL nhỏ ở địa phương", "Mời người có lượng theo dõi vừa phải trải nghiệm, đổi lấy một bài chia sẻ thật."),
+    I("d-pa3", "Ghi giấy khi hợp tác", "Ai làm gì, chia tiền thế nào, khi nào dừng — ghi lại cho rõ."),
+  ],
+  product: [
+    I("d-pr1", "Gói dịch vụ rõ ràng", "Chia 2–3 gói giá khác nhau, khách dễ chọn hơn là báo giá chung chung."),
+    I("d-pr2", "Ngừng thứ không ai mua", "Theo dõi gói / sản phẩm nào ít người chọn để bỏ hoặc làm lại."),
+    I("d-pr3", "Giới thiệu thêm khéo", "Gợi ý một dịch vụ đi kèm hợp với thứ khách đã chọn, không nài."),
+  ],
   staff: [
     I("d-st1", "Việc rõ, giờ rõ", "Ghi rõ việc của từng người và khung giờ cần có mặt (trực tin nhắn, hỗ trợ khách) — làm từ xa càng cần lịch rõ."),
     I("d-st2", "Đăng tuyển đúng chỗ", "Tin tuyển ghi rõ việc, giờ, cách tính công; đăng ở Quẹt → Công việc trên iLomi và các nhóm cộng đồng."),
@@ -355,12 +395,15 @@ function upcomingHolidays(now = new Date()): typeof HOLIDAYS {
 
 // ── Nhận diện chủ đề trong câu gõ ──
 const TOPIC_RE: [BizTopic, RegExp][] = [
+  ["partner", VN(/\b(bắt tay|giới thiệu khách cho nhau|hợp tác|bán chéo|kol|koc|người nổi tiếng|nhà cung cấp|mối hàng|đối thủ|cạnh tranh|cộng tác viên|ctv|hoa hồng)\b/)],
+  ["money", VN(/\b(trong két|hụt tiền|ghi sổ nợ|cho nợ|ghi nợ|dòng tiền|tiền mặt|thiếu tiền|cuối tháng (vẫn )?(thiếu|hết)|chia lợi nhuận|chia lời|góp vốn|trả tiền sau|mua chịu|bán chịu|ghi nợ|công nợ|hoá đơn|hóa đơn|thuế)\b/)],
   ["post", VN(/\b(viết|caption|bài đăng|đăng bài|content|nội dung|slogan|quảng cáo cho)\b/)],
   ["review", VN(/\b(đánh giá|review|phàn nàn|chê |bị chê|feedback|góp ý)\b/)],
   ["slow", VN(/\b(vắng|ế ẩm|ít khách|không có khách|thấp điểm|mùa thấp|không ai|bán chậm|ế hàng|(buôn bán|bán hàng|quán|shop|tiệm|phòng) (bị |hơi |quá |)(ế|ẩm|chậm|vắng))\b/)],
   ["holiday", VN(/\b(dịp lễ|ngày lễ|lễ tết|tết|noel|giáng sinh|valentine|8 3|20 10|20 11|trung thu|halloween|black friday|mùa lễ)\b/)],
   ["opening", VN(/\b(khai trương|mới mở|sắp mở|mở quán|mở tiệm|mở shop|mở cửa hàng|mới khai trương|mở (một |cái |thêm |1 )?(quán|tiệm|shop|cửa hàng|spa|salon|nhà hàng|tiệm nail|quán cà phê|quán cafe))\b/)],
   ["price", VN(/\b(định giá|tăng giá|bảng giá|đặt giá|giá bán|giá cả|combo)\b/)],
+  ["product", VN(/\b(bán ế|món ế|không mua gì|xem rồi đi|menu|thực đơn|mặt hàng|sản phẩm nào|bán (mặt hàng|món|thứ) gì|ngừng (bán|kinh doanh)|đổi món|món mới|giới thiệu thêm|bán kèm|hỏi giá (xong|rồi) (đi|bỏ đi))\b/)],
   ["staff", VN(/\b(nhân viên|người làm|tuyển người|tuyển thêm|đăng tuyển|tuyển dụng|sắp ca|xếp ca|chia ca|lịch ca|ca làm|ca tối|ca sáng|đổi ca|giữ chân (nhân viên|người làm|thợ))\b/)],
   ["loyal", VN(/\b(khách quen|giữ khách|giữ chân|quay lại|trung thành|tích điểm|chăm sóc khách)\b/)],
   ["newcust", VN(/\b(khách mới|hút khách|thu hút|quảng bá|thêm khách|tăng khách|marketing|tiếp thị|nhiều khách|nổi tiếng|khách biết)\b/)],
@@ -399,6 +442,9 @@ const OB_APP = /\b(ilomi|app(?! giao)|ung dung(?! giao)|trang doanh nghiep|ho so
 const OB_TOPIC: [BizTopic, RegExp][] = [
   ["review", /\b(che|review xau|phan hoi khach|danh gia|nhan xet|phuc vu cham|phan nan)\b/],
   ["price", /\b(dinh gia|tinh gia|bao gia|chinh gia|tang gia|gia ban|gia suat|tinh phi|phi giao|con loi|khong lo|so lo|loi it|bien loi nhuan|loi nhuan)\b/],
+  ["money", /\b(trong ket|hut tien|ghi so no|cho no|dong tien|tien mat|thieu tien|chia loi nhuan|chia loi|gop von|tra tien sau|mua chiu|ban chiu|cong no|hoa don)\b/],
+  ["partner", /\b(bat tay|hop tac|ban cheo|kol|nha cung cap|doi thu|canh tranh|cong tac vien|hoa hong)\b/],
+  ["product", /\b(ban e|mon e|khong mua gi|menu|thuc don|mat hang|ngung ban|ngung kinh doanh|doi mon|ban kem|gioi thieu them)\b/],
   ["staff", /\b(nhan vien|nguoi lam|tuyen nguoi|tuyen them|dang tuyen|sap ca|xep ca|chia ca|lich ca|doi ca|giu chan nhan vien)\b/],
   ["loyal", /\b(quay lai|giu khach|giu chan|tich diem|khach quen|khach nho)\b/],
   ["slow", /\b(vang|e khach|e am|trong phong|it nguoi dat|it khach|let det|ton hang|ban cham|ngay thuong trong)\b/],
@@ -483,6 +529,9 @@ export const TOPIC_LABEL: Record<BizTopic, string> = {
   opening: "Chuẩn bị khai trương",
   holiday: "Dịp lễ sắp tới",
   staff: "Tuyển người, sắp ca",
+  money: "Tiền bạc, dòng tiền",
+  partner: "Hợp tác, đối thủ",
+  product: "Mặt hàng, menu",
 };
 export const TOPIC_CHIPS = (Object.keys(TOPIC_LABEL) as BizTopic[]).map((k) => TOPIC_LABEL[k]);
 /** Chip gợi ý sau mỗi câu trả lời: "Thêm ý khác" + 3 chủ đề khác. */
@@ -525,6 +574,9 @@ const INTRO: Record<BizTopic, string[]> = {
     "Chúc mừng {n} sắp khai trương nha 🎉 Vài việc nên chuẩn bị nè:",
     "Khai trương là dịp tạo ấn tượng đầu tiên. Lomi gợi ý nha:",
   ],
+  money: ["Chuyện tiền bạc của {n} thì mấy cách này giúp nắm chắc hơn nè:", "Tiền vô tiền ra rõ ràng thì {n} mới yên tâm mở rộng. Tham khảo nha:"],
+  partner: ["Hợp tác đúng cách thì {n} đỡ tốn tiền quảng cáo nè:", "Mấy cách làm việc với đối tác / đối thủ cho {n}:"],
+  product: ["Mặt hàng, menu của {n} thì Lomi gợi ý vầy nè:", "Bán đúng thứ khách cần thì {n} đỡ tồn hàng. Tham khảo nha:"],
   staff: ["Chuyện người làm của {n} thì Lomi có mấy cách nhiều chỗ áp dụng nè:", "Người làm ổn định thì {n} mới chạy êm. Tham khảo nha:"],
   holiday: ["Sắp tới có mấy dịp lễ nè, {n} tranh thủ được đó:", "Dịp lễ là cơ hội tốt để hút khách. Lomi gợi ý cho {n} nha:"],
   post: ["Lomi viết thử vài mẫu cho {n} nè, bạn sửa lại theo ý mình nha ✍️", "Đây là vài mẫu bài đăng cho {n}, bạn chỉnh tên món/giá cho đúng nha ✍️"],

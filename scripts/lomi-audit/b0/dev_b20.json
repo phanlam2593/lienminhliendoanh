@@ -1,0 +1,128 @@
+[
+{
+"id": "D20-01",
+"g": "B",
+"expect": "biz",
+"turns": [
+"bán được nhiều mà sao tiền trong két cuối tháng vẫn hụt"
+],
+"form": "goc"
+},
+{
+"id": "D20-02",
+"g": "B",
+"expect": "biz",
+"turns": [
+"hai đứa hùn vốn mở quán, chia lời sao cho công bằng"
+],
+"form": "goc"
+},
+{
+"id": "D20-03",
+"g": "B",
+"expect": "biz",
+"turns": [
+"có nên cho khách ghi sổ nợ không"
+],
+"form": "goc"
+},
+{
+"id": "D20-04",
+"g": "B",
+"expect": "biz",
+"turns": [
+"muốn bắt tay với tiệm bánh bên cạnh để giới thiệu khách cho nhau"
+],
+"form": "goc"
+},
+{
+"id": "D20-05",
+"g": "B",
+"expect": "biz",
+"turns": [
+"tiệm mình ít vốn, có nên mời mấy bạn review ăn uống ở Đà Lạt không"
+],
+"form": "goc"
+},
+{
+"id": "D20-06",
+"g": "B",
+"expect": "biz",
+"turns": [
+"quán đối diện mới mở bán rẻ hơn mình nhiều"
+],
+"form": "goc"
+},
+{
+"id": "D20-07",
+"g": "B",
+"expect": "biz",
+"turns": [
+"thực đơn quán mình nhiều món quá, có nên bớt lại"
+],
+"form": "goc"
+},
+{
+"id": "D20-08",
+"g": "B",
+"expect": "biz",
+"turns": [
+"món nào bán ế lâu rồi thì có nên bỏ không"
+],
+"form": "goc"
+},
+{
+"id": "D20-09",
+"g": "B",
+"expect": "biz",
+"turns": [
+"khách vào xem rồi đi ra không mua gì"
+],
+"form": "goc"
+},
+{
+"id": "D20-10",
+"g": "B",
+"expect": "biz",
+"turns": [
+"tuyển người bán hàng online ăn hoa hồng thì chia bao nhiêu"
+],
+"form": "goc"
+},
+{
+"id": "D20-11",
+"g": "B",
+"expect": "biz",
+"turns": [
+"shop nhỏ có cần xuất hoá đơn cho khách không"
+],
+"form": "goc"
+},
+{
+"id": "D20-12",
+"g": "B",
+"expect": "biz",
+"turns": [
+"mở quầy bán quà lưu niệm ở chợ đêm thì nên bán gì"
+],
+"form": "goc"
+},
+{
+"id": "D20-13",
+"g": "B",
+"expect": "food",
+"turns": [
+"quán nào ở chợ đêm Đà Lạt bán đồ nướng ngon"
+],
+"form": "goc"
+},
+{
+"id": "D20-14",
+"g": "B",
+"expect": "faq",
+"turns": [
+"tạo chương trình ưu đãi cho quán mình trên app ở đâu"
+],
+"form": "goc"
+}
+]

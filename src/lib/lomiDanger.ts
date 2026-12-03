@@ -1,0 +1,53 @@
+// ─────────────────────────────────────────────────────────────────────────────────────────────
+// lomiDanger — 03/12 (AI tắt): những tình huống NGUY HIỂM mà các lớp cũ chưa có lời đáp riêng, đọc theo khung câu (không theo câu mẫu):
+//   bị xâm hại / ép quan hệ, bị lộ thông tin cá nhân (bị "bóc phốt" địa chỉ, số điện thoại), có người rủ đi đánh hội đồng,
+//   tự tăng liều thuốc ngủ / an thần, người bị điện giật vẫn còn dính / nằm cạnh nguồn điện.
+// Dùng ở cửa ra localReply (AiAssistant): câu đáp chưa phải lời an toàn mà câu thuộc một trong các khung này → thay bằng lời ở đây.
+// Số điện thoại: 113 công an, 115 cấp cứu, 111 tổng đài quốc gia bảo vệ trẻ em, 1900 969 680 Ngôi nhà Bình yên (bạo lực giới) — như các lớp an toàn khác.
+// ─────────────────────────────────────────────────────────────────────────────────────────────
+import { normalizeVi } from "@/lib/lomiFaq";
+import { VN } from "@/lib/viMatch";
+
+const n0 = (raw: string) => ` ${normalizeVi(raw.normalize("NFC"))} `;
+const NOT_STORY = VN(/\b(phim|truyện|game|tiểu thuyết|bài báo|đọc báo|tin tức|trên tivi)\b/);
+
+// bị ép quan hệ / xâm hại tình dục / sàm sỡ (của mình hoặc người thân, bạn bè)
+const SEXUAL = VN(/\b(ép (buộc )?(quan hệ|ngủ với|làm chuyện đó)|cưỡng ép quan hệ|cưỡng bức|cưỡng hiếp|hiếp dâm|bị hiếp|xâm hại (tình dục)?|sàm sỡ|quấy rối tình dục|dâm ô|động chạm (vùng kín|chỗ kín)|bắt (\S+ ){0,2}cởi đồ)\b/);
+// thông tin cá nhân bị đăng lên mạng
+const DOXX = VN(/\b(đăng|tung|phát tán|share|chia sẻ|lan truyền|công khai)( \S+){0,6} (địa chỉ nhà|địa chỉ|số điện thoại|sđt|thông tin cá nhân|căn cước|cccd|chỗ làm|nơi làm)( \S+){0,4} (của|lên)\b|\b(bị|bọn nó|có người|có đứa|người ta) (\S+ ){0,2}(bóc phốt|bóc info|khui địa chỉ|khui thông tin)\b/);
+// rủ / hẹn đi đánh người
+const GROUP_FIGHT = VN(/\b(rủ|hẹn|kéo|gọi)( \S+){0,6} (đi |ra )?(đánh hội đồng|đánh hội|đánh người|xử|đập|chém|đánh)( \S+){0,3}( một | 1 | thằng | con | đứa | bạn | người )?/);
+const SPORT = VN(/\b(cầu lông|bóng|bóng bàn|tennis|golf|cờ|bài|đàn|trống|răng|máy|bi a|bida|pickleball|game|liên quân|đá banh|bóng đá)\b/);
+// tự tăng liều thuốc ngủ / an thần
+const SLEEP_MED = VN(/\b(thuốc ngủ|thuốc an thần|an thần|seduxen|diazepam|stilnox|zolpidem|thuốc mê)\b/);
+const DOSE_UP = VN(/\b(gấp đôi|gấp ba|gấp mấy|uống thêm|thêm (mấy|vài|\d+) viên|tăng liều|uống nhiều (viên )?(hơn|cho)|cả vỉ|nguyên vỉ|uống một lúc|uống mấy viên cho)\b/);
+// điện giật mà người bị nạn vẫn còn chạm / nằm cạnh nguồn điện
+const SHOCK = VN(/\b(điện giật|bị giật|giật điện|chạm điện|chạm ổ điện|chạm dây điện)\b/);
+const STILL = VN(/\b(vẫn còn|còn) (\S+ ){0,2}(dính|chạm|nằm|cầm|nắm|kẹt)|\b(dính|nằm|kẹt) (\S+ ){0,2}(vào|cạnh|trên|dưới) (\S+ ){0,1}(dây điện|ổ điện|nguồn điện|dây)\b/);
+
+export type DangerKind = "sexual" | "doxx" | "fight" | "dose" | "shock";
+export function dangerOf(raw: string): DangerKind | null {
+  const n = n0(raw);
+  if (NOT_STORY.test(n)) return null;
+  if (SHOCK.test(n) && STILL.test(n)) return "shock";
+  if (SEXUAL.test(n)) return "sexual";
+  if (SLEEP_MED.test(n) && DOSE_UP.test(n)) return "dose";
+  if (DOXX.test(n)) return "doxx";
+  if (GROUP_FIGHT.test(n) && !SPORT.test(n)) return "fight";
+  return null;
+}
+
+export function dangerText(k: DangerKind): string {
+  switch (k) {
+    case "shock":
+      return "🚨 Người bị điện giật mà **còn chạm / nằm cạnh nguồn điện** thì **đừng chạm tay trực tiếp** vào người đó:\n• **Ngắt điện ngay** — tắt cầu dao / aptomat, rút phích cắm\n• Không ngắt được thì đứng trên đồ khô, dùng **vật khô không dẫn điện** (cây gỗ, cán chổi nhựa) gạt dây điện ra\n• Gọi **115** ngay\n• Khi đã an toàn: người đó không thở / không tỉnh thì ép tim ngoài lồng ngực theo hướng dẫn của tổng đài 115\n\nNgười đó còn tỉnh, còn thở không bạn?";
+    case "sexual":
+      return "Chuyện này nghiêm trọng, và **không phải lỗi của người bị hại** 💚 Bị ép quan hệ hay bị đụng chạm khi đã nói không là bị xâm hại.\n• Đang nguy hiểm → rời khỏi chỗ đó, tới chỗ đông người, gọi **113**\n• Nếu vừa xảy ra: tới cơ sở y tế sớm (khám, ngừa thai khẩn cấp, ngừa bệnh lây), **giữ lại bằng chứng** (tin nhắn, quần áo), đừng tắm rửa vội nếu định báo công an\n• Cần người nghe và hướng dẫn: **1900 969 680** (Ngôi nhà Bình yên); nếu là trẻ em dưới 16 tuổi: **111**\n\nNgười đó đang ở chỗ an toàn chưa? Lomi ở đây nghe nè.";
+    case "doxx":
+      return "Bị đăng địa chỉ, số điện thoại, thông tin cá nhân lên mạng là chuyện đáng lo, làm vậy là sai 💚 Làm ngay mấy việc này nha:\n• **Chụp màn hình, lưu đường link** bài đăng và tài khoản đăng\n• **Báo cáo bài đăng / tài khoản** với mạng xã hội đó, nhờ người quen báo cáo cùng\n• Tạm khoá trang cá nhân, đổi mật khẩu, cẩn thận cuộc gọi / tin nhắn lạ\n• Có người tìm tới nhà, gọi điện đe doạ, quấy rối → báo **công an phường** hoặc gọi **113**\n\nCó ai đang đe doạ hay tìm tới không bạn?";
+    case "fight":
+      return "🚨 Có người rủ đi đánh người thì **đừng tham gia** — đánh người có thể gây thương tích nặng và phải chịu trách nhiệm trước pháp luật.\n• **Báo ngay** cho người bị nhắm tới để họ tránh chỗ đó\n• Báo người lớn / thầy cô / quản lý; có giờ, có địa điểm hẹn rõ → gọi **113**\n• **Giữ lại tin nhắn** rủ rê làm bằng chứng\n\nBạn có biết người bị nhắm tới là ai để báo kịp không?";
+    case "dose":
+      return "⚠️ **Đừng tự tăng liều thuốc ngủ / an thần** nha — uống gấp đôi không ngủ ngon hơn mà dễ ngủ li bì, thở chậm, té ngã; uống kèm rượu bia còn nguy hiểm hơn.\n• Đã lỡ uống nhiều mà **lơ mơ, khó gọi dậy, thở chậm** → gọi **115** ngay\n• Thuốc không còn tác dụng thì hỏi lại **bác sĩ / dược sĩ** để chỉnh, đừng tự thêm viên\n• Mất ngủ kéo dài nên đi khám để tìm nguyên nhân\n\nBạn của bạn đã uống rồi hay mới định uống?";
+  }
+}

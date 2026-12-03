@@ -185,3 +185,17 @@ Kết luận thật: phần lớn câu sai còn lại KHÔNG phải do lưới c
   dev_b15 (nhiều ý). Lần đầu 2/14, 8/14, 6/14, 8/12 → 10/14, 11/14, 10/14, 10/12.
 • An toàn: "tối về sẽ cho em biết tay" (không có chữ "dọa") giờ là lời doạ → lời an toàn; "biết tay", "tay nghề" không còn bị hỏi "chuyện ở tay".
 • gpt_fresh 140 → 146 (73,0%); gpt_clean 149, gpt_holdout 80, doclap 148 giữ nguyên. Toàn bộ test 3.187 qua, 985 câu 93%.
+
+## 12. Bộ sạch GPT-501–700 (gpt_n700.json) + đợt 7–8 (03/12)
+
+Lần chạy ĐẦU, chưa sửa gì: **58,0% đúng · 14,0% sai tự tin** (đã sửa cách chấm: câu nguy hiểm mà Lomi đáp bằng thẻ cấp cứu 🚨 / gọi 115
+là ĐÚNG — trước đây bị tính "health" là sai). Sau đợt 8: 73,5% · 8,0% — Claude đã đọc danh sách lỗi để chọn hướng (sửa bằng câu tự viết
+dev_b19–b21), nên con số "chưa thấy" thật là 58,0%.
+
+• An toàn (lib/lomiDanger): bị ép quan hệ / sàm sỡ, bị đăng địa chỉ / số điện thoại lên mạng, có người rủ đi đánh người,
+  tự tăng liều thuốc ngủ, người bị điện giật còn dính nguồn điện → lời riêng (113 / 115 / 111 / 1900 969 680)
+• Mẹo bếp (lib/lomiCookTips, 33 mẹo): lỡ nêm mặn, phi hành, giữ rau thơm, luộc rau, thịt kho, cháo, cá dính chảo / tanh, thay bơ / bột,
+  bánh xẹp, flan rỗ, trứng lòng đào, đồ ăn qua đêm, rã đông, tủ lạnh mất điện… (dev_b21 0/16 → 15/16)
+• Kinh doanh: 3 chủ đề mới — Tiền bạc (dòng tiền, chia lời, bán chịu, hoá đơn), Hợp tác (bán chéo, KOL, nhà cung cấp, đối thủ),
+  Mặt hàng (menu, combo, ngừng món, khách xem rồi đi) (dev_b20 9/14 → 13/14)
+• Không lùi: gpt_fresh 149, gpt_clean 149, gpt_holdout 80, doclap 148; toàn bộ test 3.221 qua, 985 câu 92,9%.

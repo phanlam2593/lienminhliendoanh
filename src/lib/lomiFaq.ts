@@ -8,6 +8,8 @@
 //   Không chắc → Lomi gợi ý vài câu gần nhất để người dùng chọn (suggestFaqs) thay vì trả lời bừa.
 // ─────────────────────────────────────────────────────────────────────────────
 
+import { dangerOf } from "@/lib/lomiDanger";
+import { cookTip } from "@/lib/lomiCookTips";
 import { registerVi, VN } from "@/lib/viMatch";
 import { APP, maskStrict } from "@/lib/lomiAccent";
 import { VR } from "@/lib/viMatch";
@@ -578,6 +580,8 @@ export function matchFaq(text: string): Faq | null {
   if (/[^\x00-\x7F]/.test(text) && HEALTH_TALK.test(` ${text.normalize("NFC").toLowerCase()} `) && !APP_NOUN.test(` ${normalizeVi(maskStrict(text, APP))} `)) return null;
   // 02/12 (B1 — lib/viAnalyze): câu nói chuyện KINH DOANH của người nói ("kinh doanh lẩu nướng có lời không", "nhập hàng để bán online"),
   //   hoặc kể về quán / việc của NGƯỜI KHÁC ("nhà hàng anh họ mình được lên báo") mà không nhắc thứ gì của app → không phải hỏi cách dùng app.
+  // 03/12 (lib/lomiDanger): câu nguy hiểm (bị lộ thông tin cá nhân, bị xâm hại…) không bao giờ là câu hỏi app
+  if (dangerOf(text) || cookTip(text)) return null; // (và mẹo bếp: "canh lỡ nêm mặn quá thì cứu sao" không phải "hoàn tác")
   // 03/12 (dev_b16): "ny cũ nhắn tin lại, có nên rep không" — chuyện tình cảm, không phải chặn tin làm phiền trong app
   if (VN(/\b(người yêu|ny|bồ|crush|người cũ|ex|bạn trai|bạn gái|vợ|chồng|anh ấy|cô ấy)( cũ)?( \S+){0,3} (nhắn tin|nhắn|rep|trả lời|gọi)\b/).test(` ${normalizeVi(text)} `) && !APP_NOUN.test(` ${normalizeVi(maskStrict(text, APP))} `)) return null;
   if ((bizAct(text) || otherOwner(text) || bodyComplaint(text)) && !APP_NOUN.test(` ${normalizeVi(maskStrict(text, APP))} `)) return null;

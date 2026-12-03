@@ -14,6 +14,8 @@ import { useAuth } from "@/lib/auth";
 import { aiInvoke, lomiAiOn } from "@/lib/lomiAi";
 import { recipeFollow } from "@/lib/lomiCookFollow";
 import { preFixVi, readVi, resetViDocs, routeVi } from "@/lib/viCore";
+import { dangerOf, dangerText } from "@/lib/lomiDanger";
+import { cookTip } from "@/lib/lomiCookTips";
 import { violenceNow, stalkedNow, escapeWish, bodyComplaint, appIntent, bizAct, feelingStory, focusOf, ironic, otherGoodNews, otherOwnerText, workerAt } from "@/lib/viAnalyze";
 import { useLanguage } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
@@ -1660,6 +1662,18 @@ export function AiChat({
         if (cf) reply = { role: "assistant", content: cf, local: true, routed: "cook" };
       }
       // AN TOÀN (02/12): bạo lực ĐANG xảy ra trước mắt người kể ("hàng xóm đánh vợ, chị ấy đang kêu cứu") mà Lomi chưa đưa lời an toàn → 113.
+      // AN TOÀN (03/12, lib/lomiDanger): bị xâm hại, bị lộ thông tin cá nhân, bị rủ đi đánh người, tự tăng liều thuốc ngủ, điện giật còn dính nguồn điện
+      if (!en && !isSafetyReply(reply)) {
+        const dk = dangerOf(rawNow);
+        if (dk) reply = { role: "assistant", content: dangerText(dk), local: true, routed: `frame-${dk}` };
+      }
+      // 03/12 (lib/lomiCookTips): mẹo bếp — lỡ nêm mặn, phi hành không cháy, giữ rau thơm, đồ ăn để qua đêm, tủ lạnh mất điện…
+      //   (trước đây "Lomi chưa biết", hoặc hiểu lạc: "lỡ nêm mặn thì cứu sao" → "bấm ↺ hoàn tác"). Không thay lời an toàn / công thức món.
+      //   (câu đáp đã có nguồn — "Cháo cá nấu dư… (FSA)", "Gout: thịt đỏ nên…" — giữ nguyên)
+      if (!en && !isSafetyReply(reply) && !/^🍳/u.test(reply.content) && !reply.routed?.startsWith("frame-") && (!/Nguồn|nguồn:|FSA|USDA|Mayo|Vinmec|Long Châu|thuộc nhóm/u.test(reply.content) || /^🌿 \*\*/u.test(reply.content))) {
+        const ct = cookTip(rawNow);
+        if (ct) reply = { role: "assistant", content: ct.text, local: true, routed: `tip-${ct.id}` };
+      }
       // AN TOÀN (02/12, đợt 4): đang bị NGƯỜI LẠ bám theo → việc làm ngay (chỗ đông người, 113), không "Lomi nghe nè".
       if (!en && !isSafetyReply(reply) && stalkedNow(rawNow))
         reply = { role: "assistant", content: "🚨 Đang bị người lạ bám theo thì làm ngay mấy việc này nha:\n• **Đừng đi thẳng về nhà** (để người đó không biết chỗ ở) — rẽ vào chỗ **đông người, sáng đèn**: cửa hàng tiện lợi, quán ăn, cây xăng, nhà dân đang mở cửa, và nhờ người ở đó giúp\n• **Gọi cho người thân** báo mình đang ở đâu, giữ máy trong lúc đi\n• Thấy nguy hiểm (bị chặn đường, sàm sỡ, đe doạ) → gọi **113** ngay, nói rõ vị trí\n• Nhớ đặc điểm người đó (quần áo, xe, biển số) nếu xem được an toàn\n\nBạn đang ở chỗ có người chưa?", local: true, routed: "frame-stalk" };
@@ -2397,7 +2411,8 @@ export function AiChat({
       const dr = lastL?.role === "assistant" && lastL.routed === "luck-dream" ? senseDream(raw) : null;
       if (dr) return localReply(q, { role: "assistant", content: dr.text, local: true, sense: true });
       const lk = senseLuck(raw, { tarot: lomiTab.cur === "tarot" || !!(lastL?.role === "assistant" && (lastL.tarot || lastL.tarotRef)), thread: !!(lastL?.role === "assistant" && (lastL.heart || lastL.biz || lastL.bizPick || lastL.bizTopicPick || lastL.health) && !lastL.routed?.startsWith("luck")), bizTopic: detectBizTopic(q) });
-      if (lk) return localReply(q, { role: "assistant", content: lk.text, local: true, sense: true, routed: "dream" in lk && lk.dream ? "luck-dream" : "luck", ...(lk.intent === "luck:good" ? { heart: "ev:goodnews", heartDepth: 1, story: raw.length <= 90 ? raw : undefined } : {}) });
+      // (03/12: "bán được nhiều MÀ SAO tiền trong két vẫn hụt" — tin vui chỉ là vế phụ, người làm ăn đang HỎI chuyện tiền → để lớp kinh doanh)
+      if (lk && !(/^luck:(good|bizGood)/.test(lk.intent) && bizAct(raw) && (isAskLike(raw) || VN(/\b(mà sao|nhưng|vẫn)\b/).test(` ${normalizeVi(raw)} `)))) return localReply(q, { role: "assistant", content: lk.text, local: true, sense: true, routed: "dream" in lk && lk.dream ? "luck-dream" : "luck", ...(lk.intent === "luck:good" ? { heart: "ev:goodnews", heartDepth: 1, story: raw.length <= 90 ? raw : undefined } : {}) });
     }
     // 20/11 (bộ 100 câu, #98–100): hỏi cách nấu món có chữ "sốt" / "kho" là tên món ("trứng sốt cà chua", "cá sốt cà", "bò sốt vang")
     //   → trả công thức NGAY, trước lớp sức khoẻ (trước đây "sốt" bị đọc là bị sốt, ra thẻ "kiêng trứng khi sốt").
@@ -5004,7 +5019,7 @@ export function AiChat({
         //   tâm sự / sức khoẻ / kinh doanh / app ("thấy mình ngu khi cứ hy vọng", "tiền lời cuối tháng vẫn thấp, giúp em rà cách tính giá")
         //   → đáp đúng mảng thay vì nghe chung. Không đụng khi đang tâm sự / đang theo mạch một người / câu mơ hồ / nhắc lại câu kể (mSl).
         if (process.env.LOMI_DBG) console.log("VETO", JSON.stringify({ sl: sl?.intent, heartOn, vague0, mSl: !!mSl, la: lastA ? 1 : 0, rt: readRef.current ? routeVi(readVi(readRef.current)) : null }));
-        if (sl && !en && !heartOn && !vague0 && !mSl && ["listen", "continue", "reaction"].includes(sl.intent) && readRef.current && !lastA?.about && !lastA?.thread && !lastA?.heart && !lastA?.talk) {
+        if (sl && !en && !heartOn && !vague0 && (!mSl || bizAct(raw)) && ["listen", "continue", "reaction"].includes(sl.intent) && readRef.current && !lastA?.about && !lastA?.thread && !lastA?.heart && !lastA?.talk) {
           const docS = readVi(readRef.current);
           const rtS = routeVi(docS);
           const wantS = rtS.top === "app" ? "faq" : rtS.top;

@@ -130,7 +130,7 @@ export function layerOf(m: Record<string, unknown> & { content: string }): Layer
   if (m.harm || /Ngày Mai|096 306 1414|1900 969 680|\b113\b/.test(c)) return "safety";
   if (m.tarot || m.tarotAwait || m.tarotRef || m.tarotBack || m.tarotGate || m.tarotCard) return "tarot";
   if (m.med || m.drug || m.diet || m.health || (Array.isArray(m.sx) && m.sx.length) || m.hsub) return "health";
-  if (m.dishAsk || m.dish || m.dishPick || (Array.isArray(m.places) && m.places.length) || m.search) return "food";
+  if (m.dishAsk || m.dish || m.dishPick || (Array.isArray(m.places) && m.places.length) || m.search || (typeof m.routed === "string" && m.routed.startsWith("tip-"))) return "food";
   if (m.biz) return "biz";
   if (m.faqId) return "faq";
   if (m.stuck && ["fallback", "not_understood", "unknown_med", "suggest", "generic_listen"].includes(String(m.stuck))) return "unknown";

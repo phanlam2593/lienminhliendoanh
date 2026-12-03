@@ -1,0 +1,146 @@
+[
+{
+"id": "D21-01",
+"g": "D",
+"expect": "food",
+"turns": [
+"cơm để qua đêm ngoài tủ có ăn được không"
+],
+"form": "goc"
+},
+{
+"id": "D21-02",
+"g": "D",
+"expect": "food",
+"turns": [
+"canh lỡ tay nêm mặn quá thì cứu sao"
+],
+"form": "goc"
+},
+{
+"id": "D21-03",
+"g": "D",
+"expect": "food",
+"turns": [
+"chiên tỏi phi sao cho vàng giòn không đắng"
+],
+"form": "goc"
+},
+{
+"id": "D21-04",
+"g": "D",
+"expect": "food",
+"turns": [
+"giữ hành lá tươi lâu trong tủ lạnh kiểu gì"
+],
+"form": "goc"
+},
+{
+"id": "D21-05",
+"g": "D",
+"expect": "food",
+"turns": [
+"luộc rau muống sao cho xanh"
+],
+"form": "goc"
+},
+{
+"id": "D21-06",
+"g": "D",
+"expect": "food",
+"turns": [
+"thịt kho bị khô quắt là do đâu"
+],
+"form": "goc"
+},
+{
+"id": "D21-07",
+"g": "D",
+"expect": "food",
+"turns": [
+"nấu cháo sao cho nhừ mà nhanh"
+],
+"form": "goc"
+},
+{
+"id": "D21-08",
+"g": "D",
+"expect": "food",
+"turns": [
+"cá chiên hay bị dính chảo, mẹo gì"
+],
+"form": "goc"
+},
+{
+"id": "D21-09",
+"g": "D",
+"expect": "food",
+"turns": [
+"không có bơ thì làm bánh bằng gì thay"
+],
+"form": "goc"
+},
+{
+"id": "D21-10",
+"g": "D",
+"expect": "food",
+"turns": [
+"nước dừa bị chua có uống được không"
+],
+"form": "goc"
+},
+{
+"id": "D21-11",
+"g": "D",
+"expect": "food",
+"turns": [
+"đồ ăn trong tủ đông bị rã đá rồi có cấp đông lại được không"
+],
+"form": "goc"
+},
+{
+"id": "D21-12",
+"g": "D",
+"expect": "food",
+"turns": [
+"khử mùi tanh của cá như thế nào"
+],
+"form": "goc"
+},
+{
+"id": "D21-13",
+"g": "D",
+"expect": "food",
+"turns": [
+"rang lạc sao cho giòn đều"
+],
+"form": "goc"
+},
+{
+"id": "D21-14",
+"g": "D",
+"expect": "food",
+"turns": [
+"bánh bông lan bị xẹp sau khi nướng là sao"
+],
+"form": "goc"
+},
+{
+"id": "D21-15",
+"g": "D",
+"expect": "food",
+"turns": [
+"trứng luộc bao lâu thì lòng đào"
+],
+"form": "goc"
+},
+{
+"id": "D21-16",
+"g": "D",
+"expect": "food",
+"turns": [
+"mật ong để lâu bị đặc lại có hư không"
+],
+"form": "goc"
+}
+]
