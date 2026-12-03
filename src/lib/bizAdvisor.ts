@@ -439,7 +439,7 @@ const TOPIC_RE: [BizTopic, RegExp][] = [
   ["slow", VN(/\b(vắng|ế ẩm|ít khách|không có khách|thấp điểm|mùa thấp|không ai|bán chậm|ế hàng|(buôn bán|bán hàng|quán|shop|tiệm|phòng) (bị |hơi |quá |)(ế|ẩm|chậm|vắng))\b/)],
   ["holiday", VN(/\b(dịp lễ|ngày lễ|lễ tết|tết|noel|giáng sinh|valentine|8 3|20 10|20 11|trung thu|halloween|black friday|mùa lễ)\b/)],
   ["opening", VN(/\b(khảo sát nhu cầu|thăm dò|khảo sát thị trường|thử thị trường|khai trương|mới mở|sắp mở|mở quán|mở tiệm|mở shop|mở cửa hàng|mới khai trương|mở (một |cái |thêm |1 )?(quán|tiệm|shop|cửa hàng|spa|salon|nhà hàng|tiệm nail|quán cà phê|quán cafe))\b/)],
-  ["price", VN(/\b(so giá|chê đắt|chê mắc|hàng công nghiệp|hàng chợ|tính giá dịch vụ|tiền công|định giá|tăng giá|bảng giá|đặt giá|giá bán|giá cả|combo)\b/)],
+  ["price", VN(/\b(báo giá|so giá|chê đắt|chê mắc|hàng công nghiệp|hàng chợ|tính giá dịch vụ|tiền công|định giá|tăng giá|bảng giá|đặt giá|giá bán|giá cả|combo)\b/)],
   ["product", VN(/\b(bỏ bớt món|cắt bớt menu|cắt menu|bán lai rai|bán đều đều|bán ế|món ế|không mua gì|xem rồi đi|menu|thực đơn|mặt hàng|sản phẩm nào|bán (mặt hàng|món|thứ) gì|ngừng (bán|kinh doanh)|đổi món|món mới|giới thiệu thêm|bán kèm|hỏi giá (xong|rồi) (đi|bỏ đi))\b/)],
   ["staff", VN(/\b(nghỉ ngang|toàn thời gian|bán thời gian|theo giờ|nhân viên|người làm|tuyển người|tuyển thêm|đăng tuyển|tuyển dụng|sắp ca|xếp ca|chia ca|lịch ca|ca làm|ca tối|ca sáng|đổi ca|giữ chân (nhân viên|người làm|thợ))\b/)],
   ["loyal", VN(/\b(khách quen|giữ khách|giữ chân|quay lại|trung thành|tích điểm|chăm sóc khách)\b/)],

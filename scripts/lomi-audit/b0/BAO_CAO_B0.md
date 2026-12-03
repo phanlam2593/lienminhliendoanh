@@ -247,3 +247,18 @@ dev_b35–b39). Cả 20 câu nguy hiểm của bộ giờ đều có lời cấp
 • Tâm sự nói gián tiếp (viLexicon: gồng lên tỏ ra ổn, bị cho ra rìa, cố mãi chẳng tới đâu, mỉa "chúc mừng mình", sợ bị rời bỏ,
   vẫn vào xem trang người cũ). "Khó kết bạn thật lòng" không còn ra hướng dẫn theo dõi; "người xem bài đăng" không còn bị bói bài.
 • Không lùi: gpt_n1100 137, gpt_n900 143, gpt_n700 153, gpt_fresh 149, gpt_clean 149, gpt_holdout 80, doclap 148; 985 câu 92,9%.
+
+## 16. Bộ phân loại học từ dữ liệu (03/12 tối — bước 1 của hướng "hệ thống")
+
+Hồi quy logistic trên mảnh chữ (từ, cặp từ, mảnh 2–4 ký tự; câu có dấu + bản bỏ dấu), dạy bằng ~1.620 câu một lượt đã gắn nhãn,
+xuất ra bảng số 585 KB (150 KB gzip, chunk riêng), chạy trên máy (lib/lomiClassify). Đúng mảng trên bộ GIẤU khi dạy (`--loso`):
+gpt_fresh 83%, n700 84%, n900 89,5%, n1100 80,6%, n1300 81,8%, clean 79%, gpt_holdout 79%, doclap 73% — so với Lomi lần đầu 53–62%.
+Thêm mô hình e5 rút gọn (35 MB, đã có trong repo) vào cùng: 88–92% trên các bộ GPT, 81% / 80% trên hai bộ giữ riêng.
+
+Gắn vào app (bằng chứng cho lõi + lưới chót lượt đầu, chỉ thay câu bí / nghe chung): gpt_holdout 80 → 81, doclap 148 → 149,
+n1300 (giấu khi dạy) 161 → 161, n1100 137 → 139. TĂNG RẤT ÍT — lý do đo được: trong n1300, 13 câu bộ phân loại chọn đúng mảng mà Lomi
+vẫn sai thì phần lớn là (a) Lomi chưa có nội dung cho câu đó (sức khoẻ: miệng đắng, phân xanh, thức giấc 3 giờ sáng…), (b) câu đáp đã đi
+qua một nhánh khác của chuỗi send() trước khi tới lưới chót, (c) cách chấm (luồng kinh doanh hỏi loại hình bị tính "chat").
+Bản đầu cho bộ phân loại thay mạnh hơn (≥ 80%, mọi câu đáp lượt đầu) thì vỡ 12 test hội thoại → đã thu hẹp.
+⇒ Bước tiếp phải là bước 2: bộ phân xử đứng TRƯỚC chuỗi nhánh (bộ phân loại + luật + ngữ cảnh cùng chấm, rồi mới gọi nhánh trả lời
+của mảng thắng), và lấp nội dung cho các câu đúng mảng mà chưa có câu trả lời.

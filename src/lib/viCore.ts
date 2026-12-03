@@ -24,6 +24,8 @@ import { analyzeBody, redFlagsIn } from "@/lib/lomiSymptoms";
 import { detectDish, detectSearch } from "@/lib/lomiSearch";
 import { isCookAsk } from "@/lib/lomiCook";
 import { detectTarot } from "@/lib/tarot";
+import { classTop, type ClassLabel } from "@/lib/lomiClassify";
+const CLASS_DOMAIN: Partial<Record<ClassLabel, Domain>> = { health: "health", heart: "heart", food: "food", biz: "biz", faq: "app", tarot: "tarot" };
 import { looksLikeBizQuestion, ownerBizAsk } from "@/lib/bizAdvisor";
 import { heartThemeOf } from "@/lib/lomiHeart";
 import { vitalAsk } from "@/lib/lomiVitals";
@@ -240,6 +242,12 @@ export function routeVi(doc: ViDoc): Route {
   if (g.other()) {
     if (s.food) add("food", -3, "chuyện của người khác");
     if (s.biz) add("biz", -3, "chuyện của người khác");
+  }
+  // bộ phân loại học từ dữ liệu (lib/lomiClassify) — một nguồn bằng chứng, tối đa +3; KHÔNG góp cho "an toàn" (an toàn chỉ do luật)
+  const ct = classTop(doc.text);
+  if (ct && ct.p >= 0.55) {
+    const d = CLASS_DOMAIN[ct.label];
+    if (d) add(d, Math.min(3, Math.round(6 * (ct.p - 0.4) * 10) / 10), `bộ phân loại ${ct.label} ${(ct.p * 100).toFixed(0)}%`);
   }
   const ranked = (Object.keys(s) as Domain[]).sort((a, b) => s[b] - s[a]);
   const [a, b] = ranked;

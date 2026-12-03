@@ -56,6 +56,7 @@ import { UMBRELLA, renderUmbrella, type MedReply, type MedTopic, findMedTopicId 
 import { coughFocusReply, feverFocusReply, sleepTeaReply } from "@/lib/lomiFolk";
 import { recordStuck, type StuckKind } from "@/lib/lomiStuckLog";
 import { meaningChips } from "@/lib/lomiMeaning";
+import { classTop, loadClassModel } from "@/lib/lomiClassify";
 import { isKnownSyllable, isLooseVi, loadViModel, restoreVi, restoreViAlts, typoCandidates } from "@/lib/lomiViRestore";
 import { learnAnswer, learnKey, loadTaught, logUnanswered, lookupLearned, matchTaught, sendFeedback, taughtHit, type FeedbackReason } from "@/lib/lomiLearn";
 import { toast } from "sonner";
@@ -1841,6 +1842,22 @@ export function AiChat({
       if (want && want !== "safety" && want !== cur && weak && !heartThread) {
         const nx = evidenceReply(want, rawNow, doc, cur);
         if (nx) reply = { ...nx, routed: `ev-${want}`, ...(import.meta.env.DEV ? { evWhy: rt.why.join("; ") } : {}) };
+      } else if (!prevA && !reply.thread && !reply.about && !reply.med && !reply.pal) {
+        // 03/12 tối — bộ phân loại học từ dữ liệu (lib/lomiClassify) RẤT chắc (≥ 80%) câu thuộc mảng khác mảng câu đáp đang đi,
+        //   mà luật không có bằng chứng mạnh cho mảng đang đi → đổi sang mảng bộ phân loại chọn. Chỉ ở lượt đầu (không có mạch trước),
+        //   không bao giờ cho / bỏ lời an toàn. Đo bằng bộ câu giấu khi dạy (scripts/lomi-classify/train.py --exclude=…).
+        const ct = classTop(rawNow);
+        const CD: Record<string, string> = { health: "health", heart: "heart", food: "food", biz: "biz", faq: "faq", tarot: "tarot" };
+        const cw = ct && ct.p >= 0.8 ? CD[ct.label] : undefined;
+        const curD = cur === "faq" ? "app" : cur;
+        const curEv = (rt.score as Record<string, number>)[curD] ?? 0;
+        // (bộ phân loại chắc là câu THIẾU NGỮ CẢNH — "nếu đổi qua cái kia thì có tốt hơn không" ở lượt đầu — mà Lomi đang bí / nghe chung → hỏi lại)
+        if (ct && ct.label === "askback" && ct.p >= 0.8 && (cur === "unknown" || reply.stuck) && !reply.sense && !isSafetyReply(reply) && !/\?\s*$|đang nói (về|tới)/u.test(reply.content))
+          reply = { role: "assistant", content: "Bạn đang nói tới chuyện nào ha 🤔 Kể Lomi nghe cụ thể hơn một chút (đang chọn giữa những gì, hay chuyện gì đang xảy ra) để Lomi trả lời đúng ý nha.", local: true, routed: "cls-askback" };
+        else if (cw && cw !== cur && cur !== "safety" && curEv < 4 && cw !== "tarot" && ct!.p >= 0.85 && (cur === "unknown" || !!reply.stuck || (!!reply.sense && !!reply.talk) || !!reply.heartListen)) {
+          const nx = evidenceReply(cw as Exclude<typeof want, null>, rawNow, doc, cur);
+          if (nx) reply = { ...nx, routed: `cls-${cw}`, ...(import.meta.env.DEV ? { evWhy: `bộ phân loại ${ct!.label} ${(ct!.p * 100).toFixed(0)}%; ${rt.why.join("; ")}` } : {}) };
+        }
       }
     }
     // 20/10 (Kir): lời dặn chung (không kê đơn, "muốn xem kỹ phần nào…", lưu ý thảo dược…) chỉ nói lần đầu trong cuộc trò chuyện.
@@ -2227,6 +2244,7 @@ export function AiChat({
     let viStrictTurn = false;
     if (!en) {
       await loadViModel();
+      await loadClassModel(); // 03/12 tối: bộ phân loại mảng câu (lib/lomiClassify) — bằng chứng cho lõi
       const rv0 = pickedRestore && pickedRestore.from === typedFix ? pickedRestore.to : restoreVi(typedFix);
       viStrictTurn = typedWithAccents(typedFix, rv0);
       if (!viStrictTurn) rvBare = rv0;
