@@ -1,0 +1,182 @@
+[
+{
+"id": "D23-01",
+"g": "B",
+"expect": "biz",
+"turns": [
+"khách đòi nhận hàng rồi mới chuyển khoản, mình có nên đồng ý"
+],
+"form": "goc"
+},
+{
+"id": "D23-02",
+"g": "B",
+"expect": "biz",
+"turns": [
+"vốn ít thì nên bán nhiều loại hay chỉ vài món chủ lực"
+],
+"form": "goc"
+},
+{
+"id": "D23-03",
+"g": "B",
+"expect": "biz",
+"turns": [
+"nhân viên nghỉ ngang không báo trước, giờ tính sao"
+],
+"form": "goc"
+},
+{
+"id": "D23-04",
+"g": "B",
+"expect": "biz",
+"turns": [
+"mình định mở dịch vụ trông chó mèo tại nhà, cần chuẩn bị những gì"
+],
+"form": "goc"
+},
+{
+"id": "D23-05",
+"g": "B",
+"expect": "biz",
+"turns": [
+"khách mua áo về mặc thử rồi đòi trả lại"
+],
+"form": "goc"
+},
+{
+"id": "D23-06",
+"g": "B",
+"expect": "biz",
+"turns": [
+"tiệm được khen nhiều trên mạng mà khách mới vẫn lèo tèo"
+],
+"form": "goc"
+},
+{
+"id": "D23-07",
+"g": "B",
+"expect": "biz",
+"turns": [
+"có nên gửi quà sinh nhật cho khách quen không"
+],
+"form": "goc"
+},
+{
+"id": "D23-08",
+"g": "B",
+"expect": "biz",
+"turns": [
+"quán đông quá làm không xuể, có nên mở rộng"
+],
+"form": "goc"
+},
+{
+"id": "D23-09",
+"g": "B",
+"expect": "biz",
+"turns": [
+"bên đối tác cứ đổi ý những gì đã nói miệng với nhau"
+],
+"form": "goc"
+},
+{
+"id": "D23-10",
+"g": "B",
+"expect": "biz",
+"turns": [
+"mùa mưa vắng khách, làm sao trụ được tới mùa cao điểm"
+],
+"form": "goc"
+},
+{
+"id": "D23-11",
+"g": "B",
+"expect": "biz",
+"turns": [
+"có người hỏi mua nhượng quyền thương hiệu trà sữa của mình"
+],
+"form": "goc"
+},
+{
+"id": "D23-12",
+"g": "B",
+"expect": "biz",
+"turns": [
+"bán hàng ship cod, tiền thu hộ quản lý sao cho khỏi thất thoát"
+],
+"form": "goc"
+},
+{
+"id": "D23-13",
+"g": "B",
+"expect": "biz",
+"turns": [
+"khách đặt lịch làm nail mà toàn tới trễ"
+],
+"form": "goc"
+},
+{
+"id": "D23-14",
+"g": "B",
+"expect": "biz",
+"turns": [
+"có nên nhận hàng ký gửi để đỡ vốn"
+],
+"form": "goc"
+},
+{
+"id": "D23-15",
+"g": "B",
+"expect": "biz",
+"turns": [
+"nên thuê nhân viên làm cả ngày hay làm theo giờ"
+],
+"form": "goc"
+},
+{
+"id": "D23-16",
+"g": "B",
+"expect": "biz",
+"turns": [
+"tính điểm hòa vốn cho tiệm bánh mì thế nào"
+],
+"form": "goc"
+},
+{
+"id": "D23-17",
+"g": "B",
+"expect": "biz",
+"turns": [
+"khách than đồ ăn lúc ngon lúc dở"
+],
+"form": "goc"
+},
+{
+"id": "D23-18",
+"g": "B",
+"expect": "biz",
+"turns": [
+"người nhà muốn góp vốn nhưng chưa làm giấy tờ gì"
+],
+"form": "goc"
+},
+{
+"id": "D23-19",
+"g": "B",
+"expect": "biz",
+"turns": [
+"mở thêm chi nhánh thứ hai cần lưu ý gì"
+],
+"form": "goc"
+},
+{
+"id": "D23-20",
+"g": "B",
+"expect": "biz",
+"turns": [
+"muốn xây kênh cá nhân để bán hàng tốt hơn"
+],
+"form": "goc"
+}
+]

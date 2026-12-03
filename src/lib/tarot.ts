@@ -358,7 +358,7 @@ function fold(s: string): string {
 }
 
 const TRIG =
-  VN(/(?<![a-z])((?:xem|bốc|rút|trải|lật)\s+(?:(?:thử|giúp|giùm|dùm|cho|hộ)(?:\s+(?:mình|em|tôi|tui|anh|chị|tớ|con|bạn))?\s+)?(?:1|một|3|ba|5|năm)\s+lá|bói\s+tarot|xem\s+tarot|tarot|bói\s+bài|rút\s+bài|trải\s+bài|xem\s+bài\s+(?:(?:1|một|3|ba|5|năm|10|mười)\s+lá|tarot)|xem\s+bài(?=\s+(?:giúp|giùm|dùm|cho)\s)|xem\s+bói|bói\s+toán|rút\s+(?:1|một|3|ba|5|năm|10|mười)\s+lá|rút\s+(?:cho|giúp|giùm|dùm|hộ)(?:\s+(?:mình|em|tôi|tui|anh|chị|tớ|con|bạn|t|e|a))?\s+(?:1|một|3|ba|5|năm)\s+lá|trải\s+(?:1|một|3|ba|5|năm|10|mười)\s+lá|bói\s+(?:1|một|3|ba|5|năm|10|mười)\s+lá|bói)(?![a-z])/g);
+  VN(/(?<![a-z])(xem\s+(?:một\s+|1\s+)?thông điệp|(?:cho mình|cho em|cho tôi)\s+(?:một\s+|1\s+)?thông điệp\s+(?:cho|dành cho)\s+(?:tuần|ngày|tháng|năm|hôm nay)|(?:xem|bốc|rút|trải|lật)\s+(?:(?:thử|giúp|giùm|dùm|cho|hộ)(?:\s+(?:mình|em|tôi|tui|anh|chị|tớ|con|bạn))?\s+)?(?:1|một|3|ba|5|năm)\s+lá|bói\s+tarot|xem\s+tarot|tarot|bói\s+bài|rút\s+bài|trải\s+bài|xem\s+bài\s+(?:(?:1|một|3|ba|5|năm|10|mười)\s+lá|tarot)|xem\s+bài(?=\s+(?:giúp|giùm|dùm|cho)\s)|xem\s+bói|bói\s+toán|rút\s+(?:1|một|3|ba|5|năm|10|mười)\s+lá|rút\s+(?:cho|giúp|giùm|dùm|hộ)(?:\s+(?:mình|em|tôi|tui|anh|chị|tớ|con|bạn|t|e|a))?\s+(?:1|một|3|ba|5|năm)\s+lá|trải\s+(?:1|một|3|ba|5|năm|10|mười)\s+lá|bói\s+(?:1|một|3|ba|5|năm|10|mười)\s+lá|bói)(?![a-z])/g);
 
 function findTrigger(orig: string, f: string): { start: number; end: number } | null {
   TRIG.lastIndex = 0;

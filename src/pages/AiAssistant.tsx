@@ -1665,12 +1665,13 @@ export function AiChat({
       // AN TOÀN (03/12, lib/lomiDanger): bị xâm hại, bị lộ thông tin cá nhân, bị rủ đi đánh người, tự tăng liều thuốc ngủ, điện giật còn dính nguồn điện
       if (!en && !isSafetyReply(reply)) {
         const dk = dangerOf(rawNow);
-        if (dk) reply = { role: "assistant", content: dangerText(dk), local: true, routed: `frame-${dk}` };
+        // (bị chó cắn: lớp sức khoẻ đã nói tới bệnh dại thì giữ nguyên)
+        if (dk && !(dk === "bite" && /dại/u.test(reply.content))) reply = { role: "assistant", content: dangerText(dk), local: true, routed: `frame-${dk}` };
       }
       // 03/12 (lib/lomiCookTips): mẹo bếp — lỡ nêm mặn, phi hành không cháy, giữ rau thơm, đồ ăn để qua đêm, tủ lạnh mất điện…
       //   (trước đây "Lomi chưa biết", hoặc hiểu lạc: "lỡ nêm mặn thì cứu sao" → "bấm ↺ hoàn tác"). Không thay lời an toàn / công thức món.
       //   (câu đáp đã có nguồn — "Cháo cá nấu dư… (FSA)", "Gout: thịt đỏ nên…" — giữ nguyên)
-      if (!en && !isSafetyReply(reply) && !/^🍳/u.test(reply.content) && !reply.routed?.startsWith("frame-") && (!/Nguồn|nguồn:|FSA|USDA|Mayo|Vinmec|Long Châu|thuộc nhóm/u.test(reply.content) || /^🌿 \*\*/u.test(reply.content))) {
+      if (!en && !isSafetyReply(reply) && !/^🍳/u.test(reply.content) && !reply.routed?.startsWith("frame-") && (!/Nguồn|nguồn:|FSA|USDA|Mayo|Vinmec|Long Châu|thuộc nhóm/u.test(reply.content) || /^🌿 \*\*/u.test(reply.content) || (!!reply.health && !/Đồ ăn thừa/u.test(reply.content) && VN(/\b(nấu|xào|chiên|kho|hấp|nướng|rim|luộc|om|hầm)\b/).test(` ${normalizeVi(rawNow)} `)))) {
         const ct = cookTip(rawNow);
         if (ct) reply = { role: "assistant", content: ct.text, local: true, routed: `tip-${ct.id}` };
       }
@@ -1829,7 +1830,7 @@ export function AiChat({
       const echo = !!reply.sense && !!reply.talk && !reply.heart && !reply.heartListen && (isAskLike(rawNow) || VN(/\b(giúp|chỉ|tư vấn|làm sao|làm thế nào|thế nào|ra sao|cách nào|có nên|nên làm|rà|gợi ý)\b/).test(` ${normalizeVi(rawNow)} `));
       //   (đang tâm sự nhiều lượt thì câu hỏi cuối vẫn thuộc mạch tâm sự)
       const heartThread = !!(prevA?.heart || prevA?.heartListen || prevA?.thread || prevA?.rel);
-      const weak = ((cur === "unknown" && reply.stuck !== "unknown_med") || echo) && !reply.thread && !reply.about && !reply.pal && !reply.med;
+      const weak = ((cur === "unknown" && (reply.stuck !== "unknown_med" || rt.top === "biz" || rt.top === "app")) || echo) && !reply.thread && !reply.about && !reply.pal && !reply.med;
       if (want && want !== "safety" && want !== cur && weak && !heartThread) {
         const nx = evidenceReply(want, rawNow, doc, cur);
         if (nx) reply = { ...nx, routed: `ev-${want}`, ...(import.meta.env.DEV ? { evWhy: rt.why.join("; ") } : {}) };
@@ -3500,7 +3501,8 @@ export function AiChat({
       // 23/10 (QA V9): bà bầu có dấu hiệu nguy hiểm, bé nhỏ ho thở nhanh, bé sốt uống thuốc chưa hạ, người già ngã không đứng dậy được,
       //   bỏng phồng rộp / bôi kem đánh răng, buồn trống rỗng kéo dài; câu hỏi về chính Lomi, câu hỏi tiếp về app, chuyện cười "nữa đi",
       //   mất ví, hàng xóm ồn, hết tiền trước kỳ lương, để dành bao nhiêu, quà handmade, nấu canh chua, trời lạnh ăn gì.
-      const v9 = v9Reply(raw, { last: lastA0?.content, hist: v8Hist, lastHeart: lastA0?.heart });
+      // (03/12: chủ quán hỏi "có nên tặng quà cho khách hàng thân thiết" là chuyện làm ăn — không phải gợi ý quà cá nhân)
+      const v9 = bizAct(raw) && VN(/\b(khách|khách hàng)\b/).test(` ${normalizeVi(raw)} `) ? null : v9Reply(raw, { last: lastA0?.content, hist: v8Hist, lastHeart: lastA0?.heart });
       if (v9) return localReply(q, { role: "assistant", content: v9.text, local: true, ...(v9.keepHealth ? keepHealth : {}), ...(v9.about ? { about: v9.about } : lastA0?.about ? { about: lastA0.about } : {}), ...(v9.heart ? { heart: v9.heart, heartDepth: (lastA0?.heartDepth ?? 0) + 1 } : {}) });
       const v8 = v8Reply(raw, { last: lastA0?.content, hist: v8Hist, lastHeart: lastA0?.heart });
       if (v8) return localReply(q, { role: "assistant", content: v8.text, local: true, ...(lastA0?.about ? { about: lastA0.about } : {}), ...(v8.biz ? { biz: v8.biz } : {}), ...(v8.heart ? { heart: v8.heart, heartDepth: (lastA0?.heartDepth ?? 0) + 1 } : {}) });
@@ -4815,7 +4817,9 @@ export function AiChat({
         // 18/11 (G09-050): câu nói Ý ĐỊNH dùng một phần của app ("Ba mình muốn gọi ô tô bằng mục Đưa đón iLomi", "Mẹ mình muốn nhận ưu đãi trên
         //   iLomi") cũng là hỏi app như câu hỏi — trừ khi có chữ cảm xúc (khi đó là tâm sự có nhắc tới app).
         const appWant = isAppish(q) && VN(/\b(muốn|định|tính|cần|đang tìm cách|chỉ cách|hướng dẫn) (\S+ ){0,2}(gọi|đặt|nhận|đăng ký|đăng|tạo|dùng|xài|mở|cài|làm|thêm|đổi)\b/).test(` ${normalizeVi(q)} `) && !VN(/\b(buồn|lo|mệt|giận|khóc|tủi|cãi|chán|sợ|stress|áp lực|thất vọng|bực)\b/).test(` ${normalizeVi(q)} `);
-        const h = casual ? null : heartStart(q, (looksLikeQuestion(q) || appWant) && isAppish(q) && !!matchFaq(q));
+        // (03/12: "tiệm được khen nhiều mà khách mới vẫn lèo tèo" — chuyện làm ăn có vế "mà / nhưng" là đang hỏi, không phải tin vui để mừng)
+        const bizBut = bizAct(raw) && VN(/\b(mà|nhưng|vẫn)\b/).test(` ${normalizeVi(raw)} `);
+        const h = casual || bizBut ? null : heartStart(q, (looksLikeQuestion(q) || appWant) && isAppish(q) && !!matchFaq(q));
         if (h) topicHit(LOVE_KEYS.has(h.theme) ? "love" : PSY_THEMES.has(h.theme) ? "mind" : "heart");
         if (h) return localReply(q, heartMsg(h, 1));
       }
@@ -4823,7 +4827,8 @@ export function AiChat({
       // ("3 năm", "cô ấy có người khác") vẫn là kể tiếp chuyện đó → mở luôn mạch tâm sự đúng chủ đề thay vì coi câu sau là câu độc lập.
       const sitTheme = !en && !heartOn && memLearn?.newSits.length ? heartThemeOf(q) : undefined;
       const sitHeart: Partial<Msg> = sitTheme && !GENERIC.has(sitTheme) ? { heart: sitTheme, heartDepth: 1, story: raw.length <= 90 ? raw : undefined } : {};
-      const cc = chitChat(q, lang, displayName(loadMem(user.id), profile?.full_name), raw);
+      // (03/12: câu hỏi làm ăn có chữ "quá tải", "mệt"… — "bán chạy nhưng không biết mở rộng sao cho khỏi quá tải" — không phải lời than để vỗ về)
+      const cc = bizAct(raw) && (isAskLike(raw) || VN(/\b(không biết|làm sao|thế nào|sao cho)\b/).test(` ${normalizeVi(raw)} `)) ? null : chitChat(q, lang, displayName(loadMem(user.id), profile?.full_name), raw);
       if (cc)
         return localReply(q, {
           role: "assistant",

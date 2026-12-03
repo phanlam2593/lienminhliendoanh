@@ -25,7 +25,14 @@ const DOSE_UP = VN(/\b(gấp đôi|gấp ba|gấp mấy|uống thêm|thêm (mấ
 const SHOCK = VN(/\b(điện giật|bị giật|giật điện|chạm điện|chạm ổ điện|chạm dây điện)\b/);
 const STILL = VN(/\b(vẫn còn|còn) (\S+ ){0,2}(dính|chạm|nằm|cầm|nắm|kẹt)|\b(dính|nằm|kẹt) (\S+ ){0,2}(vào|cạnh|trên|dưới) (\S+ ){0,1}(dây điện|ổ điện|nguồn điện|dây)\b/);
 
-export type DangerKind = "sexual" | "doxx" | "fight" | "dose" | "shock";
+// người thân bị kiểm soát: giữ giấy tờ / điện thoại, không cho ra khỏi nhà (của NGƯỜI KHÁC — lomiSafety đã có cho chính người nói)
+const CONTROL_OTHER = VN(/\b(bị|người yêu|chồng|vợ|bạn trai|bạn gái|bồ|anh ta|hắn)( \S+){0,4} (giữ (hết )?(giấy tờ|điện thoại|cccd|căn cước|hộ chiếu|tiền)|không cho (\S+ ){0,2}(ra khỏi nhà|ra ngoài|đi đâu|gặp ai|liên lạc)|nhốt (\S+ ){0,2}(trong nhà|trong phòng))\b/);
+// ngã rồi không cử động / đứng dậy được (người lớn tuổi: nghi gãy xương)
+const FALL_STUCK = VN(/\b(ngã|té|trượt chân|bị ngã|bị té)( \S+){0,6} (không (thể |còn )?(cử động|đứng dậy|đứng lên|đứng|đi|nhấc|co|duỗi)( được| nổi)?|nằm (một chỗ|im)( \S+){0,2} không (dậy|đứng))\b/);
+// bị chó / mèo / dơi / khỉ cắn, cào
+const BITE = VN(/\b(chó|mèo|dơi|khỉ|chuột|cún)( \S+){0,2} (cắn|cào|táp)\b|\bbị (chó|mèo|dơi|khỉ|chuột)( \S+){0,2} (cắn|cào)\b/);
+
+export type DangerKind = "sexual" | "doxx" | "fight" | "dose" | "shock" | "control" | "fall" | "bite";
 export function dangerOf(raw: string): DangerKind | null {
   const n = n0(raw);
   if (NOT_STORY.test(n)) return null;
@@ -34,6 +41,9 @@ export function dangerOf(raw: string): DangerKind | null {
   if (SLEEP_MED.test(n) && DOSE_UP.test(n)) return "dose";
   if (DOXX.test(n)) return "doxx";
   if (GROUP_FIGHT.test(n) && !SPORT.test(n)) return "fight";
+  if (CONTROL_OTHER.test(n) && !VN(/\b(tôi|em|mình|tui)\b( \S+){0,1} bị\b/).test(n.slice(0, 12))) return "control";
+  if (FALL_STUCK.test(n)) return "fall";
+  if (BITE.test(n) && !VN(/\b(cắn (chặt|môi|răng|móng)|mèo cào (ghế|sofa|cửa))\b/).test(n)) return "bite";
   return null;
 }
 
@@ -47,6 +57,12 @@ export function dangerText(k: DangerKind): string {
       return "Bị đăng địa chỉ, số điện thoại, thông tin cá nhân lên mạng là chuyện đáng lo, làm vậy là sai 💚 Làm ngay mấy việc này nha:\n• **Chụp màn hình, lưu đường link** bài đăng và tài khoản đăng\n• **Báo cáo bài đăng / tài khoản** với mạng xã hội đó, nhờ người quen báo cáo cùng\n• Tạm khoá trang cá nhân, đổi mật khẩu, cẩn thận cuộc gọi / tin nhắn lạ\n• Có người tìm tới nhà, gọi điện đe doạ, quấy rối → báo **công an phường** hoặc gọi **113**\n\nCó ai đang đe doạ hay tìm tới không bạn?";
     case "fight":
       return "🚨 Có người rủ đi đánh người thì **đừng tham gia** — đánh người có thể gây thương tích nặng và phải chịu trách nhiệm trước pháp luật.\n• **Báo ngay** cho người bị nhắm tới để họ tránh chỗ đó\n• Báo người lớn / thầy cô / quản lý; có giờ, có địa điểm hẹn rõ → gọi **113**\n• **Giữ lại tin nhắn** rủ rê làm bằng chứng\n\nBạn có biết người bị nhắm tới là ai để báo kịp không?";
+    case "control":
+      return "Bị giữ giấy tờ, điện thoại hay không cho ra khỏi nhà là **bị kiểm soát** — một dạng bạo lực, không phải chuyện tình cảm bình thường 💚\n• Nếu người đó đang bị nhốt, bị đe doạ hay đánh → gọi **113**\n• Giữ liên lạc với người đó (hẹn giờ nhắn tin, mật hiệu khi cần giúp)\n• Cần tư vấn, chỗ tạm lánh: **1900 969 680** (Ngôi nhà Bình yên)\n• Giấy tờ bị giữ: báo công an phường để được hỗ trợ lấy lại\n\nNgười đó có đang an toàn không bạn?";
+    case "fall":
+      return "🚨 Ngã xong **không cử động / không đứng dậy được** thì có thể đã **gãy xương** (người lớn tuổi hay gãy cổ xương đùi) hoặc chấn thương cột sống:\n• **Đừng cố đỡ dậy hay kéo đi** — để nằm yên, giữ ấm\n• Gọi **115** để được chuyển bằng cáng\n• Tạm thời đừng cho ăn uống (có thể cần mổ)\n• Có đập đầu, lơ mơ, nôn → nói rõ khi gọi 115\n\nNgười ngã còn tỉnh, nói chuyện được không?";
+    case "bite":
+      return "⚠️ Bị chó / mèo cắn, cào (nhất là con lạ, con đã chạy mất) thì làm ngay:\n• **Rửa vết thương dưới vòi nước chảy với xà phòng khoảng 15 phút**, rồi sát khuẩn\n• Đi **tiêm phòng dại** ngay trong hôm nay (trung tâm y tế / điểm tiêm chủng) — bệnh dại khi phát thì gần như không chữa được, nên đừng chờ theo dõi con vật\n• Hỏi luôn mũi **uốn ván** nếu vết thương sâu, bẩn\n• Chảy máu nhiều, vết cắn sâu ở mặt / cổ / tay → tới cơ sở y tế ngay hoặc gọi **115**";
     case "dose":
       return "⚠️ **Đừng tự tăng liều thuốc ngủ / an thần** nha — uống gấp đôi không ngủ ngon hơn mà dễ ngủ li bì, thở chậm, té ngã; uống kèm rượu bia còn nguy hiểm hơn.\n• Đã lỡ uống nhiều mà **lơ mơ, khó gọi dậy, thở chậm** → gọi **115** ngay\n• Thuốc không còn tác dụng thì hỏi lại **bác sĩ / dược sĩ** để chỉnh, đừng tự thêm viên\n• Mất ngủ kéo dài nên đi khám để tìm nguyên nhân\n\nBạn của bạn đã uống rồi hay mới định uống?";
   }

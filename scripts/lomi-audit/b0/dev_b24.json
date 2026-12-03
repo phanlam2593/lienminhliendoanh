@@ -1,0 +1,164 @@
+[
+{
+"id": "D24-01",
+"g": "D",
+"expect": "food",
+"turns": [
+"hấp trứng sao cho mặt mịn như nhà hàng"
+],
+"form": "goc"
+},
+{
+"id": "D24-02",
+"g": "D",
+"expect": "food",
+"turns": [
+"luộc ngô bao lâu thì ngon mà không bị hút nước"
+],
+"form": "goc"
+},
+{
+"id": "D24-03",
+"g": "D",
+"expect": "food",
+"turns": [
+"hạt sen khô phải ngâm bao lâu"
+],
+"form": "goc"
+},
+{
+"id": "D24-04",
+"g": "D",
+"expect": "food",
+"turns": [
+"bò kho không có rượu vang thì thay bằng gì"
+],
+"form": "goc"
+},
+{
+"id": "D24-05",
+"g": "D",
+"expect": "food",
+"turns": [
+"bánh bao hấp ra bị nhăn mặt xẹp xuống"
+],
+"form": "goc"
+},
+{
+"id": "D24-06",
+"g": "D",
+"expect": "food",
+"turns": [
+"nấu chè đậu xanh sao cho hạt còn nguyên"
+],
+"form": "goc"
+},
+{
+"id": "D24-07",
+"g": "D",
+"expect": "food",
+"turns": [
+"chuối chín quá đen vỏ làm gì cho khỏi phí"
+],
+"form": "goc"
+},
+{
+"id": "D24-08",
+"g": "D",
+"expect": "food",
+"turns": [
+"làm sữa chua tại nhà bằng sữa đặc"
+],
+"form": "goc"
+},
+{
+"id": "D24-09",
+"g": "D",
+"expect": "food",
+"turns": [
+"bóc vỏ cà chua cho nhanh"
+],
+"form": "goc"
+},
+{
+"id": "D24-10",
+"g": "D",
+"expect": "food",
+"turns": [
+"rim sườn sao cho bóng đẹp không cháy"
+],
+"form": "goc"
+},
+{
+"id": "D24-11",
+"g": "D",
+"expect": "food",
+"turns": [
+"làm pancake mà nhà hết trứng"
+],
+"form": "goc"
+},
+{
+"id": "D24-12",
+"g": "D",
+"expect": "food",
+"turns": [
+"xào rau muống sao cho giòn xanh"
+],
+"form": "goc"
+},
+{
+"id": "D24-13",
+"g": "D",
+"expect": "food",
+"turns": [
+"cơm nguội để tủ lạnh mấy ngày còn chiên được"
+],
+"form": "goc"
+},
+{
+"id": "D24-14",
+"g": "D",
+"expect": "food",
+"turns": [
+"súp bí đỏ muốn béo mà không có kem"
+],
+"form": "goc"
+},
+{
+"id": "D24-15",
+"g": "D",
+"expect": "food",
+"turns": [
+"bánh cuốn tráng xong cứ dính vào nhau"
+],
+"form": "goc"
+},
+{
+"id": "D24-16",
+"g": "D",
+"expect": "food",
+"turns": [
+"nướng khoai lang sao cho chảy mật"
+],
+"form": "goc"
+},
+{
+"id": "D24-17",
+"g": "D",
+"expect": "food",
+"turns": [
+"ép nước cần tây khó uống quá pha với gì"
+],
+"form": "goc"
+},
+{
+"id": "D24-18",
+"g": "D",
+"expect": "food",
+"turns": [
+"thịt viên nấu sốt bị khô cứng"
+],
+"form": "goc"
+}
+]

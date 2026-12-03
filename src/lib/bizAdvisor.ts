@@ -11,7 +11,7 @@ import { BIZ, normStrict } from "@/lib/lomiAccent";
 import type { BusinessType } from "@/lib/types";
 import { VR, VN } from "@/lib/viMatch";
 
-export type BizTopic = "offer" | "slow" | "newcust" | "loyal" | "post" | "review" | "price" | "opening" | "holiday" | "staff" | "money" | "partner" | "product";
+export type BizTopic = "offer" | "slow" | "newcust" | "loyal" | "post" | "review" | "price" | "opening" | "holiday" | "staff" | "money" | "partner" | "product" | "grow" | "policy";
 export type BizCtx = { type?: BusinessType; noun?: string; topic?: BizTopic; seen?: string[] };
 type Idea = { id: string; t: string; d: string };
 
@@ -195,6 +195,22 @@ const OFFERS: Record<BusinessType, Idea[]> = {
 
 // ── Mẹo theo chủ đề (dùng chung mọi loại hình; {n} = tên chỗ kinh doanh) ──
 const TIPS: Record<Exclude<BizTopic, "offer" | "post" | "holiday">, Idea[]> = {
+  grow: [
+    I("gr1", "Chuẩn hoá trước khi mở rộng", "Viết ra công thức / quy trình chuẩn (định lượng, cách làm, cách phục vụ) để người khác làm vẫn ra đúng chất lượng của {n} — chưa làm được điều này thì đừng mở thêm."),
+    I("gr2", "Mở rộng từng bước", "Quá tải thì tăng người, tăng giờ, nhận đặt trước / giới hạn đơn trước; chắc chắn khách đều mới thuê chỗ lớn hơn hay mở chi nhánh."),
+    I("gr3", "Chi nhánh cần người tin cậy", "Chi nhánh mới cần một người quản lý đã làm lâu ở {n}; tính đủ vốn cho vài tháng đầu chưa có lời."),
+    I("gr4", "Nhượng quyền có hợp đồng", "Nhượng quyền thì có hợp đồng rõ: phí, khu vực, công thức, nguồn hàng, kiểm tra chất lượng, khi nào chấm dứt — nên nhờ luật sư xem trước."),
+    I("gr5", "Giữ chất lượng đồng đều", "Định lượng bằng cân / ly đong, có danh sách kiểm tra mỗi ca, thỉnh thoảng tự mua thử như khách — khách than \"lúc ngon lúc dở\" là do làm theo cảm tính."),
+    I("gr6", "Xây kênh của chính mình", "Một trang cá nhân / kênh đều đặn kể chuyện làm hàng, khách thật, hậu trường của {n} — khách tin người hơn tin quảng cáo."),
+  ],
+  policy: [
+    I("po1", "Chính sách đổi trả ghi rõ", "Ghi rõ đổi trong mấy ngày, điều kiện (còn tem, chưa sử dụng), đổi lý do màu / size thì đổi hàng chứ không hoàn tiền — dán ở quầy và gửi kèm đơn."),
+    I("po2", "Khách hay trễ hẹn", "Nhắn nhắc lịch trước 1 tiếng; ghi rõ trễ quá 15 phút thì xếp lại lịch; khách hay huỷ / trễ thì nhận cọc nhỏ khi đặt."),
+    I("po3", "Thanh toán sau khi nhận hàng", "Khách mới, đơn lớn thì lấy cọc hoặc thu tiền khi giao (COD); chỉ cho trả sau với khách quen, có giới hạn số tiền và hẹn ngày rõ."),
+    I("po4", "Quản lý tiền thu hộ", "Mỗi tuần đối soát đơn giao thành công với tiền đơn vị vận chuyển chuyển về, ghi lại đơn hoàn — sai lệch hỏi ngay."),
+    I("po5", "Ký gửi có sổ sách", "Nhận / gửi hàng ký gửi thì làm biên bản: số lượng, giá bán, % hoa hồng, ngày đối soát, ai chịu hàng hư hỏng."),
+    I("po6", "Công nợ có giới hạn", "Bán công nợ 30 ngày thì làm hợp đồng / biên nhận, đặt hạn mức, lấy cọc một phần cho đơn lớn đầu tiên."),
+  ],
   // 03/12 (đợt 8): tiền bạc (dòng tiền, chia lời, bán chịu, hoá đơn), hợp tác (bán chéo, KOL, nhà cung cấp, đối thủ), mặt hàng / menu
   money: [
     I("mo1", "Tách tiền quán khỏi tiền nhà", "Dùng một tài khoản / một ví riêng cho {n}, rút \"lương\" cố định cho mình — lẫn tiền nhà vào là không biết thật sự lời hay lỗ."),
@@ -287,6 +303,16 @@ const TIPS: Record<Exclude<BizTopic, "offer" | "post" | "holiday">, Idea[]> = {
 
 // 25/11 — SẢN PHẨM SỐ (app / web / phần mềm): mẹo riêng — mẹo của quán ("QR trước cửa", "ở quầy", "ghé chơi") không hợp.
 const DIGITAL: Record<Exclude<BizTopic, "post" | "holiday">, Idea[]> = {
+  grow: [
+    I("d-gr1", "Quy trình trước, mở rộng sau", "Viết quy trình chuẩn để người khác làm vẫn đúng chất lượng."),
+    I("d-gr2", "Giới hạn nhận việc", "Quá tải thì nhận đặt trước, giới hạn số đơn, thuê thêm người làm theo giờ."),
+    I("d-gr3", "Kênh cá nhân", "Chia sẻ đều đặn quá trình làm việc, kết quả thật của khách."),
+  ],
+  policy: [
+    I("d-po1", "Điều khoản rõ từ đầu", "Ghi rõ cọc, đổi trả, huỷ lịch, thanh toán trước khi nhận việc."),
+    I("d-po2", "Cọc cho khách mới", "Khách mới / việc lớn thì thu cọc, khách quen mới cho trả sau."),
+    I("d-po3", "Nhắc lịch trước", "Nhắn nhắc lịch, trễ quá giờ thì dời lịch."),
+  ],
   money: [
     I("d-mo1", "Tách tiền và ghi thu chi", "Ví / tài khoản riêng cho việc kinh doanh, ghi thu chi mỗi ngày — biết thật sự lời bao nhiêu."),
     I("d-mo2", "Cọc trước, không bán chịu", "Đơn lớn hay khách mới thì lấy cọc trước; hạn chế cho nợ."),
@@ -395,8 +421,10 @@ function upcomingHolidays(now = new Date()): typeof HOLIDAYS {
 
 // ── Nhận diện chủ đề trong câu gõ ──
 const TOPIC_RE: [BizTopic, RegExp][] = [
-  ["partner", VN(/\b(bắt tay|giới thiệu khách cho nhau|hợp tác|bán chéo|kol|koc|người nổi tiếng|nhà cung cấp|mối hàng|đối thủ|cạnh tranh|cộng tác viên|ctv|hoa hồng)\b/)],
-  ["money", VN(/\b(trong két|hụt tiền|ghi sổ nợ|cho nợ|ghi nợ|dòng tiền|tiền mặt|thiếu tiền|cuối tháng (vẫn )?(thiếu|hết)|chia lợi nhuận|chia lời|góp vốn|trả tiền sau|mua chịu|bán chịu|ghi nợ|công nợ|hoá đơn|hóa đơn|thuế)\b/)],
+  ["policy", VN(/\b(đổi trả|trả lại hàng|đòi trả lại|đòi đổi|hoàn tiền|tới trễ|đến trễ|đến muộn|tới muộn|trễ hẹn|huỷ lịch|hủy lịch|ký gửi|thu hộ|cod|nhận hàng rồi|thanh toán sau|công nợ \d+ ngày)\b/)],
+  ["grow", VN(/\b(mở rộng|chi nhánh|nhượng quyền|làm không xuể|quá tải|lúc ngon lúc dở|không đồng đều|kênh cá nhân|thương hiệu cá nhân)\b/)],
+  ["partner", VN(/\b(đổi ý|nói miệng|thoả thuận miệng|thỏa thuận miệng|bắt tay|giới thiệu khách cho nhau|hợp tác|bán chéo|kol|koc|người nổi tiếng|nhà cung cấp|mối hàng|đối thủ|cạnh tranh|cộng tác viên|ctv|hoa hồng)\b/)],
+  ["money", VN(/\b(hoà vốn|hòa vốn|trụ được|cầm cự|trong két|hụt tiền|ghi sổ nợ|cho nợ|ghi nợ|dòng tiền|tiền mặt|thiếu tiền|cuối tháng (vẫn )?(thiếu|hết)|chia lợi nhuận|chia lời|góp vốn|trả tiền sau|mua chịu|bán chịu|ghi nợ|công nợ|hoá đơn|hóa đơn|thuế)\b/)],
   ["post", VN(/\b(viết|caption|bài đăng|đăng bài|content|nội dung|slogan|quảng cáo cho)\b/)],
   ["review", VN(/\b(đánh giá|review|phàn nàn|chê |bị chê|feedback|góp ý)\b/)],
   ["slow", VN(/\b(vắng|ế ẩm|ít khách|không có khách|thấp điểm|mùa thấp|không ai|bán chậm|ế hàng|(buôn bán|bán hàng|quán|shop|tiệm|phòng) (bị |hơi |quá |)(ế|ẩm|chậm|vắng))\b/)],
@@ -404,7 +432,7 @@ const TOPIC_RE: [BizTopic, RegExp][] = [
   ["opening", VN(/\b(khai trương|mới mở|sắp mở|mở quán|mở tiệm|mở shop|mở cửa hàng|mới khai trương|mở (một |cái |thêm |1 )?(quán|tiệm|shop|cửa hàng|spa|salon|nhà hàng|tiệm nail|quán cà phê|quán cafe))\b/)],
   ["price", VN(/\b(định giá|tăng giá|bảng giá|đặt giá|giá bán|giá cả|combo)\b/)],
   ["product", VN(/\b(bán ế|món ế|không mua gì|xem rồi đi|menu|thực đơn|mặt hàng|sản phẩm nào|bán (mặt hàng|món|thứ) gì|ngừng (bán|kinh doanh)|đổi món|món mới|giới thiệu thêm|bán kèm|hỏi giá (xong|rồi) (đi|bỏ đi))\b/)],
-  ["staff", VN(/\b(nhân viên|người làm|tuyển người|tuyển thêm|đăng tuyển|tuyển dụng|sắp ca|xếp ca|chia ca|lịch ca|ca làm|ca tối|ca sáng|đổi ca|giữ chân (nhân viên|người làm|thợ))\b/)],
+  ["staff", VN(/\b(nghỉ ngang|toàn thời gian|bán thời gian|theo giờ|nhân viên|người làm|tuyển người|tuyển thêm|đăng tuyển|tuyển dụng|sắp ca|xếp ca|chia ca|lịch ca|ca làm|ca tối|ca sáng|đổi ca|giữ chân (nhân viên|người làm|thợ))\b/)],
   ["loyal", VN(/\b(khách quen|giữ khách|giữ chân|quay lại|trung thành|tích điểm|chăm sóc khách)\b/)],
   ["newcust", VN(/\b(khách mới|hút khách|thu hút|quảng bá|thêm khách|tăng khách|marketing|tiếp thị|nhiều khách|nổi tiếng|khách biết)\b/)],
   ["offer", VN(/\b(ưu đãi|khuyến mãi|giảm giá|voucher|sale|chương trình|ý tưởng)\b/)],
@@ -443,6 +471,8 @@ const OB_TOPIC: [BizTopic, RegExp][] = [
   ["review", /\b(che|review xau|phan hoi khach|danh gia|nhan xet|phuc vu cham|phan nan)\b/],
   ["price", /\b(dinh gia|tinh gia|bao gia|chinh gia|tang gia|gia ban|gia suat|tinh phi|phi giao|con loi|khong lo|so lo|loi it|bien loi nhuan|loi nhuan)\b/],
   ["money", /\b(trong ket|hut tien|ghi so no|cho no|dong tien|tien mat|thieu tien|chia loi nhuan|chia loi|gop von|tra tien sau|mua chiu|ban chiu|cong no|hoa don)\b/],
+  ["policy", /\b(doi tra|tra lai|hoan tien|toi tre|den tre|den muon|tre hen|huy lich|ky gui|thu ho|cod|thanh toan sau)\b/],
+  ["grow", /\b(mo rong|chi nhanh|nhuong quyen|lam khong xue|qua tai)\b/],
   ["partner", /\b(bat tay|hop tac|ban cheo|kol|nha cung cap|doi thu|canh tranh|cong tac vien|hoa hong)\b/],
   ["product", /\b(ban e|mon e|khong mua gi|menu|thuc don|mat hang|ngung ban|ngung kinh doanh|doi mon|ban kem|gioi thieu them)\b/],
   ["staff", /\b(nhan vien|nguoi lam|tuyen nguoi|tuyen them|dang tuyen|sap ca|xep ca|chia ca|lich ca|doi ca|giu chan nhan vien)\b/],
@@ -532,6 +562,8 @@ export const TOPIC_LABEL: Record<BizTopic, string> = {
   money: "Tiền bạc, dòng tiền",
   partner: "Hợp tác, đối thủ",
   product: "Mặt hàng, menu",
+  grow: "Mở rộng, chi nhánh",
+  policy: "Đổi trả, cọc, lịch hẹn",
 };
 export const TOPIC_CHIPS = (Object.keys(TOPIC_LABEL) as BizTopic[]).map((k) => TOPIC_LABEL[k]);
 /** Chip gợi ý sau mỗi câu trả lời: "Thêm ý khác" + 3 chủ đề khác. */
@@ -574,6 +606,8 @@ const INTRO: Record<BizTopic, string[]> = {
     "Chúc mừng {n} sắp khai trương nha 🎉 Vài việc nên chuẩn bị nè:",
     "Khai trương là dịp tạo ấn tượng đầu tiên. Lomi gợi ý nha:",
   ],
+  grow: ["Mở rộng {n} cho chắc thì Lomi gợi ý vầy nè:", "Muốn {n} lớn lên mà không đuối, tham khảo nha:"],
+  policy: ["Mấy quy định nhỏ giúp {n} đỡ thiệt nè:", "Nói rõ từ đầu thì {n} đỡ mất lòng khách. Tham khảo nha:"],
   money: ["Chuyện tiền bạc của {n} thì mấy cách này giúp nắm chắc hơn nè:", "Tiền vô tiền ra rõ ràng thì {n} mới yên tâm mở rộng. Tham khảo nha:"],
   partner: ["Hợp tác đúng cách thì {n} đỡ tốn tiền quảng cáo nè:", "Mấy cách làm việc với đối tác / đối thủ cho {n}:"],
   product: ["Mặt hàng, menu của {n} thì Lomi gợi ý vầy nè:", "Bán đúng thứ khách cần thì {n} đỡ tồn hàng. Tham khảo nha:"],

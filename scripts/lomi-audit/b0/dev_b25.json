@@ -1,0 +1,92 @@
+[
+{
+"id": "D25-01",
+"g": "H",
+"expect": "heart",
+"turns": [
+"hôm nay tự dưng thấy mình chẳng thuộc về đâu cả"
+],
+"form": "goc"
+},
+{
+"id": "D25-02",
+"g": "H",
+"expect": "heart",
+"turns": [
+"lớn rồi khó kết bạn thật lòng ghê"
+],
+"form": "goc"
+},
+{
+"id": "D25-03",
+"g": "H",
+"expect": "biz",
+"turns": [
+"khách đòi chuyển khoản sau khi nhận hàng có sao không"
+],
+"form": "goc"
+},
+{
+"id": "D25-04",
+"g": "H",
+"expect": "biz",
+"turns": [
+"tôi định mở dịch vụ dắt chó đi dạo, cần chuẩn bị gì"
+],
+"form": "goc"
+},
+{
+"id": "D25-05",
+"g": "H",
+"expect": "biz",
+"turns": [
+"quán mình đánh giá tốt mà khách mới vẫn ít"
+],
+"form": "goc"
+},
+{
+"id": "D25-06",
+"g": "H",
+"expect": "biz",
+"turns": [
+"đối tác đổi điều khoản liên tục, làm sao giữ quyền lợi"
+],
+"form": "goc"
+},
+{
+"id": "D25-07",
+"g": "H",
+"expect": "tarot",
+"turns": [
+"cho mình một thông điệp cho tuần mới"
+],
+"form": "goc"
+},
+{
+"id": "D25-08",
+"g": "H",
+"expect": "faq",
+"turns": [
+"muốn sửa danh mục kinh doanh trên hồ sơ cửa hàng"
+],
+"form": "goc"
+},
+{
+"id": "D25-09",
+"g": "H",
+"expect": "biz",
+"turns": [
+"bán chạy nhưng không biết mở rộng sao cho khỏi quá tải"
+],
+"form": "goc"
+},
+{
+"id": "D25-10",
+"g": "H",
+"expect": "biz",
+"turns": [
+"có nên tặng quà cho khách hàng thân thiết dịp sinh nhật"
+],
+"form": "goc"
+}
+]

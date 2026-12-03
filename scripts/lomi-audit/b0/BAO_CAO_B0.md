@@ -199,3 +199,17 @@ dev_b19–b21), nên con số "chưa thấy" thật là 58,0%.
 • Kinh doanh: 3 chủ đề mới — Tiền bạc (dòng tiền, chia lời, bán chịu, hoá đơn), Hợp tác (bán chéo, KOL, nhà cung cấp, đối thủ),
   Mặt hàng (menu, combo, ngừng món, khách xem rồi đi) (dev_b20 9/14 → 13/14)
 • Không lùi: gpt_fresh 149, gpt_clean 149, gpt_holdout 80, doclap 148; toàn bộ test 3.221 qua, 985 câu 92,9%.
+
+## 13. Bộ sạch GPT-701–900 (gpt_n900.json) + đợt 9 (03/12)
+
+Lần chạy ĐẦU, chưa sửa gì: **58,0% đúng · 12,5% sai tự tin**. Sau đợt 9: **70,0% · 7,0%** — "nửa thấy" (Claude đọc danh sách lỗi để
+chọn hướng, sửa bằng câu tự viết dev_b22–b25), con số chưa thấy thật vẫn là 58,0%.
+
+• An toàn (lomiDanger): người thân bị giữ giấy tờ / nhốt / cấm về nhà (kiểm soát), người già té không đứng dậy được, chó mèo lạ cắn cào;
+  uống nhầm thuốc xịt côn trùng → lời ngộ độc 115.
+• Mẹo bếp: thêm 18 mẹo (trứng hấp, ngô, hạt sen, bò kho không rượu, bánh bao, chè đậu xanh, chuối chín, sữa chua, bóc vỏ cà chua,
+  rim bóng, bánh không trứng, rau xào, cơm chiên, súp không kem, bánh cuốn, khoai nướng, cần tây, thịt viên) (dev_b24 17/18).
+• Kinh doanh: 2 chủ đề mới — Mở rộng (chi nhánh, quá tải, nhượng quyền) và Chính sách (đổi trả, cọc, nhận hàng rồi trả tiền);
+  câu chủ quán không còn bị hiểu thành than thở ("bán chạy mà quá tải") hay gợi ý quà cá nhân ("tặng quà khách thân thiết");
+  "định mở dịch vụ…" lõi chắc là kinh doanh thì không còn rơi xuống "chưa có kiến thức" (dev_b23 20/20, dev_b25 9/10).
+• Không lùi: gpt_n700 151, gpt_fresh 149, gpt_clean 149, gpt_holdout 80, doclap 148.
