@@ -510,7 +510,7 @@ function near(a: string, b: string): boolean {
 }
 
 // Chỉ mục từ cho từng câu hỏi (tính 1 lần).
-type Indexed = { f: Faq; text: string; toks: Set<string>; kws: string[]; qv: string };
+type Indexed = { f: Faq; text: string; toks: Set<string>; kws: string[]; qv: string; acc: Map<string, Set<string>> };
 let INDEX: Indexed[] | null = null;
 function index(): Indexed[] {
   if (INDEX) return INDEX;
@@ -519,12 +519,36 @@ function index(): Indexed[] {
     // (20/10 audit: câu mẫu tiếng Việt cũng đi qua cùng bảng che chữ khác nghĩa như câu người dùng — "tài xế ĐANG tới" hai bên cùng là "dangx")
     const qv = canon(maskStrict(f.q.vi, APP));
     const text = ` ${[qv, canon(f.q.en), ...kws].join(" | ")} `;
-    return { f, text, toks: new Set(tokens(text.replace(/\|/g, " "))), kws, qv };
+    return { f, text, toks: new Set(tokens(text.replace(/\|/g, " "))), kws, qv, acc: accVocab(f.q.vi) };
   });
   return INDEX;
 }
 
+// 04/12 tối (BAO_CAO §24): chữ CÓ DẤU người dùng gõ phải đúng là chữ của câu mẫu / câu trả lời — trước đây so bỏ dấu nên
+//   "bánh không bị BỞ" khớp "yêu cầu BỔ sung", "móng chân" ≈ "mông"… Mỗi mục FAQ giữ các dạng có dấu của từng chữ (bỏ dấu → các dạng có dấu);
+//   chữ người dùng gõ có dấu mà mục có chữ đó ở dạng KHÁC dấu (và không có đúng dạng này) thì không tính là trùng.
+// (dạng so: chữ bỏ dấu + các dấu sắp xếp — "hoà" = "hòa", chỗ đặt dấu thanh không tính)
+//   Chỉ so dấu MŨ / MÓC / TRĂNG và "đ" (ô ≠ ơ ≠ o, ư ≠ u, ă ≠ â ≠ a): khác dấu THANH thì bỏ qua — "sử dụng" vs "dùng" vẫn là một ý.
+const accKey = (w: string) => `${normalizeVi(w)}|${[...w.normalize("NFD")].filter((c) => /[\u0302\u0306\u031b]/.test(c)).sort().join("")}${w.includes("đ") ? "đ" : ""}`;
+function accVocab(t: string): Map<string, Set<string>> {
+  const m = new Map<string, Set<string>>();
+  for (const w of t.normalize("NFC").toLowerCase().match(/\p{L}+/gu) ?? []) {
+    if (!/[^\x00-\x7F]/.test(w)) continue;
+    const b = normalizeVi(w);
+    if (!m.has(b)) m.set(b, new Set());
+    m.get(b)!.add(accKey(w));
+  }
+  return m;
+}
+function accClash(qAcc: Map<string, string>, acc: Map<string, Set<string>>, w: string): boolean {
+  const a = qAcc.get(w);
+  if (!a) return false;
+  const forms = acc.get(w);
+  return !!forms && !forms.has(a);
+}
 function scoreAll(text0: string): { f: Faq; score: number; cover: number }[] {
+  const qAcc = new Map<string, string>();
+  for (const w of text0.normalize("NFC").toLowerCase().match(/\p{L}+/gu) ?? []) if (/[^\x00-\x7F]/.test(w)) qAcc.set(normalizeVi(w), accKey(w));
   // 11/10: "đau chân lắm" gõ có dấu không phải hỏi cách "chặn" người dùng (bỏ dấu thì trùng) — lib/lomiAccent.
   const text = maskStrict(text0, APP);
   const n = ` ${canon(text)} `;
@@ -533,17 +557,18 @@ function scoreAll(text0: string): { f: Faq; score: number; cover: number }[] {
   const qt = qt0.length ? qt0 : n.trim().split(" ").filter(Boolean);
   if (!qt.length) return [];
   return index()
-    .map(({ f, text: ft, toks, kws, qv }) => {
+    .map(({ f, text: ft, toks, kws, qv, acc }) => {
       let score = 0;
       // 1) Trùng cụm từ khoá: cụm càng dài càng chắc.
       for (const k of kws) {
-        if (k && n.includes(` ${k} `)) score += k.split(" ").length >= 2 ? 3 + k.split(" ").length : qt.length <= 3 ? 3 : 1.5;
+        if (k && n.includes(` ${k} `) && !k.split(" ").some((w) => accClash(qAcc, acc, w))) score += k.split(" ").length >= 2 ? 3 + k.split(" ").length : qt.length <= 3 ? 3 : 1.5;
       }
       // 2) Trùng nguyên câu hỏi mẫu.
       if (n.includes(` ${qv} `) || n.includes(` ${canon(f.q.en)} `)) score += 12;
       // 3) So từng từ (có chịu gõ sai 1 ký tự) + thưởng cặp từ liền nhau.
       let hit = 0;
       for (const w of qt) {
+        if (accClash(qAcc, acc, w)) continue;
         if (toks.has(w)) hit++;
         else if (w.length >= 4) for (const t of toks) if (near(w, t)) { hit += 0.8; break; }
       }
@@ -557,7 +582,7 @@ function scoreAll(text0: string): { f: Faq; score: number; cover: number }[] {
 }
 
 const DECIDE = VN(/\b(có nên|nên hay không|có cần phải|có nên hay không)\b/);
-const HEALTH_TALK = /(?<![\p{L}])(ngủ|giấc|đau|sốt|ho|bệnh|thuốc|chóng mặt|buồn nôn|tiêu chảy|táo bón|khó thở)(?![\p{L}])/u;
+const HEALTH_TALK = /(?<![\p{L}])(ngủ|giấc|đau|sốt|ho|bệnh|thuốc|chóng mặt|buồn nôn|tiêu chảy|táo bón|khó thở|nấm|móng chân|móng tay|ngứa|mẩn|sưng|viêm|dị ứng|lưỡi|nổi mề đay|tê|nhức)(?![\p{L}])/u;
 const APP_NOUN = VN(/\b(app|ứng dụng|membership|hội viên|thành viên|ưu đãi|mã ưu đãi|doanh nghiệp|quẹt|tài khoản|mật khẩu|lomi|liên minh|hồ sơ|bài đăng|nhóm chat|thông báo|đưa đón|tài xế|cộng đồng|xác minh|đăng ký|đăng nhập)\b/);
 // Câu nhờ VIẾT / SÁNG TẠO → không trả lời bằng FAQ.
 const CREATIVE =

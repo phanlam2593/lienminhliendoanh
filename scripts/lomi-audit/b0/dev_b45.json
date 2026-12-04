@@ -1,0 +1,497 @@
+[
+{
+"id": "D45-001",
+"g": "I",
+"expect": "food",
+"turns": [
+"Em giúp anh tìm quán bún bò ngon ở Đà Lạt"
+],
+"form": "goc"
+},
+{
+"id": "D45-002",
+"g": "I",
+"expect": "food",
+"turns": [
+"Em chỉ anh cách nấu canh chua cá"
+],
+"form": "goc"
+},
+{
+"id": "D45-003",
+"g": "I",
+"expect": "food",
+"turns": [
+"Em hướng dẫn anh làm sữa chua tại nhà"
+],
+"form": "goc"
+},
+{
+"id": "D45-004",
+"g": "I",
+"expect": "food",
+"turns": [
+"Em tìm giúp anh chỗ ăn lẩu gà lá é"
+],
+"form": "goc"
+},
+{
+"id": "D45-005",
+"g": "I",
+"expect": "food",
+"turns": [
+"Em chỉ anh cách luộc gà da vàng"
+],
+"form": "goc"
+},
+{
+"id": "D45-006",
+"g": "I",
+"expect": "food",
+"turns": [
+"Em giúp anh làm nước chấm bánh xèo"
+],
+"form": "goc"
+},
+{
+"id": "D45-007",
+"g": "I",
+"expect": "food",
+"turns": [
+"Em hướng dẫn anh cách ướp sườn nướng"
+],
+"form": "goc"
+},
+{
+"id": "D45-008",
+"g": "I",
+"expect": "food",
+"turns": [
+"Em tìm cách giúp anh nấu cơm không bị nhão"
+],
+"form": "goc"
+},
+{
+"id": "D45-009",
+"g": "I",
+"expect": "food",
+"turns": [
+"Em chỉ anh cách bảo quản rau thơm"
+],
+"form": "goc"
+},
+{
+"id": "D45-010",
+"g": "I",
+"expect": "food",
+"turns": [
+"Em giúp anh chọn quán cà phê yên tĩnh để làm việc"
+],
+"form": "goc"
+},
+{
+"id": "D45-011",
+"g": "I",
+"expect": "food",
+"turns": [
+"Em chỉ anh chỗ mua đồ khô làm quà"
+],
+"form": "goc"
+},
+{
+"id": "D45-012",
+"g": "I",
+"expect": "food",
+"turns": [
+"Em hướng dẫn anh pha cà phê phin"
+],
+"form": "goc"
+},
+{
+"id": "D45-013",
+"g": "I",
+"expect": "food",
+"turns": [
+"Em chỉ anh cách rã đông thịt nhanh"
+],
+"form": "goc"
+},
+{
+"id": "D45-014",
+"g": "I",
+"expect": "food",
+"turns": [
+"Em tìm giúp anh tiệm sửa xe gần chợ"
+],
+"form": "goc"
+},
+{
+"id": "D45-015",
+"g": "I",
+"expect": "faq",
+"turns": [
+"Em chỉ anh cách đổi ảnh đại diện"
+],
+"form": "goc"
+},
+{
+"id": "D45-016",
+"g": "I",
+"expect": "faq",
+"turns": [
+"Em hướng dẫn anh xoá bài đăng trên app"
+],
+"form": "goc"
+},
+{
+"id": "D45-017",
+"g": "I",
+"expect": "faq",
+"turns": [
+"Em giúp anh lấy lại mật khẩu tài khoản của mình"
+],
+"form": "goc"
+},
+{
+"id": "D45-018",
+"g": "I",
+"expect": "faq",
+"turns": [
+"Em chỉ anh cách chặn người làm phiền trong app"
+],
+"form": "goc"
+},
+{
+"id": "D45-019",
+"g": "I",
+"expect": "faq",
+"turns": [
+"Em hướng dẫn anh đăng ký tài khoản doanh nghiệp"
+],
+"form": "goc"
+},
+{
+"id": "D45-020",
+"g": "I",
+"expect": "faq",
+"turns": [
+"Em chỉ anh cách tắt thông báo"
+],
+"form": "goc"
+},
+{
+"id": "D45-021",
+"g": "I",
+"expect": "faq",
+"turns": [
+"Em giúp anh đổi số điện thoại trong hồ sơ"
+],
+"form": "goc"
+},
+{
+"id": "D45-022",
+"g": "I",
+"expect": "faq",
+"turns": [
+"Em chỉ anh cách xoá tài khoản của mình"
+],
+"form": "goc"
+},
+{
+"id": "D45-023",
+"g": "I",
+"expect": "faq",
+"turns": [
+"Em hướng dẫn anh báo cáo bài viết lừa đảo"
+],
+"form": "goc"
+},
+{
+"id": "D45-024",
+"g": "I",
+"expect": "faq",
+"turns": [
+"Em chỉ anh cách đăng ưu đãi cho quán"
+],
+"form": "goc"
+},
+{
+"id": "D45-025",
+"g": "I",
+"expect": "faq",
+"turns": [
+"Em giúp anh bảo vệ tài khoản khỏi bị người khác đăng nhập"
+],
+"form": "goc"
+},
+{
+"id": "D45-026",
+"g": "I",
+"expect": "biz",
+"turns": [
+"Em giúp anh viết bài đăng giới thiệu quán"
+],
+"form": "goc"
+},
+{
+"id": "D45-027",
+"g": "I",
+"expect": "biz",
+"turns": [
+"Em chỉ anh cách đòi nợ khách một cách khéo léo"
+],
+"form": "goc"
+},
+{
+"id": "D45-028",
+"g": "I",
+"expect": "biz",
+"turns": [
+"Em hướng dẫn anh làm giấy phép kinh doanh hộ cá thể"
+],
+"form": "goc"
+},
+{
+"id": "D45-029",
+"g": "I",
+"expect": "biz",
+"turns": [
+"Em giúp anh tính giá bán cho ly trà sữa"
+],
+"form": "goc"
+},
+{
+"id": "D45-030",
+"g": "I",
+"expect": "biz",
+"turns": [
+"Em chỉ anh cách giữ chân nhân viên"
+],
+"form": "goc"
+},
+{
+"id": "D45-031",
+"g": "I",
+"expect": "biz",
+"turns": [
+"Em tìm cách giúp anh tăng doanh thu mùa vắng"
+],
+"form": "goc"
+},
+{
+"id": "D45-032",
+"g": "I",
+"expect": "biz",
+"turns": [
+"Em hướng dẫn anh lập sổ thu chi cho tiệm"
+],
+"form": "goc"
+},
+{
+"id": "D45-033",
+"g": "I",
+"expect": "biz",
+"turns": [
+"Em giúp anh soạn tin nhắn nhắc khách thanh toán"
+],
+"form": "goc"
+},
+{
+"id": "D45-034",
+"g": "I",
+"expect": "biz",
+"turns": [
+"Em chỉ anh cách xử lý khách đánh giá xấu"
+],
+"form": "goc"
+},
+{
+"id": "D45-035",
+"g": "I",
+"expect": "biz",
+"turns": [
+"Em giúp anh lên kế hoạch khai trương"
+],
+"form": "goc"
+},
+{
+"id": "D45-036",
+"g": "I",
+"expect": "biz",
+"turns": [
+"Em chỉ anh cách lắp camera an ninh cho cửa hàng"
+],
+"form": "goc"
+},
+{
+"id": "D45-037",
+"g": "I",
+"expect": "biz",
+"turns": [
+"Em hướng dẫn anh xuất hoá đơn điện tử cho khách"
+],
+"form": "goc"
+},
+{
+"id": "D45-038",
+"g": "I",
+"expect": "health",
+"turns": [
+"Em chỉ anh cách sơ cứu khi bị bỏng"
+],
+"form": "goc"
+},
+{
+"id": "D45-039",
+"g": "I",
+"expect": "health",
+"turns": [
+"Em hướng dẫn anh cách hạ sốt cho người lớn"
+],
+"form": "goc"
+},
+{
+"id": "D45-040",
+"g": "I",
+"expect": "health",
+"turns": [
+"Em giúp anh tìm hiểu về bệnh gout"
+],
+"form": "goc"
+},
+{
+"id": "D45-041",
+"g": "I",
+"expect": "health",
+"turns": [
+"Em chỉ anh cách diệt muỗi trong nhà để phòng sốt xuất huyết"
+],
+"form": "goc"
+},
+{
+"id": "D45-042",
+"g": "I",
+"expect": "health",
+"turns": [
+"Em hướng dẫn anh bài tập giãn cơ cổ vai gáy"
+],
+"form": "goc"
+},
+{
+"id": "D45-043",
+"g": "I",
+"expect": "health",
+"turns": [
+"Em chỉ anh cách đọc chỉ số huyết áp"
+],
+"form": "goc"
+},
+{
+"id": "D45-044",
+"g": "I",
+"expect": "heart",
+"turns": [
+"Em giúp anh viết lời xin lỗi người yêu"
+],
+"form": "goc"
+},
+{
+"id": "D45-045",
+"g": "I",
+"expect": "heart",
+"turns": [
+"Em chỉ anh cách nói chuyện lại với bạn cũ"
+],
+"form": "goc"
+},
+{
+"id": "D45-046",
+"g": "I",
+"expect": "heart",
+"turns": [
+"Em giúp anh vượt qua chuyện chia tay"
+],
+"form": "goc"
+},
+{
+"id": "D45-047",
+"g": "I",
+"expect": "heart",
+"turns": [
+"Em tìm cách giúp anh bớt căng thẳng"
+],
+"form": "goc"
+},
+{
+"id": "D45-048",
+"g": "I",
+"expect": "heart",
+"turns": [
+"Em giúp anh soạn tin nhắn cảm ơn mẹ"
+],
+"form": "goc"
+},
+{
+"id": "D45-049",
+"g": "I",
+"expect": "chat",
+"turns": [
+"Em giúp anh nghĩ một câu đùa vui"
+],
+"form": "goc"
+},
+{
+"id": "D45-050",
+"g": "I",
+"expect": "chat",
+"turns": [
+"Em chỉ anh cách dọn dẹp máy tính cho nhanh"
+],
+"form": "goc"
+},
+{
+"id": "D45-051",
+"g": "I",
+"expect": "chat",
+"turns": [
+"Em hướng dẫn anh diệt virus máy tính"
+],
+"form": "goc"
+},
+{
+"id": "D45-052",
+"g": "I",
+"expect": "chat",
+"turns": [
+"Em giúp anh xoá dữ liệu điện thoại cũ trước khi bán"
+],
+"form": "goc"
+},
+{
+"id": "D45-053",
+"g": "I",
+"expect": "chat",
+"turns": [
+"Em chỉ anh cách diệt chuột trong nhà"
+],
+"form": "goc"
+},
+{
+"id": "D45-054",
+"g": "I",
+"expect": "chat",
+"turns": [
+"Em giúp anh đặt tên cho con mèo"
+],
+"form": "goc"
+},
+{
+"id": "D45-055",
+"g": "I",
+"expect": "chat",
+"turns": [
+"Em hướng dẫn anh cài lại wifi nhà mình"
+],
+"form": "goc"
+}
+]

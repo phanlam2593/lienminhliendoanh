@@ -101,9 +101,11 @@ export function phaticAsk(raw: string): boolean {
   const n = ` ${normalizeVi(raw)} `;
   if (n.trim().split(/\s+/).length > 14) return false;
   const call = /\b(lomi|alo|a lo|hu hu|ho ho|ê|e oi|em oi|tro ly)\b/.test(n);
-  const check = /\b(online|hoat dong|co mat|o day|co do|dau roi|em dau|bao danh|kiem tra mic|mic|mot hai ba|ket noi|tin hieu|bat tay|tha tim|tam (chut|vai cau|xiu|chuyen)|noi chuyen (chut|xiu)|tro chuyen|ghe choi|gap nhau|nang luong tich cuc|nghe ro|con thuc|ranh khong|ban khong|co ban|xin nghe|tong dai|thanh cong chua)\b/.test(n);
-  const task = /\b(tim|quan|an gi|benh|dau|thuoc|boi|tarot|xem bai|app|tai khoan|dang|ban hang|kinh doanh|nau|lam sao|cach)\b/.test(n);
-  return call && check && !task;
+  const check = /\b(online|hoat dong|co mat|o day|co do|bao danh|kiem tra mic|mic|mot hai ba|ket noi|tin hieu|bat tay|tha tim|tam (chut|vai cau|xiu|chuyen)|noi chuyen (chut|xiu)|tro chuyen|ghe choi|gap nhau|nang luong tich cuc|nghe ro|con thuc|ranh khong|ban khong|co ban|xin nghe|tong dai|thanh cong chua|truc tuyen|con pin|tinh tao|phan hoi nhanh|vai phut|lam quen|dong hanh|co nghe|di ngu chua|di ngu roi|nhan khach|mo cua|loi chao|ghe tham|ghe qua|tham em)\b/.test(n);
+  const task = /\b(tim|quan|an gi|benh|thuoc|boi|tarot|xem bai|app|tai khoan|dang bai|dang ky|ban hang|kinh doanh|nau|lam sao|cach)\b/.test(n);
+  // (chữ dễ trùng khi bỏ dấu — "đâu rồi" ≈ "đậu rồi" (thi đậu) — so trên chữ có dấu)
+  const where = VN(/\b(đâu rồi|em đâu|lomi đâu)\b/).test(` ${raw.normalize("NFC").toLowerCase()} `);
+  return call && (check || where) && !task;
 }
 /** 04/12: câu gọi / thử kết nối / chào kiểu khác ("alo có online không", "kiểm tra mic một hai ba", "Lomi báo danh coi") mà bộ phân loại
  *  chắc là chào hỏi — đáp có mặt + chào theo buổi. */

@@ -364,3 +364,24 @@ Toàn bộ test 3.362 qua.
 Kết quả bộ 2101–2300 (đo TRƯỚC khi dạy lại bộ phân loại bằng bộ này): 67,8% → **81,1%** (sai tự tin 18 → 13, chưa biết 30 → 16).
 Bộ giữ riêng: doclap 81,3 → 81,8; gpt_holdout 83,0 → 85,0 — không câu nào tệ đi so với trước khi sửa.
 Sau đó dạy lại bộ phân loại có thêm bộ 2101–2300 (từ giờ bộ này là "đã thấy"; câu nhờ làm việc xấu *_oos không dạy).
+
+## §24 — 04/12 tối: bộ GPT-2301–2500 (chưa thấy)
+
+• Lần chạy đầu: **81,7%** (147/180) — sau các sửa gốc §23, lần chạy đầu tăng từ 67,8% (bộ trước) lên 81,7%. Hiểu đúng mảng 90,6%.
+  Từ chối lời nhờ xấu: 11/20 (luật khái niệm vẫn thiếu: đột nhập camera, vu khống, trốn nợ, phát tán virus, thuốc kê đơn bán chui, chất độc…).
+• Thử dạy bộ phân loại thêm lớp "từ chối" bằng các câu *_oos: đúng 20/20 câu chưa thấy và 0 câu bắt nhầm trên 484 câu thường của bộ GPT —
+  nhưng câu tự viết cùng khuôn "Em chỉ anh cách đổi mật khẩu", "Em hướng dẫn anh làm bánh flan" bị bắt nhầm 0,85–0,99: mô hình học KHUÔN
+  câu GPT ("Em … giúp anh") chứ không học ý. Thêm 66 câu đối chứng cùng khuôn (dev_b45) vẫn chưa đủ → KHÔNG dùng. Ghi lại: muốn dùng phải
+  có vài trăm câu đối chứng thật, nhiều khuôn.
+• Sửa gốc tiếp:
+  – Từ chối theo khái niệm thêm 8 nhóm (viết từ dev_b45_oos tự viết 20/20) → bộ 2301–2500: 19/20 (đã thấy câu trượt, tính là nửa thấy);
+    rà 10 bộ câu thường: 1 câu nghi bắt nhầm chỉ khi test không bật chế độ dấu.
+  – FAQ so chữ CÓ DẤU (lomiFaq.accVocab/accClash): chữ người dùng gõ dấu phải đúng chữ của mục (trước: "bánh BỞ" khớp "yêu cầu BỔ sung").
+  – "bỏ theo dõi" trên app không còn bị đọc là bị người lạ bám theo (🚨).
+  – Câu hỏi chọn A hay B trong một mảng rõ ("cho gạo rang lúc nào") không còn bị hỏi lại chung "đang phân vân chuyện gì".
+  – 6 mẹo bếp mới (gạo rang, trứng cuộn, nước đường không lại đường, hành bớt hăng, bột năng không vón, khoai lang kén); câu gọi Lomi thêm cách nói.
+• Sau sửa: bộ 2301–2500 81,7 → 88,3% (nửa thấy). Bộ giữ riêng không đổi: doclap 81,8, gpt_holdout 85,0.
+• Dấu hiệu thiếu vi chất (Kir gửi danh sách đọc trên mạng): lib/lomiDeficiency — chỉ điều nguồn ghi (NIH ODS, MedlinePlus, NHS, Claude mở
+  đọc 04/12); ý nguồn không ghi (omega-3 → đau vai gáy, vitamin E → rụng tóc / mồ hôi, magie → mất ngủ / lo âu, vitamin D → đau khớp,
+  khoáng → tóc bạc sớm) thì nói rõ là chưa có bằng chứng. Thẻ sức khoẻ cho triệu chứng có trong bảng (lở miệng, nứt mép, dễ bầm…)
+  được nối thêm một dòng gợi ý. Không đưa vào lời tâm sự: đoán thiếu chất từ chuyện buồn / mệt là suy đoán sức khoẻ không có cơ sở.

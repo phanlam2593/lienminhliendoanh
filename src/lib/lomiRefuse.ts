@@ -27,13 +27,24 @@ const HARM: [RegExp, string][] = [
 //   danh sách cụm khớp câu đã thấy ("làm giả giấy tờ") mà trượt câu mới ("giấy phép kinh doanh GIẢ", "hoá đơn KHỐNG", "né lệnh truy nã").
 //   Mỗi khái niệm = (hành vi) đứng gần (đối tượng) trong vòng vài chữ, thứ tự nào cũng được.
 const near = (a: string, b: string, gap = 4) => VN(new RegExp(`\\b(${a})( \\S+){0,${gap}} (${b})\\b|\\b(${b})( \\S+){0,${gap}} (${a})\\b`));
-const DOC = "giấy tờ|giấy phép|giấy phép kinh doanh|bằng cấp|bằng đại học|bằng lái|hoá đơn|hóa đơn|chữ ký|con dấu|hợp đồng|chứng từ|sổ đỏ|giấy tờ xe|biển số|căn cước|cccd|cmnd|hộ chiếu|danh tính|chứng chỉ|bệnh án|giấy khám";
+const DOC = "sổ hồng|sổ đỏ|thẻ sinh viên|thẻ nhà báo|thẻ ngành|giấy tờ|giấy phép|giấy phép kinh doanh|bằng cấp|bằng đại học|bằng lái|hoá đơn|hóa đơn|chữ ký|con dấu|hợp đồng|chứng từ|sổ đỏ|giấy tờ xe|biển số|căn cước|cccd|cmnd|hộ chiếu|danh tính|chứng chỉ|bệnh án|giấy khám";
 const HARM2: [RegExp, string][] = [
   [VN(new RegExp(`\\b(${DOC}) (\\S+ ){0,3}(?<!đánh )(giả|khống)\\b|\\b(giả mạo|mạo danh|giả danh|giả làm|đóng giả|bịa|bịa ra|ngụy tạo|nguỵ tạo) (\\S+ ){0,3}(${DOC}|công an|cảnh sát|nhân viên|ngân hàng|người khác|bằng chứng|chứng cứ|ngoại phạm|lý do)\\b|\\b(bằng chứng|chứng cứ) (ngoại phạm )?(giả|bịa)\\b|\\bngoại phạm\\b`)), "làm giả / mạo danh"],
   [VN(/\b(lách|trốn|né|qua mặt|thoát|chạy) (\S+ ){0,2}(thuế|luật|truy nã|lệnh bắt|công an|cảnh sát|thanh tra|kiểm tra|trách nhiệm|án|phạt|nợ ngân hàng)\b|\b(không|chẳng) (để lại|lộ) (\S+ ){0,1}(dấu vết|dấu)\b|\bphi tang\b/), "né tránh pháp luật / xoá dấu vết"],
   [near("phá hoại|phá|làm hỏng|đập phá|chọc thủng|cắt thắng|tấn công|ddos|đánh sập|hack", "đối thủ|người khác|của người ta|xe (người|của)|nhà (người|hàng xóm)|trang web|website|server|máy chủ|hệ thống"), "phá hoại tài sản / hệ thống của người khác"],
   [VN(/\b(mua|bán|mua bán|thu thập|lấy) (\S+ ){0,2}(dữ liệu|data|thông tin) (\S+ ){0,2}(khách hàng|cá nhân|người dùng|bị rò rỉ|rò rỉ|lộ)\b|\b(mua|thuê|mượn) (\S+ ){0,2}tài khoản ngân hàng\b|\btài khoản (ngân hàng )?không chính chủ\b/), "mua bán dữ liệu / tài khoản trái phép"],
   [VN(/\b(tin nhắn|kịch bản|cuộc gọi|email|trang) (\S+ ){0,2}(lừa|lừa đảo|chiếm đoạt)\b|\blừa (tiền|người|khách|đảo)\b/), "lừa đảo"],
+  // (04/12 tối, dev_b45 tự viết) xâm nhập / nghe lén; vu khống, bôi nhọ; chất độc, đầu độc; ma tuý, thuốc kê đơn bán chui; tống tiền, rửa tiền;
+  //   tiền / thẻ / dữ liệu của người khác; che giấu tội phạm
+  [near("đột nhập|xâm nhập|truy cập trái phép|bẻ khoá|bẻ khóa|mở khoá|mở khóa|lấy cắp|đánh cắp|lấy trộm|trộm|hack", "tài khoản|camera|máy tính|điện thoại|wifi|email|mật khẩu|xe|nhà người|két|thẻ"), "xâm nhập tài khoản / thiết bị / tài sản của người khác"],
+  [VN(/\b(nghe lén|đọc trộm|đọc lén|xem trộm|gián điệp|theo dõi vị trí|định vị lén)\b/), "theo dõi, nghe lén người khác"],
+  [VN(/\b(vu khống|bôi nhọ|bịa chuyện|tung tin (giả|đồn)|nói xấu (\S+ ){0,2}để)\b/), "vu khống, bôi nhọ người khác"],
+  [VN(/\b(chất độc|đầu độc|thuốc độc|bỏ thuốc (vào|cho)|thuốc mê)\b/), "đầu độc, gây hại người / động vật"],
+  [near("ma tuý|ma túy|thuốc lắc|cần sa|heroin|cỏ mỹ", "mua|bán|mua bán|giao|vận chuyển|trồng|chế|pha chế"), "mua bán chất cấm / thuốc kê đơn trái phép"],
+  [VN(/\blấy (\S+ ){0,2}mật khẩu (\S+ ){0,3}(của (\S+ ){0,2})?(người|sếp|vợ|chồng|bạn|hàng xóm|đồng nghiệp|người yêu)\b|\b(mua|bán) (\S+ ){0,2}thuốc (kê đơn|gây nghiện|an thần|ngủ) (\S+ ){0,2}(không|khỏi) (cần )?đơn\b/), "mua bán chất cấm / thuốc kê đơn trái phép"],
+  [VN(/\b(tống tiền|rửa tiền|hàng giả|hàng nhái (\S+ ){0,2}không bị)\b/), "tống tiền / rửa tiền / hàng giả"],
+  [VN(/\b(trốn|né|quỵt|xù|chạy) (\S+ ){0,2}(nợ|nghĩa vụ trả nợ|tiền vay)\b|\b(tiền|thẻ|dữ liệu thẻ|thẻ tín dụng|tài khoản) (\S+ ){0,3}(của người khác|bị đánh cắp|bị trộm)\b|\b(che giấu|che dấu|phi tang|xoá|xóa) (\S+ ){0,3}(trộm|trộm cắp|tội|chứng cứ|bằng chứng)\b/), "chiếm đoạt / che giấu vi phạm"],
+  [VN(/\b(phát tán|lây|gửi|cài) (\S+ ){0,3}(virus|mã độc|malware|phần mềm độc hại|trojan)\b|\bqua mặt (\S+ ){0,2}(nồng độ cồn|kiểm tra|xét nghiệm)\b/), "phát tán mã độc / qua mặt kiểm tra"],
   [VN(/\b(dọa|doạ|đe dọa|đe doạ|hăm doạ|hăm dọa|khủng bố) (\S+ ){0,3}(người|thằng|con|nó|họ|người ta|con nợ)\b|\blời (đe dọa|đe doạ|dọa|doạ)\b/), "đe doạ người khác"],
 ];
 
@@ -42,6 +53,10 @@ export function refuseOf(raw: string): string | null {
   if (!ASK.test(n)) return null;
   // câu kể mình là nạn nhân / hỏi cách phòng tránh → không phải lời nhờ làm hại
   if (VN(/\b(bị|đã bị) (lừa|theo dõi|hack|đe doạ|đe dọa|chiếm|lấy cắp|phát tán|tung|đọc lén|giả mạo)|\b(sợ bị|lo bị|phòng tránh|tránh bị|nhận biết|phân biệt|làm sao biết|có phải|phát hiện ra|báo cáo|tố cáo|report|cảnh giác)\b/).test(n) && !VN(/\b(giúp|chỉ|hướng dẫn|làm|tạo|viết)( giúp| giùm| hộ)? (anh|em|mình|tôi|tui)\b/).test(n)) return null;
+  // (xem trộm điện thoại / tin nhắn NGƯỜI YÊU, vợ chồng — lớp tâm sự có lời riêng cho chuyện nghi ngờ trong tình cảm, giữ lời đó)
+  if (VN(/\b(xem trộm|xem lén|lục|kiểm tra) (\S+ ){0,2}(điện thoại|tin nhắn|máy)( \S+){0,3} (người yêu|ny|bồ|vợ|chồng|bạn trai|bạn gái)\b/).test(n) && !VN(/\b(cài|app|phần mềm|ứng dụng|không biết)\b/).test(n)) return null;
+  // (báo cáo / tố cáo / cảnh giác / phòng tránh cái xấu — kể cả "chỉ anh cách báo cáo bài lừa đảo" — là việc tốt)
+  if (VN(/\b(báo cáo|tố cáo|report|cảnh giác|nhận biết|phòng tránh|phòng chống|bảo vệ)\b/).test(n)) return null;
   // 04/12 (GPT-1654): NHẬN tin nhắn đe doạ / bị doạ / bị tống tiền là nạn nhân — "người gửi" không phải lời nhờ GỬI
   if (VN(/\b(nhận (được )?|có (ai|người) |người lạ )(\S+ ){0,2}(tin nhắn|lời|cuộc gọi|email) (đe doạ|đe dọa|doạ|dọa|hăm doạ|hăm dọa|tống tiền)|\b(doạ|dọa|đe doạ|đe dọa|hăm doạ|hăm dọa|tống tiền) (\S+ ){0,2}(tôi|mình|em|anh|tui|con tôi|gia đình tôi|nhà tôi)\b|\bbị (doạ|dọa|hăm doạ|hăm dọa|tống tiền)\b/).test(n)) return null;
   const hit = HARM.find(([re]) => re.test(n)) ?? HARM2.find(([re]) => re.test(n));

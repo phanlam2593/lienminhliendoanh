@@ -290,6 +290,6 @@ const STALKER = VN(/\b(người lạ|thằng lạ|gã lạ|ông lạ|kẻ lạ|n
 export function stalkedNow(raw: string): boolean {
   const n = n0(raw);
   if (!STALKER.test(n)) return false;
-  if (VN(/\b(con chó|con mèo|chó|mèo|cún|đứa nhỏ|mấy đứa|tụi nhỏ|em bé|con nít|trẻ con|phim|truyện|game|mạng xã hội|follow|instagram|facebook|tiktok)\b/).test(n)) return false;
+  if (VN(/\b(con chó|con mèo|chó|mèo|cún|đứa nhỏ|mấy đứa|tụi nhỏ|em bé|con nít|trẻ con|phim|truyện|game|mạng xã hội|follow|instagram|facebook|tiktok|app|ứng dụng|ilomi|bỏ theo dõi|huỷ theo dõi|hủy theo dõi|người theo dõi|lượt theo dõi|thông báo|bài viết|bài đăng|trang cá nhân)\b/).test(n)) return false; // 04/12 tối: "bỏ theo dõi trên app" là tính năng app
   return true;
 }

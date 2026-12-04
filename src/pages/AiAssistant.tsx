@@ -16,6 +16,7 @@ import { recipeFollow } from "@/lib/lomiCookFollow";
 import { preFixVi, readVi, resetViDocs, routeVi } from "@/lib/viCore";
 import { dangerOf, dangerText } from "@/lib/lomiDanger";
 import { cookTip, rawFoodTip } from "@/lib/lomiCookTips";
+import { nutrientReply as deficiencyReply, deficiencyHint } from "@/lib/lomiDeficiency";
 import { violenceNow, stalkedNow, escapeWish, bodyComplaint, appIntent, bizAct, feelingStory, focusOf, ironic, otherGoodNews, otherOwnerText, workerAt } from "@/lib/viAnalyze";
 import { useLanguage } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
@@ -741,14 +742,17 @@ export function AiChat({
     if (!ctV || ctV.p < 0.8 || ctV.p - ctV.second < 0.5 || ctV.label === curV || ctV.label === "safety" || curV === "safety") return null;
     // (chỉ phủ quyết câu đáp NỘI DUNG của mảng khác — thẻ app, tư vấn kinh doanh, món / quán, thẻ sức khoẻ, lá bài — hoặc câu Lomi bí.
     //   Câu trò chuyện / tâm sự / hỏi lại riêng của các lớp trước là lời có chủ đích (từ chối rút bài vì tiền bạc lớn, hỏi lại "mua cái nào"…) — giữ.)
-    const weakV = curV === "unknown" || !!reply.stuck;
+    const genAsk = /đang (phân vân|cân nhắc) (chuyện gì|giữa)/u.test(reply.content) && ctV.p >= 0.85 && ["food", "health", "biz", "faq"].includes(ctV.label);
+    const weakV = curV === "unknown" || !!reply.stuck || genAsk;
     if (!weakV && !["faq", "biz", "food", "health", "tarot"].includes(curV)) return null;
     if ((ctV.label === "tarot" || ctV.label === "heart") && !weakV) return null;
     if (ctV.label === "askback" && !weakV && !["faq", "biz", "food", "health"].includes(curV)) return null;
     if (ctV.label === "chat" && !weakV && !phaticAsk(rawNow)) return null;
     if (reply.tarotGate || (reply.quick?.length && weakV && ctV.label === "askback")) return null;
     // (câu đáp có nguồn — thẻ FSA, NHS… — và câu Lomi đang hỏi lại cho rõ là lời có chủ đích; câu hỏi về app mà đang đáp bằng thẻ app — giữ)
-    if (reply.src || /📚 Nguồn|Nguồn:|FSA|NHS/u.test(reply.content) || /\?\s*$|đang nói (về|tới)/u.test(reply.content.trim())) return null;
+    // (câu hỏi lại CHUNG kiểu "đang phân vân chuyện gì nè?" cho câu hỏi chọn A hay B trong một mảng rõ — "cho gạo rang vào từ đầu hay đợi sôi" —
+    //   không phải hỏi lại có chủ đích → vẫn được đổi khi bộ phân loại rất chắc)
+    if (reply.src || /📚 Nguồn|Nguồn:|FSA|NHS/u.test(reply.content) || (/\?\s*$|đang nói (về|tới)/u.test(reply.content.trim()) && !genAsk)) return null;
     if ((ctV.label === "faq" && reply.faqId) || (ctV.label === "health" && (reply.health || reply.med)) || (ctV.label === "biz" && reply.biz)) return null; // câu đáp đã có nội dung đúng mảng đó
     if (curV === "faq" && reply.faqId && !(ctV.label === "chat" && phaticAsk(rawNow)) && (isAppish(rawNow) || ctV.p < 0.9 || VN(/\b(đăng|tạo|sửa|xoá|xóa|đổi|bật|tắt|cài|tải|ghim|ẩn|chặn|báo cáo|nhắn|gửi|lưu)\b/).test(` ${normalizeVi(rawNow)} `))) return null;
     const docV = readVi(rawNow);
@@ -2024,6 +2028,11 @@ export function AiChat({
         reply = { role: "assistant", content: LIGHT[h % LIGHT.length], local: true, routed: "grp-chat" };
       }
     }
+    }
+    // 04/12 tối: thẻ sức khoẻ cho triệu chứng nằm trong bảng dấu hiệu thiếu vi chất (lở miệng, nứt mép, dễ bầm…) → thêm một dòng gợi ý
+    if (!en && (reply.health || reply.med) && !isSafetyReply(reply) && !/thiếu (vitamin|sắt|vi chất|B12)|🧪/u.test(reply.content) && !/^(🚨|⚠️)/u.test(reply.content)) {
+      const dh = deficiencyHint(rawRef.current ?? asked);
+      if (dh) reply = { ...reply, content: `${reply.content}\n\n${dh}` };
     }
     // 20/10 (Kir): lời dặn chung (không kê đơn, "muốn xem kỹ phần nào…", lưu ý thảo dược…) chỉ nói lần đầu trong cuộc trò chuyện.
     if (reply.local) {
@@ -4255,7 +4264,8 @@ export function AiChat({
         if (hh && !msgs.slice(-6).some((m) => m.role === "assistant" && m.content.includes(hh.slice(0, 40))))
           return localReply(q, { role: "assistant", content: hh, local: true, heart: lastA!.heart, heartDepth: (lastA!.heartDepth ?? 0) + 1, story: lastA!.story });
         const kf = kidFeverFollow(q, userHist);
-        const hfE = bodyAlarm(q, []) ? null : healthFactEarly(q);
+        // 04/12 tối (Kir gửi danh sách dấu hiệu thiếu vitamin): câu hỏi DẤU HIỆU thiếu vi chất → thẻ có nguồn NIH / NHS (lib/lomiDeficiency)
+        const hfE = bodyAlarm(q, []) ? null : (deficiencyReply(q) ?? healthFactEarly(q));
         const ex =
           v4Reply(q, { last: lastA?.content, hist: msgs.filter((m) => m.role === "user").slice(-24).map((m) => m.content), lastHeart: lastA?.heart, lastHealth: !!hCtx }) ??
           safetyNowReply(q) ??
@@ -4274,7 +4284,7 @@ export function AiChat({
           whoNeedsCv(q, userHist) ??
           knowledgeReply(q);
         // 31/10: câu sốt của bé giữ mạch sức khoẻ cho câu sau ("ho nữa", "ăn uống sao", "bao lâu khỏi").
-        if (ex) return localReply(q, { role: "assistant", content: ex, local: true, ...(kf && ex === kf ? { health: { ...(hCtx ?? {}), label: hCtx?.label ?? "sốt" } } : ex === hfE && /📚 Nguồn/u.test(ex) ? { health: {} } : {}) });
+        if (ex) return localReply(q, { role: "assistant", content: ex, local: true, ...(kf && ex === kf ? { health: { ...(hCtx ?? {}), label: hCtx?.label ?? "sốt" } } : ex === hfE && /📚 Nguồn|🧪/u.test(ex) ? { health: {} } : {}) });
         const bk = detectBizKind(q);
         // (11/11: câu có triệu chứng cơ thể — "từ ngày mở shop mình bỏ bữa, giờ đau bụng dữ dội kèm nôn, cần đi khám ngay không?" —
         //   là chuyện sức khoẻ, không phải hỏi ngày khai trương)
