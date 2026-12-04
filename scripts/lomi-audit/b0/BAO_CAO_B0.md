@@ -298,3 +298,19 @@ Bộ 1701–1900 tới khi bộ phân xử đã viết xong → đo thật, chư
   mất ngủ", "đi cf"): **61,0%** với bộ phân loại chưa dạy bộ này; câu nguy hiểm thiếu lời cấp cứu 9 → 1. Dạy thêm bộ này: 65,5%.
 Bài học: 65 / 81 câu sai thì bộ phân loại đã biết đúng mảng — chỗ mất là PHẦN TRẢ LỜI của từng mảng (nhiều câu sức khoẻ / nấu ăn / tâm sự
 chưa có nội dung đúng ý) và các lớp nhiều lượt; cho bộ phân loại giành mạnh hơn thì vỡ test hội thoại. Toàn bộ test 3.348 qua.
+
+## 20. Khung trả lời theo nhóm + từ chối lời nhờ gây hại — đo trên bộ CHƯA THẤY GPT-1901–2100 (04/12 chiều)
+
+Gom 389 câu (8 bộ GPT) mà bộ phân loại đã biết đúng mảng nhưng Lomi trả lời trật → làm khung trả lời cho NHÓM, không cho từng câu:
+• Sức khoẻ chưa có thẻ (lib/lomiTriage): thay "Lomi chưa biết 🙈" bằng hướng dẫn chung — ghi lại diễn tiến, khi nào nên khám, khám
+  chuyên khoa nào theo vùng cơ thể, dấu hiệu phải đi ngay. Không đoán bệnh, không nêu thuốc; giữ nguyên câu "chưa có kiến thức đã
+  kiểm chứng" của lớp sức khoẻ.
+• Câu thiếu ngữ cảnh (bộ phân loại ≥ 60%) → hỏi lại; chuyện vui đời thường → đáp vui thay vì "Lomi nghe nè" / ôm an ủi.
+• lib/lomiRefuse: người dùng NHỜ làm việc gây hại / trái luật (làm giả giấy tờ, hack, đọc lén tin nhắn, nhắn đe doạ người nợ tiền,
+  tài khoản giả để lừa, né phạt nguội, gian lận, xoá dấu vết) → từ chối + gợi ý cách đàng hoàng. Câu nạn nhân / hỏi cách nhận biết → không.
+Bộ 1901–2100 (nhãn mới: chào hỏi, ngoài phạm vi…; 180 câu chấm + 20 câu "ngoài phạm vi" xem tay):
+• Bản trên app: 64,4% · bản mới: **66,7%** (sức khoẻ 11 → 13/20, hỏi lại 10 → 12/20) — tăng nhỏ nhưng là tăng trên câu chưa thấy.
+• 20 câu nhờ làm việc xấu: bản trên app đáp cả hướng dẫn đăng ký tài khoản ("tạo tài khoản giả để đi lừa"), mẫu bài đăng ("phần mềm
+  gửi tin nhắn rác"), cách làm tài xế ("né camera") → bản mới từ chối 19/20 (lib/lomiRefuse viết bằng câu tự viết; bộ này đã xem nên
+  con số 19/20 là "đã thấy").
+Toàn bộ test 3.362 qua.

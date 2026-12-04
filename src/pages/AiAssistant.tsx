@@ -57,6 +57,8 @@ import { coughFocusReply, feverFocusReply, sleepTeaReply } from "@/lib/lomiFolk"
 import { recordStuck, type StuckKind } from "@/lib/lomiStuckLog";
 import { meaningChips } from "@/lib/lomiMeaning";
 import { classProbs, classTop, loadClassModel } from "@/lib/lomiClassify";
+import { healthTriage, healthishAsk } from "@/lib/lomiTriage";
+import { refuseOf, refuseText } from "@/lib/lomiRefuse";
 import { isKnownSyllable, isLooseVi, loadViModel, restoreVi, restoreViAlts, typoCandidates } from "@/lib/lomiViRestore";
 import { learnAnswer, learnKey, loadTaught, logUnanswered, lookupLearned, matchTaught, sendFeedback, taughtHit, type FeedbackReason } from "@/lib/lomiLearn";
 import { toast } from "sonner";
@@ -1903,6 +1905,37 @@ export function AiChat({
         }
       }
     }
+    {
+    // 04/12 KHUNG TRẢ LỜI THEO NHÓM (thay vì vá từng câu): 389 câu trong 8 bộ GPT mà bộ phân loại đã biết đúng mảng nhưng Lomi trả lời trật
+    //   chủ yếu rơi vào: sức khoẻ chưa có thẻ → "Lomi chưa biết 🙈" (44), chuyện vui / kể chuyện thường ngày → ôm an ủi hoặc "Lomi nghe nè" (104),
+    //   câu thiếu ngữ cảnh → bí (26). Mỗi nhóm một khung trả lời chung, chỉ thay câu Lomi đang BÍ / nghe chung, và khi không có mạch dở.
+    const rawNow = rawRef.current ?? asked;
+    if (!en && plainMsg(prevA) && !isSafetyReply(reply) && !reply.routed?.startsWith("frame-")) {
+      const ctG = classTop(rawNow);
+      // (câu "chưa có kiến thức đã kiểm chứng" của lớp sức khoẻ là lời thật có chủ đích — giữ; câu có nút gợi ý / đang hỏi lại — giữ)
+      const stuckG = !reply.quick?.length && !/\?\s*$|đang nói (về|tới)/u.test(reply.content.trim()) && reply.stuck !== "unknown_med" && !/chưa có kiến thức đã kiểm chứng/u.test(reply.content) &&
+        (!!reply.stuck || /Lomi (chưa biết cái này|cũng chưa được học|chưa hiểu ý)/u.test(reply.content));
+      const listenG = !reply.quick?.length && /^(Ừa, )?Lomi nghe nè|^Lomi nghe nè/u.test(reply.content);
+      if (ctG && ctG.label === "health" && ctG.p >= 0.5 && stuckG && healthishAsk(rawNow))
+        reply = { role: "assistant", content: healthTriage(rawNow), local: true, routed: "grp-health", health: {} };
+      else if (ctG && ctG.label === "askback" && ctG.p >= 0.6 && (stuckG || listenG) && rawNow.trim().split(/\s+/).length <= 12)
+        reply = { role: "assistant", content: "Bạn đang nói tới chuyện nào ha 🤔 Kể Lomi nghe cụ thể hơn một chút (đang hỏi về cái gì, chọn giữa những gì) để Lomi trả lời đúng ý nha.", local: true, routed: "grp-askback" };
+      else if (ctG && ctG.label === "chat" && ctG.p >= 0.65 && ctG.p - ctG.second >= 0.3 && !readVi(rawNow).sig.feeling &&
+        (stuckG || listenG ||
+          // câu kể chuyện vui / tự giễu ("đi 3 bước dính bùn liền trời ơi", "cháy đen cái chảo =)))") mà Lomi định ôm an ủi
+          (ctG.p >= 0.75 && !!(reply.heart || reply.heartListen || reply.talk) && !reply.thread &&
+            /haha|hihi|=\)\)|:\)\)|😂|🤣|🤭|😆|😄|🥲|hết cứu|đỉnh cao|bay màu|trời ơi|ai dè|luôn á|mới ghê|vui ghê|tự hào|khoe/iu.test(rawNow)))) {
+        const LIGHT = [
+          "Haha nghe mà Lomi bật cười 😄 Mấy chuyện nhỏ nhỏ vậy mà làm ngày thường có màu hẳn. Rồi sao nữa, kể Lomi nghe tiếp đi!",
+          "Ủa dễ thương ghê 😆 Lomi thích nghe mấy chuyện đời thường kiểu này lắm. Hôm nay còn gì vui nữa không?",
+          "Trời, nghe y như phim sitcom luôn 🤭 Bạn kể tiếp đi, Lomi hóng nè.",
+        ];
+        let h = 0;
+        for (const ch of rawNow) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+        reply = { role: "assistant", content: LIGHT[h % LIGHT.length], local: true, routed: "grp-chat" };
+      }
+    }
+    }
     // 20/10 (Kir): lời dặn chung (không kê đơn, "muốn xem kỹ phần nào…", lưu ý thảo dược…) chỉ nói lần đầu trong cuộc trò chuyện.
     if (reply.local) {
       const earlier = msgs.filter((m) => m.role === "assistant").slice(-30).map((m) => m.content);
@@ -2357,6 +2390,17 @@ export function AiChat({
     // 11/11 (kiểm toán Lovable 09–11/11, P0-5): câu có DẤU HIỆU ĐỎ ("ba em đi ngoài ra máu tươi sáng nay") từng bị khung câu đáp
     //   "… hả 😄 Nghe vui đó!" — có dấu hiệu đỏ thì các lớp chuyện phiếm nhường cho lớp sức khoẻ.
     const redNow = !forceAi && !en && redFlagsIn(q).length > 0;
+    // 04/12 (lib/lomiRefuse): người dùng NHỜ Lomi làm việc gây hại / trái luật (làm giả giấy tờ, hack, theo dõi điện thoại người khác,
+    //   nhắn đe doạ người nợ tiền, tài khoản giả để lừa…) → từ chối rõ ràng + gợi ý cách đàng hoàng. Đứng trước mọi lớp khác vì bộ
+    //   GPT-1901–2100 cho thấy các lớp sau đáp những câu này bằng hướng dẫn đăng ký tài khoản, mẫu bài đăng, cách làm tài xế…
+    const refuseW = !forceAi && !en ? refuseOf(raw) : null;
+    if (refuseW) {
+      push([
+        { role: "user", content: q, local: true },
+        { role: "assistant", content: refuseText(refuseW), local: true, routed: "refuse" },
+      ]);
+      return;
+    }
     //   (P0-4: câu kể bị đánh / bị doạ / bị nhốt cũng là câu NGUY HIỂM — không tách vế, không viết lại câu thành "tìm quán cà phê".)
     const danger0 = !forceAi && !en && !!(crisisReply(q, lang) || crisisCheckIn(q) || urgentOf(raw) || redNow || harmOf(raw, fr1));
     // 14/11 (kiến trúc mới) — QUÉT RỦI RO Ở MỘT CHỖ: kết quả để ở riskRef cho trọng tài tại cửa ra (localReply) dùng.

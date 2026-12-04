@@ -6,7 +6,7 @@ import json, glob, os, re, sys, unicodedata, math, numpy as np
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 B = "scripts/lomi-audit/b0/"
-HOLD = {"doclap", "gpt_holdout"} | {a.split("=",1)[1] for a in sys.argv if a.startswith("--exclude=")}
+HOLD = {"doclap", "gpt_holdout", "gpt_n2100_oos"} | {a.split("=",1)[1] for a in sys.argv if a.startswith("--exclude=")}
 def bare(t): return unicodedata.normalize("NFC", "".join(c for c in unicodedata.normalize("NFD", t) if not unicodedata.combining(c))).replace("đ", "d")
 def clean(t):
     t = unicodedata.normalize("NFC", t).lower()
