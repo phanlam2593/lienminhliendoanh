@@ -12,7 +12,7 @@ M = r"""001 register|002 approve|003 age|004 google|005 forgot,forgotnoemail|006
 091 ridebook|092 ridprice|093 ridprice|094 ridepay|095 ridepay,free,ridprice|096 ridecancel|097 ridetrack|098 ridedriver|099 ridprice,ridepay,free|100 ridprice
 101 ridebook|102 ridprice|103 ridprice,report|104 tip|105 ridepay|106 report,ridecancel|107 msgstart|108 group|109 msgfeatures|110 novideo
 111 call|112 call|113 msgmanage|114 msgmanage|115 msgmanage,deleteconvo2|116 msgstatus|117 msgstatus|118 block|119 block|120 block
-121 block|122 block,blockold|123 block,blockold|124 report|125 report|126 blockold|127 deleteconvo2|128 deleteconvo2,msgfeatures|129 absent|130 absent
+121 block|122 block,blockold|123 block,blockold|124 report|125 report|126 blockold|127 deleteconvo2|128 deleteconvo2,msgfeatures|129 chatsearch,absent|130 absent
 131 community|132 community|133 community|134 community|135 approve,community|136 community,quettrade|137 quettrade,community|138 community|139 community|140 community,approve
 141 avatar,profileview,status|142 friends|143 friends|144 follow,friends|145 wall|146 wall,postphotos|147 novideo,photoquality|148 photoquality|149 postphotos,wall|150 postphotos
 151 postphotos|152 postphotos|153 postrestore|154 postviews|155 postviews,wall|156 novideo|157 hidepost|158 photoremove|159 postpublic,hidepost|160 postpublic

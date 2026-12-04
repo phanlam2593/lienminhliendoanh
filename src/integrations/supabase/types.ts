@@ -1303,6 +1303,7 @@ export type Database = {
           image_url: string | null
           is_read: boolean
           read_at: string | null
+          recalled_at: string | null
           receiver_id: string
           ref_post_id: string | null
           reply_to_id: string | null
@@ -1317,6 +1318,7 @@ export type Database = {
           image_url?: string | null
           is_read?: boolean
           read_at?: string | null
+          recalled_at?: string | null
           receiver_id: string
           ref_post_id?: string | null
           reply_to_id?: string | null
@@ -1331,6 +1333,7 @@ export type Database = {
           image_url?: string | null
           is_read?: boolean
           read_at?: string | null
+          recalled_at?: string | null
           receiver_id?: string
           ref_post_id?: string | null
           reply_to_id?: string | null
@@ -2414,6 +2417,18 @@ export type Database = {
           },
         ]
       }
+      conversation_clears: {
+        Row: { cleared_at: string; partner_id: string; user_id: string }
+        Insert: { cleared_at?: string; partner_id: string; user_id: string }
+        Update: { cleared_at?: string; partner_id?: string; user_id?: string }
+        Relationships: []
+      }
+      message_hides: {
+        Row: { created_at: string; message_id: string; user_id: string }
+        Insert: { created_at?: string; message_id: string; user_id: string }
+        Update: { created_at?: string; message_id?: string; user_id?: string }
+        Relationships: []
+      }
       wall_posts: {
         Row: {
           content: string | null
@@ -2423,6 +2438,7 @@ export type Database = {
           image_urls: string[] | null
           type: string
           user_id: string
+          view_count: number
         }
         Insert: {
           content?: string | null
@@ -2432,6 +2448,7 @@ export type Database = {
           image_urls?: string[] | null
           type?: string
           user_id: string
+          view_count?: number
         }
         Update: {
           content?: string | null
@@ -2441,6 +2458,7 @@ export type Database = {
           image_urls?: string[] | null
           type?: string
           user_id?: string
+          view_count?: number
         }
         Relationships: [
           {
@@ -2719,6 +2737,7 @@ export type Database = {
       }
     }
     Functions: {
+      record_post_view: { Args: { _post: string }; Returns: undefined }
       _demo_move_driver: { Args: never; Returns: undefined }
       _lomi_eval_fire: {
         Args: {

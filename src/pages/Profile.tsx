@@ -1473,7 +1473,7 @@ function OwnWall({ userId, reloadKey }: { userId: string; reloadKey?: number }) 
     (async () => {
       const { data: postRows } = await supabase
         .from("wall_posts")
-        .select("id, content, type, image_url, image_urls, created_at, user_id")
+        .select("id, content, type, image_url, image_urls, created_at, user_id, view_count")
         .eq("user_id", userId)
         .order("created_at", { ascending: false })
         .limit(20);

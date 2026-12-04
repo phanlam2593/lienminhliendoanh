@@ -779,7 +779,10 @@ function PendingTab({
     onChanged();
   };
   const rejectMember = async (id: string) => {
-    const { error } = await adminUpdate("profiles", id, { status: "rejected" });
+    // 05/12 (Kir): từ chối thì ghi lý do — người dùng thấy lý do trong thông báo và trên màn hình chờ duyệt
+    const reason = window.prompt("Lý do từ chối (người dùng sẽ thấy):", "");
+    if (reason === null) return;
+    const { error } = await adminUpdate("profiles", id, { status: "rejected", admin_note: reason.trim() || null });
     if (error) {
       toast.error(error.message);
       return;

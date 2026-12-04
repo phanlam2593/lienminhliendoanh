@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { Heart, MessageCircle, Send, Pencil, Trash2, X, ChevronLeft, ChevronRight, ImagePlus } from "lucide-react";
+import { Heart, MessageCircle, Send, Pencil, Trash2, X, ChevronLeft, ChevronRight, ImagePlus, Eye } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
 import { useLanguage } from "@/lib/i18n";
@@ -20,6 +20,7 @@ interface WallPostCardPost {
   image_urls?: string[] | null;
   created_at: string;
   user_id: string;
+  view_count?: number | null;
 }
 
 // 05/12 (Kir): bài nhiều ảnh — ảnh đang có trong bài (đường dẫn lưu trữ) hoặc ảnh mới chọn lúc sửa (chưa tải lên)
@@ -41,6 +42,9 @@ export function WallPostCard({ post, onDeleted }: { post: WallPostCardPost; onDe
   const [iReacted, setIReacted] = useState(false);
   const [reactBusy, setReactBusy] = useState(false);
   const [commentCount, setCommentCount] = useState(0);
+  // 05/12 (Kir: "thêm lượt view như fb hay x"): đếm người xem khác nhau (record_post_view), ai cũng thấy con số, không thấy ai xem
+  const viewCount = post.view_count ?? 0;
+  const viewedRef = useRef(false);
   const [commentsOpen, setCommentsOpen] = useState(false);
   const [comments, setComments] = useState<WallCommentRow[]>([]);
   const [commentsLoading, setCommentsLoading] = useState(false);
@@ -246,6 +250,34 @@ export function WallPostCard({ post, onDeleted }: { post: WallPostCardPost; onDe
     toast.success(t("common.deleted"));
   };
 
+  useEffect(() => {
+    const el = cardRef.current;
+    if (!el || !user || user.id === post.user_id || viewedRef.current || typeof IntersectionObserver === "undefined") return;
+    let timer: ReturnType<typeof setTimeout> | null = null;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting && e.intersectionRatio >= 0.5) {
+          timer ??= setTimeout(() => {
+            if (viewedRef.current) return;
+            viewedRef.current = true;
+            io.disconnect();
+            // (không tự cộng con số tại chỗ: xem lại lần 2 không được tính — con số mới hiện ở lần tải sau)
+            void supabase.rpc("record_post_view", { _post: post.id });
+          }, 1000);
+        } else if (timer) {
+          clearTimeout(timer);
+          timer = null;
+        }
+      },
+      { threshold: [0, 0.5, 1] },
+    );
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      if (timer) clearTimeout(timer);
+    };
+  }, [post.id, post.user_id, user?.id]);
+
   return (
     <div
       ref={cardRef}
@@ -396,6 +428,12 @@ export function WallPostCard({ post, onDeleted }: { post: WallPostCardPost; onDe
           <MessageCircle className="w-4 h-4" />
           {commentCount > 0 ? t("wall.commentsCount", { n: commentCount }) : t("wall.comment")}
         </button>
+        {viewCount > 0 && (
+          <span className="ml-auto flex items-center gap-1 text-xs text-muted-foreground">
+            <Eye className="w-3.5 h-3.5" />
+            {t("wall.views", { n: viewCount })}
+          </span>
+        )}
       </div>
 
       {commentsOpen && (

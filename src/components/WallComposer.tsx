@@ -69,7 +69,7 @@ export function WallComposer({ onPosted }: Props) {
           image_url,
           image_urls: image_urls.length ? image_urls : null,
         })
-        .select("id, content, type, image_url, image_urls, created_at")
+        .select("id, content, type, image_url, image_urls, created_at, view_count")
         .single();
       if (error) throw error;
       onPosted(data as WallPost);

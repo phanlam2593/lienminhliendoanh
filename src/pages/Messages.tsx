@@ -89,6 +89,7 @@ interface CallRow {
 }
 
 function messagePreview(m: Pick<Message, "type" | "content">, tr: (k: string) => string): string {
+  if ((m as { recalled_at?: string | null }).recalled_at) return tr("msg.recalledShort");
   if (m.type === "image") return `📷 ${tr("chat.imageAlt")}`;
   if (m.type === "gif") return gifLabel(m.content);
   if (m.type === "voice") return `🎤 ${tr("chat.voiceMessage")}`;
@@ -343,6 +344,18 @@ export function MessagesInbox() {
       document.removeEventListener("visibilitychange", onVisible);
     };
   }, [user?.id]);
+
+  const clearConvoForMe = async () => {
+    if (!confirmPartner || !user) return;
+    const pid = confirmPartner.partnerId;
+    const { error } = await supabase
+      .from("conversation_clears")
+      .upsert({ user_id: user.id, partner_id: pid, cleared_at: new Date().toISOString() }, { onConflict: "user_id,partner_id" });
+    if (error) toast.error(error.message);
+    else toast.success(t("messages.convoDeleted"));
+    setConfirmPartner(null);
+    load();
+  };
 
   const deleteConvo = async () => {
     if (!confirmPartner || !user) return;
@@ -867,16 +880,16 @@ export function MessagesInbox() {
           <AlertDialogHeader>
             <AlertDialogTitle>{t("messages.deleteConvoTitle")}</AlertDialogTitle>
             <AlertDialogDescription>
-              {t("messages.deleteConvoDesc", {
-                name: confirmPartner?.partner?.full_name || t("messages.thisUser"),
-              })}
+              {t("messages.deleteMsgDesc2")}
             </AlertDialogDescription>
           </AlertDialogHeader>
+          <ConvoDeleteChoices
+            name={confirmPartner?.partner?.full_name || t("messages.thisUser")}
+            onForMe={() => void clearConvoForMe()}
+            onBoth={() => void deleteConvo()}
+          />
           <AlertDialogFooter>
             <AlertDialogCancel>{t("common.cancel")}</AlertDialogCancel>
-            <AlertDialogAction onClick={deleteConvo} className="bg-destructive hover:bg-destructive/90">
-              {t("common.delete")}
-            </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
@@ -1311,6 +1324,32 @@ export function MessagesThread() {
     };
   }, [user?.id, id]);
 
+  // 05/12: tìm tin nhắn trong cuộc trò chuyện (hooks phải đứng trước các lệnh return sớm)
+  const [chatSearchOpen, setChatSearchOpen] = useState(false);
+  const [chatSearchQ, setChatSearchQ] = useState("");
+  const [chatSearchRes, setChatSearchRes] = useState<{ id: string; content: string; sender_id: string; created_at: string }[]>([]);
+  const [flashId, setFlashId] = useState<string | null>(null);
+  useEffect(() => {
+    const q = chatSearchQ.trim();
+    if (!chatSearchOpen || q.length < 2 || !user || !id) {
+      setChatSearchRes([]);
+      return;
+    }
+    const h = setTimeout(async () => {
+      const safe = q.replace(/[%,()*\\]/g, " ");
+      const { data } = await supabase
+        .from("messages")
+        .select("id, content, sender_id, created_at")
+        .or(`and(sender_id.eq.${user.id},receiver_id.eq.${id}),and(sender_id.eq.${id},receiver_id.eq.${user.id})`)
+        .eq("type", "text")
+        .is("recalled_at", null)
+        .ilike("content", `%${safe}%`)
+        .order("created_at", { ascending: false })
+        .limit(30);
+      setChatSearchRes((data ?? []) as { id: string; content: string; sender_id: string; created_at: string }[]);
+    }, 300);
+    return () => clearTimeout(h);
+  }, [chatSearchQ, chatSearchOpen, user?.id, id]);
   if (authLoading) return <LoadingState full />;
   if (!user) return <div className="p-8 text-center text-sm text-muted-foreground">{t("community.needLogin")}</div>;
   if (!isApproved && !isAdmin)
@@ -1535,6 +1574,37 @@ export function MessagesThread() {
     }
   };
 
+  const jumpToMsg = async (mid: string) => {
+    let el = document.getElementById(`msg-${mid}`);
+    if (!el) {
+      // tin cũ chưa tải → tải thêm cho tới tin đó (tối đa 2.000 tin gần nhất)
+      const next = Math.max(msgLimit, 2000);
+      setMsgLimit(next);
+      await loadMsgs(next, false);
+      await new Promise((r) => setTimeout(r, 120));
+      el = document.getElementById(`msg-${mid}`);
+    }
+    if (!el) return;
+    pinnedToBottomRef.current = false;
+    el.scrollIntoView({ behavior: "smooth", block: "center" });
+    setFlashId(mid);
+    setTimeout(() => setFlashId((f) => (f === mid ? null : f)), 1800);
+  };
+
+  const clearThisConvoForMe = async () => {
+    if (!user || !partner) return;
+    const { error } = await supabase
+      .from("conversation_clears")
+      .upsert({ user_id: user.id, partner_id: partner.id, cleared_at: new Date().toISOString() }, { onConflict: "user_id,partner_id" });
+    setConfirmDeleteConvoOpen(false);
+    if (error) {
+      toast.error(error.message);
+      return;
+    }
+    toast.success(t("messages.convoDeleted"));
+    nav("/tin-nhan", { replace: true });
+  };
+
   const deleteThisConvo = async () => {
     if (!user || !partner) return;
     const { error } = await supabase
@@ -1667,6 +1737,15 @@ export function MessagesThread() {
                 <Ban className="w-4 h-4" /> {t("block.block")}
               </button>
             )}
+            <button
+              onClick={() => {
+                setBlockMenuOpen(false);
+                setChatSearchOpen(true);
+              }}
+              className="w-full flex items-center gap-2 px-2.5 py-2 rounded-lg text-sm font-semibold hover:bg-accent text-left"
+            >
+              <Search className="w-4 h-4" /> {t("chat.searchInChat")}
+            </button>
             {quetMatchIds.length > 0 && (
               <button
                 onClick={() => {
@@ -1727,14 +1806,16 @@ export function MessagesThread() {
           <AlertDialogHeader>
             <AlertDialogTitle>{t("messages.deleteConvoTitle")}</AlertDialogTitle>
             <AlertDialogDescription>
-              {t("messages.deleteConvoDesc", { name: partner?.full_name || t("messages.thisUser") })}
+              {t("messages.deleteMsgDesc2")}
             </AlertDialogDescription>
           </AlertDialogHeader>
+          <ConvoDeleteChoices
+            name={partner?.full_name || t("messages.thisUser")}
+            onForMe={() => void clearThisConvoForMe()}
+            onBoth={() => void deleteThisConvo()}
+          />
           <AlertDialogFooter>
             <AlertDialogCancel>{t("common.cancel")}</AlertDialogCancel>
-            <AlertDialogAction onClick={deleteThisConvo} className="bg-destructive hover:bg-destructive/90">
-              {t("common.delete")}
-            </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
@@ -1771,6 +1852,52 @@ export function MessagesThread() {
         </DrawerContent>
       </Drawer>
       <ProfileQuickView userId={id} open={quickViewOpen} onOpenChange={setQuickViewOpen} />
+      {chatSearchOpen && (
+        // 05/12 (Kir: "thêm chức năng tìm tin nhắn"): tìm chữ trong cuộc trò chuyện này, chạm kết quả để nhảy tới tin
+        <div className="border-b bg-background px-3 py-2 space-y-2">
+          <div className="flex items-center gap-2">
+            <Search className="w-4 h-4 text-muted-foreground shrink-0" />
+            <input
+              autoFocus
+              value={chatSearchQ}
+              onChange={(e) => setChatSearchQ(e.target.value)}
+              placeholder={t("chat.searchPlaceholder")}
+              className="flex-1 bg-transparent text-sm outline-none"
+            />
+            <button
+              onClick={() => {
+                setChatSearchOpen(false);
+                setChatSearchQ("");
+                setChatSearchRes([]);
+              }}
+              aria-label={t("common.cancel")}
+              className="p-1 text-muted-foreground"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
+          {chatSearchQ.trim().length >= 2 && (
+            <div className="max-h-56 overflow-y-auto space-y-1">
+              {chatSearchRes.length === 0 ? (
+                <div className="text-xs text-muted-foreground px-1 py-1">{t("chat.searchNone")}</div>
+              ) : (
+                chatSearchRes.map((r) => (
+                  <button
+                    key={r.id}
+                    onClick={() => void jumpToMsg(r.id)}
+                    className="w-full text-left rounded-lg px-2 py-1.5 hover:bg-accent text-sm"
+                  >
+                    <div className="truncate">{r.content}</div>
+                    <div className="text-[11px] text-muted-foreground">
+                      {r.sender_id === user.id ? t("community.you") : partner?.full_name || ""} · {timeAgo(r.created_at, lang)}
+                    </div>
+                  </button>
+                ))
+              )}
+            </div>
+          )}
+        </div>
+      )}
       <div ref={scrollContainerRef} onScroll={handleScroll} className="flex-1 overflow-y-auto p-3 space-y-2">
         {msgs.length > 0 && msgHasMore && (
           <button
@@ -1890,7 +2017,7 @@ export function MessagesThread() {
                 const isEditing = editingId === m.id;
                 const showSeen = m.id === lastSeenMineId;
                 return (
-                  <div key={m.id} className="flex flex-col">
+                  <div key={m.id} id={`msg-${m.id}`} className={`flex flex-col rounded-xl transition-colors ${flashId === m.id ? "bg-primary/10" : ""}`}>
                     {!isEditing && m.reply_to_id && (
                       <div
                         className={`mb-0.5 px-2 py-1 rounded-lg bg-muted/60 border-l-2 border-primary text-[11px] text-muted-foreground max-w-[220px] truncate ${mine ? "self-end" : "self-start"}`}
@@ -1910,7 +2037,7 @@ export function MessagesThread() {
                           <ReplyIcon className="w-3 h-3" />
                         </button>
                       )}
-                      {mine && m.type === "text" && !isEditing && (
+                      {mine && m.type === "text" && !isEditing && !(m as { recalled_at?: string | null }).recalled_at && (
                         <button
                           onClick={() => startEdit(m)}
                           aria-label={t("msg.edit")}
@@ -1954,6 +2081,13 @@ export function MessagesThread() {
                           >
                             <X className="w-3.5 h-3.5" />
                           </button>
+                        </div>
+                      ) : (m as { recalled_at?: string | null }).recalled_at ? (
+                        // 05/12: tin đã thu hồi — còn một dòng như Facebook
+                        <div className={`flex flex-col max-w-[75%] ${mine ? "items-end" : "items-start"}`}>
+                          <div className="px-3 py-2 rounded-2xl text-sm italic border border-dashed text-muted-foreground">
+                            {mine ? t("msg.youRecalled") : t("msg.recalled", { name: partner?.full_name || "" })}
+                          </div>
                         </div>
                       ) : m.type === "post_reaction" ? (
                         // #13: ai đó thả tim bài tường → tin hệ thống, chạm "Xem bài viết" mở đúng bài
@@ -2028,7 +2162,7 @@ export function MessagesThread() {
                           <ChatLinkPreview text={m.content} />
                         </div>
                       )}
-                      {canDelete && !mine && !isEditing && (
+                      {!mine && !isEditing && !(m as { recalled_at?: string | null }).recalled_at && (
                         <button
                           onClick={() => setConfirmDeleteId(m.id)}
                           aria-label={t("common.delete")}
@@ -2259,29 +2393,77 @@ export function MessagesThread() {
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>{t("messages.deleteMsgTitle")}</AlertDialogTitle>
-            <AlertDialogDescription>{t("messages.deleteMsgDesc")}</AlertDialogDescription>
+            <AlertDialogDescription>{t("messages.deleteMsgDesc2")}</AlertDialogDescription>
           </AlertDialogHeader>
+          {/* 05/12 (Kir: "xoá có 2 lựa chọn như bên fb"): thu hồi với mọi người (chỉ tin của mình) / xoá ở phía bạn */}
+          <div className="flex flex-col gap-2">
+            {(() => {
+              const target = msgs.find((mm) => mm.id === confirmDeleteId);
+              return target && target.sender_id === user.id && !(target as { recalled_at?: string | null }).recalled_at ? (
+                <button
+                  type="button"
+                  className="w-full rounded-xl bg-destructive text-destructive-foreground px-4 py-2.5 text-sm font-semibold text-left"
+                  onClick={async () => {
+                    const mid = confirmDeleteId;
+                    setConfirmDeleteId(null);
+                    if (!mid) return;
+                    const now = new Date().toISOString();
+                    const { error } = await supabase
+                      .from("messages")
+                      .update({ content: "", image_url: null, recalled_at: now })
+                      .eq("id", mid)
+                      .eq("sender_id", user.id);
+                    if (error) toast.error(error.message);
+                    else setMsgs((prev) => prev.map((mm) => (mm.id === mid ? ({ ...mm, content: "", image_url: null, recalled_at: now } as Message) : mm)));
+                  }}
+                >
+                  {t("msg.recallEveryone")}
+                  <div className="text-xs font-normal opacity-90">{t("msg.recallEveryoneHint")}</div>
+                </button>
+              ) : null;
+            })()}
+            <button
+              type="button"
+              className="w-full rounded-xl border px-4 py-2.5 text-sm font-semibold text-left"
+              onClick={async () => {
+                const mid = confirmDeleteId;
+                setConfirmDeleteId(null);
+                if (!mid) return;
+                const { error } = await supabase.from("message_hides").insert({ user_id: user.id, message_id: mid });
+                if (error) toast.error(error.message);
+                else setMsgs((prev) => prev.filter((mm) => mm.id !== mid));
+              }}
+            >
+              {t("msg.hideForMe")}
+              <div className="text-xs font-normal text-muted-foreground">{t("msg.hideForMeHint")}</div>
+            </button>
+          </div>
           <AlertDialogFooter>
             <AlertDialogCancel>{t("common.cancel")}</AlertDialogCancel>
-            <AlertDialogAction
-              onClick={async () => {
-                if (confirmDeleteId) {
-                  const { error } = await supabase.from("messages").delete().eq("id", confirmDeleteId);
-                  if (error) {
-                    toast.error(error.message);
-                  } else {
-                    setMsgs((prev) => prev.filter((m) => m.id !== confirmDeleteId));
-                  }
-                }
-                setConfirmDeleteId(null);
-              }}
-              className="bg-destructive hover:bg-destructive/90"
-            >
-              {t("common.delete")}
-            </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
+    </div>
+  );
+}
+
+// 05/12 (Kir: "xoá có 2 lựa chọn như bên fb"): xoá cuộc trò chuyện ở phía mình (ẩn tin cũ với mình) hoặc ở cả hai bên (xoá hẳn)
+function ConvoDeleteChoices({ name, onForMe, onBoth }: { name: string; onForMe: () => void; onBoth: () => void }) {
+  const { t } = useLanguage();
+  return (
+    <div className="flex flex-col gap-2">
+      <button type="button" onClick={onForMe} className="w-full rounded-xl border px-4 py-2.5 text-sm font-semibold text-left">
+        {t("messages.deleteConvoForMe")}
+        <div className="text-xs font-normal text-muted-foreground">{t("messages.deleteConvoForMeHint")}</div>
+      </button>
+      <button
+        type="button"
+        onClick={onBoth}
+        className="w-full rounded-xl bg-destructive text-destructive-foreground px-4 py-2.5 text-sm font-semibold text-left"
+      >
+        {t("messages.deleteConvoBoth")}
+        <div className="text-xs font-normal opacity-90">{t("messages.deleteConvoBothHint", { name })}</div>
+      </button>
     </div>
   );
 }

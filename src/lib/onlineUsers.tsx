@@ -25,16 +25,18 @@ const OnlineCtx = createContext<OnlineCtxValue>({
 // (location + topic) — Community.tsx cập nhật qua setMyChannel() mỗi khi đổi kênh.
 export function OnlineUsersProvider({ children }: { children: ReactNode }) {
   const { user, profile } = useAuth();
-  // 04/12: người dùng tắt "Cho người khác thấy khi mình đang hoạt động" (Hồ sơ → Cài đặt → Trạng thái hoạt động) → không báo danh,
-  //   và cũng không nhận danh sách ai đang online (như Messenger: ẩn mình thì không thấy người khác).
+  // 04/12: người dùng tắt "Cho người khác thấy khi mình đang hoạt động" (Hồ sơ → Cài đặt → Trạng thái hoạt động) → không báo danh.
+  // 05/12 (Kir: "tắt thì tắt bản thân thui"): vẫn nghe danh sách ai đang online — chỉ không track() chính mình.
   const hidden = ((profile as unknown as { notification_prefs?: { show_online?: boolean } | null } | null)?.notification_prefs)?.show_online === false;
   const [online, setOnline] = useState<Map<string, PresenceEntry>>(new Map());
   const channelRef = useRef<RealtimeChannel | null>(null);
   const myChannelRef = useRef<{ location: string | null; topic: string | null }>({ location: null, topic: null });
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const hiddenRef = useRef(hidden);
+  hiddenRef.current = hidden;
 
   useEffect(() => {
-    if (!user || hidden) {
+    if (!user) {
       setOnline(new Map());
       channelRef.current = null;
       return;
@@ -58,7 +60,7 @@ export function OnlineUsersProvider({ children }: { children: ReactNode }) {
       .on("presence", { event: "join" }, sync)
       .on("presence", { event: "leave" }, sync)
       .subscribe(async (status) => {
-        if (status === "SUBSCRIBED") {
+        if (status === "SUBSCRIBED" && !hidden) {
           await channel.track({
             online_at: new Date().toISOString(),
             location: myChannelRef.current.location,
@@ -86,6 +88,7 @@ export function OnlineUsersProvider({ children }: { children: ReactNode }) {
       // myChannelRef.current MỚI NHẤT (không phải giá trị "chụp" lúc gọi lần đầu),
       // để không bị đè bởi dữ liệu cũ nếu người dùng đã đổi kênh trong lúc chờ.
       const tryTrack = (attemptsLeft: number) => {
+        if (hiddenRef.current) return;
         if (channelRef.current) {
           void channelRef.current.track({
             online_at: new Date().toISOString(),

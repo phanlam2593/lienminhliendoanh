@@ -46,3 +46,16 @@ describe("FAQ góc khuất 05/12", () => {
     expect(actionReply("Chặn người khác thì họ còn gọi video cho mình được không?")).toBeNull();
   });
 });
+
+// 05/12 tối — Kir chốt: xoá 2 lựa chọn, lượt xem bài, tắt online chỉ ẩn mình, tìm tin nhắn, lý do từ chối
+describe("FAQ theo tính năng mới 05/12 tối", () => {
+  it.each([
+    ["Tôi có thể tìm một tin nhắn cũ bằng từ khóa không?", "chatsearch"],
+    ["Có thể thu hồi tin nhắn đã gửi nhầm không?", "deleteconvo2"],
+    ["Bài đăng của mình được bao nhiêu lượt xem?", "postviews"],
+  ])("%s → %s", (q, id) => expect(matchFaq(q)?.id).toBe(id));
+  it("câu trả lời nói đúng tính năng mới", () => {
+    expect(matchFaq("Có thể thu hồi tin nhắn đã gửi nhầm không?")?.a.vi).toMatch(/Xoá ở phía bạn/);
+    expect(matchFaq("Tắt trạng thái hoạt động thì còn thấy người khác online không?")?.a.vi).toMatch(/vẫn thấy/);
+  });
+});

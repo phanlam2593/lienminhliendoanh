@@ -88,7 +88,7 @@ export function Layout() {
   // này) → bắt bổ sung 1 lần, màn hình chỉ hỏi đúng những mục còn thiếu.
   const needsCompleteProfile = !!profile && (!profile.phone || !profile.date_of_birth);
   const showCompleteProfileGate = !loading && !!user && needsCompleteProfile && !hide;
-  const isPending = profile?.status === "pending" && !isAdmin;
+  const isPending = (profile?.status === "pending" || profile?.status === "rejected" || (profile?.status as string) === "needs_revision") && !isAdmin; // 05/12: bị từ chối / cần bổ sung cũng thấy màn này, kèm lý do
   const showPendingGate =
     !loading &&
     user &&
@@ -766,6 +766,35 @@ function CompleteProfileScreen({ onDone }: { onDone: () => Promise<void> }) {
 
 function PendingScreen({ onSignOut }: { onSignOut: () => void }) {
   const { t } = useLanguage();
+  // 05/12 (Kir): tài khoản bị TỪ CHỐI / cần bổ sung thì nói rõ, kèm lý do admin ghi (admin_note) — trước đây ai cũng thấy "đang chờ duyệt"
+  const { profile } = useAuth();
+  const st = (profile as { status?: string } | null)?.status;
+  const note = ((profile as { admin_note?: string | null } | null)?.admin_note ?? "").trim();
+  if (st === "rejected" || st === "needs_revision") {
+    return (
+      <div className="min-h-[70vh] flex flex-col items-center justify-center px-6 text-center gap-5">
+        <div className="w-16 h-16 rounded-full bg-red-100 grid place-items-center">
+          <XIcon className="w-8 h-8 text-red-600" />
+        </div>
+        <h1 className="text-xl font-bold">{t(st === "rejected" ? "pending.rejectedTitle" : "pending.revisionTitle")}</h1>
+        {note ? (
+          <div className="text-sm max-w-xs rounded-xl border bg-muted/40 px-4 py-3 text-left">
+            <div className="text-xs font-semibold text-muted-foreground mb-1">{t("pending.reason")}</div>
+            <div className="whitespace-pre-wrap">{note}</div>
+          </div>
+        ) : null}
+        <p className="text-sm text-muted-foreground max-w-xs">{t("pending.rejectedBody")}</p>
+        <div className="flex gap-2">
+          <Link to="/ho-so" className="px-4 py-2 rounded-xl bg-accent text-sm font-semibold">
+            {t("nav.profileShort")}
+          </Link>
+          <button onClick={onSignOut} className="px-4 py-2 rounded-xl border text-destructive text-sm font-semibold">
+            {t("common.logout")}
+          </button>
+        </div>
+      </div>
+    );
+  }
   return (
     <div className="min-h-[70vh] flex flex-col items-center justify-center px-6 text-center gap-5">
       <div className="w-16 h-16 rounded-full bg-yellow-100 grid place-items-center">
