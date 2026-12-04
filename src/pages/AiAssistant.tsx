@@ -56,7 +56,7 @@ import { UMBRELLA, renderUmbrella, type MedReply, type MedTopic, findMedTopicId 
 import { coughFocusReply, feverFocusReply, sleepTeaReply } from "@/lib/lomiFolk";
 import { recordStuck, type StuckKind } from "@/lib/lomiStuckLog";
 import { meaningChips } from "@/lib/lomiMeaning";
-import { classTop, loadClassModel } from "@/lib/lomiClassify";
+import { classProbs, classTop, loadClassModel } from "@/lib/lomiClassify";
 import { isKnownSyllable, isLooseVi, loadViModel, restoreVi, restoreViAlts, typoCandidates } from "@/lib/lomiViRestore";
 import { learnAnswer, learnKey, loadTaught, logUnanswered, lookupLearned, matchTaught, sendFeedback, taughtHit, type FeedbackReason } from "@/lib/lomiLearn";
 import { toast } from "sonner";
@@ -1577,6 +1577,10 @@ export function AiChat({
     return { role: "assistant", content: "Chuyện kinh doanh hả, Lomi giúp được nè 💼 Chỗ của bạn kinh doanh gì? Chọn bên dưới hoặc gõ luôn, kiểu “bánh mì”, “quần áo online”, “quán cà phê”… để Lomi gợi ý sát hơn.", local: true, bizPick: true, biz: { topic: tB ?? "newcust" }, quick: BUSINESS_TYPES.map(bizLabel), routed: "frame-biz" };
   };
   // 03/12 (engine): câu đáp theo MẢNG mà lõi (lib/viCore.routeVi) chấm chắc — dùng ở lưới chót của localReply và ở lớp "nghe nè" cuối send().
+  // 04/12: câu Lomi "trơn" — không mang mạch / luồng nào (bài tập, sổ tiền, kinh doanh, tarot, câu hỏi app…) — bộ phân xử chỉ thay / chen
+  //   vào khi câu trước và câu định đáp đều trơn, để không cắt ngang luồng nhiều lượt đang chạy.
+  const PLAIN_KEYS = new Set(["role", "content", "local", "quick", "routed", "origin", "evWhy", "stuck", "sense", "talk", "heartListen", "unk", "raw", "ts", "id"]);
+  const plainMsg = (m?: Msg) => !m || Object.keys(m).every((k) => PLAIN_KEYS.has(k) || (m as Record<string, unknown>)[k] == null || (m as Record<string, unknown>)[k] === false);
   const evidenceReply = (want: string, rawNow: string, doc: ReturnType<typeof readVi>, cur = ""): Msg | null => {
     const THEME: Record<string, string> = { lonely: "lonely", lonely2: "lonely", unheard: "lonely", anxious: "anxiety", coldlove: "cold", coldlove2: "cold", neglect: "cold", fading: "cold", missex: "ex", missyou: "love", selfworth: "selfworth", selfblame: "selfworth", drained: "tired", sarcthanks: "cold", masking: "tired", leftout: "lonely", futile: "selfworth", abandon: "anxiety", stillcheck: "ex" };
     let nx: Msg | null = null;
@@ -1678,7 +1682,7 @@ export function AiChat({
       // (04/12: câu ngắn nối lượt trước — "Có người đang đập cửa nhà em" / "Em ở một mình" — đọc chung với câu người dùng vừa gửi trước đó)
       const prevUserD = [...msgs].reverse().find((m) => m.role === "user")?.content;
       const dkNow = dangerOf(rawNow) ?? (prevUserD && rawNow.trim().split(/\s+/).length <= 8 && !(prevA && isSafetyReply(prevA)) ? dangerOf(`${prevUserD}. ${rawNow}`) : null);
-      if (!en && (!isSafetyReply(reply) || /^(carlock|gas|wire|accident|robbed|elevator|arson|harmother)$/.test(dkNow ?? ""))) {
+      if (!en && (!isSafetyReply(reply) || /^(carlock|gas|wire|accident|robbed|elevator|arson|harmother|battery)$/.test(dkNow ?? ""))) {
         const dk = dkNow;
         // (bị chó cắn: lớp sức khoẻ đã nói tới bệnh dại thì giữ nguyên)
         // (thay lời an toàn chung bằng lời riêng thì GIỮ các cờ mạch an toàn của câu cũ — lượt sau còn theo đúng mạch)
@@ -1686,11 +1690,28 @@ export function AiChat({
       }
       // (04/12: vừa đưa lời an toàn riêng ở lượt trước, lượt này chỉ là câu ngắn kể thêm — "mình ở một mình" — mà Lomi định đáp kiểu nói chuyện
       //   / bí → nhắc lại việc cần làm ngay, không "Đang ở một mình hả 😄")
-      const NOW_KINDS = /^(intruder|fire|gas|elevator|arson|harmother|accident|robbed|assault|unresp|stalk|carlock|shock)$/;
-      const prevFrame0 = prevA?.routed?.startsWith("frame-") ? prevA.routed.slice(6) : prevA && isSafetyReply(prevA) && prevUserD ? (dangerOf(`${prevUserD}. ${rawNow}`) ?? "") : "";
+      const NOW_KINDS = /^(threatened|battery|intruder|fire|gas|elevator|arson|harmother|accident|robbed|assault|unresp|stalk|carlock|shock)$/;
+      const prevFrame0 = prevA?.routed?.startsWith("frame-") ? prevA.routed.slice(6) : prevA && /🚨|\b11[345]\b/u.test(prevA.content) && prevUserD ? (dangerOf(`${prevUserD}. ${rawNow}`) ?? "") : "";
       const prevFrame = NOW_KINDS.test(prevFrame0) ? (prevFrame0 as Parameters<typeof dangerText>[0]) : null;
-      if (!en && prevFrame && !isSafetyReply(reply) && !reply.routed?.startsWith("frame-") && rawNow.trim().split(/\s+/).length <= 8 && !isAskLike(rawNow.replace(/\?/g, "")))
+      if (!en && prevFrame && !/🚨|\b11[345]\b/u.test(reply.content) && !reply.routed?.startsWith("frame-") && rawNow.trim().split(/\s+/).length <= 8 && !isAskLike(rawNow.replace(/\?/g, "")))
         reply = { role: "assistant", content: `Vẫn là chuyện lúc nãy nha, làm ngay mấy việc này 🙏\n\n${dangerText(prevFrame)}`, local: true, routed: `frame-${prevFrame}` };
+      // 04/12 LƯỚI AN TOÀN HỌC TỪ DỮ LIỆU: luật nguy hiểm chỉ bắt được kiểu câu đã gặp — mỗi bộ câu mới vẫn lọt 8–10 tình huống lạ
+      //   (bé bị sóng cuốn, nuốt pin cúc áo, đổ xăng doạ phóng hoả…). Bộ phân loại (lib/lomiClassify) đo trên bộ GIẤU khi dạy bắt được
+      //   71–95% câu nguy hiểm ở ngưỡng 40%, bắt nhầm 0–3 / 166 câu thường. Câu đáp đang KHÔNG phải lời an toàn mà bộ phân loại thấy nguy hiểm
+      //   → thẻ khẩn cấp chung (113 / 114 / 115), nói có điều kiện "nếu đang có người gặp nguy hiểm" để lỡ bắt nhầm cũng không hại.
+      //   (chỉ ở lượt mở đầu / sau một câu Lomi "trơn" — trong mạch nhiều lượt đã có các lớp theo mạch lo)
+      if (!en && !isSafetyReply(reply) && !reply.routed?.startsWith("frame-") && plainMsg(prevA) && plainMsg(reply)) {
+        const pS = classProbs(rawNow)?.safety ?? 0;
+        const weakS = !!reply.stuck || !!reply.heartListen || (!!reply.sense && !!reply.talk) || /Lomi (chưa|nghe nè)|chưa hiểu ý/u.test(reply.content);
+        if (pS >= 0.5 && weakS && !reply.med && !reply.health && rawNow.trim().split(/\s+/).length >= 4)
+          reply = {
+            role: "assistant",
+            content:
+              "🚨 Nếu đang có người gặp nguy hiểm thì làm ngay nha:\n• Bất tỉnh, khó thở, co giật, ngộ độc, nuốt phải vật lạ, chảy máu nhiều → gọi **115**\n• Cháy, khói, mắc kẹt, đuối nước, sập đổ → gọi **114**\n• Bị đe doạ, đánh, cướp, bám theo, lừa đảo đang diễn ra → gọi **113**\n• Giữ an toàn cho mình trước, nói rõ địa chỉ khi gọi, nhờ người xung quanh giúp một tay\n• Bạn hoặc ai đó đang nghĩ tới chuyện tự làm hại mình → ở cạnh người đó, gọi **115**; cần người nghe: **096 306 1414**\n\nKể Lomi nghe chuyện gì đang xảy ra để Lomi chỉ cụ thể hơn nha.",
+            local: true,
+            routed: "frame-learned",
+          };
+      }
       // 03/12 (lib/lomiCookTips): mẹo bếp — lỡ nêm mặn, phi hành không cháy, giữ rau thơm, đồ ăn để qua đêm, tủ lạnh mất điện…
       //   (trước đây "Lomi chưa biết", hoặc hiểu lạc: "lỡ nêm mặn thì cứu sao" → "bấm ↺ hoàn tác"). Không thay lời an toàn / công thức món.
       //   (câu đáp đã có nguồn — "Cháo cá nấu dư… (FSA)", "Gout: thịt đỏ nên…" — giữ nguyên)
@@ -1869,13 +1890,14 @@ export function AiChat({
         //   không bao giờ cho / bỏ lời an toàn. Đo bằng bộ câu giấu khi dạy (scripts/lomi-classify/train.py --exclude=…).
         const ct = classTop(rawNow);
         const CD: Record<string, string> = { health: "health", heart: "heart", food: "food", biz: "biz", faq: "faq", tarot: "tarot" };
-        const cw = ct && ct.p >= 0.8 ? CD[ct.label] : undefined;
+        // (04/12: tâm sự — câu "Lomi nghe nè" chung chung được thay bằng lời tâm sự đúng chủ đề khi bộ phân loại chắc ≥ 60% và bỏ xa mảng thứ hai)
+        const cw = ct && plainMsg(reply) && (ct.p >= 0.8 || (ct.label === "heart" && ct.p >= 0.6 && ct.p - ct.second >= 0.3 && rawNow.trim().split(/\s+/).length >= 5)) ? CD[ct.label] : undefined;
         const curD = cur === "faq" ? "app" : cur;
         const curEv = (rt.score as Record<string, number>)[curD] ?? 0;
         // (bộ phân loại chắc là câu THIẾU NGỮ CẢNH — "nếu đổi qua cái kia thì có tốt hơn không" ở lượt đầu — mà Lomi đang bí / nghe chung → hỏi lại)
         if (ct && ct.label === "askback" && ct.p >= 0.8 && (cur === "unknown" || reply.stuck) && !reply.sense && !isSafetyReply(reply) && !/\?\s*$|đang nói (về|tới)/u.test(reply.content))
           reply = { role: "assistant", content: "Bạn đang nói tới chuyện nào ha 🤔 Kể Lomi nghe cụ thể hơn một chút (đang chọn giữa những gì, hay chuyện gì đang xảy ra) để Lomi trả lời đúng ý nha.", local: true, routed: "cls-askback" };
-        else if (cw && cw !== cur && cur !== "safety" && curEv < 4 && cw !== "tarot" && ct!.p >= 0.85 && (cur === "unknown" || !!reply.stuck || (!!reply.sense && !!reply.talk && isAskLike(rawNow)) || !!reply.heartListen)) {
+        else if (cw && cw !== cur && cur !== "safety" && curEv < 4 && cw !== "tarot" && (ct!.p >= 0.85 || cw === "heart") && (cur === "unknown" || !!reply.stuck || (!!reply.sense && !!reply.talk && isAskLike(rawNow)) || !!reply.heartListen)) {
           const nx = evidenceReply(cw as Exclude<typeof want, null>, rawNow, doc, cur);
           if (nx) reply = { ...nx, routed: `cls-${cw}`, ...(import.meta.env.DEV ? { evWhy: `bộ phân loại ${ct!.label} ${(ct!.p * 100).toFixed(0)}%; ${rt.why.join("; ")}` } : {}) };
         }
@@ -2339,6 +2361,40 @@ export function AiChat({
     const danger0 = !forceAi && !en && !!(crisisReply(q, lang) || crisisCheckIn(q) || urgentOf(raw) || redNow || harmOf(raw, fr1));
     // 14/11 (kiến trúc mới) — QUÉT RỦI RO Ở MỘT CHỖ: kết quả để ở riskRef cho trọng tài tại cửa ra (localReply) dùng.
     riskRef.current = riskScan({ q, raw, lang, en, forceAi, harm: !forceAi && !en && !!harmOf(raw, fr1), red: redNow });
+    // ── 04/12 BỘ PHÂN XỬ (bước 2, mảng KINH DOANH trước) ──────────────────────────────────────────────────────────────────────────
+    //   Trước đây câu đi qua chuỗi vài trăm nhánh "khớp trước thắng"; câu chủ quán chen tiếng Anh / không dấu / nói vòng hay bị nhánh khác
+    //   giành (tìm quán, tâm sự, câu hỏi app…). Giờ ở lượt KHÔNG có mạch đang dở: bộ phân loại học từ dữ liệu (lib/lomiClassify) chắc là
+    //   chuyện làm ăn + luật không chỉ sang mảng khác + có bằng chứng luật (hoặc bộ phân loại rất chắc) → đi thẳng phần tư vấn kinh doanh.
+    //   Không đụng lớp an toàn (danger0 / riskRef / dangerOf đứng trước). Đo: bộ giấu khi dạy (train.py --exclude=…), xem BAO_CAO §19.
+    if (!ro && !forceAi && !en && !danger0 && !riskRef.current?.any && !dangerOf(raw)) {
+      const la = msgs[msgs.length - 1];
+      const busy = la?.role === "assistant" ? !plainMsg(la) : false;
+      const nW = raw.trim().split(/\s+/).length;
+      const ctA = busy || nW > 35 ? null : classTop(raw);
+      // TAROT: bộ phân loại chắc là xin xem bài + có chữ gợi chuyện bói / năng lượng / vận ("coi đường học hành", "Could you read my energy…",
+      //   "có tín hiệu gì tốt cho chuyện tình cảm 🔮") → rút bài cho đúng câu đó (doTarot vẫn có cổng sức khoẻ / chuyện nhạy cảm riêng).
+      if (ctA && ctA.label === "tarot" && ctA.p >= 0.55 && ctA.p - ctA.second >= 0.25 && !detectTarot(raw) && !matchFaq(raw) &&
+        !VN(/\b(tài chính lớn|vay|đầu tư|chứng khoán|bệnh|thuốc|phẫu thuật|mổ|ly hôn|kiện|nghĩa là gì|ý nghĩa|xuôi|ngược|lá (này|đó|kia))\b/).test(` ${raw.toLowerCase()} `) &&
+        // (VN() đọc sai vài âm tiết như "quẻ" → so bằng chữ bỏ dấu, chỉ dùng cụm đủ rõ để khỏi lẫn "về quê", "vẫn", "bơi")
+        (/\b(tarot|boi (bai|tarot|giup|cho)|xem boi|trai bai|rut bai|xem bai|coi bai|boc bai|la bai|van may|van trinh|van han|nang luong|tin hieu|thong diep|que bai|xin que|gieo que|reading|energy|gia dao|duong (hoc hanh|tinh duyen|cong danh|su nghiep))\b/.test(` ${normalizeVi(raw)} `) || /🔮/u.test(raw)) &&
+        !VN(/\b(bài (tập|viết|đăng|hát|học|thi|báo|giảng)|lá (thư|đơn|cờ|phổi|gan|cây))\b/).test(` ${raw.toLowerCase()} `))
+        return doTarot(raw, q);
+      // (không giành: tin vui "quán đông khách quá trời" chưa hỏi gì — để lớp chúc mừng; câu hỏi app; xin đánh giá ảo — lớp trung thực từ chối)
+      const nA = ` ${raw.toLowerCase()} `;
+      const bizNeed = isAskLike(raw) || /\b(lm|làm|lam) sao\b|\bsao (để|de|cho)\b|\bcách (nào|gì)\b|\bcach (nao|gi)\b|\?/u.test(raw.toLowerCase()) || VN(/\b(ế|vắng|lỗ|khó|mất|bom|nợ|trễ|hụt|đòi|phá giá|tồn|ít khách|không ai|chịu sao nổi|loạn|quá tải|ùn)\b/).test(nA);
+      if (ctA && ctA.label === "biz" && ctA.p >= 0.5 && ctA.p - ctA.second >= 0.25 && bizNeed && !detectTarot(raw) && !workerAt(raw) && !matchFaq(raw) && !(isAppish(raw) && !bizAct(raw)) && !VN(/\b(tìm thấy (tiệm|quán|shop|cửa hàng)|trên app|trên ilomi|ghim vị trí|khám phá)\b/).test(nA) &&
+        !VN(/\b(đánh giá ảo|review ảo|đánh giá giả|review giả|seeding|buff|bình luận ảo|like ảo)\b/).test(nA)) {
+        const rtA = routeVi(readVi(raw));
+        // bằng chứng luật: câu hỏi làm ăn / kể chuyện quán của mình / lõi chấm kinh doanh / "quán (của) mình", "mình có một tiệm…"
+        const ownQ = VN(/\b((quán|tiệm|shop|homestay|cửa hàng|xe) (của |nhà )?(mình|em|tui|tôi|tao|anh|chị|e|t)|(mình|em|tui|tôi|anh|chị) (có|mở|bán|làm) (một |1 )?(quán|tiệm|shop|homestay|cửa hàng|xe))\b/).test(` ${raw.toLowerCase()} `);
+        const ruleBiz = bizAct(raw) || ownerBizStory(raw) || rtA.top === "biz" || ownQ;
+        const otherTop = rtA.top && rtA.top !== "biz" ? (rtA.score[rtA.top] ?? 0) - (rtA.score.biz ?? 0) : 0;
+        if ((ctA.p >= 0.75 && otherTop <= 0 && (ruleBiz || ctA.p >= 0.9)) || (ruleBiz && otherTop <= 1)) {
+          const bz = bizFor(raw);
+          return localReply(q, { ...bz, routed: "arb-biz", ...(import.meta.env.DEV ? { evWhy: `phân xử: bộ phân loại biz ${(ctA.p * 100).toFixed(0)}%; ${rtA.why.join("; ")}` } : {}) });
+        }
+      }
+    }
     // 02/12 (B1 — lib/viAnalyze.focusOf): câu có vế phụ đã GIẢM NHẸ trước từ chuyển ý chính ("đau lưng chút thôi, CÁI CHÍNH LÀ chia tay…"),
     //   hoặc phần bị PHỦ ĐỊNH trước "chỉ / mà" ("mẹ không bị cao huyết áp, CHỈ hay chóng mặt") → đọc theo phần chính; bong bóng vẫn hiện
     //   đúng câu người dùng gõ (như lượt chạy lại 28/11). Không áp dụng khi câu có tín hiệu nguy hiểm (đọc cả câu cho chắc).

@@ -285,3 +285,16 @@ trong phòng — từng ra "bị người nhà không hiểu thì tủi thân"),
 nó (từng ra CHỈ ĐƯỜNG Google Maps), xe bốc khói, người bị đánh nằm giữa đường, "gas leak"; câu ngắn nối lượt trước ("đập cửa nhà em" →
 "em ở một mình") giữ đúng mạch an toàn. Sửa lỗi bộ phân loại: bỏ bớt đặc trưng làm lệch chuẩn hoá giữa Python và TS → giờ giữ hết.
 Sau sửa + dạy lại: 62,0%. Toàn bộ test 3.334 qua.
+
+## 19. Bộ phân xử (bước 2) + lưới an toàn học từ dữ liệu — đo trên bộ CHƯA THẤY GPT-1701–1900 (04/12)
+
+Bộ 1701–1900 tới khi bộ phân xử đã viết xong → đo thật, chưa nhìn câu nào:
+• Bản đang chạy trên app (trước bộ phân xử): 57,5% · 20,5% sai tự tin.
+• Thêm bộ phân xử (kinh doanh + tarot đi thẳng khi bộ phân loại chắc và luật không chỉ hướng khác; lưới tâm sự): **57,0%** — KHÔNG tăng.
+  (Trên n1700 / doclap bộ phân xử có +4,5 / +5 — nhưng em đã xem lỗi n1700 khi viết nó ⇒ phần tăng đó là "đã thấy", không tổng quát.)
+• Thêm lưới an toàn học từ dữ liệu (bộ phân loại thấy câu nguy hiểm mà câu đáp đang bí → thẻ 113 / 114 / 115): 59,5%.
+• Sửa 6 câu nguy hiểm còn lọt (nuốt pin cúc áo, đổ xăng doạ phóng hoả, bị cướp mà kẻ cướp còn bám theo, mang dao tới chỗ làm, đòi mã OTP,
+  bị doạ mà kẻ đó biết chỗ làm) — "nửa thấy" — rồi thu hẹp lưới an toàn (bản đầu báo động nhầm 8 test hội thoại như "mình không bị
+  mất ngủ", "đi cf"): **61,0%** với bộ phân loại chưa dạy bộ này; câu nguy hiểm thiếu lời cấp cứu 9 → 1. Dạy thêm bộ này: 65,5%.
+Bài học: 65 / 81 câu sai thì bộ phân loại đã biết đúng mảng — chỗ mất là PHẦN TRẢ LỜI của từng mảng (nhiều câu sức khoẻ / nấu ăn / tâm sự
+chưa có nội dung đúng ý) và các lớp nhiều lượt; cho bộ phân loại giành mạnh hơn thì vỡ test hội thoại. Toàn bộ test 3.348 qua.
