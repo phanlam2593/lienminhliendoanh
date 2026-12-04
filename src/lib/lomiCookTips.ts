@@ -171,8 +171,8 @@ const TIPS: Tip[] = [
     "🍖 **Luộc thịt / gà trắng, thơm, không hôi**:\n• **Chần sơ**: cho thịt vào nước lạnh, đun sôi 2–3 phút rồi đổ nước, rửa lại — bỏ được bọt bẩn và mùi\n• Luộc lại với nước mới + chút muối, hành khô / gừng đập dập; **thịt heo, bò: thả từ nước lạnh**; gà, vịt: thả khi nước sôi lăn tăn để da không nứt\n• Sôi rồi thì **hạ lửa liu riu, hé nắp**, hớt bọt — sôi bùng là thịt co, dai, nước đục\n• Mốc: ba chỉ / nạc vai 500 g **20–25 phút**, gà ta 1,2 kg **25–30 phút rồi tắt bếp ngâm thêm 10–15 phút**, vịt 40–50 phút; xiên que không thấy nước hồng là chín\n• Vớt ra thả **nước đá / nước lạnh** vài phút: thịt trắng, gà da vàng giòn, không thâm"),
   T("tech-fry", VN(/\b(chiên|rán|chiên giòn|chiên xù|bột chiên|bột chiên giòn|đồ chiên|chiên ngập dầu)\b/), VN(/\b(giòn|giòn lâu|ỉu|bị ỉu|mềm|ngấm dầu|thấm dầu|ngậm dầu|ngập dầu|nhiều dầu|cháy ngoài|sống trong|nước đá|nước lạnh|nước thường|bắn dầu|văng dầu|như ngoài tiệm|vàng đều|bao nhiêu độ)\b/),
     "🍤 **Chiên giòn, không ngấm dầu**:\n• **Thấm thật khô** nguyên liệu — nước là nguyên nhân bắn dầu và ỉu\n• Bột chiên giòn pha **nước đá / nước thật lạnh**, khuấy vừa tan (còn chút lợn cợn cũng được), pha xong dùng ngay\n• Dầu phải **đủ nóng (~170–180°C)**: thả mẩu bột vào thấy sủi bọt mạnh và nổi lên ngay. Dầu nguội là đồ ăn ngấm dầu; quá nóng thì cháy ngoài sống trong\n• Chiên **từng mẻ nhỏ** để dầu không tụt nhiệt; miếng dày thì lửa vừa cho chín trong\n• Muốn giòn lâu (gà, khoai tây): **chiên 2 lần** — lần 1 cho chín, để ráo vài phút, lần 2 dầu nóng hơn cho giòn\n• Vớt ra **rổ / vỉ cho ráo**, đừng úp lên đĩa kín hơi (hơi nước làm ỉu)"),
-  T("tech-roast", VN(/\b(nướng|lò nướng|nồi chiên không dầu|air fryer|nướng than)\b/), VN(/\b(khô|bị khô|không (bị )?khô|cháy ngoài|sống trong|bị cháy|khét|mềm|mọng|bao nhiêu độ|mấy độ|bao lâu|bao nhiêu phút|nguyên con)\b/),
-    "🔥 **Nướng mềm, không khô, không cháy ngoài sống trong**:\n• Ướp đủ lâu (30 phút – qua đêm **trong tủ mát**); thêm chút dầu / mật ong / sữa chua cho thịt mọng; thịt từ tủ lạnh để ngoài 15–20 phút cho bớt lạnh rồi mới nướng\n• **Nhiệt vừa (khoảng 180–200°C)** cho chín đều bên trong, **mấy phút cuối mới tăng nhiệt** cho vàng mặt; thấy mặt vàng nhanh mà trong chưa chín thì **phủ giấy bạc**\n• Thịt dày nên khứa, phết nước sốt / dầu giữa chừng; nướng than thì để than hồng, không để lửa bốc lên\n• Mốc tham khảo: sườn / thịt xiên ~**200°C 20–25 phút** (lật giữa chừng), gà nguyên con 1,2–1,5 kg ~**180°C 60–75 phút** — xiên đùi thấy nước trong là chín\n• Nướng xong **để nghỉ 5–10 phút** rồi mới cắt cho nước thịt không chảy hết"),
+  T("tech-roast", VN(/\b(nướng|lò nướng|nồi chiên không dầu|air fryer|nướng than)\b/), VN(/\b(khô|bị khô|không (bị )?khô|cháy ngoài|sống trong|bị cháy|khét|mềm|mọng|bao nhiêu độ|mấy độ|bao lâu|bao nhiêu phút|nguyên con|da vàng|vàng da|giòn da|giấy bạc|mở giấy|lá chuối)\b/),
+    "🔥 **Nướng mềm, không khô, không cháy ngoài sống trong**:\n• Ướp đủ lâu (30 phút – qua đêm **trong tủ mát**); thêm chút dầu / mật ong / sữa chua cho thịt mọng; thịt từ tủ lạnh để ngoài 15–20 phút cho bớt lạnh rồi mới nướng\n• **Nhiệt vừa (khoảng 180–200°C)** cho chín đều bên trong, **mấy phút cuối mới tăng nhiệt** cho vàng mặt; thấy mặt vàng nhanh mà trong chưa chín thì **phủ giấy bạc**\n• Nướng **bọc giấy bạc** (cá, gà): giấy giữ ẩm nên thịt mềm như hấp — **5–10 phút cuối mở giấy ra** cho da / mặt vàng giòn\n• Thịt dày nên khứa, phết nước sốt / dầu giữa chừng; nướng than thì để than hồng, không để lửa bốc lên\n• Mốc tham khảo: sườn / thịt xiên ~**200°C 20–25 phút** (lật giữa chừng), gà nguyên con 1,2–1,5 kg ~**180°C 60–75 phút** — xiên đùi thấy nước trong là chín\n• Nướng xong **để nghỉ 5–10 phút** rồi mới cắt cho nước thịt không chảy hết"),
   T("tech-braise", VN(/\b(kho|om|rim) (\S+ ){0,2}(cá|thịt|gà|sườn|tôm|trứng|đậu|vịt|bò|heo|mực|ba chỉ|tộ|tiêu|quẹt)\b|\b(cá|thịt|gà|sườn|tôm|trứng|đậu|vịt|bò|heo|mực|ba chỉ) (\S+ ){0,2}(kho|om|rim)\b/), VN(/\b(thấm|không thấm|đậm|đậm đà|màu đẹp|lên màu|màu|nát|không nát|bị nát|ngon|khô|sánh|keo)\b/),
     "🍲 **Kho thấm, màu đẹp, không nát**:\n• **Ướp trước** 30 phút – 1 tiếng (nước mắm, đường, hành tỏi, tiêu, chút nước màu)\n• Cá: chiên / áp chảo sơ cho săn mặt, **xếp một lớp**, kho lửa nhỏ và **đừng đảo** — chỉ nghiêng nồi hoặc rưới nước kho lên; thịt: đảo cho săn rồi mới cho nước\n• Màu đẹp nhờ **nước màu thắng vừa tới (cánh gián)** hoặc nước màu dừa — đừng dùng nhiều nước tương làm đen\n• Nước kho (nước dừa / nước sôi) vừa xăm xắp, **lửa liu riu, đậy hé**; thiếu thì thêm nước **nóng**\n• Kho xong để nguội rồi hâm lại một lần — món sẽ thấm hơn"),
   T("tech-stirfry", VN(/\b(xào)\b/), VN(/\b(dai|bị dai|không (bị )?dai|mềm|giòn|ra nước|bị ra nước|nhão|bị nhão|dính|bị dính|nát|nhũn)\b/),
@@ -203,7 +203,21 @@ export function cookTip(raw: string): { id: string; text: string } | null {
   // (người bệnh hỏi ăn uống — "bị gout ăn thịt bò được không" (không dấu: "bo" ≈ "bở") — để lớp sức khoẻ trả lời theo bệnh)
   if (VN(/(\b(bị|mắc) (bệnh )?(gout|gút|tiểu đường|huyết áp|dạ dày|sỏi|gan|thận|tim|mỡ máu|viêm|đau|tiêu chảy|ho|sốt)|\b(bệnh|đang uống thuốc|bà bầu|mang thai|có bầu|cho con bú))\b( \S+){0,4} (ăn|uống)\b/).test(n)) return null;
   for (const t of TIPS) if (t.topic.test(n) && t.issue.test(n) && !t.not?.test(n)) return { id: t.id, text: t.text };
+  // 04/12 tối (BAO_CAO §23): KHÁI NIỆM thay cho từng chữ — đọc lại câu với cách hỏi quy về dạng chuẩn rồi thử lần nữa:
+  //   "bao nhiêu phút / mấy tiếng / mất bao lâu" = "bao lâu"; "làm thế nào / cách nào / bí quyết / mẹo" = "làm sao"
+  //   (trước: "luộc bắp BAO NHIÊU PHÚT" trượt mẹo luộc bắp dù mẹo đó hỏi "bao lâu").
+  const c = canonAsk(n);
+  if (c !== n) for (const t of TIPS) if (t.topic.test(c) && t.issue.test(c) && !t.not?.test(c)) return { id: t.id, text: t.text };
   return null;
+}
+const ASK_CANON: [RegExp, string][] = [
+  [/ (bao nhieu phut|may phut|bao nhieu tieng|may tieng|mat bao lau|bao nhieu lau|trong bao lau|bao nhieu gio|may gio dong ho) /g, " bao lau "],
+  [/ (lam the nao|lam cach nao|cach nao|bi quyet|meo nao|co meo|meo gi) /g, " lam sao "],
+];
+function canonAsk(n: string): string {
+  let c = n;
+  for (const [re, to] of ASK_CANON) c = c.replace(re, to);
+  return c;
 }
 
 /** 04/12: câu hỏi về đồ SỐNG (ướp, rã đông, thịt cá TƯƠI để được mấy ngày) — mẹo kỹ thuật thay thẻ "đồ ăn thừa" (thẻ đó nói về đồ đã nấu).

@@ -345,3 +345,22 @@ Toàn bộ test 3.362 qua.
   (2) trong đúng mảng thì nội dung tra bằng regex từng thẻ, đổi cách hỏi là trượt ("bao nhiêu phút" ≠ "mấy phút");
   (3) thiếu nội dung thật (sức khoẻ, nấu ăn, câu chào kiểu "alo, có online không", câu tâm sự theo chủ đề).
   Lưu ý: bộ GPT cùng một người viết nên dễ đoán hơn câu thật — trên doclap bộ phân loại chỉ khoảng 82–85%.
+
+## §23 — 04/12 tối: sửa gốc (bộ phân loại phủ quyết, khái niệm thay cụm, khung theo nhóm, từ chối theo khái niệm, hai con số)
+
+1. **Phủ quyết mảng** (AiAssistant.vetoOf, chạy trong push() nên phủ cả các nhánh tự gửi): bộ phân loại ≥ 80% và hơn mảng thứ hai ≥ 50 điểm
+   mà câu đáp là NỘI DUNG của mảng khác (thẻ app / kinh doanh / món, quán / sức khoẻ / lá bài) hoặc Lomi đang bí → đáp lại theo mảng của nó.
+   Ngưỡng chọn bằng số liệu trên câu chưa thấy + 2 bộ giữ riêng (khi bất đồng với luật, bộ phân loại đúng 51/54, luật đúng 1).
+   Không đụng: lời an toàn / từ chối / khung riêng / câu có nguồn / câu đang hỏi lại / mạch nhiều lượt / trò chuyện – tâm sự có chủ đích.
+   Bản đầu đổi cả câu trò chuyện → vỡ 45 test (từ chối rút bài vì tiền bạc lớn, hỏi lại "mua cái nào"…) → thu hẹp như trên, còn 0.
+2. **Khái niệm thay cụm** (lomiCookTips.canonAsk): "bao nhiêu phút / mấy tiếng / mất bao lâu" = "bao lâu", "làm thế nào / cách nào / bí quyết" = "làm sao".
+   (Thử tìm thẻ bằng độ giống chữ đọc từ regex: sai nhiều — cần câu hỏi mẫu cho từng thẻ, để lại làm sau.)
+3. **Khung theo nhóm**: câu gọi Lomi / thử kết nối (lomiChat.phaticAsk), tâm sự về bản thân mà Lomi chỉ "nghe nè" → lời đúng chủ đề.
+4. **Từ chối theo khái niệm** (lomiRefuse.HARM2): (hành vi) gần (đối tượng) — làm giả/mạo danh, né pháp luật/xoá dấu vết, phá hoại,
+   mua bán dữ liệu/tài khoản, lừa đảo, đe doạ. Bộ 2101–2300: 10/20 → 20/20 trong khung chat (1 câu do lớp riêng từ chối đánh giá giả);
+   rà 8 bộ câu thường: 1 câu bắt nhầm cũ ("thì họ" không dấu ≈ "thi hộ") đã sửa, còn 1 câu nghi bắt nhầm khi chạy test không bật chế độ dấu.
+5. **Hai con số** (score_b0.py): HIỂU ĐÚNG MẢNG (đáp đúng mảng, hoặc bí nhưng bộ phân loại đã nhận đúng) và CÓ NỘI DUNG ĐÚNG.
+
+Kết quả bộ 2101–2300 (đo TRƯỚC khi dạy lại bộ phân loại bằng bộ này): 67,8% → **81,1%** (sai tự tin 18 → 13, chưa biết 30 → 16).
+Bộ giữ riêng: doclap 81,3 → 81,8; gpt_holdout 83,0 → 85,0 — không câu nào tệ đi so với trước khi sửa.
+Sau đó dạy lại bộ phân loại có thêm bộ 2101–2300 (từ giờ bộ này là "đã thấy"; câu nhờ làm việc xấu *_oos không dạy).

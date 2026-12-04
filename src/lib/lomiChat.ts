@@ -96,6 +96,22 @@ function greetText(n = ""): string {
   return tail ? `${g} ${tail}` : g;
 }
 const GREET_SHORT = ["Chào bạn nha 👋", "Hé lô 👋", "Chào chào 😄", "Hi bạn 👋"];
+/** 04/12 tối: câu GỌI Lomi / thử xem Lomi có đó không / mời tám chuyện — không kèm việc gì cần làm. */
+export function phaticAsk(raw: string): boolean {
+  const n = ` ${normalizeVi(raw)} `;
+  if (n.trim().split(/\s+/).length > 14) return false;
+  const call = /\b(lomi|alo|a lo|hu hu|ho ho|ê|e oi|em oi|tro ly)\b/.test(n);
+  const check = /\b(online|hoat dong|co mat|o day|co do|dau roi|em dau|bao danh|kiem tra mic|mic|mot hai ba|ket noi|tin hieu|bat tay|tha tim|tam (chut|vai cau|xiu|chuyen)|noi chuyen (chut|xiu)|tro chuyen|ghe choi|gap nhau|nang luong tich cuc|nghe ro|con thuc|ranh khong|ban khong|co ban|xin nghe|tong dai|thanh cong chua)\b/.test(n);
+  const task = /\b(tim|quan|an gi|benh|dau|thuoc|boi|tarot|xem bai|app|tai khoan|dang|ban hang|kinh doanh|nau|lam sao|cach)\b/.test(n);
+  return call && check && !task;
+}
+/** 04/12: câu gọi / thử kết nối / chào kiểu khác ("alo có online không", "kiểm tra mic một hai ba", "Lomi báo danh coi") mà bộ phân loại
+ *  chắc là chào hỏi — đáp có mặt + chào theo buổi. */
+export function phaticReply(raw: string): string {
+  const n = normalizeVi(raw);
+  const on = /\b(online|hoat dong|ket noi|tin hieu|co o day|co mat|dau roi|em dau|bao danh|mic|nghe ro|nghe khong|nghe hong|thuc khong)\b/.test(n);
+  return on ? `Lomi đây, nghe rõ nè 👋 ${greetText(n)}` : greetText(n);
+}
 
 // ── Nhận ra câu chào linh hoạt (01/10): "chào lomi nhee", "hello lomi nhaaa", "chào bạn nha lomi ơi",
 // "alo lomi ơiii"… = TỪ CHÀO ở đầu + phần còn lại toàn từ đệm. Còn "chào lomi, buồn quá" thì chào lại

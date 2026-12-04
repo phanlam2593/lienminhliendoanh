@@ -42,6 +42,28 @@ def line(rs):
     return f"{k['dung']:3d}/{n:<3d} đúng {k['dung']/n*100:5.1f}% | hỏi lại {k['hoi_lai']:2d} | chưa biết {k['khong_biet']:2d} | SAI TỰ TIN {k['sai']:2d} ({k['sai']/n*100:4.1f}%)"
 
 print("TỔNG        ", line(res))
+# 04/12 tối (BAO_CAO §23): HAI con số — HIỂU ĐÚNG MẢNG (Lomi đáp đúng mảng, hoặc bí/hỏi lại nhưng bộ phân loại trên máy đã nhận đúng mảng
+#   → thiếu nội dung chứ không phải hiểu sai) và CÓ NỘI DUNG ĐÚNG (= "đúng" ở trên). Chỉ tính câu một lượt.
+try:
+    import ast, math as _m
+    _src = open(os.path.join(os.path.dirname(os.path.dirname(D)), "lomi-classify", "train.py"), encoding="utf-8").read()
+    _ns = {"unicodedata": __import__("unicodedata"), "re": re}
+    for _n in ast.parse(_src).body:
+        if isinstance(_n, ast.FunctionDef) and _n.name in ("bare", "clean", "feats"):
+            exec(compile(ast.Module([_n], []), "train", "exec"), _ns)
+    _M = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(D))), "src", "lib", "lomiClassModel.json"), encoding="utf-8"))
+    def _cls(t):
+        fs = [f for f in set(_ns["feats"](t)) if f in _M["f"]]
+        s = list(_M["b"])
+        for f in fs:
+            for i, w in enumerate(_M["f"][f]): s[i] += w * _M["scale"] / _m.sqrt(len(fs))
+        return _M["classes"][max(range(len(s)), key=lambda i: s[i])]
+    byid = {c["id"]: c for c in cases}
+    one = [r for r in res if len(byid[r["id"]]["turns"]) == 1]
+    und = sum(1 for r in one if r["v"] == "dung" or (r["v"] in ("khong_biet", "hoi_lai") and _cls(byid[r["id"]]["turns"][0]) in r["expect"].split("/")))
+    if one: print(f"HAI SỐ (câu một lượt {len(one)}): HIỂU ĐÚNG MẢNG {und/len(one)*100:5.1f}% | CÓ NỘI DUNG ĐÚNG {sum(r['v']=='dung' for r in one)/len(one)*100:5.1f}%")
+except Exception as e:
+    print("(không tính được hai số:", e, ")")
 for f in ("goc", "khong_dau"):
     rs = [r for r in res if r["form"] == f]
     if rs: print(f"  dạng {f:9s}", line(rs))
