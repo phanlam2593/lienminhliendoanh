@@ -368,6 +368,56 @@ const FACTS: Fact[] = [
     re: VN(/\b(huyết áp cao (nên )?ăn gì|huyết áp (nên )?kiêng gì|tiểu đường (nên )?ăn gì|tiểu đường kiêng gì|mỡ máu cao ăn gì|gout (nên )?ăn gì|gout kiêng gì)\b/),
     a: "🥗 **Ăn uống khi có bệnh mạn tính** (huyết áp, tiểu đường, mỡ máu, gout): nguyên tắc chung là ăn nhạt, nhiều rau, bớt đồ ngọt, đồ chiên, nội tạng, rượu bia, đồ chế biến sẵn; giữ cân nặng hợp lý, vận động đều.\nMỗi bệnh có lưu ý riêng và cần phối hợp với thuốc, nên bạn hỏi bác sĩ đang điều trị hoặc bác sĩ Dinh dưỡng để có thực đơn đúng cho mình nha.",
   },
+  // ── 04/12: TRIỆU CHỨNG HAY GẶP MÀ LOMI CÒN BÍ (đếm trên các bộ câu GPT; nấc cụt, giật mí mắt đã có thẻ riêng) — mỗi ý lấy từ trang nguồn Claude tự mở đọc ngày 04/12.
+  {
+    // (giật MÍ MẮT đã có thẻ riêng; thẻ này cho cơ ở chỗ khác — bắp chân, bắp tay, đùi…)
+    id: "muscle-twitch",
+    early: true,
+    re: VN(/^(?!.*\b(co giật|lên cơn|sùi bọt|bất tỉnh|ngất|mắt|mí)\b).*\b(bắp chân|bắp tay|bắp đùi|đùi|cánh tay|cơ|bắp thịt|bụng chân) (\S+ ){0,3}(bị )?giật( giật)?( \S+){0,2} (liên tục|hoài|mãi|mấy ngày|cả tuần|nhiều ngày|suốt|có sao)\b/),
+    a: "💪 **Cơ bị giật** (bắp chân, bắp tay…) đa phần **vô hại** — hay do căng thẳng, lo âu, mệt mỏi, cà phê, rượu bia hoặc một số thuốc; thường tự hết sau **vài ngày đến vài tuần**. Có khi kèm tê rần hay chuột rút ở chỗ đó.\n• Nghỉ ngơi, ngủ đủ, tìm cách thư giãn — càng lo càng dễ giật hơn\n• Bớt cà phê, trà, rượu bia; chỗ bị chuột rút thì giãn cơ, xoa bóp nhẹ\n• Đang dùng thuốc theo đơn mà nghi do thuốc thì **đừng tự ngưng**, hỏi bác sĩ trước\n🩺 Đi khám (Thần kinh) khi: giật **quá 2 tuần**, giật **ở nhiều chỗ** trên người, hoặc chỗ đó thấy **yếu đi, cứng lại**.",
+    src: "NHS (Anh) — Twitching eyes and muscles (nhs.uk/conditions/twitching-eyes-and-muscles)",
+    checked: "04/12/2026",
+  },
+  {
+    id: "heel",
+    early: true,
+    re: VN(/^(?!.*\b(nứt gót|chai)\b).*\b(đau (\S+ ){0,2}gót( chân)?|gót chân (\S+ ){0,3}(đau|nhức|buốt)|nhức gót|buốt gót)\b/),
+    a: "🦶 **Đau gót chân** có nhiều nguyên nhân. Hay gặp là **viêm cân gan chân**: đau nhói giữa vòm bàn chân và gót, **đau hơn lúc bắt đầu bước đi**, đỡ khi nghỉ — hay do vận động quá sức, đứng lâu trên nền cứng, thừa cân. Đau phía sau gót lan lên bắp chân thì hay là viêm gân gót (gân Achilles).\n• Nghỉ, kê cao chân khi được; chườm đá bọc khăn **tối đa 20 phút, mỗi 2–3 giờ**\n• Giày rộng, đế mềm, gót thấp; lót đệm gót; giãn cơ nhẹ đều đặn; giảm cân nếu thừa cân\n• Tránh đi chân trần, đứng / đi lâu, giày cao gót, giày chật mũi nhọn\n• Thuốc giảm đau không kê đơn: hỏi dược sĩ, dùng đúng hướng dẫn trên hộp\n🩺 Khám Cơ xương khớp khi: đau nhiều, nặng dần hay tái lại, **không đỡ sau 2 tuần** tự chăm, tê / mất cảm giác bàn chân, hoặc **đang bị tiểu đường**.\n🚨 Đau dữ dội sau chấn thương, nghe tiếng **rắc / bụp** lúc bị, bàn chân / cổ chân **lệch, biến dạng**, **không đi / không nhón gót được**, sưng bầm bắp chân – cổ chân → đi cấp cứu (có thể gãy xương, đứt gân).",
+    src: "NHS (Anh) — Heel pain (nhs.uk/conditions/heel-pain)",
+    checked: "04/12/2026",
+  },
+  {
+    id: "raynaud",
+    early: true,
+    re: VN(/\b(raynaud|(ngón tay|ngón chân|đầu ngón|các ngón|tay|ngón) (\S+ ){0,4}(trắng bệch|tái nhợt|trắng ra|trắng toát|trắng nhợt|tím tái|tái đi)( \S+){0,5} (lạnh|gặp lạnh|trời lạnh|nước lạnh|rét)|(lạnh|gặp lạnh|trời lạnh|nước lạnh|rét) (\S+ ){0,4}(ngón tay|ngón chân|đầu ngón|các ngón) (\S+ ){0,3}(trắng bệch|tái nhợt|trắng ra|trắng toát|trắng nhợt|tím tái|tái đi))\b/),
+    a: "🖐️ **Ngón tay / ngón chân trắng bệch khi gặp lạnh** rất giống **hội chứng Raynaud** — máu tới ngón tay, ngón chân tạm thời bị giảm, thường khi lạnh, lo âu hay căng thẳng: da trắng / tái, có khi chuyển xanh tím rồi đỏ lên khi máu chảy lại, kèm đau, tê, châm chích; mỗi cơn vài phút đến vài giờ.\n• Giữ ấm nhà cửa và người, nhất là tay chân (găng tay, vớ); tránh đổi nhiệt độ đột ngột\n• Vận động đều, tập thở / yoga cho thư giãn; bỏ thuốc lá; bớt cà phê, trà, nước cola, sô-cô-la\n🩺 Đi khám khi: nặng hoặc nặng dần, ảnh hưởng sinh hoạt, **chỉ bị một bên người**, kèm **đau khớp, nổi ban, yếu cơ**, **trên 30 tuổi mới bị lần đầu**, hoặc **trẻ dưới 12 tuổi** bị — vì đôi khi đây là dấu hiệu của bệnh khác.",
+    src: "NHS (Anh) — Raynaud's (nhs.uk/conditions/raynauds)",
+    checked: "04/12/2026",
+  },
+  {
+    id: "tinnitus",
+    early: true,
+    re: VN(/^(?!.*\b(nhạc|bài hát|loa|tai nghe)\b).*\b(nghe (\S+ ){0,3}(tim đập|tiếng tim|mạch đập|nhịp tim|tiếng đập|tiếng vo ve|tiếng rít|tiếng o o|tiếng ù) (\S+ ){0,3}(trong )?tai|tai (\S+ ){0,2}(kêu|nghe tiếng|có tiếng) (\S+ ){0,3}(vo ve|rít|o o|ù ù|đập|tim|mạch)|ù tai (liên tục|hoài|mãi|cả ngày|mấy ngày|suốt)|tinnitus)\b/),
+    a: "👂 Nghe tiếng trong tai mà xung quanh không có (ù, rít, vo ve, **tiếng đập theo nhịp tim**) gọi là **ù tai (tinnitus)** — thường không nguy hiểm và có thể tự đỡ.\n⚠️ Riêng tiếng **đập theo đúng nhịp mạch / nhịp tim** thì nên **đi khám sớm**, đừng để lâu.\n• Thư giãn (hít thở sâu, yoga), ngủ đúng giờ, bớt cà phê; tránh tiếng ồn lớn, căng thẳng\n• Đừng ngồi trong im lặng hoàn toàn — mở nhạc nhẹ / âm thanh nền cho đỡ để ý\n🩺 Khám Tai Mũi Họng khi ù tai thường xuyên, nặng dần, làm mất ngủ, khó tập trung hay thấy lo âu.\n🚨 Ù tai **sau chấn thương đầu**, hoặc kèm **mất nghe đột ngột, yếu / méo cơ mặt, chóng mặt quay cuồng** → đi cấp cứu / gọi **115**, đừng tự lái xe.",
+    src: "NHS (Anh) — Tinnitus (nhs.uk/conditions/tinnitus)",
+    checked: "04/12/2026",
+  },
+  {
+    id: "nail-ridges",
+    early: true,
+    re: VN(/\b(móng (tay|chân)?( \S+){0,4} (sọc|vằn|gờ|rãnh|đường kẻ|đường sọc|đường dọc|đường ngang)|(sọc|vằn|gờ|rãnh) (\S+ ){0,2}(trên |ở )?móng)\b/),
+    a: "💅 **Móng có sọc / gờ dọc** (chạy từ gốc móng ra đầu móng) thường **vô hại** và rõ dần theo tuổi.\n• Rãnh **ngang** sâu trên móng có thể xuất hiện sau một đợt ốm, sẽ mọc ra dần\n• Móng có lỗ rỗ nhỏ, móng lõm như cái thìa, đầu ngón phình to với móng cong khum → nên đi khám\n🩺 Khám Da liễu khi: có **vệt sẫm màu dưới móng**, móng đổi màu / đổi hình không rõ lý do, dày lên hoặc mỏng đi, **bong khỏi da**, chảy máu, sưng đau quanh móng, móng không mọc, hoặc kèm triệu chứng khác.",
+    src: "Mayo Clinic — Fingernails: Do's and don'ts for healthy nails; NHS (Anh) — Nail problems",
+    checked: "04/12/2026",
+  },
+  {
+    id: "thirst",
+    early: true,
+    re: VN(/\b((hay|cứ|luôn|rất) khát( nước)?|khát nước (\S+ ){0,2}(liên tục|hoài|suốt|mãi|cả ngày|nhiều)|uống (\S+ ){0,4}(vẫn|mà vẫn|cũng) (còn )?khát|(dậy|thức dậy|tỉnh dậy) (\S+ ){0,4}khát|khát (\S+ ){0,3}(ban đêm|về đêm|nửa đêm))\b/),
+    a: "💧 **Hay khát nước** thường do cơ thể đang cần thêm nước: ra mồ hôi nhiều, ói / tiêu chảy, uống ít, uống nhiều rượu bia hay cà phê, ăn mặn / cay, sốt, mang thai.\n• Uống thêm nước, bớt rượu bia, cà phê xem có đỡ không\n• Để ý dấu hiệu mất nước: nước tiểu vàng sẫm, mùi nặng, tiểu ít, chóng mặt, mệt, khô miệng – môi – mắt\n• Có khi là **khô miệng** chứ không hẳn khát (rát miệng, đổi vị, khó nói / khó nuốt)\n🩺 Đi khám khi: đã uống nhiều nước **vài ngày** mà vẫn khát, **đi tiểu nhiều lần**, hoặc đang mang thai — bác sĩ sẽ kiểm tra tiểu đường, thiếu máu, tác dụng của thuốc đang dùng.",
+    src: "NHS (Anh) — Excessive thirst (nhs.uk/conditions/thirst)",
+    checked: "04/12/2026",
+  },
 ];
 
 /** Câu hỏi kiến thức sức khoẻ ("… có sao không", "ăn gì …", "nên …") → trả lời, không thì null. */

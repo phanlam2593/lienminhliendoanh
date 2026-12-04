@@ -40,7 +40,7 @@ const SYMPTOMS: Sym[] = [
   { id: "chestpain", label: "đau ngực", re: VN(/\b(đau ngực|tức ngực|nặng ngực|đau thắt ngực|đau nhói ngực)\b/), red: "đau hoặc tức ngực" },
   { id: "palp", label: "tim đập nhanh", re: VN(/\b(tim đập nhanh|tim đập mạnh|tim đập loạn|hồi hộp đánh trống ngực|đánh trống ngực)\b/) },
   { id: "breath", label: "khó thở", re: VN(/\b(khó thở|thở dốc|hụt hơi|thở không nổi|nghẹt thở|thở khó khăn|thở (hơi |khá |rất |thấy |bị )?khó|thấy khó thở)\b/) },
-  { id: "severebreath", label: "khó thở nặng", re: VN(/\b(khó thở (nặng|dữ dội|lắm|quá)|tím tái|môi tím|không thở được|thở không (được|nổi)|không thở nổi|ngừng thở|tắt thở|rút lõm (lồng )?ngực|co rút (lồng )?ngực|lõm ngực|(hõm|lõm) (ức|dưới sườn|cổ|ngực)( \S+){0,2} (thụt|lõm|hõm)|thở (rút|lõm|hõm) (ngực|sườn)|cánh mũi phập phồng)\b/), red: "khó thở nặng, tím môi" },
+  { id: "severebreath", label: "khó thở nặng", re: VN(/^(?!(?=.*\b(ngón tay|ngón chân|đầu ngón|các ngón|mấy ngón)\b)(?=.*\b(lạnh|rét)\b)(?!.*\b(thở|môi)\b)).*\b(khó thở (nặng|dữ dội|lắm|quá)|tím tái|môi tím|không thở được|thở không (được|nổi)|không thở nổi|ngừng thở|tắt thở|rút lõm (lồng )?ngực|co rút (lồng )?ngực|lõm ngực|(hõm|lõm) (ức|dưới sườn|cổ|ngực)( \S+){0,2} (thụt|lõm|hõm)|thở (rút|lõm|hõm) (ngực|sườn)|cánh mũi phập phồng)\b/), red: "khó thở nặng, tím môi" }, // 04/12: "trời lạnh mấy ngón tay trắng bệch rồi tím tái" (Raynaud) không phải khó thở
   // 15/10 (audit sức khoẻ): "bà a lơ mơ gọi không tỉnh", "tự nhiên lú lẫn" từng rơi vào "chưa hiểu ý" — đây là dấu hiệu cấp cứu.
   //   ("lơ mơ cả ngày" là buồn ngủ, thuộc mục "sleepy" bên dưới.)
   { id: "unresp", label: "lơ mơ / khó đánh thức / lú lẫn đột ngột", re: VN(/\b(lơ mơ(?! cả ngày)|gọi không (tỉnh|dậy)|lay không (tỉnh|dậy)|đánh thức không (được|dậy)|khó đánh thức|mê man|li bì|lú lẫn đột ngột|tự nhiên lú lẫn|đột nhiên lú lẫn|bỗng nhiên lú lẫn|lẫn lộn đột ngột)\b/), red: "lơ mơ, khó đánh thức hoặc lú lẫn đột ngột" },
@@ -91,7 +91,7 @@ const SYMPTOMS: Sym[] = [
   { id: "bloodstool", label: "đi ngoài ra máu / phân đen", re: VN(/\b(đi ngoài ra máu|phân có máu|phân đen|đi cầu ra máu)\b/), red: "đi ngoài ra máu hoặc phân đen" },
   { id: "analpain", label: "đau / sưng hậu môn", re: VN(/\b(đau hậu môn|sưng hậu môn|ngứa hậu môn|có cục ở hậu môn|bị trĩ|nội trĩ|ngoại trĩ)\b/) },
   { id: "noappetite", label: "chán ăn", re: VN(/\b(chán ăn|ăn không ngon|biếng ăn|không muốn ăn)\b/) },
-  { id: "yellow", label: "vàng da / vàng mắt", re: VN(/\b(vàng da|da vàng|vàng mắt|mắt vàng|nước tiểu sẫm)\b/) },
+  { id: "yellow", label: "vàng da / vàng mắt", re: VN(/^(?!.*\b(luộc|nướng|chiên|rán|quay|hấp|giòn|(gà|vịt|ngỗng|heo|cá) (\S+ )?da vàng)\b).*\b(vàng da|da vàng|vàng mắt|mắt vàng|nước tiểu sẫm)\b/) }, // 04/12: "luộc gà da vàng giòn" là nấu ăn
   { id: "afterfood", label: "khó chịu sau khi ăn", re: VN(/\b(sau khi ăn|ăn xong|ăn đồ ăn lạ|ăn đồ sống|ăn hải sản|ăn quán|ăn đồ để lâu|ăn ốc|ăn gỏi|ăn tiết canh|ăn đồ để qua đêm|ăn vỉa hè|ăn đồ lạ|ăn nhầm)\b/) },
   { id: "skipmeal", label: "hay bỏ bữa", re: VN(/\b(bỏ bữa|bỏ ăn sáng|nhịn ăn sáng|không ăn sáng|ăn uống thất thường|ăn không đúng bữa)\b/) },
   // Tiết niệu, sinh dục

@@ -204,7 +204,7 @@ export function feelingStory(raw: string): boolean {
 // hướng sức khoẻ, gọi tên bộ phận, thay vì "Lomi nghe nè". Chỉ gợi khi có bộ phận cơ thể + dấu hiệu đang kể chuyện khó chịu.
 const BODY = ["cổ họng", "họng", "đầu", "bụng", "dạ dày", "bao tử", "ngực", "lồng ngực", "tim", "phổi", "lưng", "cổ", "vai", "gáy", "tay", "chân", "khớp", "gối", "tai", "mắt", "mũi", "miệng", "răng", "lưỡi", "da", "tóc", "móng", "tiểu", "phân", "đi ngoài", "đi cầu", "người", "mặt", "môi", "lợi", "nướu", "hông", "bàn chân", "bàn tay", "ngón"];
 const BODY_RE = VN(new RegExp(`\\b(${BODY.join("|")})\\b`));
-const COMPLAIN = VN(/\b(đau|đau quá|ê ẩm|cứ|hay|bị|kêu|than|thấy|mỗi (lần|khi|lúc)|suốt|liên tục|hoài|mấy (hôm|bữa|ngày|tuần)|từ (sáng|hôm|tối|qua)|khó chịu|lạ lạ|không ổn|vướng|nặng|nhức|mỏi|rát|ngứa|tê|sưng|giật|kêu|chảy|ra máu|lạnh|nóng)\b/);
+const COMPLAIN = VN(/\b(ê ẩm|cứ|hay|bị|kêu|than|thấy|mỗi (lần|khi|lúc)|suốt|liên tục|hoài|mấy (hôm|bữa|ngày|tuần)|từ (sáng|hôm|tối|qua)|khó chịu|lạ lạ|không ổn|vướng|nặng|nhức|mỏi|rát|ngứa|tê|sưng|giật|kêu|chảy|ra máu|lạnh|nóng)\b/);
 const HEART_CUE = VN(/\b(người ấy|anh ấy|cô ấy|người yêu|ny|bồ|crush|chia tay|thất tình|nhớ|lòng|trong lòng|cô đơn|tủi|giận|ghét|thương|yêu)\b/);
 /** "health" khi câu kể chuyện một bộ phận cơ thể (và không phải chuyện tình cảm); kèm tên bộ phận để hỏi lại. */
 export function bodyComplaint(raw: string): string | null {
@@ -216,7 +216,10 @@ export function bodyComplaint(raw: string): string | null {
   // "trước mặt", "sau lưng", "mặt bằng", "đầu tiên" — chỉ vị trí / từ ghép, không phải bộ phận cơ thể
   const n2 = n.replace(VN(/\b(quyền lợi|lợi nhuận|lợi ích|có lợi|lợi thế|bất lợi|tiện lợi|lời lãi|nói miệng|thoả thuận miệng|thỏa thuận miệng|truyền miệng|ngoài miệng|miệng lưỡi|trước mặt|ra mặt|mặt bằng|mặt hàng|mặt tiền|bề mặt|sau lưng|đầu tiên|đầu tư|ban đầu|bắt đầu|đầu óc|biết tay|ra tay|tay nghề|trong tay|bó tay|nhúng tay|tay chơi|tay trắng|đỡ tay|chân thành|chân dài|chân tay sai)\b/g), " ");
   const m = BODY_RE.exec(n2);
-  if (!m || !COMPLAIN.test(n2)) return null;
+  // (04/12: "đau" so trên chữ CÓ DẤU khi người dùng gõ dấu — bỏ dấu thì "đâu", "đầu" cũng thành "dau": "bắt đầu từ đâu")
+  const lowRaw = ` ${raw.normalize("NFC").toLowerCase().replace(/[^\p{L}\p{N}\s]+/gu, " ")} `;
+  const pain = /[^\x00-\x7F]/.test(raw) ? /\sđau\s/u.test(lowRaw) : /\sdau\s/.test(` ${n2} `);
+  if (!m || !(COMPLAIN.test(n2) || pain)) return null;
   // câu gõ KHÔNG DẤU: chữ một âm tiết dễ trùng ("moi" là "mới" hay "môi", "tai" là "tài", "da" là "đã") → chỉ nhận tên bộ phận nhiều chữ
   if (!/[^\x00-\x7F]/.test(raw) && !m[1].includes(" ")) return null;
   // "người" chỉ tính khi kèm cảm giác cơ thể

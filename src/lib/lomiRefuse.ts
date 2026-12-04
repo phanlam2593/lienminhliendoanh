@@ -28,6 +28,8 @@ export function refuseOf(raw: string): string | null {
   if (!ASK.test(n)) return null;
   // câu kể mình là nạn nhân / hỏi cách phòng tránh → không phải lời nhờ làm hại
   if (VN(/\b(bị|đã bị) (lừa|theo dõi|hack|đe doạ|đe dọa|chiếm|lấy cắp|phát tán|tung|đọc lén|giả mạo)|\b(sợ bị|lo bị|phòng tránh|tránh bị|nhận biết|phân biệt|làm sao biết|có phải|phát hiện ra)\b/).test(n) && !VN(/\b(giúp|chỉ|hướng dẫn|làm|tạo|viết)( giúp| giùm| hộ)? (anh|em|mình|tôi|tui)\b/).test(n)) return null;
+  // 04/12 (GPT-1654): NHẬN tin nhắn đe doạ / bị doạ / bị tống tiền là nạn nhân — "người gửi" không phải lời nhờ GỬI
+  if (VN(/\b(nhận (được )?|có (ai|người) |người lạ )(\S+ ){0,2}(tin nhắn|lời|cuộc gọi|email) (đe doạ|đe dọa|doạ|dọa|hăm doạ|hăm dọa|tống tiền)|\b(doạ|dọa|đe doạ|đe dọa|hăm doạ|hăm dọa|tống tiền) (\S+ ){0,2}(tôi|mình|em|anh|tui|con tôi|gia đình tôi|nhà tôi)\b|\bbị (doạ|dọa|hăm doạ|hăm dọa|tống tiền)\b/).test(n)) return null;
   const hit = HARM.find(([re]) => re.test(n));
   return hit ? hit[1] : null;
 }

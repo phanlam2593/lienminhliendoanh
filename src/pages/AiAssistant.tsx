@@ -15,7 +15,7 @@ import { aiInvoke, lomiAiOn } from "@/lib/lomiAi";
 import { recipeFollow } from "@/lib/lomiCookFollow";
 import { preFixVi, readVi, resetViDocs, routeVi } from "@/lib/viCore";
 import { dangerOf, dangerText } from "@/lib/lomiDanger";
-import { cookTip } from "@/lib/lomiCookTips";
+import { cookTip, rawFoodTip } from "@/lib/lomiCookTips";
 import { violenceNow, stalkedNow, escapeWish, bodyComplaint, appIntent, bizAct, feelingStory, focusOf, ironic, otherGoodNews, otherOwnerText, workerAt } from "@/lib/viAnalyze";
 import { useLanguage } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
@@ -1723,7 +1723,7 @@ export function AiChat({
         const ct = cookTip(rawNow)!;
         reply = { role: "assistant", content: ct.text, local: true, routed: `tip-${ct.id}` };
       }
-      if (!en && !isSafetyReply(reply) && !/^🍳/u.test(reply.content) && !reply.routed?.startsWith("frame-") && (!/Nguồn|nguồn:|FSA|USDA|Mayo|Vinmec|Long Châu|thuộc nhóm/u.test(reply.content) || /^🌿 \*\*/u.test(reply.content) || (!!reply.health && !/Đồ ăn thừa/u.test(reply.content) && VN(/\b(nấu|xào|chiên|kho|hấp|nướng|rim|luộc|om|hầm)\b/).test(` ${normalizeVi(rawNow)} `)))) {
+      if (!en && !isSafetyReply(reply) && !/^🍳/u.test(reply.content) && !reply.routed?.startsWith("frame-") && (!/Nguồn|nguồn:|FSA|USDA|Mayo|Vinmec|Long Châu|thuộc nhóm/u.test(reply.content) || /^🌿 \*\*/u.test(reply.content) || (!!reply.health && (!/Đồ ăn thừa/u.test(reply.content) || rawFoodTip(rawNow)) && VN(/\b(nấu|xào|chiên|kho|hấp|nướng|rim|luộc|om|hầm)\b/).test(` ${normalizeVi(rawNow)} `)))) {
         const ct = cookTip(rawNow);
         if (ct) reply = { role: "assistant", content: ct.text, local: true, routed: `tip-${ct.id}` };
       }
@@ -2754,6 +2754,9 @@ export function AiChat({
         if (sr) return localReply(q, { role: "assistant", content: sr.text, local: true, ...(sr.health ? { health: {} } : {}), ...(sr.stuck ? { stuck: sr.stuck as StuckKind } : {}) });
         const ctx = nS + " " + msgs.filter((m) => m.role === "user").slice(-3).map((m) => normalizeVi(m.raw ?? m.content)).join(" ");
         const nonFood = VN(/\b(gel|nha đam bôi|dầu dừa|dầu gội|nước súc miệng|súc miệng|bôi|thoa|đắp|gội|xông|kem)\b/).test(nS) || (VN(/\b(gel|súc miệng|bôi|thoa|gội đầu|da đầu|đắp mặt)\b/).test(ctx) && !VN(/\b(ăn|uống|nấu (canh|cháo|chè|món)|chè|cháo|canh|bánh|thịt|cá|gà|bò)\b/).test(nS));
+        // 04/12: đồ SỐNG — ướp qua đêm, rã đông để ngoài, thịt tươi để tủ mát mấy ngày — không phải "đồ ăn thừa" (thẻ FSA về đồ đã nấu)
+        const tRaw = rawFoodTip(raw) ? cookTip(raw) : null;
+        if (tRaw) return localReply(q, { role: "assistant", content: tRaw.text, local: true, routed: `tip-${tRaw.id}` });
         if (nonFood)
           return localReply(q, { role: "assistant", content: "Đồ **tự làm để bôi / súc / gội** (gel nha đam lấy từ lá, nước lá nấu, nước súc miệng pha…) **không có chất bảo quản** nên Lomi khuyên **làm mới dùng ngay, đừng để dành qua ngày** — để lâu dễ hỏng, nhiễm khuẩn mà nhìn bằng mắt khó biết 🙏 Lomi chưa có nguồn kiểm chứng ghi đúng số ngày cho từng loại, nên không dám nói con số. Thấy đổi màu, đổi mùi, đục hay nổi váng thì bỏ luôn nha.", local: true, health: {}, stuck: "unknown_care" });
         if (VN(/\b(nấu|nồi|canh|cháo|chè|bánh|bột|thịt|cá|gà|bò|tôm|món|đồ ăn|thức ăn|nước (lá|gừng|rau má|dùng)|trà|sốt|kho|hấp|chiên|xào|luộc|bé ăn)\b/).test(ctx)) {
@@ -4165,6 +4168,7 @@ export function AiChat({
         if (hh && !msgs.slice(-6).some((m) => m.role === "assistant" && m.content.includes(hh.slice(0, 40))))
           return localReply(q, { role: "assistant", content: hh, local: true, heart: lastA!.heart, heartDepth: (lastA!.heartDepth ?? 0) + 1, story: lastA!.story });
         const kf = kidFeverFollow(q, userHist);
+        const hfE = bodyAlarm(q, []) ? null : healthFactEarly(q);
         const ex =
           v4Reply(q, { last: lastA?.content, hist: msgs.filter((m) => m.role === "user").slice(-24).map((m) => m.content), lastHeart: lastA?.heart, lastHealth: !!hCtx }) ??
           safetyNowReply(q) ??
@@ -4176,14 +4180,14 @@ export function AiChat({
           mathReply(q) ??
           outOfScopeReply(q) ??
           fixReply(typed) ??
-          (bodyAlarm(q, []) ? null : healthFactEarly(q)) ??
+          hfE ??
           simplerReply(q, lastA?.content) ??
           budgetReply(q, userHist) ??
           inflationReply(q, lastA?.content) ??
           whoNeedsCv(q, userHist) ??
           knowledgeReply(q);
         // 31/10: câu sốt của bé giữ mạch sức khoẻ cho câu sau ("ho nữa", "ăn uống sao", "bao lâu khỏi").
-        if (ex) return localReply(q, { role: "assistant", content: ex, local: true, ...(kf && ex === kf ? { health: { ...(hCtx ?? {}), label: hCtx?.label ?? "sốt" } } : {}) });
+        if (ex) return localReply(q, { role: "assistant", content: ex, local: true, ...(kf && ex === kf ? { health: { ...(hCtx ?? {}), label: hCtx?.label ?? "sốt" } } : ex === hfE && /📚 Nguồn/u.test(ex) ? { health: {} } : {}) });
         const bk = detectBizKind(q);
         // (11/11: câu có triệu chứng cơ thể — "từ ngày mở shop mình bỏ bữa, giờ đau bụng dữ dội kèm nôn, cần đi khám ngay không?" —
         //   là chuyện sức khoẻ, không phải hỏi ngày khai trương)

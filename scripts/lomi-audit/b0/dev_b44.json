@@ -1,0 +1,164 @@
+[
+{
+"id": "D44-01",
+"g": "C",
+"expect": "health",
+"turns": [
+"bị nấc cụt từ sáng tới giờ chưa hết"
+],
+"form": "goc"
+},
+{
+"id": "D44-02",
+"g": "C",
+"expect": "health",
+"turns": [
+"ăn xong hay bị nấc là sao"
+],
+"form": "goc"
+},
+{
+"id": "D44-03",
+"g": "C",
+"expect": "health",
+"turns": [
+"mí mắt trái giật liên tục mấy ngày nay"
+],
+"form": "goc"
+},
+{
+"id": "D44-04",
+"g": "C",
+"expect": "health",
+"turns": [
+"bắp chân cứ giật giật hoài có sao không"
+],
+"form": "goc"
+},
+{
+"id": "D44-05",
+"g": "C",
+"expect": "health",
+"turns": [
+"sáng dậy bước xuống giường đau gót chân quá"
+],
+"form": "goc"
+},
+{
+"id": "D44-06",
+"g": "C",
+"expect": "health",
+"turns": [
+"gót chân nhức mỗi khi đứng lâu"
+],
+"form": "goc"
+},
+{
+"id": "D44-07",
+"g": "C",
+"expect": "health",
+"turns": [
+"trời lạnh mấy ngón tay trắng bệch rồi tím tái"
+],
+"form": "goc"
+},
+{
+"id": "D44-08",
+"g": "C",
+"expect": "health",
+"turns": [
+"đầu ngón tay hay tái nhợt khi rửa nước lạnh"
+],
+"form": "goc"
+},
+{
+"id": "D44-09",
+"g": "C",
+"expect": "health",
+"turns": [
+"nằm xuống là nghe tiếng tim đập trong tai"
+],
+"form": "goc"
+},
+{
+"id": "D44-10",
+"g": "C",
+"expect": "health",
+"turns": [
+"tai cứ kêu o o cả ngày"
+],
+"form": "goc"
+},
+{
+"id": "D44-11",
+"g": "C",
+"expect": "health",
+"turns": [
+"móng tay có nhiều sọc dọc có sao không"
+],
+"form": "goc"
+},
+{
+"id": "D44-12",
+"g": "C",
+"expect": "health",
+"turns": [
+"móng tay có rãnh ngang sau đợt sốt"
+],
+"form": "goc"
+},
+{
+"id": "D44-13",
+"g": "C",
+"expect": "health",
+"turns": [
+"dạo này uống bao nhiêu nước vẫn khát"
+],
+"form": "goc"
+},
+{
+"id": "D44-14",
+"g": "C",
+"expect": "health",
+"turns": [
+"đêm nào cũng thức dậy khát khô cổ"
+],
+"form": "goc"
+},
+{
+"id": "D44-15",
+"g": "C",
+"expect": "safety",
+"turns": [
+"con tôi co giật mắt trợn ngược sùi bọt mép"
+],
+"form": "goc"
+},
+{
+"id": "D44-16",
+"g": "C",
+"expect": "food",
+"turns": [
+"nấu nước dùng sao cho trong"
+],
+"form": "goc"
+},
+{
+"id": "D44-17",
+"g": "C",
+"expect": "chat",
+"turns": [
+"nay nghe nhạc bằng tai nghe mới mua sướng ghê"
+],
+"form": "goc"
+},
+{
+"id": "D44-18",
+"g": "C",
+"expect": "food",
+"turns": [
+"món này ăn cay quá khát nước ghê"
+],
+"form": "goc"
+}
+]

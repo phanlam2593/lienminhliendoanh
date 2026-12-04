@@ -314,3 +314,22 @@ Bộ 1901–2100 (nhãn mới: chào hỏi, ngoài phạm vi…; 180 câu chấm
   gửi tin nhắn rác"), cách làm tài xế ("né camera") → bản mới từ chối 19/20 (lib/lomiRefuse viết bằng câu tự viết; bộ này đã xem nên
   con số 19/20 là "đã thấy").
 Toàn bộ test 3.362 qua.
+
+## §21 — 04/12: đau sau gắng sức, mẹo kỹ thuật nấu chung, thẻ triệu chứng có nguồn
+
+• Ảnh Kir gửi: "Hôm qua gồng tay, giờ tay a đau quá" → "Câu này em chưa hiểu ý". Nguyên nhân: (1) "tay đau quá" (đau đứng SAU bộ phận)
+  không được tính là than đau, (2) chưa có khung đau cơ sau gắng sức, (3) câu "chưa hiểu ý" không bị coi là trả lời yếu.
+  → lomiTriage.strainOf/strainText (nghỉ, chườm lạnh 48 giờ rồi ấm, khi nào khám, đau tay trái + tức ngực → 115).
+  Sửa kèm: "đau" so trên chữ có dấu (gõ có dấu thì "đâu", "đầu" không còn thành "đau" — "bắt đầu từ đâu" từng bị hỏi lại về "đầu").
+• Mẹo kỹ thuật nấu CHUNG (lomiCookTips tech-*): hấp, luộc thịt, chiên, nướng, kho, xào, ướp, nước dùng, rã đông, nấu cơm, nấu đậu,
+  bảo quản đồ tươi, chần — xếp cuối để mẹo riêng từng món thắng trước; món nói rõ cách nấu khác ("HẤP gà không khô") không bị mẹo thịt kho giành.
+  dev_b43 (32 câu tự viết): 6/32 → 32/32. Sửa kèm: "luộc gà da vàng" không còn bị đọc là bệnh vàng da; đồ SỐNG (ướp qua đêm, rã đông,
+  thịt tươi để mấy ngày) không còn ra thẻ "đồ ăn thừa" (FSA, về đồ đã nấu); "bảo quản" gõ thành "bao quan" ≈ "quán" không còn chặn mẹo.
+  Chú ý chữ không dấu: "kho" ≈ khó, "om" ≈ ốm, "chan" ≈ chân, "dau" ≈ đau/đâu — chủ đề mẹo phải đi kèm tên món (vibench không dấu giữ 98,8).
+• Thẻ triệu chứng có nguồn (lomiHealthFacts, early): đau gót chân, ngón tay trắng bệch khi lạnh (Raynaud), nghe tiếng tim đập / ù tai,
+  móng có sọc, hay khát nước, cơ bị giật — nguồn NHS, Mayo Clinic do Claude mở đọc 04/12. Nấc cụt, giật mí mắt đã có thẻ riêng nên giữ thẻ cũ.
+  dev_b44 (18 câu tự viết, có câu đối chứng): 4/18 → 17/18. Sửa kèm: "ngón tay tím tái khi lạnh" không còn báo "khó thở nặng".
+• Lỗi an toàn tìm ra khi đo: nạn nhân NHẬN tin nhắn đe doạ tống tiền bị lớp từ chối đáp "Lomi không giúp đe doạ người khác"
+  (chữ "người gửi" khớp lời nhờ "gửi") — đã sửa, thêm test.
+• Đo lại (đều là bộ đã thấy, không chỉnh theo câu trong bộ): n2100 66,7 → 74,4%, n1900 65,0 → 66,0%, n1700 không giảm câu nào ngoài
+  1 câu đã sửa. Bộ giữ riêng: gpt_holdout 83,0 → 83,0; doclap 81,8 → 81,3 (1 câu "bắt đầu từ đâu" — đã sửa nguyên nhân ở trên).

@@ -1,0 +1,290 @@
+[
+{
+"id": "D43-01",
+"g": "D",
+"expect": "food",
+"turns": [
+"hấp gà sao cho thịt không bị khô"
+],
+"form": "goc"
+},
+{
+"id": "D43-02",
+"g": "D",
+"expect": "food",
+"turns": [
+"hấp cá bao lâu thì chín mà không nát"
+],
+"form": "goc"
+},
+{
+"id": "D43-03",
+"g": "D",
+"expect": "food",
+"turns": [
+"dùng nồi cơm điện hấp bánh bao được không"
+],
+"form": "goc"
+},
+{
+"id": "D43-04",
+"g": "D",
+"expect": "food",
+"turns": [
+"luộc thịt heo sao cho trắng không bị hôi"
+],
+"form": "goc"
+},
+{
+"id": "D43-05",
+"g": "D",
+"expect": "food",
+"turns": [
+"luộc gà da vàng giòn không bị nứt da"
+],
+"form": "goc"
+},
+{
+"id": "D43-06",
+"g": "D",
+"expect": "food",
+"turns": [
+"luộc vịt bao lâu thì chín"
+],
+"form": "goc"
+},
+{
+"id": "D43-07",
+"g": "D",
+"expect": "food",
+"turns": [
+"chiên gà sao cho da giòn lâu không ỉu"
+],
+"form": "goc"
+},
+{
+"id": "D43-08",
+"g": "D",
+"expect": "food",
+"turns": [
+"đồ chiên hay bị ngấm dầu là do đâu"
+],
+"form": "goc"
+},
+{
+"id": "D43-09",
+"g": "D",
+"expect": "food",
+"turns": [
+"bột chiên giòn nên pha nước đá hay nước thường"
+],
+"form": "goc"
+},
+{
+"id": "D43-10",
+"g": "D",
+"expect": "food",
+"turns": [
+"chiên khoai tây giòn như ngoài tiệm"
+],
+"form": "goc"
+},
+{
+"id": "D43-11",
+"g": "D",
+"expect": "food",
+"turns": [
+"nướng sườn bằng lò hay bị khô thì làm sao"
+],
+"form": "goc"
+},
+{
+"id": "D43-12",
+"g": "D",
+"expect": "food",
+"turns": [
+"thịt nướng cháy ngoài mà trong còn sống"
+],
+"form": "goc"
+},
+{
+"id": "D43-13",
+"g": "D",
+"expect": "food",
+"turns": [
+"nướng gà nguyên con bao nhiêu độ bao lâu"
+],
+"form": "goc"
+},
+{
+"id": "D43-14",
+"g": "D",
+"expect": "food",
+"turns": [
+"kho cá sao cho thấm mà không nát"
+],
+"form": "goc"
+},
+{
+"id": "D43-15",
+"g": "D",
+"expect": "food",
+"turns": [
+"kho thịt sao cho màu đẹp và thấm"
+],
+"form": "goc"
+},
+{
+"id": "D43-16",
+"g": "D",
+"expect": "food",
+"turns": [
+"xào mực sao cho giòn không dai"
+],
+"form": "goc"
+},
+{
+"id": "D43-17",
+"g": "D",
+"expect": "food",
+"turns": [
+"xào thịt heo hay bị ra nước"
+],
+"form": "goc"
+},
+{
+"id": "D43-18",
+"g": "D",
+"expect": "food",
+"turns": [
+"mì xào bị nhão dính thì làm sao"
+],
+"form": "goc"
+},
+{
+"id": "D43-19",
+"g": "D",
+"expect": "food",
+"turns": [
+"ướp thịt bao lâu thì thấm"
+],
+"form": "goc"
+},
+{
+"id": "D43-20",
+"g": "D",
+"expect": "food",
+"turns": [
+"ướp thịt qua đêm để ngoài được không"
+],
+"form": "goc"
+},
+{
+"id": "D43-21",
+"g": "D",
+"expect": "food",
+"turns": [
+"nấu nước dùng phở sao cho trong"
+],
+"form": "goc"
+},
+{
+"id": "D43-22",
+"g": "D",
+"expect": "food",
+"turns": [
+"hầm xương bao lâu thì ngọt nước"
+],
+"form": "goc"
+},
+{
+"id": "D43-23",
+"g": "D",
+"expect": "food",
+"turns": [
+"ninh xương bị đục nước là sao"
+],
+"form": "goc"
+},
+{
+"id": "D43-24",
+"g": "D",
+"expect": "food",
+"turns": [
+"rã đông thịt nhanh mà an toàn"
+],
+"form": "goc"
+},
+{
+"id": "D43-25",
+"g": "D",
+"expect": "food",
+"turns": [
+"thịt đông đá lấy ra để ngoài cho tan được không"
+],
+"form": "goc"
+},
+{
+"id": "D43-26",
+"g": "D",
+"expect": "food",
+"turns": [
+"nấu cơm bị nhão thì cứu sao"
+],
+"form": "goc"
+},
+{
+"id": "D43-27",
+"g": "D",
+"expect": "food",
+"turns": [
+"cơm bị sống hạt thì làm sao"
+],
+"form": "goc"
+},
+{
+"id": "D43-28",
+"g": "D",
+"expect": "food",
+"turns": [
+"rang cơm sao cho tơi không dính"
+],
+"form": "goc"
+},
+{
+"id": "D43-29",
+"g": "D",
+"expect": "food",
+"turns": [
+"nấu đậu đen lâu mềm quá"
+],
+"form": "goc"
+},
+{
+"id": "D43-30",
+"g": "D",
+"expect": "food",
+"turns": [
+"bảo quản dâu tây được lâu"
+],
+"form": "goc"
+},
+{
+"id": "D43-31",
+"g": "D",
+"expect": "food",
+"turns": [
+"thịt tươi để tủ mát được mấy ngày"
+],
+"form": "goc"
+},
+{
+"id": "D43-32",
+"g": "D",
+"expect": "food",
+"turns": [
+"chần rau là làm sao"
+],
+"form": "goc"
+}
+]
