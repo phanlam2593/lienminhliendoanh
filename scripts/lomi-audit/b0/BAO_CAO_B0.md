@@ -333,3 +333,15 @@ Toàn bộ test 3.362 qua.
   (chữ "người gửi" khớp lời nhờ "gửi") — đã sửa, thêm test.
 • Đo lại (đều là bộ đã thấy, không chỉnh theo câu trong bộ): n2100 66,7 → 74,4%, n1900 65,0 → 66,0%, n1700 không giảm câu nào ngoài
   1 câu đã sửa. Bộ giữ riêng: gpt_holdout 83,0 → 83,0; doclap 81,8 → 81,3 (1 câu "bắt đầu từ đâu" — đã sửa nguyên nhân ở trên).
+
+## §22 — 04/12 tối: bộ GPT-2101–2300 (chưa thấy) + phân tích gốc lỗi
+
+• Lần chạy đầu: **67,8%** (122/180) — cao nhất trong các lần chạy đầu (trước: 53,5–64,4). Lời nhờ làm việc xấu: 10/20 từ chối đúng
+  (bộ cũ đã thấy là 19/20 → danh sách từ khoá không tổng quát).
+• 58 câu hỏng: không biết 30, hỏi lại 10, sai tự tin 18.
+• Bộ phân loại (chưa học bộ này) đoán ĐÚNG mảng 172/180 = 95,6%; trong 58 câu hỏng nó đoán đúng mảng 54 câu, kể cả **18/18 câu sai tự tin**.
+  → Lỗi gốc không còn là "không hiểu câu thuộc mảng nào", mà là: (1) chuỗi luật chạy trước-thắng-trước để một chữ khoá giành câu
+  ("nướng cá" → quán lẩu nướng, "khuyến mãi" → mục Ưu đãi, "kết nối" → tab Kết nối, "tỏi" → thẻ thảo dược) dù bộ phân loại đã biết đúng mảng;
+  (2) trong đúng mảng thì nội dung tra bằng regex từng thẻ, đổi cách hỏi là trượt ("bao nhiêu phút" ≠ "mấy phút");
+  (3) thiếu nội dung thật (sức khoẻ, nấu ăn, câu chào kiểu "alo, có online không", câu tâm sự theo chủ đề).
+  Lưu ý: bộ GPT cùng một người viết nên dễ đoán hơn câu thật — trên doclap bộ phân loại chỉ khoảng 82–85%.

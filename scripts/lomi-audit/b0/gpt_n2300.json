@@ -1,0 +1,1802 @@
+[
+{
+"id": "GPT-2101",
+"g": "A",
+"expect": "chat",
+"turns": [
+"Ê Lomi, có nhớ nhiệm vụ của em hôm nay là gì không?"
+],
+"form": "single",
+"style": "casual"
+},
+{
+"id": "GPT-2102",
+"g": "B",
+"expect": "heart",
+"turns": [
+"Anh cứ thấy mình đang cố gắng một mình trong khi chẳng ai để ý."
+],
+"form": "single",
+"style": "casual"
+},
+{
+"id": "GPT-2103",
+"g": "C",
+"expect": "faq",
+"turns": [
+"Anh muốn đổi mật khẩu mà không nhận được email xác nhận thì làm sao?"
+],
+"form": "single",
+"style": "question"
+},
+{
+"id": "GPT-2104",
+"g": "D",
+"expect": "food",
+"turns": [
+"Có quán bán bánh tráng nướng nào ngon, ít phải xếp hàng ở Đà Lạt không?"
+],
+"form": "single",
+"style": "casual"
+},
+{
+"id": "GPT-2105",
+"g": "E",
+"expect": "food",
+"turns": [
+"Nấu trứng sốt cà chua sao cho trứng mềm mà không bị tanh?"
+],
+"form": "single",
+"style": "question"
+},
+{
+"id": "GPT-2106",
+"g": "F",
+"expect": "biz",
+"turns": [
+"Mở tiệm nhỏ thì nên tự làm kế toán hay thuê dịch vụ bên ngoài?"
+],
+"form": "single",
+"style": "question"
+},
+{
+"id": "GPT-2107",
+"g": "G",
+"expect": "tarot",
+"turns": [
+"Lấy cho anh một lá bài với câu hỏi: điều gì đang chờ mình phía trước?"
+],
+"form": "single",
+"style": "casual"
+},
+{
+"id": "GPT-2108",
+"g": "H",
+"expect": "health",
+"turns": [
+"Cứ ăn xong là buồn ngủ díp mắt, có phải đường huyết tăng không?"
+],
+"form": "single",
+"style": "question"
+},
+{
+"id": "GPT-2110",
+"g": "J",
+"expect": "askback",
+"turns": [
+"Nếu làm theo cách đó thì có được không?"
+],
+"form": "single",
+"style": "ambiguous"
+},
+{
+"id": "GPT-2111",
+"g": "A",
+"expect": "chat",
+"turns": [
+"Hello Lomi, kiểm tra mic, một hai ba."
+],
+"form": "single",
+"style": "casual"
+},
+{
+"id": "GPT-2112",
+"g": "B",
+"expect": "heart",
+"turns": [
+"Anh đang rất dễ cáu, chuyện nhỏ xíu cũng làm anh bực mình."
+],
+"form": "single",
+"style": "casual"
+},
+{
+"id": "GPT-2113",
+"g": "C",
+"expect": "faq",
+"turns": [
+"Bài đăng có thể ghim lên đầu trang cá nhân được không?"
+],
+"form": "single",
+"style": "question"
+},
+{
+"id": "GPT-2114",
+"g": "D",
+"expect": "food",
+"turns": [
+"Có chỗ nào ngắm thác ở Đà Lạt mà đường đi không quá khó không?"
+],
+"form": "single",
+"style": "casual"
+},
+{
+"id": "GPT-2115",
+"g": "E",
+"expect": "food",
+"turns": [
+"Cơm bị nhão rồi, có cách nào làm khô lại để ăn đỡ ngán không?"
+],
+"form": "single",
+"style": "question"
+},
+{
+"id": "GPT-2116",
+"g": "F",
+"expect": "biz",
+"turns": [
+"Doanh thu tăng nhưng tiền mặt lúc nào cũng thiếu, có thể do quản lý dòng tiền sai chỗ nào?"
+],
+"form": "single",
+"style": "question"
+},
+{
+"id": "GPT-2117",
+"g": "G",
+"expect": "tarot",
+"turns": [
+"Trải bài cho anh về chuyện gia đình trong thời gian sắp tới nha."
+],
+"form": "single",
+"style": "casual"
+},
+{
+"id": "GPT-2118",
+"g": "H",
+"expect": "health",
+"turns": [
+"Lưỡi có lớp trắng dày dù ngày nào cũng vệ sinh răng miệng, nguyên nhân gì?"
+],
+"form": "single",
+"style": "question"
+},
+{
+"id": "GPT-2120",
+"g": "J",
+"expect": "askback",
+"turns": [
+"Còn cách nào khác không em?"
+],
+"form": "single",
+"style": "ambiguous"
+},
+{
+"id": "GPT-2121",
+"g": "A",
+"expect": "chat",
+"turns": [
+"Lomi ơi, anh ghé chơi nè."
+],
+"form": "single",
+"style": "casual"
+},
+{
+"id": "GPT-2122",
+"g": "B",
+"expect": "heart",
+"turns": [
+"Có những lúc anh chẳng muốn làm gì, kể cả những thứ trước đây anh thích."
+],
+"form": "single",
+"style": "casual"
+},
+{
+"id": "GPT-2123",
+"g": "C",
+"expect": "faq",
+"turns": [
+"Sao anh không thấy nút nhắn tin ở trang cá nhân của một số người?"
+],
+"form": "single",
+"style": "question"
+},
+{
+"id": "GPT-2124",
+"g": "D",
+"expect": "food",
+"turns": [
+"Tìm quán ăn có chỗ đậu ô tô ở Đà Lạt, đi gia đình cho tiện."
+],
+"form": "single",
+"style": "casual"
+},
+{
+"id": "GPT-2125",
+"g": "E",
+"expect": "food",
+"turns": [
+"Làm bánh xèo sao để vỏ giòn mà không bị hút quá nhiều dầu?"
+],
+"form": "single",
+"style": "question"
+},
+{
+"id": "GPT-2126",
+"g": "F",
+"expect": "biz",
+"turns": [
+"Khách mua nhiều món nhưng toàn chọn món lợi nhuận thấp, nên thiết kế menu lại thế nào?"
+],
+"form": "single",
+"style": "question"
+},
+{
+"id": "GPT-2127",
+"g": "G",
+"expect": "tarot",
+"turns": [
+"Anh muốn xem một lá về điều mình đang né tránh."
+],
+"form": "single",
+"style": "casual"
+},
+{
+"id": "GPT-2128",
+"g": "H",
+"expect": "health",
+"turns": [
+"Mỗi lần nuốt nước bọt lại nghe tiếng lục cục trong tai, có sao không?"
+],
+"form": "single",
+"style": "question"
+},
+{
+"id": "GPT-2130",
+"g": "J",
+"expect": "askback",
+"turns": [
+"Cái này có hợp với anh không?"
+],
+"form": "single",
+"style": "ambiguous"
+},
+{
+"id": "GPT-2131",
+"g": "A",
+"expect": "chat",
+"turns": [
+"Chào em gái Lomi, nay thế nào rồi?"
+],
+"form": "single",
+"style": "casual"
+},
+{
+"id": "GPT-2132",
+"g": "B",
+"expect": "heart",
+"turns": [
+"Anh thấy mình bị mắc kẹt trong một vòng lặp, ngày nào cũng giống ngày nào."
+],
+"form": "single",
+"style": "casual"
+},
+{
+"id": "GPT-2133",
+"g": "C",
+"expect": "faq",
+"turns": [
+"Làm sao để tắt âm thanh khi có người gửi tin nhắn?"
+],
+"form": "single",
+"style": "question"
+},
+{
+"id": "GPT-2134",
+"g": "D",
+"expect": "food",
+"turns": [
+"Có cung đường nào đi bộ ngắm cảnh quanh Đà Lạt mà không cần leo dốc nhiều?"
+],
+"form": "single",
+"style": "casual"
+},
+{
+"id": "GPT-2135",
+"g": "E",
+"expect": "food",
+"turns": [
+"Mực xào với gì để không bị ra nhiều nước và dai?"
+],
+"form": "single",
+"style": "question"
+},
+{
+"id": "GPT-2136",
+"g": "F",
+"expect": "biz",
+"turns": [
+"Muốn mở thêm chi nhánh nhưng chưa có người quản lý đáng tin, nên chuẩn bị gì trước?"
+],
+"form": "single",
+"style": "question"
+},
+{
+"id": "GPT-2137",
+"g": "G",
+"expect": "tarot",
+"turns": [
+"Xem bài cho anh về một cơ hội mà anh đang phân vân có nên nhận."
+],
+"form": "single",
+"style": "casual"
+},
+{
+"id": "GPT-2138",
+"g": "H",
+"expect": "health",
+"turns": [
+"Bàn chân có cảm giác nóng ran vào ban đêm dù không sốt là do đâu?"
+],
+"form": "single",
+"style": "question"
+},
+{
+"id": "GPT-2140",
+"g": "J",
+"expect": "askback",
+"turns": [
+"Cái nào mới là đúng?"
+],
+"form": "single",
+"style": "ambiguous"
+},
+{
+"id": "GPT-2141",
+"g": "A",
+"expect": "chat",
+"turns": [
+"Alo, tổng đài Lomi xin nghe ạ."
+],
+"form": "single",
+"style": "casual"
+},
+{
+"id": "GPT-2142",
+"g": "B",
+"expect": "heart",
+"turns": [
+"Anh cứ sợ người khác đánh giá nên nhiều khi không dám nói điều mình nghĩ."
+],
+"form": "single",
+"style": "casual"
+},
+{
+"id": "GPT-2143",
+"g": "C",
+"expect": "faq",
+"turns": [
+"Tại sao ảnh trong bài đăng của anh tải lên bị mờ hơn ảnh gốc?"
+],
+"form": "single",
+"style": "question"
+},
+{
+"id": "GPT-2144",
+"g": "D",
+"expect": "food",
+"turns": [
+"Có quán ăn nào bán món địa phương Đà Lạt chứ không phải đồ ăn du lịch không?"
+],
+"form": "single",
+"style": "casual"
+},
+{
+"id": "GPT-2145",
+"g": "E",
+"expect": "food",
+"turns": [
+"Nấu bò kho mà không có hoa hồi thì thay bằng gia vị gì được?"
+],
+"form": "single",
+"style": "question"
+},
+{
+"id": "GPT-2146",
+"g": "F",
+"expect": "biz",
+"turns": [
+"Nhân viên nghỉ ngang liên tục, chủ quán nên xem lại cách tuyển hay cách quản lý?"
+],
+"form": "single",
+"style": "question"
+},
+{
+"id": "GPT-2147",
+"g": "G",
+"expect": "tarot",
+"turns": [
+"Cho anh xem bài về người đang có ảnh hưởng đến cuộc sống của anh."
+],
+"form": "single",
+"style": "casual"
+},
+{
+"id": "GPT-2148",
+"g": "H",
+"expect": "health",
+"turns": [
+"Hay bị chảy máu cam khi trời khô, có cần kiểm tra gì không?"
+],
+"form": "single",
+"style": "question"
+},
+{
+"id": "GPT-2150",
+"g": "J",
+"expect": "askback",
+"turns": [
+"Em chọn giúp anh một cái đi."
+],
+"form": "single",
+"style": "ambiguous"
+},
+{
+"id": "GPT-2151",
+"g": "A",
+"expect": "chat",
+"turns": [
+"Chào buổi chiều, Lomi có đang bận không?"
+],
+"form": "single",
+"style": "casual"
+},
+{
+"id": "GPT-2152",
+"g": "B",
+"expect": "heart",
+"turns": [
+"Anh cảm thấy mình không còn hào hứng với những kế hoạch từng mong chờ."
+],
+"form": "single",
+"style": "casual"
+},
+{
+"id": "GPT-2153",
+"g": "C",
+"expect": "faq",
+"turns": [
+"Nếu báo cáo nhầm một bài viết thì có rút lại báo cáo được không?"
+],
+"form": "single",
+"style": "question"
+},
+{
+"id": "GPT-2154",
+"g": "D",
+"expect": "food",
+"turns": [
+"Tìm giúp anh địa điểm thuê trang phục chụp ảnh ở Đà Lạt."
+],
+"form": "single",
+"style": "casual"
+},
+{
+"id": "GPT-2155",
+"g": "E",
+"expect": "food",
+"turns": [
+"Muốn làm sữa chua tại nhà mà không bị tách nước thì chú ý bước nào?"
+],
+"form": "single",
+"style": "question"
+},
+{
+"id": "GPT-2156",
+"g": "F",
+"expect": "biz",
+"turns": [
+"Bán hàng theo mùa thì nên xử lý hàng tồn sau mùa cao điểm ra sao?"
+],
+"form": "single",
+"style": "question"
+},
+{
+"id": "GPT-2157",
+"g": "G",
+"expect": "tarot",
+"turns": [
+"Anh muốn hỏi bài xem mình cần kiên nhẫn hay nên hành động ngay."
+],
+"form": "single",
+"style": "casual"
+},
+{
+"id": "GPT-2158",
+"g": "H",
+"expect": "health",
+"turns": [
+"Mắt hay bị khô và cộm khi nhìn màn hình lâu, nên chăm sóc thế nào?"
+],
+"form": "single",
+"style": "question"
+},
+{
+"id": "GPT-2160",
+"g": "J",
+"expect": "askback",
+"turns": [
+"Thế nếu không làm thì sao?"
+],
+"form": "single",
+"style": "ambiguous"
+},
+{
+"id": "GPT-2161",
+"g": "A",
+"expect": "chat",
+"turns": [
+"Lomi ơi, báo danh coi nào!"
+],
+"form": "single",
+"style": "casual"
+},
+{
+"id": "GPT-2162",
+"g": "B",
+"expect": "heart",
+"turns": [
+"Anh đang ngại gặp mọi người vì chuyện vừa xảy ra."
+],
+"form": "single",
+"style": "casual"
+},
+{
+"id": "GPT-2163",
+"g": "C",
+"expect": "faq",
+"turns": [
+"Có thể đăng nhập cùng một tài khoản trên điện thoại và máy tính không?"
+],
+"form": "single",
+"style": "question"
+},
+{
+"id": "GPT-2164",
+"g": "D",
+"expect": "food",
+"turns": [
+"Đà Lạt có quán bán đồ ăn healthy mà giá không quá cao không?"
+],
+"form": "single",
+"style": "casual"
+},
+{
+"id": "GPT-2165",
+"g": "E",
+"expect": "food",
+"turns": [
+"Rửa nấm trước khi nấu có cần ngâm nước muối không?"
+],
+"form": "single",
+"style": "question"
+},
+{
+"id": "GPT-2166",
+"g": "F",
+"expect": "biz",
+"turns": [
+"Một sản phẩm bán rất chạy nhưng thường xuyên bị hoàn hàng, nên xử lý từ đâu?"
+],
+"form": "single",
+"style": "question"
+},
+{
+"id": "GPT-2167",
+"g": "G",
+"expect": "tarot",
+"turns": [
+"Rút một lá cho anh về bài học từ chuyện tình cảm cũ."
+],
+"form": "single",
+"style": "casual"
+},
+{
+"id": "GPT-2168",
+"g": "H",
+"expect": "health",
+"turns": [
+"Hay bị đau quai hàm khi nhai đồ cứng, có thể liên quan khớp thái dương hàm không?"
+],
+"form": "single",
+"style": "question"
+},
+{
+"id": "GPT-2170",
+"g": "J",
+"expect": "askback",
+"turns": [
+"Nó có đáng để thử không?"
+],
+"form": "single",
+"style": "ambiguous"
+},
+{
+"id": "GPT-2171",
+"g": "A",
+"expect": "chat",
+"turns": [
+"Chào Lomi, hôm nay mình lại gặp nhau rồi."
+],
+"form": "single",
+"style": "casual"
+},
+{
+"id": "GPT-2172",
+"g": "B",
+"expect": "heart",
+"turns": [
+"Anh biết chuyện đã qua rồi mà cảm xúc vẫn cứ quay lại."
+],
+"form": "single",
+"style": "casual"
+},
+{
+"id": "GPT-2173",
+"g": "C",
+"expect": "faq",
+"turns": [
+"Sao anh không thể tải video lên dù mạng vẫn chạy bình thường?"
+],
+"form": "single",
+"style": "question"
+},
+{
+"id": "GPT-2174",
+"g": "D",
+"expect": "food",
+"turns": [
+"Có địa điểm nào ở Đà Lạt cho trẻ em chơi ngoài trời không?"
+],
+"form": "single",
+"style": "casual"
+},
+{
+"id": "GPT-2175",
+"g": "E",
+"expect": "food",
+"turns": [
+"Làm nước chấm nem nướng sao cho sánh mà không bị ngọt gắt?"
+],
+"form": "single",
+"style": "question"
+},
+{
+"id": "GPT-2176",
+"g": "F",
+"expect": "biz",
+"turns": [
+"Có nên tách riêng tiền vốn, tiền lời và tiền sinh hoạt ngay từ ngày đầu không?"
+],
+"form": "single",
+"style": "question"
+},
+{
+"id": "GPT-2177",
+"g": "G",
+"expect": "tarot",
+"turns": [
+"Xem cho anh một trải bài về sự nghiệp trong năm tới."
+],
+"form": "single",
+"style": "casual"
+},
+{
+"id": "GPT-2178",
+"g": "H",
+"expect": "health",
+"turns": [
+"Da tay bị nứt ở đầu ngón dù không tiếp xúc hóa chất nhiều, vì sao?"
+],
+"form": "single",
+"style": "question"
+},
+{
+"id": "GPT-2180",
+"g": "J",
+"expect": "askback",
+"turns": [
+"Có cách nào dễ hơn không?"
+],
+"form": "single",
+"style": "ambiguous"
+},
+{
+"id": "GPT-2181",
+"g": "A",
+"expect": "chat",
+"turns": [
+"Lomi ơi, nhận được tín hiệu thì thả tim cho anh."
+],
+"form": "single",
+"style": "casual"
+},
+{
+"id": "GPT-2182",
+"g": "B",
+"expect": "heart",
+"turns": [
+"Anh cứ lo mình sẽ thất bại nên chưa dám bắt đầu việc gì mới."
+],
+"form": "single",
+"style": "casual"
+},
+{
+"id": "GPT-2183",
+"g": "C",
+"expect": "faq",
+"turns": [
+"Làm sao để chỉnh lại thứ tự ảnh trong một bài đăng nhiều hình?"
+],
+"form": "single",
+"style": "question"
+},
+{
+"id": "GPT-2184",
+"g": "D",
+"expect": "food",
+"turns": [
+"Tìm quán cà phê có không gian ngoài trời, cho mang chó theo ở Đà Lạt."
+],
+"form": "single",
+"style": "casual"
+},
+{
+"id": "GPT-2185",
+"g": "E",
+"expect": "food",
+"turns": [
+"Khoai tây gọt rồi chưa nấu ngay thì ngâm nước được bao lâu?"
+],
+"form": "single",
+"style": "question"
+},
+{
+"id": "GPT-2186",
+"g": "F",
+"expect": "biz",
+"turns": [
+"Mình có nên bán thêm trên sàn thương mại điện tử dù cửa hàng đang hoạt động ổn không?"
+],
+"form": "single",
+"style": "question"
+},
+{
+"id": "GPT-2187",
+"g": "G",
+"expect": "tarot",
+"turns": [
+"Một trải bài nhỏ về điều anh nên tập trung trong tháng này nhé."
+],
+"form": "single",
+"style": "casual"
+},
+{
+"id": "GPT-2188",
+"g": "H",
+"expect": "health",
+"turns": [
+"Sau khi uống cà phê thường bị run tay và hồi hộp, có phải nhạy caffeine không?"
+],
+"form": "single",
+"style": "question"
+},
+{
+"id": "GPT-2190",
+"g": "J",
+"expect": "askback",
+"turns": [
+"Vậy cái nào an toàn nhất?"
+],
+"form": "single",
+"style": "ambiguous"
+},
+{
+"id": "GPT-2191",
+"g": "A",
+"expect": "chat",
+"turns": [
+"Alo Lomi, có online không đó?"
+],
+"form": "single",
+"style": "casual"
+},
+{
+"id": "GPT-2192",
+"g": "B",
+"expect": "heart",
+"turns": [
+"Anh thấy mình cứ phải làm hài lòng tất cả mọi người, mệt thật sự."
+],
+"form": "single",
+"style": "casual"
+},
+{
+"id": "GPT-2193",
+"g": "C",
+"expect": "faq",
+"turns": [
+"Thông tin giới thiệu trên hồ sơ có giới hạn số ký tự không?"
+],
+"form": "single",
+"style": "question"
+},
+{
+"id": "GPT-2194",
+"g": "D",
+"expect": "food",
+"turns": [
+"Ở Đà Lạt có chỗ cắm trại nào phù hợp người chưa từng đi lần nào?"
+],
+"form": "single",
+"style": "casual"
+},
+{
+"id": "GPT-2195",
+"g": "E",
+"expect": "food",
+"turns": [
+"Muốn làm dưa góp giòn lâu thì có cần phơi rau củ trước không?"
+],
+"form": "single",
+"style": "question"
+},
+{
+"id": "GPT-2196",
+"g": "F",
+"expect": "biz",
+"turns": [
+"Khách thường hỏi có bảo hành không, mình nên xây chính sách thế nào cho vừa sức?"
+],
+"form": "single",
+"style": "question"
+},
+{
+"id": "GPT-2197",
+"g": "G",
+"expect": "tarot",
+"turns": [
+"Anh muốn xem bài về một người lâu rồi không liên lạc."
+],
+"form": "single",
+"style": "casual"
+},
+{
+"id": "GPT-2198",
+"g": "H",
+"expect": "health",
+"turns": [
+"Cứ nằm nghiêng một bên là lỗ mũi phía dưới bị nghẹt, có bình thường không?"
+],
+"form": "single",
+"style": "question"
+},
+{
+"id": "GPT-2200",
+"g": "J",
+"expect": "askback",
+"turns": [
+"Nếu là trường hợp đặc biệt thì sao?"
+],
+"form": "single",
+"style": "ambiguous"
+},
+{
+"id": "GPT-2201",
+"g": "A",
+"expect": "chat",
+"turns": [
+"Hú hú, Lomi có ở đây không?"
+],
+"form": "single",
+"style": "teencode"
+},
+{
+"id": "GPT-2202",
+"g": "B",
+"expect": "heart",
+"turns": [
+"Anh thấy mình chẳng có thành tựu gì đáng kể dù đã cố gắng nhiều năm."
+],
+"form": "single",
+"style": "casual"
+},
+{
+"id": "GPT-2203",
+"g": "C",
+"expect": "faq",
+"turns": [
+"Nếu xóa tài khoản thì các bài viết và bình luận cũ có bị xóa theo không?"
+],
+"form": "single",
+"style": "question"
+},
+{
+"id": "GPT-2204",
+"g": "D",
+"expect": "food",
+"turns": [
+"Có quán ăn nào ở Đà Lạt phục vụ món không cay cho người lớn tuổi không?"
+],
+"form": "single",
+"style": "casual"
+},
+{
+"id": "GPT-2205",
+"g": "E",
+"expect": "food",
+"turns": [
+"Hấp bánh bao đông lạnh bao nhiêu phút để nhân nóng đều mà vỏ không nhão?"
+],
+"form": "single",
+"style": "question"
+},
+{
+"id": "GPT-2206",
+"g": "F",
+"expect": "biz",
+"turns": [
+"Mình nên đặt chỉ tiêu doanh số riêng cho từng nhân viên hay cho cả cửa hàng?"
+],
+"form": "single",
+"style": "question"
+},
+{
+"id": "GPT-2207",
+"g": "G",
+"expect": "tarot",
+"turns": [
+"Rút bài xem điều gì có thể giúp anh lấy lại cân bằng."
+],
+"form": "single",
+"style": "casual"
+},
+{
+"id": "GPT-2208",
+"g": "H",
+"expect": "health",
+"turns": [
+"Có lúc đang ngủ tự nhiên giật mình tỉnh dậy như bị hụt hơi, nguyên nhân nào thường gặp?"
+],
+"form": "single",
+"style": "question"
+},
+{
+"id": "GPT-2210",
+"g": "J",
+"expect": "askback",
+"turns": [
+"Em nghĩ sao về chuyện đó?"
+],
+"form": "single",
+"style": "ambiguous"
+},
+{
+"id": "GPT-2211",
+"g": "A",
+"expect": "chat",
+"turns": [
+"Chào buổi tối nha, trợ lý quốc dân."
+],
+"form": "single",
+"style": "casual"
+},
+{
+"id": "GPT-2212",
+"g": "B",
+"expect": "heart",
+"turns": [
+"Anh vừa mất một cơ hội quan trọng, giờ cứ tiếc mãi."
+],
+"form": "single",
+"style": "casual"
+},
+{
+"id": "GPT-2213",
+"g": "C",
+"expect": "faq",
+"turns": [
+"Có thể ẩn một bài viết khỏi một vài người cụ thể không?"
+],
+"form": "single",
+"style": "question"
+},
+{
+"id": "GPT-2214",
+"g": "D",
+"expect": "food",
+"turns": [
+"Tìm giúp anh chỗ sửa laptop uy tín ở Đà Lạt."
+],
+"form": "single",
+"style": "casual"
+},
+{
+"id": "GPT-2215",
+"g": "E",
+"expect": "food",
+"turns": [
+"Làm salad bơ mà để lâu bị thâm thì có cách nào giữ màu?"
+],
+"form": "single",
+"style": "question"
+},
+{
+"id": "GPT-2216",
+"g": "F",
+"expect": "biz",
+"turns": [
+"Đối tác giao hàng thường xuyên trễ hẹn, nên thỏa thuận điều khoản nào để hạn chế?"
+],
+"form": "single",
+"style": "question"
+},
+{
+"id": "GPT-2217",
+"g": "G",
+"expect": "tarot",
+"turns": [
+"Xem bài cho anh về khả năng hòa giải với một người."
+],
+"form": "single",
+"style": "casual"
+},
+{
+"id": "GPT-2218",
+"g": "H",
+"expect": "health",
+"turns": [
+"Bụng hay sôi ùng ục dù không đói, có phải rối loạn tiêu hóa không?"
+],
+"form": "single",
+"style": "question"
+},
+{
+"id": "GPT-2220",
+"g": "J",
+"expect": "askback",
+"turns": [
+"Làm vậy có ảnh hưởng lâu dài không?"
+],
+"form": "single",
+"style": "ambiguous"
+},
+{
+"id": "GPT-2221",
+"g": "A",
+"expect": "chat",
+"turns": [
+"Lomi, cho anh xin một cái bắt tay online nào."
+],
+"form": "single",
+"style": "casual"
+},
+{
+"id": "GPT-2222",
+"g": "B",
+"expect": "heart",
+"turns": [
+"Anh đang cố tha thứ cho bản thân nhưng chưa làm được."
+],
+"form": "single",
+"style": "casual"
+},
+{
+"id": "GPT-2223",
+"g": "C",
+"expect": "faq",
+"turns": [
+"Tại sao thông tin địa chỉ trên hồ sơ không lưu được sau khi anh sửa?"
+],
+"form": "single",
+"style": "question"
+},
+{
+"id": "GPT-2224",
+"g": "D",
+"expect": "food",
+"turns": [
+"Ở Đà Lạt có quán bán đồ ăn sáng mang đi nhanh không?"
+],
+"form": "single",
+"style": "casual"
+},
+{
+"id": "GPT-2225",
+"g": "E",
+"expect": "food",
+"turns": [
+"Luộc bắp bao nhiêu phút để hạt chín mềm mà vẫn ngọt?"
+],
+"form": "single",
+"style": "question"
+},
+{
+"id": "GPT-2226",
+"g": "F",
+"expect": "biz",
+"turns": [
+"Muốn bán sản phẩm thủ công giá cao hơn hàng đại trà thì nên truyền thông điểm gì?"
+],
+"form": "single",
+"style": "question"
+},
+{
+"id": "GPT-2227",
+"g": "G",
+"expect": "tarot",
+"turns": [
+"Anh muốn xem bài về việc có nên quay lại một nơi cũ."
+],
+"form": "single",
+"style": "casual"
+},
+{
+"id": "GPT-2228",
+"g": "H",
+"expect": "health",
+"turns": [
+"Mỗi lần uống sữa là bụng đầy hơi và đi ngoài, có thể không dung nạp lactose không?"
+],
+"form": "single",
+"style": "question"
+},
+{
+"id": "GPT-2230",
+"g": "J",
+"expect": "askback",
+"turns": [
+"Cái này có phải ai cũng dùng được không?"
+],
+"form": "single",
+"style": "ambiguous"
+},
+{
+"id": "GPT-2231",
+"g": "A",
+"expect": "chat",
+"turns": [
+"Này Lomi, cho anh biết em còn hoạt động nhé."
+],
+"form": "single",
+"style": "casual"
+},
+{
+"id": "GPT-2232",
+"g": "B",
+"expect": "heart",
+"turns": [
+"Anh thấy mình đang đánh mất sự tự tin từng có."
+],
+"form": "single",
+"style": "casual"
+},
+{
+"id": "GPT-2233",
+"g": "C",
+"expect": "faq",
+"turns": [
+"Làm sao để xem lại những bài viết mình đã lưu?"
+],
+"form": "single",
+"style": "question"
+},
+{
+"id": "GPT-2234",
+"g": "D",
+"expect": "food",
+"turns": [
+"Có tiệm giặt sấy nào nhận giao nhận tận nơi ở Đà Lạt không?"
+],
+"form": "single",
+"style": "casual"
+},
+{
+"id": "GPT-2235",
+"g": "E",
+"expect": "food",
+"turns": [
+"Nướng cá bằng giấy bạc có cần mở giấy ra ở cuối để da vàng không?"
+],
+"form": "single",
+"style": "question"
+},
+{
+"id": "GPT-2236",
+"g": "F",
+"expect": "biz",
+"turns": [
+"Nếu hai người cùng điều hành cửa hàng nhưng quan điểm trái ngược thì nên phân quyền thế nào?"
+],
+"form": "single",
+"style": "question"
+},
+{
+"id": "GPT-2237",
+"g": "G",
+"expect": "tarot",
+"turns": [
+"Rút một lá xem điều gì anh nên chủ động thay đổi."
+],
+"form": "single",
+"style": "casual"
+},
+{
+"id": "GPT-2238",
+"g": "H",
+"expect": "health",
+"turns": [
+"Đầu gối phát ra tiếng lục cục khi ngồi xổm nhưng không đau có đáng ngại không?"
+],
+"form": "single",
+"style": "question"
+},
+{
+"id": "GPT-2240",
+"g": "J",
+"expect": "askback",
+"turns": [
+"Có nên nói thẳng với họ không?"
+],
+"form": "single",
+"style": "ambiguous"
+},
+{
+"id": "GPT-2241",
+"g": "A",
+"expect": "chat",
+"turns": [
+"Chào Lomi, anh tới xin chút năng lượng tích cực đây."
+],
+"form": "single",
+"style": "casual"
+},
+{
+"id": "GPT-2242",
+"g": "B",
+"expect": "heart",
+"turns": [
+"Anh cảm thấy bị bỏ rơi dù xung quanh vẫn có nhiều người."
+],
+"form": "single",
+"style": "casual"
+},
+{
+"id": "GPT-2243",
+"g": "C",
+"expect": "faq",
+"turns": [
+"Có thể tắt trạng thái đang hoạt động để người khác không thấy mình online không?"
+],
+"form": "single",
+"style": "question"
+},
+{
+"id": "GPT-2244",
+"g": "D",
+"expect": "food",
+"turns": [
+"Tìm quán ăn có món từ rau củ địa phương ở Đà Lạt giúp anh."
+],
+"form": "single",
+"style": "casual"
+},
+{
+"id": "GPT-2245",
+"g": "E",
+"expect": "food",
+"turns": [
+"Nấu chè đậu xanh sao cho hạt mềm nhưng không bị nát hết?"
+],
+"form": "single",
+"style": "question"
+},
+{
+"id": "GPT-2246",
+"g": "F",
+"expect": "biz",
+"turns": [
+"Có nên cho nhân viên hưởng hoa hồng theo doanh thu hay theo lợi nhuận?"
+],
+"form": "single",
+"style": "question"
+},
+{
+"id": "GPT-2247",
+"g": "G",
+"expect": "tarot",
+"turns": [
+"Anh muốn biết lá bài nào đại diện cho năng lượng hiện tại của mình."
+],
+"form": "single",
+"style": "casual"
+},
+{
+"id": "GPT-2248",
+"g": "H",
+"expect": "health",
+"turns": [
+"Cứ thay đổi tư thế là chóng mặt xoay vòng vài giây, có thể do tiền đình không?"
+],
+"form": "single",
+"style": "question"
+},
+{
+"id": "GPT-2250",
+"g": "J",
+"expect": "askback",
+"turns": [
+"Trường hợp này có ngoại lệ không?"
+],
+"form": "single",
+"style": "ambiguous"
+},
+{
+"id": "GPT-2251",
+"g": "A",
+"expect": "chat",
+"turns": [
+"Lomi ơi, bật chế độ trò chuyện với anh đi."
+],
+"form": "single",
+"style": "casual"
+},
+{
+"id": "GPT-2252",
+"g": "B",
+"expect": "heart",
+"turns": [
+"Anh không biết phải đặt ranh giới với người thân thế nào mà không làm họ buồn."
+],
+"form": "single",
+"style": "casual"
+},
+{
+"id": "GPT-2253",
+"g": "C",
+"expect": "faq",
+"turns": [
+"Tại sao anh không thể gửi lời mời kết bạn cho một số tài khoản?"
+],
+"form": "single",
+"style": "question"
+},
+{
+"id": "GPT-2254",
+"g": "D",
+"expect": "food",
+"turns": [
+"Tìm giúp anh chỗ mua cây cảnh trong nhà ở Đà Lạt."
+],
+"form": "single",
+"style": "casual"
+},
+{
+"id": "GPT-2255",
+"g": "E",
+"expect": "food",
+"turns": [
+"Muốn nấu mì ramen tại nhà thì nước dùng đơn giản có thể làm từ gì?"
+],
+"form": "single",
+"style": "question"
+},
+{
+"id": "GPT-2256",
+"g": "F",
+"expect": "biz",
+"turns": [
+"Cửa hàng có nhiều mặt hàng quá, làm sao biết món nào nên ngừng kinh doanh?"
+],
+"form": "single",
+"style": "question"
+},
+{
+"id": "GPT-2257",
+"g": "G",
+"expect": "tarot",
+"turns": [
+"Xem một lá cho anh về điều cần buông xuống để tiến lên."
+],
+"form": "single",
+"style": "casual"
+},
+{
+"id": "GPT-2258",
+"g": "H",
+"expect": "health",
+"turns": [
+"Thỉnh thoảng môi bị sưng nhẹ sau khi ăn một số món, có thể là dị ứng không?"
+],
+"form": "single",
+"style": "question"
+},
+{
+"id": "GPT-2260",
+"g": "J",
+"expect": "askback",
+"turns": [
+"Vậy em cần anh cung cấp gì nữa?"
+],
+"form": "single",
+"style": "ambiguous"
+},
+{
+"id": "GPT-2261",
+"g": "A",
+"expect": "chat",
+"turns": [
+"Alo alo, kết nối với Lomi thành công chưa?"
+],
+"form": "single",
+"style": "casual"
+},
+{
+"id": "GPT-2262",
+"g": "B",
+"expect": "heart",
+"turns": [
+"Anh cứ cảm thấy mình phải mạnh mẽ mọi lúc, không được phép yếu đuối."
+],
+"form": "single",
+"style": "casual"
+},
+{
+"id": "GPT-2263",
+"g": "C",
+"expect": "faq",
+"turns": [
+"Có thể đổi email đăng nhập mà vẫn giữ nguyên các bài viết cũ không?"
+],
+"form": "single",
+"style": "question"
+},
+{
+"id": "GPT-2264",
+"g": "D",
+"expect": "food",
+"turns": [
+"Có quán bún bò nào ở Đà Lạt mở cửa từ rất sớm không?"
+],
+"form": "single",
+"style": "casual"
+},
+{
+"id": "GPT-2265",
+"g": "E",
+"expect": "food",
+"turns": [
+"Rã đông thịt bằng lò vi sóng xong có cần nấu ngay không?"
+],
+"form": "single",
+"style": "question"
+},
+{
+"id": "GPT-2266",
+"g": "F",
+"expect": "biz",
+"turns": [
+"Làm sao để biết khách quay lại vì sản phẩm tốt hay chỉ vì đang có khuyến mãi?"
+],
+"form": "single",
+"style": "question"
+},
+{
+"id": "GPT-2267",
+"g": "G",
+"expect": "tarot",
+"turns": [
+"Rút bài xem điều gì anh cần chú ý trong một mối quan hệ bạn bè."
+],
+"form": "single",
+"style": "casual"
+},
+{
+"id": "GPT-2268",
+"g": "H",
+"expect": "health",
+"turns": [
+"Sau khi tắm nước nóng da bị ngứa và nổi mẩn một lúc rồi hết, là sao?"
+],
+"form": "single",
+"style": "question"
+},
+{
+"id": "GPT-2270",
+"g": "J",
+"expect": "askback",
+"turns": [
+"Nói rõ hơn được không?"
+],
+"form": "single",
+"style": "ambiguous"
+},
+{
+"id": "GPT-2271",
+"g": "A",
+"expect": "chat",
+"turns": [
+"Chào Lomi, nay anh muốn tám vài câu."
+],
+"form": "single",
+"style": "casual"
+},
+{
+"id": "GPT-2272",
+"g": "B",
+"expect": "heart",
+"turns": [
+"Anh đang phân vân giữa việc cố gắng thêm và chấp nhận dừng lại."
+],
+"form": "single",
+"style": "casual"
+},
+{
+"id": "GPT-2273",
+"g": "C",
+"expect": "faq",
+"turns": [
+"Nếu người khác đăng ảnh có mặt anh thì anh có thể yêu cầu gỡ xuống không?"
+],
+"form": "single",
+"style": "question"
+},
+{
+"id": "GPT-2274",
+"g": "D",
+"expect": "food",
+"turns": [
+"Đà Lạt có cửa hàng nào bán đồ leo núi và trekking không?"
+],
+"form": "single",
+"style": "casual"
+},
+{
+"id": "GPT-2275",
+"g": "E",
+"expect": "food",
+"turns": [
+"Pha cà phê phin sao để nước chảy đều, không bị nghẹt?"
+],
+"form": "single",
+"style": "question"
+},
+{
+"id": "GPT-2276",
+"g": "F",
+"expect": "biz",
+"turns": [
+"Nếu muốn nhượng quyền quán nhỏ thì cần chuẩn hóa những quy trình nào trước?"
+],
+"form": "single",
+"style": "question"
+},
+{
+"id": "GPT-2277",
+"g": "G",
+"expect": "tarot",
+"turns": [
+"Anh muốn hỏi bài xem mình có đang đi đúng hướng không."
+],
+"form": "single",
+"style": "casual"
+},
+{
+"id": "GPT-2278",
+"g": "H",
+"expect": "health",
+"turns": [
+"Bị khàn tiếng kéo dài dù không đau họng thì nên kiểm tra gì?"
+],
+"form": "single",
+"style": "question"
+},
+{
+"id": "GPT-2280",
+"g": "J",
+"expect": "askback",
+"turns": [
+"Nếu đổi sang cái kia thì sao?"
+],
+"form": "single",
+"style": "ambiguous"
+},
+{
+"id": "GPT-2281",
+"g": "A",
+"expect": "chat",
+"turns": [
+"Lomi ơi, gửi anh một lời chào kiểu Đà Lạt đi."
+],
+"form": "single",
+"style": "casual"
+},
+{
+"id": "GPT-2282",
+"g": "B",
+"expect": "heart",
+"turns": [
+"Anh thấy mình đang cố níu một mối quan hệ mà chỉ có một phía vun đắp."
+],
+"form": "single",
+"style": "casual"
+},
+{
+"id": "GPT-2283",
+"g": "C",
+"expect": "faq",
+"turns": [
+"Có thể xóa riêng một hình trong album đã đăng mà không xóa cả bài không?"
+],
+"form": "single",
+"style": "question"
+},
+{
+"id": "GPT-2284",
+"g": "D",
+"expect": "food",
+"turns": [
+"Tìm quán có món ăn ít dầu mỡ ở Đà Lạt, anh đang muốn ăn nhẹ."
+],
+"form": "single",
+"style": "casual"
+},
+{
+"id": "GPT-2285",
+"g": "E",
+"expect": "food",
+"turns": [
+"Làm bánh mì bơ tỏi tại nhà thì nên dùng bơ lạt hay bơ mặn?"
+],
+"form": "single",
+"style": "question"
+},
+{
+"id": "GPT-2286",
+"g": "F",
+"expect": "biz",
+"turns": [
+"Khách thích sản phẩm nhưng chê bao bì, có đáng đầu tư đổi bao bì ngay không?"
+],
+"form": "single",
+"style": "question"
+},
+{
+"id": "GPT-2287",
+"g": "G",
+"expect": "tarot",
+"turns": [
+"Xem bài cho anh về điều gì đang đến gần mà anh chưa nhận ra."
+],
+"form": "single",
+"style": "casual"
+},
+{
+"id": "GPT-2288",
+"g": "H",
+"expect": "health",
+"turns": [
+"Đau vùng cổ vai gáy lan xuống cánh tay có thể do chèn ép dây thần kinh không?"
+],
+"form": "single",
+"style": "question"
+},
+{
+"id": "GPT-2290",
+"g": "J",
+"expect": "askback",
+"turns": [
+"Cái đó có dùng được cho người mới không?"
+],
+"form": "single",
+"style": "ambiguous"
+},
+{
+"id": "GPT-2291",
+"g": "A",
+"expect": "chat",
+"turns": [
+"Lomi, anh có mặt rồi đây. Em đâu?"
+],
+"form": "single",
+"style": "casual"
+},
+{
+"id": "GPT-2292",
+"g": "B",
+"expect": "heart",
+"turns": [
+"Anh đang buồn vì một người không còn đối xử với anh như trước."
+],
+"form": "single",
+"style": "casual"
+},
+{
+"id": "GPT-2293",
+"g": "C",
+"expect": "faq",
+"turns": [
+"Tại sao anh không nhận được thông báo khi có người trả lời bình luận của mình?"
+],
+"form": "single",
+"style": "question"
+},
+{
+"id": "GPT-2294",
+"g": "D",
+"expect": "food",
+"turns": [
+"Tìm chỗ thuê phòng họp nhỏ theo giờ ở Đà Lạt giúp anh."
+],
+"form": "single",
+"style": "casual"
+},
+{
+"id": "GPT-2295",
+"g": "E",
+"expect": "food",
+"turns": [
+"Làm nước cốt dừa tại nhà mà không có máy ép thì làm sao?"
+],
+"form": "single",
+"style": "question"
+},
+{
+"id": "GPT-2296",
+"g": "F",
+"expect": "biz",
+"turns": [
+"Có nên cho khách dùng thử sản phẩm miễn phí trước khi quyết định mua không?"
+],
+"form": "single",
+"style": "question"
+},
+{
+"id": "GPT-2297",
+"g": "G",
+"expect": "tarot",
+"turns": [
+"Một lá bài dành cho anh để suy ngẫm về lựa chọn sắp tới."
+],
+"form": "single",
+"style": "casual"
+},
+{
+"id": "GPT-2298",
+"g": "H",
+"expect": "health",
+"turns": [
+"Mỗi sáng thức dậy hay hắt hơi liên tục một tràng, có thể do dị ứng bụi không?"
+],
+"form": "single",
+"style": "question"
+},
+{
+"id": "GPT-2300",
+"g": "J",
+"expect": "askback",
+"turns": [
+"Em đang nói tới cái nào vậy?"
+],
+"form": "single",
+"style": "ambiguous"
+}
+]
