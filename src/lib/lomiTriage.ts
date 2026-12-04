@@ -43,3 +43,28 @@ export function healthTriage(raw: string): string {
     "Bạn kể thêm (bao lâu rồi, kèm dấu hiệu gì) thì Lomi xem có thẻ nào gần giống không nha.",
   ].join("\n");
 }
+
+// ── 04/12 (Kir gửi ảnh: "Hôm qua gồng tay, giờ tay a đau quá" → "Câu này em chưa hiểu ý lắm") ──────────────────────────────────
+// Đau cơ / gân sau khi gắng sức (gồng, tập tạ, bê vác, chơi thể thao, ngủ sai tư thế…): cách chăm sóc phổ thông (nghỉ, chườm lạnh,
+// nâng cao, khi nào khám) + dấu hiệu phải đi ngay — trong đó ĐAU TAY TRÁI KÈM TỨC NGỰC / VÃ MỒ HÔI là dấu hiệu tim, không phải căng cơ.
+const LIMB = VN(/\b(tay|cánh tay|bắp tay|cẳng tay|cổ tay|vai|bả vai|cổ|gáy|lưng|thắt lưng|eo|hông|đùi|bắp chân|chân|cổ chân|mắt cá|gối|đầu gối|khuỷu tay|cùi chỏ|ngón tay|ngón chân|bàn tay|bàn chân|cơ)\b/);
+const EXERT = VN(/\b(gồng|gồng tay|tập|tập tạ|tập gym|gym|nâng tạ|hít đất|chống đẩy|bê|khiêng|vác|mang vác|xách nặng|bê đồ|đá bóng|chơi bóng|cầu lông|tennis|pickleball|bóng chuyền|bóng rổ|chạy bộ|chạy|leo núi|leo dốc|đạp xe|bơi|dọn nhà|làm vườn|cuốc đất|bế con|bế bé|ngủ sai tư thế|ngủ dậy|ngủ sai|trẹo|lật cổ chân|bong gân|vặn người|kéo co|vật tay)\b/);
+
+export function strainOf(raw: string): boolean {
+  const n = ` ${normalizeVi(raw)} `;
+  return LIMB.test(n) && EXERT.test(n) && VN(/\b(đau|nhức|mỏi|ê ẩm|tê|sưng|căng|cứng|khó cử động|không nhấc|không co)\b/).test(n);
+}
+
+export function strainText(): string {
+  return [
+    "Nghe giống **đau cơ / căng cơ sau khi gắng sức** 💪 — thường đỡ dần sau vài ngày nếu chăm đúng cách:",
+    "",
+    "• **Nghỉ** phần bị đau 1–2 ngày, tránh gồng / bê nặng lại ngay",
+    "• **48 giờ đầu**: chườm lạnh (đá bọc khăn) 15–20 phút mỗi lần, vài lần trong ngày; **sau đó** chườm ấm cho giãn cơ",
+    "• Sưng thì kê cao chỗ đau; cử động nhẹ nhàng trong mức không đau để khỏi cứng",
+    "• Đau nhiều có thể dùng thuốc giảm đau không kê đơn theo đúng hướng dẫn trên hộp (hỏi dược sĩ nếu đang có bệnh nền / dùng thuốc khác)",
+    "",
+    "🩺 Nên đi khám (cơ xương khớp / chấn thương chỉnh hình) nếu: **sưng to, bầm tím nhiều, biến dạng**, không cử động / không chịu lực được, tê yếu kéo dài, hoặc **sau 1 tuần** không đỡ.",
+    "🚨 Đau tay **trái** hay vai kèm **tức ngực, khó thở, vã mồ hôi** → gọi **115** ngay — đó có thể là dấu hiệu tim, không phải căng cơ.",
+  ].join("\n");
+}

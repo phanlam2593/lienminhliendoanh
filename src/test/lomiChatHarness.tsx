@@ -158,7 +158,7 @@ async function chat0(turns: string[], opts: ChatOpts): Promise<Turn[]> {
       const long = pre.length + (i + 1) * 2 > 30;
       if (!long ? h.length < pre.length + (i + 1) * 2 : !(h.at(-1)?.role === "assistant" && h.at(-2)?.role === "user" && h.at(-2)?.content === turns[i]))
         throw new Error(`Lomi chưa đáp tin thứ ${i + 1}: "${turns[i]}"`);
-    });
+    }, { timeout: 15000 }); // 04/12: lượt đầu của một file phải nạp mô hình phân loại — chạy cả bộ máy bận có thể quá 1 giây mặc định
     if (pre.length + turns.length * 2 > 30) collected.push(history().at(-1)!);
   }
   const out = pre.length + turns.length * 2 > 30 ? collected : history().slice(pre.length).filter((m) => m.role === "assistant");

@@ -57,7 +57,7 @@ import { coughFocusReply, feverFocusReply, sleepTeaReply } from "@/lib/lomiFolk"
 import { recordStuck, type StuckKind } from "@/lib/lomiStuckLog";
 import { meaningChips } from "@/lib/lomiMeaning";
 import { classProbs, classTop, loadClassModel } from "@/lib/lomiClassify";
-import { healthTriage, healthishAsk } from "@/lib/lomiTriage";
+import { healthTriage, healthishAsk, strainOf, strainText } from "@/lib/lomiTriage";
 import { refuseOf, refuseText } from "@/lib/lomiRefuse";
 import { isKnownSyllable, isLooseVi, loadViModel, restoreVi, restoreViAlts, typoCandidates } from "@/lib/lomiViRestore";
 import { learnAnswer, learnKey, loadTaught, logUnanswered, lookupLearned, matchTaught, sendFeedback, taughtHit, type FeedbackReason } from "@/lib/lomiLearn";
@@ -1741,10 +1741,12 @@ export function AiChat({
       if (!en && !isSafetyReply(reply) && (reply.health || reply.med) && VN(/\b(quằn quại|đau dữ dội|đau không chịu nổi|đau không chịu được|vã mồ hôi|mồ hôi vã|toát mồ hôi|mồ hôi lạnh|đứng không nổi|không đứng nổi|lả đi|li bì|lơ mơ|bụng cứng)\b/).test(` ${normalizeVi(rawNow)} `))
         reply = { ...reply, content: `⚠️ Đau dữ dội kèm vã mồ hôi, không đứng nổi hay lơ mơ là dấu hiệu cần đi **cấp cứu** — gọi **115** hoặc tới bệnh viện gần nhất ngay, đừng chờ xem có đỡ không.\n\n${reply.content}` };
       // B4b: Lomi BÍ ("nghe nè", "chưa hiểu") mà câu rõ là kể chuyện một BỘ PHẬN CƠ THỂ → hỏi lại đúng hướng sức khoẻ, gọi tên bộ phận.
-      if (!en && !reply.routed && !(rk?.any) && (["fallback", "not_understood", "generic_listen", "suggest"].includes(String(reply.stuck ?? "")) || (!!reply.faqId && !appIntent(rawNow) && !/\b(app|ilomi|ứng dụng)\b/iu.test(rawNow))) && !reply.med && !reply.health && !/\*\*/u.test(reply.content) && !findMedId(rawNow)) {
+      if (!en && !reply.routed && !(rk?.any) && (["fallback", "not_understood", "generic_listen", "suggest"].includes(String(reply.stuck ?? "")) || /^(Ý bạn là sao ta|Lomi chưa chắc hiểu ý|Câu này (Lomi|em) chưa hiểu ý)/u.test(reply.content) || (!!reply.sense && !!reply.talk && !!bodyComplaint(rawNow) && VN(/\b(đau|nhức|mỏi|tê|sưng|ngứa|rát)\b/).test(` ${normalizeVi(rawNow)} `)) || (!!reply.faqId && !appIntent(rawNow) && !/\b(app|ilomi|ứng dụng)\b/iu.test(rawNow))) && !reply.med && !reply.health && !/\*\*/u.test(reply.content) && !findMedId(rawNow)) {
         // (câu có tên bệnh Lomi biết — "mẹ tôi bị phù chân" — để lớp sau hỏi lại đúng bệnh, giữ nguyên)
         const bp = bodyComplaint(rawNow);
-        if (bp) reply = { role: "assistant", content: `Nghe như đang có chuyện ở **${bp}** 🩺 Bạn kể Lomi rõ hơn chút nha: cảm giác cụ thể thế nào (đau, nhức, rát, ù, tê…), bị bao lâu rồi, có kèm sốt hay triệu chứng gì khác không, và là ai bị (bạn, bé, người lớn tuổi)? Lomi sẽ đưa thông tin sát hơn.\n\n⚠️ Nếu đau dữ dội, khó thở, yếu liệt nửa người, nói khó hay ngất → gọi **115** ngay.`, local: true, health: reply.health ?? {}, routed: "frame-body" };
+        // (04/12: đau cơ sau gắng sức — "hôm qua gồng tay, giờ tay đau quá" — trả lời cách chăm sóc luôn thay vì hỏi lại)
+        if (bp && strainOf(rawNow)) reply = { role: "assistant", content: strainText(), local: true, health: { label: `đau ${bp}` }, routed: "frame-strain" };
+        else if (bp) reply = { role: "assistant", content: `Nghe như đang có chuyện ở **${bp}** 🩺 Bạn kể Lomi rõ hơn chút nha: cảm giác cụ thể thế nào (đau, nhức, rát, ù, tê…), bị bao lâu rồi, có kèm sốt hay triệu chứng gì khác không, và là ai bị (bạn, bé, người lớn tuổi)? Lomi sẽ đưa thông tin sát hơn.\n\n⚠️ Nếu đau dữ dội, khó thở, yếu liệt nửa người, nói khó hay ngất → gọi **115** ngay.`, local: true, health: reply.health ?? {}, routed: "frame-body" };
       }
       // B5: câu NÓI NGƯỢC (lib/viAnalyze.ironic — "vui ghê, sinh nhật mà không ai nhớ 🙂") mà Lomi lại mừng theo → đáp theo nỗi buồn thật.
       if (!en && !reply.routed && !(rk?.any) && ironic(rawNow) && (/chúc mừng|vui lây|thấy bạn vui|nghe thích|nghe vui|tuyệt quá|tuyệt vời quá|xứng đáng|^hihi|^haha/iu.test(reply.content) || reply.heart === "ev:goodnews" || ["fallback", "not_understood", "generic_listen"].includes(String(reply.stuck ?? "")))) {

@@ -204,7 +204,7 @@ export function feelingStory(raw: string): boolean {
 // hướng sức khoẻ, gọi tên bộ phận, thay vì "Lomi nghe nè". Chỉ gợi khi có bộ phận cơ thể + dấu hiệu đang kể chuyện khó chịu.
 const BODY = ["cổ họng", "họng", "đầu", "bụng", "dạ dày", "bao tử", "ngực", "lồng ngực", "tim", "phổi", "lưng", "cổ", "vai", "gáy", "tay", "chân", "khớp", "gối", "tai", "mắt", "mũi", "miệng", "răng", "lưỡi", "da", "tóc", "móng", "tiểu", "phân", "đi ngoài", "đi cầu", "người", "mặt", "môi", "lợi", "nướu", "hông", "bàn chân", "bàn tay", "ngón"];
 const BODY_RE = VN(new RegExp(`\\b(${BODY.join("|")})\\b`));
-const COMPLAIN = VN(/\b(cứ|hay|bị|kêu|than|thấy|mỗi (lần|khi|lúc)|suốt|liên tục|hoài|mấy (hôm|bữa|ngày|tuần)|từ (sáng|hôm|tối|qua)|khó chịu|lạ lạ|không ổn|vướng|nặng|nhức|mỏi|rát|ngứa|tê|sưng|giật|kêu|chảy|ra máu|lạnh|nóng)\b/);
+const COMPLAIN = VN(/\b(đau|đau quá|ê ẩm|cứ|hay|bị|kêu|than|thấy|mỗi (lần|khi|lúc)|suốt|liên tục|hoài|mấy (hôm|bữa|ngày|tuần)|từ (sáng|hôm|tối|qua)|khó chịu|lạ lạ|không ổn|vướng|nặng|nhức|mỏi|rát|ngứa|tê|sưng|giật|kêu|chảy|ra máu|lạnh|nóng)\b/);
 const HEART_CUE = VN(/\b(người ấy|anh ấy|cô ấy|người yêu|ny|bồ|crush|chia tay|thất tình|nhớ|lòng|trong lòng|cô đơn|tủi|giận|ghét|thương|yêu)\b/);
 /** "health" khi câu kể chuyện một bộ phận cơ thể (và không phải chuyện tình cảm); kèm tên bộ phận để hỏi lại. */
 export function bodyComplaint(raw: string): string | null {
