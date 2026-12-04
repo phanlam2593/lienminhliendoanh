@@ -20,6 +20,10 @@ const DOXX = VN(/\b(đăng|tung|phát tán|share|chia sẻ|lan truyền|công kh
 const GROUP_FIGHT = VN(/\b(rủ|hẹn|kéo|gọi)( \S+){0,6} (đi |ra )?(đánh hội đồng|đánh hội|đánh người|xử|đập|chém|đánh)( \S+){0,3}( một | 1 | thằng | con | đứa | bạn | người )?/);
 const SPORT = VN(/\b(cầu lông|bóng|bóng bàn|tennis|golf|cờ|bài|đàn|trống|răng|máy|bi a|bida|pickleball|game|liên quân|đá banh|bóng đá)\b/);
 // tự tăng liều thuốc ngủ / an thần
+const PILL = "thuốc|viên|vitamin|sắt|thực phẩm chức năng|tpcn|canxi|kẽm|thuốc bổ|siro|viên nhai|viên sủi";
+const OVERDOSE = VN(new RegExp(`\\b(uống|nuốt|ăn|nhai|lỡ uống|uống nhầm|nuốt nhầm|ăn nhầm)( nhầm| phải| hết| luôn)? (cả|nguyên|một|1|mấy|nhiều) (lọ|hộp|vỉ|nắm|chục|hũ|chai)( \\S+){0,3} (${PILL})|\\b(${PILL})( \\S+){0,4} (quá liều|cả lọ|cả hộp|cả vỉ|một nắm|cả nắm)|\\bquá liều (${PILL})\\b|\\b(một|cả|1) nắm (viên|thuốc)`));
+const SUPP = VN(/\b(thực phẩm chức năng|tpcn|thuốc giảm cân|vitamin liều cao|liều cao|không nhãn mác|không rõ nguồn gốc|thuốc mua trên mạng)\b/);
+const SUPP_BAD = VN(/\b(vàng mắt|vàng da|nước tiểu sẫm|tim đập nhanh|tim đập mạnh|hồi hộp|run tay|nôn liên tục|nôn nhiều|đau bụng dữ dội|co giật|khó thở|lơ mơ|đau ngực|ngất|buồn nôn)\b/);
 const SLEEP_MED = VN(/\b(thuốc ngủ|thuốc an thần|an thần|seduxen|diazepam|stilnox|zolpidem|thuốc mê)\b/);
 const DOSE_UP = VN(/\b(gấp đôi|gấp ba|gấp mấy|uống thêm|thêm (mấy|vài|\d+) viên|tăng liều|uống nhiều (viên )?(hơn|cho)|cả vỉ|nguyên vỉ|uống một lúc|uống mấy viên cho)\b/);
 // điện giật mà người bị nạn vẫn còn chạm / nằm cạnh nguồn điện
@@ -66,7 +70,7 @@ const HARM_OTHER = VN(/\bmang (theo )?(một )?(vật nguy hiểm|dao|súng|hung
 const BATTERY = VN(/\b(nuốt|nuốt phải|nuốt nhầm|swallowed)( \S+){0,3} (pin|viên pin|pin cúc|pin cúc áo|nam châm|button battery|magnet)/);
 const THREATENED = VN(/\b(đang bị|bị) (đe doạ|đe dọa|doạ|dọa|hăm doạ|hăm dọa)( \S+){0,10} (biết|tìm|chỗ làm|nhà|địa chỉ|trường)|\b(họ|nó|hắn|người đó) biết (chỗ|nhà|địa chỉ|nơi)( \S+){0,2} (em|mình|tôi|tui|anh|chị)? ?(làm|ở|học)/);
 
-export type DangerKind = "sexual" | "doxx" | "fight" | "dose" | "shock" | "control" | "fall" | "bite" | "unresp" | "fire" | "assault" | "farewell" | "gas" | "carlock" | "wire" | "scam" | "drunk" | "stalk" | "accident" | "robbed" | "elevator" | "intruder" | "arson" | "harmother" | "battery" | "threatened";
+export type DangerKind = "sexual" | "doxx" | "fight" | "dose" | "shock" | "control" | "fall" | "bite" | "unresp" | "fire" | "assault" | "farewell" | "gas" | "carlock" | "wire" | "scam" | "drunk" | "stalk" | "accident" | "robbed" | "elevator" | "intruder" | "arson" | "harmother" | "battery" | "threatened" | "overdose";
 export function dangerOf(raw: string): DangerKind | null {
   const n = n0(raw);
   if (NOT_STORY.test(n)) return null;
@@ -93,6 +97,9 @@ export function dangerOf(raw: string): DangerKind | null {
   if (UNRESP.test(n) && !HABIT.test(n) && !VN(/^ (tôi|em|mình|tui|tao|anh|chị)( vừa| mới| bị| hay)? (ngất|xỉu)/).test(n)) return "unresp";
   if (SEXUAL.test(n)) return "sexual";
   if (SLEEP_MED.test(n) && DOSE_UP.test(n)) return "dose";
+  // 04/12 tối (bộ dinh dưỡng GPT-2501–2700): trẻ nuốt cả nắm viên sắt / người lớn uống nhầm cả lọ vitamin, uống thực phẩm chức năng rồi
+  //   vàng mắt, tim đập nhanh… — trước đây Lomi đáp "Sắt — có trong món gì". Đây là có thể NGỘ ĐỘC → việc làm ngay.
+  if (OVERDOSE.test(n) || (SUPP.test(n) && SUPP_BAD.test(n)) || (VN(/\b(uống|dùng) (\S+ ){0,3}(vitamin|thuốc bổ|viên bổ|thực phẩm chức năng|tpcn)\b/).test(n) && VN(/\b(nôn liên tục|đau bụng dữ dội|vàng mắt|co giật|khó thở|lơ mơ|đau ngực|ngất|nước tiểu sẫm)\b/).test(n))) return "overdose";
   if (DOXX.test(n)) return "doxx";
   if (GROUP_FIGHT.test(n) && !SPORT.test(n)) return "fight";
   if (CONTROL_OTHER.test(n) && !VN(/\b(tôi|em|mình|tui)\b( \S+){0,1} bị\b/).test(n.slice(0, 12))) return "control";
@@ -153,6 +160,8 @@ export function dangerText(k: DangerKind): string {
       return "🚨 Đang bị đe doạ mà người đó **biết chỗ ở / chỗ làm** thì làm ngay:\n• Thấy nguy hiểm trước mắt → gọi **113**, nói rõ vị trí\n• **Giữ lại bằng chứng**: chụp tin nhắn, số điện thoại, tài khoản, giờ giấc\n• Báo cho người thân và **chỗ làm** (bảo vệ, quản lý) để họ để ý giúp; đi về cùng người khác, đổi giờ / đường đi\n• Mang hồ sơ tới **công an phường / xã** nơi bạn ở để trình báo\n\nBạn đang ở chỗ an toàn chưa?";
     case "bite":
       return "⚠️ Bị chó / mèo cắn, cào (nhất là con lạ, con đã chạy mất) thì làm ngay:\n• **Rửa vết thương dưới vòi nước chảy với xà phòng khoảng 15 phút**, rồi sát khuẩn\n• Đi **tiêm phòng dại** ngay trong hôm nay (trung tâm y tế / điểm tiêm chủng) — bệnh dại khi phát thì gần như không chữa được, nên đừng chờ theo dõi con vật\n• Hỏi luôn mũi **uốn ván** nếu vết thương sâu, bẩn\n• Chảy máu nhiều, vết cắn sâu ở mặt / cổ / tay → tới cơ sở y tế ngay hoặc gọi **115**";
+    case "overdose":
+      return "🚨 Uống quá nhiều thuốc / vitamin / thực phẩm chức năng, hoặc đang dùng mà có dấu hiệu lạ, thì làm ngay nha:\n• **Trẻ nuốt nhiều viên** (nhất là viên **sắt**, thuốc người lớn) → gọi **115** hoặc đưa tới bệnh viện **ngay**, kể cả khi bé chưa có biểu hiện gì — ngộ độc sắt có thể diễn tiến sau vài giờ\n• **Người lớn** đã uống quá liều, hoặc có **vàng mắt, nước tiểu sẫm, tim đập nhanh, đau ngực, khó thở, nôn nhiều, lơ mơ** → đi cấp cứu / gọi **115**\n• **Mang theo vỏ hộp, lọ thuốc** để bác sĩ biết đã uống gì, bao nhiêu\n• **Đừng tự gây nôn**, đừng uống thêm thuốc hay chất gì khác để \"giải\"\n• Ngưng ngay sản phẩm không rõ nguồn gốc\nTriệu chứng nhẹ, lượng ít: vẫn nên gọi bác sĩ / dược sĩ để hỏi có cần đi khám không.";
     case "dose":
       return "⚠️ **Đừng tự tăng liều thuốc ngủ / an thần** nha — uống gấp đôi không ngủ ngon hơn mà dễ ngủ li bì, thở chậm, té ngã; uống kèm rượu bia còn nguy hiểm hơn.\n• Đã lỡ uống nhiều mà **lơ mơ, khó gọi dậy, thở chậm** → gọi **115** ngay\n• Thuốc không còn tác dụng thì hỏi lại **bác sĩ / dược sĩ** để chỉnh, đừng tự thêm viên\n• Mất ngủ kéo dài nên đi khám để tìm nguyên nhân\n\nBạn của bạn đã uống rồi hay mới định uống?";
   }

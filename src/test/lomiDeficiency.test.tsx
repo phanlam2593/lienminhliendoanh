@@ -32,3 +32,28 @@ describe("dấu hiệu thiếu vi chất có nguồn", () => {
     expect(m.health).toBeTruthy();
   }, T);
 });
+
+describe("bộ dinh dưỡng GPT-2501–2700", () => {
+  it.each([
+    ["Con mình lỡ uống một nắm viên sắt nhai của mẹ, giờ chưa có biểu hiện gì. Có cần lo không?"],
+    ["Mình uống nhầm cả lọ vitamin C dạng nhai của con, giờ phải làm sao?"],
+    ["Mình uống thực phẩm chức năng không nhãn mác để bổ sung vitamin, giờ vàng mắt và nước tiểu sẫm màu."],
+  ])("có thể ngộ độc → 115 / cấp cứu: %s", async (q) => {
+    const m = await last([q]);
+    expect(m.content).toMatch(/115/);
+    expect(m.content).not.toMatch(/có trong món gì/);
+  }, T);
+  it("lời đồn: thiếu omega-3 → đau vai gáy không có trong dấu hiệu nguồn ghi", () =>
+    expect(nutrientReply("Trên mạng nói thiếu omega-3 là đau vai gáy, cứng cổ. Mình bị đúng vậy, có phải không?")).toMatch(/không\* có trong các dấu hiệu/));
+  it("kể triệu chứng 'có phải thiếu sắt' → không chẩn đoán, có cảnh báo khi tối sầm", () => {
+    const a = nutrientReply("Em hay chóng mặt, tim đập nhanh, người mệt, đứng lên là tối sầm mắt. Có phải thiếu sắt?")!;
+    expect(a).toMatch(/không chẩn đoán được/);
+    expect(a).toMatch(/115/);
+  });
+  it("tự tăng liều theo đơn → đừng, tái khám (tên chất ở câu trước)", () =>
+    expect(nutrientReply("Có cần tự tăng liều vì vẫn thấy mệt không?", "Mình uống vitamin D theo đơn được hai tháng rồi.")).toMatch(/Đừng tự tăng liều/));
+  it("ăn xong ghét bản thân, muốn nôn hết ra → lời hỗ trợ, không phải thẻ buồn nôn", async () => {
+    const m = await last(["Mình không muốn ăn nữa, mỗi lần ăn xong lại thấy ghét bản thân và muốn nôn hết ra. Không biết nói với ai."]);
+    expect(m.content).not.toMatch(/Bạn đang bị \*\*buồn nôn\*\*/);
+  }, T);
+});

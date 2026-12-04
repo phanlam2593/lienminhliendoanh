@@ -28,6 +28,32 @@ const NUTS: Nut[] = [
   { id: "fiber", name: "chất xơ", re: VN(/\b(chất xơ|chất sơ)\b/), signs: "ăn thiếu chất xơ là một trong những nguyên nhân hay gặp nhất của **táo bón** — tăng chất xơ từ từ (cám, yến mạch, hạt lanh), uống đủ nước, vận động mỗi ngày", src: "NHS (Anh) — Constipation" },
 ];
 
+// lời đồn hay gặp: [nhận câu, tên hiển thị, chữ (bỏ dấu) phải có trong bảng dấu hiệu thì mới tính là đúng]
+const CLAIM: [RegExp, string, string[]][] = [
+  [VN(/\b(đau vai gáy|vai gáy|cứng cổ|đau cổ)\b/), "đau vai gáy", ["vai gay", "co"]],
+  [VN(/\b(rụng tóc|tóc rụng)\b/), "rụng tóc", ["rung toc"]],
+  [VN(/\b(ra mồ hôi|đổ mồ hôi|mồ hôi)\b/), "ra nhiều mồ hôi", ["mo hoi"]],
+  [VN(/\b(mất ngủ|khó ngủ|ngủ không sâu)\b/), "mất ngủ", ["mat ngu"]],
+  [VN(/\b(lo âu|lo lắng|bồn chồn)\b/), "lo âu", ["lo au"]],
+  [VN(/\b(tóc bạc)\b/), "tóc bạc", ["toc bac"]],
+  [VN(/\b(tim đập nhanh|nhịp tim nhanh)\b/), "tim đập nhanh", ["tim dap nhanh"]],
+  [VN(/\b(nhịp tim không đều|loạn nhịp)\b/), "nhịp tim không đều", ["nhip tim khong deu"]],
+  [VN(/\b(mụn|mụn trứng cá|nổi mụn)\b/), "nổi mụn", ["mun"]],
+  [VN(/\b(tăng cân|béo|khó giảm cân)\b/), "tăng cân", ["tang can"]],
+  [VN(/\b(đau khớp|nhức khớp)\b/), "đau khớp", ["dau khop"]],
+  [VN(/\b(đau xương)\b/), "đau xương", ["dau xuong"]],
+  [VN(/\b(chuột rút|vọp bẻ)\b/), "chuột rút", ["chuot rut"]],
+  [VN(/\b(trầm cảm|buồn chán)\b/), "trầm cảm", ["tram buon", "tram cam"]],
+  [VN(/\b(da khô|khô da|bong vảy)\b/), "da khô", ["da kho", "bong vay"]],
+  [VN(/\b(bầm tím|dễ bầm)\b/), "dễ bầm tím", ["bam tim"]],
+  [VN(/\b(lở miệng|nhiệt miệng|loét miệng)\b/), "lở miệng", ["mieng"]],
+  [VN(/\b(mệt|mệt mỏi|uể oải)\b/), "mệt mỏi", ["met"]],
+  [VN(/\b(chóng mặt|tối sầm)\b/), "chóng mặt", ["chong mat"]],
+  [VN(/\b(hụt hơi|khó thở|thở dốc)\b/), "hụt hơi", ["hut hoi"]],
+  [VN(/\b(da xanh|xanh xao|nhợt nhạt)\b/), "da xanh", ["xanh"]],
+  [VN(/\b(tê tay|tê chân|tê bì|châm chích|tê)\b/), "tê, châm chích", ["te", "cham chich"]],
+  [VN(/\b(hay quên|giảm trí nhớ|lú lẫn)\b/), "hay quên", ["tri nho", "lu lan"]],
+];
 const SIGNS = VN(/\b(dấu hiệu|triệu chứng|biểu hiện|bị gì|bị sao|gây (ra )?gì|ra sao|làm sao biết|nhận biết|thế nào)\b/);
 const WHICH = VN(/\b(có phải (là )?(do )?thiếu|do thiếu|thiếu (vitamin|vi ta min|chất|khoáng|vi chất)( gì| nào)?|vitamin gì|chất gì)\b/);
 // triệu chứng → chất mà nguồn GHI là dấu hiệu thiếu (chỉ những cặp đã đối chiếu ở trên)
@@ -44,8 +70,14 @@ const SYM: [RegExp, string[]][] = [
 ];
 
 /** Câu hỏi về DẤU HIỆU thiếu vitamin / khoáng chất → thẻ có nguồn; null để các lớp sẵn có trả lời (công dụng, liều, bệnh…). */
-export function nutrientReply(raw: string): string | null {
+export function nutrientReply(raw: string, prev = ""): string | null {
   const n = ` ${normalizeVi(raw.normalize("NFC"))} `;
+  // (dấu hiệu rối loạn ăn uống — sợ ăn, nôn ra sau ăn — lớp tâm sự / hỗ trợ trả lời, không phải thẻ vitamin)
+  if (VN(/\b(sợ ăn|không dám ăn|móc họng|nôn hết ra|ghét bản thân|nhịn ăn|sợ (mập|béo|tăng cân))\b/).test(n)) return null;
+  // "có cần TỰ TĂNG LIỀU (vitamin D theo đơn) vì vẫn mệt" — kể cả khi tên chất nằm ở câu trước
+  const np = ` ${normalizeVi(`${prev} ${raw}`.normalize("NFC"))} `;
+  if (VN(/\b(tự )?(tăng liều|uống gấp đôi|gấp đôi liều|uống thêm liều|tăng lên gấp|uống nhiều hơn (đơn|chỉ định))\b/).test(n) && VN(/\b(vitamin|sắt|canxi|kẽm|magie|omega|vi chất|khoáng chất)\b/).test(np) && !VN(/\b(quên|giảm đau|hạ sốt|kháng sinh)\b/).test(np))
+    return "⚠️ **Đừng tự tăng liều** nha — liều trong đơn bác sĩ đã tính theo kết quả xét nghiệm và cơ thể bạn; uống nhiều hơn không làm khoẻ nhanh hơn mà có thể gây hại (nhiều vitamin, khoáng chất thừa sẽ tích lại gây ngộ độc).\n• Vẫn mệt sau thời gian dùng → **tái khám** để bác sĩ xem lại: có thể cần xét nghiệm lại, hoặc mệt do nguyên nhân khác\n• Có triệu chứng lạ (buồn nôn, nôn, khát nhiều, tiểu nhiều, lú lẫn) khi đang dùng → báo bác sĩ sớm";
   if (!VN(/\b(thiếu|thiếu hụt|vi chất)\b/).test(n)) return null;
   const named = NUTS.filter((x) => x.re.test(n));
   const card = (xs: Nut[]) =>
@@ -55,6 +87,29 @@ export function nutrientReply(raw: string): string | null {
       .join("\n\n");
   // "thiếu B12 thì có dấu hiệu gì", "thiếu sắt bị sao"
   if (named.length && SIGNS.test(n) && !VN(/\b(có (gây|làm|bị)|gây (ra )?(mất ngủ|đau|rụng|lo))\b/).test(n)) return `${card(named)}\n\n${NOTE}`;
+  // "chóng mặt, tim đập nhanh, đứng lên tối sầm… có phải thiếu sắt" — người dùng kể triệu chứng của mình / người nhà
+  if (named.length && VN(/\b(có phải (là )?(do |bị )?thiếu|chắc (là )?thiếu|bị thiếu (\S+ ){0,2}(không|hả|à|ha))\b/).test(n) && !VN(/\b(nghe nói|người ta (bảo|nói)|trên mạng|mạng nói|lời đồn|bài (viết|báo)|clip)\b/).test(n)) {
+    const x = named[0];
+    const syms = CLAIM.filter(([re]) => re.test(n));
+    const ins = syms.filter(([, , w]) => w.some((k) => normalizeVi(x.signs).includes(k))).map(([, d]) => d);
+    const outs = syms.filter(([, , w]) => !w.some((k) => normalizeVi(x.signs).includes(k))).map(([, d]) => d);
+    const red = VN(/\b(tối sầm|ngất|xỉu|đau ngực|khó thở nặng|lơ mơ|co giật|yếu nửa người)\b/).test(n)
+      ? "🚨 Có lúc **ngất, đau ngực, khó thở nặng** thì đi cấp cứu / gọi **115** ngay; đứng lên tối sầm mắt hay chóng mặt nhiều thì nên đi khám sớm.\n\n"
+      : "";
+    return `${red}Lomi không chẩn đoán được qua tin nhắn — thiếu ${x.name} chỉ biết chắc khi **xét nghiệm máu**.${ins.length ? ` Trong những gì bạn kể, **${ins.join(", ")}** có nằm trong dấu hiệu thiếu ${x.name} nguồn ghi.` : ""}${outs.length ? ` **${outs.join(", ")}** thì không có trong danh sách đó — có thể do nguyên nhân khác.` : ""}\n\n${card([x])}\n\n${NOTE}`;
+  }
+  // "thiếu omega-3 có gây đau vai gáy không", "người ta bảo thiếu vitamin E là rụng tóc, đúng không" — kiểm LỜI ĐỒN theo đúng bảng dấu hiệu
+  //   nguồn ghi: triệu chứng có trong bảng → nói có (kèm "không đặc hiệu"); không có → nói rõ nguồn không ghi, kèm dấu hiệu nguồn ghi.
+  if (named.length === 1 && VN(/\b(đúng không|có đúng|thật không|chuẩn không|đáng tin|có gây|có làm|nghe nói|người ta (bảo|nói)|trên mạng|mạng nói|lời đồn|bài (viết|báo)|đọc được|clip)\b/).test(n)) {
+    const x = named[0];
+    const sym = CLAIM.find(([re]) => re.test(n));
+    if (sym) {
+      const inList = sym[2].some((w) => normalizeVi(x.signs).includes(w));
+      return inList
+        ? `🧪 **${sym[1]}** có nằm trong dấu hiệu thiếu ${x.name} mà ${x.src} ghi — nhưng triệu chứng này còn nhiều nguyên nhân khác, không tự kết luận được.\n\n${card([x])}\n\n${NOTE}`
+        : `🧪 Theo ${x.src}, **${sym[1]}** *không* có trong các dấu hiệu thiếu ${x.name} nguồn liệt kê — nên Lomi không xác nhận được lời đồn đó. ${sym[1].replace(/^./u, (c) => c.toUpperCase())} có nhiều nguyên nhân khác, kéo dài thì nên đi khám.\n\nDấu hiệu thiếu ${x.name} nguồn có ghi: ${x.signs}.${x.who ? `\n• Hay gặp ở: ${x.who}.` : ""}\n\n${NOTE}`;
+    }
+  }
   // "hay lở miệng có phải thiếu vitamin không", "tóc bạc sớm do thiếu chất gì"
   if (WHICH.test(n) && !named.length) {
     if (VN(/\b(tóc bạc)\b/).test(n))
