@@ -2014,8 +2014,10 @@ export function AiChat({
       //   chủ đề không có trong câu hỏi (vd "nhai nước đá" → thẻ "Thiền", "đầu gối kêu" → hỏi lại về "đầu")
       const kbN = !isSafetyReply(reply) ? kbNearest(rawNow) : null;
       const kbHealth = !!ctG && ctG.label === "health" && ctG.p >= 0.5;
-      const kbTopic = reply.med ? undefined : reply.content.match(/^Về \*\*([^*]{2,40})\*\*, Lomi có kiến thức đã kiểm chứng/u)?.[1];
-      const kbOffTopic = !!kbTopic && !normalizeVi(kbTopic).split(/\s+/).every((w) => ` ${normalizeVi(rawNow)} `.includes(` ${w} `));
+      const kbTopic = reply.content.match(/^Về \*\*([^*]{2,40})\*\*, Lomi có kiến thức đã kiểm chứng/u)?.[1];
+      // (so CÓ DẤU khi câu gõ có dấu: "kẽ chân bong da" không phải "Bỏng da")
+      const kbLow = (t: string) => (/[^\x00-\x7F]/.test(rawNow) ? t.normalize("NFC").toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, " ") : normalizeVi(t));
+      const kbOffTopic = !!kbTopic && !kbLow(kbTopic).split(/\s+/).filter(Boolean).every((w) => ` ${kbLow(rawNow)} `.includes(` ${w} `));
       const kbWeak = !!reply.stuck || /chưa có kiến thức đã kiểm chứng|^Nghe như đang có chuyện ở|Lomi (chưa biết cái này|cũng chưa được học|chưa hiểu ý)/u.test(reply.content) || listenG;
       //   (câu kể triệu chứng mà Lomi đáp kiểu trò chuyện — "Đêm nằm hai lòng bàn chân nóng rát hả 😄" — cũng tính là bí khi bộ phân loại chắc là sức khoẻ)
       const kbChatty = !reply.health && !reply.med && !reply.heart && !reply.heartListen && !reply.talk && !reply.thread && !reply.quick?.length && !!ctG && ctG.label === "health" && ctG.p >= 0.7 && (!!bodyComplaint(rawNow) || healthishAsk(rawNow));

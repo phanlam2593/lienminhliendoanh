@@ -436,3 +436,16 @@ Sau đó dạy lại bộ phân loại có thêm bộ 2101–2300 (từ giờ b�
 • Sau sửa (bộ này đã xem — nửa thấy): **đúng nội dung 89,0%**. Bộ giữ riêng: doclap 81,8 → 81,8; gpt_holdout 86 → 86;
   n2100 / 2300 / 2500 / 2700 không tụt (2500: 89,4 → 90,6). Lỗi lấn bắt được khi đo / chạy test: "viêm gan E" khớp "gần đây" (gan = gần
   bỏ dấu), "không muốn nói chuyện với ảnh nữa" → huỷ kết nối, "chính sách bảo hành" → trang chính sách, "dịch tài liệu" → chưa có gửi file.
+
+## §28 — 05/12 tối: 39 thẻ triệu chứng mới H041–H080 (ChatGPT đợt 2, có câu trích nguồn)
+
+• Lần này ChatGPT kèm câu trích tiếng Anh cho từng ý. Claude tự mở từng trang: các trang NHS / Mayo / MedlinePlus / Cleveland đúng chủ đề;
+  6 trang healthdirect.gov.au **không đọc được nội dung** (trang dựng bằng JS) → thay bằng trang NHS / MedlinePlus cùng chủ đề Claude đọc
+  được (nghiến răng, táo bón trẻ em, loét miệng, giãn tĩnh mạch, tiểu nhiều / tiểu đêm), **bỏ H075 ợ hơi** (đã nằm trong thẻ khó tiêu).
+  Một số ý ChatGPT viết mà trang không ghi (vd "tê tay đột ngột kèm méo miệng → 115" ở thẻ ống cổ tay, "nấc quá 48 giờ") → bỏ; nội dung
+  viết lại theo đúng điều trang ghi (H080 dùng trang NHS "Snoring" thay vì trang ngưng thở khi ngủ).
+• Kho có 67 thẻ; bảng độ hiếm câu nói thường làm lại. Bỏ từng câu mẫu ra (481 câu): đúng thẻ 156, nhầm thẻ 53 — nhầm chủ yếu giữa thẻ gần
+  nhau (ngáy ↔ ngưng thở khi ngủ, u mỡ ↔ u nang, tê tay ↔ ống cổ tay) nên câu đáp vẫn sát chuyện. Câu không phải sức khoẻ lọt 9/702.
+• dev_kb2 (39 câu Claude tự viết, nửa thấy): 89,7%. Sửa thêm: thẻ Lomi định đáp so chủ đề CÓ DẤU ("kẽ chân bong da" từng ra thẻ "Bỏng da").
+• Lỗi bắt được: câu tâm sự "nhắc tới chuyện cũ là lòng em thắt lại" ra hướng dẫn tìm tin nhắn cũ (FAQ mới cùng ngày) → FAQ_NEED.
+  Bộ giữ riêng: doclap 81,8; gpt_holdout 86 — không đổi.

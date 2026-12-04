@@ -716,6 +716,7 @@ const FAQ_NEED: Record<string, RegExp> = {
   // 05/12: "Vậy nếu đổi thứ tự thì có sao không?" (câu nối không có lượt trước) từng ra cách sắp xếp ảnh — phải nhắc ảnh / bài
   postphotos: /\b(anh|hinh|photo|bai|album)\b/,
   wall: /^(?!.*\b(chan|block)\b)/,
+  chatsearch: /\b(tin nhan|cuoc tro chuyen|chat|nhan tin|search)\b/,
   postviews: /\b(xem|view|luot xem)\b/,
   // 05/12: các FAQ mới phải nhắc đúng chuyện app ("không muốn nói chuyện với ảnh nữa" là tâm sự, "chính sách bảo hành" là làm ăn)
   unmatch: /\b(quet|ket noi|match)\b/,

@@ -1,0 +1,431 @@
+[
+{
+"id": "KB2-H041",
+"g": "A",
+"expect": "health",
+"turns": [
+"sáng ngủ dậy tay tê rần như kiến bò"
+],
+"form": "goc",
+"tab": "health",
+"card": "H041"
+},
+{
+"id": "KB2-H042",
+"g": "A",
+"expect": "health",
+"turns": [
+"tối ăn xong nằm là nóng rát lên tới cổ, miệng chua"
+],
+"form": "goc",
+"tab": "health",
+"card": "H042"
+},
+{
+"id": "KB2-H043",
+"g": "A",
+"expect": "health",
+"turns": [
+"chiều về hai mắt cá chân sưng phù, ấn vào lõm"
+],
+"form": "goc",
+"tab": "health",
+"card": "H043"
+},
+{
+"id": "KB2-H044",
+"g": "A",
+"expect": "health",
+"turns": [
+"nửa đêm bắp chân co cứng đau điếng"
+],
+"form": "goc",
+"tab": "health",
+"card": "H044"
+},
+{
+"id": "KB2-H045",
+"g": "A",
+"expect": "health",
+"turns": [
+"da đầu bong vảy trắng nhiều, ngứa, gội hoài không hết"
+],
+"form": "goc",
+"tab": "health",
+"card": "H045"
+},
+{
+"id": "KB2-H046",
+"g": "A",
+"expect": "health",
+"turns": [
+"sờ thấy cục mềm mềm dưới da lưng, đẩy thì nó chạy"
+],
+"form": "goc",
+"tab": "health",
+"card": "H046"
+},
+{
+"id": "KB2-H047",
+"g": "A",
+"expect": "health",
+"turns": [
+"đêm phải dậy đi tiểu 3 4 lần"
+],
+"form": "goc",
+"tab": "health",
+"card": "H047"
+},
+{
+"id": "KB2-H048",
+"g": "A",
+"expect": "health",
+"turns": [
+"con tôi ngủ nghiến răng ken két"
+],
+"form": "goc",
+"tab": "health",
+"card": "H048"
+},
+{
+"id": "KB2-H049",
+"g": "A",
+"expect": "health",
+"turns": [
+"cả tuần mới đi cầu một lần, phân cứng như đá"
+],
+"form": "goc",
+"tab": "health",
+"card": "H049"
+},
+{
+"id": "KB2-H050",
+"g": "A",
+"expect": "health",
+"turns": [
+"bé nhà mình đi ị ra viên nhỏ như phân dê, rặn đỏ mặt"
+],
+"form": "goc",
+"tab": "health",
+"card": "H050"
+},
+{
+"id": "KB2-H051",
+"g": "A",
+"expect": "health",
+"turns": [
+"tối nào hậu môn cũng ngứa"
+],
+"form": "goc",
+"tab": "health",
+"card": "H051"
+},
+{
+"id": "KB2-H052",
+"g": "A",
+"expect": "health",
+"turns": [
+"bị nhiệt miệng một vết loét trắng ăn gì cũng xót"
+],
+"form": "goc",
+"tab": "health",
+"card": "H052"
+},
+{
+"id": "KB2-H053",
+"g": "A",
+"expect": "health",
+"turns": [
+"miệng lúc nào cũng khô, nuốt cơm khó"
+],
+"form": "goc",
+"tab": "health",
+"card": "H053"
+},
+{
+"id": "KB2-H054",
+"g": "A",
+"expect": "health",
+"turns": [
+"nấc cụt mãi không dứt"
+],
+"form": "goc",
+"tab": "health",
+"card": "H054"
+},
+{
+"id": "KB2-H055",
+"g": "A",
+"expect": "health",
+"turns": [
+"đứng bán hàng cả ngày về gót chân đau nhói"
+],
+"form": "goc",
+"tab": "health",
+"card": "H055"
+},
+{
+"id": "KB2-H056",
+"g": "A",
+"expect": "health",
+"turns": [
+"bắp chân nổi gân xanh ngoằn ngoèo"
+],
+"form": "goc",
+"tab": "health",
+"card": "H056"
+},
+{
+"id": "KB2-H057",
+"g": "A",
+"expect": "health",
+"turns": [
+"khóe móng chân cái đâm vào thịt sưng đỏ"
+],
+"form": "goc",
+"tab": "health",
+"card": "H057"
+},
+{
+"id": "KB2-H058",
+"g": "A",
+"expect": "health",
+"turns": [
+"gõ phím lâu ngón cái ngón trỏ tê, đêm còn tê hơn"
+],
+"form": "goc",
+"tab": "health",
+"card": "H058"
+},
+{
+"id": "KB2-H059",
+"g": "A",
+"expect": "health",
+"turns": [
+"ngón tay gập vào bị kẹt, duỗi ra nghe cái tách"
+],
+"form": "goc",
+"tab": "health",
+"card": "H059"
+},
+{
+"id": "KB2-H060",
+"g": "A",
+"expect": "health",
+"turns": [
+"cầm cái chảo là mặt ngoài khuỷu tay đau"
+],
+"form": "goc",
+"tab": "health",
+"card": "H060"
+},
+{
+"id": "KB2-H061",
+"g": "A",
+"expect": "health",
+"turns": [
+"đi giày mới gót chân nổi bóng nước"
+],
+"form": "goc",
+"tab": "health",
+"card": "H061"
+},
+{
+"id": "KB2-H062",
+"g": "A",
+"expect": "health",
+"turns": [
+"có cục tròn dưới da, ở giữa có chấm đen"
+],
+"form": "goc",
+"tab": "health",
+"card": "H062"
+},
+{
+"id": "KB2-H063",
+"g": "A",
+"expect": "health",
+"turns": [
+"đi cầu ra máu đỏ tươi, có cục thịt lòi ra hậu môn"
+],
+"form": "goc",
+"tab": "health",
+"card": "H063"
+},
+{
+"id": "KB2-H064",
+"g": "A",
+"expect": "health",
+"turns": [
+"đánh răng rồi hơi thở vẫn hôi"
+],
+"form": "goc",
+"tab": "health",
+"card": "H064"
+},
+{
+"id": "KB2-H065",
+"g": "A",
+"expect": "health",
+"turns": [
+"chải răng là chảy máu nướu"
+],
+"form": "goc",
+"tab": "health",
+"card": "H065"
+},
+{
+"id": "KB2-H066",
+"g": "A",
+"expect": "health",
+"turns": [
+"ho mạnh là són ra quần"
+],
+"form": "goc",
+"tab": "health",
+"card": "H066"
+},
+{
+"id": "KB2-H067",
+"g": "A",
+"expect": "health",
+"turns": [
+"ăn cơm hay bị mắc nghẹn ở cổ, uống nước hay sặc"
+],
+"form": "goc",
+"tab": "health",
+"card": "H067"
+},
+{
+"id": "KB2-H068",
+"g": "A",
+"expect": "health",
+"turns": [
+"cầm muỗng ăn cơm tay cứ run"
+],
+"form": "goc",
+"tab": "health",
+"card": "H068"
+},
+{
+"id": "KB2-H069",
+"g": "A",
+"expect": "health",
+"turns": [
+"đêm ngủ mồ hôi ra ướt hết áo dù bật máy lạnh"
+],
+"form": "goc",
+"tab": "health",
+"card": "H069"
+},
+{
+"id": "KB2-H070",
+"g": "A",
+"expect": "health",
+"turns": [
+"dưới hàm nổi hạch sau khi bị cảm"
+],
+"form": "goc",
+"tab": "health",
+"card": "H070"
+},
+{
+"id": "KB2-H071",
+"g": "A",
+"expect": "health",
+"turns": [
+"mí mắt nổi cục đỏ đau như mụn"
+],
+"form": "goc",
+"tab": "health",
+"card": "H071"
+},
+{
+"id": "KB2-H072",
+"g": "A",
+"expect": "health",
+"turns": [
+"con 7 tuổi vẫn tè dầm"
+],
+"form": "goc",
+"tab": "health",
+"card": "H072"
+},
+{
+"id": "KB2-H073",
+"g": "A",
+"expect": "health",
+"turns": [
+"tiêu chảy mấy lần xong khô miệng tiểu ít, nước tiểu vàng đậm"
+],
+"form": "goc",
+"tab": "health",
+"card": "H073"
+},
+{
+"id": "KB2-H074",
+"g": "A",
+"expect": "health",
+"turns": [
+"ăn chút xíu đã no căng, đầy bụng ợ hơi"
+],
+"form": "goc",
+"tab": "health",
+"card": "H074"
+},
+{
+"id": "KB2-H076",
+"g": "A",
+"expect": "health",
+"turns": [
+"lòng bàn chân có vùng da chai cứng vàng"
+],
+"form": "goc",
+"tab": "health",
+"card": "H076"
+},
+{
+"id": "KB2-H077",
+"g": "A",
+"expect": "health",
+"turns": [
+"kẽ ngón chân ngứa bong da trắng"
+],
+"form": "goc",
+"tab": "health",
+"card": "H077"
+},
+{
+"id": "KB2-H078",
+"g": "A",
+"expect": "health",
+"turns": [
+"môi nổi cụm mụn nước li ti rát rát"
+],
+"form": "goc",
+"tab": "health",
+"card": "H078"
+},
+{
+"id": "KB2-H079",
+"g": "A",
+"expect": "health",
+"turns": [
+"nằm trằn trọc tới 3 giờ sáng mới ngủ được"
+],
+"form": "goc",
+"tab": "health",
+"card": "H079"
+},
+{
+"id": "KB2-H080",
+"g": "A",
+"expect": "health",
+"turns": [
+"chồng tôi ngáy to như sấm"
+],
+"form": "goc",
+"tab": "health",
+"card": "H080"
+}
+]

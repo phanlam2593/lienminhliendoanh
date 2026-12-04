@@ -10,7 +10,7 @@ describe("05/12 — kho triệu chứng có nguồn (tìm theo nghĩa bằng câ
       expect(c.q.length).toBeGreaterThanOrEqual(5);
       expect(c.src.length).toBeGreaterThan(5);
     }
-    expect(KB.length).toBe(28);
+    expect(KB.length).toBe(67);
   });
 
   it("câu mẫu tìm đúng thẻ của nó", () => {
