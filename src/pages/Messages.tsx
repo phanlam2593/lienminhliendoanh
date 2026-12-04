@@ -1788,6 +1788,9 @@ export function MessagesThread() {
             (() => {
               // Chỉ tìm 1 lần cho cả danh sách: tin nhắn CUỐI CÙNG của tôi đã được xem —
               // đúng hành vi Messenger/Zalo (không hiện "đã xem" dưới mọi tin, chỉ tin mới nhất).
+              // 04/12: tin CUỐI của tôi mà người kia chưa xem → hiện "Đã gửi" (gửi lỗi thì tin không hiện, chữ được trả lại ô nhập)
+              const lastMine = [...msgs].reverse().find((mm) => mm.sender_id === user.id);
+              const lastSentUnseenId = lastMine && !lastMine.read_at ? lastMine.id : null;
               let lastSeenMineId: string | null = null;
               for (let i = msgs.length - 1; i >= 0; i--) {
                 if (msgs[i].sender_id === user.id && msgs[i].read_at) {
@@ -2073,6 +2076,9 @@ export function MessagesThread() {
                           </PopoverContent>
                         </Popover>
                       </div>
+                    )}
+                    {m.id === lastSentUnseenId && (
+                      <div className="text-[10px] text-muted-foreground text-right mt-0.5">{t("msg.sent")}</div>
                     )}
                     {showSeen && m.read_at && (
                       <div className="text-[10px] text-muted-foreground text-right mt-0.5">

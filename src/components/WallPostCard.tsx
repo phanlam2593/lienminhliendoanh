@@ -1,11 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { Heart, MessageCircle, Send, Pencil, Trash2 } from "lucide-react";
+import { Heart, MessageCircle, Send, Pencil, Trash2, X, ChevronLeft, ChevronRight, ImagePlus } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
 import { useLanguage } from "@/lib/i18n";
 import { Avatar } from "@/components/Avatar";
 import { LightboxImage } from "@/components/ImageLightbox";
+import { StoredImage } from "@/components/StoredImage";
+import { uploadImage, ACCEPT } from "@/lib/upload";
+import { WALL_MAX_IMAGES } from "@/components/WallComposer";
 import { timeAgo } from "@/lib/time";
 import { toast } from "sonner";
 
@@ -14,9 +17,14 @@ interface WallPostCardPost {
   content: string | null;
   type: string;
   image_url: string | null;
+  image_urls?: string[] | null;
   created_at: string;
   user_id: string;
 }
+
+// 05/12 (Kir): bài nhiều ảnh — ảnh đang có trong bài (đường dẫn lưu trữ) hoặc ảnh mới chọn lúc sửa (chưa tải lên)
+type EditImg = { path?: string; file?: File; preview?: string };
+const postImages = (p: { image_url: string | null; image_urls?: string[] | null }) => (p.image_urls?.length ? p.image_urls : p.image_url ? [p.image_url] : []);
 
 interface WallCommentRow {
   id: string;
@@ -40,6 +48,9 @@ export function WallPostCard({ post, onDeleted }: { post: WallPostCardPost; onDe
   const [sending, setSending] = useState(false);
 
   const [postContent, setPostContent] = useState(post.content);
+  const [images, setImages] = useState<string[]>(postImages(post));
+  const [editImgs, setEditImgs] = useState<EditImg[]>([]);
+  const editFileInput = useRef<HTMLInputElement>(null);
   const [editPostOpen, setEditPostOpen] = useState(false);
   const [editPostText, setEditPostText] = useState(post.content ?? "");
   const [editPostBusy, setEditPostBusy] = useState(false);
@@ -139,26 +150,55 @@ export function WallPostCard({ post, onDeleted }: { post: WallPostCardPost; onDe
 
   const openEditPost = () => {
     setEditPostText(postContent ?? "");
+    setEditImgs(images.map((path) => ({ path })));
     setEditPostOpen((o) => !o);
+  };
+
+  // 05/12: sửa bài = sửa chữ + bỏ ảnh / đổi thứ tự ảnh / thêm ảnh (bài phải còn chữ hoặc ít nhất một ảnh)
+  const moveImg = (i: number, d: -1 | 1) =>
+    setEditImgs((prev) => {
+      const j = i + d;
+      if (j < 0 || j >= prev.length) return prev;
+      const next = [...prev];
+      [next[i], next[j]] = [next[j], next[i]];
+      return next;
+    });
+  const removeImg = (i: number) => setEditImgs((prev) => prev.filter((_, j) => j !== i));
+  const addImgs = (list: FileList) => {
+    const room = WALL_MAX_IMAGES - editImgs.length;
+    if (list.length > room) toast.message(t("wall.maxImages", { n: WALL_MAX_IMAGES }));
+    const add = Array.from(list).slice(0, Math.max(0, room)).map((file) => ({ file, preview: URL.createObjectURL(file) }));
+    setEditImgs((prev) => [...prev, ...add]);
   };
 
   const saveEditPost = async () => {
     const trimmed = editPostText.trim();
-    // Bài có ảnh được phép để trống chữ; bài chỉ có chữ thì không.
-    if (!trimmed && post.type !== "image") return;
+    if (!trimmed && !editImgs.length) return;
+    if (!user) return;
     setEditPostBusy(true);
-    const { error } = await supabase
-      .from("wall_posts")
-      .update({ content: trimmed || null })
-      .eq("id", post.id);
-    setEditPostBusy(false);
-    if (error) {
-      toast.error(error.message);
-      return;
+    try {
+      const paths: string[] = [];
+      for (const im of editImgs) paths.push(im.path ?? (await uploadImage(im.file!, "wall", user.id)));
+      const { error } = await supabase
+        .from("wall_posts")
+        .update({
+          content: trimmed || null,
+          image_urls: paths.length ? paths : null,
+          image_url: paths[0] ?? null,
+          type: paths.length ? "image" : "text",
+        })
+        .eq("id", post.id);
+      if (error) throw error;
+      editImgs.forEach((im) => im.preview && URL.revokeObjectURL(im.preview));
+      setPostContent(trimmed || null);
+      setImages(paths);
+      setEditPostOpen(false);
+      toast.success(t("common.saved"));
+    } catch (e: any) {
+      toast.error(e.message || t("common.error"));
+    } finally {
+      setEditPostBusy(false);
     }
-    setPostContent(trimmed || null);
-    setEditPostOpen(false);
-    toast.success(t("common.saved"));
   };
 
   const deletePost = async () => {
@@ -248,10 +288,62 @@ export function WallPostCard({ post, onDeleted }: { post: WallPostCardPost; onDe
                 rows={3}
                 className="w-full px-2 py-1.5 rounded-lg border bg-background text-sm"
               />
+              {(editImgs.length > 0 || post.type === "image" || post.type === "text") && (
+                <div className="flex flex-wrap gap-2">
+                  {editImgs.map((im, i) => (
+                    <div key={im.path ?? im.preview} className="relative">
+                      {im.path ? (
+                        <StoredImage path={im.path} alt="" className="h-20 w-20 object-cover rounded-xl" />
+                      ) : (
+                        <img src={im.preview} alt="" className="h-20 w-20 object-cover rounded-xl" />
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => removeImg(i)}
+                        aria-label={t("common.delete")}
+                        className="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-black/60 text-white grid place-items-center"
+                      >
+                        <X className="w-3.5 h-3.5" />
+                      </button>
+                      {editImgs.length > 1 && (
+                        <div className="absolute bottom-1 inset-x-1 flex justify-between">
+                          <button type="button" onClick={() => moveImg(i, -1)} disabled={i === 0} aria-label={t("wall.moveLeft")} className="w-6 h-6 rounded-full bg-black/60 text-white grid place-items-center disabled:opacity-30">
+                            <ChevronLeft className="w-3.5 h-3.5" />
+                          </button>
+                          <button type="button" onClick={() => moveImg(i, 1)} disabled={i === editImgs.length - 1} aria-label={t("wall.moveRight")} className="w-6 h-6 rounded-full bg-black/60 text-white grid place-items-center disabled:opacity-30">
+                            <ChevronRight className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                  {editImgs.length < WALL_MAX_IMAGES && (
+                    <button
+                      type="button"
+                      onClick={() => editFileInput.current?.click()}
+                      aria-label={t("wall.addMoreImages")}
+                      className="h-20 w-20 rounded-xl border border-dashed grid place-items-center text-muted-foreground hover:bg-accent"
+                    >
+                      <ImagePlus className="w-5 h-5" />
+                    </button>
+                  )}
+                  <input
+                    ref={editFileInput}
+                    type="file"
+                    accept={ACCEPT}
+                    multiple
+                    className="hidden"
+                    onChange={(e) => {
+                      if (e.target.files?.length) addImgs(e.target.files);
+                      e.currentTarget.value = "";
+                    }}
+                  />
+                </div>
+              )}
               <div className="flex gap-2">
                 <button
                   onClick={saveEditPost}
-                  disabled={editPostBusy || (!editPostText.trim() && post.type !== "image")}
+                  disabled={editPostBusy || (!editPostText.trim() && !editImgs.length)}
                   className="flex-1 py-1.5 rounded bg-primary text-primary-foreground text-xs font-semibold disabled:opacity-50"
                 >
                   {editPostBusy ? t("common.saving") : t("common.save")}
@@ -264,13 +356,26 @@ export function WallPostCard({ post, onDeleted }: { post: WallPostCardPost; onDe
           ) : (
             postContent && <p className="text-sm whitespace-pre-wrap">{postContent}</p>
           )}
-          {post.type === "image" && post.image_url && (
+          {!editPostOpen && images.length === 1 && (
             <LightboxImage
-              path={post.image_url}
+              path={images[0]}
               alt={t("chat.imageAlt")}
               className="w-full max-h-[420px] object-cover rounded-xl"
               buttonClassName="block w-full cursor-zoom-in"
             />
+          )}
+          {!editPostOpen && images.length > 1 && (
+            <div className="grid grid-cols-2 gap-1">
+              {images.map((path) => (
+                <LightboxImage
+                  key={path}
+                  path={path}
+                  alt={t("chat.imageAlt")}
+                  className="w-full aspect-square object-cover rounded-xl"
+                  buttonClassName="block w-full cursor-zoom-in"
+                />
+              ))}
+            </div>
           )}
         </>
       )}

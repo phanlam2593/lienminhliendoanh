@@ -24,14 +24,17 @@ const OnlineCtx = createContext<OnlineCtxValue>({
 // Từ bản nâng cấp đa kênh: mỗi người online còn "báo danh" thêm đang ở kênh nào
 // (location + topic) — Community.tsx cập nhật qua setMyChannel() mỗi khi đổi kênh.
 export function OnlineUsersProvider({ children }: { children: ReactNode }) {
-  const { user } = useAuth();
+  const { user, profile } = useAuth();
+  // 04/12: người dùng tắt "Cho người khác thấy khi mình đang hoạt động" (Hồ sơ → Cài đặt → Trạng thái hoạt động) → không báo danh,
+  //   và cũng không nhận danh sách ai đang online (như Messenger: ẩn mình thì không thấy người khác).
+  const hidden = ((profile as unknown as { notification_prefs?: { show_online?: boolean } | null } | null)?.notification_prefs)?.show_online === false;
   const [online, setOnline] = useState<Map<string, PresenceEntry>>(new Map());
   const channelRef = useRef<RealtimeChannel | null>(null);
   const myChannelRef = useRef<{ location: string | null; topic: string | null }>({ location: null, topic: null });
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
-    if (!user) {
+    if (!user || hidden) {
       setOnline(new Map());
       channelRef.current = null;
       return;
@@ -68,7 +71,7 @@ export function OnlineUsersProvider({ children }: { children: ReactNode }) {
       supabase.removeChannel(channel);
       channelRef.current = null;
     };
-  }, [user?.id]);
+  }, [user?.id, hidden]);
 
   const setMyChannel = (location: string | null, topic: string | null) => {
     myChannelRef.current = { location, topic };

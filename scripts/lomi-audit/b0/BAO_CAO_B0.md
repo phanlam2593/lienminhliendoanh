@@ -398,3 +398,20 @@ Sau đó dạy lại bộ phân loại có thêm bộ 2101–2300 (từ giờ b�
   (không chẩn đoán, chỉ ra cái nào có / không có trong bảng, cảnh báo 115 khi tối sầm, ngất, đau ngực), "tự tăng liều vitamin theo đơn" → tái khám.
 • Sau sửa (bộ này đã xem — nửa thấy): **qua check 90,8%**. Điểm "đúng mảng" tụt nhẹ vì câu cấp cứu được tính lớp an toàn và câu rối loạn ăn uống
   tính lớp tâm sự trong khi bộ ghi "health_information" — đó là đúng ý, không phải lỗi. Bộ giữ riêng không đổi.
+
+## §26 — 05/12: kho triệu chứng có nguồn, tìm theo NGHĨA (lib/lomiSymptomKb.ts)
+
+• ChatGPT gửi 40 mục triệu chứng (H001–H040) kèm câu hỏi mẫu + link nguồn. Claude tự mở từng link: **12 mục bỏ** (link trỏ sai trang —
+  "nước tiểu có bọt" → trang bunion, "phân xanh" → trang phân bạc màu, "ngáp nhiều" → trang khác; hoặc trang không nói điều mục đó khẳng định;
+  hoặc Lomi đã có thẻ cùng chủ đề). **28 thẻ giữ**, nội dung viết lại CHỈ từ điều trang nguồn ghi.
+• Tìm thẻ = độ giống (mảnh chữ) với câu hỏi mẫu của từng thẻ — thêm thẻ chỉ cần thêm câu mẫu, không viết regex. Trọng số = độ hiếm giữa các
+  thẻ + độ hiếm trong ~3.500 câu nói thường (lomiSymptomKbBg.json, không dùng bộ giữ riêng); bỏ khung hỏi chung ("có nguy hiểm không",
+  "là bị gì") trước khi so — lỗi bắt được: "bệnh Marfan có nguy hiểm không" khớp thẻ "tai lục cục" chỉ vì chung khung hỏi.
+  Ngưỡng chọn bằng số liệu (≥ 0,35, cách thẻ thứ hai ≥ 0,08): bỏ từng câu mẫu ra (169) → đúng thẻ 82, nhầm 7; 702 câu không phải sức khoẻ
+  → lọt 14 → nên chỉ dùng khi bộ phân loại nghiêng sức khoẻ VÀ Lomi đang bí / hỏi lại chung.
+• Nối vào: (1) khung "Nghe như đang có chuyện ở **bộ phận**" — khớp thẻ thì đáp luôn; (2) lưới chót (grp-kb) — Lomi bí / chỉ nói chưa có
+  kiến thức; câu kể triệu chứng bị đáp kiểu trò chuyện; thẻ Lomi định đáp nói chủ đề không có trong câu ("nhai nước đá" → thẻ "Thiền").
+  Không thay câu đáp có nguồn về thuốc / thiếu chất (B12…), không thay câu gọi Lomi ("còn pin nói chuyện không" — lỗi bắt được khi đo).
+• Đo: dev_kb (56 câu Claude tự viết — nửa thấy) 82,1% → 87,5%; doclap 81,8 → 81,8; gpt_holdout 85,0 → 86,0; n2100/2300/2500/2700 không tụt.
+  Bộ test đầy đủ bắt thêm 3 chỗ lấn: câu tâm sự "tim đập nhanh khi gặp crush" bị thay bằng thẻ hụt hơi, "muốn buông xuôi hết", bệnh chưa biết
+  → giờ không thay câu tâm sự, không thay khi Lomi đang nói "chưa có kiến thức" về một bệnh được gọi tên.

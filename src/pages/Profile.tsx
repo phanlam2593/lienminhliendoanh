@@ -1473,7 +1473,7 @@ function OwnWall({ userId, reloadKey }: { userId: string; reloadKey?: number }) 
     (async () => {
       const { data: postRows } = await supabase
         .from("wall_posts")
-        .select("id, content, type, image_url, created_at, user_id")
+        .select("id, content, type, image_url, image_urls, created_at, user_id")
         .eq("user_id", userId)
         .order("created_at", { ascending: false })
         .limit(20);
@@ -1614,7 +1614,7 @@ function SettingsSection({
   onPrefsSaved?: () => void;
 }) {
   const { t } = useLanguage();
-  const [open, setOpen] = useState<null | "password" | "notif" | "install" | "theme" | "lang" | "blocked">(null);
+  const [open, setOpen] = useState<null | "password" | "notif" | "install" | "theme" | "lang" | "blocked" | "active">(null);
   return (
     <section className="space-y-2">
       <h2 className="font-bold text-sm flex items-center gap-1">
@@ -1653,6 +1653,17 @@ function SettingsSection({
         {open === "install" && (
           <div className="p-3">
             <InstallAppButton />
+          </div>
+        )}
+        <SettingRow
+          icon={<Eye className="w-4 h-4" />}
+          label={t("settings.activeStatus")}
+          onClick={() => setOpen(open === "active" ? null : "active")}
+          active={open === "active"}
+        />
+        {open === "active" && (
+          <div className="p-3">
+            <ActiveStatusToggle userId={userId} initial={initialPrefs} onSaved={onPrefsSaved} />
           </div>
         )}
         <SettingRow
@@ -1908,6 +1919,47 @@ function NotificationPrefsForm({ userId, initial, onSaved }: { userId: string; i
         </label>
       ))}
       <p className="text-[11px] text-muted-foreground">{t("notifPrefs.footer")}</p>
+    </div>
+  );
+}
+
+// 04/12 (Kir: "nên làm phần tắt onl off đc"): ẩn trạng thái "đang hoạt động" — lưu trong profiles.notification_prefs.show_online
+//   (không đổi bảng). lib/onlineUsers đọc cờ này: tắt thì không báo danh presence và cũng không thấy ai đang hoạt động (như Messenger).
+function ActiveStatusToggle({ userId, initial, onSaved }: { userId: string; initial?: any; onSaved?: () => void }) {
+  const { t } = useLanguage();
+  const [on, setOn] = useState<boolean>(initial?.show_online !== false);
+  const [saving, setSaving] = useState(false);
+  const toggle = async () => {
+    const next = !on;
+    setOn(next);
+    setSaving(true);
+    const { error } = await supabase
+      .from("profiles")
+      .update({ notification_prefs: { ...(initial || {}), show_online: next } as any })
+      .eq("id", userId);
+    setSaving(false);
+    if (error) {
+      toast.error(error.message);
+      setOn(!next);
+      return;
+    }
+    onSaved?.();
+  };
+  return (
+    <div className="space-y-2">
+      <label className="flex items-center justify-between gap-3 p-2 rounded-lg hover:bg-accent cursor-pointer">
+        <span className="text-sm flex-1">{t("settings.showActive")}</span>
+        <button
+          type="button"
+          onClick={toggle}
+          disabled={saving}
+          className={`relative inline-flex h-6 w-11 items-center rounded-full transition ${on ? "bg-primary" : "bg-muted"}`}
+          aria-pressed={on}
+        >
+          <span className={`inline-block h-5 w-5 transform rounded-full bg-white shadow transition ${on ? "translate-x-5" : "translate-x-0.5"}`} />
+        </button>
+      </label>
+      <p className="text-[11px] text-muted-foreground">{t("settings.showActiveHint")}</p>
     </div>
   );
 }

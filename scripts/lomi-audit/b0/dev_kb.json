@@ -1,0 +1,618 @@
+[
+{
+"id": "KB-H001-0",
+"g": "A",
+"expect": "health",
+"turns": [
+"nuốt nước bọt là tai kêu lụp bụp, tai cứ như bị đầy"
+],
+"form": "goc",
+"tab": "health",
+"card": "H001"
+},
+{
+"id": "KB-H001-1",
+"g": "A",
+"expect": "health",
+"turns": [
+"đi máy bay xong tai ù ù như dưới nước mấy hôm nay"
+],
+"form": "goc",
+"tab": "health",
+"card": "H001"
+},
+{
+"id": "KB-H002-0",
+"g": "A",
+"expect": "health",
+"turns": [
+"đêm nằm hai lòng bàn chân nóng rát như lửa đốt"
+],
+"form": "goc",
+"tab": "health",
+"card": "H002"
+},
+{
+"id": "KB-H002-1",
+"g": "A",
+"expect": "health",
+"turns": [
+"bàn chân tê rần châm chích như kim đâm mỗi tối"
+],
+"form": "goc",
+"tab": "health",
+"card": "H002"
+},
+{
+"id": "KB-H003-0",
+"g": "A",
+"expect": "health",
+"turns": [
+"há miệng ăn là khớp hàm kêu cục cục rồi đau"
+],
+"form": "goc",
+"tab": "health",
+"card": "H003"
+},
+{
+"id": "KB-H003-1",
+"g": "A",
+"expect": "health",
+"turns": [
+"nhai cơm mỏi quai hàm, đau lan lên thái dương"
+],
+"form": "goc",
+"tab": "health",
+"card": "H003"
+},
+{
+"id": "KB-H004-0",
+"g": "A",
+"expect": "health",
+"turns": [
+"rửa chén nhiều tay khô nứt nẻ rướm máu"
+],
+"form": "goc",
+"tab": "health",
+"card": "H004"
+},
+{
+"id": "KB-H004-1",
+"g": "A",
+"expect": "health",
+"turns": [
+"da tay nứt toác ở đầu ngón, ngứa rát"
+],
+"form": "goc",
+"tab": "health",
+"card": "H004"
+},
+{
+"id": "KB-H006-0",
+"g": "A",
+"expect": "health",
+"turns": [
+"đau mỏi vai gáy tê xuống tận ngón tay"
+],
+"form": "goc",
+"tab": "health",
+"card": "H006"
+},
+{
+"id": "KB-H006-1",
+"g": "A",
+"expect": "health",
+"turns": [
+"ngủ dậy vẹo cổ đau không quay đầu được"
+],
+"form": "goc",
+"tab": "health",
+"card": "H006"
+},
+{
+"id": "KB-H007-0",
+"g": "A",
+"expect": "health",
+"turns": [
+"ăn đồ chiên xong đau quặn dưới sườn phải cả tiếng"
+],
+"form": "goc",
+"tab": "health",
+"card": "H007"
+},
+{
+"id": "KB-H007-1",
+"g": "A",
+"expect": "health",
+"turns": [
+"đau bụng trên bên phải lan ra sau lưng sau bữa nhậu nhiều mỡ"
+],
+"form": "goc",
+"tab": "health",
+"card": "H007"
+},
+{
+"id": "KB-H009-0",
+"g": "A",
+"expect": "health",
+"turns": [
+"đi bộ chừng trăm mét là bắp chân đau phải đứng lại nghỉ"
+],
+"form": "goc",
+"tab": "health",
+"card": "H009"
+},
+{
+"id": "KB-H009-1",
+"g": "A",
+"expect": "health",
+"turns": [
+"đi xa là đùi với bắp chân mỏi rã, ngồi nghỉ thì hết"
+],
+"form": "goc",
+"tab": "health",
+"card": "H009"
+},
+{
+"id": "KB-H010-0",
+"g": "A",
+"expect": "health",
+"turns": [
+"nhìn màn hình cả ngày mắt mỏi nhức đầu"
+],
+"form": "goc",
+"tab": "health",
+"card": "H010"
+},
+{
+"id": "KB-H010-1",
+"g": "A",
+"expect": "health",
+"turns": [
+"làm máy tính về là đau đầu căng hai bên thái dương"
+],
+"form": "goc",
+"tab": "health",
+"card": "H010"
+},
+{
+"id": "KB-H011-0",
+"g": "A",
+"expect": "health",
+"turns": [
+"mắt đỏ ngứa có ghèn dính mi sáng mở không ra"
+],
+"form": "goc",
+"tab": "health",
+"card": "H011"
+},
+{
+"id": "KB-H011-1",
+"g": "A",
+"expect": "health",
+"turns": [
+"con em bị đau mắt đỏ chảy ghèn"
+],
+"form": "goc",
+"tab": "health",
+"card": "H011"
+},
+{
+"id": "KB-H012-0",
+"g": "A",
+"expect": "health",
+"turns": [
+"lưỡi cứ bỏng rát dù không ăn gì nóng"
+],
+"form": "goc",
+"tab": "health",
+"card": "H012"
+},
+{
+"id": "KB-H012-1",
+"g": "A",
+"expect": "health",
+"turns": [
+"miệng rát lưỡi kèm vị kim loại mấy tuần nay"
+],
+"form": "goc",
+"tab": "health",
+"card": "H012"
+},
+{
+"id": "KB-H013-0",
+"g": "A",
+"expect": "health",
+"turns": [
+"móng chân cái dày lên vàng khè dễ mủn"
+],
+"form": "goc",
+"tab": "health",
+"card": "H013"
+},
+{
+"id": "KB-H013-1",
+"g": "A",
+"expect": "health",
+"turns": [
+"móng tay đổi màu trắng đục và giòn gãy"
+],
+"form": "goc",
+"tab": "health",
+"card": "H013"
+},
+{
+"id": "KB-H014-0",
+"g": "A",
+"expect": "health",
+"turns": [
+"khàn giọng gần hai tuần chưa hết"
+],
+"form": "goc",
+"tab": "health",
+"card": "H014"
+},
+{
+"id": "KB-H014-1",
+"g": "A",
+"expect": "health",
+"turns": [
+"mất tiếng sau khi đi hát karaoke"
+],
+"form": "goc",
+"tab": "health",
+"card": "H014"
+},
+{
+"id": "KB-H015-0",
+"g": "A",
+"expect": "health",
+"turns": [
+"lúc nào cũng có đờm nhầy chảy xuống họng"
+],
+"form": "goc",
+"tab": "health",
+"card": "H015"
+},
+{
+"id": "KB-H015-1",
+"g": "A",
+"expect": "health",
+"turns": [
+"cổ họng vướng vướng như có đờm, khạc hoài không ra"
+],
+"form": "goc",
+"tab": "health",
+"card": "H015"
+},
+{
+"id": "KB-H017-0",
+"g": "A",
+"expect": "health",
+"turns": [
+"sáng dậy miệng đắng ngắt ăn gì cũng mất ngon"
+],
+"form": "goc",
+"tab": "health",
+"card": "H017"
+},
+{
+"id": "KB-H017-1",
+"g": "A",
+"expect": "health",
+"turns": [
+"miệng có vị kim loại lạ mấy hôm nay"
+],
+"form": "goc",
+"tab": "health",
+"card": "H017"
+},
+{
+"id": "KB-H020-0",
+"g": "A",
+"expect": "health",
+"turns": [
+"bụng réo ọc ọc suốt cả ngày"
+],
+"form": "goc",
+"tab": "health",
+"card": "H020"
+},
+{
+"id": "KB-H020-1",
+"g": "A",
+"expect": "health",
+"turns": [
+"bụng sôi ùng ục ngồi họp ai cũng nghe"
+],
+"form": "goc",
+"tab": "health",
+"card": "H020"
+},
+{
+"id": "KB-H024-0",
+"g": "A",
+"expect": "health",
+"turns": [
+"ngày nào cũng thèm nhai đá viên rôm rốp"
+],
+"form": "goc",
+"tab": "health",
+"card": "H024"
+},
+{
+"id": "KB-H024-1",
+"g": "A",
+"expect": "health",
+"turns": [
+"con gái em ghiền nhai nước đá"
+],
+"form": "goc",
+"tab": "health",
+"card": "H024"
+},
+{
+"id": "KB-H025-0",
+"g": "A",
+"expect": "health",
+"turns": [
+"mắt khô rát cộm nhìn điện thoại một lúc là chảy nước mắt"
+],
+"form": "goc",
+"tab": "health",
+"card": "H025"
+},
+{
+"id": "KB-H025-1",
+"g": "A",
+"expect": "health",
+"turns": [
+"mắt khô khó chịu mỗi khi ngồi phòng máy lạnh"
+],
+"form": "goc",
+"tab": "health",
+"card": "H025"
+},
+{
+"id": "KB-H026-0",
+"g": "A",
+"expect": "health",
+"turns": [
+"tự nhiên chảy máu mũi không cầm được"
+],
+"form": "goc",
+"tab": "health",
+"card": "H026"
+},
+{
+"id": "KB-H026-1",
+"g": "A",
+"expect": "health",
+"turns": [
+"trời hanh khô sáng nào cũng chảy máu cam"
+],
+"form": "goc",
+"tab": "health",
+"card": "H026"
+},
+{
+"id": "KB-H029-0",
+"g": "A",
+"expect": "health",
+"turns": [
+"uống sữa tươi vào là đầy bụng xì hơi"
+],
+"form": "goc",
+"tab": "health",
+"card": "H029"
+},
+{
+"id": "KB-H029-1",
+"g": "A",
+"expect": "health",
+"turns": [
+"ăn kem với uống sữa là đau bụng đi ngoài"
+],
+"form": "goc",
+"tab": "health",
+"card": "H029"
+},
+{
+"id": "KB-H030-0",
+"g": "A",
+"expect": "health",
+"turns": [
+"ăn mì ăn bánh mì xong là chướng bụng tiêu chảy"
+],
+"form": "goc",
+"tab": "health",
+"card": "H030"
+},
+{
+"id": "KB-H030-1",
+"g": "A",
+"expect": "health",
+"turns": [
+"nghi bị không dung nạp gluten"
+],
+"form": "goc",
+"tab": "health",
+"card": "H030"
+},
+{
+"id": "KB-H031-0",
+"g": "A",
+"expect": "health",
+"turns": [
+"chồng em ngáy to rồi tự nhiên ngưng thở một lúc"
+],
+"form": "goc",
+"tab": "health",
+"card": "H031"
+},
+{
+"id": "KB-H031-1",
+"g": "A",
+"expect": "health",
+"turns": [
+"đêm hay giật mình thở hổn hển, ngày buồn ngủ rũ"
+],
+"form": "goc",
+"tab": "health",
+"card": "H031"
+},
+{
+"id": "KB-H032-0",
+"g": "A",
+"expect": "health",
+"turns": [
+"đứng dậy nhanh là tối sầm mặt mũi"
+],
+"form": "goc",
+"tab": "health",
+"card": "H032"
+},
+{
+"id": "KB-H032-1",
+"g": "A",
+"expect": "health",
+"turns": [
+"ngồi xổm đứng lên bị choáng muốn xỉu"
+],
+"form": "goc",
+"tab": "health",
+"card": "H032"
+},
+{
+"id": "KB-H033-0",
+"g": "A",
+"expect": "health",
+"turns": [
+"đau thắt lưng âm ỉ mấy tuần nay"
+],
+"form": "goc",
+"tab": "health",
+"card": "H033"
+},
+{
+"id": "KB-H033-1",
+"g": "A",
+"expect": "health",
+"turns": [
+"đau lưng dưới khi cúi xuống bê đồ"
+],
+"form": "goc",
+"tab": "health",
+"card": "H033"
+},
+{
+"id": "KB-H035-0",
+"g": "A",
+"expect": "health",
+"turns": [
+"ngủ dậy thấy lòng trắng một bên mắt đỏ ngầu"
+],
+"form": "goc",
+"tab": "health",
+"card": "H035"
+},
+{
+"id": "KB-H035-1",
+"g": "A",
+"expect": "health",
+"turns": [
+"mắt phải đỏ không ngứa không đau"
+],
+"form": "goc",
+"tab": "health",
+"card": "H035"
+},
+{
+"id": "KB-H036-0",
+"g": "A",
+"expect": "health",
+"turns": [
+"ăn cua xong môi sưng phù lên"
+],
+"form": "goc",
+"tab": "health",
+"card": "H036"
+},
+{
+"id": "KB-H036-1",
+"g": "A",
+"expect": "health",
+"turns": [
+"ăn đậu phộng xong nổi mề đay ngứa khắp người"
+],
+"form": "goc",
+"tab": "health",
+"card": "H036"
+},
+{
+"id": "KB-H037-0",
+"g": "A",
+"expect": "health",
+"turns": [
+"sáng nào cũng hắt hơi sổ mũi liên tục"
+],
+"form": "goc",
+"tab": "health",
+"card": "H037"
+},
+{
+"id": "KB-H037-1",
+"g": "A",
+"expect": "health",
+"turns": [
+"quét nhà xong là ngứa mũi hắt xì mấy chục cái"
+],
+"form": "goc",
+"tab": "health",
+"card": "H037"
+},
+{
+"id": "KB-H038-0",
+"g": "A",
+"expect": "health",
+"turns": [
+"leo vài bậc cầu thang đã thở hổn hển"
+],
+"form": "goc",
+"tab": "health",
+"card": "H038"
+},
+{
+"id": "KB-H038-1",
+"g": "A",
+"expect": "health",
+"turns": [
+"dạo này đi bộ nhanh là hụt hơi"
+],
+"form": "goc",
+"tab": "health",
+"card": "H038"
+},
+{
+"id": "KB-H040-0",
+"g": "A",
+"expect": "health",
+"turns": [
+"đầu gối kêu răng rắc mỗi lần đứng lên"
+],
+"form": "goc",
+"tab": "health",
+"card": "H040"
+},
+{
+"id": "KB-H040-1",
+"g": "A",
+"expect": "health",
+"turns": [
+"đầu gối kêu lụp cụp khi leo cầu thang"
+],
+"form": "goc",
+"tab": "health",
+"card": "H040"
+}
+]

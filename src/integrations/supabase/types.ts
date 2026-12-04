@@ -2420,6 +2420,7 @@ export type Database = {
           created_at: string
           id: string
           image_url: string | null
+          image_urls: string[] | null
           type: string
           user_id: string
         }
@@ -2428,6 +2429,7 @@ export type Database = {
           created_at?: string
           id?: string
           image_url?: string | null
+          image_urls?: string[] | null
           type?: string
           user_id: string
         }
@@ -2436,6 +2438,7 @@ export type Database = {
           created_at?: string
           id?: string
           image_url?: string | null
+          image_urls?: string[] | null
           type?: string
           user_id?: string
         }

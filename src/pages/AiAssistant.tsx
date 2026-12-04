@@ -17,6 +17,7 @@ import { preFixVi, readVi, resetViDocs, routeVi } from "@/lib/viCore";
 import { dangerOf, dangerText } from "@/lib/lomiDanger";
 import { cookTip, rawFoodTip } from "@/lib/lomiCookTips";
 import { nutrientReply as deficiencyReply, deficiencyHint } from "@/lib/lomiDeficiency";
+import { symptomKbReply, kbNearest, KB_MIN, KB_GAP } from "@/lib/lomiSymptomKb";
 import { violenceNow, stalkedNow, escapeWish, bodyComplaint, appIntent, bizAct, feelingStory, focusOf, ironic, otherGoodNews, otherOwnerText, workerAt } from "@/lib/viAnalyze";
 import { useLanguage } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
@@ -1689,6 +1690,7 @@ export function AiChat({
       const name = mid ? null : hc?.canon;
       if (mid) nx = null;
       else if (name) nx = { role: "assistant", content: `Lomi hiểu là bạn đang hỏi về **${name}** 🩺 Chạm bên dưới để xem cách chăm sóc và khi nào cần đi khám, hoặc kể thêm cho Lomi nha (bị bao lâu, có kèm sốt hay triệu chứng nào khác không).`, local: true, health: {}, quick: [name, "Khi nào cần đi khám?"] };
+      else if (bp && symptomKbReply(rawNow)) nx = { role: "assistant", content: symptomKbReply(rawNow)!, local: true, health: {}, routed: "frame-kb" };
       else if (bp) nx = { role: "assistant", content: `Nghe như đang có chuyện ở **${bp}** 🩺 Bạn kể Lomi rõ hơn chút nha: cảm giác cụ thể thế nào, bị bao lâu rồi, có kèm sốt hay triệu chứng nào khác không?`, local: true, health: {} };
     }
     return nx;
@@ -1828,7 +1830,10 @@ export function AiChat({
         // (câu có tên bệnh Lomi biết — "mẹ tôi bị phù chân" — để lớp sau hỏi lại đúng bệnh, giữ nguyên)
         const bp = bodyComplaint(rawNow);
         // (04/12: đau cơ sau gắng sức — "hôm qua gồng tay, giờ tay đau quá" — trả lời cách chăm sóc luôn thay vì hỏi lại)
+        const kbB = bp ? symptomKbReply(rawNow) : null;
         if (bp && strainOf(rawNow)) reply = { role: "assistant", content: strainText(), local: true, health: { label: `đau ${bp}` }, routed: "frame-strain" };
+        // (05/12: câu kể bộ phận cơ thể khớp chắc một thẻ triệu chứng có nguồn — "đầu gối kêu răng rắc", "đi bộ một đoạn là bắp chân đau" → đáp luôn)
+        else if (kbB) reply = { role: "assistant", content: kbB, local: true, health: {}, routed: "frame-kb" };
         else if (bp) reply = { role: "assistant", content: `Nghe như đang có chuyện ở **${bp}** 🩺 Bạn kể Lomi rõ hơn chút nha: cảm giác cụ thể thế nào (đau, nhức, rát, ù, tê…), bị bao lâu rồi, có kèm sốt hay triệu chứng gì khác không, và là ai bị (bạn, bé, người lớn tuổi)? Lomi sẽ đưa thông tin sát hơn.\n\n⚠️ Nếu đau dữ dội, khó thở, yếu liệt nửa người, nói khó hay ngất → gọi **115** ngay.`, local: true, health: reply.health ?? {}, routed: "frame-body" };
       }
       // B5: câu NÓI NGƯỢC (lib/viAnalyze.ironic — "vui ghê, sinh nhật mà không ai nhớ 🙂") mà Lomi lại mừng theo → đáp theo nỗi buồn thật.
@@ -2001,6 +2006,24 @@ export function AiChat({
       const stuckG = !reply.quick?.length && !/\?\s*$|đang nói (về|tới)/u.test(reply.content.trim()) && reply.stuck !== "unknown_med" && !/chưa có kiến thức đã kiểm chứng/u.test(reply.content) &&
         (!!reply.stuck || /Lomi (chưa biết cái này|cũng chưa được học|chưa hiểu ý)/u.test(reply.content));
       const listenG = !reply.quick?.length && /^(Ừa, )?Lomi nghe nè|^Lomi nghe nè/u.test(reply.content);
+      // 05/12: kho triệu chứng có nguồn (lib/lomiSymptomKb, tìm theo NGHĨA bằng câu hỏi mẫu) — khi bộ phân loại nghiêng về sức khoẻ mà Lomi
+      //   đang bí hoặc chỉ nói "chưa có kiến thức đã kiểm chứng"
+      //   (Lomi bí / hỏi lại chung "Nghe như đang có chuyện ở…" / chỉ nói chưa có kiến thức), hoặc khi khớp RẤT chắc mà câu Lomi định đáp nói về
+      //   chủ đề không có trong câu hỏi (vd "nhai nước đá" → thẻ "Thiền", "đầu gối kêu" → hỏi lại về "đầu")
+      const kbN = !isSafetyReply(reply) ? kbNearest(rawNow) : null;
+      const kbHealth = !!ctG && ctG.label === "health" && ctG.p >= 0.5;
+      const kbTopic = reply.med ? undefined : reply.content.match(/^Về \*\*([^*]{2,40})\*\*, Lomi có kiến thức đã kiểm chứng/u)?.[1];
+      const kbOffTopic = !!kbTopic && !normalizeVi(kbTopic).split(/\s+/).every((w) => ` ${normalizeVi(rawNow)} `.includes(` ${w} `));
+      const kbWeak = !!reply.stuck || /chưa có kiến thức đã kiểm chứng|^Nghe như đang có chuyện ở|Lomi (chưa biết cái này|cũng chưa được học|chưa hiểu ý)/u.test(reply.content) || listenG;
+      //   (câu kể triệu chứng mà Lomi đáp kiểu trò chuyện — "Đêm nằm hai lòng bàn chân nóng rát hả 😄" — cũng tính là bí khi bộ phân loại chắc là sức khoẻ)
+      const kbChatty = !reply.health && !reply.med && !reply.heart && !reply.heartListen && !reply.talk && !reply.thread && !reply.quick?.length && !!ctG && ctG.label === "health" && ctG.p >= 0.7 && (!!bodyComplaint(rawNow) || healthishAsk(rawNow));
+      const kbA = kbN && (
+        // (Lomi chưa biết một BỆNH được gọi tên — "bệnh Marfan có nguy hiểm không" — thì thẻ triệu chứng chỉ thay khi khớp rất chắc)
+        (kbHealth && kbWeak && reply.stuck !== "unknown_med" && kbN.score >= KB_MIN && kbN.score - kbN.second >= KB_GAP) ||
+        ((kbWeak || kbChatty) && kbN.score >= 0.5 && kbN.score - kbN.second >= 0.2 && (kbHealth || !!bodyComplaint(rawNow) || healthishAsk(rawNow)) && !phaticAsk(rawNow)) ||
+        (kbHealth && kbOffTopic && kbN.score >= 0.4 && kbN.score - kbN.second >= 0.2)) ? symptomKbReply(rawNow) : null;
+      if (kbA) reply = { role: "assistant", content: kbA, local: true, routed: "grp-kb", health: {} };
+      else
       // 04/12 tối (BAO_CAO §23): gọi Lomi / thử xem có đó không ("alo có online không", "kiểm tra mic một hai ba") → có mặt + chào
       if ((stuckG || listenG || /chưa chắc hiểu đúng ý|chưa rõ bạn đang nói|chưa hiểu ý|chưa được học|chưa biết cái này/u.test(reply.content) || !!reply.sense) && phaticAsk(rawNow))
         reply = { role: "assistant", content: phaticReply(rawNow), local: true, routed: "grp-phatic" };
