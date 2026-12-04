@@ -17,3 +17,32 @@ describe("FAQ tính năng 05/12", () => {
     ["Tại sao anh bấm theo dõi rồi mà hồ sơ người đó vẫn hiện chưa theo dõi?", "followstate"],
   ])("%s → %s", (q, id) => expect(matchFaq(q)?.id).toBe(id));
 });
+
+// 05/12 (bộ ChatGPT APP-001–200) — câu hỏi "góc khuất", đáp theo code / RLS đã kiểm
+import { stalkedNow } from "@/lib/viAnalyze";
+import { actionReply } from "@/lib/lomiTrap";
+describe("FAQ góc khuất 05/12", () => {
+  it.each([
+    ["Tôi xóa cuộc trò chuyện thì người kia có mất luôn nội dung không?", "deleteconvo2"],
+    ["Có thể thu hồi tin nhắn đã gửi nhầm không?", "deleteconvo2"],
+    ["Người khác có nhìn thấy tôi đã thích họ không?", "quetlikes"],
+    ["Đánh giá quán của tôi có bị chủ quán xóa không?", "reviewdel"],
+    ["Có đăng story 24 giờ giống Facebook được không?", "absent"],
+    ["Questline là gì vậy?", "questline"],
+    ["Tôi muốn chuyển giao diện từ sáng sang tối thì làm ở đâu?", "theme"],
+    ["Tên đăng nhập có đổi được sau khi tạo tài khoản không?", "username"],
+  ])("%s → %s", (q, id) => expect(matchFaq(q)?.id).toBe(id));
+  it.each([
+    ["tui hổng có giận đâu, chỉ là hổng muốn nói chuyện với ảnh nữa"],
+    ["Khách thường hỏi có bảo hành không, mình nên xây chính sách bảo hành thế nào?"],
+    ["Vậy nếu đổi thứ tự thì có sao không?"],
+  ])("không phải câu hỏi app: %s", (q) => expect(["unmatch", "pages", "postphotos"]).not.toContain(matchFaq(q)?.id));
+  it("theo dõi trên app không phải bị bám theo", () => {
+    expect(stalkedNow("Nếu chặn một người thì có còn theo dõi nhau được không?")).toBe(false);
+    expect(stalkedNow("Tôi theo dõi một người nhưng người đó không theo dõi lại thì sao?")).toBe(false);
+    expect(stalkedNow("có thằng lạ đi theo em từ trạm xe buýt tới gần nhà")).toBe(true);
+  });
+  it("hỏi app cho người khác làm gì không phải nhờ Lomi gọi", () => {
+    expect(actionReply("Chặn người khác thì họ còn gọi video cho mình được không?")).toBeNull();
+  });
+});

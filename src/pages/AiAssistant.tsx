@@ -18,6 +18,7 @@ import { dangerOf, dangerText } from "@/lib/lomiDanger";
 import { cookTip, rawFoodTip } from "@/lib/lomiCookTips";
 import { nutrientReply as deficiencyReply, deficiencyHint } from "@/lib/lomiDeficiency";
 import { symptomKbReply, kbNearest, KB_MIN, KB_GAP } from "@/lib/lomiSymptomKb";
+import { faqNearest } from "@/lib/lomiFaqSem";
 import { violenceNow, stalkedNow, escapeWish, bodyComplaint, appIntent, bizAct, feelingStory, focusOf, ironic, otherGoodNews, otherOwnerText, workerAt } from "@/lib/viAnalyze";
 import { useLanguage } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
@@ -26,6 +27,7 @@ import {
   POPULAR_FAQ_IDS,
   faqById,
   matchFaq,
+  faqNeedOk,
   matchFaqFollowUp,
   answerFromPrev,
   numFact,
@@ -2022,7 +2024,12 @@ export function AiChat({
         (kbHealth && kbWeak && reply.stuck !== "unknown_med" && kbN.score >= KB_MIN && kbN.score - kbN.second >= KB_GAP) ||
         ((kbWeak || kbChatty) && kbN.score >= 0.5 && kbN.score - kbN.second >= 0.2 && (kbHealth || !!bodyComplaint(rawNow) || healthishAsk(rawNow)) && !phaticAsk(rawNow)) ||
         (kbHealth && kbOffTopic && kbN.score >= 0.4 && kbN.score - kbN.second >= 0.2)) ? symptomKbReply(rawNow) : null;
+      // 05/12 (bộ APP-001–200): câu hỏi app nói khác chữ FAQ — tìm theo nghĩa (lib/lomiFaqSem) khi bộ phân loại / dấu hiệu nghiêng về hỏi
+      //   app mà Lomi đang đáp mảng khác hoặc hỏi lại chung ("Bạn đang hỏi phần nào của app nè?")
+      const fsN = !kbA && !isSafetyReply(reply) && !reply.faqId && (looksLikeQuestion(rawNow) || isAskLike(rawNow)) && ((ctG && ctG.label === "faq" && ctG.p >= 0.5) || appIntent(rawNow)) ? faqNearest(rawNow) : null;
+      const fsA = fsN && fsN.score >= 0.5 && fsN.score - fsN.second >= 0.15 && faqNeedOk(fsN.f.id, rawNow) ? fsN.f : null;
       if (kbA) reply = { role: "assistant", content: kbA, local: true, routed: "grp-kb", health: {} };
+      else if (fsA) reply = { role: "assistant", content: fsA.a.vi, local: true, quick: relatedFaqs(fsA, 2).map((x) => x.q.vi), faqId: fsA.id, routed: "grp-faqsem" };
       else
       // 04/12 tối (BAO_CAO §23): gọi Lomi / thử xem có đó không ("alo có online không", "kiểm tra mic một hai ba") → có mặt + chào
       if ((stuckG || listenG || /chưa chắc hiểu đúng ý|chưa rõ bạn đang nói|chưa hiểu ý|chưa được học|chưa biết cái này/u.test(reply.content) || !!reply.sense) && phaticAsk(rawNow))
@@ -2536,6 +2543,21 @@ export function AiChat({
       const busy = la?.role === "assistant" ? !plainMsg(la) : false;
       const nW = raw.trim().split(/\s+/).length;
       const ctA = busy || nW > 35 ? null : classTop(raw);
+      // 05/12 (bộ APP-001–200): câu hỏi CÁCH DÙNG APP khớp RẤT chắc một câu hỏi đáp theo nghĩa (lib/lomiFaqSem) mà bộ phân loại / dấu hiệu
+      //   nghiêng về hỏi app → trả lời câu đó trước khi các lớp tìm quán / tư vấn kinh doanh giành ("Làm sao biết quán đang mở hay đóng",
+      //   "Một người có thể đăng nhiều cửa hàng không", "Khách quen với Tin dùng là gì")
+      //   (khớp cực chắc ≥ 0,75 và bỏ xa câu thứ hai ≥ 0,4 thì không cần bộ phân loại: 0/735 câu không phải hỏi app của 6 bộ đo vượt ngưỡng này)
+      //   (chỉ lượt mở đầu, câu ≥ 4 chữ, không phải câu sức khoẻ / an toàn / tâm sự: "viêm gan E" từng khớp "gần đây" vì "gan" = "gần" bỏ dấu;
+      //   "người ta giả làm shipper" giữa chuyện bị lừa từng ra cách đăng ký tài xế)
+      const firstTurn = msgs.filter((m) => m.role === "user").length <= 1;
+      if (ctA && nW <= 30 && nW >= 4 && firstTurn && (looksLikeQuestion(raw) || isAskLike(raw)) && !(["health", "safety", "heart"].includes(ctA.label) && ctA.p >= 0.5) && !bodyComplaint(raw) && !healthishAsk(raw)) {
+        const fsE = faqNearest(raw);
+        const appQ = (ctA.label === "faq" && ctA.p >= 0.4) || appIntent(raw);
+        if (fsE && faqNeedOk(fsE.f.id, raw) && ((appQ && fsE.score >= 0.6 && fsE.score - fsE.second >= 0.25) || (fsE.score >= 0.75 && fsE.score - fsE.second >= 0.4))) {
+          const fE = matchFaq(raw) ?? fsE.f;
+          return answerFaq(fE, q);
+        }
+      }
       // TAROT: bộ phân loại chắc là xin xem bài + có chữ gợi chuyện bói / năng lượng / vận ("coi đường học hành", "Could you read my energy…",
       //   "có tín hiệu gì tốt cho chuyện tình cảm 🔮") → rút bài cho đúng câu đó (doTarot vẫn có cổng sức khoẻ / chuyện nhạy cảm riêng).
       if (ctA && ctA.label === "tarot" && ctA.p >= 0.55 && ctA.p - ctA.second >= 0.25 && !detectTarot(raw) && !matchFaq(raw) &&

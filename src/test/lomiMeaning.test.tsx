@@ -25,15 +25,15 @@ describe("hiểu nghĩa khi Lomi bí (lomi-understand)", () => {
     setMeaningProvider(async () => null);
     expect(await meaningChips("xoá vĩnh viễn nick")).toBeNull();
   });
-  it("qua khung chat: câu hỏi Lomi bí → hỏi lại kèm gợi ý theo nghĩa, không tự trả lời", async () => {
+  it("qua khung chat (05/12: đổi câu — \"trên máy tính\" giờ đã có câu trả lời): câu hỏi Lomi bí → hỏi lại kèm gợi ý theo nghĩa, không tự trả lời", async () => {
     setMeaningProvider(async () => [{ id: "faq:theme", score: 0.861 }, { id: "faq:password", score: 0.846 }]);
-    const m = await last(["muốn xài app trên máy tính đc k"]);
+    const m = await last(["muốn xài app trên tivi đc k"]);
     expect(m.content).toMatch(/Có phải bạn muốn hỏi/);
     expect(m.quick).toContain("Đổi giao diện tối hoặc ngôn ngữ?");
     expect(m.faqId).toBeUndefined();
     // không có nguồn → như cũ (không có gợi ý theo nghĩa)
     setMeaningProvider(null);
-    expect((await last(["muốn xài app trên máy tính đc k"])).quick ?? []).not.toContain("Đổi giao diện tối hoặc ngôn ngữ?");
+    expect((await last(["muốn xài app trên tivi đc k"])).quick ?? []).not.toContain("Đổi giao diện tối hoặc ngôn ngữ?");
   }, T);
   it("câu Lomi đã hiểu thì không hỏi máy chủ", async () => {
     let called = 0;

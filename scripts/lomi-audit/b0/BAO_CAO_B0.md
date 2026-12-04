@@ -415,3 +415,24 @@ Sau đó dạy lại bộ phân loại có thêm bộ 2101–2300 (từ giờ b�
 • Đo: dev_kb (56 câu Claude tự viết — nửa thấy) 82,1% → 87,5%; doclap 81,8 → 81,8; gpt_holdout 85,0 → 86,0; n2100/2300/2500/2700 không tụt.
   Bộ test đầy đủ bắt thêm 3 chỗ lấn: câu tâm sự "tim đập nhanh khi gặp crush" bị thay bằng thẻ hụt hơi, "muốn buông xuôi hết", bệnh chưa biết
   → giờ không thay câu tâm sự, không thay khi Lomi đang nói "chưa có kiến thức" về một bệnh được gọi tên.
+
+## §27 — 05/12: bộ CÁCH DÙNG APP GPT APP-001–200 (gpt_app200.json)
+
+• ChatGPT soạn từ bản mô tả tính năng Claude gửi — bản mô tả đó có chỗ SAI (Claude tự kiểm lại code sau): Questline là trang kiểm thử của
+  admin (không phải nhiệm vụ nhận điểm); app không có cài múi giờ; không có nút tự xoá tài khoản; chat CÓ xoá / sửa từng tin của mình.
+  Vì vậy chấm bằng đáp án riêng theo CODE / RLS (app_expect.py: id câu → các FAQ đúng), không theo trường "check" của ChatGPT.
+• Lần chạy đầu: đúng mảng 74,5%, **đúng nội dung 54,0%** (app_check.py). Lỗi gốc:
+  - thiếu câu trả lời cho "góc khuất": xoá cuộc trò chuyện / một tin (mất ở CẢ HAI bên), chặn rồi tin cũ / theo dõi, huỷ kết nối Quẹt,
+    thích một chiều có bị biết không, tạm dừng nhu cầu, Quẹt có lộ địa chỉ không, bài cá nhân công khai, quán thấy ai theo dõi,
+    chủ quán không xoá được đánh giá, không tự xoá DN, đăng nhập nhiều máy, bị từ chối duyệt, Questline, các tính năng CHƯA CÓ (story,
+    bình chọn, lưu bài, hẹn giờ đăng, tìm chữ trong tin nhắn, gửi file) → 15 FAQ mới, mỗi ý đối chiếu code / RLS / hàm DB ngày 05/12
+  - khớp từ khoá chọn nhầm câu ("tên đăng nhập có đổi được không" → cách đăng ký) → lib/lomiFaqSem: tìm FAQ theo NGHĨA (câu hỏi +
+    từ khoá của mỗi FAQ là câu mẫu); matchFaq đổi sang câu giống hẳn hơn (≥ 0,6, cách câu 2 ≥ 0,25); lượt mở đầu khớp rất chắc thì đáp
+    trước lớp tìm quán / kinh doanh. Đo trên 735 câu không phải hỏi app của 6 bộ: ngưỡng 0,75/0,4 lọt 0
+  - câu app bị lớp khác giành: "theo dõi nhau / theo dõi lại" → lời an toàn BỊ BÁM THEO (stalkedNow), "chặn thì họ còn gọi video cho mình
+    được không" → "Lomi không tự gọi điện", "tìm quán bằng tên cụ thể" → "gõ “Cụ Thể Thay” vào ô tìm", "đổi mk" → chuyện đổi nghề,
+    "tắt onl" → an ủi, "đăng nhiều cửa hàng / phòng chat nào / xem mã ưu đãi" → tìm cửa hàng (APP_CTX thêm cụm), "Lomi có phải ChatGPT"
+    → "không phải bác sĩ"
+• Sau sửa (bộ này đã xem — nửa thấy): **đúng nội dung 89,0%**. Bộ giữ riêng: doclap 81,8 → 81,8; gpt_holdout 86 → 86;
+  n2100 / 2300 / 2500 / 2700 không tụt (2500: 89,4 → 90,6). Lỗi lấn bắt được khi đo / chạy test: "viêm gan E" khớp "gần đây" (gan = gần
+  bỏ dấu), "không muốn nói chuyện với ảnh nữa" → huỷ kết nối, "chính sách bảo hành" → trang chính sách, "dịch tài liệu" → chưa có gửi file.

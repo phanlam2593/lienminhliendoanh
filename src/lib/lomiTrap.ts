@@ -286,7 +286,8 @@ export function trapReply(q: string): Trap | null {
   // Quán có TÊN giống chữ sức khoẻ ("quán tên 'Mất Ngủ'", "quán bún tên Bệnh Viện")
   const named = low.match(/\b(?:quán|tiệm)\s*(?:[\p{L}]+\s+){0,2}(?:có\s+)?(?:tên|tên là|tên gọi)\s*['"“”‘’]?([\p{L}\d ]{2,25}?)['"“”‘’]?(?=\s+(?:ở|mở|có|nằm|đâu|giờ|vậy|v|không|ko)\b|$)/u)
     ?? low.match(/\b(?:quán|tiệm)\s+(?:[\p{L}]+\s+){0,2}['"“”‘’]([^'"“”‘’]{2,25})['"“”‘’]/u);
-  if (named) {
+  // 05/12 (APP-049): "tìm quán bằng tên cụ thể thay vì…" — "tên cụ thể / tên riêng" là nói chung về cách tìm, không phải tên một quán
+  if (named && !/^(cụ thể|riêng|gì|nào|khác|đầy đủ|chính xác)\b/u.test(named[1].trim())) {
     const nm = named[1].trim().replace(/(^|\s)\p{L}/gu, (c) => c.toUpperCase());
     const hours = VN(/\b(mấy giờ|giờ mở|mở cửa|đóng cửa)\b/).test(n);
     const offer = VN(/\b(ưu đãi|giảm giá|khuyến mãi)\b/).test(n);
@@ -337,6 +338,8 @@ export function actionReply(q: string): Trap | null {
   const cam = W(/\b(camera|cam an ninh)\b/u).test(low) && W(/\b(mở|xem|coi|check)\b/u).test(low);
   if (!ASK_DO.test(low) && !cam) return null;
   if (W(/\b(cấp cứu|115|113|114)\b/u).test(low)) return null;
+  // 05/12 (APP-119): "chặn người khác thì họ còn gọi video cho mình được không" — hỏi app CHO / KHÔNG cho người khác làm gì, không nhờ Lomi làm
+  if (W(/\b(họ|người đó|người kia|người ta|nó) (còn |có |vẫn )?(\S+ ){0,5}(được không|được ko|đc không|đc ko|được nữa không)\b/u).test(low)) return null;
   // 05/11: "em mua gói Oresol mà chưa biết pha sao" — người dùng KỂ đã mua, đang hỏi cách dùng, không nhờ Lomi mua
   if (W(/\b(chưa|không|ko|hông) (biết|rõ) (cách )?(pha|dùng|uống|xài|bôi|sử dụng)\b/u).test(low)) return null;
   // 01/11 (vòng 19): "gửi ảnh trong tin nhắn được không" — hỏi app CÓ CHO LÀM không, không phải nhờ Lomi làm thay

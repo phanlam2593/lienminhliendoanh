@@ -296,7 +296,11 @@ export function list3Reply(q: string): L3 | null {
     };
   // Lomi có phải bác sĩ / người thật / AI không (trước đây: "chưa có kiến thức").
   if (VN(/\b(lomi|bạn|em|cậu)( \S+){0,1} (có phải là|có phải|là) (bác sĩ|bác sĩ thật|người thật|người|ai|robot|máy|chatgpt)\b/).test(n) && VN(/\b(không|ko|hả|hông|chứ|vậy|hay)\b/).test(n) && w <= 12 && !VN(/\b(tâm lý|tâm thần|chuyên gia)\b/).test(n))
-    return {
+    return VN(/\b(chatgpt|chat gpt|gpt|ai|robot|máy)\b/).test(n) ? {
+      // 05/12 (APP-172): hỏi "Lomi có phải ChatGPT / AI không" → nói đúng cách Lomi chạy, không trả lời chuyện bác sĩ
+      id: "who_lomi",
+      text: "Lomi là **trợ lý tự động** của iLomi, chạy ngay trên máy — **không dùng AI tạo chữ** kiểu chatbot đâu 🤖 Lomi đọc câu bạn hỏi rồi trả lời bằng kiến thức đã soạn sẵn và kiểm chứng (cách dùng app, sức khoẻ có nguồn y khoa, nấu ăn, mẹo kinh doanh…). Vì vậy câu quá lạ hay quá phức tạp thì Lomi có thể chưa hiểu — bạn hỏi ngắn gọn, rõ ý là Lomi trả lời tốt nhất nha.",
+    } : {
       id: "who_lomi",
       text: "Lomi **không phải bác sĩ** đâu, cũng không phải người thật 🤖 Lomi là trợ lý tự động của iLomi, trả lời theo kiến thức đã soạn sẵn — chuyện sức khoẻ thì theo nguồn y khoa đã đối chiếu.\n\nLomi không khám, không chẩn đoán, không kê thuốc hay nêu liều. Chuyện sức khoẻ của riêng bạn thì bác sĩ / dược sĩ vẫn là người quyết định nha.",
     };

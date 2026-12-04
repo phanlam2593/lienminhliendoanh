@@ -38,6 +38,9 @@ export function preFixVi(typed: string): string {
     .replace(/(^|[^\p{L}])(?:vit|vtm)\.?\s*(c|d|a|e|k|b\d{0,2})(?![\p{L}])/giu, "$1vitamin $2")
     // "cf" = cà phê; "u cafe / u thuoc" = uống (viết tắt) — để bộ đoán dấu không đoán thành "cf chiếu cố"
     .replace(/(^|[^\p{L}])cf(?![\p{L}])/giu, "$1cà phê")
+    // 05/12 (bộ APP-181–200): "đổi mk / quên mk / mk là gì" = mật khẩu (mk một mình thường là "mình"); "tắt onl" = online
+    .replace(/(^|[^\p{L}])(doi|đổi|quen|quên|nhap|nhập|lay lai|lấy lại|sai|reset|dat|đặt) (mk|pass|pw)(?![\p{L}])/giu, "$1$2 mật khẩu")
+    .replace(/(^|[^\p{L}])onl(?![\p{L}])/giu, "$1online")
     .replace(/(^|[^\p{L}])u\s+(?=(?:cafe|cà phê|nuoc|nước|thuoc|thuốc|sua|sữa|tra|trà|bia|ruou|rượu|vitamin)(?![\p{L}]))/giu, "$1uống ")
     // 31/10 (list 7): tiếng miền Trung / lóng hay gặp — "làm răng" = làm sao, "quán ni" = quán này, "chi" = gì, "chừ" = giờ, "khum" = không
     .replace(/(^|[^\p{L}])làm răng(?![\p{L}])/giu, "$1làm sao")
