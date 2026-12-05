@@ -72,6 +72,62 @@ export const POLY: Poly[] = [
       { dom: "biz", cue: C("viết|soạn|mẫu|caption|ý tưởng|câu chữ|hay hơn|thu hút") },
     ],
   },
+  {
+    // chặn: chặn người dùng trên app ↔ bị chặn đường / chặn lối ngoài đời
+    word: W("chặn|bị chặn"),
+    senses: [
+      { dom: "app", cue: C("app|ilomi|tài khoản|người dùng|nhắn tin|tin nhắn|hồ sơ|trang|bỏ chặn|danh sách chặn") },
+      { dom: "life", cue: C("đường|lối|cống|xe|ngoài đường|về nhà|công trình|nhóm người|hẻm|ngõ") },
+    ],
+  },
+  {
+    // quẹt: quẹt ghép đôi trên app ↔ quẹt thẻ ngân hàng / thẻ xe
+    word: W("quẹt|quẹt nhầm"),
+    senses: [
+      { dom: "app", cue: C("app|ilomi|hồ sơ|ghép đôi|thích|bỏ qua|người|phù hợp|hoàn tác") },
+      { dom: "life", cue: C("thẻ|máy pos|siêu thị|ngân hàng|xe buýt|trừ tiền|thanh toán|cây atm|atm") },
+    ],
+  },
+  {
+    // ưu đãi / mã giảm giá: ưu đãi của quán trên app ↔ ưu đãi ngân hàng, ví, siêu thị
+    word: W("ưu đãi|mã giảm giá|khuyến mãi|hoàn tiền"),
+    senses: [
+      { dom: "app", cue: C("app|ilomi|quán|doanh nghiệp|nhận mã|mã ưu đãi|2 giờ|hai giờ") },
+      { dom: "life", cue: C("ngân hàng|thẻ tín dụng|ví điện tử|momo|zalopay|siêu thị|shopee|lazada|tiki") },
+    ],
+  },
+  {
+    // thông báo: thông báo của app ↔ công ty / trường / phường thông báo
+    word: W("thông báo"),
+    senses: [
+      { dom: "app", cue: C("app|ilomi|bật|tắt|chuông|cài đặt|điện thoại|nhận được|đẩy|hiện") },
+      { dom: "life", cue: C("công ty|sếp|trường|lớp|phường|cơ quan|cuộc họp|dự án|chính thức") },
+    ],
+  },
+  {
+    // góp ý: gửi góp ý cho app ↔ bị người nhà / người khác góp ý
+    word: W("góp ý|bị góp ý"),
+    senses: [
+      { dom: "app", cue: C("app|ilomi|đội ngũ|nhà phát triển|tính năng|gửi góp ý|báo lỗi") },
+      { dom: "life", cue: C("trong nhà|bị|mẹ|ba|chồng|vợ|sếp|đồng nghiệp|nấu ăn|sắp đồ|cách") },
+    ],
+  },
+  {
+    // thanh toán: trả tiền chuyến đưa đón trong app ↔ thanh toán thẻ ngân hàng, siêu thị
+    word: W("thanh toán"),
+    senses: [
+      { dom: "app", cue: C("tài xế|chuyến|đưa đón|cuốc xe|giao hàng|app|ilomi") },
+      { dom: "life", cue: C("ngân hàng|thẻ|siêu thị|hoàn tiền|ví điện tử|máy pos|atm|điều kiện") },
+    ],
+  },
+  {
+    // nhân viên: nhân viên CỦA người nói (chuyện quản lý quán) ↔ nhân viên ở chỗ người nói tới mua / làm thủ tục
+    word: W("nhân viên"),
+    senses: [
+      { dom: "biz", cue: C("quán (tôi|mình|em)|tiệm (tôi|mình|em)|của (tôi|mình|em)|thuê|tuyển|lương|ca làm|nghỉ việc|chủ quán") },
+      { dom: "life", cue: C("siêu thị|ngân hàng|bệnh viện|cửa hàng tiện lợi|hỏi nhân viên|nhờ nhân viên|quầy|máy (báo|lỗi)") },
+    ],
+  },
 ];
 
 /** Mảng mà chữ nhiều nghĩa này đang mang trong câu, hoặc null nếu không đủ ngữ cảnh / ngang nhau. */

@@ -7,7 +7,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { normalizeVi } from "@/lib/lomiFaq";
 import type { BusinessType } from "@/lib/types";
 import { VR, VN } from "@/lib/viMatch";
-import { notPlaceSeek } from "@/lib/viAnalyze";
+import { bodyComplaint, notPlaceSeek } from "@/lib/viAnalyze";
 import { PLACES, detectPlace, noPlaceText } from "@/lib/lomiPlaces";
 
 // 22/11 (câu thật: "Đà lạt nên ở đâu") — app chưa có chỗ ở thì vẫn gợi ý cách chọn khu, không bỏ lửng
@@ -155,6 +155,8 @@ export function detectSearch(text: string): SearchIntent | null {
   // 02/12 (B1 — đọc cấu trúc câu, lib/viAnalyze): người nói đang BUÔN BÁN / mở quán, ĐI LÀM ở quán, hay KỂ chuyện người khác đi chơi —
   //   chữ "quán", "trà sữa", "đi Đà Lạt" trong câu không phải lời nhờ tìm chỗ.
   if (notPlaceSeek(text)) return null;
+  // 06/12 (vòng 5): "chỗ nào để coi mấy MÃ giảm tiền của các quán", "chỉnh lại những gì được báo thì tìm ở chỗ nào" — hỏi chỗ TRONG APP, không phải tìm địa điểm
+  if (VN(/\b(mã (giảm|ưu đãi|khuyến mãi|giảm giá|giảm tiền)|thông báo|tin báo|được báo|cài đặt|nút|mục)\b/).test(` ${normalizeVi(text)} `) && VN(/\b(chỗ nào|ở đâu|tìm ở|coi ở|xem ở|vào đâu)\b/).test(` ${normalizeVi(text)} `)) return null;
   // 12/11 (bộ 1.000 câu G09-027): "thôi không cần tìm quán nữa, chỉ muốn tâm sự" — gạt việc tìm quán đi thì không tìm
   if (/(?:^|\s)(?:không cần|khong can|ko cần|k cần|khỏi|khoi|thôi|thoi|đừng|dung|không|khong) (?:tìm|tim|kiếm|kiem)(?: \S+){0,2} (?:nữa|nua)\b|(?:^|\s)(?:không cần|khong can|khỏi|khoi|đừng) (?:tìm|tim)(?: quán| chỗ)?\b/iu.test(text.normalize("NFC"))) return null;
   // 11/11 (kiểm toán Lovable, P1 — phủ định): "Nào có mất ngủ đâu", "em đâu có khó ngủ đâu" — chữ "ngủ đâu" ở đây là lời CHỐI
@@ -491,6 +493,8 @@ export function detectDish(text: string): Dish | undefined {
   // 02/12 (B1): "làm thêm ở quán TRÀ SỮA mà lương thấp", "tính bán BÁNH MÌ ở chợ", "thấy người ta đi ăn LẨU suốt" — món ăn trong câu
   //   là chỗ làm / mặt hàng / chuyện người khác, không phải món người nói muốn đi ăn.
   if (notPlaceSeek(t)) return undefined;
+  // 06/12 (vòng 5): món ăn nằm trong câu kể TRIỆU CHỨNG khi ăn uống ("ăn cơm cũng ho liên tục", "uống nước hay bị sặc") — chuyện sức khoẻ
+  if (bodyComplaint(t) || /\b(an|uong)( \S+){0,4} (cung |la |thi |hay |bi )*(ho|sac|non|oi|dau bung|day bung|kho nuot|nghen|tieu chay)\b/.test(n)) return undefined;
   // 13/11 (G05-022): "dùng KEM mới… bôi xong thấy rát và nổi mẩn" — kem bôi da / kem dưỡng, không phải kem ăn (món chè – kem)
   if (/\bkem\b/.test(n) && /\b(boi|thoa|duong|chong nang|tri mun|da mat|len da|kem tri|kem duong|my pham|noi man|di ung|rat da|ngua|dung kem|da hoi kho|da kho|kho da|kem moi)\b/.test(n) && !/\b(an kem|quan kem|tiem kem|ly kem|cay kem|kem (que|ly|tuoi|bo|dua|tra xanh|socola|chocolate|vani))\b/.test(n)) return undefined;
   // 08/10: "phô mai", "phố đi bộ" bỏ dấu cũng ra "pho" — gõ CÓ DẤU mà không phải "phở" thì không tính là món phở

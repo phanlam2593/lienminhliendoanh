@@ -301,7 +301,8 @@ export function tarotHealthGate(question: string, context?: string, opts: { sick
     if (!opts.sick || questionTopic(q) !== "general") return null;
     return asksOutcome || FUTURE.test(n) ? { gate: "medical", kind: "prognosis" } : { gate: "reflect", kind: "prognosis", own: true };
   }
-  if (!asksOutcome && HOW.test(n)) {
+  // (06/12: "hắn bị chi rứa" → sau khi đổi từ địa phương thành "bị gì vậy" — hỏi người đó BỊ GÌ là hỏi chẩn đoán, không phải xin chiêm nghiệm)
+  if (!asksOutcome && HOW.test(n) && !VN(/\bbị (gì|chi|sao|làm sao) (vậy|rứa|thế|hả|ạ)\b/).test(` ${n} `)) {
     if (REFLECT.test(n)) return { gate: "reflect", kind };
     // Chuyện bệnh chỉ là HOÀN CẢNH ("em đang chăm ba ốm, …"), còn mệnh đề hỏi thì hỏi việc mình nên làm / nên giữ và tự nó không dính tới
     // y khoa ("… làm sao để không gục ngã", "… tôi nên trân trọng điều gì mỗi ngày") → cũng là lời xin chiêm nghiệm. Bài vẫn đọc bằng

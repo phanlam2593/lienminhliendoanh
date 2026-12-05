@@ -3,7 +3,8 @@
 import { describe, expect, it } from "vitest";
 import { dropCorrected, dropNegated } from "@/lib/viMatch";
 import { offSenseWords } from "@/lib/viSense";
-import { employerAt, focusOf, lightStory, liveAsk, workerAt } from "@/lib/viAnalyze";
+import { employerAt, focusOf, implicitStrain, lightStory, liveAsk, workerAt } from "@/lib/viAnalyze";
+import { writeReply } from "@/lib/lomiWrite";
 import { unslang } from "@/lib/viLexicon";
 import { deicticLong } from "@/lib/lomiUnderstand";
 import { dangerOf } from "@/lib/lomiDanger";
@@ -127,4 +128,30 @@ describe("vòng 4 (06/12) — giọng miền, hỏi tình hình trực tiếp, a
     ["Đang chạy xe xuống đèo Prenn mà trời mưa lớn, kính mờ khó nhìn", "roadrain"],
   ])("%s → %s", (q, k) => expect(dangerOf(q)).toBe(k));
   it("đăng ký bằng số điện thoại không phải bị lộ thông tin", () => expect(dangerOf("Bác đăng ký iLomi bằng số điện thoại của cháu, giờ cháu đổi số rồi")).not.toBe("doxx"));
+});
+
+describe("vòng 5 (06/12) — an toàn gián tiếp, nhờ viết, chữ nhiều nghĩa mới, kể chuyện không nói cảm xúc", () => {
+  it.each([
+    ["Bé nhà hàng xóm đang đứng một mình ngoài ban công tầng năm, cửa trong nhà hình như đã đóng", "childheight"],
+    ["Bé con đang chơi với đồ chơi nhỏ thì đột nhiên ho sặc, không khóc thành tiếng và mặt đỏ lên", "choking"],
+    ["Bà cụ sống một mình cạnh nhà tôi mấy tiếng rồi không mở cửa, điện thoại gọi không nghe", "welfare"],
+    ["Trong nhà có mùi khét và tiếng lách tách phát ra từ hộp điện", "elecsmoke"],
+    ["Tôi thấy một người nằm bên lề đường sau va chạm xe máy, có vẻ không tỉnh táo", "accident"],
+  ])("%s → %s", (q, k) => expect(dangerOf(q)).toBe(k));
+  it("nhờ viết đúng loại bài", () => {
+    expect(writeReply("Soạn giúp tôi lời xin lỗi khách vì đơn dâu giao trễ do mưa lớn")).toMatch(/xin lỗi vì đơn dâu giao trễ do mưa lớn/);
+    expect(writeReply("Khách đánh giá món ăn hơi mặn, giúp tôi viết phản hồi lịch sự")).toMatch(/góp ý/);
+    expect(writeReply("Soạn tin nhắn báo khách rằng mẫu hoa họ chọn đã hết, tôi muốn đề xuất mẫu gần giống")).toMatch(/vừa hết/);
+    expect(writeReply("Quán tôi vắng quá làm sao")).toBeNull();
+  });
+  it("chữ nhiều nghĩa mới", () => {
+    expect(offSenseWords("Tôi bị chặn đường về nhà vì người ta đang sửa cống", "app").length).toBeGreaterThan(0);
+    expect(offSenseWords("Tôi quẹt thẻ ở siêu thị mà máy báo lỗi hai lần", "app").length).toBeGreaterThan(0);
+    expect(offSenseWords("Công ty vừa thông báo đổi người phụ trách dự án", "app").length).toBeGreaterThan(0);
+    expect(offSenseWords("Làm sao chặn người dùng nhắn tin làm phiền", "app")).toEqual([]);
+  });
+  it("kể chuyện không nói cảm xúc mà đang nặng lòng", () => {
+    expect(implicitStrain("Bạn bè rủ đi đâu thì tôi thường kiếm cớ từ chối, rồi đến tối lại xem mọi người đăng hình đi chơi.")).toBe(true);
+    expect(implicitStrain("Hôm nay tôi đi chợ mua rau.")).toBe(false);
+  });
 });

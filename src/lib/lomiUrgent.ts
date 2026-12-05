@@ -69,7 +69,7 @@ const TRIGGER = VN(/\b(ong (đốt|chích)|bị (ong|kiến|côn trùng|bò cạ
 const SUDDEN_LIP = VN(/\b(sưng (môi|miệng)|môi( con| bé| nó| em| của bé| của con)? (hơi |bị |cũng )?sưng)\b/); // (21/11: "môi con sưng lên") // (31/10: "giờ môi hơi sưng")
 // Thai kỳ — chỉ những cách nói rõ là đang mang thai ("bầu cử", "bầu trời" không phải).
 const PREG = VN(/\b(mang thai|có thai|có bầu|bà bầu|mẹ bầu|đang bầu|đang mang bầu|bầu (\d+|một|hai|ba|bốn|năm|sáu|bảy|tám|chín|mấy) (tháng|tuần)|thai (\d+|mấy) (tuần|tháng))\b/);
-const PREG_URGENT = VN(/\b(ra máu|ra huyết|chảy máu|đau bụng (dữ dội|nhiều|quá|lắm|quặn|không chịu nổi)|quặn bụng|ra nước|vỡ ối|rỉ ối|thai (không|ít) (máy|đạp)|không thấy thai (máy|đạp)|thai máy ít|ít đạp|co giật|ngất)\b/);
+const PREG_URGENT = VN(/\b(ra máu|ra huyết|chảy máu|đau bụng (dữ dội|nhiều|quá|lắm|quặn|không chịu nổi)|quặn bụng|ra nước|vỡ ối|rỉ ối|thai (không|ít) (máy|đạp)|không thấy thai (máy|đạp)|không (cảm nhận|cảm thấy|thấy) (được )?(thai|con|bé|em bé) (máy|đạp|cử động)|(thai|con|bé|em bé) (máy|đạp|cử động) (ít|yếu|thưa) (hơn|hẳn|đi)|(thai|con|bé) (ít|không) (máy|đạp) (như|bằng) (thường|mọi)|thai máy ít|ít đạp|co giật|ngất)\b/);
 const PE_VISION = VN(/\b(nhìn mờ|mờ mắt|hoa mắt|nhìn thấy đốm|thấy chớp sáng|nhìn đôi)\b/);
 const PE_HEAD = VN(/\b(đau đầu|nhức đầu)\b/);
 const PE_SWELL = VN(/\b(phù|sưng) (mặt|tay|chân|người|cả người)\b/);

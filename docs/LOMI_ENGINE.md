@@ -86,3 +86,15 @@ Gốc lỗi "hỏi A trả lời B" vòng gpt_d5100: mỗi lớp tự xử lý p
   "đăng ký bằng số điện thoại" không còn bị coi là lộ thông tin.
 - FAQ không trả lời chuyện ngoài đời ở Đà Lạt (đi bộ trời lạnh, gửi xe, chợ đêm…) khi không nhắc thứ gì của app; "hay" + động từ (= thường) không còn
   bật bộ chọn món.
+
+### 06/12 vòng 5 (bộ gpt_h5500 — app nói kiểu khác, chữ của app mà không hỏi app, trẻ em / người già / bà bầu, kinh doanh theo ngành, tâm sự không nói cảm xúc, nhờ viết, an toàn gián tiếp): 47,4% → 78,2%
+- An toàn: trẻ một mình ở ban công / bệ cửa sổ tầng cao (`childheight`), bé hóc dị vật (`choking`, nguồn NHS), người ở một mình không mở cửa / gọi
+  không nghe (`welfare`), bị điện giật nằm im không trả lời, người nằm lề đường sau va chạm, hộp điện lách tách; thai máy ít / không cảm nhận thai máy (lomiUrgent).
+- `lomiWrite.writeReply`: nhờ viết lời xin lỗi khách, phản hồi đánh giá, báo hết hàng + đề xuất mẫu khác, caption, mô tả món / sản phẩm,
+  lời chúc khai trương, lời cảm ơn — mẫu có chỗ trống [ ], giữ đúng lý do người dùng nêu, không bịa chi tiết.
+- viSense thêm: chặn, quẹt, ưu đãi / mã giảm giá, thông báo, góp ý, thanh toán, nhân viên. matchFaq: chữ dính app đều mang nghĩa ngoài đời
+  và câu không còn nhắc thứ gì của app → không phải hỏi app.
+- `viAnalyze.implicitStrain`: kể chuyện không nói cảm xúc mà hành vi cho thấy đang nặng lòng → hỏi thăm nhẹ.
+- Kinh doanh: biết loại hình mà chưa đọc ra chủ đề thì đoán chủ đề theo chữ (vắng → slow, tồn / gói / giá → price, cọc / hỏi phòng → newcust).
+- Tâm sự công việc: "đã nghỉ việc hai tháng" ≠ "đang tính nghỉ việc".
+- Tìm quán không chạy khi câu kể triệu chứng lúc ăn ("ăn cơm cũng ho"), hoặc hỏi chỗ TRONG APP ("chỗ nào coi mã giảm giá").

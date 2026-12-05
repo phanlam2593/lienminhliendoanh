@@ -392,3 +392,13 @@ export function liveAsk(raw: string): boolean {
 }
 export const LIVE_TEXT =
   "Tình hình **ngay lúc này** (đông hay vắng, kẹt xe, ngập, sương mù) thì Lomi không xem trực tiếp được 🙏 Bạn thử:\n• Mở **Google Maps**, bật lớp **Giao thông** để xem đoạn nào đang kẹt (màu đỏ)\n• Hỏi người quen / người ở gần chỗ đó — tin “tại chỗ” luôn chính xác hơn\n• Đà Lạt chiều tối hay mưa, sáng sớm hay sương: đi xe máy nhớ áo mưa, bật đèn, chạy chậm ở đoạn dốc, đèo\n• Chợ đêm, quanh hồ thường đông nhất vào tối cuối tuần, lễ — muốn thong thả thì đi sớm hơn\n\nBạn định đi lúc nào? Lomi gợi ý thêm cho.";
+
+// ── Kể chuyện mà KHÔNG nói cảm xúc, nhưng hành vi cho thấy đang nặng lòng ───
+// 06/12 (vòng 5 — bộ GPT-5539–5548): "bạn bè rủ đi đâu tôi cũng kiếm cớ từ chối", "mở máy tính ra ngồi nhìn một lúc lâu mới bắt đầu được việc",
+//   "mẹ hỏi sao ít về, tôi chỉ cười cho qua", "về nhà mở danh sách công việc xem đi xem lại đến khuya", "lâu dần chẳng muốn tự quyết định
+//   chuyện gì nữa", "tới lúc được gọi tên thì xin dời lịch vì tự nhiên không muốn bước vào". Người nghe phải tự hiểu là áp lực / buồn.
+const STRAIN = VR(/(kiếm cớ từ chối|tìm cớ từ chối|ngồi nhìn (một lúc lâu|mãi|hoài)|cười cho qua|xem đi xem lại|đi đi lại lại|chẳng muốn tự quyết|không muốn tự quyết|lâu dần (tôi |mình |em )?(chẳng|không) (muốn|dám)|tự nhiên không muốn (bước|đi|làm|gặp)|xin dời lịch|tránh nhắc (đến|tới)|ăn một mình cũng được|chẳng ai nhớ|không ai nhớ|chỉ tính xem còn đủ|không biết nên bắt đầu (ngày|từ)|ở nhà một mình (suốt|cả)|lại xem mọi người đăng|nhìn bạn bè đi chơi)/iu);
+export function implicitStrain(raw: string): boolean {
+  const t = ` ${raw.normalize("NFC").toLowerCase()} `;
+  return STRAIN.test(t) && !VR(/(\?|làm sao|thế nào|cách nào)\s*$/iu).test(t.trim());
+}

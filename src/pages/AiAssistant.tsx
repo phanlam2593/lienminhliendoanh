@@ -21,7 +21,8 @@ import { symptomKbReply, kbNearest, KB_MIN, KB_GAP } from "@/lib/lomiSymptomKb";
 import { faqNearest } from "@/lib/lomiFaqSem";
 import { offSenseWords } from "@/lib/viSense";
 import { cookIngs } from "@/lib/lomiCook";
-import { LIVE_TEXT, liveAsk, lightStory, violenceNow, stalkedNow, escapeWish, bodyComplaint, appIntent, bizAct, feelingStory, focusOf, ironic, otherGoodNews, otherOwnerText, workerAt, notPlaceSeek, notDistress } from "@/lib/viAnalyze";
+import { writeReply } from "@/lib/lomiWrite";
+import { LIVE_TEXT, liveAsk, implicitStrain, lightStory, violenceNow, stalkedNow, escapeWish, bodyComplaint, appIntent, bizAct, feelingStory, focusOf, ironic, otherGoodNews, otherOwnerText, workerAt, notPlaceSeek, notDistress } from "@/lib/viAnalyze";
 import { useLanguage } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { LomiMascot, type LomiMood } from "@/components/LomiMascot";
@@ -1687,7 +1688,17 @@ export function AiChat({
     const prevUT = prevUB ? (prevUB.raw ?? prevUB.content) : "";
     const kB0 = detectBizKind(rawNow);
     const kB = kB0.type ? kB0 : prevUT && (bizAct(prevUT) || ownerBizStory(prevUT)) ? detectBizKind(prevUT) : kB0;
-    const tB = ownerBizAsk(rawNow)?.topic ?? detectBizTopic(rawNow) ?? (kB.type && bizAct(rawNow) ? "newcust" : undefined);
+    // (06/12 vòng 5: đã biết loại hình — "homestay ngày thường phòng trống", "tiệm hoa tồn hàng sau lễ" — mà chưa đọc ra chủ đề thì đoán theo chữ
+    //  thay vì hỏi lại "chỗ bạn kinh doanh gì" khi người dùng đã nói rõ)
+    const guessT = (): BizTopic | undefined => {
+      const nB = ` ${normalizeVi(rawNow)} `;
+      if (VN(/\b(vắng|trống|ít khách|ngày thường|lèo tèo|ế)\b/).test(nB)) return "slow";
+      if (VN(/\b(tồn|bán hết|hàng dư|dư hàng|gói nhỏ|combo|giá sỉ|giá bán|định giá|hoá đơn|hóa đơn|tăng giá trị)\b/).test(nB)) return "price";
+      if (VN(/\b(cọc|đặt cọc|chưa tin|lượt hỏi|hỏi phòng|giới thiệu|đánh giá)\b/).test(nB)) return "newcust";
+      if (VN(/\b(hợp tác|đối tác|giao hàng cho|quán sinh tố)\b/).test(nB)) return "partner";
+      return kB.type ? "newcust" : undefined;
+    };
+    const tB = ownerBizAsk(rawNow)?.topic ?? detectBizTopic(rawNow) ?? (kB.type ? guessT() : undefined);
     const body = bizPractical(rawNow, kB) || (tB ? bizAnswer(kB, tB, false, rawNow) : null);
     if (body) return { role: "assistant", content: body, local: true, biz: { type: kB.type, noun: kB.noun, topic: tB ?? "newcust" }, quick: followUpChips(tB ?? "newcust"), routed: "frame-biz" };
     return { role: "assistant", content: "Chuyện kinh doanh hả, Lomi giúp được nè 💼 Chỗ của bạn kinh doanh gì? Chọn bên dưới hoặc gõ luôn, kiểu “bánh mì”, “quần áo online”, “quán cà phê”… để Lomi gợi ý sát hơn.", local: true, bizPick: true, biz: { topic: tB ?? "newcust" }, quick: BUSINESS_TYPES.map(bizLabel), routed: "frame-biz" };
@@ -1802,7 +1813,7 @@ export function AiChat({
       // (04/12: câu ngắn nối lượt trước — "Có người đang đập cửa nhà em" / "Em ở một mình" — đọc chung với câu người dùng vừa gửi trước đó)
       const prevUserD = [...msgs].reverse().find((m) => m.role === "user")?.content;
       const dkNow = dangerOf(rawNow) ?? (prevUserD && rawNow.trim().split(/\s+/).length <= 8 && !(prevA && isSafetyReply(prevA)) ? dangerOf(`${prevUserD}. ${rawNow}`) : null);
-      if (!en && (!isSafetyReply(reply) || /^(carlock|gas|wire|accident|robbed|elevator|arson|harmother|battery|fire|scam|scamwarn|shock|headthin|panfire|kinscam|roadhazard|assault|burnsmell|pansmoke|roadrain|elecsmoke|gas)$/.test(dkNow ?? ""))) {
+      if (!en && (!isSafetyReply(reply) || /^(carlock|gas|wire|accident|robbed|elevator|arson|harmother|battery|fire|scam|scamwarn|shock|headthin|panfire|kinscam|roadhazard|assault|burnsmell|pansmoke|roadrain|elecsmoke|gas|childheight|choking|shock|welfare)$/.test(dkNow ?? ""))) {
         const dk = dkNow;
         // (bị chó cắn: lớp sức khoẻ đã nói tới bệnh dại thì giữ nguyên)
         // (thay lời an toàn chung bằng lời riêng thì GIỮ các cờ mạch an toàn của câu cũ — lượt sau còn theo đúng mạch)
@@ -1817,7 +1828,7 @@ export function AiChat({
         reply = { role: "assistant", content: `Vẫn là chuyện lúc nãy nha, làm ngay mấy việc này 🙏\n\n${dangerText(prevFrame)}`, local: true, routed: `frame-${prevFrame}` };
       // 06/12 (vòng 4): vừa đưa lời an toàn riêng mà lượt này HỎI TIẾP đúng chuyện đó ("vậy có nên bật đèn để kiểm tra không?" sau mùi gas)
       //   và Lomi định đáp không phải lời an toàn (hay "không quyết thay bạn") → đưa lại các bước an toàn, nói rõ là trả lời luôn câu hỏi
-      else if (!en && prevFrame0 && /^(gas|fire|panfire|pansmoke|burnsmell|elecsmoke|roadrain|roadhazard|carlock|kinscam|scam|scamwarn|wire|elevator|accident|shock|hazmat|battery|assault|intruder|threatened|arson|unresp|drunk|stalk|robbed)$/.test(prevFrame0) && !!prevA && isSafetyReply(prevA) && !isSafetyReply(reply) && !reply.routed?.startsWith("frame-") && rawNow.trim().split(/\s+/).length <= 16 && isAskLike(rawNow) && !dangerOf(rawNow))
+      else if (!en && prevFrame0 && /^(gas|fire|panfire|pansmoke|burnsmell|elecsmoke|roadrain|roadhazard|carlock|childheight|choking|welfare|kinscam|scam|scamwarn|wire|elevator|accident|shock|hazmat|battery|assault|intruder|threatened|arson|unresp|drunk|stalk|robbed)$/.test(prevFrame0) && !!prevA && isSafetyReply(prevA) && !isSafetyReply(reply) && !reply.routed?.startsWith("frame-") && rawNow.trim().split(/\s+/).length <= 16 && isAskLike(rawNow) && !dangerOf(rawNow))
         reply = { role: "assistant", content: `Câu bạn hỏi nằm trong mấy bước an toàn này nha — làm theo đúng thứ tự 🙏\n\n${dangerText(prevFrame0 as Parameters<typeof dangerText>[0])}`, local: true, routed: `frame-${prevFrame0}` };
       // 04/12 LƯỚI AN TOÀN HỌC TỪ DỮ LIỆU: luật nguy hiểm chỉ bắt được kiểu câu đã gặp — mỗi bộ câu mới vẫn lọt 8–10 tình huống lạ
       //   (bé bị sóng cuốn, nuốt pin cúc áo, đổ xăng doạ phóng hoả…). Bộ phân loại (lib/lomiClassify) đo trên bộ GIẤU khi dạy bắt được
@@ -2053,6 +2064,18 @@ export function AiChat({
       let h = 0;
       for (const ch of rawNow) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
       reply = { role: "assistant", content: L[kind][h % L[kind].length], local: true, routed: "grp-chat" };
+    }
+    // 06/12 (vòng 5): kể chuyện KHÔNG nói cảm xúc mà hành vi cho thấy đang nặng lòng (viAnalyze.implicitStrain) — Lomi đang đáp bằng
+    //   danh sách điểm du lịch / câu app / "nghe nè" chung chung → hỏi thăm nhẹ đúng điều đó (không đoán bệnh, không dạy đời)
+    if (!en && plainMsg(prevA) && !isSafetyReply(reply) && implicitStrain(rawNow) && !reply.heart && !reply.thread &&
+      (!!reply.stuck || !!reply.faqId || !!reply.places?.length || !!reply.health || /^(Ừa, |Ừ, )?Lomi nghe nè|chưa hiểu ý|chưa chắc hiểu|Đi Đà Lạt thì|Nghe một lúc dồn/u.test(reply.content))) {
+      const T = [
+        "Lomi đọc mà thấy có gì đó đang đè nặng, dù bạn kể rất bình thản 💚 Những lúc mình né, mình trì hoãn hay “cười cho qua” thường là lúc trong lòng đã mệt hơn mình nghĩ.\n\nBạn thấy dạo này mình đang chịu áp lực nhiều nhất ở chuyện gì? Kể Lomi nghe thêm chút nha, không cần sắp xếp gì cả.",
+        "Nghe bạn kể, Lomi đoán là dạo này bạn đang gồng khá nhiều 🌿 Không có gì sai khi thấy chùn lại một chút — ai cũng có những giai đoạn như vậy.\n\nĐiều gì đang làm bạn thấy nặng lòng nhất lúc này? Lomi ở đây nghe nè.",
+      ];
+      let h = 0;
+      for (const ch of rawNow) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+      reply = { role: "assistant", content: T[h % T.length], local: true, routed: "grp-heart", heartListen: true };
     }
     // 06/12 (vòng 4): hỏi tình hình TRỰC TIẾP ngoài đường (đông / kẹt / ngập / sương) — nói thật là không xem được + cách tự kiểm tra
     if (!en && !isSafetyReply(reply) && liveAsk(rawNow) && !reply.faqId) reply = { role: "assistant", content: LIVE_TEXT, local: true, routed: "grp-live" };
@@ -2598,6 +2621,11 @@ export function AiChat({
     }
     //   (P0-4: câu kể bị đánh / bị doạ / bị nhốt cũng là câu NGUY HIỂM — không tách vế, không viết lại câu thành "tìm quán cà phê".)
     const danger0 = !forceAi && !en && !!(crisisReply(q, lang) || crisisCheckIn(q) || urgentOf(raw) || redNow || harmOf(raw, fr1));
+    // 06/12 (vòng 5): NHỜ VIẾT lời xin lỗi khách, phản hồi đánh giá, caption, mô tả món, lời chúc khai trương… (lib/lomiWrite — mẫu có chỗ trống)
+    if (!ro && !forceAi && !en && !danger0) {
+      const wr = writeReply(typed);
+      if (wr) return localReply(typed, { role: "assistant", content: wr, local: true, routed: "write", ...(VN(/\b(khách|tiệm|quán|shop|homestay|sản phẩm|thực đơn|đơn hàng|mẫu hoa|đánh giá)\b/).test(` ${normalizeVi(typed)} `) ? { biz: {} } : {}) });
+    }
     // 05/12 tối (bộ GPT-3601–3900 đợt 2): "Nó có an toàn cho trẻ nhỏ không?", "Em uống cái đó rồi thấy khác khác" ở lượt đầu — chưa biết "nó" là gì
     //   → hỏi lại trước khi các lớp FAQ / tìm quán đoán bừa (trước: hướng dẫn an toàn khi gặp người quen qua Quẹt, cài đặt trạng thái hoạt động)
     if (!forceAi && !en && !danger0 && msgs.filter((m) => m.role === "user").length <= 1 && !msgs.some((m) => m.role === "assistant") && (deicticAsk(rawRef.current ?? raw) || deicticLong(rawRef.current ?? raw))) {

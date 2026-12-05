@@ -15,7 +15,7 @@ import { APP, maskStrict } from "@/lib/lomiAccent";
 import { VR, dropCorrected } from "@/lib/viMatch";
 import { bizAct, bodyComplaint, otherOwner } from "@/lib/viAnalyze";
 import { faqNearest } from "@/lib/lomiFaqSem";
-import { offSenseMask } from "@/lib/viSense";
+import { offSenseMask, offSenseWords } from "@/lib/viSense";
 import { lightStory } from "@/lib/viAnalyze";
 export type FaqCat = "start" | "offers" | "explore" | "biz" | "quet" | "rides" | "chat" | "profile" | "account";
 export type Faq = { id: string; cat: FaqCat; q: { vi: string; en: string }; a: { vi: string; en: string }; kw: string[] };
@@ -111,7 +111,7 @@ export const FAQS: Faq[] = [
   F("offerlist", "offers", "Xem các ưu đãi ở đâu?", "Where can I see offers?",
     "Vào mục Ưu đãi (/uu-dai) để xem tất cả, hoặc mở trang từng doanh nghiệp ở Khám phá (/kham-pha). Theo dõi doanh nghiệp thì có ưu đãi mới là bạn được báo ngay 🔔",
     "Open Offers (/uu-dai) for all of them, or a business page from Explore (/kham-pha). Follow a business to get notified of new offers 🔔",
-    ["uu dai con khong", "con uu dai khong", "uu dai nay con", "con han khong", "xem uu dai", "danh sach uu dai", "uu dai o dau", "tim uu dai", "co uu dai gi", "uu dai dau", "khuyen mai dau", "ma giam gia dau", "chuong trinh giam gia", "chuong trinh uu dai", "chuong trinh khuyen mai", "tim giam gia", "cho giam gia", "dang giam gia", "co giam gia"]),
+    ["uu dai con khong", "con uu dai khong", "uu dai nay con", "con han khong", "xem uu dai", "danh sach uu dai", "uu dai o dau", "tim uu dai", "co uu dai gi", "uu dai dau", "khuyen mai dau", "ma giam gia dau", "chuong trinh giam gia", "chuong trinh uu dai", "chuong trinh khuyen mai", "tim giam gia", "cho giam gia", "dang giam gia", "co giam gia", "mã giảm tiền", "coi mấy mã", "xem mã giảm giá", "mã giảm giá của các quán"]),
   F("offerbad", "offers", "Quán không giữ đúng ưu đãi thì sao?", "A business didn't honor an offer",
     "Bạn bấm Báo cáo ngay trên trang doanh nghiệp đó, mô tả chuyện gì đã xảy ra (thêm ảnh nếu có). Bạn chọn gửi cho Doanh nghiệp hoặc cho Admin, rồi theo dõi phản hồi ở Báo cáo của tôi (/bao-cao-cua-toi).",
     "Tap Report on that business page, describe what happened (photo optional), choose to send it to the business or the admins, and follow up in My reports (/bao-cao-cua-toi).",
@@ -148,7 +148,7 @@ export const FAQS: Faq[] = [
   F("bizcreate", "biz", "Đăng doanh nghiệp lên app thế nào?", "How do I list my business?",
     "Vào Hồ sơ → ⋯ → Tạo hồ sơ doanh nghiệp (/ho-so?view=business) rồi điền:\n• Tên, loại hình (9 loại), giờ mở/đóng, mô tả, địa chỉ, SĐT\n• Mã PIN 4–8 ký tự (bắt buộc — để khách nhận ưu đãi tại quán)\n• Ảnh bìa, link Facebook/TikTok/Instagram/YouTube/Website (tuỳ chọn)\n• Ghim vị trí hiện tại để hiện ở mục Gần đây; chỉ bán online thì bật “Chỉ bán hàng online”\nBấm Gửi để duyệt, Ban quản trị duyệt xong doanh nghiệp mới hiện công khai.",
     "Profile → ⋯ → Create business profile (/ho-so?view=business): name, type (9 types), hours, description, address, phone, a 4–8 character PIN (required, for in-store claims), optional cover and social links, pin your location for Nearby or toggle Online-only. Submit — it goes public after admin approval.",
-    ["dang doanh nghiep", "tao doanh nghiep", "them doanh nghiep", "ai duyet doanh nghiep", "ai duyet ho so doanh nghiep", "gui ho so doanh nghiep", "doanh nghiep bao lau duoc duyet", "dang ky doanh nghiep", "mo shop", "dang quan", "tao hoso doanh nghiep", "dua quan len app", "dang ky kinh doanh", "dua cua hang len app", "dua cua hang len", "dang ky cua hang", "dang ky quan", "dang cua hang", "dang ky shop", "dang ky ban hang"]),
+    ["dang doanh nghiep", "tao doanh nghiep", "them doanh nghiep", "ai duyet doanh nghiep", "ai duyet ho so doanh nghiep", "gui ho so doanh nghiep", "doanh nghiep bao lau duoc duyet", "dang ky doanh nghiep", "mo shop", "dang quan", "tao hoso doanh nghiep", "dua quan len app", "dang ky kinh doanh", "dua cua hang len app", "dua cua hang len", "dang ky cua hang", "dang ky quan", "dang cua hang", "dang ky shop", "dang ky ban hang", "người ta tìm thấy tiệm", "đưa tiệm lên", "cho người ta thấy tiệm", "đưa quán lên"]),
   F("bizoffer", "biz", "Doanh nghiệp đăng ưu đãi ở đâu?", "Where do I post an offer?",
     "Hồ sơ → ⋯ → Hồ sơ doanh nghiệp (/ho-so?view=business) → mục Ưu đãi / Deal → Thêm ưu đãi mới. Mỗi ưu đãi có thể Tạm ẩn, Hiện lại, Xoá hoặc Gửi thông báo cho người theo dõi. Đăng ưu đãi mới cần Membership còn hạn. Cần ý tưởng thì gõ “tư vấn ưu đãi” để Lomi gợi ý nha 💡",
     "Profile → ⋯ → Business profile (/ho-so?view=business) → Offers / Deals → add a new offer. Each offer can be hidden, shown, deleted or broadcast to followers. Posting new offers needs active Membership. Need ideas? Type “offer ideas” 💡",
@@ -184,7 +184,7 @@ export const FAQS: Faq[] = [
   F("bizstatus", "biz", "Doanh nghiệp bị yêu cầu bổ sung hoặc từ chối?", "My business needs revision / was rejected",
     "Xem ghi chú “Ban quản trị yêu cầu bổ sung” trong Hồ sơ doanh nghiệp hoặc trong thông báo, sửa đúng mục được nhắc rồi Lưu — hồ sơ sẽ tự gửi lại để duyệt. Cần hỏi thêm thì vào Hồ sơ → ⋯ → Trợ giúp & Liên hệ.",
     "Check the admin note in your Business profile or notifications, fix the items and Save — it resubmits automatically. Questions? Profile → ⋯ → Help & Contact.",
-    ["bi tu choi", "yeu cau bo sung", "can bo sung", "can chinh sua", "khong duoc duyet doanh nghiep", "doanh nghiep cho duyet"]),
+    ["bi tu choi", "yeu cau bo sung", "can bo sung", "can chinh sua", "khong duoc duyet doanh nghiep", "doanh nghiep cho duyet", "chưa thấy xuất hiện", "chưa thấy tiệm", "gửi thông tin tiệm"]),
   F("regulars", "biz", "Khách quen / Tin dùng là gì?", "What are Regulars?",
     "Khách nhận ưu đãi ở doanh nghiệp nhiều lần sẽ tự vào danh sách Khách quen của doanh nghiệp đó: Khách VIP (từ 5 lần), Khách quen (2–4 lần), Khách mới (1 lần). Phía thành viên, các nơi bạn hay nhận ưu đãi hiện ở mục Tin dùng, có thể bật/tắt thông báo deal mới của từng nơi.\n• Chủ quán xem danh sách (ai, mấy lượt, lần ghé gần nhất) ở **Hồ sơ doanh nghiệp → Khách quen**; có ưu đãi được nhận thì chủ quán cũng nhận thông báo.",
     "Customers who claim offers repeatedly show up in the business's Regulars: VIP (5+), Regular (2–4), New (1). On the member side, places you use appear under Trusted, with per-place deal notifications.",
@@ -240,7 +240,7 @@ export const FAQS: Faq[] = [
   F("ridebook", "rides", "Đặt xe hoặc giao hàng thế nào?", "How do I book a ride or delivery?",
     "Trang chủ → Đưa đón & Giao hàng (/dua-don):\n1. Chọn Chở người, Giao hàng hoặc Giao đồ ăn, rồi chọn loại xe (xe máy, ô tô 4/7 chỗ, xe giao hàng)\n2. Chọn điểm đón và điểm đến (kéo ghim trên bản đồ cho chính xác)\n3. Xem giá tham khảo → Đặt ngay\nTài xế nhận chuyến sẽ liên hệ bạn, bạn theo dõi tài xế trực tiếp trên bản đồ 🗺️",
     "Home → Rides & Delivery (/dua-don): choose passenger, parcel or food delivery and a vehicle, set pickup and drop-off (drag the pins), check the reference fare → Book. The driver contacts you and you can track them live 🗺️",
-    ["dat xe", "goi xe", "giao hang", "dua don", "ship do", "book xe", "xe om", "giao do an", "chuyen xe", "dat do an", "grabfood", "goi do an", "shopeefood"]),
+    ["dat xe", "goi xe", "giao hang", "dua don", "ship do", "book xe", "xe om", "giao do an", "chuyen xe", "dat do an", "grabfood", "goi do an", "shopeefood", "nhờ người chở", "tìm người chở", "người trong khu vực chở", "chở đi chợ", "nhờ chở"]),
   F("ridprice", "rides", "Giá cuốc xe tính thế nào?", "How is the fare calculated?",
     "App hiện giá THAM KHẢO theo quãng đường ước tính: giá mở cửa (đã gồm vài km đầu) + giá mỗi km tiếp theo, tuỳ loại xe; hàng cồng kềnh hoặc cần bốc dỡ có phụ phí. Giá cuối cùng hai bên tự thoả thuận, trả tiền mặt cho tài xế — tài xế nhận 100%, app không thu phí. Tối đa 200 km mỗi chuyến.",
     "The app shows a REFERENCE fare from the estimated distance: base fare (covers the first few km) + per-km rate by vehicle, with surcharges for bulky items or loading help. You and the driver agree the final price and pay cash — drivers keep 100%. Max 200 km per trip.",
@@ -290,7 +290,7 @@ export const FAQS: Faq[] = [
   F("call", "chat", "Gọi thoại, gọi video thế nào?", "How do voice/video calls work?",
     "Trong khung chat 1-1, bấm 📞 để gọi thoại hoặc 🎥 để gọi video (người kia cần đang online). Trong cuộc gọi có tắt/bật mic, camera, đổi camera. Nhật ký cuộc gọi xem ở /cuoc-goi.",
     "In a 1-1 chat tap 📞 for voice or 🎥 for video (they must be online). Toggle mic/camera or switch camera during the call. Call history is at /cuoc-goi.",
-    ["goi dien", "goi video", "goi thoai", "cuoc goi", "call", "nhat ky cuoc goi", "cuoc goi nho"]),
+    ["goi dien", "goi video", "goi thoai", "cuoc goi", "call", "nhat ky cuoc goi", "cuoc goi nho", "gọi bằng camera", "gọi có hình", "gọi thấy mặt"]),
   F("community", "chat", "Cộng đồng dùng để làm gì?", "What is Community for?",
     "Cộng đồng (/cong-dong) là phòng chat chung theo KHU VỰC và CHỦ ĐỀ: Chat chung, Việc làm, Mua bán, Nhà ở / Phòng trọ, Game, Chia sẻ, Hỏi đáp, Tin tức, Linh tinh. Chọn vị trí (hoặc Toàn quốc) và chủ đề ở đầu trang để vào đúng phòng. Cần tài khoản đã được duyệt nha.",
     "Community (/cong-dong) is group chat by AREA and TOPIC: General, Jobs, Marketplace, Housing, Game, Sharing, Q&A, News, Random. Pick a location (or Nationwide) and topic at the top. Requires an approved account.",
@@ -298,7 +298,7 @@ export const FAQS: Faq[] = [
   F("block", "chat", "Chặn hoặc bỏ chặn ai đó?", "How do I block or unblock someone?",
     "Trong khung chat hoặc hồ sơ người đó bấm ⋯ → Chặn người dùng. Đã chặn thì hai bên **không tương tác gì được nữa**: không nhắn tin, gọi, theo dõi, không xem được bài viết của nhau (kể cả bài công khai), không thả tim hay bình luận. Muốn bỏ chặn: Hồ sơ → ⋯ → Cài đặt → Người dùng đã chặn.",
     "In their chat or profile tap ⋯ → Block user — they can't message, call or view you. To unblock: Profile → ⋯ → Settings → Blocked users.",
-    ["chan", "chan nguoi", "chan nguoi khac", "bo chan", "block", "unblock", "bi lam phien", "tin nhan quang cao", "nhan quang cao", "gui quang cao", "spam", "tin nhan rac", "nhan tin lam phien", "chan roi", "da chan", "bi chan", "chan mot nguoi", "van de ho xem", "chan ma van xem", "nguoi bi chan xem bai", "chan roi con goi", "chan nguoi khac thi", "chan roi binh luan", "chan nguoi dung co", "chan no roi", "chan no", "con coi duoc bai", "binh luan vao bai", "con binh luan", "con theo doi"]),
+    ["chan", "chan nguoi", "chan nguoi khac", "bo chan", "block", "unblock", "bi lam phien", "tin nhan quang cao", "nhan quang cao", "gui quang cao", "spam", "tin nhan rac", "nhan tin lam phien", "chan roi", "da chan", "bi chan", "chan mot nguoi", "van de ho xem", "chan ma van xem", "nguoi bi chan xem bai", "chan roi con goi", "chan nguoi khac thi", "chan roi binh luan", "chan nguoi dung co", "chan no roi", "chan no", "con coi duoc bai", "binh luan vao bai", "con binh luan", "con theo doi", "không muốn liên hệ nữa", "không cho nhắn tin", "không nhắn tin cho tôi được", "không cho người đó nhắn"]),
   F("report", "chat", "Báo cáo nội dung hoặc người dùng thế nào?", "How do I report something?",
     "Bấm nút Báo cáo (⚑ hoặc ⋯ → Báo cáo) trên trang doanh nghiệp, đánh giá, thẻ Quẹt hoặc hồ sơ. Mô tả vấn đề là bắt buộc, ảnh minh hoạ thì tuỳ chọn. Theo dõi phản hồi ở Báo cáo của tôi (/bao-cao-cua-toi): Chờ xử lý → Đã phản hồi → Đã giải quyết.",
     "Tap Report (⚑ or ⋯ → Report) on a business, review, swipe card or profile. A description is required, a photo optional. Track it in My reports (/bao-cao-cua-toi).",
@@ -316,7 +316,7 @@ export const FAQS: Faq[] = [
   F("avatar", "profile", "Đổi ảnh đại diện, tên, giới thiệu thế nào?", "Change avatar, name or bio?",
     "Vào Hồ sơ (/ho-so): chạm ảnh đại diện (biểu tượng máy ảnh) để đổi ảnh. Bấm ⋯ → Hồ sơ cá nhân để sửa họ tên, email, SĐT và phần giới thiệu (tối đa 300 ký tự) → Lưu thay đổi.",
     "Profile (/ho-so): tap your avatar (camera icon) to change it. ⋯ → Personal profile to edit name, email, phone and bio (max 300 chars) → Save.",
-    ["doi email", "sua email", "doi so dien thoai", "sua so dien thoai", "doi sdt", "sua sdt", "cap nhat ho so", "chinh sua ho so", "cap nhat thong tin", "sua thong tin ca nhan", "doi thong tin ca nhan", "cap nhat thong tin ca nhan", "doi anh", "anh dai dien", "doi ten", "sua ho so", "gioi thieu ban than", "avatar", "doi so dien thoai", "doi email", "bio"]),
+    ["doi email", "sua email", "doi so dien thoai", "sua so dien thoai", "doi sdt", "sua sdt", "cap nhat ho so", "chinh sua ho so", "cap nhat thong tin", "sua thong tin ca nhan", "doi thong tin ca nhan", "cap nhat thong tin ca nhan", "doi anh", "anh dai dien", "doi ten", "sua ho so", "gioi thieu ban than", "avatar", "doi so dien thoai", "doi email", "bio", "sửa hình đại diện", "thông tin giới thiệu"]),
   F("username", "profile", "Đổi tên đăng nhập được không?", "Can I change my username?",
     "Tên đăng nhập hiện không tự đổi được. Nếu thật sự cần đổi, bạn liên hệ Ban quản trị ở Hồ sơ → ⋯ → Trợ giúp & Liên hệ nha. Họ tên hiển thị thì tự sửa ở Hồ sơ cá nhân được.",
     "Usernames can't be changed yourself — contact the admins via Profile → ⋯ → Help & Contact. Your display name can be edited in Personal profile.",
@@ -350,7 +350,7 @@ export const FAQS: Faq[] = [
   F("notif", "account", "Tắt / bật thông báo thế nào?", "Turn notifications on/off?",
     "Hồ sơ → ⋯ → Cài đặt → Thông báo: bấm Bật thông báo đẩy, rồi chọn riêng từng loại: Tin nhắn mới, Người theo dõi mới, Ưu đãi mới từ doanh nghiệp đang theo dõi, Thông báo từ admin, Hoạt động khách quen, Được nhắc tên. Muốn tắt riêng một cuộc trò chuyện thì bấm ⋯ ở cuộc trò chuyện đó → Tắt thông báo.",
     "Profile → ⋯ → Settings → Notifications: enable push, then choose each type (messages, new followers, deals, admin, regulars activity, mentions). To mute one chat: ⋯ on that conversation → Mute.",
-    ["thong bao", "tat thong bao", "bat thong bao", "notification", "thong bao day"]),
+    ["thong bao", "tat thong bao", "bat thong bao", "notification", "thong bao day", "tin báo", "những gì được báo", "báo có người tương tác"]),
   F("notifmissing", "account", "Sao mình không nhận được thông báo?", "Why am I not getting notifications?",
     "Bạn kiểm tra giúp mình mấy điều này nha:\n1. Hồ sơ → ⋯ → Cài đặt → Thông báo → đã Bật thông báo đẩy chưa (hoặc bấm Đồng bộ lại)\n2. Trình duyệt/điện thoại có cho phép thông báo không\n3. iPhone: phải cài app ra màn hình chính thì mới nhận được thông báo\n4. Android: vào Cài đặt ứng dụng của app → tắt “Quản lý ứng dụng nếu không dùng”",
     "Check: 1) Profile → ⋯ → Settings → Notifications → push enabled (or tap Resync); 2) notifications allowed in the browser/phone; 3) on iPhone the app must be installed to the Home Screen; 4) on Android turn off “Manage app if unused”.",
@@ -706,6 +706,8 @@ const CREATIVE =
 
 /** Câu trả lời chắc chắn nhất (hoặc null nếu chưa đủ chắc). */
 const FAQ_NEED: Record<string, RegExp> = {
+  // 06/12 (vòng 5): "khách yêu cầu chỉnh sửa thêm ngoài thoả thuận" (chuyện với khách) không phải hồ sơ doanh nghiệp bị yêu cầu bổ sung
+  bizstatus: /\b(doanh nghiep|ho so|app|ilomi|duyet|ban quan tri|tu choi|xuat hien|hien thi|len app|tren app|gui thong tin)\b/,
   // 27/11 (bộ test chuyện may rủi): "trúng số có phải đóng thuế không" từng ra câu dòng trạng thái — phải nhắc đúng dòng trạng thái / hồ sơ.
   status: /\b(trang thai|status|ghi chu|ho so|profile|anh dai dien)\b/,
   // 27/11 (bộ ChatGPT): "đi phỏng vấn mà hỏi mức lương mong muốn thì trả lời sao" từng ra cách dùng Quẹt; "thi rớt đại học có được đăng ký xét
@@ -775,6 +777,9 @@ export function matchFaq(text0: string): Faq | null {
   if (lightStory(text0) && !/[?]|\b(sao|thế nào|làm sao|được không|ở đâu|không)\s*[?!.…]*\s*$/iu.test(text0.normalize("NFC").trim())) return null;
   const text = offSenseMask(dropCorrected(text0), "app"); // (phần đính chính "chứ không phải…" cũng bỏ — viMatch.dropCorrected)
   if (!text.trim()) return null;
+  // (06/12 vòng 5: chữ dính tới app trong câu đều đang mang nghĩa ngoài đời — "quẹt nhầm thẻ xe buýt, máy trừ tiền hai lượt" — và câu không còn
+  //  nhắc thứ gì của app → không phải hỏi app; các chữ còn lại "lượt", "tiền" từng khớp câu hỏi gói thành viên)
+  if (offSenseWords(dropCorrected(text0), "app").length && !APP_NOUN.test(` ${normalizeVi(maskStrict(text, APP))} `)) return null;
   const n = normalizeVi(text);
   // (05/12: "viết bài trước rồi HẸN GIỜ tự đăng được không" là hỏi tính năng, không phải nhờ viết)
   if (!n || n.length > 300 || (CREATIVE.test(` ${n} `) && !VN(/\b(hẹn giờ|tự đăng|lưu nháp|bản nháp)\b/).test(` ${n} `))) return null;
