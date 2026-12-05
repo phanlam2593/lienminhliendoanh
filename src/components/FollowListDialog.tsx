@@ -84,7 +84,9 @@ export function FollowListDialog({ open, onOpenChange, target, mode, title, only
       if (mode === "followers") {
         if (target.kind === "user") query = query.eq("followee_user_id", target.id);
         else query = query.eq("followee_business_id", target.id);
-        if (searchTerm) query = query.or(`follower_name.ilike.%${searchTerm}%,follower_username.ilike.%${searchTerm}%`);
+        // (05/12: bỏ ký tự đặc biệt của bộ lọc PostgREST — chữ gõ tìm không được chen thêm điều kiện lọc)
+        const st = searchTerm.replace(/[%,()*\\:.]/g, " ").trim();
+        if (st) query = query.or(`follower_name.ilike.%${st}%,follower_username.ilike.%${st}%`);
       } else {
         query = query.eq("follower_id", target.id);
         // "Đang theo dõi" giờ CHỈ hiện thành viên; doanh nghiệp tách hẳn qua "Quán quen"

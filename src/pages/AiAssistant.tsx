@@ -2391,7 +2391,12 @@ export function AiChat({
     //   (kể cả các nhánh hỏi lại / viết lại câu ở ngay dưới). Tới chỗ tính danger0 sẽ quét lại lần nữa trên câu đã chuẩn hoá đầy đủ.
     riskRef.current = riskScan({ q: en ? expandTeen(raw) : senseCanon(expandTeen(raw)), raw, lang, en, forceAi });
     let pickedRestore: { from: string; to: string } | null = null;
-    if (!en && isLooseVi(raw) && !looksEnglish(typed)) {
+    // 05/12 đêm (Kir: "a cần lomi hiểu câu có dấu trước … đang là đang, dang là dang"): câu có gõ dấu → ĐỌC ĐÚNG CHỮ NGƯỜI DÙNG GÕ,
+    //   không đoán thêm dấu cho chữ nào (trước đây câu ít dấu vẫn bị đoán lại cả câu, chữ trần như "thang", "va", "dang" bị đổi nghĩa).
+    //   Chỉ câu hoàn toàn KHÔNG dấu mới còn đi đường đoán dấu cũ (thiểu số).
+    //   ("câu có dấu" = câu người dùng tự gõ có dấu ở phần lớn chữ — đo trên câu GỐC, trước khi mở chữ viết tắt "ko" → "không")
+    const typedAccented = !en && /[^\x00-\x7F]/.test((typed.match(/\p{L}+/gu) ?? []).join("")) && !isLooseVi(typed);
+    if (!en && !typedAccented && isLooseVi(raw) && !looksEnglish(typed)) {
       await loadViModel();
       // 01/11 (hướng 1 — sửa gốc phần dấu): không tin tuyệt đối MỘT cách đoán dấu. Cách đọc tốt nhất không khớp điều gì Lomi biết mà một
       //   cách đọc sát điểm (đổi một chữ: "bơi/bói", "đậu/đâu", "chị/chỉ") khớp tên bệnh / triệu chứng / câu hỏi về app → lấy cách đọc đó.
@@ -2476,11 +2481,11 @@ export function AiChat({
     if (!en) {
       await loadViModel();
       await loadClassModel(); // 03/12 tối: bộ phân loại mảng câu (lib/lomiClassify) — bằng chứng cho lõi
-      const rv0 = pickedRestore && pickedRestore.from === typedFix ? pickedRestore.to : restoreVi(typedFix);
-      viStrictTurn = typedWithAccents(typedFix, rv0);
+      const rv0 = typedAccented ? typedFix : pickedRestore && pickedRestore.from === typedFix ? pickedRestore.to : restoreVi(typedFix);
+      viStrictTurn = typedAccented || typedWithAccents(typedFix, rv0);
       if (!viStrictTurn) rvBare = rv0;
-      // câu gõ dấu: chỉ đoán dấu cho chữ gõ thiếu dấu mà vốn không phải chữ nào ("dau" → "đau"; "di truyền" giữ "di")
-      const rv = viStrictTurn ? restoreVi(typedFix, { keepBare: true }) : rv0;
+      // câu gõ dấu: đọc đúng chữ đã gõ (05/12 đêm — không đoán dấu cho chữ trần nữa)
+      const rv = typedAccented ? typedFix : viStrictTurn ? restoreVi(typedFix, { keepBare: true }) : rv0;
       viTurn = [rv, expandTeen(rv), senseCanon(expandTeen(rv))];
     }
     beginViTurn(viTurn, viStrictTurn);

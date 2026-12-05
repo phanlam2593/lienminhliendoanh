@@ -6,7 +6,10 @@ function toCSV(rows: Record<string, any>[]): string {
   const headers = Object.keys(rows[0]);
   const escape = (v: any) => {
     if (v == null) return "";
-    const s = typeof v === "object" ? JSON.stringify(v) : String(v);
+    let s = typeof v === "object" ? JSON.stringify(v) : String(v);
+    // 05/12: ô bắt đầu bằng = + - @ (hoặc tab / xuống dòng) bị Excel / Google Sheets chạy như công thức → thêm dấu ' phía trước
+    //   (tên quán, mô tả do người dùng nhập có thể chứa công thức độc hại khi admin mở file xuất)
+    if (typeof v === "string" && /^[=+\-@\t\r]/.test(s)) s = `'${s}`;
     return `"${s.replace(/"/g, '""')}"`;
   };
   const lines = [headers.join(","), ...rows.map((r) => headers.map((h) => escape(r[h])).join(","))];
