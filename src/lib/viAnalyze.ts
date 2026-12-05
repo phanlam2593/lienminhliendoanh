@@ -84,6 +84,10 @@ export function reportOther(raw: string): boolean {
 
 /** Không được nhận câu là "tìm chỗ ăn / uống / chơi" (dùng ở lib/lomiSearch.detectSearch). */
 export function notPlaceSeek(raw: string): boolean {
+  // 05/12 đêm: chuyện TRONG APP / chuyện bán hàng có nhắc tên chỗ ("danh sách người theo dõi tiệm tóc", "địa chỉ quán trong đoạn chat",
+  //   "shop có 2.000 lượt theo dõi mà đơn hàng lèo tèo") — không phải nhờ tìm chỗ
+  if (VN(/\bkhách (hàng )?(muốn|đòi|cứ|hay|lại|chê|phàn nàn|trả lại|hủy|huỷ|bỏ|đặt|xin|cãi)\b|\bcãi nhau với khách\b/).test(n0(raw))) return true;
+  if (VN(/\b(người theo dõi|lượt theo dõi|lượt follow|đoạn chat|trong chat|tin nhắn|kéo lên|đơn hàng|lèo tèo|lượt xem|bài đăng)\b/).test(n0(raw))) return true;
   return bizAct(raw) || workerAt(raw) || reportOther(raw) || feelingStory(raw) || appIntent(raw) || escapeWish(raw);
 }
 // 02/12: muốn TRỐN cho yên ("hay muốn trốn đi đâu đó một thời gian cho yên", "về nhà thấy ngột ngạt, chỉ muốn đi thật xa") — nỗi lòng, không nhờ tìm chỗ đi chơi.
@@ -313,4 +317,23 @@ export function stalkedNow(raw: string): boolean {
   if (!STALKER.test(n)) return false;
   if (VN(/\b(con chó|con mèo|chó|mèo|cún|đứa nhỏ|mấy đứa|tụi nhỏ|em bé|con nít|trẻ con|phim|truyện|game|mạng xã hội|follow|instagram|facebook|tiktok|app|ứng dụng|ilomi|bỏ theo dõi|huỷ theo dõi|hủy theo dõi|người theo dõi|lượt theo dõi|thông báo|bài viết|bài đăng|trang cá nhân|bỏ chặn|theo dõi lại|theo dõi nhau)\b/).test(n)) return false; // 04/12 tối: "bỏ theo dõi trên app" là tính năng app; 05/12: "chặn rồi còn theo dõi nhau không", "theo dõi một người mà họ không theo dõi lại"
   return true;
+}
+
+/**
+ * 05/12 đêm (bộ GPT-3601–3900 đợt 3): câu KHÔNG mang nỗi buồn dù có chữ phủ định / chữ mệt — kể chuyện làm được việc khó, nói "không buồn
+ * cũng chẳng vui", "chỉ muốn nói linh tinh", hỏi chung về người ta, hỏi chính Lomi có mệt không. Mạch tâm sự mặc định ("Buồn thì cứ buồn…",
+ * "ôm thật chặt") đáp mấy câu này nghe rất lạc. true = không phải than buồn.
+ */
+export function notDistress(raw: string): boolean {
+  const n = n0(raw);
+  // có chữ than thật (không bị phủ định) → vẫn là tâm sự
+  const neg = VN(/\b(khóc|cô đơn|áp lực|stress|tủi thân|đau lòng|tuyệt vọng|chán nản|mệt mỏi quá|kiệt sức|bế tắc|muốn chết|tự tử|tổn thương|bị bỏ rơi)\b/).test(n);
+  if (neg) return false;
+  if (VN(/\b(không|chẳng|chả) buồn (\S+ ){0,2}(chẳng|không|chả) vui|không vui (\S+ ){0,2}(chẳng|không) buồn\b/).test(n)) return true;
+  if (VN(/\b(nói|tám|kể) (\S+ ){0,3}(linh tinh|vu vơ|chuyện phiếm)|không cần (giải quyết|khuyên|lời khuyên)\b/).test(n)) return true;
+  if (VN(/\blomi (có bao giờ|có|có khi nào|biết|thấy|bị) (\S+ ){0,2}(mệt|chán|buồn|ngủ|đói|giận)\b/).test(n)) return true;
+  if (VN(/^ (có phải|tại sao|vì sao|sao) (\S+ ){0,3}(người ta|mọi người|ai cũng|con người|càng lớn)\b/).test(n) && !VN(/\b(tôi|tui|em|mình|anh|chị)\b/).test(n)) return true;
+  // làm được việc tưởng không làm nổi, mới làm xong, thấy thoáng / nhẹ người — chuyện vui
+  if (VN(/\b(làm được|làm xong|học được|sửa xong|dọn xong|vượt qua được|thoáng hơn|nhẹ người|nhẹ nhõm|được khen)\b/).test(n) && !VN(/\b(buồn|chán|mệt|lo)\b/).test(n)) return true;
+  return false;
 }

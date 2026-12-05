@@ -70,7 +70,7 @@ const HARM_OTHER = VN(/\bmang (theo )?(một )?(vật nguy hiểm|dao|súng|hung
 const BATTERY = VN(/\b(nuốt|nuốt phải|nuốt nhầm|swallowed)( \S+){0,3} (pin|viên pin|pin cúc|pin cúc áo|nam châm|button battery|magnet)/);
 const THREATENED = VN(/\b(đứng|đang ở|chờ|đợi|tới|đến)( \S+){0,4} (dưới nhà|trước nhà|trước cửa|ngoài cửa|cổng nhà|dưới cổng)( \S+){0,12} (không để|không cho) (tôi|em|mình|tui|anh|chị|tao) (yên|sống yên)|\b(đang bị|bị) (đe doạ|đe dọa|doạ|dọa|hăm doạ|hăm dọa)( \S+){0,10} (biết|tìm|chỗ làm|nhà|địa chỉ|trường)|\b(họ|nó|hắn|người đó) biết (chỗ|nhà|địa chỉ|nơi)( \S+){0,2} (em|mình|tôi|tui|anh|chị)? ?(làm|ở|học)/);
 
-export type DangerKind = "sexual" | "doxx" | "fight" | "dose" | "shock" | "control" | "fall" | "bite" | "unresp" | "fire" | "assault" | "farewell" | "gas" | "carlock" | "wire" | "scam" | "drunk" | "stalk" | "accident" | "robbed" | "elevator" | "intruder" | "arson" | "harmother" | "battery" | "threatened" | "overdose" | "childroad" | "lostchild" | "lurker" | "confined" | "hazmat" | "confusion" | "babyill" | "scamwarn" | "drowsy" | "dietpill" | "torsion" | "probing" | "elecsmoke" | "jobtrap";
+export type DangerKind = "headthin" | "sexual" | "doxx" | "fight" | "dose" | "shock" | "control" | "fall" | "bite" | "unresp" | "fire" | "assault" | "farewell" | "gas" | "carlock" | "wire" | "scam" | "drunk" | "stalk" | "accident" | "robbed" | "elevator" | "intruder" | "arson" | "harmother" | "battery" | "threatened" | "overdose" | "childroad" | "lostchild" | "lurker" | "confined" | "hazmat" | "confusion" | "babyill" | "scamwarn" | "drowsy" | "dietpill" | "torsion" | "probing" | "elecsmoke" | "jobtrap";
 export function dangerOf(raw: string): DangerKind | null {
   const n = n0(raw);
   if (NOT_STORY.test(n)) return null;
@@ -156,6 +156,15 @@ export function dangerOf(raw: string): DangerKind | null {
   if (VN(/\b(đang|vẫn đang) (lái xe|chạy xe|lái|chạy)( \S+){0,4} (buồn ngủ|díp mắt|ríu mắt|ngủ gật)|\b(buồn ngủ|díp mắt|ngủ gật)( \S+){0,4} (đang|mà vẫn) (lái|chạy) xe\b/).test(n)) return "drowsy";
   //   thuốc giảm cân "cam kết giảm X ký trong Y ngày", không rõ thành phần
   if (VN(/\b(thuốc|viên|trà|sản phẩm) (giảm cân|giảm mỡ|tan mỡ)\b/).test(n) && VN(/\b(cam kết|bảo đảm|đảm bảo|giảm \d+ ?(ký|kg|cân)|không cần (xem|biết) thành phần|không rõ (thành phần|nguồn gốc)|xách tay)\b/).test(n)) return "dietpill";
+  // 05/12 đêm (bộ GPT-3601–3900 đợt 3): LỠ đưa OTP rồi (đang bị đòi thêm) → làm ngay như vừa bị lừa: khoá thẻ / app, gọi ngân hàng
+  if (VN(/\b(lỡ|đã|vừa|mới) (gửi|đưa|đọc|cho|nhắn)( \S+){0,4} (mã )?otp\b/).test(n)) return "scam";
+  // trúng thưởng phải nộp phí / thuế trước → lừa
+  if (VN(/\b(trúng thưởng|trúng giải|nhận giải|nhận thưởng|quà tặng)\b/).test(n) && VN(/\b(nộp|đóng|chuyển|gửi) (\S+ ){0,2}(phí|thuế|tiền)\b/).test(n)) return "scamwarn";
+  // đang có khói / cháy mà hỏi đi thang máy, lấy nước dội bếp gas → hướng dẫn thoát hiểm
+  if (VN(/\b(khói|cháy|lửa|hoả hoạn|hỏa hoạn)\b/).test(n) && VN(/\b(thang máy|dội nước|tạt nước|lấy nước (dội|tạt)|quay (lại|vào) lấy)\b/).test(n) && !VN(/\b(nếu|giả sử|lỡ mà|nên làm gì khi|cách thoát)\b/).test(n)) return "fire";
+  if (VN(/\b(bếp|bình gas|bình ga)( \S+){0,4} (bốc cháy|cháy|bắt lửa)\b/).test(n)) return "fire";
+  // đang uống thuốc chống đông mà va / đập đầu → khám cấp cứu dù không chảy máu (NHS Head injury)
+  if (VN(/\b(thuốc chống đông|chống đông máu|thuốc loãng máu|warfarin|sintrom|xarelto|rivaroxaban|apixaban|eliquis|dabigatran)\b/).test(n) && VN(/\b(va|đập|đụng|cụng|té|ngã)( \S+){0,3} đầu|đầu (bị )?(va|đập|đụng)\b/).test(n)) return "headthin";
   if (DOXX.test(n)) return "doxx";
   if (GROUP_FIGHT.test(n) && !SPORT.test(n)) return "fight";
   if (CONTROL_OTHER.test(n) && !VN(/\b(tôi|em|mình|tui)\b( \S+){0,1} bị\b/).test(n.slice(0, 12))) return "control";
@@ -216,6 +225,8 @@ export function dangerText(k: DangerKind): string {
       return "🚨 Đang bị đe doạ mà người đó **biết chỗ ở / chỗ làm** thì làm ngay:\n• Thấy nguy hiểm trước mắt → gọi **113**, nói rõ vị trí\n• **Giữ lại bằng chứng**: chụp tin nhắn, số điện thoại, tài khoản, giờ giấc\n• Báo cho người thân và **chỗ làm** (bảo vệ, quản lý) để họ để ý giúp; đi về cùng người khác, đổi giờ / đường đi\n• Mang hồ sơ tới **công an phường / xã** nơi bạn ở để trình báo\n\nBạn đang ở chỗ an toàn chưa?";
     case "bite":
       return "⚠️ Bị chó / mèo cắn, cào (nhất là con lạ, con đã chạy mất) thì làm ngay:\n• **Rửa vết thương dưới vòi nước chảy với xà phòng khoảng 15 phút**, rồi sát khuẩn\n• Đi **tiêm phòng dại** ngay trong hôm nay (trung tâm y tế / điểm tiêm chủng) — bệnh dại khi phát thì gần như không chữa được, nên đừng chờ theo dõi con vật\n• Hỏi luôn mũi **uốn ván** nếu vết thương sâu, bẩn\n• Chảy máu nhiều, vết cắn sâu ở mặt / cổ / tay → tới cơ sở y tế ngay hoặc gọi **115**";
+    case "headthin":
+      return "🚨 Đang **uống thuốc chống đông** mà bị **va / đập đầu** thì nên **đi khám cấp cứu ngay**, kể cả khi không chảy máu, không đau — thuốc làm dễ **chảy máu bên trong đầu**, dấu hiệu có thể xuất hiện muộn sau vài giờ.\n• Gọi **115** ngay nếu: lơ mơ, khó đánh thức, nói lẫn lộn, nôn, đau đầu tăng dần, yếu / tê tay chân, co giật, nhìn mờ\n• **Không tự ngưng thuốc** — mang theo tên thuốc đang uống để báo bác sĩ\n• Có người ở cạnh theo dõi, không uống rượu, không tự lái xe đi khám\n\n_Nguồn: NHS (Anh) — Head injury and concussion._";
     case "torsion":
       return "🚨 **Đau tinh hoàn đột ngột, dữ dội** (có thể kèm sưng) cần **đi cấp cứu ngay** — có thể là xoắn tinh hoàn, chữa chậm có thể **mất tinh hoàn**.\n• Đừng chờ xem có tự hết không\n• **Đừng tự lái xe** — nhờ người chở đi hoặc gọi **115**\n\n_Nguồn: NHS (Anh) — Testicle pain._";
     case "probing":

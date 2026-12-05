@@ -38,7 +38,7 @@ const SYMPTOMS: Sym[] = [
   { id: "severeabd", label: "đau quằn quại, bụng cứng", re: VN(/\b(đau bụng (quằn quại|không chịu nổi|không chịu được|như dao cắt|như xé)|đau quằn quại|quằn quại vì đau|bụng cứng như gỗ|bụng (cứng|căng cứng)( đơ| ngắc)?)\b/), red: "đau quằn quại, bụng cứng" },
   { id: "collapse", label: "lả người, không đứng nổi", re: VN(/\b(đứng không nổi|không đứng nổi|lả đi|lả người|người lả)\b/), red: "lả người, không đứng nổi" },
   { id: "chestpain", label: "đau ngực", re: VN(/\b(đau ngực|tức ngực|nặng ngực|đau thắt ngực|đau nhói ngực)\b/), red: "đau hoặc tức ngực" },
-  { id: "palp", label: "tim đập nhanh", re: VN(/\b(tim đập nhanh|tim đập mạnh|tim đập loạn|hồi hộp đánh trống ngực|đánh trống ngực)\b/) },
+  { id: "palp", label: "tim đập nhanh", re: VN(/\b(tim đập nhanh|tim đập mạnh|tim đập loạn|hồi hộp đánh trống ngực|đánh trống ngực|tim (đập )?(bỏ|hụt|lỡ) (một |1 )?nhịp|tim đập (không đều|lộn xộn|thình thịch)|(hụt|bỏ) nhịp tim)\b/) },
   { id: "breath", label: "khó thở", re: VN(/\b(khó thở|thở dốc|hụt hơi|thở không nổi|nghẹt thở|thở khó khăn|thở (hơi |khá |rất |thấy |bị )?khó|thấy khó thở)\b/) },
   { id: "severebreath", label: "khó thở nặng", re: VN(/^(?!(?=.*\b(ngón tay|ngón chân|đầu ngón|các ngón|mấy ngón)\b)(?=.*\b(lạnh|rét)\b)(?!.*\b(thở|môi)\b)).*\b(khó thở (nặng|dữ dội|lắm|quá)|tím tái|môi tím|không thở được|thở không (được|nổi)|không thở nổi|ngừng thở|tắt thở|rút lõm (lồng )?ngực|co rút (lồng )?ngực|lõm ngực|(hõm|lõm) (ức|dưới sườn|cổ|ngực)( \S+){0,2} (thụt|lõm|hõm)|thở (rút|lõm|hõm) (ngực|sườn)|cánh mũi phập phồng)\b/), red: "khó thở nặng, tím môi" }, // 04/12: "trời lạnh mấy ngón tay trắng bệch rồi tím tái" (Raynaud) không phải khó thở
   // 15/10 (audit sức khoẻ): "bà a lơ mơ gọi không tỉnh", "tự nhiên lú lẫn" từng rơi vào "chưa hiểu ý" — đây là dấu hiệu cấp cứu.
@@ -95,7 +95,7 @@ const SYMPTOMS: Sym[] = [
   { id: "afterfood", label: "khó chịu sau khi ăn", re: VN(/\b(sau khi ăn|ăn xong|ăn đồ ăn lạ|ăn đồ sống|ăn hải sản|ăn quán|ăn đồ để lâu|ăn ốc|ăn gỏi|ăn tiết canh|ăn đồ để qua đêm|ăn vỉa hè|ăn đồ lạ|ăn nhầm)\b/) },
   { id: "skipmeal", label: "hay bỏ bữa", re: VN(/\b(bỏ bữa|bỏ ăn sáng|nhịn ăn sáng|không ăn sáng|ăn uống thất thường|ăn không đúng bữa)\b/) },
   // Tiết niệu, sinh dục
-  { id: "painpee", label: "tiểu buốt, tiểu rắt", re: VN(/\b(tiểu buốt|tiểu rát|tiểu gắt|tiểu đau|buốt khi tiểu|nóng rát khi tiểu|đi tiểu nhiều lần mà ít)\b/) },
+  { id: "painpee", label: "tiểu buốt, tiểu rắt", re: VN(/\b(tiểu buốt|tiểu rát|tiểu gắt|tiểu đau|buốt khi tiểu|nóng rát khi tiểu|đi tiểu nhiều lần mà ít|tiểu không hết|tiểu không hết bãi|tiểu (xong|rồi) (mà )?vẫn (\S+ ){0,3}(còn nước tiểu|buồn tiểu|muốn tiểu|mắc tiểu)|còn cảm giác (\S+ ){0,2}(nước tiểu|buồn tiểu))\b/) },
   { id: "peemuch", label: "tiểu nhiều", re: VN(/\b(tiểu nhiều|đi tiểu nhiều|tiểu đêm|hay đi tiểu|tiểu liên tục)\b/) },
   { id: "bloodpee", label: "tiểu ra máu", re: VN(/\b(tiểu ra máu|nước tiểu đỏ|nước tiểu có máu)\b/) },
   { id: "flankpain", label: "đau lưng vùng hông / thắt lưng một bên", re: VN(/\b(đau (?:hông|hongx) lưng|đau (?:hông|hongx) (bên|phải|trái|một bên)|đau hongx|đau thận|đau vùng thận|đau quặn thận|đau lưng lan xuống bụng|đau một bên hông)\b/) },
@@ -113,7 +113,7 @@ const SYMPTOMS: Sym[] = [
   { id: "cramp", label: "chuột rút", re: VN(/\b(chuột rút|vọp bẻ|rút cơ)\b/) },
   // Da, tóc
   { id: "itch", label: "ngứa da", re: VN(/\b((bị|hay|dễ) ngứa|ngứa (quá|nhiều|khắp người|da|ngáy|ran|hoài|về đêm)|ngứa ngáy)\b/) },
-  { id: "rash", label: "nổi mẩn, phát ban", re: VN(/\b(dị ứng|nổi mẩn|phát ban|nổi ban|mẩn đỏ|nổi mề đay|mề đay|nổi mụn đỏ|nổi cục|nổi sẩn)\b/) },
+  { id: "rash", label: "nổi mẩn, phát ban", re: VN(/^(?!.*\b(nhà có người|cho người|vì có người) (bị )?dị ứng\b)(?!.*\b(không dùng|không có|thay|bỏ) (\S+ ){0,2}(đậu phộng|lạc|hải sản|sữa|trứng)\b).*\b(dị ứng|nổi mẩn|phát ban|nổi ban|mẩn đỏ|nổi mề đay|mề đay|nổi mụn đỏ|nổi cục|nổi sẩn)\b/) },
   { id: "blister", label: "mụn nước / phỏng nước", re: VN(/\b(mụn nước|phồng nước|bóng nước|mụn rộp)\b/) },
   { id: "dryskin", label: "da khô, bong tróc", re: VN(/\b(da khô|bong tróc|da bong|bong vảy|tróc da|nứt da|da sần sùi)\b/) },
   { id: "acne", label: "nổi mụn", re: VN(/\b(nổi mụn|bị mụn|mụn (viêm|mủ|bọc|trứng cá|ẩn|đầu đen|nhiều)|mụn ở mặt|mụn trên mặt)\b/) },

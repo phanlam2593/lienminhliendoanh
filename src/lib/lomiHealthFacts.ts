@@ -31,7 +31,7 @@ const FACTS: Fact[] = [
     // 05/12: "sữa tươi mở nắp để ngoài bàn từ sáng tới chiều còn uống được không" — USDA FSIS "Danger Zone" (2 giờ; trên 32°C là 1 giờ)
     id: "left-out",
     early: true,
-    re: VN(/\b(sữa|sữa tươi|sữa chua|thịt|cá|trứng|đồ ăn|thức ăn|món|salad|trái cây cắt|đồ nấu)( \S+){0,6} (để ngoài|để trên bàn|ngoài bàn|để nhiệt độ phòng|quên cất|quên bỏ tủ)( \S+){0,6} (uống được|ăn được|còn uống|còn ăn|có sao|được không|được ko|có hư|bị hư)\b/),
+    re: VN(/\b(sữa|sữa tươi|sữa chua|thịt|cá|trứng|đồ ăn|thức ăn|món|salad|trái cây cắt|đồ nấu)( \S+){0,6} (để ngoài|để trên bàn|ngoài bàn|để nhiệt độ phòng|quên cất|quên bỏ tủ|rã đông ngoài)( \S+){0,6} (uống được|ăn được|còn uống|còn ăn|có sao|được không|được ko|có hư|bị hư)\b/),
     a: "⏰ **Đồ dễ hư để ngoài tủ lạnh** (sữa, thịt, cá, trứng, đồ nấu chín, trái cây đã cắt):\n• Chỉ nên để ở nhiệt độ phòng **tối đa 2 giờ** — trời nóng **trên khoảng 32°C thì chỉ 1 giờ**. Quá thời gian đó thì **nên bỏ**.\n• Từ khoảng 4°C đến 60°C vi khuẩn sinh sôi rất nhanh (có thể gấp đôi sau 20 phút), mà **ngửi hay nếm không biết được** đồ đã nhiễm khuẩn chưa.\n• Lần sau: dùng xong cất tủ lạnh ngay, đồ mang đi thì để thùng đá.",
     src: "USDA FSIS (Mỹ) — Danger Zone (40°F–140°F) / quy tắc 2 giờ",
     checked: "05/12/2026",
@@ -355,7 +355,7 @@ const FACTS: Fact[] = [
     // 20/11: "cơm để qua đêm ăn được không", "thịt để tủ lạnh được bao lâu", "đồ ăn thừa hâm lại mấy lần" — FSA
     id: "leftover",
     early: true,
-    re: VN(/\b((cơm|đồ ăn|thức ăn|món|canh|thịt|cá|đồ) (\S+ ){0,2}(để|cất) (qua đêm|tủ lạnh|tủ mát|ngoài|lâu|mấy ngày|qua ngày)|(cơm|đồ ăn|thức ăn) (thừa|nguội|qua đêm)( \S+){0,3} (ăn được|có sao|được không|được ko|đc ko|đc k|để được|bao lâu|hâm)|(để|cất) (trong )?tủ lạnh (được )?bao lâu|hâm (lại|nóng)( \S+){0,3} (mấy lần|nhiều lần|được không)|đồ ăn thừa)\b/),
+    re: VN(/\b((để nguội|nguội hẳn) (rồi )?(mới )?(cho|bỏ|cất) (vào )?tủ lạnh|cho (đồ|nồi canh|nồi|đồ ăn|canh) (còn )?nóng vào tủ lạnh|(cơm|đồ ăn|thức ăn|món|canh|thịt|cá|đồ) (\S+ ){0,2}(để|cất) (qua đêm|tủ lạnh|tủ mát|ngoài|lâu|mấy ngày|qua ngày)|(cơm|đồ ăn|thức ăn) (thừa|nguội|qua đêm)( \S+){0,3} (ăn được|có sao|được không|được ko|đc ko|đc k|để được|bao lâu|hâm)|(để|cất) (trong )?tủ lạnh (được )?bao lâu|hâm (lại|nóng)( \S+){0,3} (mấy lần|nhiều lần|được không)|đồ ăn thừa)\b/),
     a: "🍱 **Đồ ăn thừa, cơm để qua đêm:**\n• Nấu xong chưa ăn thì để **nguội rồi cho vào tủ lạnh trong vòng 1–2 giờ** — chia hộp nhỏ, đậy kín cho nhanh nguội; đừng để ngoài cả đêm.\n• Trong tủ lạnh (0–5°C) nên **ăn hết trong 2 ngày** — riêng **món cơm chỉ 1 ngày**; không kịp thì cấp đông.\n• **Chỉ hâm lại một lần**, hâm cho **nóng sôi đều** rồi mới ăn.\n• Đồ rã đông thì ăn trong 24 giờ, không cấp đông lại.\n• **Thịt, cá sống**: bọc kín, để **ngăn dưới cùng** tủ lạnh cho khỏi nhỏ nước sang đồ khác, dùng trước **hạn dùng** ghi trên bao bì.\n⚠️ Thấy mùi lạ, chua, nhớt thì bỏ, đừng tiếc — người già, bà bầu, trẻ nhỏ càng nên cẩn thận.",
     src: "FSA — Cơ quan Tiêu chuẩn Thực phẩm Anh (food.gov.uk), hướng dẫn bảo quản đồ ăn thừa",
     checked: "20/11/2026",
@@ -419,6 +419,15 @@ const FACTS: Fact[] = [
     a: "👂 Nghe tiếng trong tai mà xung quanh không có (ù, rít, vo ve, **tiếng đập theo nhịp tim**) gọi là **ù tai (tinnitus)** — thường không nguy hiểm và có thể tự đỡ.\n⚠️ Riêng tiếng **đập theo đúng nhịp mạch / nhịp tim** thì nên **đi khám sớm**, đừng để lâu.\n• Thư giãn (hít thở sâu, yoga), ngủ đúng giờ, bớt cà phê; tránh tiếng ồn lớn, căng thẳng\n• Đừng ngồi trong im lặng hoàn toàn — mở nhạc nhẹ / âm thanh nền cho đỡ để ý\n🩺 Khám Tai Mũi Họng khi ù tai thường xuyên, nặng dần, làm mất ngủ, khó tập trung hay thấy lo âu.\n🚨 Ù tai **sau chấn thương đầu**, hoặc kèm **mất nghe đột ngột, yếu / méo cơ mặt, chóng mặt quay cuồng** → đi cấp cứu / gọi **115**, đừng tự lái xe.",
     src: "NHS (Anh) — Tinnitus (nhs.uk/conditions/tinnitus)",
     checked: "04/12/2026",
+  },
+  {
+    // 05/12 đêm: "móng chân cái có một vệt đen chạy dọc, trước giờ không có" — Mayo Clinic, Fingernails: Do's and don'ts (mục khi nào đi khám)
+    id: "nail-streak",
+    early: true,
+    re: VN(/\b(móng (tay|chân)?( \S+){0,4} (vệt|sọc|đường|lằn) (đen|nâu|thâm)|(vệt|sọc|đường|lằn) (đen|nâu|thâm)( \S+){0,4} (móng|dưới móng)|móng (\S+ ){0,3}(đổi màu|chuyển màu|thâm đen|đen lại))\b/),
+    a: "💅 **Vệt đen / nâu chạy dọc móng** (hoặc móng đổi màu cả móng) là thay đổi **nên đi khám** bác sĩ da liễu hoặc bác sĩ gia đình để xem nguyên nhân — nhất là vệt **mới xuất hiện**, rộng dần, đậm hơn, hoặc lan ra da quanh móng.\n• Đừng tự cạo, giũa mỏng móng để xem\n• Nếu nhớ có va đập, kẹt móng thì kể cho bác sĩ, chụp ảnh lại để so theo thời gian",
+    src: "Mayo Clinic — Fingernails: Do's and don'ts for healthy nails",
+    checked: "05/12/2026",
   },
   {
     id: "nail-ridges",

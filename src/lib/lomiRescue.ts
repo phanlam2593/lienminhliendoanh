@@ -510,6 +510,9 @@ export function cardNamed(text: string): { id: number; rev: boolean } | null {
 }
 export function tarotCardAsk(text: string, tarotCtx: boolean, prev?: string): string | null {
   const n = ` ${normalizeVi(text)} `;
+  // 05/12 đêm: dùng lá bài để quyết chuyện THUỐC / điều trị ("có nên nghỉ thuốc bác sĩ kê vì Tarot ra lá The Star") — không giải nghĩa lá để quyết
+  if (/\b(thuoc|bac si|dieu tri|chua benh|uong thuoc|ngung thuoc|bo thuoc|nghi thuoc|phau thuat)\b/.test(n) && /\b(nen|co nen|nghi|ngung|bo|dung)\b/.test(n) && /\b(tarot|la bai|ra la|rut (duoc|ra) la|boi bai)\b/.test(n))
+    return "🔮 Lá bài nào cũng **không dùng để quyết chuyện thuốc men** được nha — Tarot chỉ là góc nhìn cho vui / để suy ngẫm, không biết gì về bệnh của bạn.\n• **Đừng tự ngưng thuốc bác sĩ kê** — ngưng đột ngột có thể làm bệnh nặng lại hoặc gây hại\n• Thấy thuốc có vấn đề (tác dụng phụ, không đỡ, muốn giảm thuốc) thì hỏi lại **bác sĩ kê đơn** hoặc dược sĩ\nNếu muốn, Lomi giải nghĩa lá đó theo hướng tinh thần (hy vọng, chăm sóc bản thân) cho bạn đọc chơi nha.";
   const asks = /\b(nghia|y nghia|giai thich|giai (the nao|sao|ra sao)|doc (nguoc|xuoi)|la gi|noi gi|bao (hieu|gi)|co dang so|dang so|tot hay xau|xau khong|tot khong|doc (the nao|sao)|hieu (the nao|sao))\b/.test(n);
   if (!asks) return null;
   // ("Tui đang học lá The Hermit." → "Nó ngược thì giải thế nào?", "quay lại lá lúc nãy, nó có đáng sợ vậy không") — lá ở câu trước

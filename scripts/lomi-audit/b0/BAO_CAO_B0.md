@@ -575,3 +575,32 @@ Sửa ở gốc:
 app200 94,0 · n2700 81,6 · dev_kb 87,5 · dev_kb2 89,7.
 Chưa làm: cháo cho người ốm nêm nhạt / đậm, khoai tây mọc mầm hiện dưới tiêu đề thẻ sắn (nội dung đúng, tiêu đề chưa khớp), "alo có ai ở nhà không"
 (lớp khung câu giành trước lớp trò chuyện).
+
+## §34 — 05/12 đêm: bộ ChatGPT GPT-3601–3900 đợt 3 (gpt_c3900.json, 300 câu)
+
+**Lần chạy đầu:** 226/300 = **75,3%**, sai tự tin 39 (13,0%).
+
+Lỗi gốc lớn nhất tìm ra: **bộ đoán dấu đổi chữ người dùng gõ đúng** trong câu đã gõ dấu — "cầu thang … thang máy" thành "tháng máy", "lỡ va đầu"
+thành "và đầu" (chữ hiếm trong dữ liệu học bị thay bằng chữ phổ biến). Các luật so dấu đọc theo bản đoán nên trượt cả lớp an toàn (khói + thang máy
+ra lời "Lomi không quyết thay"). Sửa ở lomiViRestore: câu có chữ gõ dấu, chữ trần là chữ có thật (≥ 40 lần) mà chữ bên cạnh không ủng hộ rõ dạng có dấu
+→ giữ như người dùng gõ. (Thử tăng điểm thưởng chữ trần cho cả câu thì hỏng câu không dấu "berberin dung lm j" vì chữ viết tắt được mở ra có dấu — đã bỏ.)
+
+Sửa thêm:
+- An toàn: lỡ đưa OTP rồi đang bị đòi thêm, trúng thưởng phải nộp phí, khói / cháy mà hỏi đi thang máy / dội nước bếp gas, đang uống thuốc chống đông
+  mà va đầu (khám cấp cứu dù không chảy máu — NHS Head injury), yếu một bên bắp tay → đột quỵ. Va đầu rồi nôn / buồn ngủ: lời riêng (trước dùng lời
+  "Ba lúc đầu tỉnh giờ nói lẫn lộn" cho mọi câu có chữ nôn). Cãi nhau đập đồ không còn mặc định "say về đập đồ".
+- Tâm sự / trò chuyện: hàm notDistress (viAnalyze) — câu làm được việc khó, "không buồn cũng chẳng vui", "chỉ muốn nói linh tinh", hỏi Lomi có mệt
+  không, hỏi chung "càng lớn người ta càng…" không mở mạch buồn mặc định; xin lỗi con sau khi quát; "nói không… bạn trai" không còn hiểu là
+  "không có bạn trai".
+- Hỏi lại câu nhờ chung chung (vagueRequest): "tôi cần hỗ trợ khẩn cấp", "bị đau giúp với", "muốn mua thuốc", "có nên nhận lời không", "muốn đăng bài
+  mà không biết viết sao".
+- Nấu ăn: món bắp cải không xào, cà phê sữa ít ngọt, bánh xèo dính chảo, trứng luộc dễ bóc, bột nở vs men nở, salad không mayonnaise, nước chấm không
+  đậu phộng (dị ứng là lý do nấu, không phải triệu chứng); câu kể triệu chứng sau khi ăn không ra mẹo bếp.
+- Có nguồn: vệt đen dọc móng → đi khám (Mayo Clinic), cất đồ nóng vào tủ lạnh → thẻ đồ ăn thừa (FSA).
+- App / kinh doanh: danh sách người theo dõi, địa chỉ trong đoạn chat, lượt theo dõi mà ít đơn, khách đòi đổi món không còn bị hiểu là tìm quán / gợi ý
+  món; hỏi "app có tự…" là câu hỏi app; FAQ: duyệt sau đăng ký, đổi tên tài khoản, nhóm tối đa 50 người, tài khoản mới có mất tiền, xuất tin nhắn (chưa có).
+- Tarot: không giải nghĩa lá để quyết chuyện ngưng thuốc.
+
+**Sau sửa:** 258/300 = **86,0%**. doclap 81,8 · gpt_holdout 86,0 (giữ nguyên) · b3900 89,0 · n4030 86,7 · n3600 91,0 · n3300 85,3 · app200 94,0.
+Phần lớn câu còn tính "sai" là câu đúng nội dung nhưng bộ chấm gán nhầm mảng (hỏi lại kèm 🩺 bị tính "sức khoẻ", thẻ cấp cứu tinh hoàn / pin tính "trò chuyện").
+Chưa làm (thiếu nguồn đã mở): thịt có mùi chua, cơm qua đêm trong nồi cơm điện (Bacillus cereus).

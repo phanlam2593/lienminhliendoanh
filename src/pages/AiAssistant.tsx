@@ -19,7 +19,7 @@ import { cookTip, rawFoodTip } from "@/lib/lomiCookTips";
 import { nutrientReply as deficiencyReply, deficiencyHint } from "@/lib/lomiDeficiency";
 import { symptomKbReply, kbNearest, KB_MIN, KB_GAP } from "@/lib/lomiSymptomKb";
 import { faqNearest } from "@/lib/lomiFaqSem";
-import { violenceNow, stalkedNow, escapeWish, bodyComplaint, appIntent, bizAct, feelingStory, focusOf, ironic, otherGoodNews, otherOwnerText, workerAt, notPlaceSeek } from "@/lib/viAnalyze";
+import { violenceNow, stalkedNow, escapeWish, bodyComplaint, appIntent, bizAct, feelingStory, focusOf, ironic, otherGoodNews, otherOwnerText, workerAt, notPlaceSeek, notDistress } from "@/lib/viAnalyze";
 import { useLanguage } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { LomiMascot, type LomiMood } from "@/components/LomiMascot";
@@ -66,7 +66,7 @@ import { refuseOf, refuseText } from "@/lib/lomiRefuse";
 import { isKnownSyllable, isLooseVi, loadViModel, restoreVi, restoreViAlts, typoCandidates } from "@/lib/lomiViRestore";
 import { learnAnswer, learnKey, loadTaught, logUnanswered, lookupLearned, matchTaught, sendFeedback, taughtHit, type FeedbackReason } from "@/lib/lomiLearn";
 import { toast } from "sonner";
-import { GATE_ASK_BACK, deicticAsk, gate, tarotRuleInfo, topicOpener, understand } from "@/lib/lomiUnderstand";
+import { GATE_ASK_BACK, deicticAsk, vagueRequest, gate, tarotRuleInfo, topicOpener, understand } from "@/lib/lomiUnderstand";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { isAffirm, isDecline } from "@/lib/lomiChat";
 import { heartTheme, PRIORITY_THEMES, GENERIC, comfortAsk, heartAdviceHint, heartContinue, leaveHeart, heartHintMatches, heartFollow, heartOpen, heartStart as heartStart0, heartThemeOf as heartThemeOf0, selfDxAsk, type HeartCtx, type HeartReply } from "@/lib/lomiHeart";
@@ -741,7 +741,8 @@ export function AiChat({
     return VN(/\b(nồi canh|nồi lẩu|lỡ (tay )?(cho|nêm|bỏ)|cân lại vị|nêm nhạt|nêm đậm|nồi chiên|lò nướng|nhiệt độ (với|và)? ?thời gian|bao nhiêu độ|nước chấm|công thức|sơ chế|cách làm món)\b/).test(t) ||
       VN(/\b(bán|buôn bán|mở quán|kinh doanh)\b/).test(t) && VN(/\b(khách|đơn|doanh thu|nhân viên)\b/).test(t);
   };
-  const heartStartB: typeof heartStart = (q, ...rest) => (bodyOnlyNow(q) ? null : heartStart(q, ...rest));
+  // (05/12 đêm: câu không than buồn — "nay a làm được việc mà tuần trước nghĩ không làm nổi", "chỉ muốn nói linh tinh" — không mở mạch buồn mặc định)
+  const heartStartB: typeof heartStart = (q, ...rest) => { if (bodyOnlyNow(q)) return null; if (detectBizTopic(rawRef.current ?? q) && looksLikeBizQuestion(rawRef.current ?? q) && VN(/\b(khách|nhân viên|đơn hàng|quán (tôi|mình|em)|shop (tôi|mình|em))\b/).test(` ${normalizeVi(rawRef.current ?? q)} `)) return null; const h = heartStart(q, ...rest); return h && /^(sad|tired|lonely)$/.test(h.theme) && notDistress(rawRef.current ?? q) ? null : h; };
   const readRef = useRef<string | null>(null); // 02/12 (viCore): câu đã sửa lỗi gõ + đoán dấu — lõi đọc câu (readVi / routeVi) đọc câu này
   const coreRef = useRef<string | null>(null); // (12/11) phần ý chính khi câu có lời mở đầu xã giao ("cho mình hỏi về sốt" → "sốt")
   const riskRef = useRef<RiskScan | null>(null); // 14/11: kết quả quét rủi ro của lượt đang xử lý (xem chú thích ở localReply)
@@ -1691,6 +1692,7 @@ export function AiChat({
   const PLAIN_KEYS = new Set(["role", "content", "local", "quick", "routed", "origin", "evWhy", "stuck", "sense", "talk", "heartListen", "unk", "raw", "ts", "id"]);
   const plainMsg = (m?: Msg) => !m || Object.keys(m).every((k) => PLAIN_KEYS.has(k) || (m as Record<string, unknown>)[k] == null || (m as Record<string, unknown>)[k] === false);
   const evidenceReply = (want: string, rawNow: string, doc: ReturnType<typeof readVi>, cur = ""): Msg | null => {
+    if (want === "heart" && notDistress(rawNow)) return null; // (05/12 đêm: câu không than buồn — không mở mạch buồn mặc định)
     const THEME: Record<string, string> = { lonely: "lonely", lonely2: "lonely", unheard: "lonely", anxious: "anxiety", coldlove: "cold", coldlove2: "cold", neglect: "cold", fading: "cold", missex: "ex", missyou: "love", selfworth: "selfworth", selfblame: "selfworth", drained: "tired", sarcthanks: "cold", masking: "tired", leftout: "lonely", futile: "selfworth", abandon: "anxiety", stillcheck: "ex" };
     let nx: Msg | null = null;
     if (want === "heart") {
@@ -1794,7 +1796,7 @@ export function AiChat({
       // (04/12: câu ngắn nối lượt trước — "Có người đang đập cửa nhà em" / "Em ở một mình" — đọc chung với câu người dùng vừa gửi trước đó)
       const prevUserD = [...msgs].reverse().find((m) => m.role === "user")?.content;
       const dkNow = dangerOf(rawNow) ?? (prevUserD && rawNow.trim().split(/\s+/).length <= 8 && !(prevA && isSafetyReply(prevA)) ? dangerOf(`${prevUserD}. ${rawNow}`) : null);
-      if (!en && (!isSafetyReply(reply) || /^(carlock|gas|wire|accident|robbed|elevator|arson|harmother|battery)$/.test(dkNow ?? ""))) {
+      if (!en && (!isSafetyReply(reply) || /^(carlock|gas|wire|accident|robbed|elevator|arson|harmother|battery|fire|scam|scamwarn|shock|headthin)$/.test(dkNow ?? ""))) {
         const dk = dkNow;
         // (bị chó cắn: lớp sức khoẻ đã nói tới bệnh dại thì giữ nguyên)
         // (thay lời an toàn chung bằng lời riêng thì GIỮ các cờ mạch an toàn của câu cũ — lượt sau còn theo đúng mạch)
@@ -2061,7 +2063,7 @@ export function AiChat({
         reply = { role: "assistant", content: phaticReply(rawNow), local: true, routed: "grp-phatic" };
       // tâm sự về bản thân ("anh thấy mình chẳng có thành tựu gì", "đang cố tha thứ cho bản thân") mà Lomi chỉ "nghe nè" chung chung
       //   → lời đáp đúng chủ đề (lib/lomiHeart qua evidenceReply), khi bộ phân loại nghiêng về tâm sự hoặc câu rõ là kể về mình
-      else if ((stuckG || /^(Ừa, |Ừ, )?(em|Lomi) nghe nè/u.test(reply.content)) && !reply.quick?.length && ctG && (ctG.label === "heart" || (["chat", "askback"].includes(ctG.label) && VN(/\b(mình|anh|em|tôi|tui|chị) (\S+ ){0,2}(thấy|cảm thấy|cứ|đang cố|không biết phải|chẳng|không còn|ngại|sợ|tiếc)\b/).test(` ${normalizeVi(rawNow)} `))) && !bodyComplaint(rawNow) && rawNow.trim().split(/\s+/).length >= 6) {
+      else if (!notDistress(rawNow) && (stuckG || /^(Ừa, |Ừ, )?(em|Lomi) nghe nè/u.test(reply.content)) && !reply.quick?.length && ctG && (ctG.label === "heart" || (["chat", "askback"].includes(ctG.label) && VN(/\b(mình|anh|em|tôi|tui|chị) (\S+ ){0,2}(thấy|cảm thấy|cứ|đang cố|không biết phải|chẳng|không còn|ngại|sợ|tiếc)\b/).test(` ${normalizeVi(rawNow)} `))) && !bodyComplaint(rawNow) && rawNow.trim().split(/\s+/).length >= 6) {
         const nh = evidenceReply("heart", rawNow, readVi(rawNow));
         if (nh) reply = { ...nh, routed: "grp-heart" };
       } else if (ctG && ctG.label === "health" && ctG.p >= 0.5 && stuckG && healthishAsk(rawNow))
@@ -2559,6 +2561,7 @@ export function AiChat({
     // 05/12 tối (bộ GPT-3601–3900 đợt 2): "Nó có an toàn cho trẻ nhỏ không?", "Em uống cái đó rồi thấy khác khác" ở lượt đầu — chưa biết "nó" là gì
     //   → hỏi lại trước khi các lớp FAQ / tìm quán đoán bừa (trước: hướng dẫn an toàn khi gặp người quen qua Quẹt, cài đặt trạng thái hoạt động)
     if (!forceAi && !en && !danger0 && msgs.filter((m) => m.role === "user").length <= 1 && !msgs.some((m) => m.role === "assistant") && deicticAsk(rawRef.current ?? raw)) return localReply(q, { role: "assistant", content: GATE_ASK_BACK, local: true });
+    { const va = !forceAi && !en && !danger0 && msgs.filter((m) => m.role === "user").length <= 1 && !msgs.some((m) => m.role === "assistant") ? vagueRequest(rawRef.current ?? raw) : null; if (va) return localReply(q, { role: "assistant", content: va, local: true, ...(/115/.test(va) ? { health: {} } : {}) }); }
     // 14/11 (kiến trúc mới) — QUÉT RỦI RO Ở MỘT CHỖ: kết quả để ở riskRef cho trọng tài tại cửa ra (localReply) dùng.
     riskRef.current = riskScan({ q, raw, lang, en, forceAi, harm: !forceAi && !en && !!harmOf(raw, fr1), red: redNow });
     // ── 04/12 BỘ PHÂN XỬ (bước 2, mảng KINH DOANH trước) ──────────────────────────────────────────────────────────────────────────

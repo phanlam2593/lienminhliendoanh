@@ -82,7 +82,7 @@ const TEEN_CTX: Record<string, string> = {
   k: "không", ko: "không", kh: "không", hk: "không", khum: "không", dc: "được", đc: "được", j: "gì", v: "vậy", z: "vậy",
   r: "rồi", ntn: "thế", nhiu: "nhiều", vs: "với", wa: "quá", ck: "chồng", vk: "vợ", ny: "người", mk: "mình", lm: "làm", trc: "trước", hnay: "nay",
 };
-type Prepared = { parts: string[]; wi: number[]; cands: string[][]; typedAt: string[]; linked: boolean[] };
+type Prepared = { parts: string[]; wi: number[]; cands: string[][]; typedAt: string[]; linked: boolean[]; accented?: boolean };
 function prepare(text: string, opts: { keepBare?: boolean }): Prepared | null {
   if (!idx || off) return null;
   const { m, forms } = idx;
@@ -92,7 +92,8 @@ function prepare(text: string, opts: { keepBare?: boolean }): Prepared | null {
   for (let i = 1; i < parts.length; i += 2) wi.push(i);
   if (!wi.length) return null;
   // Ứng viên cho từng chữ
-  const cands: string[][] = wi.map((i) => {
+  const accented = wi.some((i) => HAS_MARK.test(parts[i])); // (chỉ khi câu thật sự có chữ gõ dấu)
+  const cands: string[][] = wi.map((i, k) => {
     const w = parts[i].toLowerCase();
     if (/^\d/.test(w)) return ["num"];
     if (TEEN_CTX[w] && m.u[TEEN_CTX[w]]) return [TEEN_CTX[w]];
@@ -104,22 +105,30 @@ function prepare(text: string, opts: { keepBare?: boolean }): Prepared | null {
     if (opts.keepBare && m.u[w]) {
       const tot = f.reduce((a, x) => a + (m.u[x] ?? 0), 0) + (f.includes(w) ? 0 : m.u[w]);
       if (m.u[w] / Math.max(1, tot) >= 0.05) return [w];
+      // 05/12 đêm: câu đã gõ dấu, chữ trần là chữ có thật và không hiếm ("thang" trong "thang máy") mà chữ bên cạnh KHÔNG ủng hộ
+      //   dạng có dấu nào hơn dạng trần → giữ như người dùng gõ (trước: "thang máy" thành "tháng máy" vì "tháng" phổ biến hơn)
+      if (m.u[w] >= 40 && accented) {
+        const prevW = k > 0 ? parts[wi[k - 1]].toLowerCase() : "";
+        const nextW = k + 1 < wi.length ? parts[wi[k + 1]].toLowerCase() : "";
+        const sup = (x: string) => (m.b[prevW]?.[x] ?? 0) + (m.b[x]?.[nextW] ?? 0);
+        if (f.filter((x) => x !== w).every((x) => sup(x) < Math.max(8, 3 * (sup(w) + 1)))) return [w];
+      }
     }
     return m.u[w] && !f.includes(w) ? [w, ...f] : f;
   });
   // Câu đứt đoạn bởi dấu câu ("ok. em buon") thì chữ sau dấu câu tính như đầu câu.
   const linked = wi.map((i, k) => k > 0 && /^\s+$/.test(parts[i - 1]));
   const typedAt = wi.map((i) => parts[i].toLowerCase());
-  return { parts, wi, cands, typedAt, linked };
+  return { parts, wi, cands, typedAt, linked, accented };
 }
 /** Viterbi bậc 2 trên các ứng viên → cách đọc tốt nhất và tổng điểm (log). */
-function decode(cands: string[][], typedAt: string[], linked: boolean[]): { out: string[]; score: number } {
+function decode(cands: string[][], typedAt: string[], linked: boolean[], bonus = BARE_BONUS): { out: string[]; score: number } {
   const { m, total } = idx!;
   // Điểm: log P(c | a b) — có bộ ba thì theo bộ ba, không thì cặp chữ, không nữa thì tần suất chữ (stupid backoff 0.4).
   const uni = (w: string) => (m.u[w] ? Math.log(m.u[w] / total) : LOG_FLOOR);
   // Cách đọc VỐN KHÔNG DẤU ("anh", "con", "tui", "nay") được ưu tiên nhẹ: người gõ không dấu dùng các chữ này rất nhiều, còn văn bản
   // học được (lời của app) lại nghiêng về "ảnh" (ảnh đại diện), "còn"… (đo trên bộ đo: xem src/test/vibench)
-  const pref = (w: string, typed: string) => (w === typed ? BARE_BONUS : 0);
+  const pref = (w: string, typed: string) => (w === typed ? bonus : 0);
   const two = (a: string, b: string) => {
     const c = m.b[a]?.[b];
     if (c && m.u[a]) return Math.log(c / m.u[a]);
@@ -182,7 +191,9 @@ function render(pr: Prepared, out: string[]): string {
 export function restoreVi(text: string, opts: { keepBare?: boolean } = {}): string {
   const pr = prepare(text, opts);
   if (!pr) return text;
-  return render(pr, decode(pr.cands, pr.typedAt, pr.linked).out);
+  // 05/12 đêm: câu ĐÃ gõ dấu mà để trần một chữ vốn có thật ("cầu thang … thang máy") — gần như luôn là chủ ý; trước đây chữ hiếm
+  //   trong dữ liệu học ("thang" 54 lần, "tháng" 852 lần) bị đoán thành chữ phổ biến ("tháng máy") làm các luật so dấu trượt.
+  return render(pr, decode(pr.cands, pr.typedAt, pr.linked, BARE_BONUS).out);
 }
 
 /** Một cách đọc khác của câu: đổi đúng MỘT chữ so với cách đọc tốt nhất, kèm độ chênh điểm (log, càng nhỏ càng sát). */

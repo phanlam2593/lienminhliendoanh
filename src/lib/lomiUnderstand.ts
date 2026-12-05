@@ -478,10 +478,26 @@ const FOLLOW_TOK = new Set(["vay", "the", "con", "roi", "sao", "y", "la", "cai",
 const FOLLOW_HEAD = new Set(["vay", "the", "con", "roi", "y", "cai", "tinh"]);
 const DRINK_ONLY = VN(/^(cà phê|cafe|trà sữa|trà|bia|rượu)( (à|a|hả|ha|nè|không|hông|hong|ko|k|đi|nha))?$/);
 
+/** 05/12 đêm: câu NHỜ chung chung chưa nói rõ chuyện gì — hỏi lại đúng hướng (sức khoẻ / khẩn cấp / quyết định / viết bài) thay vì đoán. */
+export function vagueRequest(q: string): string | null {
+  const n = normalizeVi(q);
+  if (n.split(" ").length > 12) return null;
+  const P = "((tui|tôi|em|mình|anh|chị|a|e) )?";
+  if (VN(new RegExp(`^${P}(cần|xin|muốn được) (hỗ trợ|giúp|giúp đỡ|cứu) (khẩn cấp|gấp|ngay)( (với|đi|nha|nhé))?$|^(cứu|cứu tôi|cứu em|cứu với|giúp với|giúp tôi với)$`)).test(n))
+    return "🚨 Bạn đang gặp chuyện gì và đang ở đâu? Nói Lomi một câu ngắn thôi cũng được.\n• Có người bất tỉnh, khó thở, chảy máu nhiều, ngộ độc → gọi **115**\n• Cháy, khói, mắc kẹt → gọi **114**\n• Bị đe doạ, đánh, cướp, bám theo → gọi **113**";
+  if (VN(new RegExp(`^${P}(bị )?(đau|khó chịu)( quá)?( (giúp|cứu)( (tôi|em|mình))?( với)?)?$|^${P}(muốn|cần|định) mua thuốc$|^${P}(có nên|nên) đi khám (không|ko|k|hông|chưa)$|^${P}uống (\\S+ )?(hai|2|ba|3|mấy|vài) viên( rồi)?( có sao không| có sao| sao không)?$`)).test(n))
+    return "Bạn kể Lomi rõ hơn chút nha 🩺 **Khó chịu ở đâu**, bị **bao lâu** rồi, **ai bị** (bạn, bé, người lớn tuổi)? Hỏi về thuốc thì cho Lomi biết **tên thuốc** và đang dùng cho chuyện gì.\n⚠️ Khó thở, đau ngực, ngất, yếu / liệt nửa người, nói khó, uống quá liều → gọi **115** ngay.";
+  if (VN(new RegExp(`^${P}(có nên|nên) (nhận lời|đồng ý|nhận|đi|làm|chọn)( (không|ko|k|hông|hay không))?$`)).test(n))
+    return "Nhận lời / đồng ý **chuyện gì** vậy bạn? 🤔 Kể Lomi nghe chút: ai đề nghị, việc gì, và điều gì làm bạn phân vân — Lomi cùng cân nhắc.";
+  if (VN(new RegExp(`^${P}(muốn|định|cần) (đăng|viết) (bài|status|cái bài)( mà)? (không biết|chưa biết) (viết|đăng|bắt đầu) (sao|gì|thế nào|từ đâu)$`)).test(n))
+    return "Bài về **chuyện gì** vậy bạn — giới thiệu quán / sản phẩm, tuyển người, hay chia sẻ chuyện cá nhân? Đăng ở đâu (trang cá nhân trên iLomi, phòng cộng đồng…)? Kể Lomi vài ý chính là Lomi viết nháp giúp nha ✍️";
+  return null;
+}
+
 /** 05/12: câu ngắn chỉ trỏ "nó / loại đó / cái này" mà không nói là cái gì (dùng khi CHƯA có chuyện gì trước). */
 export function deicticAsk(q: string): boolean {
   const n = normalizeVi(q);
-  return n.split(" ").length <= 8 && VN(/^((tui|tôi|em|mình|anh|chị) )?((muốn|định|tính) )?(mua|đổi|dùng|thay|bán|trả|sửa) (nó|cái đó|cái này|cái kia|loại đó|loại này|món đó|món này|thứ đó)( ở đâu| thế nào| sao| được không)?( (vậy|vay|v|nhỉ|ha|hả|nha|với))?$|^(mua|kiếm) (loại|cái|món|thứ|hàng) (đó|này|kia) ở đâu( (vậy|v|nhỉ|ha|hả))?$|^(cái này |cái đó |nó )?(bao nhiêu|nhiêu|mấy) (tiền|đồng|k)( (vậy|vay|v|thế|nhỉ|ha|hả|á))?$|^chỉ (tui|tôi|em|mình|anh|chị) cách (dùng|xài|làm|sử dụng)( (với|nha|nhé|đi|dùm|giùm))?$|^(giá|giá tiền) (bao nhiêu|nhiêu|nhiu)( (vậy|vay|v|thế|nhỉ|ha|hả|á))?$|^(nó|cái đó|cái này|món này|món đó|thứ đó|loại này|loại đó) có (an toàn|tốt|hại|độc)( (cho|với) \S+( \S+)?)?( (không|ko|k|hông|hong))?$|^((tui|tôi|em|mình|anh|chị) )?(uống|ăn|dùng|xài|bôi) (cái|món|thứ|loại) (đó|này|kia) (rồi|xong)( \S+){0,4}$|^((tui|tôi|em|mình|anh|chị) )?muốn tìm (một|1) (người|chỗ|nơi)( ở)? (gần đây|quanh đây)$|^((tui|tôi|em|mình|anh|chị) )?(bị )?đau (chỗ|chổ) (đó|này|kia)( từ \S+( \S+)?)?$|^((tui|tôi|em|mình|anh|chị) )?muốn (tìm|kiếm) (chỗ|nơi|cái) (tốt|ổn|rẻ|ngon) hơn$|^((tui|tôi|em|mình|anh|chị) )?muốn xóa (cái|mấy cái|đồ) (cũ|đó|kia)( đi)?$|^(món|cái|thứ|loại) (này|đó|kia) (ăn|uống|dùng) (chung|cùng) với thuốc( được)?( (không|ko|k|hông))?$|^(nên )?chọn (bên|cái|bé) nào( (đây|vậy|v|nhỉ|ha|hả))?$/).test(n);
+  return n.split(" ").length <= 8 && VN(/^((tui|tôi|em|mình|anh|chị) )?((muốn|định|tính) )?(mua|đổi|dùng|thay|bán|trả|sửa) (nó|cái đó|cái này|cái kia|loại đó|loại này|món đó|món này|thứ đó)( ở đâu| thế nào| sao| được không)?( (vậy|vay|v|nhỉ|ha|hả|nha|với))?$|^(mua|kiếm) (loại|cái|món|thứ|hàng) (đó|này|kia) ở đâu( (vậy|v|nhỉ|ha|hả))?$|^(cái này |cái đó |nó )?(bao nhiêu|nhiêu|mấy) (tiền|đồng|k)( (vậy|vay|v|thế|nhỉ|ha|hả|á))?$|^chỉ (tui|tôi|em|mình|anh|chị) cách (dùng|xài|làm|sử dụng)( (với|nha|nhé|đi|dùm|giùm))?$|^(giá|giá tiền) (bao nhiêu|nhiêu|nhiu)( (vậy|vay|v|thế|nhỉ|ha|hả|á))?$|^(nó|cái đó|cái này|món này|món đó|thứ đó|loại này|loại đó) có (an toàn|tốt|hại|độc)( (cho|với) \S+( \S+)?)?( (không|ko|k|hông|hong))?$|^((tui|tôi|em|mình|anh|chị) )?(uống|ăn|dùng|xài|bôi) (cái|món|thứ|loại) (đó|này|kia) (rồi|xong)( \S+){0,4}$|^((tui|tôi|em|mình|anh|chị) )?muốn tìm ((một|1) )?(người|chỗ|nơi)( ở)? (gần đây|quanh đây)$|^((tui|tôi|em|mình|anh|chị) )?(bị )?đau (chỗ|chổ) (đó|này|kia)( từ \S+( \S+)?)?$|^((tui|tôi|em|mình|anh|chị) )?muốn (tìm|kiếm) (chỗ|nơi|cái) (tốt|ổn|rẻ|ngon) hơn$|^((tui|tôi|em|mình|anh|chị) )?muốn xóa (cái|mấy cái|đồ) (cũ|đó|kia)( đi)?$|^(món|cái|thứ|loại) (này|đó|kia) (ăn|uống|dùng) (chung|cùng) với thuốc( được)?( (không|ko|k|hông))?$|^(nên )?chọn (bên|cái|bé) nào( (đây|vậy|v|nhỉ|ha|hả))?$/).test(n);
 }
 
 /** Câu có phải follow-up / mơ hồ ngắn ("vậy sao?", "còn cái này?", "tính luôn hả?") không. */

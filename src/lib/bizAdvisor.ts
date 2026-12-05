@@ -213,6 +213,7 @@ const TIPS: Record<Exclude<BizTopic, "offer" | "post" | "holiday">, Idea[]> = {
     I("po7", "Bảo hành ghi rõ", "Ghi trên phiếu / hoá đơn: bảo hành bao lâu, lỗi nào được bảo hành (lỗi kỹ thuật, linh kiện) và lỗi nào không (rơi vỡ, vào nước, tự sửa); giữ phiếu hoặc số điện thoại để tra; bảo hành ngắn mà làm đúng hẹn vẫn tốt hơn hứa dài."),
     I("po8", "Giảm giá có quy định", "Ghi rõ ai được quyết giảm giá, giảm tối đa bao nhiêu; mọi lần giảm phải nhập vào máy / sổ kèm lý do để cuối ngày đối chiếu — tránh nhân viên tự ý bớt cho người quen."),
     I("po9", "Khách đặt rồi không đến lấy", "Nhắn / gọi xác nhận đơn trước khi làm; khách mới hoặc đơn lớn thì nhận cọc trước một phần (chuyển khoản); ghi lại khách hay bỏ đơn để lần sau yêu cầu cọc. Món làm sẵn bán lại được thì để bán, món làm riêng theo đơn chỉ làm khi đã xác nhận — nói rõ quy định này khi nhận đơn để khách không phật lòng."),
+    I("po10", "Khách đổi món khi bếp đã làm", "Quy định sẵn: món đã lên bếp thì không đổi được, hoặc đổi thì tính thêm phần nguyên liệu đã làm — ghi trên menu / nói khi nhận order. Gặp khách đòi đổi thì một người (chủ / quản lý) ra nói chuyện, nhân viên không tranh cãi trước mặt khách; sau đó họp lại cách xử lý để lần sau làm giống nhau."),
   ],
   // 03/12 (đợt 8): tiền bạc (dòng tiền, chia lời, bán chịu, hoá đơn), hợp tác (bán chéo, KOL, nhà cung cấp, đối thủ), mặt hàng / menu
   money: [
@@ -262,6 +263,7 @@ const TIPS: Record<Exclude<BizTopic, "offer" | "post" | "holiday">, Idea[]> = {
     I("sl6", "Thẻ ưu đãi mùa thấp điểm", "Mùa vắng thì bán trước thẻ ưu đãi cả tháng với giá tốt — có tiền trước, khách có lý do quay lại."),
     I("sl7", "Tận dụng lúc vắng", "Giờ vắng là lúc đẹp để chụp ảnh, quay video giới thiệu {n} cho thật chỉn chu."),
     I("sl8", "Làm mới không khí", "Đổi nhạc, ánh đèn, thêm góc chụp ảnh mới — đôi khi khách vắng chỉ vì thấy không có gì mới."),
+    I("sl9", "Nhiều lượt theo dõi mà ít đơn", "Lượt theo dõi chưa phải khách mua. Xem lại từng bước: bài đăng có ghi rõ giá, cách đặt, phí giao không; khách nhắn hỏi có được trả lời nhanh không; ảnh có giống hàng thật không; có lý do để mua ngay (món mới, số lượng có hạn, ưu đãi có thời hạn) không. Đếm thử mỗi tuần bao nhiêu người hỏi → bao nhiêu người chốt để biết kẹt ở bước nào."),
   ],
   newcust: [
     I("n1", "Trang doanh nghiệp thật đầy đủ", "Cập nhật trang {n} trên app với ảnh rõ, giờ mở cửa, địa chỉ — người ta tin chỗ có thông tin đầy đủ."),
@@ -433,13 +435,13 @@ function upcomingHolidays(now = new Date()): typeof HOLIDAYS {
 
 // ── Nhận diện chủ đề trong câu gõ ──
 const TOPIC_RE: [BizTopic, RegExp][] = [
-  ["policy", VN(/\b(không (đến|tới|ghé) lấy|bom hàng|bom đơn|bùng đơn|bùng hàng|đặt (món |hàng |đơn )?rồi (không|bỏ) (lấy|nhận|đến|tới)|chỉnh sửa thêm|sửa đi sửa lại|ngoài thoả thuận|ngoài thỏa thuận|phát sinh thêm|bảo hành|tự ý giảm|tự giảm giá|đặt lịch sát giờ|phút chót|phút cuối|đổi trả|trả lại hàng|đòi trả lại|đòi đổi|hoàn tiền|tới trễ|đến trễ|đến muộn|tới muộn|trễ hẹn|huỷ lịch|hủy lịch|ký gửi|thu hộ|cod|nhận hàng rồi|thanh toán sau|công nợ \d+ ngày)\b/)],
+  ["policy", VN(/\b(đòi đổi món|muốn đổi món|khách (\S+ ){0,2}đổi món|cãi nhau với khách|không (đến|tới|ghé) lấy|bom hàng|bom đơn|bùng đơn|bùng hàng|đặt (món |hàng |đơn )?rồi (không|bỏ) (lấy|nhận|đến|tới)|chỉnh sửa thêm|sửa đi sửa lại|ngoài thoả thuận|ngoài thỏa thuận|phát sinh thêm|bảo hành|tự ý giảm|tự giảm giá|đặt lịch sát giờ|phút chót|phút cuối|đổi trả|trả lại hàng|đòi trả lại|đòi đổi|hoàn tiền|tới trễ|đến trễ|đến muộn|tới muộn|trễ hẹn|huỷ lịch|hủy lịch|ký gửi|thu hộ|cod|nhận hàng rồi|thanh toán sau|công nợ \d+ ngày)\b/)],
   ["grow", VN(/\b(mở rộng|chi nhánh|nhượng quyền|làm không xuể|quá tải|lúc ngon lúc dở|không đồng đều|kênh cá nhân|thương hiệu cá nhân)\b/)],
   ["partner", VN(/\b(hùn vốn|hùn làm ăn|góp vốn|có mặt bằng|người có mặt bằng|đổi ý|nói miệng|thoả thuận miệng|thỏa thuận miệng|bắt tay|giới thiệu khách cho nhau|hợp tác|bán chéo|kol|koc|người nổi tiếng|nhà cung cấp|mối hàng|đối thủ|cạnh tranh|cộng tác viên|ctv|hoa hồng)\b/)],
   ["money", VN(/\b(doanh thu tăng mà|cuối tháng (vẫn )?(không|chẳng) (dư|còn)|không dư (đồng )?(tiền|nào)|có lời mà không thấy tiền|chẳng còn lời|không còn lời|không có lời|chẳng có lời|thất thoát|lời lỗ|lãi lỗ|xin nợ|ghi nợ cuối tháng|nợ tiền cuối tháng|nợ tiền hàng|trả chậm|thanh toán trễ|nợ hoài|chiết khấu|grabfood|shopeefood|befood|app giao hàng|app giao đồ ăn|hoà vốn|hòa vốn|trụ được|cầm cự|trong két|hụt tiền|ghi sổ nợ|cho nợ|ghi nợ|dòng tiền|tiền mặt|thiếu tiền|cuối tháng (vẫn )?(thiếu|hết)|chia lợi nhuận|chia lời|góp vốn|trả tiền sau|mua chịu|bán chịu|ghi nợ|công nợ|hoá đơn|hóa đơn|thuế)\b/)],
   ["post", VN(/\b(viết|caption|bài đăng|đăng bài|content|nội dung|slogan|quảng cáo cho)\b/)],
   ["review", VN(/\b(đánh giá|review|phàn nàn|chê (?!đắt|mắc)|bị chê (?!đắt|mắc)|feedback|góp ý)\b/)],
-  ["slow", VN(/\b(chờ lâu|đợi lâu|phải chờ|bỏ đi|dồn một lúc|vắng|ế ẩm|ít khách|không có khách|thấp điểm|mùa thấp|không ai|bán chậm|ế hàng|(buôn bán|bán hàng|quán|shop|tiệm|phòng) (bị |hơi |quá |)(ế|ẩm|chậm|vắng))\b/)],
+  ["slow", VN(/\b(lèo tèo|ít đơn|đơn (hàng )?(vẫn )?(ít|lèo tèo|lẹt đẹt)|không ra đơn|chờ lâu|đợi lâu|phải chờ|bỏ đi|dồn một lúc|vắng|ế ẩm|ít khách|không có khách|thấp điểm|mùa thấp|không ai|bán chậm|ế hàng|(buôn bán|bán hàng|quán|shop|tiệm|phòng) (bị |hơi |quá |)(ế|ẩm|chậm|vắng))\b/)],
   ["holiday", VN(/\b(dịp lễ|ngày lễ|lễ tết|tết|noel|giáng sinh|valentine|8 3|20 10|20 11|trung thu|halloween|black friday|mùa lễ)\b/)],
   ["opening", VN(/\b(thuê mặt bằng|chọn mặt bằng|mặt bằng (ở|mặt tiền|trong hẻm)|chỗ đậu xe|chỗ để xe|khảo sát nhu cầu|thăm dò|khảo sát thị trường|thử thị trường|khai trương|mới mở|sắp mở|mở quán|mở tiệm|mở shop|mở cửa hàng|mới khai trương|mở (một |cái |thêm |1 )?(quán|tiệm|shop|cửa hàng|spa|salon|nhà hàng|tiệm nail|quán cà phê|quán cafe))\b/)],
   ["price", VN(/\b(báo giá|so giá|chê đắt|chê mắc|hàng công nghiệp|hàng chợ|tính giá dịch vụ|tiền công|định giá|tăng giá|bảng giá|đặt giá|giá bán|giá cả|combo)\b/)],
@@ -461,6 +463,8 @@ export function detectBizTopic(text: string): BizTopic | undefined {
       if (tp === "review" && VN(/\b(người ta|mọi người|thiên hạ|ai cũng|bị)( \S+){0,3} đánh giá\b|\bsợ (bị )?(người ta |mọi người )?đánh giá\b/).test(r) && !VN(/\b(khách|quán|tiệm|shop|sao|review|google|trang)\b/).test(r)) continue;
       // "có NÚT xoá đánh giá không" — hỏi tính năng app (FAQ lo), không phải xin mẹo
       // (05/12: "gửi Ý TƯỞNG cải thiện app cho đội ngũ phát triển" — góp ý cho app, không phải xin ý tưởng ưu đãi)
+      // (05/12 đêm: hỏi APP có tự làm gì không — "app có tự nhận diện khách quen không" — hỏi tính năng, FAQ trả lời)
+      if (VN(/\b(app|ilomi|ứng dụng)( \S+){0,2} (tự|tự động|có chức năng|có tính năng|cho phép|có cho)\b/).test(r)) continue;
       // (05/12 tối: hỏi APP có giữ lại phần trăm / thu phí của tài xế, người bán không — câu hỏi về app, FAQ trả lời)
       if (VN(/\b(app|ứng dụng|ilomi)\b/).test(r) && VN(/\b(giữ lại|lấy|thu|ăn chia|trích) (\S+ ){0,2}(phần trăm|hoa hồng|phí|tiền công)\b/).test(r)) continue;
       if (tp === "offer" && VN(/\b(cải thiện app|góp ý|đề xuất tính năng|đội ngũ phát triển|nhà phát triển|tính năng mới|cho app)\b/).test(r)) continue;

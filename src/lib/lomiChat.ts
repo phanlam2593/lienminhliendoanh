@@ -509,6 +509,23 @@ const RULES: Rule[] = [
         "Ví dụ quen thuộc: Google Dịch, mạng xã hội gợi ý video, trợ lý ảo trên điện thoại 😄",
     }),
   },
+  // 05/12 đêm: "không buồn cũng chẳng vui, ngày nào cũng trôi qua giống nhau" — cảm giác đều đều, không gán là buồn
+  {
+    re: VN(/\b(không|chẳng|chả) buồn (\S+ ){0,2}(cũng )?(chẳng|không|chả) vui|không vui (\S+ ){0,2}(cũng )?(chẳng|không) buồn\b/),
+    max: 30,
+    reply: () => ({ text: "Mấy ngày cứ đều đều, không buồn mà cũng chẳng vui ha 🌿 Cảm giác đó nhiều người cũng có lúc gặp. Dạo này là do thiếu điều gì mới mẻ, hay có chuyện gì làm bạn hơi chùng xuống? Bạn muốn kể thì Lomi nghe nha.\n\n_(Nếu cảm giác chẳng thiết gì kéo dài nhiều tuần, ảnh hưởng ăn ngủ, công việc — nói chuyện với bác sĩ hoặc người bạn tin cũng là một cách chăm sóc bản thân.)_" }),
+  },
+  // 05/12 đêm (đợt 3): hỏi chính Lomi có mệt / chán khi nghe kể chuyện không; chỉ muốn tám linh tinh
+  {
+    re: VN(/\blomi (có bao giờ|có khi nào|có|bị) (\S+ ){0,2}(mệt|chán|ngán|buồn)( \S+){0,6} (không|ko|k|hông|chưa)\b/),
+    max: 20,
+    reply: () => ({ text: "Lomi là trợ lý phần mềm nên không biết mệt hay chán như người đâu 😊 Nghe bao nhiêu cũng được — bạn cứ kể nha, Lomi ở đây." }),
+  },
+  {
+    re: VN(/\b(chỉ |chỉ là )?(muốn|thích) (nói|tám|kể) (\S+ ){0,3}(linh tinh|vu vơ|chuyện phiếm)\b/),
+    max: 25,
+    reply: () => ({ text: pick(["Ok luôn 😄 Tám linh tinh thì Lomi rảnh nè — nay bạn có gì vui, hay có gì làm bạn để ý không?", "Được nha, không cần giải quyết gì hết 😊 Cứ nói gì bạn nghĩ tới, Lomi nghe."]) }),
+  },
   // 05/12 tối (bộ GPT-3601–3900 đợt 2): "sao gọi là Lomi vậy", "tên Lomi nghĩa là gì" — trả lời điều chắc chắn (tên theo app iLomi), không bịa ý nghĩa
   {
     re: VN(/\b((sao|tại sao|vì sao|sao lại) (gọi là|tên là|đặt tên là|có tên) lomi|tên lomi (có )?(nghĩa|ý nghĩa|là gì|từ đâu)|lomi (nghĩa|có nghĩa) là gì|lomi là (viết tắt|chữ gì))\b/),

@@ -18,7 +18,7 @@ import { namedDish } from "@/lib/lomiCook";
 import { expandTeen, type ChatReply } from "@/lib/lomiChat";
 import { VR, VN } from "@/lib/viMatch";
 import { conceptsIn } from "@/lib/viLexicon";
-import { bodyComplaint } from "@/lib/viAnalyze";
+import { bodyComplaint, notDistress } from "@/lib/viAnalyze";
 
 /** talk = câu đáp này mở / giữ mạch "nghe kể": tin kế tiếp của người dùng là kể tiếp, không phải câu độc lập (lib/lomiConvo). */
 export type SenseReply = ChatReply & { intent: string; talk?: boolean };
@@ -751,11 +751,12 @@ export function senseLate(raw: string, ctx: { lastText?: string; talk?: number; 
     const s = low(raw);
     // 27/11: chữ vui bị phủ định ("chưa bao giờ thấy hạnh phúc", "hết vui rồi") là câu buồn, không chúc mừng.
     const negGlad = negatedPos(s);
-    const sad = VR(/(😭|🥲|😢|😞|:\(+|huhu|hic)/iu).test(raw) || TALK_NEG.test(s) || !!ctx.neg || FAILED.test(` ${n} `) || negGlad;
+    const calm = notDistress(raw); // (05/12 đêm: "làm được việc tưởng không làm nổi", "học được cách thắt cà vạt sau bao năm né tránh" — không phải chuyện buồn)
+    const sad = !calm && (VR(/(😭|🥲|😢|😞|:\(+|huhu|hic)/iu).test(raw) || TALK_NEG.test(s) || !!ctx.neg || FAILED.test(` ${n} `) || negGlad);
     // 11/11 (bộ 1.000 câu — "Ghé chào bạn một hả 😄", "Chạy bộ hả 😄", "Ăn vô là cồn hả 🥺"): nhại một MẨU của câu dài nghe rất lạc,
     //   và 😄 đặt sau chuyện không vui thì vô duyên. Chỉ nhại khi câu ngắn (≤ 8 chữ); chỉ 😄 khi câu có ý vui.
     const act = words <= 8 ? echoAct(s) : null;
-    const glad = !negGlad && VN(/\b(vui|thích|mừng|tuyệt|sướng|ngon|đẹp|được khen|tự hào|hạnh phúc|may quá|đã quá|xịn|phê)\b/).test(` ${n} `);
+    const glad = !negGlad && (VN(/\b(vui|thích|mừng|tuyệt|sướng|ngon|đẹp|được khen|tự hào|hạnh phúc|may quá|đã quá|xịn|phê)\b/).test(` ${n} `) || (calm && VN(/\b(làm được|làm xong|học được|sửa xong|dọn xong|vượt qua được|thoáng hơn|nhẹ người|nhẹ nhõm)\b/).test(` ${n} `)));
     return {
       intent: "listen",
       talk: true,
@@ -767,7 +768,7 @@ export function senseLate(raw: string, ctx: { lastText?: string; talk?: number; 
           ? glad
             ? pick([`${cap(act)} hả 😄 Rồi sao, kể Lomi nghe với!`, `Ồ, ${act} luôn hả 😄 Sao rồi nè?`])
             : `${cap(act)} hả? Rồi sao nữa, kể Lomi nghe với.`
-          : glad && !VN(/\b(được khen|tự hào|làm được|hoàn thành|xong rồi|đậu|đỗ|thắng|đạt|lên lương|được nhận|trúng|vượt qua)\b/).test(` ${n} `)
+          : glad && !VN(/\b(được khen|tự hào|làm được|học được|làm xong|sửa xong|hoàn thành|xong rồi|đậu|đỗ|thắng|đạt|lên lương|được nhận|trúng|vượt qua)\b/).test(` ${n} `)
             // (05/12: câu kể THÍCH / thấy đẹp, ngon — "tui thích màu xanh ngọc, nhìn mát mắt ghê" — không phải thành tích, đừng khen "đáng tự hào")
             ? VN(/\b(thích|mê|khoái|ghiền)\b/).test(` ${n} `)
               ? pick(["Nghe là thấy dễ chịu rồi 😄 Bạn thích nó từ hồi nào vậy?", "Hay ghê 😄 Kể Lomi nghe thêm chút đi — bạn thích nhất điểm nào?"])
@@ -989,7 +990,7 @@ export function senseLuck(raw: string, opt: { tarot?: boolean; thread?: boolean;
 
   if (LK.gamble.test(n)) return null; // cá độ, lô đề, thua bài — để lớp tâm sự (nghiện / nợ) nghe
   // "a chưa có người yêu", "vẫn ế" — chuyện một mình, hỏi nhẹ (không chúc mừng, không coi là chuyện không may)
-  if (VN(/\b(chưa|không|ko|k|chẳng|chả|hông|chx) (có )?(người yêu|ny|bồ|bạn gái|bạn trai|gấu)\b|\b(vẫn|còn|đang) ế\b|\bế (quá|lâu rồi|mấy năm|hoài)\b/).test(n) && !LK.bizWord.test(n))
+  if (VN(/\b(chưa|chẳng|chả|chx) (có )?(người yêu|ny|bồ|bạn gái|bạn trai|gấu)\b|\b(không|ko|k|hông) có (người yêu|ny|bồ|bạn gái|bạn trai|gấu)\b|\b(vẫn|còn|đang) ế\b|\bế (quá|lâu rồi|mấy năm|hoài)\b/).test(n) && !LK.bizWord.test(n))
     return out("single", pick([
       "Chưa có người yêu hả 😄 Bạn đang thấy thoải mái với chuyện một mình, hay dạo này cũng muốn có ai đó bên cạnh rồi?",
       "Một mình cũng có cái tự do của nó mà 😄 Mà bạn đang muốn tìm ai đó, hay chỉ kể cho vui thôi nè?",

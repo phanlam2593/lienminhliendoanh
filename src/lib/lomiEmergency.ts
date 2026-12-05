@@ -158,7 +158,8 @@ const D: Record<EmK, Def> = {
       "Nôn hay lơ mơ thì xoay nằm nghiêng, giữ đầu – cổ – thân thẳng hàng",
       "Ghi lại giờ ngã và đang uống thuốc gì (nhất là thuốc chống đông) để báo bác sĩ",
     ],
-    qa: [[VN(/\b(lẫn lộn|lú lẫn|nói lung tung|lơ mơ|khó đánh thức|nôn (nhiều|liên tục)?)\b/), "Ba **lúc đầu tỉnh, giờ lại nói lẫn lộn** là dấu hiệu **đang nặng lên** sau khi đập đầu — gọi **115 ngay bây giờ**, đừng chờ thêm."],
+    qa: [[VN(/\b(nôn|ói|buồn ngủ (nhiều|li bì|quá)|ngủ li bì|lừ đừ)\b/), "Bị va / đập đầu rồi **nôn** hoặc **buồn ngủ, lừ đừ bất thường** là dấu hiệu cần **đi cấp cứu ngay** — gọi **115**, đừng chờ xem có đỡ không, kể cả khi bên ngoài chỉ sưng nhẹ."],
+      [VN(/\b(lẫn lộn|lú lẫn|nói lung tung|lơ mơ|khó đánh thức)\b/), "Ba **lúc đầu tỉnh, giờ lại nói lẫn lộn** là dấu hiệu **đang nặng lên** sau khi đập đầu — gọi **115 ngay bây giờ**, đừng chờ thêm."],
       [VN(/\b(ngủ một giấc|cho (ba |ông |bà |mẹ )?ngủ|đi ngủ|ngủ (rồi|cho))\b/), "**Đừng cho ba ngủ một giấc rồi theo dõi ở nhà** — lú lẫn sau đập đầu là cần cấp cứu ngay. Trong lúc chờ, ba nằm nghỉ được nhưng **phải có người canh, gọi hỏi liên tục**; khó đánh thức là báo 115 ngay."]],
     src: "NHS (Anh) — Head injury and concussion",
     first: true,
@@ -274,7 +275,7 @@ const D: Record<EmK, Def> = {
     src: "NHS (Anh) — Anaphylaxis",
   },
   stroke: {
-    re: VN(/\b(méo miệng|miệng (bị )?méo|(mặt|miệng) (\S+ ){0,2}(xệ|lệch)|nói (không rõ|ngọng|lắp|khó khăn)|yếu (nửa|một bên)|(một bên )?tay( \S+){0,2} yếu)\b/),
+    re: VN(/\b(méo miệng|miệng (bị )?méo|(mặt|miệng) (\S+ ){0,2}(xệ|lệch)|nói (không rõ|ngọng|lắp|khó khăn)|yếu (nửa|một bên)|(một bên )?tay( \S+){0,2} yếu|một bên (\S+ ){0,2}(tay|chân|bắp tay|cánh tay)( \S+){0,2} yếu|cầm (\S+ ){0,3}không (chắc|vững)( \S+)?( một bên)?)\b/),
     head: "**Méo miệng, nói không rõ, yếu một bên tay** là dấu hiệu **đột quỵ** — gọi **115** ngay.",
     delay: "**Đỡ rồi vẫn phải gọi 115 ngay** — có thể là cơn thiếu máu não thoáng qua (TIA), báo trước một cơn đột quỵ thật; điều trị đột quỵ phụ thuộc rất nhiều vào thời gian.",
     wait: [
@@ -291,7 +292,7 @@ const D: Record<EmK, Def> = {
     first: true,
     overCard: true,
     // lượt đầu chỉ nhận khi các chữ đi liền nhau rõ ràng — gõ không dấu "tra tien MAT cho tai XE" (mặt … xệ) không phải đột quỵ
-    firstIf: VN(/\b(méo miệng|miệng (bị )?méo|méo mặt|mặt (bị )?(xệ|lệch|méo)|xệ mặt|nói (không rõ|ngọng|lắp|khó khăn)|yếu (nửa|một bên)|liệt (nửa|một bên))\b/),
+    firstIf: VN(/\b(méo miệng|miệng (bị )?méo|méo mặt|mặt (bị )?(xệ|lệch|méo)|xệ mặt|nói (không rõ|ngọng|lắp|khó khăn)|yếu (nửa|một bên)|liệt (nửa|một bên)|một bên (\S+ ){0,2}(tay|chân|bắp tay|cánh tay)( \S+){0,2} yếu)\b/),
   },
   suicide: {
     re: VN(/\b(không muốn sống|muốn chết|chán sống|tự tử|tự sát|kết thúc (cuộc đời|tất cả)|chuẩn bị (thuốc|dây))\b/),

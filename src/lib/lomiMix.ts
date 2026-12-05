@@ -10,10 +10,12 @@ const T = (s: string) => ` ${normalizeVi(s)} `;
 // ── bạo lực gia đình: say xỉn đập đồ / đánh — an toàn trước, không coi là "vợ chồng nhạt" ──
 const DV = VN(/\b((say|xỉn|nhậu|uống rượu)( \S+){0,5} (đập đồ|đập phá|ném đồ|đánh|chửi bới|đuổi|doạ|dọa)|đập phá đồ|đập đồ)\b/); // "ba đánh mẹ" có luồng riêng (bạo lực với người thân)
 const DV_FOLLOW = VN(/\b(sợ|lo|tối nay|lại uống|lại say|lại nhậu|làm sao|phải làm gì|nên làm gì|bỏ đi|ly hôn|chịu không nổi)\b/);
-function dvText(planNow: boolean, who: string): string {
+function dvText(planNow: boolean, who: string, drunk = true): string {
   return [
     planNow
       ? `Tối nay ${who === "Chồng" ? "ảnh" : "người đó"} lại uống mà bạn đã thấy sợ — mình **chuẩn bị trước cho an toàn** nha 💚 Say rồi đập đồ là dấu hiệu bạo lực, không phải chuyện giận nhau thường.`
+      : !drunk
+        ? `Cãi nhau mà ${who === "Chồng" ? "anh ấy" : "người đó"} **đập đồ** là cách gây sợ hãi — dấu hiệu cần để ý về **an toàn**, kể cả khi người đó nói sẽ thay đổi 💚 An toàn của bạn là trên hết.`
       : `${who} say về đập đồ, bạn thấy sợ — đó là dấu hiệu **bạo lực gia đình**, không phải chuyện ${who === "Chồng" ? "vợ chồng nhạt hay " : ""}giận nhau thường 💚 An toàn của bạn (và con, nếu có) là trên hết.`,
     "• Đang bị đánh, đe doạ, hoặc thấy **nguy hiểm ngay** → gọi **113**, ra khỏi nhà sang nhà người thân / hàng xóm",
     "• **Lên kế hoạch trước** khi người đó về: điện thoại sạc đầy, biết sẵn chỗ sang lánh, để giấy tờ quan trọng và ít tiền ở chỗ lấy nhanh được",
@@ -100,7 +102,7 @@ export function mixReply(raw: string, prevUser: string[], lastAssistant = ""): M
   const thread = pu.join(" ") + n;
 
   if (DV.test(n) || (pu.some((t) => DV.test(t)) && DV_FOLLOW.test(n)))
-    return { text: dvText(VN(/\b(tối nay|lại uống|lại say|lại nhậu)\b/).test(n), VN(/\b(chồng|ck|ông xã|ảnh|ổng)\b/).test(thread) ? "Chồng" : "Người nhà"), heart: true };
+    return { text: dvText(VN(/\b(tối nay|lại uống|lại say|lại nhậu)\b/).test(n), VN(/\b(chồng|ck|ông xã|ảnh|ổng)\b/).test(thread) ? "Chồng" : "Người nhà", VN(/\b(say|xỉn|nhậu|uống rượu|rượu|bia)\b/).test(thread)), heart: true };
 
   if ((PRE_EXAM.test(n) && NERVE.test(n)) || (pu.some((t) => PRE_EXAM.test(t)) && NERVE.test(n) && !VN(/\b(điểm (kém|thấp)|thi (rớt|trượt) rồi|bị rớt|đã rớt)\b/).test(n)))
     return {
