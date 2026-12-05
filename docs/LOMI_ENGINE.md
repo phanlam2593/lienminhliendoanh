@@ -66,3 +66,10 @@ Gốc lỗi "hỏi A trả lời B" vòng gpt_d5100: mỗi lớp tự xử lý p
   cầm chai / dao đập phá (`assault`), trẻ ngồi một mình trong xe đóng kín (`carlock`), lái xe gặp người loạng choạng (`roadhazard`),
   bị người nhà mắng chửi / đe doạ thường xuyên (lomiMix `DV_HOME`), "nếu một ngày tôi không xuất hiện nữa…" (crisisCheckIn).
 - Bộ thử mới từ ChatGPT: `gpt_d5100.json` (dùng để sửa), `gpt_e5200.json` (36 câu, đo kiểm — không chỉnh luật theo câu trong đó).
+
+### 06/12 vòng 3 (bộ gpt_f5300 — giả định, người khác, hai ý, mỉa mai, quá khứ, so sánh, tiếng lóng, số liệu): 73,8% → 85,0%
+- Chuyện vui không hỏi gì (`lightStory`, thêm nhóm "irony" = khen ngược chuyện xui vặt) thắng mọi thẻ mảng bắt chữ trong câu; matchFaq cũng bỏ qua.
+- Tiếng lóng có dấu: `viLexicon.SLANG` / `unslang` (chạy trong expandTeen).
+- Câu trỏ lượt đầu dài hơn ("món này … chỉ cách làm", "hai phương án", "nó bị như vậy từ hôm qua"): `lomiUnderstand.deicticLong` → hỏi lại đúng thứ thiếu.
+- Ý chính ở vế nhờ phía sau: `viAnalyze.focusOf` (REQ_TAIL; vế đầu nặng thì giữ cả câu).
+- Uống thuốc trễ / uống bù ≠ quá liều (`lomiDrug.LATE_DOSE`); mùi gas "bình gas có mùi rò rỉ", mùi khét chưa rõ nguồn (`burnsmell`).

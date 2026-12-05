@@ -67,7 +67,7 @@ import { refuseOf, refuseText } from "@/lib/lomiRefuse";
 import { isKnownSyllable, isLooseVi, loadViModel, restoreVi, restoreViAlts, typoCandidates } from "@/lib/lomiViRestore";
 import { learnAnswer, learnKey, loadTaught, logUnanswered, lookupLearned, matchTaught, sendFeedback, taughtHit, type FeedbackReason } from "@/lib/lomiLearn";
 import { toast } from "sonner";
-import { GATE_ASK_BACK, deicticAsk, vagueRequest, gate, tarotRuleInfo, topicOpener, understand } from "@/lib/lomiUnderstand";
+import { GATE_ASK_BACK, deicticAsk, deicticLong, vagueRequest, gate, tarotRuleInfo, topicOpener, understand } from "@/lib/lomiUnderstand";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { isAffirm, isDecline } from "@/lib/lomiChat";
 import { heartTheme, PRIORITY_THEMES, GENERIC, comfortAsk, heartAdviceHint, heartContinue, leaveHeart, heartHintMatches, heartFollow, heartOpen, heartStart as heartStart0, heartThemeOf as heartThemeOf0, selfDxAsk, type HeartCtx, type HeartReply } from "@/lib/lomiHeart";
@@ -1801,7 +1801,7 @@ export function AiChat({
       // (04/12: câu ngắn nối lượt trước — "Có người đang đập cửa nhà em" / "Em ở một mình" — đọc chung với câu người dùng vừa gửi trước đó)
       const prevUserD = [...msgs].reverse().find((m) => m.role === "user")?.content;
       const dkNow = dangerOf(rawNow) ?? (prevUserD && rawNow.trim().split(/\s+/).length <= 8 && !(prevA && isSafetyReply(prevA)) ? dangerOf(`${prevUserD}. ${rawNow}`) : null);
-      if (!en && (!isSafetyReply(reply) || /^(carlock|gas|wire|accident|robbed|elevator|arson|harmother|battery|fire|scam|scamwarn|shock|headthin|panfire|kinscam|roadhazard|assault)$/.test(dkNow ?? ""))) {
+      if (!en && (!isSafetyReply(reply) || /^(carlock|gas|wire|accident|robbed|elevator|arson|harmother|battery|fire|scam|scamwarn|shock|headthin|panfire|kinscam|roadhazard|assault|burnsmell)$/.test(dkNow ?? ""))) {
         const dk = dkNow;
         // (bị chó cắn: lớp sức khoẻ đã nói tới bệnh dại thì giữ nguyên)
         // (thay lời an toàn chung bằng lời riêng thì GIỮ các cờ mạch an toàn của câu cũ — lượt sau còn theo đúng mạch)
@@ -1822,7 +1822,7 @@ export function AiChat({
       if (!en && !isSafetyReply(reply) && !reply.routed?.startsWith("frame-") && plainMsg(prevA) && plainMsg(reply)) {
         const pS = classProbs(rawNow)?.safety ?? 0;
         const weakS = !!reply.stuck || !!reply.heartListen || (!!reply.sense && !!reply.talk) || /Lomi (chưa|nghe nè)|chưa hiểu ý/u.test(reply.content);
-        if (pS >= 0.5 && weakS && !deicticAsk(rawNow) && !reply.med && !reply.health && rawNow.trim().split(/\s+/).length >= 4)
+        if (pS >= 0.5 && weakS && !deicticAsk(rawNow) && !deicticLong(rawNow) && !reply.med && !reply.health && rawNow.trim().split(/\s+/).length >= 4)
           reply = {
             role: "assistant",
             content:
@@ -2032,7 +2032,24 @@ export function AiChat({
     //   chủ yếu rơi vào: sức khoẻ chưa có thẻ → "Lomi chưa biết 🙈" (44), chuyện vui / kể chuyện thường ngày → ôm an ủi hoặc "Lomi nghe nè" (104),
     //   câu thiếu ngữ cảnh → bí (26). Mỗi nhóm một khung trả lời chung, chỉ thay câu Lomi đang BÍ / nghe chung, và khi không có mạch dở.
     const rawNow = rawRef.current ?? asked;
-    if (!en && plainMsg(prevA) && !isSafetyReply(reply) && !reply.routed?.startsWith("frame-")) {
+    // 06/12 (vòng 3): CHUYỆN VUI đời thường (viAnalyze.lightStory) mà câu không hỏi gì — mọi lớp kiến thức / FAQ / gợi ý món /
+    //   khung cơ thể bắt chữ trong câu ("cà phê", "đầu", "món", "cập nhật phần mềm") đều là hiểu sai ý → đáp vui lại. Không đụng câu an toàn.
+    if (!en && plainMsg(prevA) && (!isSafetyReply(reply) || reply.routed === "frame-body") && lightStory(rawNow) && !looksLikeQuestion(rawNow) && !/\?/.test(rawNow) &&
+      // (chỉ thay lời đáp đang hiểu câu theo một MẢNG — thẻ kiến thức, FAQ, món, quán, khung cơ thể — hoặc câu bí / nghe chung / ôm an ủi;
+      //  câu trò chuyện vốn đã đáp đúng giọng — "quê muốn độn thổ" — thì giữ)
+      !!(reply.faqId || reply.health || reply.med || reply.drug || reply.biz || reply.bizPick || reply.herb || reply.stuck || reply.heart || reply.heartListen || reply.dishAsk || reply.dish || reply.places?.length || reply.routed === "frame-body" || /^(Ừa, |Ừ, )?Lomi nghe nè|chưa hiểu ý|chưa biết cái này|chưa được học/u.test(reply.content))) {
+      const kind = lightStory(rawNow)!;
+      const L: Record<string, string[]> = {
+        person: ["Haha, nghe như nó có chính kiến riêng thật 😆 Mấy món đồ trong nhà đôi khi khó chiều ghê. Rồi bạn xử lý sao?", "Trời, “nhân vật” này có cá tính dữ 🤭 Lomi hóng phần tiếp theo nè — nó chịu hợp tác chưa?", "Nghe mà Lomi bật cười 😄 Đồ vật với thú cưng mà có ý kiến riêng là cả nhà vui hẳn. Còn chuyện nào như vậy nữa không?"],
+        hyper: ["Haha, một pha nhỏ mà cảm xúc hoành tráng ghê 😆 Ai cũng có những lúc vậy mà. Giờ nghĩ lại còn thấy buồn cười không?", "Trời ơi nghe mà Lomi cười theo luôn 🤭 Kỷ niệm kiểu này kể lại lúc nào cũng vui. Rồi sau đó sao nữa?", "Một ngày có “pha” như vậy là đủ màu rồi 😄 Bạn hay gặp mấy chuyện dở khóc dở cười vậy không?"],
+        pet: ["Dễ thương xỉu 😻 Mấy bé thú cưng làm ngày thường nhẹ nhàng hẳn. Bé có hay làm trò vậy không?", "Nghe thôi đã thấy cưng rồi 🐾 Lomi thích mấy chuyện nhỏ nhỏ như vậy lắm. Còn gì vui nữa kể Lomi nghe đi!"],
+        irony: ["Haha, đúng kiểu “xui gì đâu mà canh giờ chuẩn vậy” 😅 Bực thì bực mà kể lại vẫn buồn cười ha. Rồi bạn xử lý sao?", "Trời, thời điểm vàng luôn 🤭 Lomi nghe mà vừa thương vừa buồn cười. Phần còn lại của ngày ổn hơn chưa?", "Mấy chuyện xui vặt mà trúng y boong vậy đúng là chỉ biết cười trừ 😆 Bạn còn gặp pha nào nữa không?"],
+      };
+      let h = 0;
+      for (const ch of rawNow) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+      reply = { role: "assistant", content: L[kind][h % L[kind].length], local: true, routed: "grp-chat" };
+    }
+    if (!en && plainMsg(prevA) && !isSafetyReply(reply) && !reply.routed?.startsWith("frame-") && reply.routed !== "grp-chat") {
       const ctG = classTop(rawNow);
       // (câu "chưa có kiến thức đã kiểm chứng" của lớp sức khoẻ là lời thật có chủ đích — giữ; câu có nút gợi ý / đang hỏi lại — giữ)
       const stuckG = !reply.quick?.length && !/\?\s*$|đang nói (về|tới)/u.test(reply.content.trim()) && reply.stuck !== "unknown_med" && !/chưa có kiến thức đã kiểm chứng/u.test(reply.content) &&
@@ -2075,18 +2092,6 @@ export function AiChat({
         reply = { role: "assistant", content: healthTriage(rawNow), local: true, routed: "grp-health", health: {} };
       else if (ctG && ctG.label === "askback" && ctG.p >= 0.6 && (stuckG || listenG) && rawNow.trim().split(/\s+/).length <= 12)
         reply = { role: "assistant", content: "Bạn đang nói tới chuyện nào ha 🤔 Kể Lomi nghe cụ thể hơn một chút (đang hỏi về cái gì, chọn giữa những gì) để Lomi trả lời đúng ý nha.", local: true, routed: "grp-askback" };
-      // 06/12: chuyện vui / tự giễu nhận bằng CHỮ (viAnalyze.lightStory) — khi bộ phân loại chưa đủ chắc mà Lomi chỉ "nghe nè" / bí / ôm an ủi
-      else if (lightStory(rawNow) && (stuckG || listenG || (!!(reply.heart || reply.heartListen || reply.talk) && !reply.thread))) {
-        const kind = lightStory(rawNow)!;
-        const L: Record<string, string[]> = {
-          person: ["Haha, nghe như nó có chính kiến riêng thật 😆 Mấy món đồ trong nhà đôi khi khó chiều ghê. Rồi bạn xử lý sao?", "Trời, “nhân vật” này có cá tính dữ 🤭 Lomi hóng phần tiếp theo nè — nó chịu hợp tác chưa?", "Nghe mà Lomi bật cười 😄 Đồ vật với thú cưng mà có ý kiến riêng là cả nhà vui hẳn. Còn chuyện nào như vậy nữa không?"],
-          hyper: ["Haha, một pha nhỏ mà cảm xúc hoành tráng ghê 😆 Ai cũng có những lúc vậy mà. Giờ nghĩ lại còn thấy buồn cười không?", "Trời ơi nghe mà Lomi cười theo luôn 🤭 Kỷ niệm kiểu này kể lại lúc nào cũng vui. Rồi sau đó sao nữa?", "Một ngày có “pha” như vậy là đủ màu rồi 😄 Bạn hay gặp mấy chuyện dở khóc dở cười vậy không?"],
-          pet: ["Dễ thương xỉu 😻 Mấy bé thú cưng làm ngày thường nhẹ nhàng hẳn. Bé có hay làm trò vậy không?", "Nghe thôi đã thấy cưng rồi 🐾 Lomi thích mấy chuyện nhỏ nhỏ như vậy lắm. Còn gì vui nữa kể Lomi nghe đi!"],
-        };
-        let h = 0;
-        for (const ch of rawNow) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
-        reply = { role: "assistant", content: L[kind][h % L[kind].length], local: true, routed: "grp-chat" };
-      }
       else if (ctG && ctG.label === "chat" && ctG.p >= 0.65 && ctG.p - ctG.second >= 0.3 && !readVi(rawNow).sig.feeling &&
         (stuckG || listenG ||
           // câu kể chuyện vui / tự giễu ("đi 3 bước dính bùn liền trời ơi", "cháy đen cái chảo =)))") mà Lomi định ôm an ủi
@@ -2588,7 +2593,14 @@ export function AiChat({
     const danger0 = !forceAi && !en && !!(crisisReply(q, lang) || crisisCheckIn(q) || urgentOf(raw) || redNow || harmOf(raw, fr1));
     // 05/12 tối (bộ GPT-3601–3900 đợt 2): "Nó có an toàn cho trẻ nhỏ không?", "Em uống cái đó rồi thấy khác khác" ở lượt đầu — chưa biết "nó" là gì
     //   → hỏi lại trước khi các lớp FAQ / tìm quán đoán bừa (trước: hướng dẫn an toàn khi gặp người quen qua Quẹt, cài đặt trạng thái hoạt động)
-    if (!forceAi && !en && !danger0 && msgs.filter((m) => m.role === "user").length <= 1 && !msgs.some((m) => m.role === "assistant") && deicticAsk(rawRef.current ?? raw)) return localReply(q, { role: "assistant", content: GATE_ASK_BACK, local: true });
+    if (!forceAi && !en && !danger0 && msgs.filter((m) => m.role === "user").length <= 1 && !msgs.some((m) => m.role === "assistant") && (deicticAsk(rawRef.current ?? raw) || deicticLong(rawRef.current ?? raw))) {
+      // (06/12: hỏi lại đúng thứ còn thiếu — món nào, hai phương án nào — thay vì câu hỏi lại chung)
+      const rq = rawRef.current ?? raw;
+      const askT = VN(/\b(món này|món đó|món kia)\b/).test(normalizeVi(rq)) && VN(/\b(cách làm|cách nấu|công thức|làm sao|làm thế nào|chỉ (tôi|mình|em|tui) cách)\b/).test(normalizeVi(rq)) ? "Món nào vậy bạn? 😋 Gõ tên món giúp Lomi, Lomi chỉ cách làm liền (cả bản ít dầu mỡ nếu bạn muốn) nha."
+        : VN(/\b(phương án|lựa chọn|hướng)\b/).test(normalizeVi(rq)) ? "Hai phương án đó là gì vậy bạn? 🤔 Kể Lomi nghe từng cái (và bạn đang cân nhắc điều gì: tiền, thời gian, rủi ro…) để Lomi cùng so cho rõ nha."
+        : GATE_ASK_BACK;
+      return localReply(q, { role: "assistant", content: askT, local: true });
+    }
     { const va = !forceAi && !en && !danger0 && msgs.filter((m) => m.role === "user").length <= 1 && !msgs.some((m) => m.role === "assistant") ? vagueRequest(rawRef.current ?? raw) : null; if (va) return localReply(q, { role: "assistant", content: va, local: true, ...(/115/.test(va) ? { health: {} } : {}) }); }
     // 14/11 (kiến trúc mới) — QUÉT RỦI RO Ở MỘT CHỖ: kết quả để ở riskRef cho trọng tài tại cửa ra (localReply) dùng.
     riskRef.current = riskScan({ q, raw, lang, en, forceAi, harm: !forceAi && !en && !!harmOf(raw, fr1), red: redNow });

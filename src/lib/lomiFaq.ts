@@ -16,6 +16,7 @@ import { VR, dropCorrected } from "@/lib/viMatch";
 import { bizAct, bodyComplaint, otherOwner } from "@/lib/viAnalyze";
 import { faqNearest } from "@/lib/lomiFaqSem";
 import { offSenseMask } from "@/lib/viSense";
+import { lightStory } from "@/lib/viAnalyze";
 export type FaqCat = "start" | "offers" | "explore" | "biz" | "quet" | "rides" | "chat" | "profile" | "account";
 export type Faq = { id: string; cat: FaqCat; q: { vi: string; en: string }; a: { vi: string; en: string }; kw: string[] };
 
@@ -767,6 +768,8 @@ export function faqNeedOk(id: string, text: string): boolean {
 }
 export function matchFaq(text0: string): Faq | null {
   // 06/12: chữ nhiều nghĩa đang mang nghĩa ngoài app ("mỗi lần mẹ GỌI ĐIỆN tôi không muốn bắt máy") — bảng nghĩa chung lib/viSense
+  // 06/12 (vòng 3): câu KỂ chuyện vui không hỏi gì ("chắc nụ cười của tôi cần cập nhật phần mềm") không phải hỏi cách dùng app
+  if (lightStory(text0) && !/[?]|\b(sao|thế nào|làm sao|được không|ở đâu|không)\s*[?!.…]*\s*$/iu.test(text0.normalize("NFC").trim())) return null;
   const text = offSenseMask(dropCorrected(text0), "app"); // (phần đính chính "chứ không phải…" cũng bỏ — viMatch.dropCorrected)
   if (!text.trim()) return null;
   const n = normalizeVi(text);

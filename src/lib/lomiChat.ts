@@ -14,6 +14,7 @@ import { emojiOnlyReply, expressive, tone } from "@/lib/lomiUnderstand";
 import { VR, VN } from "@/lib/viMatch";
 import { poisonIntent } from "@/lib/lomiUrgent";
 import { SELF_END_SRC, selfEndFrame } from "@/lib/viAnalyze";
+import { unslang } from "@/lib/viLexicon";
 
 export type ChatReply = { text: string; quick?: string[]; sticker?: string };
 type L = "vi" | "en";
@@ -1302,7 +1303,7 @@ export function unstretch(text: string): string {
 }
 
 export function expandTeen(text: string): string {
-  let s = unstretch(text.normalize("NFC"));
+  let s = unslang(unstretch(text.normalize("NFC"))); // 06/12: tiếng lóng (viLexicon.SLANG)
   // 22/10 (QA V6): viết tắt / gõ sai ở câu NGUY CẤP ("a mún chít", "anh muống chết") — trước đây lọt lời hỗ trợ khủng hoảng.
   s = s.replace(VR(/(^|[^\p{L}])(muốn|mún|mốn|muống|mun|mụn) (chít|chịt|chết|chếch|chớt|chêt|die)(?![\p{L}])/giu), "$1muốn chết");
   s = s.replace(VR(/(^|[^\p{L}])(không|ko|k|chẳng|hông|hong|kh) (mun|mún|mụn|mùn|muốn|muộn) (sống|song|sốn)(?![\p{L}])/giu), "$1không muốn sống");

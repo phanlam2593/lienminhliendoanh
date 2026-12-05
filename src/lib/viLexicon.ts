@@ -116,3 +116,29 @@ export function deniedIn(canon: string, n: string, nd: string): boolean {
   const core = normalizeVi(canon).replace(/^(bi|dang bi|hay|bị|đang bị) /, "");
   return n.includes(` ${core}`) && !nd.includes(` ${core}`);
 }
+
+/**
+ * 06/12 (vòng 3) — TIẾNG LÓNG có dấu phổ biến của người trẻ (danh sách ChatGPT gợi ý, Claude lọc): đổi sang cách nói thường để
+ * các lớp sau hiểu đúng ("ngon xỉu up xỉu down" không phải ngất, "ét o ét" là cầu cứu nhẹ khi gặp khó với app…).
+ * Chỉ đổi cụm chắc nghĩa; "xỉu" đứng một mình vẫn để lớp sức khoẻ / nói quá quyết.
+ */
+export const SLANG: [RegExp, string][] = [
+  [/(^|[^\p{L}])xỉu up xỉu down(?![\p{L}])/giu, "$1quá trời"],
+  [/(^|[^\p{L}])ngon xỉu(?![\p{L}])/giu, "$1ngon quá"],
+  [/(^|[^\p{L}])(quê|đẹp|dễ thương|cute|mê) xỉu ngang(?![\p{L}])/giu, "$1$2 quá"],
+  [/(^|[^\p{L}])mãi mận(?![\p{L}])/giu, "$1tuyệt vời"],
+  [/(^|[^\p{L}])đỉnh chóp(?![\p{L}])/giu, "$1rất tuyệt"],
+  [/(^|[^\p{L}])ổn áp(?![\p{L}])/giu, "$1ổn"],
+  [/(^|[^\p{L}])ét o ét(?![\p{L}])/giu, "$1cứu với"],
+  [/(^|[^\p{L}])u là trời(?![\p{L}])/giu, "$1trời ơi"],
+  [/(^|[^\p{L}])khum(?![\p{L}])/giu, "$1không"],
+  [/(^|[^\p{L}])flex nhẹ(?![\p{L}])/giu, "$1khoe chút"],
+  [/(^|[^\p{L}])deadline dí(?![\p{L}])/giu, "$1deadline gấp"],
+  [/(^|[^\p{L}])toang rồi(?![\p{L}])/giu, "$1hỏng rồi"],
+  [/(^|[^\p{L}])gét gô(?![\p{L}])/giu, "$1đi thôi"],
+];
+export function unslang(text: string): string {
+  let s = text;
+  for (const [re, to] of SLANG) s = s.replace(re, to);
+  return s;
+}

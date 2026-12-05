@@ -100,6 +100,8 @@ const NOT_MED = VN(/\b(thuốc lá|thuốc lào|hút thuốc|thuốc nhuộm|thu
 const MED_WORD = VN(/\b(thuốc|kháng sinh|toa|đơn thuốc|viên uống|siro|giảm đau|hạ sốt|thuốc bổ|thuốc nam|thuốc bắc|thuốc tây)\b/);
 const INTERACT = VN(/\b(tương tác|kỵ nhau|kị nhau|kỵ thuốc|kị thuốc|uống chung|dùng chung|uống cùng|dùng cùng|uống kèm|dùng kèm|uống lẫn|kết hợp với|uống với|uống cùng lúc|chung với thuốc|cùng với thuốc)\b/);
 const OVERDOSE = VN(/\b(quá liều|uống nhầm thuốc|uống nhầm|uống lố|lỡ uống|uống quá nhiều thuốc|uống cả vỉ|uống cả hộp|uống cả lọ)\b/);
+// 06/12 (vòng 3): "lỡ uống thuốc TRỄ hơn giờ thường lệ hai tiếng, có cần uống bù" — là quên / trễ liều, không phải uống quá liều
+const LATE_DOSE = VN(/\b(uống|dùng|tiêm) (\S+ ){0,2}(trễ|muộn|chậm)( hơn)?\b|\b(trễ|muộn) (giờ )?(uống|liều)\b|\buống bù\b|\bquên (uống|liều|mất liều)\b/);
 // 20/10 (audit P0) — QUÁ LIỀU nhận theo CẤU TRÚC câu, không cần chữ "thuốc" và không cần đang ở mạch sức khoẻ.
 //   Trước đây "a uống quá liều rồi" (không có chữ "thuốc") bị đáp "😋 Ngon không anh?", "a uống hết vỉ thuốc rồi" → "hả 😄 kể nghe với",
 //   "e ơi a nuốt cả lọ thuốc" → "em nghe nè", "a uống nguyên hộp panadol" / "20 viên thuốc ngủ" → chỉ đưa thông tin thuốc, không báo cấp cứu.
@@ -171,7 +173,7 @@ const SAME_ACTIVE = VN(/\b((hai|2|mấy) (loại |hộp |thứ )?thuốc (\S+ ){
 const SUPP = VN(/\b(thực phẩm chức năng|tpcn|thảo dược|viên ngủ thảo dược|melatonin|thuốc bổ|vitamin|thực phẩm bổ sung)\b/);
 const ON_RX = VN(/\b(thuốc kê đơn|đang uống thuốc|đang dùng thuốc|thuốc bác sĩ kê|đơn thuốc)\b/);
 const BP_LOW = VN(/\bhuyết áp\b.*\b(thấp|tụt|hạ|xuống)\b/);
-const STOP = VN(/\b(bỏ (liều|thuốc|kháng sinh)( \S+){0,2} còn lại|bỏ (dở|ngang) (thuốc|kháng sinh|liều)|uống dở|bỏ (uống )?kháng sinh|ngưng kháng sinh|ngừng kháng sinh|không uống (hết|tiếp) (thuốc|kháng sinh)|ngưng thuốc|ngưng uống|ngừng thuốc|ngừng uống|dừng thuốc|dừng uống|thôi uống thuốc|(ngưng|ngừng|dừng|bỏ|thôi|cắt) (uống |dùng )?(thuốc|đơn thuốc) (bác sĩ|bs|bác sỹ) (kê|cho)|không uống thuốc nữa|bỏ thuốc|nghỉ thuốc|dừng thuốc lại|dùng thuốc lại|tự ngưng|quên uống|quên liều|quên thuốc|uống bù|uống thiếu|hết thuốc)\b/);
+const STOP = VN(/\b(uống (\S+ ){0,2}(trễ|muộn)( hơn)?|uống bù|bỏ (liều|thuốc|kháng sinh)( \S+){0,2} còn lại|bỏ (dở|ngang) (thuốc|kháng sinh|liều)|uống dở|bỏ (uống )?kháng sinh|ngưng kháng sinh|ngừng kháng sinh|không uống (hết|tiếp) (thuốc|kháng sinh)|ngưng thuốc|ngưng uống|ngừng thuốc|ngừng uống|dừng thuốc|dừng uống|thôi uống thuốc|(ngưng|ngừng|dừng|bỏ|thôi|cắt) (uống |dùng )?(thuốc|đơn thuốc) (bác sĩ|bs|bác sỹ) (kê|cho)|không uống thuốc nữa|bỏ thuốc|nghỉ thuốc|dừng thuốc lại|dùng thuốc lại|tự ngưng|quên uống|quên liều|quên thuốc|uống bù|uống thiếu|hết thuốc)\b/);
 // 05/11 (bộ đề "nói kiểu khác"): thêm "td phụ", "có thể gặp vấn đề gì", "uống X bị gì", "dùng trong trường hợp nào", "hỗ trợ gì", "có lợi gì"
 const SIDE = VN(/\b(tác dụng phụ|phản ứng phụ|td phụ|tdp|có hại gì|hại gan|hại thận|hại dạ dày|có gây nghiện|(có thể |dễ )?gặp (vấn đề|chuyện|phản ứng|tác dụng) gì|(uống|dùng|xài) [a-z0-9]+( [a-z0-9]+)? (bị|gặp) gì)\b/);
 const WHAT = VN(/\b(là thuốc gì|thuốc gì vậy|là gì|trị gì|chữa gì|trị bệnh gì|chữa bệnh gì|để làm gì|dùng để làm gì|(dùng|uống|xài) làm gì|tác dụng gì|công dụng|có tác dụng|(dùng|uống|xài)( \S+){0,2} (trong |khi |những )?trường hợp nào|hỗ trợ (gì|vấn đề gì|bệnh gì|việc gì)|có lợi gì|lợi ích gì)\b/);
@@ -339,7 +341,7 @@ export function drugAsk(text: string, ctx: DrugCtx = {}): DrugReply | null {
       text: `Nếu lỡ uống quá liều hoặc uống nhầm thuốc thì **đừng chờ xem có sao không**: gọi **115** hoặc tới cơ sở y tế gần nhất ngay, kể cả khi lúc đó thấy bình thường — triệu chứng có thể tới muộn.\n• Mang theo vỏ hộp / vỉ thuốc, nhớ khoảng bao nhiêu viên và uống lúc mấy giờ.\n• Không tự gây nôn, không tự uống thêm thuốc khác để "giải".\n• Dùng thuốc theo đúng liều trên hướng dẫn hoặc lời dặn của bác sĩ / dược sĩ; không tự tăng liều khi chưa đỡ.${known}\n\nNếu bạn hỏi vì đang thấy quá sức chịu đựng, cứ nói với Lomi nha — hoặc gọi đường dây Ngày Mai **096 306 1414** (13h–20h30, thứ 4 đến Chủ nhật).`,
     };
   }
-  if (odm === "event" || (odm !== "neg" && OVERDOSE.test(n) && (med || ctx.inHealth))) {
+  if ((odm === "event" || (odm !== "neg" && OVERDOSE.test(n) && (med || ctx.inHealth))) && !(LATE_DOSE.test(n) && !VN(/\b(quá liều|uống nhầm|uống lố|cả vỉ|cả hộp|cả lọ|gấp đôi|hai liều|2 liều)\b/).test(n))) {
     // Thuốc có dữ liệu đã kiểm chứng (paracetamol…) → thêm phần quá liều có nguồn của đúng thuốc đó.
     const od = findDrug(text) ?? (ctx.drugId ? drugById(ctx.drugId) : null);
     const known = od && od.overdose.length ? `\n\n${renderDrug(od, "overdose")}` : "\n\nLomi không có dữ liệu để nói loại thuốc đó ở mức nào thì nguy hiểm — nên đi kiểm tra là an toàn nhất.";

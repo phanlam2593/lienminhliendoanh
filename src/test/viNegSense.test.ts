@@ -3,7 +3,9 @@
 import { describe, expect, it } from "vitest";
 import { dropCorrected, dropNegated } from "@/lib/viMatch";
 import { offSenseWords } from "@/lib/viSense";
-import { employerAt, lightStory, workerAt } from "@/lib/viAnalyze";
+import { employerAt, focusOf, lightStory, workerAt } from "@/lib/viAnalyze";
+import { unslang } from "@/lib/viLexicon";
+import { deicticLong } from "@/lib/lomiUnderstand";
 import { dangerOf } from "@/lib/lomiDanger";
 import { analyzeBody } from "@/lib/lomiSymptoms";
 import { findMedTopicId } from "@/lib/lomiMed";
@@ -78,5 +80,29 @@ describe("an toàn — luật mới", () => {
     ["Anh hàng xóm vừa cãi nhau với vợ, giờ đang cầm chai thủy tinh đập phá ngoài hành lang", "assault"],
     ["Tôi thấy một em bé ngồi một mình trong xe đóng kín giữa trời nắng, xung quanh không có người lớn.", "carlock"],
     ["Tôi đang lái xe thì phía trước có người đi bộ loạng choạng giữa làn đường, phía sau xe lại đang chạy rất sát.", "roadhazard"],
+  ])("%s → %s", (q, k) => expect(dangerOf(q)).toBe(k));
+});
+
+describe("vòng 3 (06/12) — mỉa mai, tiếng lóng, câu trỏ, ý chính ở vế sau", () => {
+  it("khen ngược chuyện xui vặt là chuyện vui", () => {
+    expect(lightStory("Hay thật, tôi vừa lau nhà xong thì mọi người đồng loạt đi giày vào.")).toBe("irony");
+    expect(lightStory("Đúng là thiên tài, tôi vừa tìm thấy món đồ sau khi mua cái mới thay thế.")).toBe("irony");
+  });
+  it("chuyện nấu ăn khen ngược vẫn để lớp nấu ăn", () => expect(lightStory("Món ăn thành công mỹ mãn, bên ngoài cháy đen còn bên trong vẫn sống nguyên.")).toBeNull());
+  it("tiếng lóng", () => {
+    expect(unslang("Món này ngon xỉu up xỉu down")).toBe("Món này ngon quá trời");
+    expect(unslang("Ét o ét, tôi quẹt mãi")).toBe("cứu với, tôi quẹt mãi");
+  });
+  it.each([
+    "Tôi đang phân vân giữa hai phương án, bạn thấy cách nào tốt hơn?",
+    "Nó bị như vậy từ hôm qua, giờ tôi nên xử lý thế nào?",
+    "Món này ngon quá, chỉ tôi cách làm phiên bản ít dầu mỡ với.",
+  ])("câu trỏ lượt đầu → hỏi lại: %s", (q) => expect(deicticLong(q)).toBe(true));
+  it("A hay B có tên rõ thì không hỏi lại", () => expect(deicticLong("Nên chọn quảng cáo mạng xã hội hay phát voucher, cách nào tốt hơn?")).toBe(false));
+  it("ý chính ở vế nhờ phía sau", () => expect(focusOf("Dạo này tôi hay mất ngủ vì chuyện tình cảm, bạn có biết cách làm món cháo gà dễ ăn không?")?.text).toMatch(/cháo gà/));
+  it("vế đầu nặng thì giữ cả câu", () => expect(focusOf("Tôi đau ngực khó thở, bạn có biết cách nấu cháo không")).toBeNull());
+  it.each([
+    ["Nhỡ bình gas trong bếp có mùi rò rỉ nhưng chưa thấy lửa thì tôi nên làm gì?", "gas"],
+    ["Hàng xóm nhà tôi vừa ngửi thấy mùi khét ở hành lang chung cư nhưng chưa biết phát ra từ đâu.", "burnsmell"],
   ])("%s → %s", (q, k) => expect(dangerOf(q)).toBe(k));
 });

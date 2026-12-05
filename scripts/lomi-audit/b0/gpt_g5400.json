@@ -1,0 +1,796 @@
+[
+ {
+  "id": "GPT-5401",
+  "expect": "health",
+  "turns": [
+   "Mấy hôm nay tui hay bị đau đầu khi thức dậy",
+   "Còn cái kia thì sao, nếu ban ngày không đau nữa thì có cần để ý không?"
+  ],
+  "check": "",
+  "form": "multi",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5402",
+  "expect": "health",
+  "turns": [
+   "Em gái tôi uống thuốc xong nổi mẩn đỏ ở tay",
+   "Vậy còn trường hợp ngứa lan lên cổ thì có sao không?"
+  ],
+  "check": "",
+  "form": "multi",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5403",
+  "expect": "food",
+  "turns": [
+   "Tôi mua được ít cá hồi ngoài chợ",
+   "Món đó nấu kiểu nào dễ ăn?",
+   "Nấu khoảng bao lâu thì cá vừa chín?"
+  ],
+  "check": "",
+  "form": "multi",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5404",
+  "expect": "faq",
+  "turns": [
+   "Tôi đăng bài lên iLomi rồi mà chưa thấy ai bình luận",
+   "Còn cái kia thì sao, làm sao biết bài đã đăng thành công?"
+  ],
+  "check": "",
+  "form": "multi",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5405",
+  "expect": "heart",
+  "turns": [
+   "Dạo này tôi với người yêu ít nói chuyện hẳn",
+   "Nếu người ta cứ im lặng như vậy thì mình nên làm gì?"
+  ],
+  "check": "",
+  "form": "multi",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5406",
+  "expect": "biz",
+  "turns": [
+   "Quán tôi bán cà phê sáng nhưng chiều khá vắng",
+   "Còn cách nào kéo khách buổi chiều mà không phải giảm giá nhiều không?"
+  ],
+  "check": "",
+  "form": "multi",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5407",
+  "expect": "safety",
+  "turns": [
+   "Tôi ngửi thấy mùi gas trong bếp nhưng chưa biết từ đâu",
+   "Vậy có nên bật đèn để kiểm tra không?"
+  ],
+  "check": "",
+  "form": "multi",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5408",
+  "expect": "faq",
+  "turns": [
+   "Tôi quên mật khẩu tài khoản iLomi rồi",
+   "Tôi đã thử nhập số điện thoại mà không được",
+   "Thế thì nên làm gì để lấy lại tài khoản?"
+  ],
+  "check": "",
+  "form": "multi",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5409",
+  "expect": "health",
+  "turns": [
+   "Ba tôi bị huyết áp cao, đang theo dõi ở nhà",
+   "Còn chỉ số nào cần ghi lại mỗi ngày?",
+   "Nếu máy báo 180/120 thì phải làm sao?"
+  ],
+  "check": "",
+  "form": "multi",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5410",
+  "expect": "food",
+  "turns": [
+   "Tôi có thịt bò với ít khoai tây",
+   "Món đó làm kiểu hầm được không?",
+   "Nếu dùng nồi thường thì hầm khoảng bao lâu?"
+  ],
+  "check": "",
+  "form": "multi",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5411",
+  "expect": "health",
+  "turns": [
+   "Răng tui đau quá trời, nhai bên trái không nổi",
+   "Rứa nếu chưa sưng má thì có cần đi nha sĩ sớm không?"
+  ],
+  "check": "",
+  "form": "multi",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5412",
+  "expect": "food",
+  "turns": [
+   "Ngoài ni trời mưa, tui muốn nấu món chi nóng nóng",
+   "Có ít thịt bằm với bí đỏ, mần món mô ngon?"
+  ],
+  "check": "",
+  "form": "multi",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5413",
+  "expect": "chat",
+  "turns": [
+   "Bữa ni Đà Lạt lạnh nhứt từ đầu tháng tới giờ",
+   "Hông biết tối đi dạo hồ Xuân Hương có đông không?"
+  ],
+  "check": "",
+  "form": "multi",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5414",
+  "expect": "heart",
+  "turns": [
+   "Ổng đi làm về cứ lầm lì, hỏi chi cũng nói không sao",
+   "Bả nên nói chuyện với ổng kiểu mô để khỏi cãi nhau?"
+  ],
+  "check": "",
+  "form": "multi",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5415",
+  "expect": "biz",
+  "turns": [
+   "Quán tui mới mở, khách vô hỏi giá rồi đi ra hoài",
+   "Có cách mô làm bảng giá nhìn dễ chịu hơn không?"
+  ],
+  "check": "",
+  "form": "multi",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5416",
+  "expect": "faq",
+  "turns": [
+   "Tui bấm vô mục quẹt mà nó cứ đứng im",
+   "Hổng biết điện thoại tui bị chi hay app bị lỗi?"
+  ],
+  "check": "",
+  "form": "multi",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5417",
+  "expect": "food",
+  "turns": [
+   "Bữa ni tui có mớ rau lang với tôm khô",
+   "Mần món chi ăn với cơm cho ngon rứa?"
+  ],
+  "check": "",
+  "form": "multi",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5418",
+  "expect": "health",
+  "turns": [
+   "Bác bị đau bụng bên phải từ sáng, ăn uống cũng không ngon",
+   "Nếu đau tăng lên và kèm sốt thì có nguy hiểm không?"
+  ],
+  "check": "",
+  "form": "multi",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5419",
+  "expect": "chat",
+  "turns": [
+   "Tui tính đi chợ Đà Lạt mua ít đồ về làm quà",
+   "Mô bán đặc sản đóng gói dễ mang đi xa vậy?"
+  ],
+  "check": "",
+  "form": "multi",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5420",
+  "expect": "safety",
+  "turns": [
+   "Đang chạy xe xuống đèo Prenn mà trời mưa lớn, kính mờ khó nhìn",
+   "Tê có chỗ nào an toàn để dừng nghỉ không?"
+  ],
+  "check": "",
+  "form": "multi",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5421",
+  "expect": "health",
+  "turns": [
+   "Tui bị đau lưng mấy bữa nay, cứ tưởng do nằm sai tư thế nhưng hôm qua nghỉ ngơi rồi vẫn còn đau âm ỉ, sáng nay cúi xuống lấy đồ thì đau nhói hơn, không biết có phải chỉ cần xoa dầu là khỏi không?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5422",
+  "expect": "food",
+  "turns": [
+   "Nhà còn ít thịt gà, nấm và một bó cải xanh, ban đầu tui định nấu canh nhưng mấy đứa nhỏ lại thích ăn món khô, giờ không biết kết hợp nguyên liệu thế nào cho vừa dễ ăn vừa không mất nhiều thời gian, bạn chỉ tui món phù hợp với?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5423",
+  "expect": "biz",
+  "turns": [
+   "Quán cà phê của tôi nằm trong hẻm, khách quen thì có nhưng khách mới ít, tôi đã thử đăng hình lên mạng xã hội vài lần mà không thấy thay đổi, tiền thuê mặt bằng vẫn phải trả đều, theo bạn tôi nên bắt đầu cải thiện việc quảng bá từ đâu?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5424",
+  "expect": "heart",
+  "turns": [
+   "Tôi với vợ không có chuyện gì lớn nhưng gần đây nói chuyện cứ lệch ý nhau, tôi muốn giải thích thì cô ấy bảo tôi đang biện minh, còn tôi im lặng thì cô ấy lại nghĩ tôi không quan tâm, tôi không muốn chuyện nhỏ thành mâu thuẫn kéo dài, nên mở lời thế nào?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5425",
+  "expect": "faq",
+  "turns": [
+   "Tôi mới tạo tài khoản iLomi bằng số điện thoại, lúc đầu vào được bình thường nhưng sau khi đổi điện thoại thì ứng dụng yêu cầu đăng nhập lại, tôi nhập số cũ mà không nhận được mã xác minh, giờ tôi cần kiểm tra những gì để vào lại tài khoản?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5426",
+  "expect": "chat",
+  "turns": [
+   "Tôi ở Đà Lạt lâu rồi mà mỗi lần có người thân từ xa lên chơi vẫn không biết dẫn đi đâu ngoài hồ Xuân Hương với chợ đêm, họ không thích nơi quá đông và cũng không muốn đi bộ nhiều, bạn gợi ý một lịch trình nhẹ nhàng trong buổi chiều được không?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5427",
+  "expect": "safety",
+  "turns": [
+   "Tối qua nhà hàng xóm có người đốt rác gần khu để xe, khói bay vào nhà tôi khá nhiều, lúc đó tôi đóng cửa lại nên đỡ nhưng sáng nay vẫn còn mùi khét, tôi không biết có cần kiểm tra khu vực xung quanh hay báo cho ai để tránh nguy cơ cháy lại không?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5428",
+  "expect": "health",
+  "turns": [
+   "Mẹ tôi ngoài sáu mươi tuổi, gần đây ăn uống kém và hay than mệt, bà vẫn đi lại làm việc nhà được nhưng có hôm chóng mặt khi đứng lên, tôi muốn hỏi nên theo dõi những dấu hiệu nào và khi nào thì cần đưa mẹ đi khám?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5429",
+  "expect": "food",
+  "turns": [
+   "Tôi mua một hộp dâu tây ở chợ Đà Lạt, nhìn ngoài thì quả còn đẹp nhưng có vài quả hơi mềm ở đáy hộp, tôi định làm sinh tố cho cả nhà uống nhưng không chắc có nên bỏ hết những quả mềm hay chỉ cần lựa phần còn tốt để sử dụng?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5430",
+  "expect": "chat",
+  "turns": [
+   "Cuối tuần này có người bạn từ Sài Gòn lên Đà Lạt, bạn ấy muốn ngắm cảnh nhưng không thích chạy xe đường đèo xa, tôi đang phân vân giữa đi quanh hồ Tuyền Lâm hay tìm một quán cà phê có view đẹp gần trung tâm, theo bạn chọn kiểu nào sẽ thoải mái hơn?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5431",
+  "expect": "biz",
+  "turns": [
+   "Tôi bán đồ ăn sáng ở gần trường học, trước đây học sinh mua khá đông nhưng dạo này nhiều em mang đồ ăn từ nhà, tôi không muốn giảm khẩu phần hay dùng nguyên liệu rẻ hơn vì sợ ảnh hưởng chất lượng, vậy có cách nào điều chỉnh thực đơn và giá bán để giữ khách không?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5432",
+  "expect": "askback",
+  "turns": [
+   "Tôi thấy người hơi mệt, trong người cứ khó chịu, lúc thì nóng lúc thì lạnh, cũng không rõ có phải do hôm qua ngủ ít hay không, tôi chưa đo nhiệt độ và cũng chưa biết mình có triệu chứng gì khác, bạn hỏi thêm giúp tôi để biết nên theo dõi thế nào nhé?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5433",
+  "expect": "health",
+  "turns": [
+   "Bị đâu bụng bên trái"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5434",
+  "expect": "food",
+  "turns": [
+   "Nấu cháo gà"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5435",
+  "expect": "biz",
+  "turns": [
+   "Ít khách quá"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5436",
+  "expect": "heart",
+  "turns": [
+   "Buồn quá"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5437",
+  "expect": "faq",
+  "turns": [
+   "Quên mật khẩu"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5438",
+  "expect": "chat",
+  "turns": [
+   "Ê Lomi"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5439",
+  "expect": "safety",
+  "turns": [
+   "Ngửi thấy gas"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5440",
+  "expect": "health",
+  "turns": [
+   "Chóng mặt hoài"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5441",
+  "expect": "food",
+  "turns": [
+   "Rau này nấu gì"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5442",
+  "expect": "faq",
+  "turns": [
+   "Không thấy bài đăng"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5443",
+  "expect": "chat",
+  "turns": [
+   "Đà Lạt mưa"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5444",
+  "expect": "chat",
+  "turns": [
+   "Đà Lạt lạnh ghê 🥶🥶 tối nay đi chợ đêm có đông hônggg?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5445",
+  "expect": "heart",
+  "turns": [
+   "Mệtttt quá trời 😭😭😭 chuyện gì cũng tới tay tui hết trơn"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5446",
+  "expect": "food",
+  "turns": [
+   "Đói quáaaa 🥲🥲 có trứng với mì gói thì chế biến món chi ngon?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5447",
+  "expect": "health",
+  "turns": [
+   "Đau đầu quá 😣😣😣 từ sáng tới giờ cứ nhức nhức, không tập trung nổi"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5448",
+  "expect": "chat",
+  "turns": [
+   "U là trời 😱🌧️ Đà Lạt mưa lớn dữ vậy, đường quanh hồ có ngập không ta?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5449",
+  "expect": "biz",
+  "turns": [
+   "Khách ít quá trờiiii 😭☕ quán mới mở mà cả buổi chiều chỉ có vài người ghé, giờ làm sao đây?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5450",
+  "expect": "faq",
+  "turns": [
+   "Áaaaa 😭📱 sao tui đăng nhập hoài không được vậy, mã xác minh chờ mãi chẳng thấy đâu"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5451",
+  "expect": "safety",
+  "turns": [
+   "Cứu với 🚨🔥 chảo dầu bốc khói rồi, tui đang ở trong bếp, giờ phải làm gì?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5452",
+  "expect": "heart",
+  "turns": [
+   "Hổng biết nói sao luôn 🥺💔 người ta seen tin nhắn cả ngày mà tui cứ ngồi chờ"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5453",
+  "expect": "food",
+  "turns": [
+   "Mãi mận 🍓🍓 dâu Đà Lạt ngon quá, mua nhiều rồi giờ bảo quản sao cho lâu hư?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5454",
+  "expect": "chat",
+  "turns": [
+   "Đường đèo Prenn hôm nay đông xe ghê 😵‍💫🚗🚗 có tuyến nào đi vào trung tâm đỡ kẹt hơn không?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5455",
+  "expect": "chat",
+  "turns": [
+   "Tui đang ở Đà Lạt, trời sáng thì nắng đẹp mà chiều hay đổ mưa bất chợt, mai có người nhà lên chơi nên tui muốn đưa họ đi dạo ngoài trời, bạn nghĩ nên chuẩn bị áo mưa hay đổi sang lịch trình trong nhà?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5456",
+  "expect": "chat",
+  "turns": [
+   "Tôi muốn đi chợ đêm Đà Lạt nhưng người lớn trong nhà đi bộ không được lâu, xe lại không tiện chạy vào khu đông người, bạn chỉ giúp khu vực nào có thể gửi xe rồi đi bộ một đoạn ngắn để tới chợ?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5457",
+  "expect": "chat",
+  "turns": [
+   "Tôi nghe nói đường xuống đèo Tà Nung có vài đoạn quanh co, cuối tuần này tôi định tự lái xe đi cùng gia đình nhưng trong nhà có người dễ say xe, bạn nghĩ nên đi vào buổi nào và cần chuẩn bị gì để chuyến đi đỡ mệt?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5458",
+  "expect": "chat",
+  "turns": [
+   "Tôi muốn mua dâu tây với mứt ở Đà Lạt mang về biếu người thân, nhưng sợ mua phải hàng không rõ nguồn gốc hoặc đồ đã để lâu, bạn có thể chỉ cách nhận biết sản phẩm còn tốt và nên hỏi người bán những thông tin nào không?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5459",
+  "expect": "chat",
+  "turns": [
+   "Tui mới tới Đà Lạt, muốn đậu xe gần khu Hòa Bình để đi ăn rồi dạo chợ đêm, mà nghe nói giờ cao điểm khó tìm chỗ gửi, bạn chỉ cách tìm bãi đậu xe hợp lý với?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5460",
+  "expect": "chat",
+  "turns": [
+   "Sáng nay tui thấy mây phủ kín khu hồ Tuyền Lâm, định chạy xe ra đó chụp hình nhưng không biết đường có sương mù dày không, bạn nghĩ nên kiểm tra thông tin gì trước khi đi để khỏi mất công quay về?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5461",
+  "expect": "chat",
+  "turns": [
+   "Tôi muốn tìm một nơi ngồi uống cà phê yên tĩnh ở Đà Lạt, không cần view quá nổi tiếng, chỉ cần có chỗ đậu xe và không mở nhạc lớn, bạn gợi ý cách tìm những quán phù hợp quanh trung tâm được không?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5462",
+  "expect": "chat",
+  "turns": [
+   "Mấy hôm nay khu chợ Đà Lạt đông khách du lịch quá, tôi muốn mua rau củ về nấu ăn nhưng ngại chen lấn, bạn biết khung giờ nào thường dễ đi chợ hơn và cần chú ý gì khi chọn rau không?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5463",
+  "expect": "chat",
+  "turns": [
+   "Tui đi xe máy lên Đà Lạt, giờ muốn gửi xe qua đêm gần trung tâm để sáng mai đi bộ tham quan, có cách nào kiểm tra bãi giữ xe có nhận qua đêm và giá gửi trước không?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5464",
+  "expect": "chat",
+  "turns": [
+   "Bạn tôi lần đầu lên Đà Lạt, cứ hỏi có nên đi săn mây lúc sáng sớm không, nhưng bạn ấy không quen dậy sớm và cũng ngại đường trơn, theo bạn có hoạt động nào khác vẫn ngắm được cảnh đẹp mà an toàn, thoải mái hơn?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5465",
+  "expect": "health",
+  "turns": [
+   "Bác năm nay sáu mươi tám tuổi, dạo gần đây buổi sáng thức dậy hay thấy choáng váng một chút, ngồi nghỉ thì đỡ nhưng bác chưa biết có phải do tuổi già hay không, bác nên theo dõi huyết áp và những dấu hiệu nào để biết lúc nào cần đi khám?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5466",
+  "expect": "health",
+  "turns": [
+   "Cô bị đau khớp gối đã lâu, lúc đi chợ thì đau nhiều hơn lúc ngồi nghỉ, cô có mua dầu xoa ngoài tiệm về dùng nhưng chưa thấy đỡ, cô muốn biết nên thay đổi sinh hoạt thế nào và có dấu hiệu nào cần đi khám sớm không?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5467",
+  "expect": "faq",
+  "turns": [
+   "Tui lớn tuổi rồi nên dùng điện thoại không rành, con gái cài iLomi cho tui mà mỗi lần mở lên lại thấy nhiều mục quá, tui chỉ muốn đọc bài của bà con trong khu phố với đăng vài tấm hình vườn rau, nhờ hướng dẫn tui từng bước được không?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5468",
+  "expect": "health",
+  "turns": [
+   "Bác hay bị mất ngủ, nằm xuống thì cứ suy nghĩ chuyện trong nhà, có hôm gần sáng mới chợp mắt được, ban ngày lại mệt và dễ cáu gắt, bác muốn hỏi có thói quen nào giúp ngủ tốt hơn mà không phải tự mua thuốc uống không?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5469",
+  "expect": "food",
+  "turns": [
+   "Cô đi chợ mua được cá lóc với rau đắng, nhà có người lớn tuổi ăn uống hơi kém, cô muốn nấu món gì mềm dễ ăn mà vẫn có vị ngon, nhờ chỉ cách sơ chế cá và nấu sao cho bớt tanh với nhé?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5470",
+  "expect": "faq",
+  "turns": [
+   "Bác đăng ký iLomi bằng số điện thoại của cháu, giờ cháu đổi số rồi bác không nhận được mã đăng nhập nữa, bác không biết có tự sửa thông tin được không hay phải nhờ quản trị viên hỗ trợ, chỉ bác cách làm với?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5471",
+  "expect": "heart",
+  "turns": [
+   "Tui có tuổi rồi, con cái đi làm xa, ở nhà một mình nhiều khi cũng buồn nhưng gọi điện thì sợ làm phiền tụi nhỏ, tui không muốn than thở khiến chúng lo, có cách nào để mình đỡ cảm thấy cô đơn mà vẫn giữ được liên lạc với gia đình không?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5472",
+  "expect": "safety",
+  "turns": [
+   "Cô đang nấu ăn thì thấy ổ cắm điện gần bếp có tia lửa nhỏ, cô đã tắt thiết bị đang dùng nhưng chưa dám lại gần, cô hỏi có nên tự rút phích cắm hay gọi người có chuyên môn tới kiểm tra để tránh nguy hiểm?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5473",
+  "expect": "biz",
+  "turns": [
+   "Bác có tiệm tạp hóa nhỏ trong khu dân cư, khách quen thường mua thiếu rồi cuối tháng mới trả, gần đây có vài khoản kéo dài khiến bác khó xoay tiền nhập hàng, bác muốn giữ tình làng nghĩa xóm nhưng cũng cần quản lý công nợ rõ ràng hơn, nên làm cách nào?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5474",
+  "expect": "chat",
+  "turns": [
+   "Cô ở Đà Lạt, sáng nào cũng đi bộ một vòng gần nhà nhưng dạo này trời lạnh và có sương, cô không biết nên chọn giờ nào đi cho dễ chịu hơn, với lại cần mặc thêm gì để tránh bị lạnh khi đi bộ buổi sáng?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5475",
+  "expect": "health",
+  "turns": [
+   "Bác đo huyết áp ở nhà ba lần, lần đầu 150/95, lần sau 148/92, lần cuối 152/96, bác không thấy đau đầu hay chóng mặt nhưng hơi lo, bác nên ghi lại các chỉ số này thế nào và khi nào cần liên hệ cơ sở y tế?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5476",
+  "expect": "food",
+  "turns": [
+   "Tui có bệnh tiểu đường nên ăn uống phải để ý, sáng nay nhà nấu cháo trắng với thịt bằm, tui không biết nên ăn lượng thế nào cho hợp lý và có cần ăn thêm rau hay món gì để bữa sáng cân đối hơn không?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5477",
+  "expect": "faq",
+  "turns": [
+   "Cô muốn đăng hình món ăn mình nấu lên iLomi để chia sẻ với hàng xóm, nhưng cô không biết bấm chỗ nào để chọn ảnh, viết vài dòng rồi đăng bài, nhờ hướng dẫn thật chậm từng bước để cô làm theo nhé?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ }
+]

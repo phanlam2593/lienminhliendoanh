@@ -1,0 +1,802 @@
+[
+ {
+  "id": "GPT-5301",
+  "expect": "health",
+  "turns": [
+   "Nếu mai tôi bị sốt sau khi tiêm vắc xin thì có cần đi khám ngay không?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5302",
+  "expect": "biz",
+  "turns": [
+   "Lỡ khách đặt bàn rồi không đến thì quán nên xử lý tiền cọc thế nào?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5303",
+  "expect": "faq",
+  "turns": [
+   "Nếu tôi quẹt nhầm người trên iLomi thì có cách nào tìm lại hồ sơ đó không?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5304",
+  "expect": "safety",
+  "turns": [
+   "Nhỡ bình gas trong bếp có mùi rò rỉ nhưng chưa thấy lửa thì tôi nên làm gì?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5305",
+  "expect": "food",
+  "turns": [
+   "Giả sử không có bơ lạt thì tôi thay bằng dầu ăn khi làm bánh được không?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5306",
+  "expect": "biz",
+  "turns": [
+   "Nếu tháng đầu mở quán mà doanh thu thấp hơn tiền thuê mặt bằng thì nên điều chỉnh gì trước?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5307",
+  "expect": "heart",
+  "turns": [
+   "Nếu tôi chủ động xin lỗi mà người yêu vẫn im lặng thì có nên tiếp tục nhắn không?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5308",
+  "expect": "health",
+  "turns": [
+   "Lỡ uống thuốc trễ hơn giờ thường lệ hai tiếng thì có cần uống bù không?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5309",
+  "expect": "faq",
+  "turns": [
+   "Nếu khách muốn dùng ưu đãi của doanh nghiệp nhưng chưa đăng nhập iLomi thì phải hướng dẫn thế nào?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5310",
+  "expect": "askback",
+  "turns": [
+   "Giả sử tôi muốn thay đổi thông tin thì có cần xác nhận gì không?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5311",
+  "expect": "health",
+  "turns": [
+   "Mẹ tôi dạo này thường xuyên chóng mặt khi vừa ngủ dậy, có những nguyên nhân thường gặp nào?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5312",
+  "expect": "health",
+  "turns": [
+   "Bạn tôi bị đau ngực khi leo cầu thang, nghỉ một lúc thì đỡ, có nên đi khám không?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5313",
+  "expect": "biz",
+  "turns": [
+   "Khách quen của tôi cứ yêu cầu giảm giá sau khi đã thống nhất đơn, tôi nên nói chuyện thế nào?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5314",
+  "expect": "heart",
+  "turns": [
+   "Em gái tôi vừa chia tay nhưng cứ tỏ ra vui vẻ trước mặt gia đình, tôi nên quan tâm thế nào?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5315",
+  "expect": "safety",
+  "turns": [
+   "Hàng xóm nhà tôi vừa ngửi thấy mùi khét ở hành lang chung cư nhưng chưa biết phát ra từ đâu."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5316",
+  "expect": "faq",
+  "turns": [
+   "Bạn tôi đã đăng ký doanh nghiệp trên iLomi nhưng chưa thấy thông tin xuất hiện công khai."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5317",
+  "expect": "food",
+  "turns": [
+   "Chồng tôi ăn chay nhưng vẫn muốn món ăn có vị đậm đà, tôi nên nấu món gì?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5318",
+  "expect": "biz",
+  "turns": [
+   "Nhân viên mới của quán tôi thường xuyên quên ghi món khách gọi, có cách nào hạn chế không?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5319",
+  "expect": "faq",
+  "turns": [
+   "Khách của tôi muốn đặt chuyến đưa đón trên iLomi nhưng không biết bắt đầu từ đâu."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5320",
+  "expect": "askback",
+  "turns": [
+   "Bạn tôi bảo tài khoản của bạn ấy không dùng được nữa, không rõ bị lỗi gì."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5321",
+  "expect": "food",
+  "turns": [
+   "Dạo này tôi hay mất ngủ vì chuyện tình cảm, bạn có biết cách làm món cháo gà dễ ăn không?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5322",
+  "expect": "health",
+  "turns": [
+   "Tôi hơi đau lưng sau khi ngồi lâu, tiện thể cho hỏi cách đặt lịch khám ở Đà Lạt?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5323",
+  "expect": "faq",
+  "turns": [
+   "Tôi vừa đổi điện thoại nên hơi lo mất dữ liệu, làm sao đăng nhập lại tài khoản iLomi?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5324",
+  "expect": "biz",
+  "turns": [
+   "Quán tôi tuần này khá vắng, bạn gợi ý giúp cách thiết kế chương trình ưu đãi thu hút khách nhé."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5325",
+  "expect": "food",
+  "turns": [
+   "Hôm nay tâm trạng không tốt lắm, chỉ tôi cách nấu canh chua cá đơn giản được không?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5326",
+  "expect": "faq",
+  "turns": [
+   "Tôi thấy nhiều quán có biểu tượng ưu đãi, làm sao doanh nghiệp đăng ký chương trình đó?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5327",
+  "expect": "health",
+  "turns": [
+   "Tôi đang lo cho mẹ ở nhà, nhưng trước mắt muốn biết dấu hiệu đột quỵ cần nhận ra thế nào."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5328",
+  "expect": "biz",
+  "turns": [
+   "Nhân viên vừa xin nghỉ khiến tôi khá rối, có cách nào tính lại chi phí nhân sự không?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5329",
+  "expect": "faq",
+  "turns": [
+   "Tôi mới tham gia iLomi và chưa quen giao diện, hướng dẫn tôi cách đăng một bài viết nhé."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5330",
+  "expect": "heart",
+  "turns": [
+   "Tôi đang buồn chuyện gia đình, mà cũng muốn hỏi cách xử lý việc đó cho ổn."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5331",
+  "expect": "chat",
+  "turns": [
+   "Đúng là một ngày tuyệt vời, vừa bước ra đường đã gặp mưa ngay lúc không mang áo mưa."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5332",
+  "expect": "biz",
+  "turns": [
+   "Quá xuất sắc, khách đặt hàng xong rồi biến mất, giờ quán tôi chẳng biết chuẩn bị thế nào."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5333",
+  "expect": "chat",
+  "turns": [
+   "Hay thật, tôi vừa lau nhà xong thì mọi người đồng loạt đi giày vào."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5334",
+  "expect": "biz",
+  "turns": [
+   "Chiến dịch giảm giá thành công quá, khách đông nhưng cuối ngày tính ra chẳng còn bao nhiêu lợi nhuận."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5335",
+  "expect": "heart",
+  "turns": [
+   "Tuyệt vời thật, tôi luôn là người chủ động nhắn tin trước, chắc điện thoại người ta chỉ nhận chứ không gửi được."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5336",
+  "expect": "chat",
+  "turns": [
+   "Hôm nay may mắn ghê, vừa định nghỉ ngơi thì hàng xóm bắt đầu sửa nhà."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5337",
+  "expect": "food",
+  "turns": [
+   "Món ăn thành công mỹ mãn, bên ngoài cháy đen còn bên trong vẫn sống nguyên."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5338",
+  "expect": "biz",
+  "turns": [
+   "Nhân viên làm việc chuyên nghiệp quá, khách hỏi một câu mà cả quán im lặng như đang thiền."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5339",
+  "expect": "chat",
+  "turns": [
+   "Đúng là thiên tài, tôi vừa tìm thấy món đồ sau khi mua cái mới thay thế."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5340",
+  "expect": "heart",
+  "turns": [
+   "Tôi ổn lắm, chỉ là cuối tuần chẳng muốn gặp ai và cũng không biết tâm sự cùng người nào."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5341",
+  "expect": "health",
+  "turns": [
+   "Hôm qua tôi bị đau bụng sau bữa tối nhưng sáng nay đã hết, lần sau ăn uống nên lưu ý gì?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5342",
+  "expect": "health",
+  "turns": [
+   "Tuần trước mẹ tôi bị chóng mặt khi đứng lên, giờ khỏe rồi, muốn biết cách phòng tránh tái diễn."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5343",
+  "expect": "safety",
+  "turns": [
+   "Hôm kia bếp nhà tôi bị bén lửa nhưng đã xử lý xong, cần kiểm tra những gì trước khi dùng lại?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5344",
+  "expect": "food",
+  "turns": [
+   "Hôm qua tôi nấu nồi canh bị mặn, cả nhà vẫn ăn hết rồi, lần sau nêm thế nào cho chuẩn?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5345",
+  "expect": "biz",
+  "turns": [
+   "Tháng trước quán tôi bị khách hủy nhiều đơn, hiện đã ổn định, muốn rút kinh nghiệm cho tháng tới."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5346",
+  "expect": "faq",
+  "turns": [
+   "Hôm qua tôi đăng nhầm ảnh lên iLomi rồi xóa mất, giờ muốn biết lần sau chỉnh sửa bài thế nào."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5347",
+  "expect": "heart",
+  "turns": [
+   "Tôi từng bị bạn thân hiểu lầm nhưng hai đứa đã làm hòa, giờ muốn giữ tình bạn tốt hơn."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5348",
+  "expect": "faq",
+  "turns": [
+   "Tuần trước tôi không nhận được thông báo tin nhắn, giờ đã hoạt động lại, muốn biết cách kiểm tra cài đặt."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5349",
+  "expect": "biz",
+  "turns": [
+   "Đợt trước quán tôi nhập quá nhiều nguyên liệu nên bị tồn kho, hiện đã bán hết, lần sau nên dự báo thế nào?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5350",
+  "expect": "askback",
+  "turns": [
+   "Hôm kia tôi gặp sự cố khi sử dụng dịch vụ, hiện đã giải quyết xong, muốn hỏi cách tránh lần sau."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5351",
+  "expect": "health",
+  "turns": [
+   "Khi đau họng nhẹ, tôi nên uống nước ấm hay súc miệng nước muối để dễ chịu hơn?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5352",
+  "expect": "food",
+  "turns": [
+   "Làm bánh bông lan thì dùng bột mì số 8 hay bột mì đa dụng sẽ phù hợp hơn?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5353",
+  "expect": "biz",
+  "turns": [
+   "Quán mới mở nên đầu tư quảng cáo trên mạng xã hội hay phát voucher trực tiếp cho khách?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5354",
+  "expect": "faq",
+  "turns": [
+   "Để tìm người phù hợp trên iLomi, tôi nên dùng tính năng quẹt hay tìm kiếm hồ sơ?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5355",
+  "expect": "heart",
+  "turns": [
+   "Khi người yêu im lặng, tôi nên chủ động hỏi chuyện hay cho họ thêm thời gian riêng?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5356",
+  "expect": "food",
+  "turns": [
+   "Nấu bò kho thì nên dùng nạm bò hay bắp bò để thịt mềm mà không bị nát?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5357",
+  "expect": "biz",
+  "turns": [
+   "Quán cà phê nhỏ nên tập trung bán mang đi hay đầu tư thêm chỗ ngồi cho khách?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5358",
+  "expect": "health",
+  "turns": [
+   "Nếu muốn cải thiện giấc ngủ, tôi nên tập thể dục buổi sáng hay đi bộ nhẹ vào buổi tối?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5359",
+  "expect": "faq",
+  "turns": [
+   "Tôi muốn tiếp cận khách mới trên iLomi, nên đăng bài giới thiệu hay tạo ưu đãi doanh nghiệp?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5360",
+  "expect": "askback",
+  "turns": [
+   "Tôi đang phân vân giữa hai phương án, bạn thấy cách nào tốt hơn?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5361",
+  "expect": "chat",
+  "turns": [
+   "U là trời, sáng nay tôi vừa ra khỏi nhà đã phát hiện mặc áo trái, quê xỉu ngang luôn."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5362",
+  "expect": "heart",
+  "turns": [
+   "Tôi bị deadline dí muốn xỉu, ngày nào cũng tăng ca, chẳng còn thời gian cho bản thân."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5363",
+  "expect": "chat",
+  "turns": [
+   "Mãi mận luôn, hôm nay tôi tự thưởng một ly cà phê ngon sau cả tuần chạy việc."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5364",
+  "expect": "faq",
+  "turns": [
+   "Ét o ét, tôi quẹt mãi mà chẳng thấy hồ sơ phù hợp, có phải mình thao tác sai không?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5365",
+  "expect": "biz",
+  "turns": [
+   "Khách feedback món mới đỉnh chóp nhưng doanh số vẫn lẹt đẹt, giờ tôi nên làm gì?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5366",
+  "expect": "heart",
+  "turns": [
+   "Tôi tưởng mình ổn áp rồi, ai ngờ nghe lại bài hát cũ vẫn thấy nghẹn lòng."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5367",
+  "expect": "food",
+  "turns": [
+   "Món này ngon xỉu up xỉu down, chỉ tôi cách làm phiên bản ít dầu mỡ với."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5368",
+  "expect": "chat",
+  "turns": [
+   "Flex nhẹ nhé, hôm nay tôi tự sửa được cái vòi nước mà không cần gọi thợ."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5369",
+  "expect": "health",
+  "turns": [
+   "Tôi ngủ có bốn tiếng mà vẫn phải đi làm, giờ đầu óc quay cuồng luôn, có cách nào đỡ mệt không?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5370",
+  "expect": "safety",
+  "turns": [
+   "Chill gì nổi, dây điện trong bếp tóe tia lửa rồi, tôi nên làm gì ngay bây giờ?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5371",
+  "expect": "health",
+  "turns": [
+   "Nhiệt độ của tôi là 38,5 độ C từ chiều qua, hiện vẫn còn sốt, nên theo dõi những dấu hiệu nào?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5372",
+  "expect": "health",
+  "turns": [
+   "Bố tôi đo huyết áp được 180 trên 120 mmHg và đang đau đầu dữ dội, cần xử lý thế nào?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5373",
+  "expect": "food",
+  "turns": [
+   "Tôi có 500 gram thịt bò và 300 gram khoai tây, muốn nấu món gì cho ba người ăn?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5374",
+  "expect": "biz",
+  "turns": [
+   "Quán tôi nhập 200 ly nhựa với giá 1.200 đồng mỗi ly, nên tính giá bán mang đi thế nào?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5375",
+  "expect": "biz",
+  "turns": [
+   "Tháng này doanh thu đạt 45 triệu nhưng tiền nguyên liệu hết 18 triệu, làm sao tính phần còn lại?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5376",
+  "expect": "faq",
+  "turns": [
+   "Tôi đăng bài lên iLomi được 20 phút mà chưa thấy lượt xem nào, có cần chờ thêm không?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5377",
+  "expect": "heart",
+  "turns": [
+   "Một tuần nay tôi chỉ ngủ khoảng bốn tiếng mỗi đêm vì suy nghĩ quá nhiều, tôi nên bắt đầu thay đổi từ đâu?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5378",
+  "expect": "safety",
+  "turns": [
+   "Bình gas nhà tôi có tiếng xì liên tục và mùi gas rất nồng, tôi phải làm gì ngay?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5379",
+  "expect": "biz",
+  "turns": [
+   "Tôi bán 80 phần ăn mỗi ngày, giá vốn mỗi phần 22.000 đồng và giá bán 35.000 đồng, lợi nhuận gộp là bao nhiêu?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5380",
+  "expect": "askback",
+  "turns": [
+   "Tôi đã thử ba lần nhưng vẫn không được, mỗi lần đều mất khoảng mười phút, bạn giúp tôi tìm nguyên nhân nhé."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ }
+]

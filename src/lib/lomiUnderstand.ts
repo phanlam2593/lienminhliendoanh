@@ -500,6 +500,21 @@ export function deicticAsk(q: string): boolean {
   return n.split(" ").length <= 8 && VN(/^((tui|tôi|em|mình|anh|chị) )?((muốn|định|tính) )?(mua|đổi|dùng|thay|bán|trả|sửa) (nó|cái đó|cái này|cái kia|loại đó|loại này|món đó|món này|thứ đó)( ở đâu| thế nào| sao| được không)?( (vậy|vay|v|nhỉ|ha|hả|nha|với))?$|^(mua|kiếm) (loại|cái|món|thứ|hàng) (đó|này|kia) ở đâu( (vậy|v|nhỉ|ha|hả))?$|^(cái này |cái đó |nó )?(bao nhiêu|nhiêu|mấy) (tiền|đồng|k)( (vậy|vay|v|thế|nhỉ|ha|hả|á))?$|^chỉ (tui|tôi|em|mình|anh|chị) cách (dùng|xài|làm|sử dụng)( (với|nha|nhé|đi|dùm|giùm))?$|^(giá|giá tiền) (bao nhiêu|nhiêu|nhiu)( (vậy|vay|v|thế|nhỉ|ha|hả|á))?$|^(nó|cái đó|cái này|món này|món đó|thứ đó|loại này|loại đó) có (an toàn|tốt|hại|độc)( (cho|với) \S+( \S+)?)?( (không|ko|k|hông|hong))?$|^((tui|tôi|em|mình|anh|chị) )?(uống|ăn|dùng|xài|bôi) (cái|món|thứ|loại) (đó|này|kia) (rồi|xong)( \S+){0,4}$|^((tui|tôi|em|mình|anh|chị) )?muốn tìm ((một|1) )?(người|chỗ|nơi)( ở)? (gần đây|quanh đây)$|^((tui|tôi|em|mình|anh|chị) )?(bị )?đau (chỗ|chổ) (đó|này|kia)( từ \S+( \S+)?)?$|^((tui|tôi|em|mình|anh|chị) )?muốn (tìm|kiếm) (chỗ|nơi|cái) (tốt|ổn|rẻ|ngon) hơn$|^((tui|tôi|em|mình|anh|chị) )?muốn xóa (cái|mấy cái|đồ) (cũ|đó|kia)( đi)?$|^(món|cái|thứ|loại) (này|đó|kia) (ăn|uống|dùng) (chung|cùng) với thuốc( được)?( (không|ko|k|hông))?$|^(nên )?chọn (bên|cái|bé) nào( (đây|vậy|v|nhỉ|ha|hả))?$/).test(n);
 }
 
+/**
+ * 06/12 (vòng 3) — câu dài hơn nhưng thứ được hỏi chỉ là chữ TRỎ ("món này … chỉ tôi cách làm", "đổi nó sang loại kia", "cái này không hoạt
+ * động nữa", "phân vân giữa hai phương án, cách nào tốt hơn", "gặp sự cố khi sử dụng dịch vụ") — lượt đầu, chưa có gì phía trên để trỏ tới.
+ */
+export function deicticLong(q: string): boolean {
+  const n = ` ${normalizeVi(q)} `;
+  if (n.split(" ").length > 30) return false;
+  return VN(/\b(món này|món đó|món kia)( \S+){0,10} (cách làm|cách nấu|công thức|chỉ (tôi|mình|em|tui) cách|làm (sao|thế nào))\b/).test(n) && !VN(/\b(món này (là|tên)|tên (là|món))\b/).test(n)
+    || VN(/\b(đổi|chuyển|thay) (nó|cái này|cái đó|cái kia) (sang|qua|thành) (loại|cái|bản) (kia|khác|đó|này)\b/).test(n)
+    || VN(/\b(cái này|cái đó|nó) (\S+ ){0,2}(không hoạt động|không chạy|bị như vậy|bị vậy|hỏng rồi|không dùng được)\b/).test(n) && !VN(/\b(app|ilomi|ứng dụng|điện thoại|máy|tài khoản)\b/).test(n)
+    || VN(/\b(hai|2|mấy|vài) (phương án|lựa chọn|cách|hướng)( \S+){0,8} (nào|tốt hơn|hợp hơn|nên chọn)\b/).test(n) && !VN(/\b hay \b/).test(n.replace(/hay (không|chưa)/g, ""))
+    || VN(/\b(sự cố|vấn đề|trục trặc) khi (sử dụng|dùng) (dịch vụ|nó)\b/).test(n)
+    || VN(/^ (nó|cái đó|cái này) bị (như vậy|vậy|thế) (từ|mấy|mấy hôm)/).test(n);
+}
+
 /** Câu có phải follow-up / mơ hồ ngắn ("vậy sao?", "còn cái này?", "tính luôn hả?") không. */
 export function isShortFollowUp(q: string): boolean {
   const n = normalizeVi(q);

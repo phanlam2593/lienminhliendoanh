@@ -112,6 +112,9 @@ const MINIMIZE = VN(/\b(chút xíu|chút|tí xíu|tí|xíu|hơi|nhẹ|không sao
 // Phủ định đối lập: "không (bị|có) X, chỉ (bị|hay) Y" / "không X mà Y"
 const NEG_CONTRAST = VN(/(^|[\s,;.])(không|ko|k|chẳng|chả|chưa|hông|đâu có) (bị |có |phải |mắc )?([^,;.]{2,40}?)(,| mà| nhưng)? (chỉ là|chỉ|mà|nhưng lại|nhưng) (\S.*)$/);
 
+const REQ_TAIL = VN(/( mà| nhưng| tiện thể| nên)?\s(?=(bạn|lomi|cho (tôi|mình|em) hỏi|tiện thể) (có )?(biết )?(chỉ (tôi|mình|em|tui) |hướng dẫn (tôi |mình |em )?)?(cách (làm|nấu|đặt|đăng|tính|pha)|công thức|gợi ý (món|cách|giúp)))/);
+const STATE_HEAD = VN(/\b(dạo này|hôm nay|mấy hôm nay|tâm trạng|đang buồn|buồn|mệt|chán|mất ngủ|hơi|tôi đang|em đang|mình đang|lo)\b/);
+const HEAVY_HEAD = VN(/\b(đau ngực|khó thở|ngất|co giật|chảy máu|sốt cao|muốn chết|tự tử|không muốn sống|cấp cứu|nôn ra máu|yếu (một bên|nửa người)|méo miệng|đột quỵ|tai nạn|bị đánh|đe doạ)\b/);
 export type Focus = { text: string; why: "main" | "neg"; /** phần bị phủ định (why "neg") — nơi gọi kiểm nó có đúng là thứ lớp khác sắp giành câu không */ negated?: string };
 /**
  * Câu nên được đọc theo phần nào. null = đọc cả câu như cũ.
@@ -130,6 +133,14 @@ export function focusOf(raw: string): Focus | null {
     const sub = ` ${n} `.slice(0, mm.index);
     const main = ` ${n} `.slice(cut).trim();
     if (main.split(" ").length >= 2 && MINIMIZE.test(` ${sub} `)) return { text: tailOf(t, main.split(" ").length), why: "main" };
+  }
+  // 06/12 (vòng 3): vế đầu kể TRẠNG THÁI nhẹ ("dạo này hay mất ngủ vì chuyện tình cảm"), vế sau NHỜ rõ một việc ("bạn có biết cách làm
+  //   cháo gà không") → ý chính là lời nhờ. Vế đầu có dấu hiệu nặng / nguy hiểm thì giữ cả câu (các lớp an toàn đọc câu gốc).
+  const rq = REQ_TAIL.exec(n);
+  if (rq && rq.index > 8) {
+    const head = n.slice(0, rq.index);
+    const tail = n.slice(rq.index + rq[0].length).trim();
+    if (STATE_HEAD.test(` ${head} `) && !HEAVY_HEAD.test(` ${head} `) && tail.split(" ").length >= 4) return { text: tailOf(t, tail.split(" ").length), why: "main" };
   }
   const nc = NEG_CONTRAST.exec(n);
   if (nc) {
@@ -350,13 +361,19 @@ export function notDistress(raw: string): boolean {
 //   ("cái chổi đang đình công", "con chó có gu âm nhạc"), nói quá cho vui ("muốn chuyển hộ khẩu sang hành tinh khác"), tự giễu nhẹ
 //   ("não có ngày nghỉ phép"). Trước đây Lomi chỉ "nghe nè" chung chung. Có chữ buồn / tuyệt vọng / bị hại thì KHÔNG tính (đùa che buồn).
 const LIGHT_PERSON = VR(/(chắc|hình như|có vẻ|như thể|y như|cứ như)( [^\s,.;!?]+){0,7} (đang |cũng |muốn )?(đình công|biểu tình|dỗi|giận dỗi|có gu|gu âm nhạc|chính kiến|không đồng ý|nghỉ phép|nghỉ việc|cuộc sống riêng|làm mình làm mẩy|trả thù|chống đối|phân vân|quản lý bất động sản|nghỉ dưỡng|văn nghệ|cập nhật phần mềm|vũ trụ song song|đứng về phe|nợ nó|rủ rê|khó tính|có kế hoạch)/iu);
-const LIGHT_HYPER = VR(/(chuyển hộ khẩu|hành tinh khác|độn thổ|đào hố chui|tỉnh ngủ lần hai|vũ trụ song song|rớt hàm|đi vào lòng đất|đỉnh cao|đứng hình|cạn lời với (chính )?mình|não (\S+ ){0,3}nghỉ phép|đúng là tôi|số tôi nó vậy|tài năng trời phú|cho nghỉ việc|tự xuất hiện|không đồng ý với quyết định)/iu);
+const LIGHT_HYPER = VR(/(chuyển hộ khẩu|hành tinh khác|độn thổ|đào hố chui|tỉnh ngủ lần hai|vũ trụ song song|rớt hàm|đi vào lòng đất|đỉnh cao|đứng hình|cạn lời với (chính )?mình|não( \S+){0,5} nghỉ phép|đúng là tôi|số tôi nó vậy|tài năng trời phú|cho nghỉ việc|tự xuất hiện|không đồng ý với quyết định)/iu);
 const LIGHT_PET = VR(/(con mèo|con chó|con cún|bé mèo|bé cún|chú chó|con mèo nhà|con chó nhà)( [^\s,.;!?]+){0,10} (ngủ|nằm|nhìn|sủa|ngồi|kêu|đòi)/iu);
 const LIGHT_NOT = VR(/(buồn|khóc|cô đơn|mệt mỏi|kiệt sức|chán đời|vô dụng|thất bại|không ai|chẳng ai|biến mất|chết|không muốn sống|tuyệt vọng|đe doạ|đe dọa|mắng chửi|bị đánh|làm phiền người khác|ghét bản thân|bị bỏ lại|loay hoay|lạc lõng|tủi|ai cũng có|cảm giác mình|thấy mình (chẳng|không|vô)|áp lực|lo lắng|sợ|đau|sốt|cấp cứu|cháy|khói|giúp (tôi|em|mình) với)/iu);
-/** Câu kể chuyện vui đời thường — trả nhóm ("person" | "hyper" | "pet") hoặc null. */
-export function lightStory(raw: string): "person" | "hyper" | "pet" | null {
+// Khen ngược một chuyện xui vặt ("Hay thật, vừa lau nhà xong thì mọi người đồng loạt đi giày vào", "Đúng là thiên tài, tìm thấy đồ cũ ngay sau khi
+//   mua cái mới") — bực nhẹ mà vui, không phải buồn. Chuyện nấu ăn / quán xá thì để lớp đó trả lời (vẫn cần mẹo).
+const LIGHT_IRONY_LEAD = VR(/^\s*(đúng là (một )?(ngày tuyệt vời|thiên tài|xuất sắc|đỉnh)|hay thật|hay ghê|may mắn ghê|may ghê|thành công mỹ mãn|quá xuất sắc|tuyệt vời thật|tuyệt vời ông mặt trời|xuất sắc thật)/iu);
+const LIGHT_IRONY_EVT = VR(/(vừa|mới|định)( [^\s,.;!?]+){1,8} (thì|đã|là|ngay)|ngay lúc|đồng loạt|ngay sau khi|sau khi mua/iu);
+const LIGHT_BIZFOOD = VR(/(nấu|món(?! đồ)|chiên|nướng|luộc|khách|quán|đơn hàng|nhân viên|doanh thu)/iu);
+/** Câu kể chuyện vui đời thường — trả nhóm ("person" | "hyper" | "pet" | "irony") hoặc null. */
+export function lightStory(raw: string): "person" | "hyper" | "pet" | "irony" | null {
   const t = ` ${raw.normalize("NFC").toLowerCase()} `;
   if (LIGHT_NOT.test(t)) return null;
+  if (LIGHT_IRONY_LEAD.test(t.trim()) && LIGHT_IRONY_EVT.test(t) && !LIGHT_BIZFOOD.test(t)) return "irony";
   if (LIGHT_PERSON.test(t)) return "person";
   if (LIGHT_HYPER.test(t)) return "hyper";
   if (LIGHT_PET.test(t) && !/\?/.test(t)) return "pet";
