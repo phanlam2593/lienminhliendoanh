@@ -10,7 +10,8 @@
 // (2) nghĩa bóng phổ biến hơn nghĩa đen thì KHÔNG đưa vào khái niệm sức khoẻ ("tim nhói" → buồn, không phải bệnh tim);
 // (3) cụm nào có thể là chuyện người khác / ví von thì để lớp ngữ pháp (lib/viAnalyze) và an toàn quyết định — file này chỉ gợi khái niệm.
 // ─────────────────────────────────────────────────────────────────────────────
-import { VN } from "@/lib/viMatch";
+import { VN, dropNegated } from "@/lib/viMatch";
+import { normalizeVi } from "@/lib/lomiFaq";
 
 export type Concept = { id: string; canon: string; phrases: string[]; /** không gợi khi câu có các chữ này (tránh nghĩa khác) */ not?: RegExp };
 
@@ -99,4 +100,19 @@ export function conceptsIn(n: string): Concept[] {
   compiled ??= build();
   const s = ` ${n.trim()} `;
   return compiled.filter(({ c, re }) => re.test(s) && !(c.not && c.not.test(s))).map(({ c }) => c);
+}
+
+/**
+ * 06/12 — khái niệm người dùng THẬT SỰ nói tới (câu gốc, còn dấu): bỏ phần bị chối (viMatch.dropNegated) và bỏ khái niệm có tên chuẩn
+ * trùng đúng thứ vừa bị chối ("không sốt nhưng người nóng ran" → không gợi "bị sốt"). Dùng chung cho lomiSense.senseCanon và viCore.readVi.
+ */
+export function conceptsAsserted(text: string): Concept[] {
+  const n = ` ${normalizeVi(text)} `;
+  const nd = ` ${normalizeVi(dropNegated(text))} `;
+  return conceptsIn(nd).filter((c) => !deniedIn(c.canon, n, nd));
+}
+/** Tên chuẩn `canon` có mặt trong câu nhưng chỉ ở phần bị chối. n / nd = câu gốc / câu đã bỏ phần chối, đã normalizeVi. */
+export function deniedIn(canon: string, n: string, nd: string): boolean {
+  const core = normalizeVi(canon).replace(/^(bi|dang bi|hay|bị|đang bị) /, "");
+  return n.includes(` ${core}`) && !nd.includes(` ${core}`);
 }

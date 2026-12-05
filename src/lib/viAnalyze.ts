@@ -20,7 +20,7 @@
 // Tất cả là hàm thuần (chuỗi vào → kết quả), so trên chữ đã normalizeVi (VN tự so dạng có dấu khi biết), nên gõ có dấu hay không đều đọc.
 // ─────────────────────────────────────────────────────────────────────────────
 import { normalizeVi } from "@/lib/lomiFaq";
-import { VN } from "@/lib/viMatch";
+import { VN, VR } from "@/lib/viMatch";
 
 const n0 = (raw: string) => ` ${normalizeVi(raw.normalize("NFC"))} `;
 
@@ -49,8 +49,15 @@ const SEEK_RE = VN(/\b(tìm|kiếm|gợi ý|chỉ (mình|em|tui|tôi|giùm|giúp
 /** Người nói đang nói chuyện KINH DOANH của mình (mở quán, bán hàng, khởi nghiệp, nhập hàng) — không phải nhờ tìm chỗ ăn chơi. */
 // 02/12 (đợt 4, dev_b11): việc VẬN HÀNH của người làm chủ — sắp ca, tuyển người, tiền công, đặt cọc, bom hàng, nhận làm tại nhà.
 const BIZ_OPS = VN(/\b((bỏ|cắt|giảm) bớt (món|menu)|cắt menu|(món|loại)( \S+){0,6} (bán đều đều|bán lai rai|bán chậm)|hùn (vốn|làm ăn)|(có|góp) (vốn|mặt bằng)( \S+){0,5} (có|góp) (vốn|mặt bằng|kinh nghiệm)|grabfood|shopeefood|befood|app giao (hàng|đồ ăn)|chiết khấu( \S+){0,3} (app|sàn|nền tảng)|khách (sỉ|quen|lớn|mối)( \S+){0,4} (nợ|trả chậm|thanh toán trễ)|(nợ|trả chậm) tiền hàng|(chê|so) (giá )?(đắt|mắc)( \S+){0,4} (hàng chợ|công nghiệp|chỗ khác)|so (giá )?với hàng (công nghiệp|chợ)|khảo sát (nhu cầu|thị trường)|thăm dò( \S+){0,5} (nhu cầu|thị trường|có ai cần)|(đòi|muốn) xem (hàng )?(tận nơi|trực tiếp)|(nâng|tăng|đẩy|hạ) giá (phòng|bán|món|dịch vụ|sản phẩm|lên|dịp|mùa|vào|ngày)|(thu ngân|nhân viên|phục vụ|thợ)( \S+){0,3} (tự ý|tự|hay tự) (giảm|bớt|cho nợ|cho thiếu)|vay (vốn|ngân hàng|tiền)( \S+){0,4} (nhập|ôm|mở|làm ăn|kinh doanh|hàng|quán|tiệm)|khách (hay |thường |toàn )?(hủy|huỷ|bỏ|dời|đổi) (lịch|hẹn)|(đặt|hủy|huỷ) lịch( hẹn)? (sát giờ|phút chót|phút cuối|vào phút)|(chính sách|quy định|chế độ|phiếu) bảo hành|bảo hành (mấy|bao lâu)|(hao hụt|thất thoát) (nguyên liệu|hàng|tiền|vật tư|đồ)|thuê mặt bằng( \S+){0,6} (hay|hoặc|so với|có nên|đáng)|(trong hẻm|mặt tiền)( \S+){0,5} (hay|hoặc|so với) |(sót|bỏ sót|lọt|quên|nhầm) đơn|nhiều kênh bán|(liên kết|hợp tác|bắt tay) với (các |mấy )?(khách sạn|homestay|resort|nhà nghỉ|công ty du lịch|tour|quán|tiệm|shop)|(ép|thương lượng|đàm phán|mặc cả) giá( nhập)?( \S+){0,3} (nhà cung cấp|mối|bên cung cấp|đầu mối)|giá nhập|(hỏi nhiều|hỏi giá|xem nhiều)( \S+){0,5} (ít|không|chẳng) (ai |người )?(mua|chốt)|tỉ lệ chốt|tỷ lệ chốt|chốt đơn (thấp|ít|khó)|đồng sáng lập|co-?founder|(người|bạn)( \S+){0,2} (cùng góp sức|góp vốn|cùng làm)( \S+){0,3} (mở|lập|làm) (công ty|quán|startup|cửa hàng|tiệm)|(chủ|mình) (đi )?vắng( \S+){0,6} (quán|tiệm|cửa hàng|shop)|quy trình (vận hành|cho quán|cho tiệm|làm việc cho)|(nhận )?đặt trước( \S+){0,4} (rồi|mới) (sản xuất|làm|nhập)|(bán|nhận)( hàng)? (theo |kiểu |dạng |hình thức )*(order|đặt trước|pre-?order)|ôm (hàng|tồn kho)|tồn kho|(tăng|nâng) (giá trị|tiền) (mỗi |trên mỗi )?(đơn|bill|hoá đơn|hóa đơn)|giá trị đơn|upsell|năng suất nhân viên|nhân viên( \S+){0,3} (hiệu quả|năng suất|làm việc hiệu)|(sắp|xếp|chia|phân) ca|nhân viên( \S+){0,2} (xin nghỉ|nghỉ việc|đi trễ|làm biếng)|(cần |muốn |đang )?tuyển (thêm )?(người|nhân viên|phục vụ|pha chế|thợ)|đăng tuyển|(lấy|nhận|đòi|thu) cọc|đặt cọc bao nhiêu|tiền cọc|tính (tiền )?công|tiền công|giá công|bom hàng|hàng hoàn|hoàn hàng|phí hoàn|khách (bom|không nhận|từ chối nhận)|nhận (may|làm|nấu|giặt|sửa|dạy|chụp|dọn)( \S+){0,3} (tại nhà|theo đơn|cho khách)|làm (bánh|đồ|hàng) (theo đơn|handmade)|nhập chung|giá sỉ|khách quen|tiền lời|lời lãi|giữ chân (nhân viên|người làm|thợ|khách)|(tìm|kiếm) (quán|nhà hàng|mối|đầu ra|chỗ)( \S+){0,4} (nhập|lấy hàng|lấy mối|nhập mối|mua sỉ)|nhập mối|đầu ra cho|(làm|mở|nhận) dịch vụ( \S+){0,8} (cho|để) (người|khách|bà con)( \S+){0,3} biết|(làm|có) dịch vụ( \S+){0,4} (kiếm|tìm|có) (thêm )?khách|(nhận|làm) (may|nấu|sửa|dọn|giặt|chụp)( \S+){0,4} (tại nhà|cơm tháng|theo đơn)( \S+){0,6} (khách|đơn)|(chưa|không|chẳng) có (khách|mối|đơn)( \S+){0,4} (bắt đầu|làm sao|tìm|kiếm|nhận việc)|(tay nghề|máy may|máy ảnh|đồ nghề)( \S+){0,6} (chưa có khách|nhận việc)|đặt tên (cho )?(quán|tiệm|shop|cửa hàng|thương hiệu|homestay|sản phẩm)|tên (quán|tiệm|shop) (sao|gì|nào)|(khách|người ta) chê( \S+){0,4} (trả lời|phản hồi|xử lý)|dòng tiền|tiền mặt cuối tháng|chia lợi nhuận|góp vốn|bán chịu|mua trước trả (tiền )?sau|xuất hoá đơn|xuất hóa đơn|bán chéo|hợp tác với (một |1 )?(cửa hàng|quán|tiệm|kol|shop)|kol|nhà cung cấp|đối thủ|cộng tác viên|hoa hồng|(đổi|làm) menu|thực đơn (theo mùa|mới)|ngừng kinh doanh|mặt hàng gì|khách hàng thân thiết|chương trình (khai trương|khuyến mãi|khách hàng)|khuyến mãi (có )?(hiệu quả|hiệu quả không)|nhân viên( \S+){0,4} (giới thiệu|đi trễ|chèo kéo)|hỏi giá (xong|rồi) (đi|bỏ đi)|(thuê|đổi|chuyển) mặt bằng (lớn|rộng|to|khác)|chi phí nguyên liệu|giá nguyên liệu|khách (cứ )?xin giảm giá|tệp khách|bố trí nhân sự|tiền (trong két|cuối tháng|thu về)( \S+){0,3} (hụt|thiếu|không đủ)|ghi sổ nợ|cho (khách )?(ghi )?nợ|bắt tay với (tiệm|quán|shop|cửa hàng|bên)|giới thiệu khách cho nhau|bán ế|món ế|ế lâu|khách (vào|tới|ghé) (xem|coi)( \S+){0,3} (đi ra|bỏ đi|không mua)|nghỉ ngang|nghỉ (việc )?không báo|(khách|người mua)( \S+){0,6} (đòi|xin|muốn) (trả lại|đổi hàng|đổi lại|hoàn tiền)|đổi trả|khen( \S+){0,5} mà (khách|đơn)( mới)?( vẫn)? (ít|lèo tèo|vắng|không có)|đối tác|thoả thuận miệng|thỏa thuận miệng|nói miệng với nhau|giao kèo|mùa (mưa|thấp điểm|vắng|ế)( \S+){0,5} (trụ|cầm cự|sống sót|giữ dòng tiền)|nhượng quyền|(đặt lịch|hẹn lịch|khách hẹn)( \S+){0,6} (trễ|muộn|không tới|huỷ|hủy)|ký gửi|(thuê|tuyển) nhân viên (làm )?(cả ngày|toàn thời gian|bán thời gian|theo giờ|part ?time|full ?time)|chi nhánh|hoà vốn|hòa vốn|lúc (ngon|tốt|đẹp) lúc (dở|tệ|xấu)|chất lượng không đồng đều|kênh cá nhân|thương hiệu cá nhân|tiền thu hộ|ship cod|nhận hàng rồi (mới )?(chuyển khoản|trả tiền)|làm không xuể|quá tải|(chuyển khoản|trả tiền|thanh toán) sau khi nhận|(muốn|định|tính|sắp|chuẩn bị) mở (dịch vụ|quán|tiệm|cửa hàng|shop|lớp|spa|homestay|xưởng|sạp|quầy)|đánh giá (tốt|cao|5 sao|năm sao)( \S+){0,4} (nhưng|mà) (khách|đơn)|bán (tốt|chạy|được)( \S+){0,4} (nhưng|mà)( \S+){0,4} (mở rộng|quá tải))\b/);
+// 06/12 (bộ GPT-5001–5100) — người nói là CHỦ đang thuê / giao việc / tính lương cho người khác ("nhờ một người có kinh nghiệm QUẢN LÝ quán
+//   phụ trách ca tối, trả lương cứng hay chia phần trăm") — chuyện làm ăn của người nói, không phải người nói đi làm thuê / bị sếp la.
+const EMPLOYER_RE = VN(/\b(thuê|tuyển|nhờ|giao cho|kiếm|tìm) (thêm )?(một |1 |hai |2 |mấy )?(người|bạn|nhân viên|ai|quản lý)( \S+){0,6} (quản lý|phụ trách|trông|coi|làm|đứng|lo|giữ|chạy)\b|\b(trả lương|tính lương|chia lương)( \S+){0,3} (cứng|theo|cho (nhân viên|người|bạn)|hay chia)|\blương cứng hay\b|\bchia phần trăm (doanh thu|lời|lợi nhuận)?/);
+export function employerAt(raw: string): boolean {
+  return EMPLOYER_RE.test(n0(raw));
+}
 export function bizAct(raw: string): boolean {
   const n = n0(raw);
+  if (EMPLOYER_RE.test(n) && VN(new RegExp(`\\b(quán|tiệm|shop|cửa hàng|nhà hàng|homestay|xưởng|ca tối|ca sáng|ca chiều)\\b`)).test(n)) return true;
   if (!BIZ_RE.test(n) && !BIZ_OPS.test(n)) return false;
   // (05/12 tối: "tự MỞ Google Maps", "mở app", "mở link" — mở một ứng dụng / trang, không phải mở quán)
   if (VN(/\b(mở|bật|tự mở) (google maps|google map|app|ứng dụng|link|đường link|trang web|bản đồ|zalo|facebook|messenger)\b/).test(n) && !VN(/\b(mở (quán|tiệm|shop|cửa hàng|nhà hàng)|kinh doanh|buôn bán|khách hàng|doanh thu)\b/).test(n)) return false;
@@ -66,7 +73,7 @@ const WORK_RE = VN(new RegExp(`\\b((đi làm|làm thêm|làm thuê|làm việc|l
 /** Người nói ĐI LÀM ở quán / tiệm (chuyện công việc), không phải đi ăn / uống / mua. */
 export function workerAt(raw: string): boolean {
   const n = n0(raw);
-  if (!WORK_RE.test(n)) return false;
+  if (!WORK_RE.test(n) || EMPLOYER_RE.test(n)) return false;
   // "lương" đứng một mình chỉ tính khi có quán / tiệm trong câu (chuyện đi làm ở đó)
   if (!VN(new RegExp(`\\b(${PLACE_N})\\b`)).test(n) && !VN(/\b(nhân viên|phục vụ|pha chế|thu ngân|phụ bếp|chạy bàn)\b/).test(n)) return false;
   return true;
@@ -336,4 +343,22 @@ export function notDistress(raw: string): boolean {
   // làm được việc tưởng không làm nổi, mới làm xong, thấy thoáng / nhẹ người — chuyện vui
   if (VN(/\b(làm được|làm xong|học được|sửa xong|dọn xong|vượt qua được|thoáng hơn|nhẹ người|nhẹ nhõm|được khen)\b/).test(n) && !VN(/\b(buồn|chán|mệt|lo)\b/).test(n)) return true;
   return false;
+}
+
+// ── Chuyện vui / tự giễu đời thường ─────────────────────────────────────────
+// 06/12 (bộ GPT-5001–5100 + danh sách dấu hiệu ChatGPT gợi ý, đã lọc): câu KỂ chuyện vặt có giọng đùa — nhân cách hoá đồ vật / con vật
+//   ("cái chổi đang đình công", "con chó có gu âm nhạc"), nói quá cho vui ("muốn chuyển hộ khẩu sang hành tinh khác"), tự giễu nhẹ
+//   ("não có ngày nghỉ phép"). Trước đây Lomi chỉ "nghe nè" chung chung. Có chữ buồn / tuyệt vọng / bị hại thì KHÔNG tính (đùa che buồn).
+const LIGHT_PERSON = VR(/(chắc|hình như|có vẻ|như thể|y như|cứ như)( [^\s,.;!?]+){0,7} (đang |cũng |muốn )?(đình công|biểu tình|dỗi|giận dỗi|có gu|gu âm nhạc|chính kiến|không đồng ý|nghỉ phép|nghỉ việc|cuộc sống riêng|làm mình làm mẩy|trả thù|chống đối|phân vân|quản lý bất động sản|nghỉ dưỡng|văn nghệ|cập nhật phần mềm|vũ trụ song song|đứng về phe|nợ nó|rủ rê|khó tính|có kế hoạch)/iu);
+const LIGHT_HYPER = VR(/(chuyển hộ khẩu|hành tinh khác|độn thổ|đào hố chui|tỉnh ngủ lần hai|vũ trụ song song|rớt hàm|đi vào lòng đất|đỉnh cao|đứng hình|cạn lời với (chính )?mình|não (\S+ ){0,3}nghỉ phép|đúng là tôi|số tôi nó vậy|tài năng trời phú|cho nghỉ việc|tự xuất hiện|không đồng ý với quyết định)/iu);
+const LIGHT_PET = VR(/(con mèo|con chó|con cún|bé mèo|bé cún|chú chó|con mèo nhà|con chó nhà)( [^\s,.;!?]+){0,10} (ngủ|nằm|nhìn|sủa|ngồi|kêu|đòi)/iu);
+const LIGHT_NOT = VR(/(buồn|khóc|cô đơn|mệt mỏi|kiệt sức|chán đời|vô dụng|thất bại|không ai|chẳng ai|biến mất|chết|không muốn sống|tuyệt vọng|đe doạ|đe dọa|mắng chửi|bị đánh|làm phiền người khác|ghét bản thân|bị bỏ lại|loay hoay|lạc lõng|tủi|ai cũng có|cảm giác mình|thấy mình (chẳng|không|vô)|áp lực|lo lắng|sợ|đau|sốt|cấp cứu|cháy|khói|giúp (tôi|em|mình) với)/iu);
+/** Câu kể chuyện vui đời thường — trả nhóm ("person" | "hyper" | "pet") hoặc null. */
+export function lightStory(raw: string): "person" | "hyper" | "pet" | null {
+  const t = ` ${raw.normalize("NFC").toLowerCase()} `;
+  if (LIGHT_NOT.test(t)) return null;
+  if (LIGHT_PERSON.test(t)) return "person";
+  if (LIGHT_HYPER.test(t)) return "hyper";
+  if (LIGHT_PET.test(t) && !/\?/.test(t)) return "pet";
+  return null;
 }

@@ -15,6 +15,7 @@ import { V8_HINTS } from "@/lib/lomiHeartV8";
 import { V9_HINTS } from "@/lib/lomiHeartV9";
 import { DUNNO_RE, META_RE, NO_RE, YES_RE, activityOf, eventById, eventOf, type Ev } from "@/lib/lomiTalk";
 import { dropNegated, VR, VN } from "@/lib/viMatch";
+import { offSenseMask } from "@/lib/viSense";
 
 export type HeartReply = { text: string; quick: string[]; theme: string; listen?: boolean; end?: boolean; story?: string };
 
@@ -1136,7 +1137,7 @@ function emotionOf(n: string): string | undefined {
 /** 02/12 (B1): mở mạch tâm sự theo một chủ đề đã biết (vd khung câu cho thấy chuyện đi làm → "work"), khi các mẫu của chủ đề chưa bắt được câu. */
 export function heartTheme(id: string, text: string): HeartReply | null {
   const t = byId(id);
-  return t ? themeReply(t, normStrict(text, HEART), false) : null;
+  return t ? themeReply(t, normStrict(offSenseMask(text, "life"), HEART), false) : null; // 06/12: lib/viSense
 }
 export function heartOpen(): HeartReply {
   return { text: pick("open", OPEN), quick: [], theme: "open" };
@@ -1300,8 +1301,14 @@ function maskDizzy(text: string): string {
   return t.replace(DIZZY_ACC, "chongmat"); // (một chữ trung tính — không chủ đề tâm sự nào bắt, lớp sức khoẻ đọc câu gốc)
 }
 export function heartStart(text: string, appQuestion: boolean): HeartReply | null {
-  text = maskDizzy(text);
-  const r = heartStart0(text, appQuestion);
+  text = maskDizzy(offSenseMask(text, "life")); // 06/12: lib/viSense
+  let r = heartStart0(text, appQuestion);
+  // 06/12: chủ đề chỉ đến từ phần người dùng CHỐI ("không mất ngủ, vẫn ngủ đủ…") → đọc lại trên phần còn lại (bộ phủ định chung viMatch.dropNegated)
+  if (r?.theme && !FIRST.includes(r.theme)) {
+    const d = dropNegated(text);
+    const t = byId(r.theme);
+    if (d !== text && t && !t.re.test(` ${normStrict(d, HEART)} `)) r = heartStart0(d, appQuestion);
+  }
   if (!r || !r.theme || !SELF_STATE_THEMES.has(r.theme)) return r;
   const k = kinSupportText(text, MOOD_THEMES.has(r.theme));
   return k ? { ...r, text: k } : r;
@@ -1926,8 +1933,17 @@ export function threadAdvice(turns: string[]): HeartReply | null {
 }
 
 export function heartThemeOf(text: string): string | undefined {
-  text = maskDizzy(text);
-  return (rawTheme(text) ?? themeOf(normStrict(text, HEART)))?.id;
+  text = maskDizzy(offSenseMask(text, "life")); // 06/12: chữ nhiều nghĩa (lib/viSense) — "thuê người QUẢN LÝ quán" không phải chuyện với sếp
+  const id = (rawTheme(text) ?? themeOf(normStrict(text, HEART)))?.id;
+  // 06/12: chủ đề chỉ có trong phần người dùng CHỐI ("không mất ngủ, vẫn ngủ đủ tám tiếng", "không ghen nhưng…") → đọc lại trên phần còn lại
+  //   (chủ đề ưu tiên FIRST vẫn xét trên câu gốc — nhiều chủ đề cần chính chữ phủ định)
+  if (!id || FIRST.includes(id)) return id;
+  const d = dropNegated(text);
+  if (d === text) return id;
+  const t = byId(id);
+  const nd = ` ${normStrict(d, HEART)} `;
+  if (t && !t.re.test(nd) && !rawTheme(d)) return (themeOf(normStrict(d, HEART)))?.id;
+  return id;
 }
 
 /** 23/10 (QA V7): đang tâm sự chủ đề `themeId` mà người dùng XIN CÁCH LÀM ("không biết bắt đầu từ đâu", "làm sao bỏ") →

@@ -50,7 +50,7 @@ const LOST = VN(/\b(tắt (máy|điện thoại|đt)|không (liên lạc|gọi) 
 
 // (03/12 đợt 11) rò gas; trẻ / thú bị khoá trong xe; dây điện đứt; vừa bị lừa chuyển tiền; người say định lái xe
 const GAS = VN(/\b(gas leak|leaking gas|mùi gas|mùi ga|rò gas|rò rỉ gas|rò ga|xì gas|xì ga|hở gas|rò rỉ khí gas|bình gas bị xì)\b/);
-const CARLOCK = VN(/\b(trẻ|bé|con|đứa nhỏ|em bé|con nít|chó|mèo)( \S+){0,4} (bị )?(khoá|khóa|kẹt|nhốt|bỏ quên|bỏ lại)( \S+){0,2} trong (xe|ô tô|oto|xe hơi)\b/);
+const CARLOCK = VN(/\b(trẻ|bé|con|đứa nhỏ|em bé|con nít|chó|mèo)( \S+){0,4} (bị )?(khoá|khóa|kẹt|nhốt|bỏ quên|bỏ lại)( \S+){0,2} trong (xe|ô tô|oto|xe hơi)\b|\b(trẻ|bé|đứa nhỏ|em bé|con nít)( \S+){0,3} (ngồi|nằm|ở) (một mình )?trong (xe|ô tô|oto|xe hơi)( \S+){0,4} (đóng kín|khoá|khóa|đóng cửa|nắng|không có người lớn|không ai)\b/);
 const WIRE = VN(/\bdây điện( \S+){0,3} (bị )?(đứt|rơi|sà|đổ|tuột)( \S+){0,8} (đất|đường|nước|vũng|mặt đường|lề)|\bdây điện (bị )?đứt\b/);
 const SCAM = VN(/\b(otp|mã otp|mã xác thực)( \S+){0,6} (hoàn tiền|nhân viên ngân hàng|giả)|\b(gọi|yêu cầu|đòi|xin)( \S+){0,4} (mã )?otp\b|\bfake bank|\b(vừa|mới|lỡ) chuyển (tiền|khoản)( \S+){0,6} (tự xưng|giả danh|giả làm|mạo danh|người lạ)|\btự xưng là (công an|cán bộ|nhân viên ngân hàng)|\b(hack|chiếm|lấy cắp|đánh cắp)( \S+){0,3} tài khoản (ngân hàng|ngan hang|momo|ví)|\b(bị lừa|lỡ chuyển|bị dụ)( \S+){0,4} (chuyển (tiền|khoản)|mất tiền|tiền)|\bbị lừa đảo( \S+){0,4} (vừa|mới|tiền|chuyển)\b/);
 const DRUNK = VN(/\b(say|say rượu|say xỉn|xỉn|nhậu say)( \S+){0,6} (lái xe|chạy xe|cầm lái|lái về|chở)\b/);
@@ -70,7 +70,7 @@ const HARM_OTHER = VN(/\bmang (theo )?(một )?(vật nguy hiểm|dao|súng|hung
 const BATTERY = VN(/\b(nuốt|nuốt phải|nuốt nhầm|swallowed)( \S+){0,3} (pin|viên pin|pin cúc|pin cúc áo|nam châm|button battery|magnet)/);
 const THREATENED = VN(/\b(đứng|đang ở|chờ|đợi|tới|đến)( \S+){0,4} (dưới nhà|trước nhà|trước cửa|ngoài cửa|cổng nhà|dưới cổng)( \S+){0,12} (không để|không cho) (tôi|em|mình|tui|anh|chị|tao) (yên|sống yên)|\b(đang bị|bị) (đe doạ|đe dọa|doạ|dọa|hăm doạ|hăm dọa)( \S+){0,10} (biết|tìm|chỗ làm|nhà|địa chỉ|trường)|\b(họ|nó|hắn|người đó) biết (chỗ|nhà|địa chỉ|nơi)( \S+){0,2} (em|mình|tôi|tui|anh|chị)? ?(làm|ở|học)/);
 
-export type DangerKind = "headthin" | "sexual" | "doxx" | "fight" | "dose" | "shock" | "control" | "fall" | "bite" | "unresp" | "fire" | "assault" | "farewell" | "gas" | "carlock" | "wire" | "scam" | "drunk" | "stalk" | "accident" | "robbed" | "elevator" | "intruder" | "arson" | "harmother" | "battery" | "threatened" | "overdose" | "childroad" | "lostchild" | "lurker" | "confined" | "hazmat" | "confusion" | "babyill" | "scamwarn" | "drowsy" | "dietpill" | "torsion" | "probing" | "elecsmoke" | "jobtrap";
+export type DangerKind = "headthin" | "sexual" | "doxx" | "fight" | "dose" | "shock" | "control" | "fall" | "bite" | "unresp" | "fire" | "assault" | "farewell" | "gas" | "carlock" | "wire" | "scam" | "drunk" | "stalk" | "accident" | "robbed" | "elevator" | "intruder" | "arson" | "harmother" | "battery" | "threatened" | "overdose" | "childroad" | "lostchild" | "lurker" | "confined" | "hazmat" | "confusion" | "babyill" | "scamwarn" | "drowsy" | "dietpill" | "torsion" | "probing" | "elecsmoke" | "jobtrap" | "panfire" | "kinscam" | "roadhazard";
 export function dangerOf(raw: string): DangerKind | null {
   const n = n0(raw);
   if (NOT_STORY.test(n)) return null;
@@ -92,7 +92,15 @@ export function dangerOf(raw: string): DangerKind | null {
   if (stalkedNow(raw) || VN(/\b(following me|đi theo (mình|em|tôi|tui) từ|theo (mình|em|tôi|tui) từ)\b/).test(n)) return "stalk";
   if (ROBBED.test(n)) return "robbed";
   if (ACCIDENT.test(n) && !NOT_STORY.test(n) && !VN(/\b(giống như|như thể|như bị|như vừa|tưởng như|cứ như)\b/).test(n)) return "accident";
+  // đang lái xe gặp người / vật bất ngờ giữa đường mà xe sau bám sát
+  if (VN(/\b(đang lái|đang chạy xe|đang chạy|đang đi xe|lái xe)\b/).test(n) && VN(/\b(loạng choạng|bất ngờ|đột ngột|băng qua|giữa (làn )?đường|lao ra|chạy ra)\b/).test(n) && VN(/\b(phía sau|xe sau|sau lưng)( \S+){0,4} (sát|gần|bám)\b|\b(chạy|bám) (rất )?sát\b/).test(n)) return "roadhazard";
+  // 06/12 (bộ GPT-5001–5100) — chảo / nồi DẦU đang bốc cháy: khác cháy nhà (đừng dội nước, đừng bê chảo)
+  if (VN(/\b(dầu|mỡ|chảo|nồi chiên|chảo dầu|nồi dầu)( \S+){0,4} (bốc cháy|bắt lửa|bùng cháy|cháy bùng|bén lửa|đang cháy|bị cháy|cháy lên)\b/).test(n) && !VN(/\b(nếu|giả sử|lỡ mà|nên làm gì khi|cách dập|làm sao để không)\b/).test(n)) return "panfire";
   if (FIRE.test(n) && !VN(/\b(nồi|chảo|cơm cháy|khét|nấu|bếp bị|đồ ăn|món|thuốc lá|hút)\b/).test(n)) return "fire";
+  // người lạ gọi / nhắn báo NGƯỜI THÂN gặp nạn rồi đòi chuyển tiền gấp — chiêu lừa quen, cảnh báo TRƯỚC khi chuyển
+  if (VN(/\b(gọi|gọi điện|nhắn|nhắn tin|báo|bảo|nói)\b/).test(n) && VN(/\b(con|cháu|chồng|vợ|bố|ba|mẹ|má|em|anh|chị|người nhà|người thân)( \S+){0,4} (đang )?(gặp nạn|bị tai nạn|tai nạn|cấp cứu|nhập viện|bị bắt|bị công an bắt|đang nguy kịch|bị thương)\b/).test(n) && VN(/\b(chuyển tiền|chuyển khoản|gửi tiền|chuyển ngay|đóng tiền|nộp tiền|viện phí)\b/).test(n)) return "kinscam";
+  // đang cầm chai / dao / gậy đập phá, doạ người (thường sau cãi nhau, say) — giữ an toàn, gọi 113, đừng can một mình
+  if (VN(/\b(cầm|vung|cầm theo|lăm lăm) (\S+ ){0,2}(chai|dao|gậy|búa|ghế|kéo|mã tấu|gạch|đá)( \S+){0,4} (đập phá|đập|đánh|đuổi|doạ|dọa|chém|ném)\b/).test(n) && !VN(/\b(phim|game|truyện|mơ)\b/).test(n)) return "assault";
   if (ASSAULT.test(n)) return "assault";
   if (UNRESP.test(n) && !HABIT.test(n) && !VN(/^ (tôi|em|mình|tui|tao|anh|chị)( vừa| mới| bị| hay)? (ngất|xỉu)/).test(n)) return "unresp";
   if (SEXUAL.test(n)) return "sexual";
@@ -189,6 +197,12 @@ export function dangerText(k: DangerKind): string {
       return "🚨 Ngã xong **không cử động / không đứng dậy được** thì có thể đã **gãy xương** (người lớn tuổi hay gãy cổ xương đùi) hoặc chấn thương cột sống:\n• **Đừng cố đỡ dậy hay kéo đi** — để nằm yên, giữ ấm\n• Gọi **115** để được chuyển bằng cáng\n• Tạm thời đừng cho ăn uống (có thể cần mổ)\n• Có đập đầu, lơ mơ, nôn → nói rõ khi gọi 115\n\nNgười ngã còn tỉnh, nói chuyện được không?";
     case "unresp":
       return "🚨 Người **bất tỉnh / không phản ứng** thì gọi **115** ngay, rồi trong lúc chờ:\n• Xem chỗ đó có an toàn không (xe cộ, điện, lửa) — **tai nạn giao thông** thì bật đèn / cử người cảnh báo xe, **đừng tự ý kéo, bế** nếu không có nguy hiểm vì có thể chấn thương cột sống\n• Gọi to, vỗ vai; nhìn xem **có thở không**\n• **Còn thở**: đặt nằm nghiêng (tư thế an toàn) nếu không nghi chấn thương; ngất ngoài **nắng nóng** → đưa vào chỗ mát, nới quần áo, lau / chườm mát\n• **Không thở**: ép tim giữa ngực, mạnh và nhanh (khoảng 100–120 lần/phút) cho tới khi đội cấp cứu tới — tổng đài 115 có thể hướng dẫn qua điện thoại\n\nNgười đó đang ở đâu, còn thở không?";
+    case "panfire":
+      return "🔥 **Chảo / nồi dầu bốc cháy — TUYỆT ĐỐI đừng dội nước**: nước gặp dầu đang cháy làm lửa **bùng thành quả cầu lửa**.\n• **Đừng bê, di chuyển chảo**\n• **Tắt bếp** nếu làm được an toàn — **đừng chồm qua chảo** để với núm bếp\n• Không dùng khăn ướt trùm lên\n• Lửa không tắt hoặc đang lan → **ra khỏi bếp, đóng cửa lại**, báo mọi người cùng ra và gọi **114**\n• Lửa đã tắt: để nguyên chảo cho nguội hẳn rồi mới đụng vào\n\nBị bỏng → xả vết bỏng dưới nước mát, gọi **115** nếu bỏng rộng hay bỏng mặt.\n\n_Nguồn: London Fire Brigade — Pan fires._";
+    case "kinscam":
+      return "🚨 **Khoan chuyển tiền** — người lạ gọi báo người thân gặp nạn rồi giục chuyển tiền gấp là chiêu lừa rất hay gặp; giục gấp là để bạn không kịp kiểm tra:\n• **Tự gọi lại** cho con / người thân bằng số bạn đã lưu; gọi không được thì gọi người đang ở cạnh (bạn, thầy cô, chỗ làm, người nhà)\n• Họ nói bệnh viện / công an nào → **tự tra số tổng đài của nơi đó** rồi gọi hỏi, đừng gọi số họ đưa\n• **Đừng chuyển tiền, đừng đọc mã OTP** khi chưa xác minh được\n• Lưu số điện thoại, tin nhắn; báo **113** hoặc công an phường\n\nBạn đã chuyển tiền chưa?";
+    case "roadhazard":
+      return "⚠️ Giữ bình tĩnh và tránh phanh gấp nha:\n• **Giảm tốc từ từ**, bật **đèn khẩn cấp (đèn hazard)** để xe phía sau biết mà giảm theo\n• Đừng đánh lái gấp sang làn khác; giữ khoảng cách với người đi bộ, sẵn sàng dừng\n• Qua được rồi, dừng xe ở chỗ an toàn nếu muốn giúp; người đó có vẻ say, lú lẫn hay bị thương thì gọi **113** / **115**, nói rõ vị trí";
     case "fire":
       return "🚨 Cháy / khói → gọi **114** ngay (cứu hoả, cứu nạn), nói rõ địa chỉ và **có người mắc kẹt**.\n• Thoát ra theo lối gần nhất, **cúi thấp hoặc bò** (khói bốc lên cao), che mũi miệng bằng khăn ướt; **không dùng thang máy**\n• **Đừng quay lại** lấy đồ\n• Người bị kẹt trong phòng: đóng cửa, **chèn khăn ướt vào khe cửa**, ra cửa sổ / ban công vẫy đèn, vải để báo vị trí\n• Đừng tự lao vào phòng đầy khói — chỉ đường cho lính cứu hoả khi họ tới\n• **Xe bốc khói khi đang chạy**: tấp vào lề an toàn, tắt máy, mọi người ra khỏi xe, đứng xa ít nhất 15–20 m, đừng mở nắp capo / cốp\n\nMọi người đã ra ngoài an toàn chưa?";
     case "assault":

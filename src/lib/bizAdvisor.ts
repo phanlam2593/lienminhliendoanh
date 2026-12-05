@@ -10,6 +10,7 @@ import { normalizeVi } from "@/lib/lomiFaq";
 import { BIZ, normStrict } from "@/lib/lomiAccent";
 import type { BusinessType } from "@/lib/types";
 import { VR, VN } from "@/lib/viMatch";
+import { offSenseMask } from "@/lib/viSense";
 
 export type BizTopic = "offer" | "slow" | "newcust" | "loyal" | "post" | "review" | "price" | "opening" | "holiday" | "staff" | "money" | "partner" | "product" | "grow" | "policy";
 export type BizCtx = { type?: BusinessType; noun?: string; topic?: BizTopic; seen?: string[] };
@@ -454,7 +455,9 @@ const TOPIC_RE: [BizTopic, RegExp][] = [
 const BIZ_WORD =
   VN(/\b(quán|tiệm|shop|cửa hàng|homestay|khách sạn|spa|kinh doanh|buôn bán|bán hàng|doanh nghiệp|khách hàng|tour|dịch vụ|salon|nhà hàng|doanh thu|mở quán|chủ quán|của mình|khách quen|khách|nhân viên|mặt bằng|handmade|bán đồ|bán online|chủ nhà)\b/);
 
-export function detectBizTopic(text: string): BizTopic | undefined {
+export function detectBizTopic(text0: string): BizTopic | undefined {
+  // 06/12: chữ nhiều nghĩa đang mang nghĩa khác ("nhìn HOÁ ĐƠN ly cà phê mà tỉnh ngủ") — bảng nghĩa chung lib/viSense
+  const text = offSenseMask(text0, "biz");
   const n = ` ${normStrict(text, BIZ)} `;
   for (const [tp, re] of TOPIC_RE)
     if (re.test(n)) {
@@ -510,7 +513,8 @@ const OB_TOPIC: [BizTopic, RegExp][] = [
   ["offer", /\b(khuyen mai|chuong trinh|uu dai|giam gia|voucher)\b/],
 ];
 /** Người kể đang hỏi / kể chuyện làm ăn của CHÍNH mình? Trả về chủ đề tư vấn nếu đọc ra (không đọc ra thì topic để trống). */
-export function ownerBizAsk(text: string): { topic?: BizTopic } | null {
+export function ownerBizAsk(text0: string): { topic?: BizTopic } | null {
+  const text = offSenseMask(text0, "biz"); // 06/12: lib/viSense
   // (vế bị gạt đi — "đừng chỉ cách đăng ký doanh nghiệp iLomi nữa, mình cần…" — không tính)
   const n = ` ${normalizeVi(text.replace(/(^|[\s,;.])(đừng|khỏi|không cần|bỏ vụ|thôi khỏi|dung|khoi|khong can|bo vu)\s[^,;.]*?[,;.]/giu, "$1 "))} `;
   // (câu có chuyện SỨC KHOẺ — "từ ngày mở shop mình bỏ bữa, giờ đau bụng dữ dội kèm nôn" — thì sức khoẻ trước, không phải tư vấn bán hàng)

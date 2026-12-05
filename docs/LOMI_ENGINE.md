@@ -44,3 +44,25 @@ câu gõ ──► chuẩn hoá (preFixVi, mở viết tắt; KHÔNG đoán dấ
    nguồn gốc của các vụ "hoài" ≈ "loại", "bộ" ≈ "bồ", "mấy hôm" ≈ "cũ".
 4. Thay "khớp trước thắng" bằng chấm điểm theo mảng (routeVi đã có) — làm từng mảng, bắt đầu từ kinh doanh và ăn uống.
 5. Các nhánh còn lại của send() chỉ còn là "câu trả lời" của mảng, không còn tự quyết định mảng.
+
+## 06/12 — phủ định, chữ nhiều nghĩa, chuyện vui (bàn với ChatGPT, Claude chấm và sửa)
+
+Gốc lỗi "hỏi A trả lời B" vòng gpt_d5100: mỗi lớp tự xử lý phủ định / nghĩa của chữ theo kiểu riêng → sửa chỗ này sót chỗ kia.
+
+- **Phủ định — MỘT bộ chung**: `viMatch.dropNegated` (chối có chữ đệm "không bị / không phải / không kèm…", chối trần trước tên
+  triệu chứng "không sốt", chối đặt sau "sốt gì đâu / có bị X đâu", nhận định cũ "tưởng X hoá ra Y", chuyện đã qua "hồi trước X, giờ…";
+  giữ "không ngủ được", "không có kinh", "không có cảm giác"…). Dùng trong: lomiMed.findMedTopicId, lomiSymptoms.condByName +
+  analyzeBody, lomiHealthFacts, lomiHealthTopic, lomiHeart (heartThemeOf, heartStart), lomiSense.senseCanon, viCore.readVi
+  (qua `viLexicon.conceptsAsserted` — khái niệm chỉ có trong phần bị chối, hoặc trùng đúng thứ bị chối, không được gợi).
+  `viMatch.dropCorrected` (hẹp hơn: chỉ "chứ không phải / không phải X mà Y") cho FAQ và bảng nghĩa.
+- **Chữ nhiều nghĩa — MỘT bảng**: `src/lib/viSense.ts` (gọi điện, hoá đơn, quản lý, đổi món, theo dõi, đăng bài / nội dung).
+  Mỗi nghĩa thuộc một mảng (app / biz / life) + từ ngữ cảnh. Lớp nào phục vụ một mảng thì che chữ đang mang nghĩa mảng khác:
+  matchFaq (app), detectBizTopic / ownerBizAsk (biz), heartThemeOf / heartStart / heartTheme + gợi ý món (life).
+  Thêm chữ mới = thêm một dòng dữ liệu, không thêm nhánh.
+- **Khung chủ — thuê người**: `viAnalyze.employerAt` (nhờ / thuê người quản lý quán, lương cứng hay chia phần trăm) → kinh doanh, không phải đi làm thuê.
+- **Chuyện vui đời thường**: `viAnalyze.lightStory` (nhân cách hoá đồ vật / con vật, nói quá cho vui, thú cưng) — chỉ thay câu "nghe nè" / bí;
+  có chữ buồn, cô đơn, bị bỏ lại, áp lực… thì không tính (đùa che buồn).
+- An toàn thêm: chảo dầu cháy (`panfire`, nguồn London Fire Brigade), người lạ báo người thân gặp nạn đòi chuyển tiền (`kinscam`),
+  cầm chai / dao đập phá (`assault`), trẻ ngồi một mình trong xe đóng kín (`carlock`), lái xe gặp người loạng choạng (`roadhazard`),
+  bị người nhà mắng chửi / đe doạ thường xuyên (lomiMix `DV_HOME`), "nếu một ngày tôi không xuất hiện nữa…" (crisisCheckIn).
+- Bộ thử mới từ ChatGPT: `gpt_d5100.json` (dùng để sửa), `gpt_e5200.json` (36 câu, đo kiểm — không chỉnh luật theo câu trong đó).

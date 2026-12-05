@@ -15,7 +15,7 @@
 
 import { normalizeVi } from "@/lib/lomiFaq";
 import { HEALTH, HEART, normStrict } from "@/lib/lomiAccent";
-import { VR, VN } from "@/lib/viMatch";
+import { VR, VN, dropNegated } from "@/lib/viMatch";
 
 type Sym = { id: string; label: string; re: RegExp; red?: string };
 
@@ -998,7 +998,8 @@ export function condInfo(id: string): CondInfo | undefined {
   return c && { id: c.id, name: c.name, about: c.about, do: c.do, avoid: c.avoid, doctor: c.doctor };
 }
 /** Tên một tình trạng (không thuộc nhóm tâm lý) xuất hiện trong câu → id + đúng tên người dùng gọi. Tên 1 chữ phải khớp CÓ DẤU ("trĩ" ≠ "trị"). */
-export function condByName(text: string): { id: string; label: string } | undefined {
+export function condByName(text0: string): { id: string; label: string } | undefined {
+  const text = dropNegated(text0); // 06/12: bộ phủ định chung
   const acc = ` ${text.normalize("NFC").toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, " ").replace(/\s+/g, " ")} `;
   const n = ` ${normalizeVi(text)} `;
   for (const c of CONDS) {
@@ -1027,6 +1028,10 @@ export function redFlagsIn(text: string): string[] {
 export function analyzeBody(text: string, prev: string[] = [], inHealth = false, force = false): BodyResult | null {
   const n = normStrict(text, HEALTH);
   const si = symptomsIn(n);
+  // 06/12: thêm bộ phủ định CHUNG (viMatch.dropNegated) — "không sốt nhưng…", "không ho không đau họng" — triệu chứng chỉ có trong phần chối → coi là bị chối
+  const kept = new Set(symptomsIn(normStrict(dropNegated(text), HEALTH)).ids);
+  for (const id of si.ids) if (!kept.has(id) && !si.implied.has(id)) si.negated.add(id);
+  si.ids = si.ids.filter((id) => !si.negated.has(id));
   const now = si.ids;
   // 05/12 tối (bộ GPT-3601–3900 đợt 2): "cứ nói chuyện với mẹ là em thấy nghẹt thở" — nghẹt thở NGHĨA BÓNG (gắn với một người / một hoàn cảnh,
   //   không kèm triệu chứng cơ thể nào khác) là chuyện tâm lý, không phải thẻ khó thở → để lớp tâm sự trả lời.

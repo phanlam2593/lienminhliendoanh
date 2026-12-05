@@ -7,7 +7,7 @@
 
 import { normalizeVi } from "@/lib/lomiFaq";
 import { HEALTH, normStrict } from "@/lib/lomiAccent";
-import { VR, VN } from "@/lib/viMatch";
+import { VR, VN, dropNegated } from "@/lib/viMatch";
 
 // cue = chủ đề chỉ là TÊN đồ uống ("cà phê", "trà sữa") → phải có thêm ý hỏi về sức khoẻ mới trả lời kiến thức,
 // để "cf?", "đi cà phê không", "trà sữa ở đâu ngon" không bị đáp thành bài sức khoẻ (01/10 r3, test thật trên app).
@@ -449,17 +449,20 @@ const FACTS: Fact[] = [
 
 /** Câu hỏi kiến thức sức khoẻ ("… có sao không", "ăn gì …", "nên …") → trả lời, không thì null. */
 /** 21/10: mục "early" — câu trộn cảm xúc + triệu chứng ("đau bụng vì lo lắng") mà các lớp thẻ bệnh hay bắt sớm → trả lời trước. */
-export function healthFactEarly(text: string): string | null {
+export function healthFactEarly(text0: string): string | null {
+  const text = dropNegated(text0); // 06/12: bộ phủ định chung
   const n = ` ${normalizeVi(text)} `;
   const f = FACTS.find((x) => x.early && x.re.test(n));
   return f ? renderFact(f) : null;
 }
 /** 21/10: câu hỏi trúng một mục "first" (câu hỏi rất cụ thể — bị cảm có nên tắm, ngủ đủ mà vẫn mệt) → trả lời trước cả thẻ bệnh chung. */
-export function healthFactFirst(text: string): string | null {
+export function healthFactFirst(text0: string): string | null {
+  const text = dropNegated(text0);
   const n = ` ${normStrict(text, HEALTH)} `;
   return FACTS.some((x) => x.first && x.re.test(n)) ? healthFact(text) : null;
 }
-export function healthFact(text: string): string | null {
+export function healthFact(text0: string): string | null {
+  const text = dropNegated(text0);
   const n = ` ${normStrict(text, HEALTH)} `;
   const isQ = text.includes("?") || VN(/\b(có sao|có hại|có tốt|ăn gì|uống gì|nên|bao nhiêu|thế nào|làm sao|có nên|được không|không|là đủ|đủ chưa|bao lâu|mấy tiếng|mấy ly|có mập|có béo|tác dụng phụ)\b/).test(n);
   if (!isQ) return null;

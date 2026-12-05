@@ -12,9 +12,10 @@ import { dangerOf } from "@/lib/lomiDanger";
 import { cookTip } from "@/lib/lomiCookTips";
 import { registerVi, VN } from "@/lib/viMatch";
 import { APP, maskStrict } from "@/lib/lomiAccent";
-import { VR } from "@/lib/viMatch";
+import { VR, dropCorrected } from "@/lib/viMatch";
 import { bizAct, bodyComplaint, otherOwner } from "@/lib/viAnalyze";
 import { faqNearest } from "@/lib/lomiFaqSem";
+import { offSenseMask } from "@/lib/viSense";
 export type FaqCat = "start" | "offers" | "explore" | "biz" | "quet" | "rides" | "chat" | "profile" | "account";
 export type Faq = { id: string; cat: FaqCat; q: { vi: string; en: string }; a: { vi: string; en: string }; kw: string[] };
 
@@ -764,7 +765,10 @@ export function faqNeedOk(id: string, text: string): boolean {
   const need = FAQ_NEED[id];
   return !need || need.test(` ${normalizeVi(text.normalize("NFC").replace(/(^|\s)mà(?=\s|$)/giu, " "))} `);
 }
-export function matchFaq(text: string): Faq | null {
+export function matchFaq(text0: string): Faq | null {
+  // 06/12: chữ nhiều nghĩa đang mang nghĩa ngoài app ("mỗi lần mẹ GỌI ĐIỆN tôi không muốn bắt máy") — bảng nghĩa chung lib/viSense
+  const text = offSenseMask(dropCorrected(text0), "app"); // (phần đính chính "chứ không phải…" cũng bỏ — viMatch.dropCorrected)
+  if (!text.trim()) return null;
   const n = normalizeVi(text);
   // (05/12: "viết bài trước rồi HẸN GIỜ tự đăng được không" là hỏi tính năng, không phải nhờ viết)
   if (!n || n.length > 300 || (CREATIVE.test(` ${n} `) && !VN(/\b(hẹn giờ|tự đăng|lưu nháp|bản nháp)\b/).test(` ${n} `))) return null;

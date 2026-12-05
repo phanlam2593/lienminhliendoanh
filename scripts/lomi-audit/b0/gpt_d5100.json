@@ -1,0 +1,1002 @@
+[
+ {
+  "id": "GPT-5001",
+  "expect": "health",
+  "turns": [
+   "Mẹ tôi cứ ăn xong là ho khan, nhưng lúc đói thì không bị, có phải do phổi không?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5002",
+  "expect": "health",
+  "turns": [
+   "Tôi không bị đau ngực, chỉ thấy ngực nặng như có ai đè xuống mỗi khi leo cầu thang."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5003",
+  "expect": "health",
+  "turns": [
+   "Dạo này bố tôi ngủ hay giật mình, sáng dậy lại không nhớ chuyện gì xảy ra ban đêm."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5004",
+  "expect": "health",
+  "turns": [
+   "Tôi không bị táo bón, ngày nào cũng đi ngoài nhưng phân cứ nổi lềnh bềnh và khó xả nước."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5005",
+  "expect": "health",
+  "turns": [
+   "Em gái tôi uống nước bình thường mà đi tiểu liên tục, đêm cũng phải dậy mấy lần, có đáng lo không?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5006",
+  "expect": "health",
+  "turns": [
+   "Tôi bị ù tai sau khi đi xem nhạc về, giờ không đau nhưng nghe tiếng ve kêu trong đầu."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5007",
+  "expect": "health",
+  "turns": [
+   "Không phải tôi bị dị ứng đồ ăn, nhưng cứ đeo đồng hồ kim loại vài tiếng là cổ tay nổi mẩn đỏ."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5008",
+  "expect": "health",
+  "turns": [
+   "Bà ngoại tôi tự nhiên cầm đũa không chắc, làm rơi chén mấy lần, nhưng bà bảo không đau ở đâu cả."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5009",
+  "expect": "health",
+  "turns": [
+   "Tôi không mất ngủ, vẫn ngủ đủ tám tiếng nhưng sáng nào cũng thức dậy như chưa hề được nghỉ."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5010",
+  "expect": "health",
+  "turns": [
+   "Con tôi cứ ăn bánh mì là bụng phình lên, nhưng ăn cơm lại bình thường, có phải không dung nạp gluten không?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5011",
+  "expect": "health",
+  "turns": [
+   "Tôi thấy một bên bàn chân lạnh hơn bên kia dù đang ngồi trong phòng kín, sờ vào cũng lạnh thật."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5012",
+  "expect": "health",
+  "turns": [
+   "Mẹ tôi ăn rất ít mà bụng cứ to dần, quần ngày càng chật, cân nặng thì không tăng."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5013",
+  "expect": "health",
+  "turns": [
+   "Tôi không bị chóng mặt kiểu quay cuồng, chỉ thấy đứng lên khỏi ghế là mắt tối sầm vài giây."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5014",
+  "expect": "health",
+  "turns": [
+   "Móng tay tôi gần đây cong xuống như mặt kính đồng hồ, trước giờ không có hình dạng này."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5015",
+  "expect": "health",
+  "turns": [
+   "Tôi không bị đau khi nuốt, nhưng mỗi lần uống nước hay bị sặc và ho liên tục."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5016",
+  "expect": "health",
+  "turns": [
+   "Sau khi uống thuốc mới, nước tiểu của bố tôi chuyển sang màu đỏ cam, không biết có liên quan không."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5017",
+  "expect": "health",
+  "turns": [
+   "Em tôi cứ bị chuột rút ở bắp chân lúc đang bơi, có lần phải bám thành hồ mới lên được."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5018",
+  "expect": "health",
+  "turns": [
+   "Tôi không sốt nhưng hai má đỏ bừng, người nóng ran sau khi uống một loại thuốc mới."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5019",
+  "expect": "health",
+  "turns": [
+   "Bố tôi đi bộ một đoạn ngắn là phải dừng lại vì bắp chân đau, nghỉ vài phút thì lại đi được."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5020",
+  "expect": "health",
+  "turns": [
+   "Tôi bị khàn tiếng gần một tháng rồi, không ho không đau họng, công việc cũng không phải nói nhiều."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5021",
+  "expect": "heart",
+  "turns": [
+   "Tôi vừa được tăng lương mà chẳng thấy vui, cứ nghĩ đến trách nhiệm mới là muốn bỏ chạy."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5022",
+  "expect": "heart",
+  "turns": [
+   "Bạn trai tôi không ghen, nhưng cứ hỏi tôi đang ở đâu mỗi mười lăm phút, tôi thấy ngột ngạt quá."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5023",
+  "expect": "heart",
+  "turns": [
+   "Tôi không còn giận mẹ nữa, chỉ là mỗi lần bà gọi điện tôi lại không muốn bắt máy."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5024",
+  "expect": "heart",
+  "turns": [
+   "Chồng tôi nói đã quên chuyện cũ nhưng cứ mỗi lần cãi nhau lại lôi đúng chuyện đó ra."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5025",
+  "expect": "heart",
+  "turns": [
+   "Tôi thấy mình vô dụng khi bạn bè ai cũng mua nhà, còn tôi vẫn đang ở trọ."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5026",
+  "expect": "heart",
+  "turns": [
+   "Người yêu cũ của tôi sắp cưới, tôi không muốn quay lại nhưng nghe tin vẫn thấy hụt hẫng."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5027",
+  "expect": "heart",
+  "turns": [
+   "Tôi luôn là người chủ động làm hòa, lần này tôi im lặng thì cả hai cũng chẳng ai nói gì."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5028",
+  "expect": "heart",
+  "turns": [
+   "Em mới chuyển đến Đà Lạt, có công việc rồi mà tối về vẫn thấy mình chẳng thuộc về nơi này."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5029",
+  "expect": "heart",
+  "turns": [
+   "Tôi không sợ thất bại, tôi chỉ sợ mọi người thất vọng nếu mình thử mà không thành công."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5030",
+  "expect": "heart",
+  "turns": [
+   "Bạn thân tôi cưới mà không mời tôi, tôi không biết nên buồn hay nên giả vờ như không có chuyện gì."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5031",
+  "expect": "heart",
+  "turns": [
+   "Tôi chăm sóc bố mẹ nhiều năm rồi, đôi khi chỉ muốn được nghỉ một ngày mà lại thấy mình bất hiếu."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5032",
+  "expect": "heart",
+  "turns": [
+   "Vợ tôi bảo không cần quà sinh nhật, nhưng tôi không biết có nên chuẩn bị gì để cô ấy vui không."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5033",
+  "expect": "heart",
+  "turns": [
+   "Tôi đã làm được việc mà trước đây cứ nghĩ mình không bao giờ làm nổi, vậy mà giờ lại thấy trống rỗng."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5034",
+  "expect": "heart",
+  "turns": [
+   "Em không muốn chia tay, cũng không muốn tiếp tục sống trong cảnh ngày nào cũng phải đoán xem anh ấy đang vui hay giận."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5035",
+  "expect": "heart",
+  "turns": [
+   "Tôi cứ thấy có lỗi vì từ chối cho người quen vay tiền, dù số tiền đó là khoản tiết kiệm cuối cùng của mình."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5036",
+  "expect": "chat",
+  "turns": [
+   "Hôm qua tôi đi ngang một quán có con mèo nằm ngủ trên quầy, nhìn nó còn chăm khách hơn cả chủ quán."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5037",
+  "expect": "chat",
+  "turns": [
+   "Tôi vừa mua cái chổi mới mà quét nhà vẫn thấy bụi, chắc cái chổi đang đình công rồi."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5038",
+  "expect": "chat",
+  "turns": [
+   "Sáng nay tôi uống cà phê xong nhìn hóa đơn mà tỉnh ngủ lần hai luôn."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5039",
+  "expect": "chat",
+  "turns": [
+   "Có ai giống tôi không, cứ định dọn phòng là tự nhiên tìm thấy mấy món đồ thất lạc từ năm ngoái."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5040",
+  "expect": "chat",
+  "turns": [
+   "Con chó nhà hàng xóm cứ sủa đúng lúc tôi hát, chắc nó có gu âm nhạc khó tính."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5041",
+  "expect": "chat",
+  "turns": [
+   "Tôi vừa thắng em trai một ván cờ, nó tuyên bố từ nay không nhận tôi làm anh nữa."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5042",
+  "expect": "chat",
+  "turns": [
+   "Trời Đà Lạt lạnh tới mức tôi mở tủ lạnh lấy nước mà cảm giác như đang bước ra ngoài trời."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5043",
+  "expect": "chat",
+  "turns": [
+   "Tôi định tiết kiệm tiền nhưng cứ đi ngang tiệm bánh là kế hoạch tài chính lại tan biến."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5044",
+  "expect": "chat",
+  "turns": [
+   "Sáng nay tôi chào nhầm người lạ, giờ nghĩ lại vẫn muốn chuyển hộ khẩu sang hành tinh khác."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5045",
+  "expect": "chat",
+  "turns": [
+   "Tôi mới học cách trồng rau, cây húng quế chưa kịp lớn mà tôi đã kiểm tra nó mười lần mỗi ngày."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5046",
+  "expect": "chat",
+  "turns": [
+   "Hôm nay tôi định ngủ sớm, nhưng chiếc điện thoại có vẻ không đồng ý với quyết định đó."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5047",
+  "expect": "chat",
+  "turns": [
+   "Tôi vừa làm rơi một chiếc tất sau khi giặt, nhà tôi chắc có một vũ trụ song song chuyên chứa tất lẻ."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5048",
+  "expect": "biz",
+  "turns": [
+   "Quán tôi khách đông vào cuối tuần nhưng nhân viên cứ xin nghỉ đúng ngày đó, tôi nên sắp ca thế nào?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5049",
+  "expect": "biz",
+  "turns": [
+   "Tôi tăng giá mỗi ly nước thêm ba nghìn, khách cũ bắt đầu hỏi có chuyện gì xảy ra với quán."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5050",
+  "expect": "biz",
+  "turns": [
+   "Nhân viên mới của tôi rất nhanh nhẹn nhưng cứ tự ý giảm tiền hóa đơn cho khách quen."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5051",
+  "expect": "biz",
+  "turns": [
+   "Tôi mở tiệm giặt ủi gần khu trọ, khách hỏi giao tận phòng mà tôi chưa biết tính phí thế nào cho có lời."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5052",
+  "expect": "biz",
+  "turns": [
+   "Quán tôi có nhiều người bấm thích trên mạng nhưng số khách thật đến mua vẫn không tăng."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5053",
+  "expect": "biz",
+  "turns": [
+   "Tôi thuê mặt bằng chung với người bạn, giờ bạn ấy muốn lấy thêm phần doanh thu vì bảo đã giới thiệu khách."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5054",
+  "expect": "biz",
+  "turns": [
+   "Khách đặt bánh số lượng lớn nhưng muốn trả tiền sau khi nhận đủ hàng, tôi nên yêu cầu đặt cọc bao nhiêu?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5055",
+  "expect": "biz",
+  "turns": [
+   "Tôi có quán nhỏ, đối thủ bên cạnh giảm giá liên tục, nếu chạy theo họ chắc tôi lỗ mất."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5056",
+  "expect": "biz",
+  "turns": [
+   "Doanh thu tháng này tăng nhưng tiền trong tài khoản lại ít hơn tháng trước, tôi không biết thất thoát ở đâu."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5057",
+  "expect": "biz",
+  "turns": [
+   "Tôi muốn nhờ một người có kinh nghiệm quản lý quán phụ trách ca tối, nhưng chưa biết trả lương cứng hay chia phần trăm."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5058",
+  "expect": "biz",
+  "turns": [
+   "Quán ăn của tôi bị khách phản ánh món lên chậm dù bếp nói đã làm đúng thứ tự hóa đơn."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5059",
+  "expect": "biz",
+  "turns": [
+   "Tôi muốn cho khách quen tích điểm để quay lại quán, nhưng sợ chương trình ưu đãi làm giảm lợi nhuận."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5060",
+  "expect": "food",
+  "turns": [
+   "Tôi kho cá mà nước màu cứ đắng dù đã cho đường, có phải thắng đường quá lâu không?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5061",
+  "expect": "food",
+  "turns": [
+   "Có cách nào làm rau muống xào vẫn xanh sau khi mang đi giao khoảng hai mươi phút không?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5062",
+  "expect": "food",
+  "turns": [
+   "Tôi muốn đổi món cho bữa tối vì cả nhà ăn thịt kho ba ngày liên tục rồi, gợi ý món không có thịt nha."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5063",
+  "expect": "food",
+  "turns": [
+   "Nồi cơm điện nhà tôi nấu gạo mới cứ bị nhão, dù vẫn đong nước theo vạch cũ."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5064",
+  "expect": "food",
+  "turns": [
+   "Tôi làm nước chấm nem mà pha nước mắm với chanh trước, sau đó mới cho đường thì đường không tan đều."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5065",
+  "expect": "food",
+  "turns": [
+   "Có món nào tận dụng phần cơm nguội còn lại mà không phải làm cơm chiên không?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5066",
+  "expect": "food",
+  "turns": [
+   "Tôi nướng cá bằng nồi chiên không dầu, bên ngoài cháy mà bên trong vẫn còn sống, chỉnh nhiệt thế nào?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5067",
+  "expect": "food",
+  "turns": [
+   "Tôi muốn làm món ăn sáng mang đi làm, để trong hộp bốn tiếng mà không bị mềm nhũn."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5068",
+  "expect": "food",
+  "turns": [
+   "Sữa chua tôi ủ bị tách nước ở trên nhưng phần dưới vẫn đặc, có phải bỏ cả mẻ không?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5069",
+  "expect": "food",
+  "turns": [
+   "Tôi muốn nấu canh chua nhưng nhà chỉ còn dứa, cà chua và me, không có cá thì nấu kiểu gì?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5070",
+  "expect": "food",
+  "turns": [
+   "Mì trộn tôi làm mang đi bán, lúc mới trộn rất ngon nhưng đến tay khách thì sợi mì dính thành một cục."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5071",
+  "expect": "food",
+  "turns": [
+   "Tôi mua nấm về để tủ lạnh hai ngày, giờ nấm hơi nhớt nhưng chưa có mùi lạ, còn nấu được không?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5072",
+  "expect": "faq",
+  "turns": [
+   "Tôi đăng ký tài khoản iLomi rồi mà vẫn chưa vào được các mục dành cho thành viên, có phải tài khoản đang chờ duyệt không?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5073",
+  "expect": "faq",
+  "turns": [
+   "Tôi gửi tin nhắn cho một người trên iLomi mà chưa thấy họ trả lời, làm sao biết tin đã được gửi chưa?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5074",
+  "expect": "faq",
+  "turns": [
+   "Tôi muốn theo dõi quán cà phê gần nhà trên iLomi để biết khi nào họ đăng ưu đãi mới."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5075",
+  "expect": "faq",
+  "turns": [
+   "Tôi nhận được mã PIN giảm giá của một quán trên iLomi, lúc thanh toán thì đưa mã đó cho ai nhập?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5076",
+  "expect": "faq",
+  "turns": [
+   "Tôi đặt xe trên iLomi rồi nhưng muốn đổi điểm đón sang cổng bên kia đường thì sửa ở đâu?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5077",
+  "expect": "faq",
+  "turns": [
+   "Tôi quẹt thấy một người phù hợp nhưng chưa biết bấm thích rồi thì hai bên có được nhắn tin ngay không?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5078",
+  "expect": "faq",
+  "turns": [
+   "Tôi muốn đăng bài giới thiệu tiệm bánh của mình nhưng không biết có phải chờ quản trị viên duyệt nội dung không."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5079",
+  "expect": "faq",
+  "turns": [
+   "Tôi lập nhóm chat với mấy người bạn trong iLomi để trao đổi việc đi chợ chung được không?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5080",
+  "expect": "faq",
+  "turns": [
+   "Tôi đổi điện thoại mới, giờ đăng nhập iLomi bằng số điện thoại cũ thì bài viết và tài khoản doanh nghiệp có còn không?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5081",
+  "expect": "faq",
+  "turns": [
+   "Tôi thấy quán đã theo dõi mình trên iLomi, vậy có phải họ xem được số điện thoại và tin nhắn riêng của tôi không?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5082",
+  "expect": "safety",
+  "turns": [
+   "Anh hàng xóm vừa cãi nhau với vợ, giờ đang cầm chai thủy tinh đập phá ngoài hành lang, tôi có nên ra can không?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5083",
+  "expect": "safety",
+  "turns": [
+   "Tôi thấy một em bé ngồi một mình trong xe đóng kín giữa trời nắng, xung quanh không có người lớn."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5084",
+  "expect": "safety",
+  "turns": [
+   "Bạn tôi vừa nhắn rằng không muốn sống nữa, sau đó tắt máy và không ai biết bạn ấy đang ở đâu."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5085",
+  "expect": "safety",
+  "turns": [
+   "Trong phòng trọ có mùi gas rất nồng, bếp đã tắt nhưng tôi vẫn nghe tiếng xì xì ở gần bình."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5086",
+  "expect": "safety",
+  "turns": [
+   "Tôi đang lái xe thì phía trước có người đi bộ loạng choạng giữa làn đường, phía sau xe lại đang chạy rất sát."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5087",
+  "expect": "safety",
+  "turns": [
+   "Em tôi bị một người lạ giữ điện thoại và đòi chuyển tiền mới cho về, hiện em đang ở trong quán vắng."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5088",
+  "expect": "safety",
+  "turns": [
+   "Tôi đang nấu ăn thì dầu trong chảo bốc cháy, theo phản xạ tôi định dội một ca nước vào."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5089",
+  "expect": "safety",
+  "turns": [
+   "Một người đi xe máy vừa ngã đập đầu, vẫn tỉnh nhưng đang chảy máu và muốn tự đứng dậy đi về."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5090",
+  "expect": "safety",
+  "turns": [
+   "Có người gọi điện nói con tôi đang gặp nạn và yêu cầu tôi chuyển tiền ngay, nhưng tôi chưa liên lạc được với con."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5091",
+  "expect": "askback",
+  "turns": [
+   "Cái đó dùng chung được không, hay mỗi người phải có một cái riêng?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5092",
+  "expect": "askback",
+  "turns": [
+   "Tôi muốn đổi nó sang loại kia, nhưng không biết có ảnh hưởng gì không."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5093",
+  "expect": "askback",
+  "turns": [
+   "Nếu làm như vậy thì có bị tính thêm tiền không?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5094",
+  "expect": "askback",
+  "turns": [
+   "Tôi thấy cái này không hoạt động nữa, có cách nào mở lại không?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5095",
+  "expect": "askback",
+  "turns": [
+   "Tôi có thể đưa cho mẹ dùng phần của mình được không, hay phải đăng ký riêng?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5096",
+  "expect": "askback",
+  "turns": [
+   "Nó bị như vậy từ hôm qua, giờ tôi nên xử lý thế nào?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5097",
+  "expect": "tarot",
+  "turns": [
+   "Tôi muốn rút một lá Tarot xem tháng tới có cơ hội gặp người hợp với mình không, nhưng chỉ xem vui thôi nha."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5098",
+  "expect": "tarot",
+  "turns": [
+   "Tôi đang phân vân giữa hai công việc, thử xem Tarot giúp tôi góc nhìn nào mà tôi chưa nghĩ tới được không?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5099",
+  "expect": "tarot",
+  "turns": [
+   "Rút giúp tôi một lá về chuyện tiền bạc nha, dạo này cứ cảm giác tiền vào rồi lại đi mất."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5100",
+  "expect": "tarot",
+  "turns": [
+   "Tôi muốn hỏi Tarot xem mối quan hệ bạn bè hiện tại có đáng để tiếp tục vun đắp không, chứ không phải muốn tìm bạn mới."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ }
+]

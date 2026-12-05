@@ -14,7 +14,7 @@ import { DRUGS, DRUG_CLAIMS, sourceLine, type DrugFact, type DrugSource } from "
 import INDEX from "@/lib/medkb/index.json";
 import { findIndexedDrug } from "@/lib/lomiDrugIndex";
 import { findFolk, knNote } from "@/lib/lomiFolk";
-import { VR, VN } from "@/lib/viMatch";
+import { VR, VN, dropNegated } from "@/lib/viMatch";
 
 export type MedFood = { name: string; aliases: string[]; verdict: "avoid" | "limit" | "ok" | "good"; note: string; src: number[] };
 export type MedTopic = {
@@ -209,7 +209,17 @@ function standsAlone(a: string, name: string): boolean {
 }
 
 /** Chủ đề được nhắc trong câu (tên dài nhất thắng). Tên ngắn / dễ lẫn (< 4 chữ cái) chỉ nhận khi GÕ ĐÚNG DẤU. */
-export function findMedTopicId(text0: string): string | null {
+export function findMedTopicId(text: string): string | null {
+  // 06/12: phần người dùng CHỐI ("không bị táo bón, …", "không sốt nhưng …") không phải chủ đề — bộ phủ định chung (viMatch.dropNegated).
+  //   Thẻ có TÊN mở đầu bằng chữ phủ định ("Không có âm đạo", "Chưa nói được") thì vẫn tìm trên câu gốc.
+  const d = findMedTopicId0(dropNegated(text));
+  if (d) return d;
+  const o = findMedTopicId0(text);
+  negNamed ??= new Set(NAME_KEYS.filter((k) => /\s(không|chưa|chẳng|chả)\s/u.test(k.acc)).map((k) => k.id));
+  return o && negNamed.has(o) ? o : null;
+}
+let negNamed: Set<string> | undefined;
+function findMedTopicId0(text0: string): string | null {
   // 18/11: "bé NHÀ EM không chịu ăn", "con CỦA TÔI chán ăn" — bỏ phần chỉ người sở hữu để khớp tên thẻ ("bé không chịu ăn")
   const text = text0.replace(/(^|[\s,.])(bé|con|cháu|trẻ)(?: (?:nhà|của) (?:em|tôi|mình|tui|tớ|chị|anh|mk|t)| (?:tôi|mình|tui|tớ|mk))(?=[\s,.]|$)/giu, "$1$2");
   const b = bare(text);

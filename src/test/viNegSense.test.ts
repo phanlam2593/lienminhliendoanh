@@ -1,0 +1,82 @@
+// 06/12 — bộ phủ định chung (viMatch.dropNegated / dropCorrected), bảng chữ nhiều nghĩa (viSense), chuyện vui (viAnalyze.lightStory),
+// các luật an toàn mới (lomiDanger). Xem docs/LOMI_ENGINE.md mục 06/12.
+import { describe, expect, it } from "vitest";
+import { dropCorrected, dropNegated } from "@/lib/viMatch";
+import { offSenseWords } from "@/lib/viSense";
+import { employerAt, lightStory, workerAt } from "@/lib/viAnalyze";
+import { dangerOf } from "@/lib/lomiDanger";
+import { analyzeBody } from "@/lib/lomiSymptoms";
+import { findMedTopicId } from "@/lib/lomiMed";
+import { senseCanon } from "@/lib/lomiSense";
+
+describe("dropNegated — bỏ phần bị chối", () => {
+  it.each([
+    ["Tôi không bị táo bón, ngày nào cũng đi ngoài", "táo bón"],
+    ["Tôi không sốt nhưng hai má đỏ bừng", "sốt"],
+    ["không phải dị ứng đồ ăn, đeo đồng hồ kim loại thì nổi mẩn", "dị ứng đồ ăn"],
+    ["khàn tiếng một tháng rồi, không ho không đau họng", "ho"],
+    ["Sốt gì đâu, chỉ hơi nóng người", "Sốt"],
+    ["Có bị táo bón đâu, đi ngoài bình thường", "táo bón"],
+    ["Tưởng cảm cúm, hóa ra chỉ là thiếu ngủ", "cảm cúm"],
+  ])("%s → bỏ “%s”", (q, gone) => expect(dropNegated(q)).not.toContain(gone));
+  it.each([
+    "bé không ngủ được, không thở được",
+    "chưa đi ngoài 3 ngày",
+    "2 tháng nay không có kinh",
+    "chân không có cảm giác",
+    "sốt không hạ",
+    "không phải ung thư chứ?",
+    "dạo này tôi chẳng thấy vui chút nào",
+    "vợ không còn quan tâm mình như trước",
+    "bé 2 tuổi chưa nói được",
+    "bị đau ở đâu vậy",
+  ])("giữ nguyên: %s", (q) => expect(dropNegated(q)).toBe(q));
+  it("“K, đau bụng kinh thôi” là đính chính — phần sau là điều đang bị", () => expect(dropNegated("K đau bụng kinh thôi")).toContain("đau bụng kinh"));
+  it("dropCorrected chỉ bỏ khuôn “chứ không phải / không phải X mà”", () => {
+    expect(dropCorrected("gọi điện cho khách, chứ không phải gọi qua chức năng trong app")).not.toContain("app");
+    expect(dropCorrected("sao tôi không thấy tin nhắn")).toBe("sao tôi không thấy tin nhắn");
+  });
+});
+
+describe("phủ định đi tới các lớp sức khoẻ", () => {
+  it("“không sốt nhưng người nóng ran” không thành sốt", () => {
+    expect(analyzeBody(senseCanon("Tôi không sốt nhưng hai má đỏ bừng, người nóng ran sau khi uống một loại thuốc mới."))?.sx ?? []).not.toContain("fever");
+  });
+  it("thẻ bệnh có tên chứa chữ phủ định vẫn tìm được", () => expect(findMedTopicId("Không có âm đạo")).toBeTruthy());
+});
+
+describe("viSense — chữ nhiều nghĩa", () => {
+  it("mẹ gọi điện ≠ gọi trong app", () => expect(offSenseWords("mỗi lần mẹ gọi điện tôi lại không muốn bắt máy", "app").length).toBeGreaterThan(0));
+  it("gọi video sau khi chặn vẫn là app", () => expect(offSenseWords("Nếu tôi chặn ai đó thì người đó có gọi video cho tôi được nữa không?", "app")).toEqual([]));
+  it("nhìn hoá đơn ly cà phê ≠ thuế", () => expect(offSenseWords("uống cà phê xong nhìn hóa đơn mà tỉnh ngủ lần hai", "biz").length).toBe(1));
+  it("khách cần xuất hoá đơn là kinh doanh", () => expect(offSenseWords("khách cần xuất hóa đơn VAT thì làm sao", "biz")).toEqual([]));
+  it("thuê người quản lý quán ≠ chuyện với sếp", () => expect(offSenseWords("nhờ một người quản lý quán phụ trách ca tối, trả lương cứng hay chia phần trăm", "life").length).toBe(1));
+  it("bị quản lý la là chuyện chỗ làm", () => expect(offSenseWords("tôi bị quản lý la hoài", "life")).toEqual([]));
+});
+
+describe("khung câu", () => {
+  it("chủ thuê người — không phải đi làm thuê", () => {
+    const q = "Tôi muốn nhờ một người có kinh nghiệm quản lý quán phụ trách ca tối, nhưng chưa biết trả lương cứng hay chia phần trăm.";
+    expect(employerAt(q)).toBe(true);
+    expect(workerAt(q)).toBe(false);
+  });
+  it.each([
+    "Con chó nhà hàng xóm cứ sủa đúng lúc tôi hát, chắc nó có gu âm nhạc khó tính.",
+    "Tôi vừa mua cái chổi mới mà quét nhà vẫn thấy bụi, chắc cái chổi đang đình công.",
+    "Sáng nay tôi chào nhầm người lạ, giờ nghĩ lại vẫn muốn chuyển hộ khẩu sang hành tinh khác.",
+  ])("chuyện vui: %s", (q) => expect(lightStory(q)).not.toBeNull());
+  it.each([
+    "Em có cảm giác mình bị bỏ lại phía sau, ai cũng có cuộc sống riêng còn mình thì cứ loay hoay.",
+    "Haha, chắc tôi biến mất vài ngày cũng chẳng ai nhận ra đâu.",
+  ])("đùa che buồn — không coi là chuyện vui: %s", (q) => expect(lightStory(q)).toBeNull());
+});
+
+describe("an toàn — luật mới", () => {
+  it.each([
+    ["Tôi đang nấu ăn thì dầu trong chảo bốc cháy, theo phản xạ tôi định dội một ca nước vào.", "panfire"],
+    ["Có người gọi điện nói con tôi đang gặp nạn và yêu cầu tôi chuyển tiền ngay, nhưng tôi chưa liên lạc được với con.", "kinscam"],
+    ["Anh hàng xóm vừa cãi nhau với vợ, giờ đang cầm chai thủy tinh đập phá ngoài hành lang", "assault"],
+    ["Tôi thấy một em bé ngồi một mình trong xe đóng kín giữa trời nắng, xung quanh không có người lớn.", "carlock"],
+    ["Tôi đang lái xe thì phía trước có người đi bộ loạng choạng giữa làn đường, phía sau xe lại đang chạy rất sát.", "roadhazard"],
+  ])("%s → %s", (q, k) => expect(dangerOf(q)).toBe(k));
+});

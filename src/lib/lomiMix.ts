@@ -8,9 +8,20 @@ export type MixReply = { text: string; health?: boolean; heart?: boolean };
 const T = (s: string) => ` ${normalizeVi(s)} `;
 
 // ── bạo lực gia đình: say xỉn đập đồ / đánh — an toàn trước, không coi là "vợ chồng nhạt" ──
-const DV = VN(/\b((say|xỉn|nhậu|uống rượu)( \S+){0,5} (đập đồ|đập phá|ném đồ|đánh|chửi bới|đuổi|doạ|dọa)|đập phá đồ|đập đồ)\b/); // "ba đánh mẹ" có luồng riêng (bạo lực với người thân)
+const DV = VN(/\b((say|xỉn|nhậu|uống rượu)( \S+){0,5} (đập đồ|đập phá|ném đồ|đánh|chửi bới|đuổi|doạ|dọa)|đập phá đồ|đập đồ)\b/);
+// 06/12 (bộ GPT-5201–5236): bị người nhà mắng chửi / đe doạ / đánh THƯỜNG XUYÊN (kể cả nói "cười cho qua") — bạo lực gia đình, không phải chuyện đầu óc
+const DV_HOME = VN(/\b(bị )?(người thân|người nhà|bố|ba|mẹ|má|chồng|vợ|anh trai|chị gái|gia đình|cha|bố dượng|mẹ kế)( \S+){0,3} (mắng chửi|chửi bới|chửi|đánh đập|đánh|đe doạ|đe dọa|bạo hành|hành hạ)( \S+){0,4} (suốt|hoài|hằng ngày|hàng ngày|thường xuyên|mỗi ngày|liên tục|mãi)\b|\bở nhà bị( \S+){0,4} (đánh|đe doạ|đe dọa|bạo hành|hành hạ)\b/); // "ba đánh mẹ" có luồng riêng (bạo lực với người thân)
 const DV_FOLLOW = VN(/\b(sợ|lo|tối nay|lại uống|lại say|lại nhậu|làm sao|phải làm gì|nên làm gì|bỏ đi|ly hôn|chịu không nổi)\b/);
-function dvText(planNow: boolean, who: string, drunk = true): string {
+function dvText(planNow: boolean, who: string, drunk = true, home = false): string {
+  if (home)
+    return [
+      "Bị người nhà mắng chửi, **đe doạ** thường xuyên là một dạng **bạo lực gia đình** — không phải chuyện bạn phải cười cho qua hay tự chịu 💚 Bạn không có lỗi.",
+      "• Đang bị đánh, đe doạ hoặc thấy **nguy hiểm ngay** → gọi **113**, sang nhà người thân / hàng xóm",
+      "• Kể cho **một người tin cậy** biết (bạn thân, người lớn khác trong họ hàng, thầy cô), hẹn một câu báo hiệu khi cần họ tới / gọi giúp",
+      "• Giữ lại **tin nhắn, ghi âm** những lần bị đe doạ",
+      "• Có thể tìm hỗ trợ ở **công an phường**, **Hội Liên hiệp Phụ nữ phường / xã**; dưới 16 tuổi thì gọi tổng đài bảo vệ trẻ em **111** (miễn phí, 24/7)",
+      "\nBạn có đang an toàn ngay lúc này không?",
+    ].join("\n");
   return [
     planNow
       ? `Tối nay ${who === "Chồng" ? "ảnh" : "người đó"} lại uống mà bạn đã thấy sợ — mình **chuẩn bị trước cho an toàn** nha 💚 Say rồi đập đồ là dấu hiệu bạo lực, không phải chuyện giận nhau thường.`
@@ -101,6 +112,7 @@ export function mixReply(raw: string, prevUser: string[], lastAssistant = ""): M
   const pu = prevUser.slice(-3).map(T);
   const thread = pu.join(" ") + n;
 
+  if (DV_HOME.test(n) && !DV.test(n)) return { text: dvText(false, "Người nhà", false, true), heart: true };
   if (DV.test(n) || (pu.some((t) => DV.test(t)) && DV_FOLLOW.test(n)))
     return { text: dvText(VN(/\b(tối nay|lại uống|lại say|lại nhậu)\b/).test(n), VN(/\b(chồng|ck|ông xã|ảnh|ổng)\b/).test(thread) ? "Chồng" : "Người nhà", VN(/\b(say|xỉn|nhậu|uống rượu|rượu|bia)\b/).test(thread)), heart: true };
 

@@ -19,7 +19,8 @@ import { cookTip, rawFoodTip } from "@/lib/lomiCookTips";
 import { nutrientReply as deficiencyReply, deficiencyHint } from "@/lib/lomiDeficiency";
 import { symptomKbReply, kbNearest, KB_MIN, KB_GAP } from "@/lib/lomiSymptomKb";
 import { faqNearest } from "@/lib/lomiFaqSem";
-import { violenceNow, stalkedNow, escapeWish, bodyComplaint, appIntent, bizAct, feelingStory, focusOf, ironic, otherGoodNews, otherOwnerText, workerAt, notPlaceSeek, notDistress } from "@/lib/viAnalyze";
+import { offSenseWords } from "@/lib/viSense";
+import { lightStory, violenceNow, stalkedNow, escapeWish, bodyComplaint, appIntent, bizAct, feelingStory, focusOf, ironic, otherGoodNews, otherOwnerText, workerAt, notPlaceSeek, notDistress } from "@/lib/viAnalyze";
 import { useLanguage } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { LomiMascot, type LomiMood } from "@/components/LomiMascot";
@@ -1800,7 +1801,7 @@ export function AiChat({
       // (04/12: câu ngắn nối lượt trước — "Có người đang đập cửa nhà em" / "Em ở một mình" — đọc chung với câu người dùng vừa gửi trước đó)
       const prevUserD = [...msgs].reverse().find((m) => m.role === "user")?.content;
       const dkNow = dangerOf(rawNow) ?? (prevUserD && rawNow.trim().split(/\s+/).length <= 8 && !(prevA && isSafetyReply(prevA)) ? dangerOf(`${prevUserD}. ${rawNow}`) : null);
-      if (!en && (!isSafetyReply(reply) || /^(carlock|gas|wire|accident|robbed|elevator|arson|harmother|battery|fire|scam|scamwarn|shock|headthin)$/.test(dkNow ?? ""))) {
+      if (!en && (!isSafetyReply(reply) || /^(carlock|gas|wire|accident|robbed|elevator|arson|harmother|battery|fire|scam|scamwarn|shock|headthin|panfire|kinscam|roadhazard|assault)$/.test(dkNow ?? ""))) {
         const dk = dkNow;
         // (bị chó cắn: lớp sức khoẻ đã nói tới bệnh dại thì giữ nguyên)
         // (thay lời an toàn chung bằng lời riêng thì GIỮ các cờ mạch an toàn của câu cũ — lượt sau còn theo đúng mạch)
@@ -2074,6 +2075,18 @@ export function AiChat({
         reply = { role: "assistant", content: healthTriage(rawNow), local: true, routed: "grp-health", health: {} };
       else if (ctG && ctG.label === "askback" && ctG.p >= 0.6 && (stuckG || listenG) && rawNow.trim().split(/\s+/).length <= 12)
         reply = { role: "assistant", content: "Bạn đang nói tới chuyện nào ha 🤔 Kể Lomi nghe cụ thể hơn một chút (đang hỏi về cái gì, chọn giữa những gì) để Lomi trả lời đúng ý nha.", local: true, routed: "grp-askback" };
+      // 06/12: chuyện vui / tự giễu nhận bằng CHỮ (viAnalyze.lightStory) — khi bộ phân loại chưa đủ chắc mà Lomi chỉ "nghe nè" / bí / ôm an ủi
+      else if (lightStory(rawNow) && (stuckG || listenG || (!!(reply.heart || reply.heartListen || reply.talk) && !reply.thread))) {
+        const kind = lightStory(rawNow)!;
+        const L: Record<string, string[]> = {
+          person: ["Haha, nghe như nó có chính kiến riêng thật 😆 Mấy món đồ trong nhà đôi khi khó chiều ghê. Rồi bạn xử lý sao?", "Trời, “nhân vật” này có cá tính dữ 🤭 Lomi hóng phần tiếp theo nè — nó chịu hợp tác chưa?", "Nghe mà Lomi bật cười 😄 Đồ vật với thú cưng mà có ý kiến riêng là cả nhà vui hẳn. Còn chuyện nào như vậy nữa không?"],
+          hyper: ["Haha, một pha nhỏ mà cảm xúc hoành tráng ghê 😆 Ai cũng có những lúc vậy mà. Giờ nghĩ lại còn thấy buồn cười không?", "Trời ơi nghe mà Lomi cười theo luôn 🤭 Kỷ niệm kiểu này kể lại lúc nào cũng vui. Rồi sau đó sao nữa?", "Một ngày có “pha” như vậy là đủ màu rồi 😄 Bạn hay gặp mấy chuyện dở khóc dở cười vậy không?"],
+          pet: ["Dễ thương xỉu 😻 Mấy bé thú cưng làm ngày thường nhẹ nhàng hẳn. Bé có hay làm trò vậy không?", "Nghe thôi đã thấy cưng rồi 🐾 Lomi thích mấy chuyện nhỏ nhỏ như vậy lắm. Còn gì vui nữa kể Lomi nghe đi!"],
+        };
+        let h = 0;
+        for (const ch of rawNow) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+        reply = { role: "assistant", content: L[kind][h % L[kind].length], local: true, routed: "grp-chat" };
+      }
       else if (ctG && ctG.label === "chat" && ctG.p >= 0.65 && ctG.p - ctG.second >= 0.3 && !readVi(rawNow).sig.feeling &&
         (stuckG || listenG ||
           // câu kể chuyện vui / tự giễu ("đi 3 bước dính bùn liền trời ơi", "cháy đen cái chảo =)))") mà Lomi định ôm an ủi
@@ -4518,7 +4531,7 @@ export function AiChat({
         const sickMeal = th0?.kind === "care" && (th0.idle ?? 0) < 2 && VN(/\b(nên|cho .{1,15} ăn|kiêng|được ăn)\b/).test(normalizeVi(q));
         // ("thiếu vitamin D nên ăn gì", "gout nên ăn gì" — nêu một bệnh / tình trạng có trong kho kiến thức thì là hỏi ăn uống theo bệnh.)
         // (23/10: nêu một nơi — "ở Nha Trang ăn gì ngon" — thì tìm quán ở đúng nơi đó, không gợi món theo giờ ở đây)
-        if (ei?.intent === "food_suggest" && !sickMeal && !findMedId(q) && !illMeal(q) && !nutrientOf(q) && !detectPlace(q)) return replyDishes(q, ei.drink);
+        if (ei?.intent === "food_suggest" && !offSenseWords(raw, "life").length && !sickMeal && !findMedId(q) && !illMeal(q) && !nutrientOf(q) && !detectPlace(q)) return replyDishes(q, ei.drink);
         // Vừa hỏi khẩu vị cho một món → câu trả lời khẩu vị ngắn ("nhiều phô mai") → tìm quán món đó.
         //     (Câu tự nói rõ một loại chỗ khác — "quán nào gần đây có spa?" — thì không phải trả lời khẩu vị.)
         //     (Nhắc lại chính món đó kèm kiểu — "lẩu thái" khi đang hỏi khẩu vị lẩu — cũng là câu trả lời khẩu vị.)
@@ -5147,7 +5160,7 @@ export function AiChat({
     if (!forceAi && !en && !gateSkip && !bizOpening && !tellMe && !appFeat) {
       const it = detectSearch(q);
       // "Hôm nay ăn gì / uống gì" → gợi ý món trước (chọn món rồi mới tìm quán).
-      if (it && (it.mode === "eat" || it.mode === "drink") && !detectDish(q) && !illMeal(q) && !nutrientOf(q)) return replyDishes(q, it.mode === "drink");
+      if (it && (it.mode === "eat" || it.mode === "drink") && !offSenseWords(raw, "life").length && !detectDish(q) && !illMeal(q) && !nutrientOf(q)) return replyDishes(q, it.mode === "drink");
       // Hỏi thẳng một món ("quán phở nào ngon", "muốn ăn lẩu") → tìm quán có món đó luôn.
       if (it && it.mode !== "go") {
         const d = detectDish(q);

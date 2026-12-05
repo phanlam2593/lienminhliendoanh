@@ -526,8 +526,47 @@ export const VR = (re: RegExp): RegExp => re;
  * "không ngủ được", "không ăn được" vẫn giữ nguyên vì đó là triệu chứng, không phải lời chối.
  * Dùng chung để các lớp dò chủ đề hiểu phủ định giống bộ đọc triệu chứng (lib/lomiSymptoms).
  */
+// 06/12 — MỘT bộ phủ định dùng chung cho mọi lớp dò bệnh / triệu chứng / kiến thức sức khoẻ (trước đây mỗi lớp một kiểu,
+//   sót chỗ này vá chỗ kia). Phần bị chối kết thúc ở dấu câu hoặc từ nối mở vế mới.
+const NEG_STOP = "(?:mà|ma|chỉ|chi|nhưng|nhung|thôi|thoi|mình|minh|là|la|thì|lại|vẫn|cũng|giờ|khi|lúc|mỗi|sau|từ|do|vì|tại|nên|ở|trước|hồi|tự)";
+const NEG_SPAN = `((?:\\s+(?!${NEG_STOP}(?:\\s|$))[^\\s,.;!?]+){1,4})`;
+// Chối có chữ đệm: "không bị / không có / không phải (là) / không kèm / không còn / không hề…"
+const NEG_PART = new RegExp(`(^|[\\s,.;!?])(?:không|khong|ko|k|hông|hong|chẳng|chả|chưa|chua|đâu có|chứ không|khỏi)\\s+(?:hề\\s+)?(?:có\\s+|co\\s+)?(?:phải|phai|bị|bi|có|co|mắc|mac|hỏi|hoi|nói|noi|kể|ke|bàn|cần|còn|thấy|thay|kèm|kem|liên quan|lien quan)(?:\\s+là)?(?:\\s+(?:về|ve|chuyện|chuyen|tới|toi|đến|den|gì|gi))?${NEG_SPAN}`, "giu");
+// Chối TRẦN ("không sốt", "chẳng ho", "không mất ngủ") — chỉ khi chữ ngay sau là tên một triệu chứng / cảm xúc;
+//   "không ngủ được", "không thở được", "chưa đi ngoài" là ĐANG BỊ → không đụng.
+const NEG_BARE = new RegExp(`(^|[\\s,.;!?])(?:không|chẳng|chả|chưa|hông)(?:\\s+hề)?(?=\\s+(?:sốt|ho|đau|ngứa|sưng|nôn|ói|buồn nôn|tiêu chảy|táo bón|chóng mặt|choáng|mất ngủ|dị ứng|sổ mũi|nghẹt mũi|khó thở|tức ngực|mệt|ghen|giận|sợ|lo|buồn|chảy máu|nổi mẩn|rát|tê)(?:\\s|$|[,.;!?]))${NEG_SPAN}`, "giu");
+// Phần sau lời chối mà thật ra là ĐANG THIẾU một chức năng ("không có kinh", "không có cảm giác ở chân", "không còn sức") → là triệu chứng, giữ.
+// Chối một trạng thái TỐT ("chẳng thấy vui", "không còn hứng thú", "không thấy đói") là đang KỂ điều không ổn → giữ nguyên.
+//   Chối một việc người khác LẼ RA làm ("vợ không còn quan tâm", "không còn hỏi han") là đang than → giữ.
+//   Chữ ngay sau là "được / nổi" ("chưa nói được", "không ăn nổi") là KHÔNG LÀM ĐƯỢC → giữ.
+const NEG_KEEP = /^\s*(kinh|cảm giác|sức(?! khoẻ| khỏe)|lực|mạch|nhịp|hơi|phản xạ|phản ứng|ý thức|tri giác|nước tiểu|phân|tiếng|máu|tim|vui|hạnh phúc|ổn|khoẻ|khỏe|ngon|hứng|động lực|thích|yêu|muốn|đói|thèm|ý nghĩa|bình yên|thoải mái|tự tin|an toàn|ai|quan tâm|để ý|hỏi han|thương|chăm sóc|nói chuyện|nhắn|gọi|rep|trả lời|nghe lời|tôn trọng|tin|được|nổi)(?![\p{L}])/iu;
 export function dropNegated(text: string): string {
   const s = text.normalize("NFC");
-  const re = /(^|[\s,.;!?])(?:không|khong|ko|k|hông|hong|chẳng|chả|chưa|chua|đâu có|chứ không|khỏi)\s+(?:có\s+|co\s+)?(?:phải|phai|bị|bi|có|co|mắc|mac|hỏi|hoi|nói|noi|kể|ke|bàn|cần|còn|thấy|thay|kèm|kem|liên quan|lien quan)(?:\s+(?:về|ve|chuyện|chuyen|tới|toi|đến|den|gì|gi))?((?:\s+(?!(?:mà|ma|chỉ|chi|nhưng|nhung|thôi|thoi|mình|minh|là|la)(?:\s|$))[^\s,.;!?]+){1,4})/giu;
-  return s.replace(re, "$1 ").replace(/\s+/g, " ").trim();
+  // ("K, đau bụng kinh thôi", "không, đau đầu thôi" — chữ "không" đầu câu là TRẢ LỜI "không" rồi đính chính, phần sau là điều đang bị)
+  if (/^\s*(k|ko|không|hông)[\s,]+[^,.;!?]+\s(thôi|à|á)\s*[.!…]*\s*$/iu.test(s) && !/(^|\s)(chỉ|mà|nhưng)\s/iu.test(s)) return s.replace(/^\s*(k|ko|không|hông)[\s,]+/iu, "");
+  // ("không phải ung thư chứ?", "không phải sốt xuất huyết đúng không?" là LO và hỏi lại — chưa chối gì)
+  if (/(chứ|đúng không|phải không|hả|à|ha)\s*[?!.…]*\s*$/iu.test(s) && /(?:^|\s)(không|đâu) phải/iu.test(s) && !/(mà|chỉ|nhưng)\s/iu.test(s)) return s;
+  const cut = (m: string, lead: string, span: string) => (NEG_KEEP.test(span) ? m : `${lead} `);
+  return s.replace(NEG_PART, cut).replace(NEG_BARE, cut)
+    // chối đặt SAU: "sốt gì đâu, chỉ hơi nóng người" / "có bị táo bón đâu" ("đau ở đâu", "khám ở đâu" là hỏi CHỖ → không đụng)
+    .replace(/(^|[,.;!?]\s*|\s(?:là|thì|mà|nhưng)\s)((?:[^\s,.;!?]+\s+){0,2}[^\s,.;!?]+)\s+gì\s+đâu(?=\s*(?:[,.;!?]|$|\s))/giu, (m, lead: string, span: string) => (NEG_KEEP.test(span) || /(^|\s)(ở|chỗ|nơi)(\s|$)/iu.test(span) ? m : `${lead} `))
+    .replace(/(^|[\s,.;!?])(?:có|chả|chẳng)\s+(?:bị\s+)?((?:[^\s,.;!?]+\s+){0,2}[^\s,.;!?]+)\s+đâu(?=\s*(?:[,.;!?]|$|\s(?:mà|chỉ|nhưng|thôi|nha|nè)))/giu, (m, lead: string, span: string) => (NEG_KEEP.test(span) || /(^|\s)(ở|chỗ|nơi|tiền|thời gian|ai|gì)(\s|$)/iu.test(span) ? m : `${lead} `))
+    // nhận định cũ đã bỏ: "tưởng (bị) cảm cúm, hoá ra chỉ thiếu ngủ", "cứ nghĩ bị sốt nhưng đo thì bình thường"
+    .replace(/(^|[\s,.;!?])(?:cứ tưởng|tưởng|cứ nghĩ|tưởng đâu|ngỡ)\s+(?:là\s+)?(?:bị\s+)?(?:[^\s,.;!?]+\s*){1,5}?(?=[,;]|\s(?:hoá ra|hóa ra|ai dè|nhưng|mà|té ra|thì ra))/giu, "$1 ")
+    // chuyện ĐÃ QUA: "hồi trước bị táo bón, giờ đi ngoài bình thường"
+    .replace(/(^|[\s,.;!?])(?:hồi trước|trước đây|hồi xưa|ngày trước)\s+(?:hay\s+|từng\s+)?(?:bị\s+)?(?:[^\s,.;!?]+\s*){1,5}?(?=,?\s*(?:giờ|bây giờ|nay|giờ thì)\s+(?:hết|không|đỡ|khỏi|bình thường|đi|ăn|ngủ|ổn))/giu, "$1 ")
+    .replace(/\s+/g, " ").trim();
+}
+
+/**
+ * 06/12 — bỏ phần người dùng ĐÍNH CHÍNH là không phải ("gọi cho khách, CHỨ KHÔNG PHẢI gọi qua chức năng trong app",
+ * "không phải dị ứng đồ ăn mà là…"). Hẹp hơn dropNegated: chỉ khuôn "không phải / chứ không phải / đâu phải", để các lớp mà chữ
+ * phủ định thường mang nghĩa thật ("không thấy tin nhắn", "không có nút gọi") vẫn đọc đúng.
+ */
+export function dropCorrected(text: string): string {
+  const s = text.normalize("NFC");
+  return s
+    .replace(/(^|[\s,.;!?])(?:chứ|mà)\s+(?:không|chẳng|đâu)\s+phải\s+(?:là\s+)?[^,.;!?]*/giu, "$1 ")
+    .replace(/(^|[\s,.;!?])(?:không|chẳng|đâu)\s+phải\s+(?:là\s+)?[^,.;!?]{1,60}?(?=,?\s+mà\s)/giu, "$1 ")
+    .replace(/\s+/g, " ").trim();
 }

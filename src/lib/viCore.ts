@@ -14,7 +14,7 @@ import { normalizeVi, matchFaq } from "@/lib/lomiFaq";
 import { VN } from "@/lib/viMatch";
 import { senseCanon } from "@/lib/lomiSense";
 import { expandTeen, crisisReply } from "@/lib/lomiChat";
-import { conceptsIn, type Concept } from "@/lib/viLexicon";
+import { conceptsIn, conceptsAsserted, type Concept } from "@/lib/viLexicon";
 import {
   appIntent, bizAct, bodyComplaint, escapeWish, feelingStory, ironic, otherOwner, reportOther,
   selfEndFrame, stalkedNow, violenceNow, workerAt,
@@ -180,7 +180,7 @@ export function readVi(text: string): ViDoc {
   if (hit) return hit;
   const teen = expandTeen(key);
   const canon = senseCanon(teen);
-  const doc: ViDoc = { text: key, bare: normalizeVi(key), teen, canon, concepts: conceptsIn(normalizeVi(canon)), sig: makeSig(key, canon) };
+  const doc: ViDoc = { text: key, bare: normalizeVi(key), teen, canon, concepts: conceptsAsserted(canon), /* 06/12: phần bị chối không gợi khái niệm */ sig: makeSig(key, canon) };
   if (DOCS.size > 200) DOCS.delete(DOCS.keys().next().value as string);
   DOCS.set(key, doc);
   return doc;
