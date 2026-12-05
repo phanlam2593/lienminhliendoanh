@@ -67,7 +67,7 @@ const TIPS: Tip[] = [
     "🥢 **Cuốn gỏi không rách, không nhũn**:\n• Nhúng bánh tráng **thật nhanh** qua nước (hoặc lau ướt bằng khăn), đừng ngâm\n• Nhân để **ráo nước**, cuốn chặt tay\n• Cuốn xong để trên đĩa khô, đừng xếp chồng sát nhau; phủ khăn ẩm nếu chưa ăn liền"),
   T("banh-xeo", VN(/\b(bánh xèo|bánh khọt)\b/), VN(/\b(giòn|bị mềm|mềm|ỉu|không giòn)\b/),
     "🥞 **Bánh xèo giòn lâu**:\n• Bột gạo pha thêm chút **bột năng / bột chiên giòn**, nước cốt dừa, để bột nghỉ 30 phút\n• Chảo **thật nóng**, đủ dầu, **đổ mỏng**, chiên lửa vừa lâu hơn chút cho khô giòn\n• Bánh chín để trên rổ / vỉ cho thoát hơi, đừng chồng lên nhau"),
-  T("noodle", VN(/\b(mì gói|mì tôm|mì ăn liền)\b/), VN(/\b(chế biến|biến tấu|món gì|làm gì|nhàm|đỡ ngán)\b/),
+  T("noodle", VN(/\b(mì gói|mì tôm|mì ăn liền)\b/), VN(/\b(bớt mặn|đỡ mặn|ít mặn|lành mạnh|đỡ hại|bớt hại|chế biến|biến tấu|món gì|làm gì|nhàm|đỡ ngán)\b/),
     "🍜 **Biến tấu mì gói**:\n• **Mì xào**: trụng mì, xào với trứng, rau cải, xúc xích / thịt\n• **Mì trộn**: dùng gói gia vị + chút sa tế, hành phi, trứng ốp la\n• **Mì nấu** kèm trứng, nấm, rau, đậu hũ cho đủ chất\n• Mì gói nhiều muối — nên bớt gói gia vị, ăn kèm rau"),
   T("yogurt", VN(/\b(sữa chua)\b/), VN(/\b(chế biến|làm món|món gì|tận dụng|ướp|làm sốt|nước sốt)\b/),
     "🥛 **Tận dụng sữa chua không đường**:\n• **Sốt salad**: sữa chua + nước cốt chanh + tỏi băm + chút mật ong, muối, tiêu\n• **Ướp gà / thịt** 2–4 tiếng trong tủ lạnh cho mềm thịt\n• Sinh tố trái cây, sữa chua trái cây + yến mạch\n• Thay một phần kem / sữa khi làm bánh"),
@@ -131,7 +131,7 @@ const TIPS: Tip[] = [
     "🍌 **Làm kem trái cây không cần máy xay**: chuối (hoặc xoài, bơ) chín kỹ, **dầm thật nhuyễn bằng nĩa / chày**, trộn chút sữa đặc hoặc sữa chua, cho vào hộp kín đông đá; **cứ 30–45 phút lấy ra cào xới bằng nĩa** 3–4 lần cho kem mịn, không đóng đá cục. Sinh tố thì dầm nhuyễn rồi lắc với sữa + đá trong bình kín."),
   T("veg-broth", VN(/\b(lẩu chay|lẩu nấm|nước dùng chay|nước lèo chay|canh chay|lẩu)\b/), VN(/\b(không (có |dùng |cần )?(xương|nước hầm|nước dùng)|không hầm xương|thay xương|chay)\b/),
     "🍄 **Nước dùng không xương** vẫn ngọt: hầm **củ cải trắng, cà rốt, bắp (ngô), su su, hành tây** 30–45 phút; thêm **nấm khô (nấm hương, nấm đông cô) ngâm lấy cả nước**, vài lát táo / lê cho ngọt thanh; nêm muối, đường phèn, nước tương. Nấm tươi cho vào sau cùng để giữ giòn."),
-  T("stale-bread", VN(/\b(bánh mì)\b/), VN(/\b(cứng|để qua (ngày|đêm)|cũ|bị khô|khô|để lâu|mấy hôm)\b/),
+  T("stale-bread", VN(/\b(bánh mì)\b/), VN(/\b(mềm ỉu|ỉu|bị mềm|hết giòn|giòn lại|cứng|để qua (ngày|đêm)|cũ|bị khô|khô|để lâu|mấy hôm)\b/),
     "🥖 **Bánh mì cũ, cứng**: phun chút nước rồi nướng lại 3–5 phút là giòn như mới; hoặc làm **bánh mì nướng bơ tỏi / bơ đường**, **cắt hạt lựu chiên giòn** ăn với súp, **xay làm bột chiên xù**, hay ngâm trứng sữa áp chảo (bánh mì nướng kiểu Pháp). Bánh có đốm mốc thì bỏ cả ổ, đừng cắt bỏ phần mốc rồi ăn."),
   T("burnt-pot", VN(/\b(nồi|chảo|thịt kho|cá kho|cơm|canh|cháo|món)\b/), VN(/\b(cháy (khét )?đáy|bị khét|khét đáy|cháy khét|bị cháy)\b/),
     "🔥 **Món bị cháy đáy**: tắt bếp ngay, **đừng khuấy**, múc phần bên trên sang nồi khác (đừng vét đáy); nếm thử — còn mùi khét nhẹ thì thả vài lát hành tây / khoai tây, đun lại vài phút cho hút bớt mùi. Khét nặng, đắng thì nên bỏ. Nồi cháy: ngâm nước + baking soda (hoặc giấm) rồi đun sôi, chà nhẹ."),
@@ -143,6 +143,9 @@ const TIPS: Tip[] = [
     "🍚 **Xôi không sượng**: **ngâm nếp 4–6 tiếng** (đậu xanh ngâm riêng), để ráo; hấp lửa lớn khi nồi đã sôi mạnh, giữa chừng **rưới chút nước muối / vẩy nước và đảo đều**. Xôi đã sượng: rưới thêm ít nước nóng, trộn đều, hấp tiếp 10–15 phút."),
   T("airfryer-nuts", VN(/\b(hạt điều|đậu phộng|lạc|hạt|óc chó|hạnh nhân)\b/), VN(/\b(nồi chiên không dầu|lò nướng|air fryer)\b/),
     "🥜 **Rang hạt bằng nồi chiên không dầu** được: trải một lớp mỏng, **140–160°C khoảng 8–12 phút**, cứ 3–4 phút lắc giỏ một lần; hạt nhỏ dễ bay nên có thể đậy bằng lá nhôm có đục lỗ. Lấy ra hạt còn hơi mềm, nguội sẽ giòn — đừng để quá vì cháy rất nhanh ở phút cuối."),
+  // 05/12 (bộ GPT-3601–3900 đợt 2): "nước chấm chay ăn với rau luộc" — trước trượt hết vì mẹo nước chấm chỉ có nước mắm
+  T("dip-chay", VN(/\b(nước chấm|nước tương chấm|tương chấm|nước mắm)\b/), VN(/\b(chay|không (dùng |có )?(nước )?mắm|người ăn chay)\b/),
+    "🥢 **Nước chấm chay** (chấm rau luộc, đậu hũ, gỏi cuốn):\n• **Nước tương chua ngọt**: 2 muỗng nước tương + 1 muỗng đường + 1 muỗng nước cốt chanh (hoặc giấm) + 3–4 muỗng nước ấm, khuấy tan đường rồi thêm ớt băm\n• **Kho quẹt chay**: nước tương + đường thắng sệt với chút tiêu, ớt — chấm rau luộc rất hợp\n• Có **nước mắm chay** bán sẵn thì pha y như nước mắm thường\n💡 Nếm lại rồi chỉnh chua / ngọt / mặn theo khẩu vị nhà mình."),
   T("nuoc-cham", VN(/^(?!.*\b(chiên|kho|rim|xào|nướng|đậu phộng|tương|sốt) nước mắm|.*\b(đậu phộng|tương đen|bơ đậu)\b).*\b(nước mắm chua ngọt|nước chấm|mắm nêm|pha nước mắm|nước mắm pha|nước mắm)\b/), VN(/\b(chua ngọt|pha|tỉ lệ|chấm (gỏi|bánh|bún|thịt|chả|nem))\b/),
     "🥢 **Nước mắm chua ngọt** (chấm gỏi cuốn, bánh ướt, bún): tỉ lệ dễ nhớ **1 mắm : 1 đường : 1 chanh (hoặc giấm) : 3–4 nước ấm**; khuấy tan đường rồi mới cho tỏi ớt băm để nổi đẹp. Mắm nêm: mắm nêm lọc + đường + nước thơm (dứa) xay + tỏi ớt, khuấy đều; nếm lại theo khẩu vị nhà mình."),
   // (03/12 đợt 11)

@@ -207,6 +207,11 @@ const RULES: Rule[] = [
       return { text: tail ? `${pick(GREET_TEEN)} ${tail}` : pick(GREET_TEEN) };
     },
   },
+  // 05/12 tối: "alo alo, có ai ở nhà không", "có ai ở đó không", "ê có ai không" — gọi thử xem có người đáp
+  {
+    re: VN(/^((alo|a lô|ê|hello|hê lô)( (alo|a lô))* ?,? ?)?(có ai|ai) (ở nhà|ở đó|ở đây|đó|đây|trực|online|không|hông|ko)( (không|hông|ko|k|vậy|ta|nè))?$|^(alo|a lô)( (alo|a lô))+$/),
+    reply: () => ({ text: pick(["Có Lomi đây nè 🙋 Bạn cần gì cứ nói nha!", "Alo, Lomi nghe rõ nè 📞 Bạn cần gì nè?"]) }),
+  },
   // "Lomi ơi" / gọi tên → dạ
   {
     re: VN(/^(lomi|lomi à|lomi ạ|lomi a|lomi ơi+( .*)?|lomi .* ơi)$/),
@@ -503,6 +508,12 @@ const RULES: Rule[] = [
         "Nó không suy nghĩ như người, mà đoán câu trả lời hợp lý nhất dựa trên những gì đã học — nên đôi khi vẫn sai, chuyện quan trọng thì nên kiểm tra lại.\n\n" +
         "Ví dụ quen thuộc: Google Dịch, mạng xã hội gợi ý video, trợ lý ảo trên điện thoại 😄",
     }),
+  },
+  // 05/12 tối (bộ GPT-3601–3900 đợt 2): "sao gọi là Lomi vậy", "tên Lomi nghĩa là gì" — trả lời điều chắc chắn (tên theo app iLomi), không bịa ý nghĩa
+  {
+    re: VN(/\b((sao|tại sao|vì sao|sao lại) (gọi là|tên là|đặt tên là|có tên) lomi|tên lomi (có )?(nghĩa|ý nghĩa|là gì|từ đâu)|lomi (nghĩa|có nghĩa) là gì|lomi là (viết tắt|chữ gì))\b/),
+    max: 14,
+    reply: () => ({ text: "Lomi là trợ lý của app **iLomi** nên mang tên theo app luôn nè 😊 Còn chuyện tên này do ai đặt, có ý nghĩa sâu xa gì thì Lomi chưa được kể — bạn hỏi đội iLomi qua mục Trợ giúp & Liên hệ nha. Giờ bạn cần Lomi giúp gì nè?" }),
   },
   // 05/12 chiều (bộ GPT-3601–4030): xin câu động viên / câu chúc buổi sáng / chọn giùm một số / chơi chữ
   {

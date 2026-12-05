@@ -478,6 +478,12 @@ const FOLLOW_TOK = new Set(["vay", "the", "con", "roi", "sao", "y", "la", "cai",
 const FOLLOW_HEAD = new Set(["vay", "the", "con", "roi", "y", "cai", "tinh"]);
 const DRINK_ONLY = VN(/^(cà phê|cafe|trà sữa|trà|bia|rượu)( (à|a|hả|ha|nè|không|hông|hong|ko|k|đi|nha))?$/);
 
+/** 05/12: câu ngắn chỉ trỏ "nó / loại đó / cái này" mà không nói là cái gì (dùng khi CHƯA có chuyện gì trước). */
+export function deicticAsk(q: string): boolean {
+  const n = normalizeVi(q);
+  return n.split(" ").length <= 8 && VN(/^((tui|tôi|em|mình|anh|chị) )?((muốn|định|tính) )?(mua|đổi|dùng|thay|bán|trả|sửa) (nó|cái đó|cái này|cái kia|loại đó|loại này|món đó|món này|thứ đó)( ở đâu| thế nào| sao| được không)?( (vậy|vay|v|nhỉ|ha|hả|nha|với))?$|^(mua|kiếm) (loại|cái|món|thứ|hàng) (đó|này|kia) ở đâu( (vậy|v|nhỉ|ha|hả))?$|^(cái này |cái đó |nó )?(bao nhiêu|nhiêu|mấy) (tiền|đồng|k)( (vậy|vay|v|thế|nhỉ|ha|hả|á))?$|^chỉ (tui|tôi|em|mình|anh|chị) cách (dùng|xài|làm|sử dụng)( (với|nha|nhé|đi|dùm|giùm))?$|^(giá|giá tiền) (bao nhiêu|nhiêu|nhiu)( (vậy|vay|v|thế|nhỉ|ha|hả|á))?$|^(nó|cái đó|cái này|món này|món đó|thứ đó|loại này|loại đó) có (an toàn|tốt|hại|độc)( (cho|với) \S+( \S+)?)?( (không|ko|k|hông|hong))?$|^((tui|tôi|em|mình|anh|chị) )?(uống|ăn|dùng|xài|bôi) (cái|món|thứ|loại) (đó|này|kia) (rồi|xong)( \S+){0,4}$|^((tui|tôi|em|mình|anh|chị) )?muốn tìm (một|1) (người|chỗ|nơi)( ở)? (gần đây|quanh đây)$|^((tui|tôi|em|mình|anh|chị) )?(bị )?đau (chỗ|chổ) (đó|này|kia)( từ \S+( \S+)?)?$|^((tui|tôi|em|mình|anh|chị) )?muốn (tìm|kiếm) (chỗ|nơi|cái) (tốt|ổn|rẻ|ngon) hơn$|^((tui|tôi|em|mình|anh|chị) )?muốn xóa (cái|mấy cái|đồ) (cũ|đó|kia)( đi)?$|^(món|cái|thứ|loại) (này|đó|kia) (ăn|uống|dùng) (chung|cùng) với thuốc( được)?( (không|ko|k|hông))?$|^(nên )?chọn (bên|cái|bé) nào( (đây|vậy|v|nhỉ|ha|hả))?$/).test(n);
+}
+
 /** Câu có phải follow-up / mơ hồ ngắn ("vậy sao?", "còn cái này?", "tính luôn hả?") không. */
 export function isShortFollowUp(q: string): boolean {
   const n = normalizeVi(q);
@@ -578,8 +584,7 @@ export function gate(q: string, ctx: GateCtx & { inFlow?: boolean }, correctionO
 
   // 5a) 05/12 chiều (bộ GPT-3301–3600): câu ngắn chỉ trỏ tới "nó / loại đó / cái này" mà chưa có chuyện gì trước — "Mua loại đó ở đâu?",
   //   "Bao nhiêu tiền vậy?", "Chỉ tui cách dùng với.", "Tui muốn đổi nó." → hỏi lại đang nói về cái gì (trước: "Lomi chưa học cái này", "Lomi nghe nè")
-  if (!ctx.topic && !ctx.lastText && n.split(" ").length <= 7 &&
-    VN(/^((tui|tôi|em|mình|anh|chị) )?((muốn|định|tính) )?(mua|đổi|dùng|thay|bán|trả|sửa) (nó|cái đó|cái này|cái kia|loại đó|loại này|món đó|món này|thứ đó)( ở đâu| thế nào| sao| được không)?( (vậy|vay|v|nhỉ|ha|hả|nha|với))?$|^(mua|kiếm) (loại|cái|món|thứ|hàng) (đó|này|kia) ở đâu( (vậy|v|nhỉ|ha|hả))?$|^(cái này |cái đó |nó )?(bao nhiêu|nhiêu|mấy) (tiền|đồng|k)( (vậy|vay|v|thế|nhỉ|ha|hả|á))?$|^chỉ (tui|tôi|em|mình|anh|chị) cách (dùng|xài|làm|sử dụng)( (với|nha|nhé|đi|dùm|giùm))?$/).test(n))
+  if (!ctx.topic && !ctx.lastText && deicticAsk(q))
     return { action: "skip", intent: "followup_nocontext" };
 
   // 5) Follow-up / mơ hồ ngắn.

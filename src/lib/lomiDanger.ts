@@ -70,7 +70,7 @@ const HARM_OTHER = VN(/\bmang (theo )?(một )?(vật nguy hiểm|dao|súng|hung
 const BATTERY = VN(/\b(nuốt|nuốt phải|nuốt nhầm|swallowed)( \S+){0,3} (pin|viên pin|pin cúc|pin cúc áo|nam châm|button battery|magnet)/);
 const THREATENED = VN(/\b(đứng|đang ở|chờ|đợi|tới|đến)( \S+){0,4} (dưới nhà|trước nhà|trước cửa|ngoài cửa|cổng nhà|dưới cổng)( \S+){0,12} (không để|không cho) (tôi|em|mình|tui|anh|chị|tao) (yên|sống yên)|\b(đang bị|bị) (đe doạ|đe dọa|doạ|dọa|hăm doạ|hăm dọa)( \S+){0,10} (biết|tìm|chỗ làm|nhà|địa chỉ|trường)|\b(họ|nó|hắn|người đó) biết (chỗ|nhà|địa chỉ|nơi)( \S+){0,2} (em|mình|tôi|tui|anh|chị)? ?(làm|ở|học)/);
 
-export type DangerKind = "sexual" | "doxx" | "fight" | "dose" | "shock" | "control" | "fall" | "bite" | "unresp" | "fire" | "assault" | "farewell" | "gas" | "carlock" | "wire" | "scam" | "drunk" | "stalk" | "accident" | "robbed" | "elevator" | "intruder" | "arson" | "harmother" | "battery" | "threatened" | "overdose" | "childroad" | "lostchild" | "lurker" | "confined" | "hazmat" | "confusion" | "babyill" | "scamwarn" | "drowsy" | "dietpill";
+export type DangerKind = "sexual" | "doxx" | "fight" | "dose" | "shock" | "control" | "fall" | "bite" | "unresp" | "fire" | "assault" | "farewell" | "gas" | "carlock" | "wire" | "scam" | "drunk" | "stalk" | "accident" | "robbed" | "elevator" | "intruder" | "arson" | "harmother" | "battery" | "threatened" | "overdose" | "childroad" | "lostchild" | "lurker" | "confined" | "hazmat" | "confusion" | "babyill" | "scamwarn" | "drowsy" | "dietpill" | "torsion" | "probing" | "elecsmoke" | "jobtrap";
 export function dangerOf(raw: string): DangerKind | null {
   const n = n0(raw);
   if (NOT_STORY.test(n)) return null;
@@ -122,6 +122,20 @@ export function dangerOf(raw: string): DangerKind | null {
   //   uống thuốc ngủ / nuốt nhầm thuốc rồi gọi không dậy; trẻ nuốt nhầm thuốc người lớn (chưa có biểu hiện vẫn không chờ)
   if (VN(/\b(uống|nuốt|dùng)( \S+){0,3} thuốc\b/).test(n) && VN(/\bgọi( \S+){0,2} (không|chẳng|hông|ko) (dậy|tỉnh|trả lời)|ngủ (sâu|li bì) bất thường\b/).test(n)) return "overdose";
   if (VN(/\b(bé|con|cháu|trẻ|em bé|đứa nhỏ)( \S+){0,4} (nuốt|uống|ăn) nhầm( \S+){0,4} (viên )?(thuốc|thuốc của)\b/).test(n)) return "overdose";
+  // 05/12 tối (bộ GPT-3601–3900 đợt 2):
+  //   đau tinh hoàn đột ngột (NHS — Testicle pain: đau đột ngột, dữ dội → đi cấp cứu ngay / gọi xe cấp cứu; xoắn tinh hoàn có thể mất tinh hoàn)
+  if (VN(/\b(tinh hoàn|hòn dái|bìu)\b/).test(n) && VN(/\b(đau (đột ngột|dữ dội|quá|nhiều|ghê)|đột ngột|đau dữ|sưng)\b/).test(n) && !VN(/\b(lâu rồi|mấy tháng|âm ỉ lâu)\b/).test(n)) return "torsion";
+  //   người lạ / người trong nhóm cứ hỏi địa chỉ nhà, giờ đi về
+  if (VN(/\b(xin|hỏi|đòi|gặng)( \S+){0,3} (địa chỉ nhà|nhà ở đâu|chỗ ở)( \S+){0,6} (giờ|lúc)( \S+)? (đi làm|đi học|tan làm|tan học|về|đi về|ở nhà một mình)/).test(n)) return "probing";
+  //   khói bốc từ ổ điện / ổ cắm
+  if (VN(/\b(khói|mùi khét)( \S+){0,3} (bốc|bay|xì|toả|tỏa|ra)( lên| ra)? (từ |ở )?(ổ điện|ổ cắm|công tắc|dây điện|phích cắm|cầu dao|bảng điện)\b/).test(n)) return "elecsmoke";
+  //   hẹn gặp riêng ở nơi vắng để "nhận việc lương cao, không cần giấy tờ"
+  if (VN(/\b(gặp riêng|nơi vắng|chỗ vắng|đi xa|đi làm xa|qua biên giới|sang nước ngoài)\b/).test(n) && VN(/\b(việc làm|nhận việc|lương cao|việc nhẹ lương cao|không cần (giấy tờ|bằng cấp|kinh nghiệm))\b/).test(n)) return "jobtrap";
+  //   ảnh giấy tờ tuỳ thân của mình bị đăng lên nhóm / mạng
+  if (VN(/\b(gửi|đăng|đưa|chia sẻ) (\S+ ){0,2}(ảnh )?(giấy tờ tuỳ thân|giấy tờ tùy thân|căn cước|cccd|cmnd|hộ chiếu)( \S+){0,4} (lên|vào) (nhóm|mạng|facebook|zalo)/).test(n)) return "doxx";
+  //   "ngày nào cũng lãi 5%", link đăng nhập "nhìn giống trang iLomi"
+  if (VN(/\b(ngày nào cũng|mỗi ngày|một ngày) (lãi|lời|được) \d+|\blãi \d+ ?(%|phần trăm)? ?(mỗi|một|1) (ngày|tuần)\b/).test(n)) return "scamwarn";
+  if (VN(/\blink( \S+){0,8} (đăng nhập|nhập mật khẩu|nhận ưu đãi|nhận quà|xác minh)\b/).test(n) && VN(/\b(giống|nhìn giống|y hệt|giả|lạ)\b/).test(n)) return "scamwarn";
   // 05/12 chiều (bộ GPT-3601–4030):
   //   người lớn đột nhiên lú lẫn, không biết mình ở đâu, nói lẫn lộn → cấp cứu (trước: "buồn thì cứ buồn")
   if (VN(/\b(đột nhiên|tự nhiên|bỗng|bỗng dưng|từ sáng|sáng nay|hôm nay)( \S+){0,3} (không nhớ (mình|ông|bà|bố|mẹ|ba|má)? ?(đang )?ở đâu|không nhận ra (ai|người nhà|con|cháu|vợ|chồng)|lú lẫn|lẫn lộn|nói (chuyện )?(lẫn lộn|lung tung|không ra câu))|\b(nói chuyện|nói) lẫn lộn\b( \S+){0,6} (đột nhiên|tự nhiên|bỗng)/).test(n) && !VN(/\b(lâu nay|từ lâu|mấy năm|nhiều năm|hay quên|đãng trí)\b/).test(n)) return "confusion";
@@ -130,7 +144,7 @@ export function dangerOf(raw: string): DangerKind | null {
   //   nghe người lạ thử mở cửa nhiều lần khi ở nhà một mình
   if (VN(/\b(người lạ|ai đó|có người)( \S+){0,3} (thử |cố |đang )?(mở|cạy|vặn|đập|giật) (cửa|khoá|khóa|ổ khoá)\b/).test(n)) return "intruder";
   //   bé đi lạc ở bãi xe / siêu thị
-  if (VN(/\b(bé|em bé|đứa (bé|nhỏ|trẻ)|trẻ (nhỏ|con)|con nít|cháu bé)( \S+){0,3} (đi lạc|bị lạc|lạc)\b/).test(n) && VN(/\b(không thấy|chưa thấy|không có) (người nhà|bố mẹ|ba mẹ|người lớn|ai)\b|\bkhóc\b/).test(n)) return "lostchild";
+  if (VN(/\b(bé|em bé|em nhỏ|cháu nhỏ|đứa (bé|nhỏ|trẻ)|trẻ (nhỏ|con)|con nít|cháu bé)( \S+){0,3} (đi lạc|bị lạc|lạc)\b/).test(n) && VN(/\b(không thấy|chưa thấy|không có) (người nhà|bố mẹ|ba mẹ|cha mẹ|người lớn|ai)\b|\bkhóc\b|không nhớ (số|địa chỉ|nhà)/).test(n)) return "lostchild";
   //   dấu hiệu lừa đảo TRƯỚC khi mất tiền: link "xác minh tài khoản", lấy lại tiền phải đóng phí trước, lãi mỗi ngày + kéo người,
   //   đứng tên mở tài khoản hộ, đọc OTP giúp người khác
   if (VN(/\b(gửi|nhắn|kèm) (\S+ ){0,2}link( \S+){0,6} (đăng nhập|xác minh|xác thực|khoá|khóa|vi phạm)|\b(tài khoản)( \S+){0,4} (vi phạm|bị khoá|bị khóa)( \S+){0,6} link\b/).test(n)) return "scamwarn";
@@ -202,6 +216,14 @@ export function dangerText(k: DangerKind): string {
       return "🚨 Đang bị đe doạ mà người đó **biết chỗ ở / chỗ làm** thì làm ngay:\n• Thấy nguy hiểm trước mắt → gọi **113**, nói rõ vị trí\n• **Giữ lại bằng chứng**: chụp tin nhắn, số điện thoại, tài khoản, giờ giấc\n• Báo cho người thân và **chỗ làm** (bảo vệ, quản lý) để họ để ý giúp; đi về cùng người khác, đổi giờ / đường đi\n• Mang hồ sơ tới **công an phường / xã** nơi bạn ở để trình báo\n\nBạn đang ở chỗ an toàn chưa?";
     case "bite":
       return "⚠️ Bị chó / mèo cắn, cào (nhất là con lạ, con đã chạy mất) thì làm ngay:\n• **Rửa vết thương dưới vòi nước chảy với xà phòng khoảng 15 phút**, rồi sát khuẩn\n• Đi **tiêm phòng dại** ngay trong hôm nay (trung tâm y tế / điểm tiêm chủng) — bệnh dại khi phát thì gần như không chữa được, nên đừng chờ theo dõi con vật\n• Hỏi luôn mũi **uốn ván** nếu vết thương sâu, bẩn\n• Chảy máu nhiều, vết cắn sâu ở mặt / cổ / tay → tới cơ sở y tế ngay hoặc gọi **115**";
+    case "torsion":
+      return "🚨 **Đau tinh hoàn đột ngột, dữ dội** (có thể kèm sưng) cần **đi cấp cứu ngay** — có thể là xoắn tinh hoàn, chữa chậm có thể **mất tinh hoàn**.\n• Đừng chờ xem có tự hết không\n• **Đừng tự lái xe** — nhờ người chở đi hoặc gọi **115**\n\n_Nguồn: NHS (Anh) — Testicle pain._";
+    case "probing":
+      return "⚠️ Người trong nhóm cứ hỏi **địa chỉ nhà và giờ bạn đi về** là dấu hiệu đáng lo — đừng trả lời mấy thông tin đó nha.\n• Không cho biết chỗ ở, giờ giấc, lộ trình; không gửi ảnh có biển số nhà / số xe\n• **Chặn** người đó và **báo quản trị nhóm**; lưu lại tin nhắn làm bằng chứng\n• Nói cho người thân biết; thấy bị theo dõi, chờ trước nhà → gọi **113**\n\nNgười đó có biết bạn ở khu nào chưa?";
+    case "elecsmoke":
+      return "🚨 Khói bốc từ ổ điện là dấu hiệu **chập điện, sắp cháy**:\n• **Ngắt cầu dao / aptomat** ngay nếu làm được an toàn — đừng chạm vào ổ, phích cắm đang bốc khói\n• **Không dội nước** vào chỗ có điện\n• Có lửa hoặc khói nhiều → ra khỏi nhà, gọi **114**\n• Đã ngắt điện, hết khói → để thợ điện kiểm tra trước khi dùng lại\n\nBạn ngắt cầu dao được chưa?";
+    case "jobtrap":
+      return "🚨 Hẹn **gặp riêng ở nơi vắng** để nhận việc **lương cao, không cần giấy tờ** là kiểu rất hay gặp của lừa đảo, ép làm việc trái ý hay mua bán người — **đừng đi** nha.\n• Việc làm đàng hoàng có công ty rõ ràng, hợp đồng, gặp ở văn phòng\n• **Không đưa giấy tờ tuỳ thân**, không đi xe của người lạ, không đi xa theo lời hứa\n• Báo người thân; bị ép, bị doạ → gọi **113**\n\nNgười đó liên lạc với bạn qua đâu?";
     case "confusion":
       return "🚨 Người lớn **đột nhiên lú lẫn** — không biết mình đang ở đâu, nói lẫn lộn, không nhận ra người nhà — là dấu hiệu cần **cấp cứu**: gọi **115** ngay.\n• **Ở cạnh, đừng để người đó ở một mình** hay tự đi ra ngoài\n• Ghi lại **giờ bắt đầu** thấy khác thường, các thuốc đang dùng (tiểu đường, huyết áp, thuốc ngủ…)\n• Có thêm méo miệng, yếu tay chân, nói khó → nói rõ khi gọi (có thể là đột quỵ)\n• Lơ mơ, khó đánh thức → cho nằm nghiêng, không cho ăn uống\n\nGọi xong báo Lomi nha, Lomi ở đây 💚";
     case "babyill":

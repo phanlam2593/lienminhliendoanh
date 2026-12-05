@@ -91,7 +91,7 @@ const SYMPTOMS: Sym[] = [
   { id: "bloodstool", label: "đi ngoài ra máu / phân đen", re: VN(/\b(đi ngoài ra máu|phân có máu|phân đen|đi cầu ra máu)\b/), red: "đi ngoài ra máu hoặc phân đen" },
   { id: "analpain", label: "đau / sưng hậu môn", re: VN(/\b(đau hậu môn|sưng hậu môn|ngứa hậu môn|có cục ở hậu môn|bị trĩ|nội trĩ|ngoại trĩ)\b/) },
   { id: "noappetite", label: "chán ăn", re: VN(/\b(chán ăn|ăn không ngon|biếng ăn|không muốn ăn)\b/) },
-  { id: "yellow", label: "vàng da / vàng mắt", re: VN(/^(?!.*\b(luộc|nướng|chiên|rán|quay|hấp|giòn|(gà|vịt|ngỗng|heo|cá) (\S+ )?da vàng)\b).*\b(vàng da|da vàng|vàng mắt|mắt vàng|nước tiểu sẫm)\b/) }, // 04/12: "luộc gà da vàng giòn" là nấu ăn
+  { id: "yellow", label: "vàng da / vàng mắt", re: VN(/^(?!.*\b(luộc|nướng|chiên|rán|quay|hấp|giòn|(gà|vịt|ngỗng|heo|cá) (\S+ )?da vàng)\b).*\b(vàng da|da vàng|vàng mắt|mắt (hơi |bị |có vẻ |thấy )?vàng|(lòng|tròng) trắng (của )?mắt( \S+){0,2} vàng|nước tiểu sẫm)\b/) }, // 04/12: "luộc gà da vàng giòn" là nấu ăn
   { id: "afterfood", label: "khó chịu sau khi ăn", re: VN(/\b(sau khi ăn|ăn xong|ăn đồ ăn lạ|ăn đồ sống|ăn hải sản|ăn quán|ăn đồ để lâu|ăn ốc|ăn gỏi|ăn tiết canh|ăn đồ để qua đêm|ăn vỉa hè|ăn đồ lạ|ăn nhầm)\b/) },
   { id: "skipmeal", label: "hay bỏ bữa", re: VN(/\b(bỏ bữa|bỏ ăn sáng|nhịn ăn sáng|không ăn sáng|ăn uống thất thường|ăn không đúng bữa)\b/) },
   // Tiết niệu, sinh dục
@@ -1028,6 +1028,11 @@ export function analyzeBody(text: string, prev: string[] = [], inHealth = false,
   const n = normStrict(text, HEALTH);
   const si = symptomsIn(n);
   const now = si.ids;
+  // 05/12 tối (bộ GPT-3601–3900 đợt 2): "cứ nói chuyện với mẹ là em thấy nghẹt thở" — nghẹt thở NGHĨA BÓNG (gắn với một người / một hoàn cảnh,
+  //   không kèm triệu chứng cơ thể nào khác) là chuyện tâm lý, không phải thẻ khó thở → để lớp tâm sự trả lời.
+  if (now.length === 1 && now[0] === "breath" && !prev.length && VN(/\b(nghẹt thở|ngộp thở|ngột ngạt|khó thở)\b/).test(` ${n} `) &&
+    VN(/\b((nói chuyện|ở cạnh|ở gần|gặp|nghĩ (tới|đến)|ở chung|sống chung|đi làm|về nhà|nhìn mặt|nhắn tin) (với )?(\S+ ){0,2}(mẹ|má|bố|ba|cha|chồng|vợ|sếp|người yêu|anh ấy|cô ấy|gia đình|nhà chồng|nhà vợ|đồng nghiệp|bạn|công ty|họ|ổng|bả)|không giận|áp lực|bị kiểm soát|mối quan hệ)\b/).test(` ${n} `) &&
+    !VN(/\b(sốt|ho|đau ngực|tức ngực|tím|thở rít|hen|suyễn|dị ứng|sưng)\b/).test(` ${n} `)) return null;
   const indep = [...si.ids]; // triệu chứng người dùng tự nói trong câu này (trước khi suy thêm "sốt cao" ⇒ "sốt"…)
   // 19/10: đính chính ("không phải đau bụng, chỉ đau bụng kinh", "k, đau bụng kinh thôi") → bỏ triệu chứng bị phủ nhận khỏi các tin trước;
   //   câu "chỉ X / X thôi" kèm lời phủ nhận thì X thay hẳn danh sách triệu chứng đã kể (không cộng dồn cái người dùng vừa gạt đi).

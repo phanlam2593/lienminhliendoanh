@@ -51,16 +51,16 @@ describe("viêm khớp — câu hỏi ăn uống", () => {
   it("5. “Viêm khớp ăn thịt bò được không?” → chung: nguồn không nêu; gout: thịt đỏ nên hạn chế (đúng nguồn); không nói mọi loại phải kiêng", async () => {
     const m = await last(["Viêm khớp ăn thịt bò được không?"]);
     expect(m.med).toEqual({ id: "viem-khop", aspect: "food" });
-    expect(m.content).toMatch(/không nêu riêng thịt bò/);
+    expect(m.content).toMatch(/thịt bò\*\* không nằm trong danh sách phải kiêng/);
     expect(m.content).toMatch(/\*\*Gout\*\*: thịt đỏ nên \*\*hạn chế\*\*/);
-    expect(m.content).toMatch(/\*\*Thoái hóa khớp\*\*, \*\*Viêm khớp dạng thấp\*\*: nguồn không nêu riêng thịt bò/);
+    expect(m.content).toMatch(/\*\*Thoái hóa khớp\*\*, \*\*Viêm khớp dạng thấp\*\*: không có hướng dẫn riêng về thịt bò/);
     expect(m.src).toMatch(SRC_GOUT);
   }, T);
 
   it("6. “Viêm khớp uống sữa được không?” → với gout nêu đúng cả sữa ít béo (nên) và sữa nhiều béo (hạn chế), không quy chung", async () => {
     const m = await last(["Viêm khớp uống sữa được không?"]);
     expect(m.med?.id).toBe("viem-khop");
-    expect(m.content).toMatch(/không nêu riêng sữa/);
+    expect(m.content).toMatch(/sữa\*\* không nằm trong danh sách phải kiêng/);
     expect(m.content).toMatch(/sữa ít béo là món \*\*nên ăn\*\*/);
     expect(m.content).toMatch(/chất béo bão hòa nên \*\*hạn chế\*\*/);
   }, T);

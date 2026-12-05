@@ -120,6 +120,11 @@ export const FAQS: Faq[] = [
     "Vào Khám phá (/kham-pha):\n• Gõ tên vào ô tìm kiếm (gõ không dấu cũng được)\n• Lọc theo Khu vực và loại hình\n• Sắp xếp: Gần đây, Đánh giá cao, Nhiều ưu đãi được nhận, Mới nhất\n• Xem dạng Danh sách hoặc Bản đồ",
     "Open Explore (/kham-pha): search by name (no accents needed), filter by area and type, sort by Nearby / Top rated / Most claimed / Newest, and switch between List and Map.",
     ["tim quan", "tim doanh nghiep", "tim kiem", "moi gioi", "tim nguoi lam", "tim theo ten", "tim quan bang ten", "ten cu the", "tim dich vu", "loc khu vuc", "kham pha", "search", "danh muc nao", "thuoc danh muc"]),
+  // 05/12 tối (bộ GPT-3601–3900 đợt 2) — đối chiếu code: BusinessDetail.tsx (địa chỉ là link google.com/maps/dir), BusinessMapView.tsx (nút Chỉ đường)
+  F("directions", "explore", "Có chỉ đường tới quán không, hay phải tự mở Google Maps?", "Can the app give directions to a place?",
+    "Có nút chỉ đường nha 🗺️ Ở trang quán bấm vào **địa chỉ** (hoặc ở Khám phá chuyển sang **Bản đồ** → chạm quán → **Chỉ đường**) — app mở **Google Maps** với điểm đến là quán để Google Maps dẫn đường. Bản thân iLomi không tự dẫn đường từng bước bên trong app.",
+    "Yes — on a place's page tap its address (or in Explore → Map → tap the place → Directions). The app opens Google Maps with the place as the destination; iLomi itself doesn't do turn-by-turn navigation.",
+    ["chi duong toi quan", "chi duong den quan", "duong di toi quan", "dan duong", "mo google maps", "google map", "ban do chi duong", "muc ban do chi duong", "tu mo google maps"]),
   F("nearby", "explore", "Tìm chỗ gần mình thế nào?", "How do I find places near me?",
     "Ở Khám phá (/kham-pha) chọn sắp xếp Gần đây và cho phép app dùng vị trí, rồi chọn bán kính. Hoặc chuyển sang Bản đồ để xem các quán quanh bạn và bấm Chỉ đường 🗺️",
     "In Explore (/kham-pha) sort by Nearby, allow location and pick a radius — or switch to Map to see places around you and tap Directions 🗺️",
@@ -129,9 +134,9 @@ export const FAQS: Faq[] = [
     "Open the business page → Write a review: stars, comment, optional photo. One review per business per person — you can edit or delete it later.",
     ["danh gia", "viet danh gia", "review", "cho sao", "nhan xet", "sua danh gia", "xoa danh gia"]),
   F("openhours", "explore", "Biết quán đang mở hay đóng thế nào?", "How do I know if a place is open?",
-    "Mỗi doanh nghiệp có nhãn Đang mở / Đã đóng tính theo giờ mở cửa mà chủ quán khai. Doanh nghiệp chỉ bán online thì có nhãn Bán hàng online.",
+    "Mỗi doanh nghiệp có nhãn Đang mở / Đã đóng tính theo giờ mở cửa mà chủ quán khai. Doanh nghiệp chỉ bán online thì có nhãn Bán hàng online.\n• Ở Khám phá **chưa có nút lọc riêng chỉ hiện quán đang mở** — bạn lọc theo khu vực, loại hình rồi nhìn nhãn Đang mở trên từng quán nha.",
     "Each business shows Open / Closed based on its listed hours. Online-only businesses show an Online store badge.",
-    ["dang mo", "da dong", "gio mo cua", "mo cua", "may gio dong", "ban hang online", "quan dang mo cua", "dang mo cua", "loc quan dang mo"]),
+    ["dang mo", "da dong", "gio mo cua", "mo cua", "may gio dong", "ban hang online", "quan dang mo cua", "dang mo cua", "loc quan dang mo", "loc cua hang dang mo", "loc dang mo cua", "chi hien quan dang mo"]),
   F("follow", "explore", "Theo dõi doanh nghiệp để làm gì?", "Why follow a business?",
     "Theo dõi để lưu nơi quen và được báo ngay khi quán có ưu đãi mới 🔔 Bấm Theo dõi trên trang doanh nghiệp là xong.",
     "Following saves your favorites and notifies you of new offers 🔔 Tap Follow on the business page.",
@@ -237,7 +242,7 @@ export const FAQS: Faq[] = [
   F("ridprice", "rides", "Giá cuốc xe tính thế nào?", "How is the fare calculated?",
     "App hiện giá THAM KHẢO theo quãng đường ước tính: giá mở cửa (đã gồm vài km đầu) + giá mỗi km tiếp theo, tuỳ loại xe; hàng cồng kềnh hoặc cần bốc dỡ có phụ phí. Giá cuối cùng hai bên tự thoả thuận, trả tiền mặt cho tài xế — tài xế nhận 100%, app không thu phí. Tối đa 200 km mỗi chuyến.",
     "The app shows a REFERENCE fare from the estimated distance: base fare (covers the first few km) + per-km rate by vehicle, with surcharges for bulky items or loading help. You and the driver agree the final price and pay cash — drivers keep 100%. Max 200 km per trip.",
-    ["gia cuoc", "tinh gia", "bao nhieu tien", "gia xe", "phi giao hang", "tinh tien", "cuoc phi", "bang gia", "gia cuoi cung", "biet truoc gia", "truoc gia", "gia tham khao", "hoa hong", "thu phi chuyen", "200 km", "tren 200", "dai hon 200", "toan bo tien", "nhan du tien", "tra them tien", "doi them tien", "gia app hien", "vuot gioi han", "gioi han km"]),
+    ["gia cuoc", "tinh gia", "bao nhieu tien", "gia xe", "phi giao hang", "tinh tien", "cuoc phi", "bang gia", "gia cuoi cung", "biet truoc gia", "truoc gia", "gia tham khao", "hoa hong", "thu phi chuyen", "giu lai phan tram", "lay phan tram", "phan tram tien cong", "app giu lai tien", "200 km", "tren 200", "dai hon 200", "toan bo tien", "nhan du tien", "tra them tien", "doi them tien", "gia app hien", "vuot gioi han", "gioi han km"]),
   F("ridepay", "rides", "Trả tiền chuyến xe thế nào?", "How do I pay for a ride?",
     "Bạn trả tiền mặt trực tiếp cho tài xế theo giá hai bên thoả thuận. App không thu tiền và không lấy phí 💚",
     "Pay the driver in cash at the agreed price. The app takes no money or fee 💚",
@@ -399,6 +404,11 @@ export const FAQS: Faq[] = [
     "Usually you followed their business page, not their personal profile — they're separate. Open their profile and follow there.",
     ["theo doi roi", "van hien theo doi", "chua theo doi", "bam theo doi khong duoc", "theo doi khong luu", "follow khong duoc", "loi theo doi"]),
   // 05/12 (bộ ChatGPT APP-001–200): các câu "góc khuất" — mỗi ý đã đối chiếu code / RLS ngày 05/12
+  // 05/12 tối — đối chiếu code: Messages.tsx saveEdit (update content + edited_at, chỉ tin chữ của mình, chưa thu hồi) + nhãn i18n "msg.edited"
+  F("editmsg", "chat", "Sửa tin nhắn đã gửi được không, người kia có thấy đã sửa không?", "Can I edit a sent message? Will they see it was edited?",
+    "Được nha ✏️ Chỉ sửa được **tin chữ của chính bạn** (chưa thu hồi): chạm vào tin → biểu tượng **✏️ Sửa** → sửa xong lưu lại.\n• Tin đã sửa hiện thêm chữ **“(đã chỉnh sửa)”** — người kia thấy được.\n• Nội dung mới **thay hẳn** nội dung cũ, app không giữ bản cũ để xem lại.",
+    "Yes — only your own text messages (not unsent ones): tap the message → ✏️ Edit → save. Edited messages show “(edited)” to both sides; the new text replaces the old one and earlier versions aren't kept.",
+    ["sua tin nhan", "chinh sua tin nhan", "tin nhan da sua", "tin nhan sua lai", "da chinh sua", "sua tin da gui", "sua lai tin nhan", "edit tin nhan"]),
   F("deleteconvo2", "chat", "Xoá cuộc trò chuyện hay xoá một tin nhắn thì người kia còn thấy không?", "If I delete a conversation or a message, does the other person still see it?",
     "Có **2 cách xoá** như Facebook nha:\n• **Một tin nhắn**: chạm tin → 🗑️ → **Thu hồi với mọi người** (chỉ tin của bạn — mất ở cả hai bên, còn dòng “đã thu hồi”) hoặc **Xoá ở phía bạn** (chỉ ẩn với bạn, người kia vẫn thấy)\n• **Cả cuộc trò chuyện** (danh sách Tin nhắn → nhấn giữ / ⋯ → Xoá, hoặc ⋯ trong khung chat): **Xoá ở phía bạn** (ẩn tin cũ với bạn, tin mới vẫn hiện) hoặc **Xoá ở cả hai bên** (xoá vĩnh viễn, người kia cũng mất)\n• Đã xoá thì không khôi phục được. Sửa tin của mình thì tin hiện chữ (đã sửa)",
     "Two ways, like Facebook: a single message → Unsend for everyone (your own messages; removed for both, an 'unsent' line stays) or Delete for you (hidden only for you). A whole conversation → Delete for you (hides old messages for you; new ones still show) or Delete for both (permanent). Deleted messages can't be restored.",
@@ -439,6 +449,11 @@ export const FAQS: Faq[] = [
     "Hiện **chưa có nút tự xoá** hay chuyển doanh nghiệp sang tài khoản khác. Bạn liên hệ Ban quản trị (Hồ sơ → ⋯ → Trợ giúp & Liên hệ) để được hỗ trợ. Muốn tạm ngưng ưu đãi thì ở từng ưu đãi bấm **Tạm ẩn**.",
     "There's no self-serve delete or transfer yet — contact the admins. To pause an offer, tap Hide on it.",
     ["xoa doanh nghiep", "xoa quan", "go doanh nghiep", "ngung hoat dong doanh nghiep", "dong cua tren app", "chuyen quyen", "chuyen doanh nghiep"]),
+  // 05/12 tối (bộ GPT-3601–3900 đợt 2): nghi tài khoản bị người lạ đăng nhập — đối chiếu code: chưa có danh sách thiết bị / đăng xuất từ xa (auth.tsx chỉ signOut local)
+  F("hacked", "account", "Thấy tài khoản đăng nhập ở máy lạ, nghi bị người khác dùng thì làm sao?", "I think someone else logged into my account — what do I do?",
+    "Làm ngay mấy việc này nha 🔐\n• **Đổi mật khẩu** liền: Hồ sơ → ⋯ → Cài đặt (/ho-so?view=settings) → Đổi mật khẩu — chọn mật khẩu mới chưa dùng ở đâu khác\n• Nếu dùng chung mật khẩu đó cho email / tài khoản khác thì **đổi luôn ở đó** (nhất là email đăng nhập)\n• Báo **Ban quản trị** qua Hồ sơ → ⋯ → Trợ giúp & Liên hệ, kể thời điểm thấy lạ\n• **Không đưa mật khẩu hay mã xác nhận cho ai**, kể cả người xưng là admin\nHiện app **chưa có** trang xem / đăng xuất các thiết bị khác.",
+    "Change your password right away (Profile → ⋯ → Settings → Change password), change it anywhere else you reused it (especially your email), report to the admins via Help & Contact, and never share your password or codes. There's no device list / remote sign-out yet.",
+    ["may la", "thiet bi la", "khong nhan ra", "bi hack", "bi hack tai khoan", "nguoi khac dang nhap", "ai do dang nhap", "dang nhap la", "bi dung trom", "bi chiem tai khoan", "lo mat khau", "lo mat khau roi"]),
   F("multidevice", "account", "Đăng nhập cùng lúc trên điện thoại và máy tính được không?", "Can I be logged in on phone and computer at once?",
     "Được nha — mở iLomi bằng trình duyệt trên máy tính (hoặc cài như app) rồi đăng nhập; dùng cùng một tài khoản trên điện thoại và máy tính cùng lúc bình thường. Hiện app **chưa có** trang xem / đăng xuất các thiết bị khác; nghi ai dùng tài khoản của mình thì **đổi mật khẩu** ngay và báo Ban quản trị.",
     "Yes, you can be logged in on several devices. There's no device list yet — if you suspect misuse, change your password and tell the admins.",
@@ -645,7 +660,7 @@ function accClash(qAcc: Map<string, string>, acc: Map<string, Set<string>>, w: s
   const forms = acc.get(w);
   return !!forms && !forms.has(a);
 }
-function scoreAll(text0: string): { f: Faq; score: number; cover: number }[] {
+export function scoreAll(text0: string): { f: Faq; score: number; cover: number }[] {
   const qAcc = new Map<string, string>();
   for (const w of text0.normalize("NFC").toLowerCase().match(/\p{L}+/gu) ?? []) if (/[^\x00-\x7F]/.test(w)) qAcc.set(normalizeVi(w), accKey(w));
   // 11/10: "đau chân lắm" gõ có dấu không phải hỏi cách "chặn" người dùng (bỏ dấu thì trùng) — lib/lomiAccent.
@@ -682,7 +697,7 @@ function scoreAll(text0: string): { f: Faq; score: number; cover: number }[] {
 
 const DECIDE = VN(/\b(có nên|nên hay không|có cần phải|có nên hay không)\b/);
 const HEALTH_TALK = /(?<![\p{L}])(ngủ|giấc|đau|sốt|ho|bệnh|thuốc|chóng mặt|buồn nôn|tiêu chảy|táo bón|khó thở|nấm|móng chân|móng tay|ngứa|mẩn|sưng|viêm|dị ứng|lưỡi|nổi mề đay|tê|nhức)(?![\p{L}])/u;
-const APP_NOUN = VN(/\b(app|ứng dụng|membership|hội viên|thành viên|ưu đãi|mã ưu đãi|doanh nghiệp|quẹt|tài khoản|mật khẩu|lomi|liên minh|hồ sơ|bài đăng|nhóm chat|thông báo|đưa đón|tài xế|cộng đồng|xác minh|đăng ký|đăng nhập|ilomi|cuộc trò chuyện|khung chat|hệ thống)\b/);
+const APP_NOUN = VN(/\b(app|ứng dụng|membership|hội viên|thành viên|ưu đãi|mã ưu đãi|doanh nghiệp|quẹt|tài khoản|mật khẩu|lomi|liên minh|hồ sơ|bài đăng|nhóm chat|thông báo|đưa đón|tài xế|cộng đồng|xác minh|đăng ký|đăng nhập|ilomi|cuộc trò chuyện|khung chat|hệ thống|khám phá|bản đồ|google maps|bộ lọc)\b/);
 // Câu nhờ VIẾT / SÁNG TẠO → không trả lời bằng FAQ.
 const CREATIVE =
   VN(/\b(viết (giúp|hộ|dùm|giùm|cho mình|bài|caption|mô tả|nội dung|quảng cáo|content)|soạn|sáng tác|caption|mô tả giúp|ý tưởng cho|đặt tên|slogan|content|bài đăng cho|write|draft)\b/);
@@ -695,7 +710,7 @@ const FAQ_NEED: Record<string, RegExp> = {
   //   tuyển cao đẳng không" từng ra cách đăng ký tài khoản — hai câu này phải nhắc tới app / tài khoản.
   quetjob: /\b(quet|app|ilomi|dang tin|dang bai|muc|tim viec|viec lam them|lam them|tuyen nguoi|tuyen nhan vien|xin viec|kiem viec)\b/,
   register: /\b(tai khoan|app|ilomi|dang nhap|nick|acc|account|thanh vien|ung dung)\b/,
-  ridprice: /\b(xe|cuoc|chuyen|giao|ship|tai xe|km|dua don|dat xe|grab|taxi|cho nguoi|cho hang|van chuyen|gia app|gia cuoi cung)\b/,
+  ridprice: /\b(xe|cuoc|chuyen (xe|di)|dat chuyen|huy chuyen|giao|ship|tai xe|km|dua don|dat xe|grab|taxi|cho nguoi|cho hang|van chuyen|gia app|gia cuoi cung)\b/,
   claimexp: /\b(ma|uu dai|voucher|khuyen mai|code|giam gia|da nhan|nhan lai)\b/,
   // 31/10 (danh sách ChatGPT lần 6): "mỗi tuần ăn cá mấy lần", "nhập sai mật khẩu mấy lần" từng ra số lượt quẹt
   quetlimit: /\b(quet|luot|swipe)\b/,
@@ -716,6 +731,9 @@ const FAQ_NEED: Record<string, RegExp> = {
   // 05/12: "Vậy nếu đổi thứ tự thì có sao không?" (câu nối không có lượt trước) từng ra cách sắp xếp ảnh — phải nhắc ảnh / bài
   postphotos: /\b(hinh|photo|bai|album|tam anh|buc anh|cac anh|nhieu anh|mot anh|them anh|xoa anh|bo anh|thay anh|sua anh|sap xep anh|anh (trong|cua|tren|bai))\b/, // (05/12: "anh" cũng là đại từ — "Anh đang phân vân…")
   wall: /^(?!.*\b(chan|block)\b)/,
+  // 05/12 tối: "bị CHÊ giọng nói quê mùa" (không phải đánh giá quán), "tủ lạnh có trứng… làm bữa tối được không" (không phải bài công khai)
+  reviewreply: /\b(danh gia|review|khach|quan|tra loi|phan hoi|sao|doanh nghiep)\b/,
+  postpublic: /\b(bai|ho so|trang|dang|cong khai|xem|ban be)\b/,
   // 05/12 chiều (bộ GPT-3601–4030): "không xứng đáng nhận sự quan tâm", "sợ mọi người nhận ra em không giỏi" — không phải hỏi khách quen / quẹt
   regulars: /\b(khach|uu dai|doanh nghiep|tiem|cua hang|he thong|app|cua quan|chu quan|quan (an|ca phe|cafe|nuoc|minh|em|toi))\b/,
   quetundo: /\b(quet|ho so|hoan tac|bo qua|nut|vuot|swipe)\b/,
@@ -732,7 +750,7 @@ const FAQ_NEED: Record<string, RegExp> = {
   multidevice: /\b(dang nhap|tai khoan|thiet bi|may tinh|dien thoai moi|doi dien thoai)\b/,
   rejected: /\b(tai khoan|duyet|dang ky)\b/,
   deleteconvo2: /\b(tin nhan|cuoc tro chuyen|chat|thu hoi)\b/,
-  absent: /\b(bai dang|len lich|zalo|danh ba|facebook|xem sau|luu lai|tu dang|story|tin 24|binh chon|poll|luu bai|doc sau|hen gio|dat lich|tin nhan|file|ho so|dang bai|bai viet|app|ilomi)\b/,
+  absent: /\b(bai dang|len lich|zalo|danh ba|facebook|xem sau|luu lai|tu dang|story|tin 24|binh chon|poll|luu bai|luu (mot|1|cai) bai|doc lai|doc sau|hen gio|dat lich|tin nhan|file|ho so|dang bai|bai viet|app|ilomi)\b/,
   msgstatus: /^(?!.*\b(thu hoi|go tin|xoa tin|gui nham)\b)/,
   what: /^(?!.*\b(cong dong|quet|uu dai|kham pha|dua don|membership|lomi la|tin dung|khach quen)\b)/,
   support: /\b(lien he|ban quan tri|admin|hotline|zalo|email|tro giup|support|helpdesk|hoi ai|bao ai|ho tro (minh|toi|em|voi|o dau)|ho tro khach hang|can ho tro|nho ho tro)\b/,

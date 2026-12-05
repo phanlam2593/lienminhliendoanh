@@ -102,7 +102,8 @@ export const MORE_THEMES: Theme[] = [
   {
     id: "privacy",
     howto: true,
-    re: VN(/\b((giữ|muốn giữ|đặt|có) (mật khẩu|pass|password|mã khoá|mã khóa)( \S+){0,2} riêng|mật khẩu (điện thoại )?riêng|không cho (anh|em|mình|tôi) (biết|xem) (mật khẩu|pass|điện thoại))\b/),
+    // (05/12 tối: "đăng nhập Google rồi muốn đặt mật khẩu riêng" là hỏi tài khoản app — không phải chuyện người yêu giữ mật khẩu)
+    re: VN(/^(?!.*\b(đăng nhập|google|tài khoản|app|ilomi|ứng dụng)\b).*\b((giữ|muốn giữ|đặt|có) (mật khẩu|pass|password|mã khoá|mã khóa)( \S+){0,2} riêng|mật khẩu (điện thoại )?riêng|không cho (anh|em|mình|tôi) (biết|xem) (mật khẩu|pass|điện thoại))\b/),
     feel: ["Thấy người yêu giữ mật khẩu riêng mà mình bất an là chuyện dễ hiểu — nhất là khi mình đang cần cảm giác được tin tưởng."],
     insight: ["Muốn giữ mật khẩu riêng **không đồng nghĩa** với đang giấu chuyện xấu — nhiều người chỉ cần một khoảng riêng tư, như nhật ký hay tin nhắn với bạn bè, gia đình. Riêng tư khác với lừa dối."],
     step: ["Nhìn vào cả mối quan hệ: ngoài chuyện mật khẩu, người ấy có minh bạch, nhất quán và tôn trọng bạn không?"],

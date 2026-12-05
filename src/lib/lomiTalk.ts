@@ -257,6 +257,8 @@ export function eventOf(n: string): Ev | undefined {
     // 02/12 (B1): tin vui của NGƯỜI KHÁC ("tiệm của chị tôi vừa khai trương", "quán bạn em đông khách") — không chúc mừng chính người nói;
     //   để lớp tin vui (lomiSense.senseLuck) chúc đúng người.
     if (e.good && otherOwner(s)) return false;
+    // 05/12 tối: chuyện của NHÂN VIÊN / khách / sếp ("nhân viên cứ đi trễ, nhắc hoài không sửa") — không phải người nói bị trễ, để lớp kinh doanh / tâm sự lo.
+    if (!e.good && VN(/\b(nhân viên|người làm|thợ|khách|sếp|đồng nghiệp|ổng|bả|anh ấy|cô ấy|chị ấy)\b/).test(` ${s.slice(0, m.index)} `)) return false;
     // Chuyện của chính người nói: trước cụm đó không có một danh từ khác làm chủ ngữ ("công việc", "phim này", "quán đó"…).
     return !e.selfOnly || s.slice(0, m.index).trim().split(" ").every((w) => !w || SELF_LEAD.has(w));
   });

@@ -657,7 +657,7 @@ export function renderMed(t: MedTopic, aspect: MedAspect | "overview", food?: st
           "diet",
           true,
         );
-      return out(`Các nguồn y khoa Lomi đã đối chiếu **không nêu cách ăn uống riêng** cho ${N}, nên Lomi không đưa ra danh sách kiêng cữ. Nếu bạn lo về ăn uống, hỏi bác sĩ hoặc chuyên viên dinh dưỡng nha.`, "diet", true);
+      return out(`Với ${N} thì Lomi **chưa có hướng dẫn ăn uống riêng** — nếu bạn lo về ăn uống, hỏi bác sĩ hoặc chuyên viên dinh dưỡng nha.`, "diet", true);
     }
     const groups = (["avoid", "limit", "good", "ok"] as const)
       .map((v) => {
@@ -701,7 +701,7 @@ export function renderMed(t: MedTopic, aspect: MedAspect | "overview", food?: st
   if (aspect === "spread") {
     // "có lây không": gom các ý nói về lây truyền (thẻ ghi ở nguyên nhân / diễn tiến / phòng ngừa); không có thì nói thẳng.
     const fs = [...t.causes, ...t.course, ...t.care].filter((f) => VR(/lây|truyền(?! (dịch|nước|máu))|nhiễm từ|qua đường|tiếp xúc/i).test(f.text));
-    return sect(`🦠 Về chuyện lây của ${N}:`, fs, "spread", 6, `Các nguồn Lomi đã đối chiếu cho ${N} **không nói về chuyện lây**, nên Lomi chưa xác minh được. Bạn hỏi bác sĩ để chắc nha.`);
+    return sect(`🦠 Về chuyện lây của ${N}:`, fs, "spread", 6, `Lomi **chưa có thông tin** về chuyện ${N} có lây hay không — bạn hỏi bác sĩ để chắc nha.`);
   }
   if (aspect === "care") {
     const r = sect(`🌿 Với ${N}, nên:`, t.care, "care");
@@ -730,7 +730,7 @@ export function renderMed(t: MedTopic, aspect: MedAspect | "overview", food?: st
   }
   if (aspect === "doctor" || aspect === "emergency") {
     const fs = [...t.doctor, ...t.emergency];
-    if (!fs.length) return sect("", [], "doctor", 0, `Các nguồn Lomi đã đối chiếu cho ${N} **không nêu rõ khi nào cần đi khám**. Nếu bạn thấy lo, hoặc triệu chứng nặng lên, kéo dài, đi khám là cách an toàn nhất nha.`);
+    if (!fs.length) return sect("", [], "doctor", 0, `Lomi **chưa có hướng dẫn riêng** khi nào cần đi khám với ${N}. Nếu bạn thấy lo, hoặc triệu chứng nặng lên, kéo dài, đi khám là cách an toàn nhất nha.`);
     return out(
       [
         t.doctor.length ? `🧑‍⚕️ Nên đi khám với ${N} khi:\n${bl(t.doctor)}` : "",
@@ -1066,7 +1066,7 @@ export function renderUmbrella(t: MedTopic, subs: MedTopic[], aspect: "diet" | "
     else if (weight) lines.push(`• ${lab(s)}: chưa thấy hướng dẫn kiêng món nào riêng. Điều nên lưu ý: “${note(s, [weight])[0].text}”`);
     else lines.push(`• ${lab(s)}: các nguồn Lomi đối chiếu không nêu cách ăn uống riêng.`);
   }
-  if (silent.length) lines.push(`• ${silent.map(lab).join(", ")}: nguồn không nêu riêng ${shown ?? food}${silent.some((x) => x.id === "viem-khop-dang-thap") ? " — với viêm khớp dạng thấp, nguồn còn nói chưa có bằng chứng mạnh rằng kiêng một món cụ thể giúp bệnh đỡ hơn" : ""}.`);
+  if (silent.length) lines.push(`• ${silent.map(lab).join(", ")}: không có hướng dẫn riêng về ${shown ?? food}${silent.some((x) => x.id === "viem-khop-dang-thap") ? " — với viêm khớp dạng thấp, nguồn còn nói chưa có bằng chứng mạnh rằng kiêng một món cụ thể giúp bệnh đỡ hơn" : ""}.`);
   if (silent.some((x) => x.id === "viem-khop-dang-thap")) {
     const ra = silent.find((x) => x.id === "viem-khop-dang-thap")!;
     if (ra.diet?.avoid[0]) note(ra, [ra.diet.avoid[0]]);

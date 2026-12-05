@@ -138,14 +138,14 @@ export function isCookAsk(text: string): boolean {
   // 25/11: "nấu bún bò", "cách làm bánh xèo", "công thức phở" — động từ nấu đứng ngay trước tên món
   if (named && /^\s*(?:(?:chi|chi minh|chi em|chi toi|day|huong dan|minh muon|muon|toi muon|em muon) )?(?:nau|lam|cach nau|cach lam|cong thuc|cong thuc nau|cong thuc lam)(?: mon)? \S/.test(n.trim())) return true;
   if (named && /\b(biet (nau|lam)|bit (nau|lam)|cach (nau|lam)|nau (sao|the nao|ra sao|nhu nao)|lam (sao|the nao|ra sao|nhu nao)|(nem|uop|kho) (sao|the nao|ra sao|nhu nao)( cho vua)?)\b/.test(n)) return true;
-  return (COOK_VERB.test(n) && ASK_DISH.test(n)) || (ing && /\b(tu (lanh )?(con|co)|nha (con|co)|o nha co|trong tu)\b/.test(n) && (COOK_VERB.test(n) || ASK_DISH.test(n)))
+  return (COOK_VERB.test(n) && ASK_DISH.test(n)) || (ing && /\b(tu (lanh )?(\S+ ){0,2}(con|co)|nha (\S+ )?(con|co)|o nha co|trong tu)\b/.test(n) && (COOK_VERB.test(n) || ASK_DISH.test(n)))
     || /\bmon (chay|hap|xao|kho|canh)\b(?: \S+){0,4} (de lam|nhanh|don gian|gon)\b/.test(n)
     || /\b(do an|mon an|mon)\b(?: \S+){0,4} (mang theo|mang di|de chia phan)\b/.test(n)
     // 03/12 (dev_b16): "chỉ em cách làm trứng chiên nước mắm" — hỏi cách làm một MÓN (có chữ chỉ món / cách nấu)
     || /\bcach (nau|chien|xao|kho|hap|nuong|ran|luoc|rim|ham|muoi|ngam)\b/.test(n)
     || /\bcach (lam|do) (mon )?(\S+ ){0,2}(trung|ga|ca|thit|bo|heo|tom|muc|rau|canh|chao|banh|che|xoi|com|bun|pho|mi|nuoc mam|nuoc cham|sot|dua|kim chi|sua chua|tra sua|sinh to)\b/.test(n)
     // 03/12 (dev_b13): "có trứng với mì gói, làm bữa sáng gì cho nhanh" — có nguyên liệu + hỏi làm bữa / món gì
-    || (ing && /\b(lam|nau) (bua sang|bua trua|bua toi|bua com|mon|do an)( \S+){0,2} (gi|nao)\b/.test(n));
+    || (ing && /\b(lam|nau) (bua sang|bua trua|bua toi|bua com|mon|do an)( \S+){0,2} (gi|nao|duoc khong|duoc ko|nhanh|gon)\b/.test(n));
 }
 
 /** 20/11: hỏi CÁCH NẤU một món mà thư viện chưa có ("cách nấu cà ri gà") — để AiAssistant chuyển câu này đi hỏi thay vì đoán sang lớp khác. */

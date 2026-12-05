@@ -227,7 +227,7 @@ export function metaReply(text: string, seed = 0): string | null {
   if (new RegExp(`\\b${you} (co )?(noi|hieu|biet|dung) (duoc )?tieng viet\\b`).test(n)) return "Được chứ 😊 Lomi nói tiếng Việt là chính — gõ có dấu, không dấu hay viết tắt Lomi đều cố hiểu. Bạn cần gì cứ nhắn nha.";
   if (/\b(goi|keu) (ban|lomi|em|may) la \S+( \S+)?( cho gon| cho than| nha| nhe)? (duoc )?(khong|ko|k|hem|hong|nha|nhe)\b/.test(n)) return "Được nha 😊 Gọi sao cho thân là được, Lomi nghe hết.";
   if (/\b(ke|noi)( cho)?( minh| em| toi| tui)?( nghe)?( mot| 1)? (cau |chuyen )?(dua|cuoi|hai|vui)\b|\bke chuyen cuoi\b/.test(n)) return JOKES[Math.abs(seed) % JOKES.length];
-  if (/\b(dich|phien dich)( \S+){0,6} (tai lieu|van ban|tieng (duc|anh|phap|nhat|han|trung|nga))\b|\b(lam|viet|sang tac) (tho|bai hat|nhac|van)\b|\bchoi (noi chu|noi tu|do vui)\b|\bchoi (game|co) (voi|cung) (minh|em|toi|tui|anh|chi)\b|\b(viet|lam) (code|bai tap|luan van|bai luan)\b/.test(n))
+  if (/\b(dich|phien dich)( \S+){0,6} (tai lieu|van ban|tieng (duc|anh|phap|nhat|han|trung|nga))\b|\b(lam|viet|sang tac) (tho|bai hat|nhac|bai van|van mau|van nghi luan)\b|\bchoi (noi chu|noi tu|do vui)\b|\bchoi (game|co) (voi|cung) (minh|em|toi|tui|anh|chi)\b|\b(viet|lam) (code|bai tap|luan van|bai luan)\b/.test(n))
     return "Việc này nằm ngoài những gì Lomi làm được rồi 🙏 Lomi chỉ giỏi mấy chuyện gần gũi: sức khoẻ, tâm sự, bói Tarot cho vui, tìm quán và cách dùng app iLomi. Mấy chuyện đó thì bạn cứ hỏi nha.";
   return null;
 }

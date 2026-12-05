@@ -52,6 +52,8 @@ const BIZ_OPS = VN(/\b((bỏ|cắt|giảm) bớt (món|menu)|cắt menu|(món|lo
 export function bizAct(raw: string): boolean {
   const n = n0(raw);
   if (!BIZ_RE.test(n) && !BIZ_OPS.test(n)) return false;
+  // (05/12 tối: "tự MỞ Google Maps", "mở app", "mở link" — mở một ứng dụng / trang, không phải mở quán)
+  if (VN(/\b(mở|bật|tự mở) (google maps|google map|app|ứng dụng|link|đường link|trang web|bản đồ|zalo|facebook|messenger)\b/).test(n) && !VN(/\b(mở (quán|tiệm|shop|cửa hàng|nhà hàng)|kinh doanh|buôn bán|khách hàng|doanh thu)\b/).test(n)) return false;
   // "có người GIẢ LÀM chủ quán nhắn tin xin tiền" — chuyện bị lừa, không phải người nói làm ăn
   if (VN(/\b(giả làm|giả danh|mạo danh|giả mạo|lừa|xin tiền|chuyển tiền|lừa đảo)\b/).test(n)) return false;
   // "nhập hàng ở đâu rẻ" vẫn là kinh doanh; chỉ nhường cho tìm chỗ khi câu hỏi chỗ MUA / ĂN mà không có động từ kinh doanh rõ
@@ -221,7 +223,7 @@ export function bodyComplaint(raw: string): string | null {
   if (/[^\x00-\x7F]/.test(raw) ? /(?<![\p{L}])(con mèo|con chó|mèo|chó|cún|thú cưng)(?![\p{L}])/u.test(raw.normalize("NFC").toLowerCase()) : VN(/\b(con mèo|con chó|mèo|chó|cún|thú cưng)\b/).test(n)) return null;
   if (VN(/\b(chân|tay|mặt|lưng|đầu|cổ|tai|mắt) (bàn|ghế|tủ|giường|xe|máy|tường|cầu|núi|đồng hồ|búp bê|tượng)\b/).test(n)) return null;
   // "trước mặt", "sau lưng", "mặt bằng", "đầu tiên" — chỉ vị trí / từ ghép, không phải bộ phận cơ thể
-  const n2 = n.replace(VN(/\b(lên đầu|đầu danh sách|đầu trang|đầu bảng|phân vân|phân biệt|phân loại|phân tích|phân chia|phân công|phân bổ|phân phối|phân trần|phân bua|quyền lợi|lợi nhuận|lợi ích|có lợi|lợi thế|bất lợi|tiện lợi|lời lãi|nói miệng|thoả thuận miệng|thỏa thuận miệng|truyền miệng|ngoài miệng|miệng lưỡi|trước mặt|ra mặt|mặt bằng|mặt hàng|mặt tiền|bề mặt|sau lưng|đầu tiên|đầu tư|ban đầu|bắt đầu|đầu óc|biết tay|ra tay|tay nghề|trong tay|bó tay|nhúng tay|tay chơi|tay trắng|đỡ tay|chân thành|chân dài|chân tay sai)\b/g), " ");
+  const n2 = n.replace(VN(/\b(người thân|người nhà|người yêu|người ta|người khác|mọi người|người lạ|người ấy|người kia|người đó|người bạn|người quen|nổi nóng|nóng tính|nóng giận|nóng nảy|lên đầu|đầu danh sách|đầu trang|đầu bảng|phân vân|phân biệt|phân loại|phân tích|phân chia|phân công|phân bổ|phân phối|phân trần|phân bua|quyền lợi|lợi nhuận|lợi ích|có lợi|lợi thế|bất lợi|tiện lợi|lời lãi|nói miệng|thoả thuận miệng|thỏa thuận miệng|truyền miệng|ngoài miệng|miệng lưỡi|trước mặt|ra mặt|mặt bằng|mặt hàng|mặt tiền|bề mặt|sau lưng|đầu tiên|đầu tư|ban đầu|bắt đầu|đầu óc|biết tay|ra tay|tay nghề|trong tay|bó tay|nhúng tay|tay chơi|tay trắng|đỡ tay|chân thành|chân dài|chân tay sai)\b/g), " ");
   // 05/12 chiều: thử LẦN LƯỢT mọi chữ khớp tên bộ phận — "Em bị ĐAU họng": chữ đầu khớp là "dau" (= "đầu") nhưng người dùng gõ "đau",
   //   trước đây dừng ở đó và trả null, bỏ sót "họng" phía sau
   const BODY_G = new RegExp(BODY_RE.source, BODY_RE.flags.includes("g") ? BODY_RE.flags : BODY_RE.flags + "g");

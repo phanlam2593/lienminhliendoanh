@@ -19,6 +19,24 @@ const HEALTH_CUE =
 
 const FACTS: Fact[] = [
   {
+    // 05/12 (bộ GPT-3601–3900 đợt 2): "thịt heo mua về rửa bằng nước muối hay giấm" — USDA FSIS "Washing Food: Does it Promote Food Safety?"
+    id: "wash-meat",
+    early: true,
+    re: VN(/\b((rửa|ngâm|chà|khử) (\S+ ){0,3}(thịt|gà|vịt|bò|heo|lợn)( \S+){0,6} (nước muối|muối|giấm|dấm|chanh|xà phòng|nước rửa)|(thịt|gà|vịt|bò|heo|lợn)( \S+){0,5} (rửa|ngâm) (\S+ ){0,2}(nước muối|muối|giấm|dấm|chanh|xà phòng|nước)( \S+){0,4} (sạch|được không|có cần|có nên|hay|không)|có (cần|nên) rửa thịt|rửa thịt (sống )?(trước|có))\b/),
+    a: "🥩 **Rửa thịt sống** (heo, bò, gà…):\n• Cơ quan an toàn thực phẩm Mỹ **không khuyên rửa thịt sống** — rửa không làm sạch vi khuẩn mà còn làm **nước văng bắn vi khuẩn** ra bồn, thớt, đồ xung quanh. Vi khuẩn chết khi **nấu chín kỹ**.\n• **Ngâm nước muối** chỉ là sở thích riêng, **không giúp an toàn hơn**; giấm, chanh cũng vậy. Nếu vẫn muốn ngâm thì để trong tủ lạnh và giữ không để nước dính ra chỗ khác.\n• **Không dùng xà phòng / nước rửa chén** cho thịt.\n• Rửa tay, thớt, dao bằng nước nóng + xà phòng sau khi đụng thịt sống; thớt thịt sống để riêng với đồ ăn chín, rau sống.",
+    src: "USDA FSIS (Mỹ) — Washing Food: Does it Promote Food Safety?",
+    checked: "05/12/2026",
+  },
+  {
+    // 05/12: "sữa tươi mở nắp để ngoài bàn từ sáng tới chiều còn uống được không" — USDA FSIS "Danger Zone" (2 giờ; trên 32°C là 1 giờ)
+    id: "left-out",
+    early: true,
+    re: VN(/\b(sữa|sữa tươi|sữa chua|thịt|cá|trứng|đồ ăn|thức ăn|món|salad|trái cây cắt|đồ nấu)( \S+){0,6} (để ngoài|để trên bàn|ngoài bàn|để nhiệt độ phòng|quên cất|quên bỏ tủ)( \S+){0,6} (uống được|ăn được|còn uống|còn ăn|có sao|được không|được ko|có hư|bị hư)\b/),
+    a: "⏰ **Đồ dễ hư để ngoài tủ lạnh** (sữa, thịt, cá, trứng, đồ nấu chín, trái cây đã cắt):\n• Chỉ nên để ở nhiệt độ phòng **tối đa 2 giờ** — trời nóng **trên khoảng 32°C thì chỉ 1 giờ**. Quá thời gian đó thì **nên bỏ**.\n• Từ khoảng 4°C đến 60°C vi khuẩn sinh sôi rất nhanh (có thể gấp đôi sau 20 phút), mà **ngửi hay nếm không biết được** đồ đã nhiễm khuẩn chưa.\n• Lần sau: dùng xong cất tủ lạnh ngay, đồ mang đi thì để thùng đá.",
+    src: "USDA FSIS (Mỹ) — Danger Zone (40°F–140°F) / quy tắc 2 giờ",
+    checked: "05/12/2026",
+  },
+  {
     // 04/10: hỏi thuốc / tác dụng phụ / liều → không kê thuốc, không đưa liều cho cá nhân.
     id: "meds",
     re: VN(/\b(tác dụng phụ|uống thuốc gì|thuốc gì|dùng thuốc gì|liều dùng|liều lượng|uống mấy viên|uống bao nhiêu viên|thuốc nào tốt|thuốc nào hiệu quả|uống thuốc .* được không|uống chung (với|thuốc))\b/),

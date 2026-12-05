@@ -180,7 +180,8 @@ export function dropRepeats(text: string): string {
   for (const line of text.split("\n")) {
     const m = line.match(/^(\s*(?:• |- |\d+\. )?)(.*)$/u)!;
     // chỉ bỏ câu trong các ý gạch đầu dòng; dòng tóm tắt ("🚫 Nên tránh: …") là khung trả lời, giữ nguyên
-    const bullet = !!m[1].trim();
+    // (05/12 tối: ý mở đầu bằng tên in đậm — "• **Mã đề** — …" — là một mục riêng; bỏ nó thì các dòng ↳ của nó dính sang mục trên)
+    const bullet = !!m[1].trim() && !/^\*\*[^*]+\*\*/u.test(m[2]);
     const parts = m[2].split(/(?<=[.;!?])\s+(?=\p{Lu})/u);
     const keep = parts.filter((p) => {
       const t = SENT_TOKS(p);
@@ -219,8 +220,11 @@ export function dropSummaryRepeats(text: string): string {
       }
       if (cur.trim()) items.push(cur.trim());
       const keep = items.filter((it) => {
-        const core = toks(it.replace(/\(.*\)/gu, "")).filter((w) => !GENERIC_W.has(w));
-        return !core.length || !core.every((w) => before.has(w));
+        const all = toks(it.replace(/\(.*\)/gu, ""));
+        const core0 = all.filter((w) => !GENERIC_W.has(w));
+        const core = core0.length ? core0 : all; // ("nước uống" — toàn chữ chung thì so cả chữ chung)
+        if (!core.length) return true;
+        return core.filter((w) => before.has(w)).length / core.length < 0.5;
       });
       if (!keep.length) continue;
       out.push(m[1] + keep.join(", "));

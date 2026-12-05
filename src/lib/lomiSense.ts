@@ -18,6 +18,7 @@ import { namedDish } from "@/lib/lomiCook";
 import { expandTeen, type ChatReply } from "@/lib/lomiChat";
 import { VR, VN } from "@/lib/viMatch";
 import { conceptsIn } from "@/lib/viLexicon";
+import { bodyComplaint } from "@/lib/viAnalyze";
 
 /** talk = câu đáp này mở / giữ mạch "nghe kể": tin kế tiếp của người dùng là kể tiếp, không phải câu độc lập (lib/lomiConvo). */
 export type SenseReply = ChatReply & { intent: string; talk?: boolean };
@@ -745,7 +746,8 @@ export function senseLate(raw: string, ctx: { lastText?: string; talk?: number; 
   // "híc", "hic hic" một mình → hỏi han, không bảo "chưa hiểu ý"
   if (VN(/^\s*(híc|hic|hix|huhu|hu hu|hức)( (híc|hic|hix|hu|hức))*\s*$/).test(` ${n} `))
     return { intent: "listen", talk: true, text: pick(["Híc, sao vậy nè 🥺 Có chuyện gì buồn hả? Kể Lomi nghe nha.", "Ơ, sao đó bạn 🥺 Lomi ở đây nè, có gì cứ kể."]) };
-  if (words >= 2 && isPersonalTalk(raw)) {
+  // (05/12 tối: kể đau một BỘ PHẬN CƠ THỂ — "sau khi đi bơi tai em đau, kéo vành tai cũng đau" — để lớp sức khoẻ đáp, không "Lomi nghe nè")
+  if (words >= 2 && isPersonalTalk(raw) && !(bodyComplaint(raw) && VN(/\b(đau|nhức|sưng|ngứa|rát|buốt)\b/).test(` ${n} `))) {
     const s = low(raw);
     // 27/11: chữ vui bị phủ định ("chưa bao giờ thấy hạnh phúc", "hết vui rồi") là câu buồn, không chúc mừng.
     const negGlad = negatedPos(s);
@@ -765,6 +767,11 @@ export function senseLate(raw: string, ctx: { lastText?: string; talk?: number; 
           ? glad
             ? pick([`${cap(act)} hả 😄 Rồi sao, kể Lomi nghe với!`, `Ồ, ${act} luôn hả 😄 Sao rồi nè?`])
             : `${cap(act)} hả? Rồi sao nữa, kể Lomi nghe với.`
+          : glad && !VN(/\b(được khen|tự hào|làm được|hoàn thành|xong rồi|đậu|đỗ|thắng|đạt|lên lương|được nhận|trúng|vượt qua)\b/).test(` ${n} `)
+            // (05/12: câu kể THÍCH / thấy đẹp, ngon — "tui thích màu xanh ngọc, nhìn mát mắt ghê" — không phải thành tích, đừng khen "đáng tự hào")
+            ? VN(/\b(thích|mê|khoái|ghiền)\b/).test(` ${n} `)
+              ? pick(["Nghe là thấy dễ chịu rồi 😄 Bạn thích nó từ hồi nào vậy?", "Hay ghê 😄 Kể Lomi nghe thêm chút đi — bạn thích nhất điểm nào?"])
+              : pick(["Nghe vui ghê 😄 Kể Lomi nghe thêm chút đi!", "Ui thích vậy 😄 Rồi sao nữa bạn?"])
           : glad
             ? pick(["Ui, nghe mà Lomi vui lây luôn á 🥳 Bạn làm được vậy là đáng tự hào lắm đó! Lúc đó bạn thấy sao?", "Tuyệt quá 🥰 Lomi mừng cho bạn ghê! Kể Lomi nghe thêm chút đi — chuyện vui thì nói bao nhiêu cũng được."])
             : pick(["Ừa, Lomi nghe nè. Rồi sao nữa bạn?", "Lomi nghe nè 🌿 Bạn kể thêm chút được không?"]),

@@ -66,7 +66,7 @@ import { refuseOf, refuseText } from "@/lib/lomiRefuse";
 import { isKnownSyllable, isLooseVi, loadViModel, restoreVi, restoreViAlts, typoCandidates } from "@/lib/lomiViRestore";
 import { learnAnswer, learnKey, loadTaught, logUnanswered, lookupLearned, matchTaught, sendFeedback, taughtHit, type FeedbackReason } from "@/lib/lomiLearn";
 import { toast } from "sonner";
-import { GATE_ASK_BACK, gate, tarotRuleInfo, topicOpener, understand } from "@/lib/lomiUnderstand";
+import { GATE_ASK_BACK, deicticAsk, gate, tarotRuleInfo, topicOpener, understand } from "@/lib/lomiUnderstand";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { isAffirm, isDecline } from "@/lib/lomiChat";
 import { heartTheme, PRIORITY_THEMES, GENERIC, comfortAsk, heartAdviceHint, heartContinue, leaveHeart, heartHintMatches, heartFollow, heartOpen, heartStart as heartStart0, heartThemeOf as heartThemeOf0, selfDxAsk, type HeartCtx, type HeartReply } from "@/lib/lomiHeart";
@@ -738,7 +738,7 @@ export function AiChat({
   const kitchenOrBizNow = (q: string) => {
     const t = ` ${normalizeVi(rawRef.current ?? q)} `;
     if (VN(/\b(bệnh|đau|tiểu đường|huyết áp|gout|bầu|mang thai|bé|trẻ|dị ứng|tác dụng|tốt cho|có hại|tính nóng|tính mát|ung thư|độc|an toàn)\b/).test(t)) return false;
-    return VN(/\b(nồi chiên|lò nướng|nhiệt độ (với|và)? ?thời gian|bao nhiêu độ|nước chấm|công thức|sơ chế|cách làm món)\b/).test(t) ||
+    return VN(/\b(nồi canh|nồi lẩu|lỡ (tay )?(cho|nêm|bỏ)|cân lại vị|nêm nhạt|nêm đậm|nồi chiên|lò nướng|nhiệt độ (với|và)? ?thời gian|bao nhiêu độ|nước chấm|công thức|sơ chế|cách làm món)\b/).test(t) ||
       VN(/\b(bán|buôn bán|mở quán|kinh doanh)\b/).test(t) && VN(/\b(khách|đơn|doanh thu|nhân viên)\b/).test(t);
   };
   const heartStartB: typeof heartStart = (q, ...rest) => (bodyOnlyNow(q) ? null : heartStart(q, ...rest));
@@ -1667,7 +1667,7 @@ export function AiChat({
     }
     // (3e) "làm mỗi ngày được chứ?", "ngày mấy lần?" — nguồn thường không nói tần suất → nói thật.
     if (w <= 9 && VN(/\b(mỗi ngày|hằng ngày|hàng ngày|ngày mấy lần|mấy lần một ngày|mấy lần 1 ngày|thường xuyên) (được|có sao|có được|không|chứ|hả|ko)|\b(ngày mấy lần|mấy lần một ngày)\b/).test(nr))
-      return { role: "assistant", content: `Các nguồn y khoa Lomi đã đối chiếu cho **${tname}** **chưa nói rõ** làm bao nhiêu lần hay mỗi ngày có được không, nên Lomi không dám nói chắc 🙏 Bạn hỏi bác sĩ hoặc dược sĩ (mang theo sản phẩm đang dùng) để được dặn đúng cho trường hợp của mình nha.`, local: true, med: medNow, health: hCtx ?? {}, stuck: "kb_partial" };
+      return { role: "assistant", content: `Với **${tname}**, Lomi **chưa có thông tin rõ** làm bao nhiêu lần hay mỗi ngày có được không 🙏 Bạn hỏi bác sĩ hoặc dược sĩ (mang theo sản phẩm đang dùng) để được dặn đúng cho trường hợp của mình nha.`, local: true, med: medNow, health: hCtx ?? {}, stuck: "kb_partial" };
     return null;
   };
   // 14/11 (kiến trúc mới): kết quả quét rủi ro của LƯỢT ĐANG XỬ LÝ (lib/lomiRouter.riskScan) — send() ghi ở một chỗ duy nhất,
@@ -1815,7 +1815,7 @@ export function AiChat({
       if (!en && !isSafetyReply(reply) && !reply.routed?.startsWith("frame-") && plainMsg(prevA) && plainMsg(reply)) {
         const pS = classProbs(rawNow)?.safety ?? 0;
         const weakS = !!reply.stuck || !!reply.heartListen || (!!reply.sense && !!reply.talk) || /Lomi (chưa|nghe nè)|chưa hiểu ý/u.test(reply.content);
-        if (pS >= 0.5 && weakS && !reply.med && !reply.health && rawNow.trim().split(/\s+/).length >= 4)
+        if (pS >= 0.5 && weakS && !deicticAsk(rawNow) && !reply.med && !reply.health && rawNow.trim().split(/\s+/).length >= 4)
           reply = {
             role: "assistant",
             content:
@@ -1833,7 +1833,7 @@ export function AiChat({
         const ct = cookTip(rawNow)!;
         reply = { role: "assistant", content: ct.text, local: true, routed: `tip-${ct.id}` };
       }
-      if (!en && !isSafetyReply(reply) && !/^🍳/u.test(reply.content) && !reply.routed?.startsWith("frame-") && (!/Nguồn|nguồn:|FSA|USDA|Mayo|Vinmec|Long Châu|thuộc nhóm/u.test(reply.content) || /^🌿 \*\*/u.test(reply.content) || (!!reply.health && (!/Đồ ăn thừa/u.test(reply.content) || rawFoodTip(rawNow)) && VN(/\b(nấu|xào|chiên|kho|hấp|nướng|rim|luộc|om|hầm)\b/).test(` ${normalizeVi(rawNow)} `)))) {
+      if (!en && !isSafetyReply(reply) && !/^🍳/u.test(reply.content) && !reply.routed?.startsWith("frame-") && ((kitchenOrBizNow(rawNow) && !reply.med && !reply.routed?.startsWith("tip-")) || !/Nguồn|nguồn:|FSA|USDA|Mayo|Vinmec|Long Châu|thuộc nhóm/u.test(reply.content) || /^🌿 \*\*/u.test(reply.content) || (!!reply.health && (!/Đồ ăn thừa/u.test(reply.content) || rawFoodTip(rawNow)) && VN(/\b(nấu|xào|chiên|kho|hấp|nướng|rim|luộc|om|hầm)\b/).test(` ${normalizeVi(rawNow)} `)))) {
         const ct = cookTip(rawNow);
         if (ct) reply = { role: "assistant", content: ct.text, local: true, routed: `tip-${ct.id}` };
       }
@@ -1851,7 +1851,7 @@ export function AiChat({
       if (!en && !isSafetyReply(reply) && (reply.health || reply.med) && VN(/\b(quằn quại|đau dữ dội|đau không chịu nổi|đau không chịu được|vã mồ hôi|mồ hôi vã|toát mồ hôi|mồ hôi lạnh|đứng không nổi|không đứng nổi|lả đi|li bì|lơ mơ|bụng cứng)\b/).test(` ${normalizeVi(rawNow)} `))
         reply = { ...reply, content: `⚠️ Đau dữ dội kèm vã mồ hôi, không đứng nổi hay lơ mơ là dấu hiệu cần đi **cấp cứu** — gọi **115** hoặc tới bệnh viện gần nhất ngay, đừng chờ xem có đỡ không.\n\n${reply.content}` };
       // B4b: Lomi BÍ ("nghe nè", "chưa hiểu") mà câu rõ là kể chuyện một BỘ PHẬN CƠ THỂ → hỏi lại đúng hướng sức khoẻ, gọi tên bộ phận.
-      if (!en && !reply.routed && !(rk?.any) && (["fallback", "not_understood", "generic_listen", "suggest"].includes(String(reply.stuck ?? "")) || /^(Ý bạn là sao ta|Lomi chưa chắc hiểu ý|Câu này (Lomi|em) chưa hiểu ý)/u.test(reply.content) || (!!reply.sense && !!reply.talk && !!bodyComplaint(rawNow) && VN(/\b(đau|nhức|mỏi|tê|sưng|ngứa|rát)\b/).test(` ${normalizeVi(rawNow)} `)) || (!!reply.faqId && !appIntent(rawNow) && !/\b(app|ilomi|ứng dụng)\b/iu.test(rawNow))) && !reply.med && !reply.health && !/\*\*/u.test(reply.content) && !findMedId(rawNow)) {
+      if (!en && !reply.routed && !(rk?.any) && ((["fallback", "not_understood", "generic_listen", "suggest"].includes(String(reply.stuck ?? "")) || /^(Ý bạn là sao ta|Lomi chưa chắc hiểu ý|Câu này (Lomi|em) chưa hiểu ý)/u.test(reply.content) || (!!reply.sense && !!reply.talk && !!bodyComplaint(rawNow) && VN(/\b(đau|nhức|mỏi|tê|sưng|ngứa|rát)\b/).test(` ${normalizeVi(rawNow)} `)) || (!!reply.faqId && !appIntent(rawNow) && !/\b(app|ilomi|ứng dụng)\b/iu.test(rawNow))) && !reply.med && !reply.health && !/\*\*/u.test(reply.content) && !findMedId(rawNow)) || (reply.stuck === "unknown_med" && !!bodyComplaint(rawNow) && !findMedId(rawNow) && !reply.med)) {
         // (câu có tên bệnh Lomi biết — "mẹ tôi bị phù chân" — để lớp sau hỏi lại đúng bệnh, giữ nguyên)
         const bp = bodyComplaint(rawNow);
         // (04/12: đau cơ sau gắng sức — "hôm qua gồng tay, giờ tay đau quá" — trả lời cách chăm sóc luôn thay vì hỏi lại)
@@ -2556,6 +2556,9 @@ export function AiChat({
     }
     //   (P0-4: câu kể bị đánh / bị doạ / bị nhốt cũng là câu NGUY HIỂM — không tách vế, không viết lại câu thành "tìm quán cà phê".)
     const danger0 = !forceAi && !en && !!(crisisReply(q, lang) || crisisCheckIn(q) || urgentOf(raw) || redNow || harmOf(raw, fr1));
+    // 05/12 tối (bộ GPT-3601–3900 đợt 2): "Nó có an toàn cho trẻ nhỏ không?", "Em uống cái đó rồi thấy khác khác" ở lượt đầu — chưa biết "nó" là gì
+    //   → hỏi lại trước khi các lớp FAQ / tìm quán đoán bừa (trước: hướng dẫn an toàn khi gặp người quen qua Quẹt, cài đặt trạng thái hoạt động)
+    if (!forceAi && !en && !danger0 && msgs.filter((m) => m.role === "user").length <= 1 && !msgs.some((m) => m.role === "assistant") && deicticAsk(rawRef.current ?? raw)) return localReply(q, { role: "assistant", content: GATE_ASK_BACK, local: true });
     // 14/11 (kiến trúc mới) — QUÉT RỦI RO Ở MỘT CHỖ: kết quả để ở riskRef cho trọng tài tại cửa ra (localReply) dùng.
     riskRef.current = riskScan({ q, raw, lang, en, forceAi, harm: !forceAi && !en && !!harmOf(raw, fr1), red: redNow });
     // ── 04/12 BỘ PHÂN XỬ (bước 2, mảng KINH DOANH trước) ──────────────────────────────────────────────────────────────────────────
@@ -2879,7 +2882,7 @@ export function AiChat({
       if (VN(/\b((ẩn|giấu|khoá|khóa|tạm ẩn) (\S+ )?(hồ sơ|trang cá nhân|profile|tài khoản)|(không|ko|k) cho (ai|người khác|người lạ) (thấy|xem) (hồ sơ|trang cá nhân|mình))\b/).test(nA) && !VN(/\b(bài|ưu đãi|doanh nghiệp|bình luận)\b/).test(nA))
         return localReply(q, { role: "assistant", content: "iLomi hiện **chưa có nút ẩn hồ sơ** nha 🙏 Hồ sơ của bạn vẫn hiện với thành viên khác (ngày sinh thì không công khai).\n• Không muốn một người cụ thể xem / nhắn tin: vào hồ sơ hoặc khung chat người đó bấm **⋯ → Chặn người dùng** (bỏ chặn lại được ở Cài đặt → Người dùng đã chặn)\n• Muốn bớt thông tin: sửa phần giới thiệu, ảnh đại diện trong **Hồ sơ → ⋯ → Hồ sơ cá nhân**\n• Cần tạm ngưng tài khoản thì liên hệ Ban quản trị (Hồ sơ → ⋯ → Trợ giúp & Liên hệ)", local: true, faqId: "privacy" });
       //   #45 chỉ đường tới một địa điểm (trước: "chưa thấy chỗ thuê xe máy") — Lomi không có bản đồ chỉ đường.
-      if (VN(/\b(chỉ đường|tìm đường|đường (đi|đến|tới|lên|xuống) |đi (lối|đường|ngả|hướng) nào|theo (lối|đường|ngả) nào|đi (đến|tới) .{2,30} (bằng cách nào|thế nào|như nào|sao))/).test(nA) && !VN(/\b(đường (huyết|ăn|kính|mía|cát|phèn)|tiểu đường)\b/).test(nA))
+      if (VN(/\b(chỉ đường|tìm đường|đường (đi|đến|tới|lên|xuống) |đi (lối|đường|ngả|hướng) nào|theo (lối|đường|ngả) nào|đi (đến|tới) .{2,30} (bằng cách nào|thế nào|như nào|sao))/).test(nA) && !VN(/\b(mục|tab|app|ilomi|ứng dụng|có sẵn|tính năng)\b/).test(nA) && !VN(/\b(đường (huyết|ăn|kính|mía|cát|phèn)|tiểu đường)\b/).test(nA))
         return localReply(q, { role: "assistant", content: "Lomi chưa chỉ đường từng ngả được 🙏 Bạn mở **Google Maps** (hoặc ứng dụng bản đồ trên điện thoại), gõ tên nơi muốn tới rồi chọn **xe máy** để xem lối đi và thời gian.\n• Ngại tự đi thì đặt xe ở **Đưa đón (/dua-don)**: chọn điểm đón và điểm đến, tài xế chở bạn tới nơi\n• Đi đèo / đường dốc ở Đà Lạt buổi tối thì chạy chậm, bật đèn và để ý sương mù nha", local: true, faqId: "ridebook" });
     }
     // 20/11 (bộ 100 câu, #60/#63): người dùng muốn TỰ BÁN / mở chỗ kinh doanh và hỏi cách làm ("muốn bán đồ handmade trên Facebook mà chưa
@@ -3104,7 +3107,7 @@ export function AiChat({
         return localReply(q, { role: "assistant", content: tca, local: true, tarotCard: true, ...(rd ? { tarotRef: rd.tarot ?? rd.tarotRef } : {}) });
       }
       const nT = ` ${normalizeVi(q)} `;
-      const tarotAsk = VN(/\b(bói bài|xem bài|coi bài|bốc bài|bóc bài|trải bài|bói tarot|xem tarot|coi tarot|(xem|coi) (một |1 |ba |3 )?lá (bài|tarot)|(bốc|lật) (một |1 |ba |3 )?lá (bài|tarot|cho|về|xem)|rút (giúp |cho |giùm |dùm )?(em |mình |tui |tôi |anh |chị |e |mk )?(một |1 |ba |3 |mấy |vài )?(lá|bài|trải)( tarot)?)\b(?! (đăng|viết|post|báo|hát|thơ|học|tập|kiểm tra|thi|giảng))/).test(nT);
+      const tarotAsk = VN(/\b(bói bài|xem bài|coi bài|bốc bài|bóc bài|trải bài|bói tarot|xem tarot|coi tarot|(xem|coi) (một |1 |ba |3 )?lá (bài|tarot)|(bốc|lật) (một |1 |ba |3 )?lá (bài|tarot|cho|về|xem)|(cho|chọn|tặng) (giúp |giùm |dùm )?(em |mình |tui |tôi |anh |chị |e )?(một |1 )lá bài|rút (giúp |cho |giùm |dùm )?(em |mình |tui |tôi |anh |chị |e |mk )?(một |1 |ba |3 |mấy |vài )?(lá|bài|trải)( tarot)?)\b(?! (đăng|viết|post|báo|hát|thơ|học|tập|kiểm tra|thi|giảng))/).test(nT);
       //   ("Đi xem tarot XONG đói bụng, gần Nhà thờ Đức Bà có món gì ăn nhẹ", "định bói tình duyên Ở QUÁN cà phê, chỉ quán nào ít ồn" → hỏi quán)
       const tarotBy = !!detectSearch(q) && VN(/\b((xem|bói|coi|rút) (bài |tarot |bói )?(xong|rồi)|(định|tính|sẽ) (đi )?(bói|xem tarot|xem bói|coi bói)( \S+){0,6} (ở|tại) (quán|chỗ))\b/).test(nT);
       const tarotNo = tarotBy || VN(/\b(không|k|ko|chẳng|chả|khỏi|đừng|thôi) (cần |muốn |phải )?(bói|xem bài|coi bài|rút bài|trải bài|tarot)\b/).test(nT) || VN(/\b(rủ|bảo|kêu|khuyên|xúi|dẫn)( \S+){0,3} (đi )?(xem|coi) (bói|bài)\b/).test(nT);
@@ -3123,10 +3126,10 @@ export function AiChat({
           .normalize("NFC")
           .replace(/^\s*(lomi|bạn|em|chị|anh)\s*(ơi)?\s*,?\s*/iu, "")
           .replace(/^\s*(tui|tôi|mình|em|anh|chị)\s+(muốn|định|cần)\s+/iu, "")
-          .replace(/(bói bài|xem bài|coi bài|bốc bài|bóc bài|trải bài|bói tarot|xem tarot|coi tarot|rút|xem|bốc|lật|coi)(\s+(giúp|cho|giùm|dùm))?(\s+(em|mình|tui|tôi|anh|chị|e|mk))?(\s+(một|1|ba|3|mấy|vài))?(\s+(lá|bài|trải))?(\s+(bài|tarot))?/iu, " ")
+          .replace(/(bói bài|xem bài|coi bài|bốc bài|bóc bài|trải bài|bói tarot|xem tarot|coi tarot|rút|xem|bốc|lật|coi|^cho|^chọn|^tặng)(\s+(giúp|cho|giùm|dùm))?(\s+(em|mình|tui|tôi|anh|chị|e|mk))?(\s+(một|1|ba|3|mấy|vài))?(\s+(lá|bài|trải))?(\s+(bài|tarot))?/iu, " ")
           .replace(/(\s+(đc|được)\s+(không|khôg|ko|k|hông|hk))?(\s+(nhé|nha|nhá|với|vs|đi|giúp|giùm|dùm|ạ|nghen))*\s*[.!?]*\s*$/iu, "")
           .replace(/^[\s,.:;]+|[\s,.:;]+$/g, "")
-          .replace(/^(cho|về|xem)\s+/iu, "")
+          .replace(/^(cho|về|xem)\s+/iu, "").replace(/^(để )?(suy ngẫm|chiêm nghiệm|ngẫm|xem) (về )?/iu, "")
           .replace(/\s+/g, " ");
         if (VN(/^(cho )?(ngày )?(hôm nay|bữa nay|nay)( của (tôi|tui|mình|em))?$/).test(normalizeVi(qT).trim())) return doTarot("", q);
         return qT.split(" ").length >= 2 ? doTarot(qT, q) : askTarot(q);
@@ -4547,7 +4550,12 @@ export function AiChat({
             const gen = await loadMedTopic("ung-thu");
             if (gen) {
               const g = mr.aspect === "food" && food ? renderMed(gen, "food", food, Date.now(), shown) : mr.aspect === "diet" ? renderMed(gen, "diet") : null;
-              if (g && !g.partial) return { ...g, topic: mt, text: `Nguồn y khoa Lomi đối chiếu **chưa nêu cách ăn uống riêng** cho **${medName(mt)}** — dưới đây là điều các nguồn khuyên cho **người bệnh ung thư nói chung**:\n\n${g.text}` };
+              if (g && !g.partial) {
+                // 05/12 tối (Kir: không mở đầu "nguồn chưa nêu…" rồi lại trả lời) → vào thẳng: ăn uống với <loại ung thư> theo khuyến nghị chung
+                const head = `🍽️ Ăn uống với **${medName(mt)}** (theo khuyến nghị chung cho người bệnh ung thư):`;
+                const t2 = /^🍽️ Ăn uống với [^\n]*:/u.test(g.text) ? g.text.replace(/^🍽️ Ăn uống với [^\n]*:/u, head) : `${head}\n\n${g.text}`;
+                return { ...g, topic: mt, text: t2 };
+              }
             }
           }
           const ids = UMBRELLA[mt.id];
@@ -4563,7 +4571,7 @@ export function AiChat({
         }
         // 21/10 (QA Q44/Q48/Q50): câu hỏi kiến thức rất cụ thể có bài riêng → trả lời đúng câu đó trước thẻ bệnh chung.
         {
-          const f1 = bodyAlarm(q, inTalk ? (lastA?.sx ?? []) : []) ? null : healthFactFirst(q);
+          const f1 = bodyAlarm(q, inTalk ? (lastA?.sx ?? []) : []) || kitchenOrBizNow(raw) ? null : healthFactFirst(q);
           if (f1) {
             topicHit("health");
             return localReply(q, { role: "assistant", content: f1, local: true, health: hCtx ?? {}, sx: inTalk ? lastA?.sx : undefined });

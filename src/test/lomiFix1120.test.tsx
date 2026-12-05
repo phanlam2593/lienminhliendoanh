@@ -46,7 +46,7 @@ describe("ngoài phạm vi", () => {
   it("#70/#71/#73 code, giải phương trình, viết bài văn → nói rõ ngoài phạm vi", async () => {
     for (const q of ["Viết giúp mình đoạn code Python tính số nguyên tố.", "Giải phương trình 2x + 5 = 15 giúp em.", "Viết bài văn 600 chữ phân tích nhân vật Chí Phèo."]) {
       const a = (await last([q])) as M;
-      expect(a.content, q).toMatch(/ngoài những gì Lomi giúp được/);
+      expect(a.content, q).toMatch(/ngoài những gì Lomi (giúp được|làm được)/);
       expect(a.stuck, q).toBeUndefined();
     }
   }, T);

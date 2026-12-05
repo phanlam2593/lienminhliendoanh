@@ -128,6 +128,8 @@ export function situationContext(mem: LomiMem): string {
 }
 
 export function isAskMemory(text: string) {
+  // (05/12: hỏi NGƯỜI KHÁC có nhớ mình không — "tarot xem người yêu cũ có đang nhớ em không" — không phải hỏi trí nhớ của Lomi)
+  if (VN(/\b(người yêu|người yêu cũ|người cũ|người ấy|người ta|anh ấy|cô ấy|chị ấy|ảnh|ổng|bả|crush|bạn trai|bạn gái|vợ|chồng|ny|ex|tarot|bói|lá bài)\b/).test(normalizeVi(text))) return false;
   return VN(/\b(nhớ gì về (mình|tôi|tui|em|anh)|biết gì về (mình|tôi|tui|em|anh)|(còn |có )?nhớ (mình|tôi|tui|em|anh)( là ai)? (không|ko|k|hông|hong|hem)|nhớ tên (mình|tôi|tui|em|anh)|tên (mình|tôi|tui|em|anh) là gì)\b/).test(
     normalizeVi(text),
   );

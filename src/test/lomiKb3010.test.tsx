@@ -102,7 +102,7 @@ describe("30/10 — trả lời qua khung chat", () => {
   // Nhật ký bí: "Ung thư cổ tử cung kiêng gì?" → "không nêu cách ăn uống riêng".
   it("Ung thư từng loại chưa có nguồn ăn uống riêng → nói thật, rồi đưa phần ăn uống có nguồn cho người bệnh ung thư nói chung", async () => {
     const m = await last(["Ung thư cổ tử cung kiêng gì?"]);
-    expect(m.content).toMatch(/chưa nêu cách ăn uống riêng.*ung thư cổ tử cung/s);
+    expect(m.content).toMatch(/Ăn uống với \*\*ung thư cổ tử cung\*\* \(theo khuyến nghị chung cho người bệnh ung thư\)/);
     expect(m.content).toMatch(/không nên tự nhịn ăn/);
   }, T);
   it("'kiêng X không' với X là món thẻ có nhận định riêng → trả lời đúng món; 'kiêng gì' vẫn đọc cả danh sách", async () => {

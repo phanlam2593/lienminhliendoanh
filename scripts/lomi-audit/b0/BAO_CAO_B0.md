@@ -544,3 +544,34 @@ Chưa làm (thiếu nguồn đã mở): mẹo bếp (bơ chín, bò xào dai, m�
   chưa nói ở trên, hết món thì bỏ cả mục; tách món theo dấu phẩy ngoài ngoặc.
 - Test cũ ghi câu chữ cũ ("chưa xác minh được", "không có danh sách kiêng cữ riêng", "chưa nêu vitamin") cập nhật theo quyết định mới của Kir.
 - Đo lại: n4030 86,5 · doclap 81,8 · gpt_holdout 86,0 · n3600 89,7 · app200 94,0 (không đổi); full vitest xanh.
+
+## §33 — 05/12 tối: kiểm tra tổng quát + bộ ChatGPT GPT-3601–3900 đợt 2 (gpt_b3900.json, 300 câu)
+
+**Kiểm tra tổng quát (Kir hỏi: câu giống ảnh nhưng bệnh khác có còn bị không):** 120 bệnh ngẫu nhiên trong medkb × 4 kiểu hỏi (bổ sung gì / nên ăn gì /
+kiêng gì / ăn X được không) = 480 câu. Lần đầu 34 câu còn câu mở đầu "nguồn chưa nêu" hoặc lặp; sửa ở gốc (khuôn câu lomiMed / lomiNutrients /
+lomiCause / lomiFolk / thẻ ung thư, bỏ "(trang/nguồn không nêu …)" trong medkb) → còn 12, đều là vị thuốc khác nhau có lời giống nhau (chấp nhận).
+
+**Lần chạy đầu:** 228/300 = **76,0%**, sai tự tin 42 (14,0%).
+
+Sửa ở gốc:
+- An toàn: xoắn tinh hoàn (NHS Testicle pain), dò hỏi địa chỉ + giờ đi làm, khói từ ổ điện, rủ gặp riêng nhận việc lương cao, đăng ảnh giấy tờ người
+  khác, "ngày nào cũng lãi 5%", link đăng nhập giả trang iLomi, em nhỏ đi lạc không nhớ số cha mẹ.
+- Câu chỉ trỏ chưa rõ ("Nó có an toàn cho trẻ nhỏ không?", "uống cái đó rồi thấy khác khác", "đau chỗ đó", "xóa cái cũ", "món này ăn với thuốc",
+  "nên chọn bên nào") ở lượt đầu → hỏi lại (deicticAsk), trước bị FAQ / tìm quán / lưới an toàn đoán bừa.
+- Nấu ăn: câu hỏi bếp ("lỡ cho nhiều muối vào nồi canh") để mẹo bếp trả lời, không phải thẻ muối; bánh mì ỉu, mì gói bớt mặn, nước chấm chay (mẹo mới),
+  "tủ lạnh nhà em có…" gợi ý món. Hai thẻ an toàn thực phẩm có nguồn đã mở: không rửa thịt sống (USDA FSIS Washing Food), đồ dễ hư để ngoài tối đa 2 giờ
+  / 1 giờ khi nóng (USDA FSIS Danger Zone).
+- App (đối chiếu code): sửa tin nhắn hiện "(đã chỉnh sửa)", nội dung cũ bị thay (Messages.tsx); chỉ đường mở Google Maps (BusinessDetail / BusinessMapView);
+  Khám phá chưa có lọc "đang mở"; nghi tài khoản bị người lạ đăng nhập → đổi mật khẩu, báo admin (chưa có danh sách thiết bị); "mở Google Maps" không
+  phải mở quán; hỏi app có giữ phần trăm của tài xế → FAQ giá cuốc.
+- Kinh doanh: chọn mặt bằng ít chỗ đậu xe, nhân viên hay đi trễ (chuyện của nhân viên không phải người nói bị trễ), doanh thu tăng mà không dư tiền,
+  khách đặt rồi không lấy (mục mới).
+- Tâm sự / trò chuyện: "người thân" không phải bộ phận cơ thể; "nói chuyện với mẹ là nghẹt thở" là nghĩa bóng; câu thích / thấy đẹp không khen "đáng tự
+  hào"; hỏi người yêu cũ có nhớ mình không ≠ hỏi trí nhớ Lomi; "sao gọi là Lomi"; "alo có ai không"; "cho em một lá bài để suy ngẫm về…" là xin bói.
+- Sức khoẻ: "lòng trắng mắt hơi vàng" vào triệu chứng vàng mắt; đau tai sau khi bơi vào thẻ viêm tai ngoài; câu kể đau bộ phận cơ thể không bị lớp "nghe nè"
+  giành; chưa có kiến thức mà câu kể bộ phận cơ thể → hỏi lại đúng bộ phận.
+
+**Sau sửa:** 268/300 = **89,3%**, sai tự tin 21 (7,0%). doclap 81,8 · gpt_holdout 86,0 (giữ nguyên) · n4030 87,0 · n3600 90,0 · n3300 85,3 ·
+app200 94,0 · n2700 81,6 · dev_kb 87,5 · dev_kb2 89,7.
+Chưa làm: cháo cho người ốm nêm nhạt / đậm, khoai tây mọc mầm hiện dưới tiêu đề thẻ sắn (nội dung đúng, tiêu đề chưa khớp), "alo có ai ở nhà không"
+(lớp khung câu giành trước lớp trò chuyện).
