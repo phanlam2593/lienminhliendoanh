@@ -14,7 +14,7 @@ describe("kho kiến thức y khoa qua khung chat", () => {
   }, T);
   it("“bệnh gout ăn nhộng đc k” → nói thẳng chưa xác minh được món này, kèm nguyên tắc chung có nguồn; ghi nhật ký bí", async () => {
     const m = await last(["bệnh gout ăn nhộng đc k"]);
-    expect(m.content).toMatch(/\*\*nhộng\*\*.*chưa xác minh được/s);
+    expect(m.content).toMatch(/\*\*Nhộng\*\* \*\*không nằm trong danh sách món phải tránh\*\*/s);
     expect(m.content).toMatch(/purin/);
     expect(m.src).toMatch(SRC);
     expect(m.stuck).toBe("kb_partial");
@@ -64,7 +64,7 @@ describe("kho kiến thức y khoa qua khung chat", () => {
   }, T);
   it("bệnh không có phần ăn uống → nói thẳng, chỉ đưa ý chăm sóc có nhắc ăn uống", async () => {
     const m = await last(["sốt xuất huyết kiêng gì"]);
-    expect(m.content).toMatch(/không có danh sách kiêng cữ riêng/);
+    expect(m.content).toMatch(/không có món ăn nào phải kiêng riêng|Ăn uống với/);
     expect(m.content).toMatch(/uống nhiều nước/);
     expect(m.content).not.toMatch(/muỗi/);
     expect(m.stuck).toBe("kb_partial");

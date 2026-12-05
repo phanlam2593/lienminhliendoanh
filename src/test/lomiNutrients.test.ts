@@ -42,7 +42,7 @@ describe("lomiNutrients — nhận diện", () => {
   it("hỏi theo bệnh: có chất nguồn nêu → liệt kê; không có → nói thật, không bịa", () => {
     expect(nutrientReply("bị cảm nên uống vitamin gì", { id: "cam-lanh", name: "cảm lạnh" })).toMatch(/không ngừa được cảm lạnh/);
     expect(nutrientReply("bị cảm nên uống vitamin gì", { id: "cam-lanh", name: "cảm lạnh" })).toMatch(/xịt mũi/);
-    expect(nutrientReply("huyết áp cao nên bổ sung gì", { id: "tang-huyet-ap", name: "tăng huyết áp" })).toMatch(/chưa nêu vitamin hay khoáng chất nào/);
+    expect(nutrientReply("huyết áp cao nên bổ sung gì", { id: "tang-huyet-ap", name: "tăng huyết áp" })).toMatch(/chưa có vitamin hay khoáng chất nào được khuyên/);
     expect(nutrientReply("uống kẽm bao nhiêu mg", null)).toMatch(/Không uống quá 25 mg/); // 04/11: nhu cầu mỗi ngày theo NHS
     expect(nutrientReply("uống omega 3 bao nhiêu mg", null)).toMatch(/chưa có số liệu liều/);
     expect(nutrientReply("nhồi máu cơ tim có nên uống dầu cá", { id: "nhoi-mau-co-tim", name: "nhồi máu cơ tim" })).toMatch(/chưa được chứng minh bảo vệ tim/);

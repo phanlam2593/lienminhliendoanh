@@ -583,7 +583,7 @@ export function renderMed(t: MedTopic, aspect: MedAspect | "overview", food?: st
       // mỗi món một đoạn kết luận; phần nguyên tắc chung / nguồn chỉ nói một lần (không lặp câu)
       const paras = parts.map((r) => r.text.split("\n\n"));
       const rest = [...new Set(paras.flatMap((x) => x.slice(1)))];
-      const UNV = /^Về \*\*(.+?)\*\* thì Lomi \*\*chưa xác minh được\*\*/;
+      const UNV = /^\*\*(.+?)\*\* \*\*không nằm trong danh sách món phải tránh\*\*/;
       const unv = paras.map((x) => x[0]).filter((h) => UNV.test(h));
       // hai món cùng một nhóm của nguồn ("chuối", "xoài" → trái cây) → một đoạn, ghi cả hai tên
       const heads: string[] = [];
@@ -593,7 +593,7 @@ export function renderMed(t: MedTopic, aspect: MedAspect | "overview", food?: st
         if (i < 0) heads.push(h);
         else if (nm) heads[i] = heads[i].replace(/\(Lomi hiểu (.+?) thuộc nhóm/, (_m, a: string) => `(Lomi hiểu ${a}, “${nm}” thuộc nhóm`);
       }
-      if (unv.length) heads.push(unv[0].replace(UNV, `Về ${unv.map((h) => `**${h.match(UNV)![1]}**`).join(", ")} thì Lomi **chưa xác minh được**`).replace(/món này/g, unv.length > 1 ? "các món này" : "món này"));
+      if (unv.length) heads.push(unv[0].replace(UNV, `${unv.map((h) => `**${h.match(UNV)![1]}**`).join(", ")} **không nằm trong danh sách món phải tránh**`).replace(/món này/g, unv.length > 1 ? "các món này" : "món này"));
       return { ...parts[0], text: [...heads, ...rest].join("\n\n") };
     }
     if (REHYD_Q.test(` ${food} `)) {
@@ -624,8 +624,8 @@ export function renderMed(t: MedTopic, aspect: MedAspect | "overview", food?: st
       return out(`**${nm}** ăn được nhưng **ít hơn trái cây tươi** bạn nha — trái cây sấy khô cô đặc đường, nên mỗi phần chỉ bằng khoảng **nửa lòng bàn tay** và vẫn phải tính vào khẩu phần tinh bột của bữa.\n\n${diabetesFruitBlock(dried0, now)}`, "food");
     }
     const say = preg
-      ? `**${(shown ?? food).charAt(0).toUpperCase()}${(shown ?? food).slice(1)}** **không có trong danh sách món cần tránh khi mang thai** của nguồn y khoa Lomi đối chiếu (danh sách đó gồm: ${lim.slice(0, 8).join(", ")}). Nguồn cũng không nói riêng về món này, nên Lomi chưa nói chắc được là tốt hay xấu — ăn vừa phải, rửa sạch, nấu chín là an toàn nhất.`
-      : `Về **${shown ?? food}** thì Lomi **chưa xác minh được**: các nguồn y khoa Lomi đã đối chiếu cho ${N} không nêu riêng món này, nên Lomi chưa nói chắc được là tốt hay xấu.${lim.length ? `\n\nNhững món nguồn dặn **tránh / hạn chế** với ${N}: ${lim.slice(0, 8).join(", ")}.` : ""}`;
+      ? `**${(shown ?? food).charAt(0).toUpperCase()}${(shown ?? food).slice(1)}** **không có trong danh sách món cần tránh khi mang thai** (danh sách đó gồm: ${lim.slice(0, 8).join(", ")}) — ăn vừa phải, rửa sạch, nấu chín là an toàn nhất.`
+      : `**${(shown ?? food).charAt(0).toUpperCase()}${(shown ?? food).slice(1)}** **không nằm trong danh sách món phải tránh** với ${N} — Lomi chưa có thông tin riêng là món này tốt hay xấu.${lim.length ? `\n\nNhững món nguồn dặn **tránh / hạn chế** với ${N}: ${lim.slice(0, 8).join(", ")}.` : ""}`;
     const tail = gen.length ? `\n\nNguyên tắc chung theo nguồn:\n${bl(gen)}\n\nMuốn chắc về món này, bạn hỏi bác sĩ hoặc chuyên viên dinh dưỡng đang theo dõi bạn nha.\n\n${end([gen])}` : `\n\nBạn hỏi bác sĩ hoặc chuyên viên dinh dưỡng nha.`;
     // 30/10: món có trong bảng FDA → kèm số liệu (calo, đường, muối, kali, béo — chỉ số theo bệnh) để người hỏi tự cân nhắc.
     const ff = factOf(question ?? shown ?? food);
@@ -648,9 +648,9 @@ export function renderMed(t: MedTopic, aspect: MedAspect | "overview", food?: st
       if (eat.length || dont.length)
         return out(
           [
-            `Các nguồn y khoa Lomi đã đối chiếu **không có danh sách kiêng cữ riêng** cho ${N}${dont.length ? " (không nêu món ăn nào phải kiêng)" : ""}.`,
-            eat.length ? `Phần chăm sóc có nhắc tới ăn uống thế này:\n${bl(eat, 5)}` : "",
-            dont.length ? `Những điều nguồn dặn **nên tránh / lưu ý**:\n${bl(dont, 5)}` : "",
+            // 05/12 chiều (Kir: không mở đầu bằng "nguồn không có…" rồi lại trả lời bên dưới) → vào thẳng nội dung
+            eat.length ? `🍽️ Ăn uống với ${N}:\n${bl(eat, 5)}` : `Với ${N} **không có món ăn nào phải kiêng riêng** — chủ yếu là mấy điều nên tránh / lưu ý sau:`,
+            dont.length ? `${eat.length ? "Nên tránh / lưu ý:\n" : ""}${bl(dont, 5)}` : "",
             "Muốn chắc về món cụ thể, bạn hỏi bác sĩ hoặc chuyên viên dinh dưỡng nha.",
             end([eat, dont]),
           ].filter(Boolean).join("\n\n"),
@@ -691,7 +691,7 @@ export function renderMed(t: MedTopic, aspect: MedAspect | "overview", food?: st
       // 30/10 (rà câu hiểu lầm: "con 3 tuổi chưa biết nói có sao không" → chỉ đáp "không nêu phần này"): thẻ không có đúng phần được hỏi
       //   thì vẫn đưa phần tổng quan đã kiểm chứng (có phần khi nào cần đi khám), thay vì bỏ người hỏi lửng lơ.
       const ov = renderMed(t, "overview", null, now);
-      return out(`Các nguồn Lomi đã đối chiếu cho ${N} **không nói riêng phần này** — dưới đây là phần Lomi đã kiểm chứng, bạn xem kèm phần khi nào cần đi khám nha:\n\n${ov.text}`, a, true);
+      return out(`${ov.text}\n\nRiêng ý bạn hỏi thì Lomi chưa có thông tin riêng — hỏi bác sĩ cho chắc nha.`, a, true);
     }
     return out([head, bl(fs, cut), end([fs])].join("\n\n"), a);
   };
@@ -761,10 +761,10 @@ export function renderMed(t: MedTopic, aspect: MedAspect | "overview", food?: st
     // Hỏi một ý cụ thể mà thẻ không có ("sốt xuất huyết có cần truyền nước không") → nói thẳng là chưa xác minh được, rồi mới tóm tắt.
     if (fc.asked?.length && hasQuestion(question)) {
       const ov = renderMed(t, "overview", null, now);
-      ov.text = `Ý “${fc.asked[0]}” bạn hỏi thì các nguồn Lomi đã đối chiếu cho ${N} **chưa nói rõ**, nên Lomi chưa xác minh được — bạn hỏi bác sĩ để chắc nha.\n\nDưới đây là phần Lomi đã kiểm chứng:\n\n${ov.text.replace(VR(/^Về .*? như sau:\n\n/), "")}`;
+      ov.text = `Về ${N}, mấy điều chính nè (riêng ý “${fc.asked[0]}” thì Lomi chưa có thông tin chắc — hỏi bác sĩ cho chắc nha):\n\n${ov.text.replace(VR(/^Về .*? như sau:\n\n/), "")}`;
       // 14/11: "mì tôm có gây ung thư không" — món có mục kiến thức phổ thông nói về chuyện này thì trả lời bằng mục đó
       const kn = knNote(question || typed || fc.asked.join(" "), t.id);
-      if (kn) return out(`${kn}\n\nCác nguồn y khoa Lomi đã đối chiếu cho ${N} chưa nêu riêng món này — muốn chắc thì hỏi bác sĩ nha.`, "focus", true);
+      if (kn) return out(`${kn}\n\nMuốn chắc cho trường hợp của mình thì hỏi bác sĩ nha.`, "focus", true);
       ov.partial = true;
       return ov;
     }
@@ -1038,7 +1038,7 @@ export function renderUmbrella(t: MedTopic, subs: MedTopic[], aspect: "diet" | "
       out.push(`Với **${N}** nói chung: **${f.name}** ${SAY[f.verdict]}.\n${f.note}`);
     } else {
       const gen = note(t, [...(t.diet?.avoid ?? []).slice(0, 1), ...(t.diet?.ok ?? []).slice(0, 1)]);
-      out.push(`Với **${N}** nói chung, các nguồn Lomi đối chiếu **không nêu riêng ${shown ?? food}** — nên Lomi không nói là phải kiêng${gen.length ? `. Điều nguồn khuyên chung:\n${bl(gen)}` : "."}`);
+      out.push(`Với **${N}**, **${shown ?? food}** không nằm trong danh sách phải kiêng${gen.length ? `. Điều nên làm chung:\n${bl(gen)}` : "."}`);
     }
   }
   const lines: string[] = [];

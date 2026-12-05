@@ -62,7 +62,7 @@ describe("tiêu chảy — bù nước", () => {
   it("hỏi một đồ uống cụ thể chưa có nguồn (nước dừa) → trả lời đúng món đó, nói thẳng chưa xác minh", async () => {
     const m = await last(["Bị tiêu chảy uống nước dừa được không?"]);
     expect(m.med).toEqual({ id: "tieu-chay", aspect: "food" });
-    expect(m.content).toMatch(/Về \*\*nước dừa\*\* thì Lomi \*\*chưa xác minh được\*\*/);
+    expect(m.content).toMatch(/\*\*Nước dừa\*\* \*\*không nằm trong danh sách món phải tránh\*\*/);
   }, T);
 });
 

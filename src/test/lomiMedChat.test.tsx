@@ -9,7 +9,7 @@ afterEach(() => setStuckSink(null));
 describe("kho y khoa — câu hỏi thật", () => {
   it("'đậu rang' không bị hiểu là 'dâu' (trái cây) hay cả nhóm 'đậu' → nói thẳng chưa xác minh được", async () => {
     const m = await last(["gout ăn đậu rang được không"]);
-    expect(m.content).toMatch(/\*\*đậu rang\*\* thì Lomi \*\*chưa xác minh được\*\*/);
+    expect(m.content).toMatch(/\*\*Đậu rang\*\* \*\*không nằm trong danh sách món phải tránh\*\*/);
     expect(m.content).not.toMatch(/\*\*(trái cây|các loại đậu)\*\* là món/);
   }, T);
   it("'xử lý' (chữ y) vẫn là hỏi cách xử trí → trả lời từ thẻ có nguồn, không từ bảng cũ", async () => {
@@ -37,7 +37,7 @@ describe("kho y khoa — câu hỏi thật", () => {
     setStuckSink((e) => got.push(e));
     // (25/11: thẻ sốt xuất huyết đã có ý truyền dịch của CDC → đổi ví dụ ý chưa có)
     const m = await last(["sốt xuất huyết có cần nằm phòng lạnh không"]); // (25/11: châm cứu đã có mục riêng)
-    expect(m.content).toMatch(/“nằm phòng”.*chưa nói rõ/);
+    expect(m.content).toMatch(/“nằm phòng”.*chưa có thông tin chắc/);
     expect(got.map((g) => g.kind)).toContain("kb_partial");
   }, T);
   it("câu nối chung chung theo chủ đề mà thẻ không có ý đó → không đọc lại bài của chủ đề cũ", async () => {
@@ -56,7 +56,7 @@ describe("kho y khoa + tâm lý — chạy thử 10/10", () => {
     expect((await last(["bà bầu ăn sushi được không"])).content).toMatch(/cá và hải sản sống\*\* nên \*\*tránh\*\*/);
     expect((await last(["mang thai ăn pate được không"])).content).toMatch(/gan và sản phẩm từ gan/);
     // 04/11: món không có trong danh sách "Foods to avoid in pregnancy" (NHS) → nói rõ là không có trong danh sách, vẫn không khẳng định tốt / xấu
-    expect((await last(["bà bầu ăn rau ngót được không"])).content).toMatch(/\*\*Rau ngót\*\* \*\*không có trong danh sách món cần tránh khi mang thai\*\*.*chưa nói chắc được/s);
+    expect((await last(["bà bầu ăn rau ngót được không"])).content).toMatch(/\*\*Rau ngót\*\* \*\*không có trong danh sách món cần tránh khi mang thai\*\*/s);
     expect((await last(["bầu ăn dứa được không"])).content).toMatch(/\*\*Dứa\*\* \*\*không có trong danh sách món cần tránh khi mang thai\*\*/);
   }, T);
   it("'bầu cử', 'mang thai mấy tuần thì siêu âm' không bị coi là hỏi ăn uống / lo trễ kinh", async () => {

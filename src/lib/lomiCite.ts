@@ -26,6 +26,8 @@ const RULES: [RegExp, string | ((...a: string[]) => string)][] = [
   [/ theo nguồn(?: tham khảo)?(?: của (?:từng|mỗi) (?:bệnh|thuốc|thẻ))?(?=[\s.,:;)!]|$)/gu, ""],
   [/,? theo nguồn(?: tham khảo)?,/gu, ","],
   [/\s*\(theo nguồn khác\)/gu, ""],
+  // (05/12: "(theo NIH / NHS)" sau khi bỏ tên thành "(theo có nguồn / nguồn khác)" — bỏ hẳn ngoặc)
+  [/\s*\(theo (?:có nguồn|nguồn khác)(?:\s*(?:\/|,|và)\s*(?:có nguồn|nguồn khác))*\)/gu, ""],
   // câu nêu cơ quan như CHỦ NGỮ của một sự kiện — đổi thành lời chung
   [new RegExp(`[Tt]hẻ này dựa trên ${PUBS}`, "gu"), "Thông tin này dựa trên nguồn nước ngoài"],
   [new RegExp(`nay ${PUBS} gọi là`, "gu"), "nay còn được gọi là"],
@@ -192,4 +194,52 @@ export function dropRepeats(text: string): string {
     out.push(m[1] + keep.join(" "));
   }
   return out.join("\n");
+}
+
+// 05/12 chiều — Kir (ảnh "Nhiệt miệng nên ăn gì"): phần "Tóm theo món: 🚫 Nên tránh: đồ ăn cay, đồ ăn mặn… 👍 Nên ăn: đồ ăn mềm" lặp lại
+//   y nguyên các ý gạch đầu dòng ngay phía trên. Dòng tóm tắt chỉ giữ những món CHƯA được nhắc phía trên; hết món thì bỏ cả dòng / cả mục.
+const GENERIC_W = new Set(["do", "an", "uong", "mon", "thuc", "pham", "nuoc", "cac", "loai", "nhieu", "it", "rat", "qua"]);
+const toks = (x: string) => normalizeVi(x.replace(/\*\*|[^\p{L}\p{N}\s]/gu, " ")).split(/\s+/).filter(Boolean);
+export function dropSummaryRepeats(text: string): string {
+  const lines = text.split("\n");
+  const out: string[] = [];
+  let before = new Set<string>();
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    const m = line.match(/^(\s*(?:🚫|👍|✅|⚠️|❌|🟢|🟡|🔴)\s*[^:：]{2,30}[:：]\s*)(.+)$/u);
+    if (m) {
+      // tách theo dấu phẩy NGOÀI ngoặc ("thịt đỏ (vd thịt heo, thịt cừu…)" là một món)
+      const items: string[] = [];
+      let depth = 0, cur = "";
+      for (const ch of m[2]) {
+        if (ch === "(") depth++;
+        if (ch === ")") depth = Math.max(0, depth - 1);
+        if (ch === "," && depth === 0) { items.push(cur.trim()); cur = ""; continue; }
+        cur += ch;
+      }
+      if (cur.trim()) items.push(cur.trim());
+      const keep = items.filter((it) => {
+        const core = toks(it.replace(/\(.*\)/gu, "")).filter((w) => !GENERIC_W.has(w));
+        return !core.length || !core.every((w) => before.has(w));
+      });
+      if (!keep.length) continue;
+      out.push(m[1] + keep.join(", "));
+      continue;
+    }
+    out.push(line);
+    for (const w of toks(line)) before.add(w);
+  }
+  // tiêu đề mục tóm tắt không còn dòng nào dưới nó → bỏ tiêu đề
+  const res: string[] = [];
+  for (let i = 0; i < out.length; i++) {
+    if (/^\s*(Tóm theo món|Tóm lại theo món|Tóm tắt)\s*[:：]\s*$/u.test(out[i]) && !(out[i + 1] ?? "").trim()) continue;
+    if (/^\s*(Tóm theo món|Tóm lại theo món|Tóm tắt)\s*[:：]\s*$/u.test(out[i]) && /^(\s*$|📚|_?Nguồn)/u.test(out[i + 1] ?? "")) continue;
+    res.push(out[i]);
+  }
+  return res.join("\n").replace(/\n{3,}/g, "\n\n");
+}
+/** Lượt trả lời bất kỳ: bỏ câu gạch đầu dòng gần trùng câu trước + món trong dòng tóm tắt đã nói phía trên. */
+export function dedupeReply(text: string): string {
+  if (!text || text.length < 120) return text;
+  return dropSummaryRepeats(dropRepeats(text));
 }

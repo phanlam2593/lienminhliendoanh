@@ -530,3 +530,17 @@ Lỗi gốc đã sửa:
 Edge function: Lovable đã deploy lại lomi-understand, lomi-claude, lomi-eval (theo 76a0f21). lomi-understand vẫn lỗi lúc chạy như trước (runtime
 không tải được @xenova/transformers từ jsDelivr; không có LOMI_MODEL_BASE) — lỗi cũ, không do lần deploy này.
 Chưa làm (thiếu nguồn đã mở): mẹo bếp (bơ chín, bò xào dai, mì gói đủ chất, nấm + cải, nướng khoai nồi chiên, măng, đậu xanh), sụt cân, đau khi quan hệ.
+
+## §32 — 05/12 tối: Kir góp ý câu trả lời (ảnh "nhiệt miệng nên bổ sung gì" / "nhiệt miệng nên ăn gì")
+
+- **Bỏ câu mở đầu "các nguồn Lomi đối chiếu chưa nêu… nên không dám khuyên" rồi lại trả lời bên dưới** (Kir: thừa, lạc quẻ; mốt các câu tương tự
+  cũng không nói vậy nữa). Đổi sang trả lời thẳng: vitamin theo bệnh ("Nhiệt miệng thì chưa có vitamin hay khoáng chất nào được khuyên uống thêm để
+  chữa — đa số người ăn uống đa dạng là đủ"), kiêng gì khi không có danh sách món ("không có món ăn nào phải kiêng riêng — chủ yếu là…"), món không có
+  trong danh sách ("X không nằm trong danh sách món phải tránh với…"), ý không có trong thẻ (nội dung trước, một câu ngắn "riêng ý này hỏi bác sĩ"),
+  "X có gây / giúp Y không" ("Lomi chưa có thông tin…", không nhắc "nguồn").
+- Gợi ý thiếu chất dưới thẻ: "(theo NIH / NHS)" bị lớp gọn trích dẫn đổi thành "(theo có nguồn / nguồn khác)" → bỏ ngoặc; viết lại theo hướng
+  "tái đi tái lại thì hỏi bác sĩ xét nghiệm" cho khỏi nghịch câu đầu.
+- **Khử lặp cho MỌI câu trả lời** (trước chỉ chạy ở thẻ bệnh, và cố ý chừa dòng tóm tắt): dòng "Tóm theo món: 🚫 Nên tránh… 👍 Nên ăn…" chỉ giữ món
+  chưa nói ở trên, hết món thì bỏ cả mục; tách món theo dấu phẩy ngoài ngoặc.
+- Test cũ ghi câu chữ cũ ("chưa xác minh được", "không có danh sách kiêng cữ riêng", "chưa nêu vitamin") cập nhật theo quyết định mới của Kir.
+- Đo lại: n4030 86,5 · doclap 81,8 · gpt_holdout 86,0 · n3600 89,7 · app200 94,0 (không đổi); full vitest xanh.

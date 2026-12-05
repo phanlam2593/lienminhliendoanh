@@ -180,7 +180,7 @@ describe("30/10 — trả lời qua khung chat", () => {
       ["hải sản có nhiều kẽm không", /Hàu/],
       ["ăn gì bổ sung sắt", /Thịt đỏ/],
       ["bà bầu nên uống vitamin gì", /axit folic/],
-      ["viêm gan B nên uống vitamin gì", /chưa nêu vitamin/],
+      ["viêm gan B nên uống vitamin gì", /chưa có vitamin hay khoáng chất nào được khuyên/],
       ["bị sởi uống vitamin A được không", /không phòng được sởi/],
     ];
     for (const [q, re] of CASES) expect((await last([q])).content, q).toMatch(re);
@@ -452,7 +452,7 @@ describe("30/10 — trả lời qua khung chat", () => {
   }, T);
   it("31/10 (ảnh Kir): 'X có gây / giúp Y không' trả lời đúng quan hệ, không đọc cả thẻ bệnh", async () => {
     const v = await last(["Vitamin C có làm mất ngủ k?"]);
-    expect(v.content).toMatch(/chưa nhắc/);
+    expect(v.content).toMatch(/chưa có thông tin/);
     expect(v.content).not.toMatch(/Mất ngủ\*\* là gì/);
     expect(v.content).toMatch(/Vitamin C/);
     expect((await last(["cà phê có gây mất ngủ không"])).content).toMatch(/caffeine/);
@@ -1015,11 +1015,11 @@ describe("30/10 — trả lời qua khung chat", () => {
     expect((await last(["gout nên tránh bia không"])).content).toMatch(/Gout\*\*: \*\*bia\*\* nên/);
     const ch = await last(["bị trào ngược dạ dày ăn chua được không"]);
     expect(ch.content).not.toMatch(/caffeine\*\* nên|cà chua\*\* nên/);
-    expect((await last(["bị sốt xuất huyết ăn đồ đỏ được không"])).content).toMatch(/Về \*\*đồ đỏ\*\*/);
+    expect((await last(["bị sốt xuất huyết ăn đồ đỏ được không"])).content).toMatch(/\*\*Đồ đỏ\*\*/);
     // nhiều món một lúc → từng món, phần nguyên tắc chung chỉ một lần
     // (25/11: tỏi đã khớp nhóm rau có nguồn → ví dụ hai món đều chưa có nguồn)
     const two = await last(["gout ăn gừng, nhộng được không"]);
-    expect(two.content).toMatch(/Về \*\*gừng\*\*, \*\*nhộng\*\*/);
+    expect(two.content).toMatch(/\*\*Gừng\*\*, \*\*Nhộng\*\* \*\*không nằm trong danh sách món phải tránh\*\*/);
     expect(two.content.match(/Nguyên tắc chung/g)?.length).toBe(1);
     const tb = await last(["bị gout ăn tôm và thịt bò được không"]);
     expect(tb.content).toMatch(/hải sản( có vỏ)?\*\* nên/); // 25/11: tôm thuộc nhóm "hải sản có vỏ"

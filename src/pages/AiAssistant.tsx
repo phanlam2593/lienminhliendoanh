@@ -94,7 +94,7 @@ import { shorten, softenTail } from "@/lib/lomiTail";
 import { drugAsk, overdoseMention, prevDrugCtx } from "@/lib/lomiDrug";
 import { drugById, findDrug, renderDrug, sourceList } from "@/lib/lomiDrugData";
 import { findIndexedDrug } from "@/lib/lomiDrugIndex";
-import { asksSource, dropRepeats, sourceSay, tidyCited } from "@/lib/lomiCite";
+import { asksSource, dedupeReply, dropRepeats, sourceSay, tidyCited } from "@/lib/lomiCite";
 import { MEDICAL_CHIPS, REFLECT_INTRO, REFLECT_Q, gateWhy, medicalFollowAsk, medicalKindOf, medicalRefusal, tarotHealthGate } from "@/lib/lomiTarotGate";
 import { boundaryAdvice, fearInHarm, harmOf, harmReply, helperAdvice, safetyFollow, type Harm } from "@/lib/lomiSafety";
 import { bareDishReply, isAskLike, isUpbeat, senseCanon, senseDream, senseLast, senseLuck, senseState, talkContinue } from "@/lib/lomiSense";
@@ -1727,6 +1727,8 @@ export function AiChat({
     viEchoRef.current = null;
     // (không chen vào lời Lomi đang HỎI LẠI chính chỗ phân vân đó — "nám da hay nấm da?")
     if (ve && !reply0.harm && !reply0.stuck && !/^Lomi hỏi lại/u.test(reply0.content)) reply0 = { ...reply0, content: `_Lomi hiểu là: “${ve.chosen}”_\n\n${reply0.content}`, quick: [ve.alt, ...(reply0.quick ?? [])].slice(0, 5) };
+    // 05/12 chiều (Kir: "bữa a nhờ sửa hết mấy chỗ lặp lại rồi mà vẫn thấy"): khử lặp cho MỌI câu trả lời, không chỉ thẻ bệnh
+    if (typeof reply0.content === "string" && !reply0.tarot) { const dc = dedupeReply(reply0.content); if (dc !== reply0.content) reply0 = { ...reply0, content: dc }; }
     let reply: Msg = c && !reply0.thread && !newFlow ? { ...reply0, thread: { ...c.thread, asked: [], idle: (c.thread.idle ?? 0) + 1 }, about: reply0.about ?? c.about } : reply0;
     // Trải bài vừa rút được nhớ thêm 3 lượt qua các câu đáp của lớp khác (tâm sự, hỏi han…), trừ khi lượt này mở một mạch mới.
     const prevA = msgs[msgs.length - 1]?.role === "assistant" ? msgs[msgs.length - 1] : undefined;

@@ -319,7 +319,7 @@ export function renderNutrient(x: Nutrient, med: { id: string; name: string } | 
   const t = med ? x.topics.find((y) => y.id === med.id) : undefined;
   const parts = [
     `💊 **${x.name}** — có trong món gì, ai cần bổ sung`,
-    med ? (t ? `👉 Với **${med.name}**: ${t.text}` : `👉 Các nguồn Lomi đối chiếu **chưa nêu ${x.name.split(" (")[0].toLowerCase()} ${cause ? "gây" : "giúp chữa"} ${cause ? med.name.toLowerCase() : med.name}**.`) : "",
+    med ? (t ? `👉 Với **${med.name}**: ${t.text}` : `👉 Với **${med.name}**: **chưa có khuyến cáo** nào nói ${x.name.split(" (")[0].toLowerCase()} ${cause ? "gây ra bệnh này" : "giúp chữa bệnh này"}.`) : "",
     dose && x.need?.length
       ? `📏 **Lượng cần mỗi ngày theo nguồn:**\n${bl(x.need)}\nℹ️ Để **đọc tham khảo** — mỗi loại viên (viên sủi, viên nhai, siro…) hàm lượng khác nhau: xem **nhãn**, và hỏi dược sĩ / bác sĩ nếu đang mang thai, có bệnh, đang dùng thuốc khác hoặc cho trẻ dùng.`
       : dose ? "🔢 Lomi **chưa có số liệu liều** có nguồn cho chất này — liều tuỳ tuổi, bệnh, loại sản phẩm; làm theo nhãn hoặc hỏi dược sĩ / bác sĩ nha." : "",
@@ -360,9 +360,10 @@ export function renderForDisease(med: { id: string; name: string }, now = Date.n
   const notes = DISEASE_NOTES[med.id] ?? [];
   if (!hits.length) {
     return [
-      `💊 Với **${med.name}**, các nguồn y khoa Lomi đối chiếu **chưa nêu vitamin hay khoáng chất nào giúp chữa${notes.length ? " chung" : ""} bệnh này** — nên Lomi không dám khuyên uống thêm chất gì.`,
+      // 05/12 chiều (Kir: phần đầu "các nguồn chưa nêu… nên không dám khuyên" thừa và nghe lạc quẻ với phần dưới) → trả lời thẳng vào câu hỏi
+      `💊 **${cap(med.name)}** thì **chưa có vitamin hay khoáng chất nào được khuyên uống thêm để chữa**${notes.length ? " chung" : ""} — đa số người ăn uống đa dạng, cân bằng là đủ chất.`,
       notes.length ? bl(notes) : "",
-      `🥗 **Nói chung:**\n${bl(GENERAL)}`,
+      `🥗 Chỉ một số nhóm thường cần uống thêm: ${GENERAL[1].text.replace(/^Nhóm thường cần uống thêm:\s*/u, "")}`,
       `⚠️ ${WISE[0].text}`,
       `👉 Muốn xem ăn uống với ${med.name}, hỏi “${med.name} nên ăn gì” nha.`,
       line(srcOf(notes, GENERAL, WISE), now),

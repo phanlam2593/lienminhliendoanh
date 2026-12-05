@@ -84,6 +84,7 @@ const hasKey = (text: string, keys: string[]) => {
   return keys.some((k) => t.includes(N(k)));
 };
 
+const cap0 = (x: string) => x.charAt(0).toUpperCase() + x.slice(1);
 export type CauseParse = { x: string; xShow: string; y: string; yShow?: string; aff?: boolean; harm?: boolean; verb: "cause" | "help"; nut: Nutrient | null };
 export function parseCause(q: string): CauseParse | null {
   // 01/11: câu ĐẢO ("mất ngủ có phải do cà phê không", "bị Y là vì X hả") → dạng xuôi "X có gây Y không" (lib/lomiQShape)
@@ -174,7 +175,7 @@ export async function causeReply(q: string): Promise<{ text: string; medId?: str
       const nm = displayName(mx);
       if (hit.length)
         return { text: `Có nha — nguồn về **${nm}** có nhắc tới ${p.yShow ?? p.y}:\n${hit.map((f) => `• ${f.text}`).join("\n")}\n\nNhưng ${p.yShow ?? p.y} cũng có nhiều nguyên nhân khác, nên Lomi không kết luận được là do ${nm.toLowerCase()} — nếu kéo dài hay nặng lên thì đi khám nha.`, medId: xMed };
-      return { text: `Các nguồn Lomi đã đối chiếu cho **${nm}** **chưa nêu** ${p.yShow ?? p.y} là dấu hiệu thường gặp, nên Lomi không dám nói chắc 🙏\nDấu hiệu nguồn có nêu:\n${mx.signs.slice(0, 3).map((f) => `• ${f.text}`).join("\n")}\n\nCó ${p.yShow ?? p.y} kéo dài hay nặng lên thì nên đi khám để tìm đúng nguyên nhân nha.`, medId: xMed };
+      return { text: `${cap0(p.yShow ?? p.y)} **không nằm trong các dấu hiệu thường gặp** của **${nm}**, nên Lomi không nói chắc được là do bệnh này 🙏\nDấu hiệu hay gặp của ${nm}:\n${mx.signs.slice(0, 3).map((f) => `• ${f.text}`).join("\n")}\n\nCó ${p.yShow ?? p.y} kéo dài hay nặng lên thì nên đi khám để tìm đúng nguyên nhân nha.`, medId: xMed };
     }
   }
   if (!known || !yKnown || (xMed && !isDrugish && !eatDrink && !p.nut && !food && !X_SYN.some(([re]) => re.test(xn)))) return null;
@@ -229,11 +230,11 @@ export async function causeReply(q: string): Promise<{ text: string; medId?: str
   }
   // Không có dòng nào nhắc cả hai → nói thật, kèm điều nguồn CÓ nói (ngắn gọn), không đọc cả thẻ.
   const parts: string[] = [];
-  parts.push(`Các nguồn y khoa Lomi đã đối chiếu **chưa nhắc** ${p.verb === "help" ? `${xName} giúp ${yAsk}` : `${xName} ${p.aff ? "ảnh hưởng tới" : p.harm ? "hại cho" : "gây"} ${yAsk}`}, nên Lomi không dám nói có hay không 🙏`);
+  parts.push(`Lomi **chưa có thông tin** là ${p.verb === "help" ? `${xName} giúp ${yAsk}` : `${xName} ${p.aff ? "ảnh hưởng tới" : p.harm ? "hại cho" : "gây"} ${yAsk}`}, nên không nói có hay không được 🙏`);
   if (isDrugish) parts.push(`Có gây ${yAsk} hay không còn **tuỳ thành phần** của từng loại thuốc — xem mục tác dụng phụ / lưu ý trên tờ hướng dẫn trong hộp, hoặc đưa hộp thuốc cho dược sĩ xem.`);
-  if (p.nut?.tooMuch.length && p.verb === "cause") parts.push(`Điều nguồn có nói về **${p.nut.name}** khi dùng nhiều:\n${p.nut.tooMuch.slice(0, 2).map((f) => `• ${f.text}`).join("\n")}`);
-  if (mt && p.verb === "cause" && mt.causes.length) parts.push(`Còn ${yName.toLowerCase()} thì nguồn hay nêu những nguyên nhân này:\n${mt.causes.slice(0, 2).map((f) => `• ${f.text}`).join("\n")}`);
-  if (mt && p.verb === "help" && mt.care.length) parts.push(`Những cách nguồn có nêu cho ${yName.toLowerCase()}:\n${mt.care.slice(0, 2).map((f) => `• ${f.text}`).join("\n")}`);
+  if (p.nut?.tooMuch.length && p.verb === "cause") parts.push(`Về **${p.nut.name}** khi dùng nhiều:\n${p.nut.tooMuch.slice(0, 2).map((f) => `• ${f.text}`).join("\n")}`);
+  if (mt && p.verb === "cause" && mt.causes.length) parts.push(`Còn ${yName.toLowerCase()} thường do:\n${mt.causes.slice(0, 2).map((f) => `• ${f.text}`).join("\n")}`);
+  if (mt && p.verb === "help" && mt.care.length) parts.push(`Cách chăm sóc ${yName.toLowerCase()}:\n${mt.care.slice(0, 2).map((f) => `• ${f.text}`).join("\n")}`);
   if (p.verb === "cause") parts.push(`Nếu bạn thấy ${yAsk} bắt đầu từ khi ${/^(?:uống|ăn|dùng|hút|thức|ngủ|tập|ngồi|chơi|lướt|xem|làm|đi)\s/u.test(p.xShow) || !(p.nut || food || isDrugish || X_SYN.some(([re, ks]) => ks.length && re.test(xn))) || /^(?:thức|ngủ|ít|thiếu|mất|trời|thời tiết|tập|ngồi)/u.test(p.xShow) ? p.xShow : `dùng ${xName}`}, cứ ghi lại rồi hỏi dược sĩ / bác sĩ cho chắc nha.${isDrugish && /buồn ngủ|lơ mơ|chóng mặt/u.test(yAsk) ? " Đang buồn ngủ, chóng mặt thì đừng lái xe." : ""}`);
   return { text: parts.join("\n\n"), medId: yMed ?? undefined };
 }

@@ -128,7 +128,9 @@ export function deficiencyHint(raw: string): string | null {
   const ids = [...new Set(SYM.filter(([re]) => re.test(n)).flatMap(([, v]) => v))];
   if (!ids.length) return null;
   const names = NUTS.filter((x) => ids.includes(x.id)).map((x) => x.name);
-  return `💡 Triệu chứng này hay tái đi tái lại thì cũng nên nghĩ tới thiếu **${names.join(", ")}** (theo NIH / NHS) — hỏi bác sĩ có cần xét nghiệm máu không, đừng tự uống liều cao.`;
+  // (05/12 chiều: bỏ "(theo NIH / NHS)" giữa câu — lớp gọn trích dẫn đổi thành "(theo có nguồn / nguồn khác)"; nói theo hướng xét nghiệm để không
+  //   nghịch với câu đầu "chưa có vitamin nào được khuyên uống thêm để chữa")
+  return `💡 Nếu bị **tái đi tái lại** thì nên hỏi bác sĩ xét nghiệm máu xem có thiếu **${names.join(", ")}** không — thiếu thật mới cần bổ sung, đừng tự uống liều cao.`;
 }
 
 const NOTE =

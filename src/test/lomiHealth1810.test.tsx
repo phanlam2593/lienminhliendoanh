@@ -108,7 +108,7 @@ describe("18/10 — các câu đã đúng, giữ nguyên", () => {
 
   it("món chưa có nguồn → nói thẳng chưa xác minh (không bịa)", async () => {
     const m = await last(["Bị gout ăn nhộng tằm được không?"]);
-    expect(m.content).toMatch(/chưa xác minh được/);
+    expect(m.content).toMatch(/không nằm trong danh sách món phải tránh|chưa có thông tin riêng/);
   }, T);
 
   it("giữ ngữ cảnh bệnh qua lượt nối", async () => {

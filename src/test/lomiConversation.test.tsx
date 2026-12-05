@@ -992,7 +992,7 @@ describe("Chuỗi thử mù — theo được chuyện với câu chưa từng g
     expect(r[4].thread?.facts.meds).toBe(true);
     expect(r[5].thread?.who.text).toBe("con gái chị");
     expect(r[5].content).toMatch(/Viêm phế quản/);
-    expect(r[5].content).toMatch(/mật ong \(không dùng cho trẻ dưới 1 tuổi\)/);
+    expect(r[5].content).toMatch(/mật ong[^\n]*\(không (dùng )?cho trẻ dưới 1 tuổi\)/);
     // Bệnh chưa có thẻ → vẫn nói thật theo đúng mạch chăm người ốm.
     const u = await chat(["con gái c bị ốm", "khám rồi", "bs nói bị bệnh kawasaki", "đang uống thuốc", "c nên cho bé ăn gì"]);
     expect(u[4].unk).toBeTruthy();
