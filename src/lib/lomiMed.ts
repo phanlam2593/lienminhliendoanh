@@ -223,6 +223,8 @@ export function findMedTopicId(text0: string): string | null {
     if (DIET_ONLY.has(k.id) && !DIET_CUE.test(b)) continue;
     // 18/11 — "cảm nắng / say nắng một người" là thích thầm, không phải bệnh do nóng.
     if (k.id === "say-nang" && CRUSH_CUE.test(b)) continue;
+    // 05/12: "người mới ốm DẬY THÌ nên…" — "dậy" (khỏi ốm / ngủ dậy) + "thì" (nối câu), không phải tuổi dậy thì
+    if ((k.id === "lc-day-thi" || k.id === "lc-day-thi-som") && VR(/(ốm|bệnh|ngủ|thức|mới|sáng|vừa) dậy thì/u).test(a) && !VR(/tuổi dậy thì|dậy thì (sớm|muộn)/u).test(a)) continue;
     // 18/11 (G07-021): "tôi đâu muốn giảm cân, tôi hỏi ăn sao để TĂNG cân" — không phải thẻ béo phì
     if (k.id === "beo-phi" && /\btang can\b/.test(b) && !/\b(beo phi|thua can|map qua)\b/.test(b)) continue;
     // Thẻ người lớn có thẻ riêng cho trẻ ("con bị sốt bao nhiêu độ" → sốt ở trẻ em).

@@ -30,7 +30,7 @@ import {
   faqNeedOk,
   matchFaqFollowUp,
   answerFromPrev,
-  numFact,
+  numFactHit,
   normalizeVi,
   relatedFaqs,
   suggestFaqs,
@@ -2559,6 +2559,12 @@ export function AiChat({
           const fE = matchFaq(raw) ?? fsE.f;
           return answerFaq(fE, q);
         }
+        // 05/12 (bộ GPT-3001–3300): khớp TỪ KHOÁ (matchFaq) và khớp NGHĨA (faqNearest) cùng chỉ MỘT câu, câu có dấu hiệu hỏi app → hai cách đo
+        //   độc lập đồng ý thì tin được dù điểm nghĩa thấp ("Ưu đãi đã bấm nhận hôm qua giờ tìm lại ở đâu" từng ra hỏi khu vực tìm quán,
+        //   "Làm sao hệ thống biết tôi là khách quen của quán" ra mẹo giữ khách)
+        const mfE = appQ && fsE && fsE.score >= 0.25 ? matchFaq(raw) : null;
+        //   (chỉ khi bộ phân loại nghiêng tìm quán / kinh doanh — các lớp app riêng như lỗi nhắn tin, câu ghép hai ý vẫn để lớp của nó lo)
+        if (mfE && mfE.id === fsE?.f.id && ["biz", "food"].includes(ctA.label) && !numFactHit(raw) && !VN(/\b(rồi|với lại|xong) (chỉ|cho|giúp|hỏi|tìm|nói)\b/).test(` ${normalizeVi(raw)} `)) return answerFaq(mfE, q);
       }
       // TAROT: bộ phân loại chắc là xin xem bài + có chữ gợi chuyện bói / năng lượng / vận ("coi đường học hành", "Could you read my energy…",
       //   "có tín hiệu gì tốt cho chuyện tình cảm 🔮") → rút bài cho đúng câu đó (doTarot vẫn có cổng sức khoẻ / chuyện nhạy cảm riêng).
@@ -3580,8 +3586,8 @@ export function AiChat({
         if (ol) return localReply(q, { role: "assistant", content: `Lomi chưa biết bạn đang nói **quán nào** nè 🙂 ${ol.a.vi}\n\nNói Lomi tên món hoặc loại quán (vd “quán phở có ưu đãi không”) là Lomi tìm giúp liền.`, local: true, faqId: "offerlist" });
       }
       // 01/11 (vòng 22): hỏi con số của một thứ trong app ("mật khẩu tối thiểu mấy ký tự", "nhập sai PIN mấy lần") → đúng câu có con số
-      const nf = en ? null : numFact(raw);
-      if (nf) return localReply(q, { role: "assistant", content: `Dạ 🙂 ${nf}`, local: true });
+      const nf = en ? null : numFactHit(raw);
+      if (nf) return localReply(q, { role: "assistant", content: `Dạ 🙂 ${nf.s}`, local: true, faqId: nf.id });
       // (03/12: "nên đặt tên quán sao cho dễ nhớ" — hỏi cách ĐẶT TÊN cho quán của mình là chuyện làm ăn, không phải sửa tên trong app)
       const tp = en || (bizAct(raw) && !appIntent(raw) && VN(/\bđặt tên\b/).test(` ${normalizeVi(raw)} `)) ? null : trapReply(raw);
       if (tp) {
@@ -4869,7 +4875,8 @@ export function AiChat({
         //   (01/11: câu đã được Lomi viết lại — "sốt vậy có sao không" → "bị sốt có sao không" — thì đọc khung của CÂU ĐÃ VIẾT LẠI, không phải câu gốc)
         const frNow = rewroteRef.current && !en ? parseVi(q, { addr: loadMem(user.id).addr, partnerCtx }) : fr;
         const accentClash = !!frNow && !inHealth && !inTalk && symptomClash(q, frNow);
-        const body = (mind && softBody) || casualSoft || accentClash ? null : analyzeBody(q, inTalk ? (lastA?.sx ?? []) : [], inHealth, (inHealth && askAdvice) || medAspectOf(q) === "care" || sxDetail);
+        const appAsk = !inHealth && appIntent(raw) && !!matchFaq(raw); // (05/12: "dùng app nền đen cho đỡ chói mắt, chỉnh chỗ nào")
+        const body = (mind && softBody) || casualSoft || accentClash || appAsk ? null : analyzeBody(q, inTalk ? (lastA?.sx ?? []) : [], inHealth, (inHealth && askAdvice) || medAspectOf(q) === "care" || sxDetail);
         // 19/10: kể đúng MỘT triệu chứng mà kho có thẻ / góc nhìn có nguồn cho nó → gợi ý sẵn hai câu hỏi hữu ích nhất (mẹo, khi nào đi khám).
         const sx1 = body && body.sx.filter((id) => id !== "kid").length === 1 && !/^(⚠️|🚨)/u.test(body.text) ? body.sx.find((id) => id !== "kid")! : null;
         const sx1Label = sx1 ? symptomLabel(sx1) : undefined;

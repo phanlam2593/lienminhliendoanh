@@ -1125,7 +1125,7 @@ describe("30/10 — trả lời qua khung chat", () => {
     expect((await last(["ho uống gừng có đỡ không"])).content).toMatch(/Gừng/);
     expect((await last(["ho uống cam thảo được không"])).content).toMatch(/Cam thảo/);
     expect((await last(["ho có tiêu chảy không"])).content).not.toMatch(/Ăn \*\*/);
-    expect((await last(["bé 6 tháng bị ho uống mật ong được k"])).content).toMatch(/Bé 6 tháng/);
+    expect((await last(["bé 6 tháng bị ho uống mật ong được k"])).content).toMatch(/dưới 1 tuổi/);
     expect((await chat(["Tôi bị ho", "Có ăn tôm được không?"]))[1].content).toMatch(/khi ho/);
     expect((await last(["đau họng uống nước đá được ko"])).content).toMatch(/đau họng/);
     expect((await last(["sốt có ăn tôm được không"])).content).toMatch(/khi sốt/);

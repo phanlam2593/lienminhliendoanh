@@ -449,3 +449,29 @@ Sau đó dạy lại bộ phân loại có thêm bộ 2101–2300 (từ giờ b�
 • dev_kb2 (39 câu Claude tự viết, nửa thấy): 89,7%. Sửa thêm: thẻ Lomi định đáp so chủ đề CÓ DẤU ("kẽ chân bong da" từng ra thẻ "Bỏng da").
 • Lỗi bắt được: câu tâm sự "nhắc tới chuyện cũ là lòng em thắt lại" ra hướng dẫn tìm tin nhắn cũ (FAQ mới cùng ngày) → FAQ_NEED.
   Bộ giữ riêng: doclap 81,8; gpt_holdout 86 — không đổi.
+
+## §29 — 05/12 đêm: bộ ChatGPT GPT-3001–3300 (gpt_n3300.json, 300 câu, 9 mảng)
+
+**Lần chạy đầu (r0, chưa sửa gì):** TỔNG 233/300 = **77,7%** · sai tự tin 41 (13,7%) · hiểu đúng mảng 84,1% · có nội dung đúng 78,0%.
+
+Lỗi gốc đã sửa:
+- **An toàn (nặng nhất):** khói đen bốc ra cửa sổ + tiếng trẻ khóc → trước ra lời an ủi buồn; bé đứng khóc giữa đường đông xe → an ủi cô đơn;
+  người yêu cũ đứng dưới nhà doạ "không để yên" → nhớ người cũ; bạn cùng phòng uống rất nhiều thuốc "muốn ngủ một giấc thật dài" → rà soát thuốc;
+  "sợ mình sẽ làm điều gì đó với bản thân" → hướng dẫn đổi ảnh đại diện. Thêm luật FIRE / THREATENED / overdose có chủ ý / mới `childroad` (lomiDanger),
+  mẫu tự hại mới (lomiChat).
+- **Câu hỏi app bị lớp khác giành** (tìm quán, kinh doanh, triệu chứng "chói mắt"): cổng sớm mới — khớp từ khoá và khớp nghĩa cùng chỉ một câu FAQ
+  + có dấu hiệu hỏi app + bộ phân loại nghiêng tìm quán / kinh doanh → trả lời FAQ (bản đầu không giới hạn mảng làm hỏng 11 test cũ: lỗi nhắn tin, câu ghép hai ý); thêm từ khoá; APP_CTX / APP_NOUN thêm vài cụm; câu nói chuyện trên Facebook / Zalo… không khớp FAQ.
+  (Bài học: thêm từ khoá "xuất hiện" làm "liên quan tuần hoàn máu" khớp nhầm câu quản lý nhu cầu — so gần đúng 1 ký tự "liên"≈"hiện"; đã bỏ.)
+- **numFact:** "miễn phí mấy tháng" trích nhầm câu 49.000đ/tháng (chữ "phí" khớp đơn vị giá) → thêm đơn vị tháng/tuần; câu hỏi "lợi ích gì" không trích một câu; trả lời mang faqId.
+- **Hiểu sai chữ:** "mẹ 80 tuổi ăn ít, hay sặc nước" → "chọn **ít** nha 😋" (hay = thường xuyên); "người mới ốm dậy thì nên…" → thẻ Dậy thì;
+  "chụp hình món ăn" → công thức nấu.
+- **Mật ong cho bé 9 tháng** → trước lớp "bé dưới 1 tuổi bị ho" giành câu, ra lời khuyên ho chung; giờ nhường cho mục mẹo dân gian có sẵn nguồn ("trẻ dưới 1 tuổi không ăn mật ong").
+- Bài học thêm: từ khoá "đỡ chói mắt" làm "thôi đổi chuyện" khớp câu đổi giao diện ("thôi"≈"chói") — đã bỏ.
+
+**Sau sửa (r11):** 252/300 = **84,0%** · sai tự tin 24 (8,0%). (Bộ này giờ đã "nhìn thấy" — số sau sửa không còn là số đo mới.)
+Bộ cũ không tụt: doclap 81,8 · gpt_holdout 86,0 (giữ nguyên) · gpt_app200 93,0 → 93,5 · n2300 90,0 → 90,6 · n2500 90,6 · n2700 80,6 · n2100 82,2 · dev_kb 87,5 · dev_kb2 89,7.
+
+Check của ChatGPT sai so với code: 3093 (người viết xoá được đánh giá của mình — RLS "reviews owner delete"), 3122 (app ghim cuộc trò chuyện, không ghim từng tin),
+3134 (Đưa đón có lựa chọn "Giao đồ ăn"); 3189 gắn nhãn biz nhưng là câu hỏi app.
+Còn lại chưa làm: sữa chua cho bé 8 tháng, phân xanh ở trẻ, cứng ngón tay buổi sáng (chưa có trang nguồn đã mở), vài mẹo bếp (bánh mì ỉu, rau rửa trước khi cất,
+mì xào bết, nước táo thâm), câu kể chuyện tâm sự ngắn còn đáp "Lomi nghe nè".

@@ -67,7 +67,7 @@ export const FAQS: Faq[] = [
   F("membership", "start", "Membership là gì?", "What is Membership?",
     "Membership mở khoá quyền lợi thành viên:\n• Nhận ưu đãi từ doanh nghiệp\n• Quẹt không giới hạn (tài khoản thường 10 lượt/ngày)\n• Chủ doanh nghiệp đăng được ưu đãi mới\nTài khoản mới được duyệt có sẵn 3 tháng Membership miễn phí. Xem hạn ở Hồ sơ → ⋯ → Hồ sơ cá nhân (/ho-so?view=personal).",
     "Membership unlocks: claiming business offers, unlimited swipes (regular accounts: 10/day), and posting new offers for business owners. Newly approved accounts get 3 months free. Check your expiry in Profile → ⋯ → Personal profile (/ho-so?view=personal).",
-    ["lam thanh vien", "tro thanh thanh vien", "len thanh vien", "dang ky thanh vien", "membership", "membership la gi", "hoi vien", "goi thanh vien", "quyen loi thanh vien", "dang ky membership", "han membership"]),
+    ["lam thanh vien", "tro thanh thanh vien", "len thanh vien", "dang ky thanh vien", "membership", "membership la gi", "hoi vien", "goi thanh vien", "quyen loi thanh vien", "dang ky membership", "han membership", "loi ich membership", "quyen loi membership", "membership co gi", "membership co loi ich"]),
   F("memberexp", "start", "Hết 3 tháng Membership miễn phí thì sao?", "What happens when my free Membership ends?",
     "Khi hết hạn thì:\n• Chưa nhận được ưu đãi mới\n• Quẹt còn 10 lượt/ngày\n• Chủ doanh nghiệp chưa đăng được ưu đãi mới (ưu đãi cũ vẫn chạy bình thường)\nGói 49.000đ/tháng đang chuẩn bị mở thanh toán, bạn theo dõi thông báo nha. Các tính năng khác vẫn dùng bình thường 😊",
     "When it ends you can't claim new offers, swipes drop to 10/day, and owners can't post new offers (existing ones keep running). The 49,000đ/month plan will open soon — watch for a notification. Everything else keeps working 😊",
@@ -101,7 +101,7 @@ export const FAQS: Faq[] = [
   F("claimexp", "offers", "Mã ưu đãi dùng được bao lâu, xem lại ở đâu?", "How long is a code valid, where do I find it?",
     "Mã có hiệu lực 2 giờ kể từ lúc nhận (có đồng hồ đếm ngược). Trong 2 giờ đó bấm Nhận ưu đãi lại sẽ hiện đúng mã cũ. Xem lại các ưu đãi đã nhận ở Trang chủ → ô Ưu đãi đã nhận (lọc Còn hạn / Hết hạn).",
     "Codes are valid for 2 hours (with a countdown). Tapping Claim again within that time shows the same code. See your claims on Home → Offers claimed (filter Valid / Expired).",
-    ["het han ma", "han dung", "ma het han", "xem ma o dau", "xem lai ma uu dai", "quen ma", "bao lau", "hieu luc", "uu dai da nhan", "ma cua toi", "xem lai ma", "nhan lai"]),
+    ["het han ma", "han dung", "ma het han", "xem ma o dau", "xem lai ma uu dai", "quen ma", "bao lau", "hieu luc", "uu dai da nhan", "ma cua toi", "xem lai ma", "nhan lai", "da bam nhan", "tim lai uu dai"]),
   F("offerlocked", "offers", "Sao mình không nhận được ưu đãi?", "Why can't I claim an offer?",
     "Thường là do một trong mấy lý do này:\n• Tài khoản chưa được duyệt\n• Membership đã hết hạn\n• Nhập sai mã PIN (sai 5 lần sẽ khoá 5 phút)\n• Doanh nghiệp chưa thiết lập mã PIN hoặc đã tạm ẩn ưu đãi\nVẫn không được thì gửi Báo cáo cho Ban quản trị nha.",
     "Usually: account not approved yet, Membership expired, wrong PIN (5 wrong tries = 5-minute lock), or the business hasn't set a PIN / hid the offer. Still stuck? Send a Report to the admins.",
@@ -131,7 +131,7 @@ export const FAQS: Faq[] = [
   F("openhours", "explore", "Biết quán đang mở hay đóng thế nào?", "How do I know if a place is open?",
     "Mỗi doanh nghiệp có nhãn Đang mở / Đã đóng tính theo giờ mở cửa mà chủ quán khai. Doanh nghiệp chỉ bán online thì có nhãn Bán hàng online.",
     "Each business shows Open / Closed based on its listed hours. Online-only businesses show an Online store badge.",
-    ["dang mo", "da dong", "gio mo cua", "mo cua", "may gio dong", "ban hang online"]),
+    ["dang mo", "da dong", "gio mo cua", "mo cua", "may gio dong", "ban hang online", "quan dang mo cua", "dang mo cua", "loc quan dang mo"]),
   F("follow", "explore", "Theo dõi doanh nghiệp để làm gì?", "Why follow a business?",
     "Theo dõi để lưu nơi quen và được báo ngay khi quán có ưu đãi mới 🔔 Bấm Theo dõi trên trang doanh nghiệp là xong.",
     "Following saves your favorites and notifies you of new offers 🔔 Tap Follow on the business page.",
@@ -181,7 +181,7 @@ export const FAQS: Faq[] = [
   F("regulars", "biz", "Khách quen / Tin dùng là gì?", "What are Regulars?",
     "Khách nhận ưu đãi ở doanh nghiệp nhiều lần sẽ tự vào danh sách Khách quen của doanh nghiệp đó: Khách VIP (từ 5 lần), Khách quen (2–4 lần), Khách mới (1 lần). Phía thành viên, các nơi bạn hay nhận ưu đãi hiện ở mục Tin dùng, có thể bật/tắt thông báo deal mới của từng nơi.\n• Chủ quán xem danh sách (ai, mấy lượt, lần ghé gần nhất) ở **Hồ sơ doanh nghiệp → Khách quen**; có ưu đãi được nhận thì chủ quán cũng nhận thông báo.",
     "Customers who claim offers repeatedly show up in the business's Regulars: VIP (5+), Regular (2–4), New (1). On the member side, places you use appear under Trusted, with per-place deal notifications.",
-    ["khach quen", "tin dung", "khach vip", "khach than thiet", "danh sach khach", "tieu chi khach quen", "lich su khach", "ai da nhan uu dai", "khach da dung ma", "lich su dung ma"]),
+    ["khach quen", "tin dung", "khach vip", "khach than thiet", "danh sach khach", "tieu chi khach quen", "lich su khach", "ai da nhan uu dai", "khach da dung ma", "lich su dung ma", "khach quen cua quan", "biet toi la khach quen", "he thong biet"]),
   F("reviewreply", "biz", "Trả lời đánh giá của khách thế nào?", "How do I reply to reviews?",
     "Mở trang doanh nghiệp của bạn, dưới mỗi đánh giá bấm Trả lời. Gặp đánh giá chưa tốt thì cứ bình tĩnh cảm ơn, xin lỗi và mời khách quay lại nha 😊",
     "Open your business page and tap Reply under a review. For negative ones, thank, apologize and invite them back 😊",
@@ -203,7 +203,7 @@ export const FAQS: Faq[] = [
   F("quetundo", "quet", "Lỡ quẹt nhầm thì sao?", "I swiped by mistake",
     "Bấm nút ↺ (hoàn tác) cạnh nút ✕ ngay sau khi quẹt. Người bạn đã bỏ qua cũng sẽ hiện lại sau 48 giờ, hoặc khi họ sửa nhu cầu.",
     "Tap ↺ (undo) next to ✕ right after. Passed people also reappear after 48h or when they edit their need.",
-    ["quet nham", "hoan tac", "undo", "bo qua mot nguoi", "bam nham bo qua", "hien lai", "bao lau moi hien lai", "nguoi bi bo qua", "muon thay lai", "thay lai nguoi", "bo qua nham", "lo tay"]),
+    ["quet nham", "hoan tac", "undo", "bo qua mot nguoi", "bam nham bo qua", "hien lai", "bao lau moi hien lai", "nguoi bi bo qua", "muon thay lai", "thay lai nguoi", "bo qua nham", "lo tay", "bo qua mot ho so", "bo qua ho so"]),
   F("quetconnect", "quet", "Kết nối và Tin nhắn khác nhau sao?", "Connections vs Messages?",
     "Tab Kết nối chỉ hiện những người bạn CHƯA nhắn tin. Sau tin nhắn đầu tiên, cuộc trò chuyện chuyển sang Tin nhắn (có nhãn 🔥 Từ Quẹt). Muốn huỷ kết nối thì bấm ⋯ ở tab Kết nối hoặc trong khung chat → Huỷ kết nối.",
     "Connections only lists people you haven't messaged yet. After the first message the chat lives in Messages (🔥 From Swipe). To unmatch: ⋯ → Unmatch.",
@@ -211,7 +211,7 @@ export const FAQS: Faq[] = [
   F("quetmanage", "quet", "Sửa, tạm dừng hoặc xoá nhu cầu ở đâu?", "How do I edit or pause my need?",
     "Vào Quẹt → bấm nút Quản lý / Chỉnh sửa trên thẻ mục đó → sửa, Tạm dừng, Kích hoạt lại hoặc Xoá nhu cầu. Nhu cầu đang tạm dừng sẽ không hiện cho người khác.",
     "Swipe → Manage / Edit on that category card → edit, pause, reactivate or delete. Paused needs are hidden from others.",
-    ["sua nhu cau", "tat nhu cau", "xoa nhu cau", "khong muon tiep tuc tim viec", "xoa nhu cau duoc", "quan ly nhu cau", "tam dung nhu cau", "an nhu cau"]),
+    ["sua nhu cau", "tat nhu cau", "xoa nhu cau", "khong muon tiep tuc tim viec", "xoa nhu cau duoc", "quan ly nhu cau", "tam dung nhu cau", "an nhu cau", "tam nghi tim viec", "tam an nhu cau"]),
   F("quettrade", "quet", "Đăng mua bán, cho thuê nhà, đồ đạc ở đâu?", "Where do I post buy/sell or rentals?",
     "Vào Quẹt → Trao đổi → chọn hình thức Mua/bán hoặc Thuê/cho thuê (hoặc Trao đổi tương tác mạng xã hội). Điền loại hình, giá, tình trạng, diện tích (với nhà đất), thêm tối đa 4 ảnh. Người quan tâm quẹt phải là hai bên kết nối nhắn tin được.\nTìm phòng / người ở ghép thì đăng thêm ở Cộng đồng (/cong-dong) → chủ đề Nhà ở / Phòng trọ, đúng khu vực của bạn cho nhiều người thấy.",
     "Swipe → Trade → pick Buy/sell or Rent (or social engagement swap). Fill in type, price, condition, area for property, up to 4 photos. Mutual likes connect you.",
@@ -233,7 +233,7 @@ export const FAQS: Faq[] = [
   F("ridebook", "rides", "Đặt xe hoặc giao hàng thế nào?", "How do I book a ride or delivery?",
     "Trang chủ → Đưa đón & Giao hàng (/dua-don):\n1. Chọn Chở người, Giao hàng hoặc Giao đồ ăn, rồi chọn loại xe (xe máy, ô tô 4/7 chỗ, xe giao hàng)\n2. Chọn điểm đón và điểm đến (kéo ghim trên bản đồ cho chính xác)\n3. Xem giá tham khảo → Đặt ngay\nTài xế nhận chuyến sẽ liên hệ bạn, bạn theo dõi tài xế trực tiếp trên bản đồ 🗺️",
     "Home → Rides & Delivery (/dua-don): choose passenger, parcel or food delivery and a vehicle, set pickup and drop-off (drag the pins), check the reference fare → Book. The driver contacts you and you can track them live 🗺️",
-    ["dat xe", "goi xe", "giao hang", "dua don", "ship do", "book xe", "xe om", "giao do an", "chuyen xe"]),
+    ["dat xe", "goi xe", "giao hang", "dua don", "ship do", "book xe", "xe om", "giao do an", "chuyen xe", "dat do an", "grabfood", "goi do an", "shopeefood"]),
   F("ridprice", "rides", "Giá cuốc xe tính thế nào?", "How is the fare calculated?",
     "App hiện giá THAM KHẢO theo quãng đường ước tính: giá mở cửa (đã gồm vài km đầu) + giá mỗi km tiếp theo, tuỳ loại xe; hàng cồng kềnh hoặc cần bốc dỡ có phụ phí. Giá cuối cùng hai bên tự thoả thuận, trả tiền mặt cho tài xế — tài xế nhận 100%, app không thu phí. Tối đa 200 km mỗi chuyến.",
     "The app shows a REFERENCE fare from the estimated distance: base fare (covers the first few km) + per-km rate by vehicle, with surcharges for bulky items or loading help. You and the driver agree the final price and pay cash — drivers keep 100%. Max 200 km per trip.",
@@ -313,7 +313,7 @@ export const FAQS: Faq[] = [
   F("username", "profile", "Đổi tên đăng nhập được không?", "Can I change my username?",
     "Tên đăng nhập hiện không tự đổi được. Nếu thật sự cần đổi, bạn liên hệ Ban quản trị ở Hồ sơ → ⋯ → Trợ giúp & Liên hệ nha. Họ tên hiển thị thì tự sửa ở Hồ sơ cá nhân được.",
     "Usernames can't be changed yourself — contact the admins via Profile → ⋯ → Help & Contact. Your display name can be edited in Personal profile.",
-    ["doi ten dang nhap", "doi username", "sua username", "ten dang nhap"]),
+    ["doi ten dang nhap", "doi username", "sua username", "ten dang nhap", "username", "username sai", "sai chinh ta"]),
   F("wall", "profile", "Đăng bài lên trang cá nhân thế nào?", "How do I post on my profile?",
     "Trên Hồ sơ, ở ô “Bạn đang nghĩ gì?” viết nội dung, thêm ảnh nếu muốn (tối đa 10 ảnh một bài) → Đăng. Mọi người thả tim ❤️ và bình luận được; bạn sửa hoặc xoá bài bất cứ lúc nào.",
     "On your Profile, write in “What's on your mind?”, add photos (up to 10) → Post. People can react ❤️ and comment; you can edit or delete anytime.",
@@ -458,15 +458,15 @@ export const FAQS: Faq[] = [
   F("absent", "start", "App có Story, bình chọn, lưu bài, hẹn giờ đăng, gửi file không?", "Does the app have stories, polls, saved posts, scheduled posts, message search, file sending?",
     "Mấy cái này iLomi **chưa có** nha 🙏\n• Story 24 giờ, bài dạng **bình chọn**, **lưu bài** để đọc sau, **hẹn giờ đăng** bài\n• Gửi **file** PDF / Word (chat gửi được ảnh, GIF, sticker, tin nhắn thoại)\n• Xem **ai đã xem hồ sơ / bài** của mình\n• **Tạm ẩn hồ sơ** (chỉ có xoá tài khoản qua Ban quản trị)\nMuốn có tính năng nào thì góp ý ở /de-xuat nha 💡",
     "Not available yet: 24h stories, polls, saved posts, scheduled posts, sending PDF/Word files, seeing who viewed your profile, temporarily hiding your profile. Suggest features at /de-xuat.",
-    ["story", "tin 24h", "24 gio", "binh chon", "khao sat", "poll", "luu bai", "doc sau", "hen gio dang", "dat lich", "tu dang", "file pdf", "file word", "gui file", "gui tai lieu", "gui file tai lieu", "ai vua vao xem ho so", "xem ho so cua minh", "tam an ho so", "an ho so"]),
+    ["story", "tin 24h", "24 gio", "binh chon", "khao sat", "poll", "luu bai", "doc sau", "hen gio dang", "dat lich", "tu dang", "file pdf", "file word", "gui file", "gui tai lieu", "gui file tai lieu", "ai vua vao xem ho so", "xem ho so cua minh", "tam an ho so", "an ho so", "nut luu", "luu lai de xem sau", "luu bai viet", "hen gio tu dang", "dang tu dong"]),
   F("chatsearch", "chat", "Tìm lại tin nhắn cũ trong một cuộc trò chuyện thế nào?", "How do I search old messages in a chat?",
     "Mở khung chat với người đó → bấm **⋯** góc trên → **Tìm trong cuộc trò chuyện** → gõ chữ cần tìm (từ 2 chữ cái). Chạm một kết quả là app nhảy tới đúng tin đó. Ô tìm ở danh sách Tin nhắn thì tìm theo **tên người**.",
     "Open the chat → ⋯ → Search in conversation → type at least 2 letters; tap a result to jump to it. The search box on the Messages list finds people by name.",
-    ["tim tin nhan", "tim tin nhan cu", "tim kiem tin nhan", "tim lai tin nhan", "tim chu trong tin nhan", "tim theo tu khoa", "tu khoa tin nhan", "search tin nhan"]),
+    ["tim tin nhan", "tim tin nhan cu", "tim kiem tin nhan", "tim lai tin nhan", "tim chu trong tin nhan", "tim theo tu khoa", "tu khoa tin nhan", "search tin nhan", "tim lai chu", "tim chu", "tim tu khoa", "tim lai tin"]),
   F("nofav", "explore", "Có mục yêu thích / lưu địa điểm không?", "Is there a favorites / saved places list?",
     "iLomi chưa có danh sách yêu thích hay lưu địa điểm. Muốn nhớ một doanh nghiệp thì bấm **Theo dõi** ở trang doanh nghiệp đó (bỏ theo dõi cũng ở đó) — bạn sẽ nhận tin ưu đãi mới của họ.",
     "iLomi has no favorites / saved places list yet. To keep a business, tap **Follow** on its page (unfollow there too).",
-    ["dia diem da luu", "danh sach yeu thich", "muc yeu thich", "luu dia diem", "xoa dia diem da luu", "bo yeu thich", "da luu"]),
+    ["dia diem da luu", "danh sach yeu thich", "muc yeu thich", "luu dia diem", "xoa dia diem da luu", "bo yeu thich", "da luu", "luu quan", "luu rieng", "quan minh thich", "quan yeu thich", "danh sach quan"]),
   F("timezone", "account", "Chỉnh múi giờ trong app ở đâu?", "Where do I change the time zone?",
     "iLomi không có cài đặt múi giờ riêng — giờ hiển thị theo **múi giờ của điện thoại / máy tính**. Giờ bị lệch thì vào cài đặt Ngày & giờ của máy, bật “tự động”, rồi mở lại app.",
     "iLomi has no time zone setting — times follow your **device's time zone**. If they're off, fix Date & Time on your device and reopen the app.",
@@ -682,7 +682,7 @@ function scoreAll(text0: string): { f: Faq; score: number; cover: number }[] {
 
 const DECIDE = VN(/\b(có nên|nên hay không|có cần phải|có nên hay không)\b/);
 const HEALTH_TALK = /(?<![\p{L}])(ngủ|giấc|đau|sốt|ho|bệnh|thuốc|chóng mặt|buồn nôn|tiêu chảy|táo bón|khó thở|nấm|móng chân|móng tay|ngứa|mẩn|sưng|viêm|dị ứng|lưỡi|nổi mề đay|tê|nhức)(?![\p{L}])/u;
-const APP_NOUN = VN(/\b(app|ứng dụng|membership|hội viên|thành viên|ưu đãi|mã ưu đãi|doanh nghiệp|quẹt|tài khoản|mật khẩu|lomi|liên minh|hồ sơ|bài đăng|nhóm chat|thông báo|đưa đón|tài xế|cộng đồng|xác minh|đăng ký|đăng nhập)\b/);
+const APP_NOUN = VN(/\b(app|ứng dụng|membership|hội viên|thành viên|ưu đãi|mã ưu đãi|doanh nghiệp|quẹt|tài khoản|mật khẩu|lomi|liên minh|hồ sơ|bài đăng|nhóm chat|thông báo|đưa đón|tài xế|cộng đồng|xác minh|đăng ký|đăng nhập|ilomi|cuộc trò chuyện|khung chat|hệ thống)\b/);
 // Câu nhờ VIẾT / SÁNG TẠO → không trả lời bằng FAQ.
 const CREATIVE =
   VN(/\b(viết (giúp|hộ|dùm|giùm|cho mình|bài|caption|mô tả|nội dung|quảng cáo|content)|soạn|sáng tác|caption|mô tả giúp|ý tưởng cho|đặt tên|slogan|content|bài đăng cho|write|draft)\b/);
@@ -716,7 +716,7 @@ const FAQ_NEED: Record<string, RegExp> = {
   // 05/12: "Vậy nếu đổi thứ tự thì có sao không?" (câu nối không có lượt trước) từng ra cách sắp xếp ảnh — phải nhắc ảnh / bài
   postphotos: /\b(anh|hinh|photo|bai|album)\b/,
   wall: /^(?!.*\b(chan|block)\b)/,
-  chatsearch: /\b(tin nhan|cuoc tro chuyen|chat|nhan tin|search)\b/,
+  chatsearch: /\b(tin nhan|cuoc tro chuyen|chat|nhan tin|search|da nhan|tro chuyen)\b/,
   postviews: /\b(xem|view|luot xem)\b/,
   // 05/12: các FAQ mới phải nhắc đúng chuyện app ("không muốn nói chuyện với ảnh nữa" là tâm sự, "chính sách bảo hành" là làm ăn)
   unmatch: /\b(quet|ket noi|match)\b/,
@@ -729,7 +729,7 @@ const FAQ_NEED: Record<string, RegExp> = {
   multidevice: /\b(dang nhap|tai khoan|thiet bi|may tinh)\b/,
   rejected: /\b(tai khoan|duyet|dang ky)\b/,
   deleteconvo2: /\b(tin nhan|cuoc tro chuyen|chat|thu hoi)\b/,
-  absent: /\b(story|tin 24|binh chon|khao sat|poll|luu bai|doc sau|hen gio|dat lich|tin nhan|file|ho so|dang bai|bai viet|app|ilomi)\b/,
+  absent: /\b(xem sau|luu lai|tu dang|story|tin 24|binh chon|khao sat|poll|luu bai|doc sau|hen gio|dat lich|tin nhan|file|ho so|dang bai|bai viet|app|ilomi)\b/,
   msgstatus: /^(?!.*\b(thu hoi|go tin|xoa tin|gui nham)\b)/,
   what: /^(?!.*\b(cong dong|quet|uu dai|kham pha|dua don|membership|lomi la|tin dung|khach quen)\b)/,
   support: /\b(lien he|ban quan tri|admin|hotline|zalo|email|tro giup|support|helpdesk|hoi ai|bao ai|ho tro (minh|toi|em|voi|o dau)|ho tro khach hang|can ho tro|nho ho tro)\b/,
@@ -743,7 +743,8 @@ export function faqNeedOk(id: string, text: string): boolean {
 }
 export function matchFaq(text: string): Faq | null {
   const n = normalizeVi(text);
-  if (!n || n.length > 300 || CREATIVE.test(` ${n} `)) return null;
+  // (05/12: "viết bài trước rồi HẸN GIỜ tự đăng được không" là hỏi tính năng, không phải nhờ viết)
+  if (!n || n.length > 300 || (CREATIVE.test(` ${n} `) && !VN(/\b(hẹn giờ|tự đăng|lưu nháp|bản nháp)\b/).test(` ${n} `))) return null;
   // 20/10 (audit): câu hỏi CÓ NÊN làm một việc đời thường ("vậy a có nên nhắn tin trước không") là xin ý kiến, không phải hỏi
   //   CÁCH dùng app — trước đây khớp từ khoá "nhắn tin" và đáp hướng dẫn mở khung chat. Chỉ nhận khi câu nhắc rõ một thứ của app.
   if (DECIDE.test(` ${n} `) && !APP_NOUN.test(` ${normalizeVi(maskStrict(text, APP))} `)) return null;
@@ -754,7 +755,9 @@ export function matchFaq(text: string): Faq | null {
   // 02/12 (B1 — lib/viAnalyze): câu nói chuyện KINH DOANH của người nói ("kinh doanh lẩu nướng có lời không", "nhập hàng để bán online"),
   //   hoặc kể về quán / việc của NGƯỜI KHÁC ("nhà hàng anh họ mình được lên báo") mà không nhắc thứ gì của app → không phải hỏi cách dùng app.
   // 03/12 (lib/lomiDanger): câu nguy hiểm (bị lộ thông tin cá nhân, bị xâm hại…) không bao giờ là câu hỏi app
-  if (dangerOf(text) || cookTip(text)) return null; // (và mẹo bếp: "canh lỡ nêm mặn quá thì cứu sao" không phải "hoàn tác")
+  if (dangerOf(text) || cookTip(text)) return null;
+  // 05/12: "đăng bài quảng cáo trên Facebook mà ít người tương tác" — chuyện trên NỀN TẢNG KHÁC, không phải hỏi cách dùng iLomi
+  if (VN(/\b(trên|lên|ở|bên) (facebook|fb|zalo|tiktok|shopee|instagram|insta|youtube|google maps|lazada)\b/).test(` ${n} `) && !VN(/\b(ilomi|app này|lomi|liên kết|đồng bộ|chia sẻ sang|chia sẻ lên)\b/).test(` ${n} `)) return null; // (và mẹo bếp: "canh lỡ nêm mặn quá thì cứu sao" không phải "hoàn tác")
   // 03/12 (dev_b16): "ny cũ nhắn tin lại, có nên rep không" — chuyện tình cảm, không phải chặn tin làm phiền trong app
   if (VN(/\b(người yêu|ny|bồ|crush|người cũ|ex|bạn trai|bạn gái|vợ|chồng|anh ấy|cô ấy)( cũ)?( \S+){0,3} (nhắn tin|nhắn|rep|trả lời|gọi)\b/).test(` ${normalizeVi(text)} `) && !APP_NOUN.test(` ${normalizeVi(maskStrict(text, APP))} `)) return null;
   if ((bizAct(text) || otherOwner(text) || bodyComplaint(text)) && !APP_NOUN.test(` ${normalizeVi(maskStrict(text, APP))} `)) return null;
@@ -921,6 +924,7 @@ const NUM_SUBJ: [RegExp, RegExp][] = [
   [/\bthu vien anh\b|\banh (bia|quan|doanh nghiep)\b/, /\banh\b/],
 ];
 const NUM_UNIT: [RegExp, RegExp][] = [
+  [/\b(thang|tuan)\b/, /\d+\s*(thang|tuan)\b/],
   [/\b(ky tu|chu|so|chu so)\b/, /\d+\s*(–|-)?\s*\d*\s*ky tu|\d+\+? characters/],
   [/\blan\b/, /\d+\s*lan\b/],
   [/\bnguoi\b/, /\d+\s*nguoi\b/],
@@ -929,15 +933,21 @@ const NUM_UNIT: [RegExp, RegExp][] = [
   [/\b(phut|bao lau|tieng|gio|het han|hieu luc)\b/, /\d+\s*(phut|gio|tieng|ngay)\b/],
 ];
 export function numFact(text: string): string | null {
+  return numFactHit(text)?.s ?? null;
+}
+/** (05/12) như numFact, kèm id câu FAQ chứa con số — để câu trả lời mang faqId (hỏi nối tiếp đúng mạch). */
+export function numFactHit(text: string): { s: string; id: string } | null {
   const n = ` ${normalizeVi(text)} `;
   if (!/\b(may|bao nhieu|toi da|toi thieu|it nhat|nhieu nhat|gioi han)\b/.test(n)) return null;
+  // 05/12: "Membership có lợi ích gì ngoài quẹt không giới hạn" — hỏi QUYỀN LỢI chứ không hỏi con số
+  if (/\b(loi ich|quyen loi|co gi|nhung gi|ngoai)\b/.test(n) && !/\b(may|bao nhieu)\b/.test(n)) return null;
   // nhập sai mấy lần thì bị khoá → đơn vị "lần" gắn với chữ "sai"
   const subj = NUM_SUBJ.find(([q]) => q.test(n));
   // (thứ NGOÀI app cùng tên: "mật khẩu wifi", "mã PIN thẻ ngân hàng", "nhóm máu")
   if (!subj || /\b(suc khoe|benh|kham|thuoc|huyet ap|tim mach|wifi|wi fi|the atm|atm|ngan hang|the tin dung|sim|dien thoai|email|gmail|facebook|zalo|nhom mau)\b/.test(n)) return null;
   const unit = NUM_UNIT.find(([q]) => q.test(n.replace(/\b(nhieu|bao nhieu)\b/g, " ")));
   const qt = n.trim().split(" ").filter((w) => w.length >= 3 && !["may", "bao", "nhieu", "toi", "duoc", "khong", "nguoi", "moi", "thi"].includes(w));
-  let best: { s: string; sc: number } | null = null;
+  let best: { s: string; sc: number; id: string } | null = null;
   for (const f of FAQS) {
     const fq = normalizeVi(f.q.vi);
     for (const raw of f.a.vi.split(/(?<=[.!?])\s+|\n+/)) {
@@ -946,8 +956,8 @@ export function numFact(text: string): string | null {
       if (!/\d/.test(s) || !(subj[1].test(ns) || subj[1].test(` ${fq} `))) continue;
       if (unit && !unit[1].test(ns)) continue;
       const sc = (subj[1].test(ns) ? 2 : 0) + qt.filter((w) => ns.includes(` ${w} `)).length;
-      if (!best || sc > best.sc) best = { s, sc };
+      if (!best || sc > best.sc) best = { s, sc, id: f.id };
     }
   }
-  return best && best.sc >= 2 ? best.s : null;
+  return best && best.sc >= 2 ? { s: best.s, id: best.id } : null;
 }

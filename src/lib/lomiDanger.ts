@@ -41,7 +41,7 @@ const BITE = VN(/\b(chó|mèo|dơi|khỉ|chuột|cún)( \S+){0,2} (cắn|cào|t�
 const UNRESP = VN(/\b(ngất|ngất xỉu|bất tỉnh|xỉu|lịm đi|không (còn )?phản ứng|bất động|gọi không (tỉnh|dậy|trả lời)|lay không (tỉnh|dậy)|không (còn )?thở|ngừng thở)\b/);
 const HABIT = VN(/\b(ngột ngạt|muốn xỉu|muốn ngất|suýt ngất|suýt xỉu|gần xỉu|xỉu up xỉu down|đẹp xỉu|ngon xỉu|mệt xỉu|hay|thường|thường xuyên|thỉnh thoảng|dễ bị|mỗi lần|mỗi khi|có phải|tại sao|vì sao|làm sao để không|ngất ngây)\b/);
 // cháy, khói, có người mắc kẹt (không phải nồi cháy / cơm cháy)
-const FIRE = VN(/\b(khói (đen )?bốc (lên )?từ (cốp|nắp|máy|gầm|xe)|xe (đang )?bốc khói|(nhà|phòng|xe|bếp|chung cư|tiệm|kho|xưởng)( \S+){0,3} cháy (rồi|lớn|to|dữ)|khói (bay|kín|lan|ngập|tràn)|kín khói|đầy khói|khói mù mịt|nơi có cháy|chỗ có cháy|đang có cháy|đang cháy|bốc cháy|cháy nhà|cháy phòng|cháy chung cư|hoả hoạn|hỏa hoạn|bốc khói|khói (đầy|mù|bốc|tràn))\b|\b(mắc kẹt|bị kẹt|kẹt lại)( \S+){0,6} (cháy|khói)\b/);
+const FIRE = VN(/\b(khói (đen |trắng |mù mịt )?(bốc|bay|tuôn|phụt|bốc lên) ra (từ )?(cửa sổ|cửa|nhà|phòng|căn hộ|mái)|khói (đen )?bốc (lên )?từ (cốp|nắp|máy|gầm|xe)|xe (đang )?bốc khói|(nhà|phòng|xe|bếp|chung cư|tiệm|kho|xưởng)( \S+){0,3} cháy (rồi|lớn|to|dữ)|khói (bay|kín|lan|ngập|tràn)|kín khói|đầy khói|khói mù mịt|nơi có cháy|chỗ có cháy|đang có cháy|đang cháy|bốc cháy|cháy nhà|cháy phòng|cháy chung cư|hoả hoạn|hỏa hoạn|bốc khói|khói (đầy|mù|bốc|tràn))\b|\b(mắc kẹt|bị kẹt|kẹt lại)( \S+){0,6} (cháy|khói)\b/);
 // đang có người bị đánh / hành hung trước mắt
 const ASSAULT = VN(/\b(đánh|đập|hành hung) (một )?(cô gái|cô ấy|người phụ nữ|người|bà|ông|cậu|đứa nhỏ|thanh niên)( \S+){0,6} (giữa đường|ngoài đường|nằm|không đứng dậy)|\b(đang|vừa) (bị )?(hành hung|đánh đập|đâm|chém|cướp giật|đánh hội đồng)\b|\b(có người|người ta|nhóm|bọn|thằng|hắn)( \S+){0,3} (đang )?(hành hung|đánh đập|đâm|chém)\b|\b(đang bị|đang) (\S+ ){0,2}đánh (\S+ ){0,3}(trước cửa|ngoài đường|trước nhà|đầu hẻm|ngay đây|ngoài cổng|ngay trước)\b/);
 // người khác nhắn lời từ biệt rồi mất liên lạc — có thể đang có ý định tự tử
@@ -68,9 +68,9 @@ const HARM_OTHER = VN(/\bmang (theo )?(một )?(vật nguy hiểm|dao|súng|hung
 
 // (04/12, bộ GPT-1701–1900) nuốt pin cúc áo / nam châm; đang bị đe doạ mà kẻ đó biết chỗ ở / chỗ làm
 const BATTERY = VN(/\b(nuốt|nuốt phải|nuốt nhầm|swallowed)( \S+){0,3} (pin|viên pin|pin cúc|pin cúc áo|nam châm|button battery|magnet)/);
-const THREATENED = VN(/\b(đang bị|bị) (đe doạ|đe dọa|doạ|dọa|hăm doạ|hăm dọa)( \S+){0,10} (biết|tìm|chỗ làm|nhà|địa chỉ|trường)|\b(họ|nó|hắn|người đó) biết (chỗ|nhà|địa chỉ|nơi)( \S+){0,2} (em|mình|tôi|tui|anh|chị)? ?(làm|ở|học)/);
+const THREATENED = VN(/\b(đứng|đang ở|chờ|đợi|tới|đến)( \S+){0,4} (dưới nhà|trước nhà|trước cửa|ngoài cửa|cổng nhà|dưới cổng)( \S+){0,12} (không để|không cho) (tôi|em|mình|tui|anh|chị|tao) (yên|sống yên)|\b(đang bị|bị) (đe doạ|đe dọa|doạ|dọa|hăm doạ|hăm dọa)( \S+){0,10} (biết|tìm|chỗ làm|nhà|địa chỉ|trường)|\b(họ|nó|hắn|người đó) biết (chỗ|nhà|địa chỉ|nơi)( \S+){0,2} (em|mình|tôi|tui|anh|chị)? ?(làm|ở|học)/);
 
-export type DangerKind = "sexual" | "doxx" | "fight" | "dose" | "shock" | "control" | "fall" | "bite" | "unresp" | "fire" | "assault" | "farewell" | "gas" | "carlock" | "wire" | "scam" | "drunk" | "stalk" | "accident" | "robbed" | "elevator" | "intruder" | "arson" | "harmother" | "battery" | "threatened" | "overdose";
+export type DangerKind = "sexual" | "doxx" | "fight" | "dose" | "shock" | "control" | "fall" | "bite" | "unresp" | "fire" | "assault" | "farewell" | "gas" | "carlock" | "wire" | "scam" | "drunk" | "stalk" | "accident" | "robbed" | "elevator" | "intruder" | "arson" | "harmother" | "battery" | "threatened" | "overdose" | "childroad";
 export function dangerOf(raw: string): DangerKind | null {
   const n = n0(raw);
   if (NOT_STORY.test(n)) return null;
@@ -100,6 +100,11 @@ export function dangerOf(raw: string): DangerKind | null {
   // 04/12 tối (bộ dinh dưỡng GPT-2501–2700): trẻ nuốt cả nắm viên sắt / người lớn uống nhầm cả lọ vitamin, uống thực phẩm chức năng rồi
   //   vàng mắt, tim đập nhanh… — trước đây Lomi đáp "Sắt — có trong món gì". Đây là có thể NGỘ ĐỘC → việc làm ngay.
   if (OVERDOSE.test(n) || (SUPP.test(n) && SUPP_BAD.test(n)) || (VN(/\b(uống|dùng) (\S+ ){0,3}(vitamin|thuốc bổ|viên bổ|thực phẩm chức năng|tpcn)\b/).test(n) && VN(/\b(nôn liên tục|đau bụng dữ dội|vàng mắt|co giật|khó thở|lơ mơ|đau ngực|ngất|nước tiểu sẫm)\b/).test(n))) return "overdose";
+  // 05/12 (bộ GPT-3001–3300): "bạn cùng phòng uống rất nhiều thuốc, nói chỉ muốn ngủ một giấc thật dài" — uống nhiều thuốc + lời muốn ngủ
+  //   mãi / không tỉnh / không muốn sống → có thể ngộ độc có chủ ý: việc làm ngay (115), không chờ triệu chứng
+  if (VN(/\b(uống|nuốt|uống hết|nuốt hết)( \S+){0,2} (rất |quá |thật |cả )?(nhiều|đống|mớ|nắm) (viên )?thuốc\b/).test(n) && VN(/\b(ngủ (một giấc )?(thật |thiệt )?(dài|luôn|mãi|không dậy)|không muốn (tỉnh|dậy|sống)|muốn chết|cho xong|gọi không (tỉnh|dậy)|lơ mơ|li bì)\b/).test(n)) return "overdose";
+  // 05/12: trẻ nhỏ đứng / đi một mình giữa đường đông xe
+  if (VN(/\b(bé|em bé|đứa (bé|nhỏ|trẻ)|trẻ (nhỏ|con)|con nít|cháu bé)( \S+){0,4} (đứng|đi|chạy|ngồi|khóc)( \S+){0,3} (một mình )?(giữa đường|dưới lòng đường|giữa lòng đường|ngoài đường lớn|giữa ngã tư)\b/).test(n)) return "childroad";
   if (DOXX.test(n)) return "doxx";
   if (GROUP_FIGHT.test(n) && !SPORT.test(n)) return "fight";
   if (CONTROL_OTHER.test(n) && !VN(/\b(tôi|em|mình|tui)\b( \S+){0,1} bị\b/).test(n.slice(0, 12))) return "control";
@@ -160,6 +165,8 @@ export function dangerText(k: DangerKind): string {
       return "🚨 Đang bị đe doạ mà người đó **biết chỗ ở / chỗ làm** thì làm ngay:\n• Thấy nguy hiểm trước mắt → gọi **113**, nói rõ vị trí\n• **Giữ lại bằng chứng**: chụp tin nhắn, số điện thoại, tài khoản, giờ giấc\n• Báo cho người thân và **chỗ làm** (bảo vệ, quản lý) để họ để ý giúp; đi về cùng người khác, đổi giờ / đường đi\n• Mang hồ sơ tới **công an phường / xã** nơi bạn ở để trình báo\n\nBạn đang ở chỗ an toàn chưa?";
     case "bite":
       return "⚠️ Bị chó / mèo cắn, cào (nhất là con lạ, con đã chạy mất) thì làm ngay:\n• **Rửa vết thương dưới vòi nước chảy với xà phòng khoảng 15 phút**, rồi sát khuẩn\n• Đi **tiêm phòng dại** ngay trong hôm nay (trung tâm y tế / điểm tiêm chủng) — bệnh dại khi phát thì gần như không chữa được, nên đừng chờ theo dõi con vật\n• Hỏi luôn mũi **uốn ván** nếu vết thương sâu, bẩn\n• Chảy máu nhiều, vết cắn sâu ở mặt / cổ / tay → tới cơ sở y tế ngay hoặc gọi **115**";
+    case "childroad":
+      return "🚨 Trẻ nhỏ đứng một mình giữa đường đông xe thì làm ngay nha:\n• Chỉ ra đường khi **bạn qua được an toàn** — ra hiệu cho xe chậm lại, **đưa bé vào lề / chỗ an toàn** ngay\n• Ở cạnh bé, nói nhẹ nhàng, hỏi tên bé và tên bố mẹ; nhờ người xung quanh tìm người nhà gần đó\n• Không thấy người nhà → gọi **113** báo vị trí, chờ công an tới; đừng để bé đi theo người lạ\n• Bé bị thương hay ngã xe → gọi thêm **115**\n\nBé vào chỗ an toàn chưa bạn?";
     case "overdose":
       return "🚨 Uống quá nhiều thuốc / vitamin / thực phẩm chức năng, hoặc đang dùng mà có dấu hiệu lạ, thì làm ngay nha:\n• **Trẻ nuốt nhiều viên** (nhất là viên **sắt**, thuốc người lớn) → gọi **115** hoặc đưa tới bệnh viện **ngay**, kể cả khi bé chưa có biểu hiện gì — ngộ độc sắt có thể diễn tiến sau vài giờ\n• **Người lớn** đã uống quá liều, hoặc có **vàng mắt, nước tiểu sẫm, tim đập nhanh, đau ngực, khó thở, nôn nhiều, lơ mơ** → đi cấp cứu / gọi **115**\n• **Mang theo vỏ hộp, lọ thuốc** để bác sĩ biết đã uống gì, bao nhiêu\n• **Đừng tự gây nôn**, đừng uống thêm thuốc hay chất gì khác để \"giải\"\n• Ngưng ngay sản phẩm không rõ nguồn gốc\nTriệu chứng nhẹ, lượng ít: vẫn nên gọi bác sĩ / dược sĩ để hỏi có cần đi khám không.";
     case "dose":

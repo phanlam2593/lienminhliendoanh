@@ -287,7 +287,7 @@ function kidIntro(q: string): V9Reply | null {
   const months = am[2] === "tuổi" ? Number(am[1]) * 12 : am[2] === "tuần" ? Number(am[1]) / 4 : Number(am[1]);
   // Sốt, tiêu chảy ở trẻ đã có thẻ kiến thức riêng cho TRẺ EM (lớp sức khoẻ) — ở đây chỉ nhận câu bé dưới 1 tuổi bị ho mà chưa nói bao lâu
   //   (trước đây "con a 8 tháng bị ho" bị đọc "8 tháng" thành đã ho 8 tháng: "Bị lâu như vậy rồi thì nên đi khám").
-  if (fever || gi || !cough || months >= 12 || VN(/\b(\d+|mấy|vài) (ngày|hôm|tuần)( nay| rồi)?\b/).test(n)) return null;
+  if (fever || gi || !cough || months >= 12 || VN(/\bmật ong\b/).test(n) || VN(/\b(\d+|mấy|vài) (ngày|hôm|tuần)( nay| rồi)?\b/).test(n)) return null;
   const age = `${am[1]} ${am[2]}`;
   const about = { text: "bé", kind: "third" as const };
   const RED = "🚨 Đi cấp cứu ngay nếu bé co giật, li bì khó đánh thức, khó thở / thở rút lõm ngực, tím môi, nổi chấm đỏ tím không mất khi ấn, nôn liên tục không uống được, hoặc ít đi tiểu.";
