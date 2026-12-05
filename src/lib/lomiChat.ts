@@ -504,11 +504,37 @@ const RULES: Rule[] = [
         "Ví dụ quen thuộc: Google Dịch, mạng xã hội gợi ý video, trợ lý ảo trên điện thoại 😄",
     }),
   },
+  // 05/12 chiều (bộ GPT-3601–4030): xin câu động viên / câu chúc buổi sáng / chọn giùm một số / chơi chữ
+  {
+    re: VN(/\b(nói|cho|gửi|xin)( \S+){0,3} (một |1 )?(câu|lời) (gì (đó )?|nào )?(cho )?(có )?(động lực|động viên|truyền cảm hứng|tiếp sức)|\bcâu động viên\b|\b(động viên|truyền động lực cho) (tui|tôi|em|mình|anh|chị|a|e)( \S+){0,3} (đi|với|coi|nha)\b/),
+    max: 25,
+    reply: () => ({ text: pick(["Hôm nay chưa cần làm hết, chỉ cần làm **bước kế tiếp** thôi 💪", "Bạn đã đi qua bao nhiêu ngày khó rồi — hôm nay cũng sẽ qua, và bạn vẫn ổn 🌱", "Chậm cũng được, miễn là không dừng hẳn nha ✨", "Trời âm u thì mình tự làm mặt trời nhỏ cho mình: một ly ấm, một việc nhỏ xong là đủ vui rồi ☀️"]) }),
+  },
+  {
+    re: VN(/\b(câu|lời) chúc (buổi )?(sáng|trưa|chiều|tối)|chúc (tui|tôi|em|mình|anh|chị) (một )?(buổi sáng|ngày mới)\b/),
+    max: 25,
+    reply: () => ({ text: pick(["Chào buổi sáng ☀️ Chúc bạn hôm nay mọi thứ trơn tru, cà phê đậm vừa đủ và có ít nhất một chuyện làm bạn cười nha!", "Sáng nay chúc bạn đầu óc nhẹ tênh, việc gì cũng xuôi, và có người hỏi han dễ thương 😄🌼"]) }),
+  },
+  {
+    re: VN(/\b(chọn|bốc|lấy|nghĩ) (đại|giùm|giúp|dùm|hộ)? ?(một|1) (con )?số (từ|trong khoảng|giữa)? ?\d+ (tới|đến|-|và) \d+\b/),
+    max: 25,
+    reply: (n = "") => {
+      const m = n.match(/(\d+) (?:toi|den|-|va) (\d+)/);
+      const lo = m ? Math.min(+m[1], +m[2]) : 1, hi = m ? Math.max(+m[1], +m[2]) : 20;
+      return { text: `Lomi chọn số **${lo + Math.floor(Math.random() * (hi - lo + 1))}** nè 🎲 Số đó ứng với món gì thì chiến món đó nha!` };
+    },
+  },
+  {
+    re: VN(/\b(trò chơi chữ|chơi chữ|nối từ|đố chữ)\b/),
+    max: 25,
+    reply: () => ({ text: "Chơi **nối từ** nha 🔤 Luật: mình nói một từ hai tiếng, bạn nối bằng từ bắt đầu bằng tiếng cuối của mình. Lomi mở màn: **“bánh mì”** — tới bạn, bắt đầu bằng “mì…” 😄" }),
+  },
   // Chuyện cười
   {
     // ("a kể chuyện này nha", "để c kể cho nghe" — người DÙNG muốn kể → không phải xin Lomi kể chuyện cười.)
-    re: VN(/\b(kể chuyện cười|chuyện cười|(?<!\b(a|anh|chị|c|mình|tôi|tui|tớ|để|muốn) )kể chuyện(?! (này|kia|đó|của|về|với|cho (e|em|lomi|bạn)|hôm|lúc|hồi))|joke|làm lomi cười|làm mình cười|làm (tui|tôi|tao|tớ|em|anh|chị|bọn mình|tụi mình) cười|(nói|kể) (một |1 )?câu (gì đó |nào đó )?(vui|cho vui|làm (tui|tôi|em|mình) cười)|chọc cười|có gì vui|chuyện (gì )?vui|kể (gì|cái gì|chuyện gì) vui|nói gì vui|(kể|nói) (gì|cái gì) (cho )?(anh|a|em|e|mình|tôi|tui|chị|c) (nghe )?(cười|vui))\b/),
+    re: VN(/\b(kể chuyện cười|chuyện cười|(?<!\b(a|anh|chị|c|mình|tôi|tui|tớ|để|muốn) )kể chuyện(?! (này|kia|đó|của|về|với|cho (e|em|lomi|bạn)|hôm|lúc|hồi))|joke|làm lomi cười|làm mình cười|kể (a|anh|tui|tôi|em|e|mình|chị|c) nghe (chuyện|cái) gì (đó|đi)|câu nói vui|câu (gì )?vui vui|làm (tui|tôi|tao|tớ|em|anh|chị|bọn mình|tụi mình) cười|(nói|kể) (một |1 )?câu (gì đó |nào đó )?(vui|cho vui|làm (tui|tôi|em|mình) cười)|chọc cười|có gì vui|chuyện (gì )?vui|kể (gì|cái gì|chuyện gì) vui|nói gì vui|(kể|nói) (gì|cái gì) (cho )?(anh|a|em|e|mình|tôi|tui|chị|c) (nghe )?(cười|vui))\b/),
     // 21/10 (QA Q6): "buồn chán quá, có gì vui kể anh nghe đi" → kể luôn một chuyện vui (trước đây bốc một quán đi chơi).
+    max: 22, // (05/12: "A đang chờ bạn mà nó trễ 20 phút rồi. Kể a nghe chuyện gì đó đi." — câu xin kể chuyện dài hơn 12 chữ)
     reply: (n = "") => ({ text: jokeText(n) }),
   },
   // Ngủ ngon

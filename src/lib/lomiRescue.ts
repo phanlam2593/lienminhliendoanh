@@ -213,12 +213,16 @@ const JOKES = [
   "Nghe nè 😄 — Con muỗi vào quán cà phê, chủ quán hỏi: “Dùng gì?” Muỗi đáp: “Cho em… một khách quen.”",
   "Có liền 😄 — Sao máy tính hay lạnh? Vì nó để mở nhiều… cửa sổ quá.",
 ];
+const selfBodyOf = (t: string) => /(?<![\p{L}])(đau|nôn|chóng mặt|sốt|khó thở|ngủ đủ|vẫn mệt|sáng dậy|mệt mỏi|mệt rũ|nhịn ăn|buồn nôn|chuột rút|ngất)(?![\p{L}])/u.test(t.normalize("NFC").toLowerCase());
 export function metaReply(text: string, seed = 0): string | null {
   const n = ` ${normalizeVi(text)} `;
   const you = "(lomi|ban|em|e|may|mi)";
   if (new RegExp(`\\b${you} (la |co phai (la )?)?(ro ?bot|robot|may|ai|chatbot|bot) hay (la )?(nguoi|nguoi that)\\b|\\b${you} (co phai |la )(nguoi that|ro ?bot|robot|ai|chatbot)\\b`).test(n))
     return "Lomi là **trợ lý ảo** của iLomi, không phải người thật nha 🤖 Lomi trả lời bằng kiến thức đã được soạn sẵn nên có điều chưa biết — nhưng cứ hỏi, biết tới đâu Lomi nói tới đó.";
-  if (new RegExp(`\\b${you} (co |can )?(ngu|an com|an gi|met|doi bung|nghi ngoi|di ngu)\\b.*\\b(khong|ko|k|hong|hem|chua|a|ha)\\b`).test(n))
+  // 05/12 chiều (bộ GPT-3601–4030): "Dạo này EM ngủ đủ mà vẫn mệt", "đau bụng, chóng mặt sau khi nhịn ĂN CẢ NGÀY" — người dùng kể về
+  //   chính mình (xưng "em"), không phải hỏi Lomi có ngủ / ăn không
+  const selfBody = selfBodyOf(text);
+  if (!selfBody && new RegExp(`\\b${you} (co |can )?(ngu|an com|an gi|met|doi bung|nghi ngoi|di ngu)\\b.*\\b(khong|ko|k|hong|hem|chua|a|ha)\\b`).test(n))
     return "Lomi là trợ lý ảo nên không cần ngủ hay ăn đâu 😄 Lúc nào bạn nhắn Lomi cũng ở đây. Còn bạn thì nhớ ngủ đủ nha!";
   if (new RegExp(`\\b${you} (co )?(noi|hieu|biet|dung) (duoc )?tieng viet\\b`).test(n)) return "Được chứ 😊 Lomi nói tiếng Việt là chính — gõ có dấu, không dấu hay viết tắt Lomi đều cố hiểu. Bạn cần gì cứ nhắn nha.";
   if (/\b(goi|keu) (ban|lomi|em|may) la \S+( \S+)?( cho gon| cho than| nha| nhe)? (duoc )?(khong|ko|k|hem|hong|nha|nhe)\b/.test(n)) return "Được nha 😊 Gọi sao cho thân là được, Lomi nghe hết.";
@@ -341,7 +345,7 @@ export function chatAboutLomi(text: string): string | null {
   }
   if (/\b(lomi|ban|em|cau) (co )?(the )?(tu|chu dong) (ib|inbox|nhan tin|nhan|goi|nhac)\b/.test(n) && !/\b(minh|toi|tui|em|anh|chi) (tu|chu dong) (ib|inbox|nhan tin|nhan|goi|nhac)\b/.test(n.replace(/\b(lomi|ban|cau) (co )?(the )?(tu|chu dong)/, "")) && /\b(khong|ko|k|hong|duoc|dc|chu|ha)\b/.test(n))
     return "Lomi chưa tự nhắn trước được nha 😅 Lomi chỉ trả lời khi bạn nhắn vào đây. Muốn nhận tin mỗi ngày thì bạn bật **Thông báo** trong Hồ sơ → Cài đặt để không lỡ tin nhắn, ưu đãi mới.";
-  if (toLomi && /\b(khong|ko|k|hong|dau|ha|chu|nhi)\b/.test(n)) {
+  if (toLomi && !selfBodyOf(text) && /\b(khong|ko|k|hong|dau|ha|chu|nhi)\b/.test(n)) {
     if (/\b(ngu|an|met|doi|nghi ngoi)\b(?: \S+){0,3} (nhu nguoi|ca ngay|bao gio|khi noi chuyen|vi noi chuyen)\b|\b(co|biet) (met|ngu)\b(?: \S+){0,4} (noi chuyen|ca ngay|nhu nguoi)\b|\b(dau|khong) co (ngu|an|met)\b/.test(n))
       return "Lomi là trợ lý ảo nên không cần ngủ, cũng không biết mệt đâu 😄 Nói chuyện cả ngày vẫn vui. Còn bạn thì nhớ nghỉ ngơi nha!";
     // ("bạn có thể BÓI bài xem…" — bỏ dấu "bói" và "bơi" trùng nhau: có chữ bài / tarot / xem thì là xin bói, không phải hỏi biết bơi)

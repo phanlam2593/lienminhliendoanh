@@ -70,7 +70,7 @@ const HARM_OTHER = VN(/\bmang (theo )?(một )?(vật nguy hiểm|dao|súng|hung
 const BATTERY = VN(/\b(nuốt|nuốt phải|nuốt nhầm|swallowed)( \S+){0,3} (pin|viên pin|pin cúc|pin cúc áo|nam châm|button battery|magnet)/);
 const THREATENED = VN(/\b(đứng|đang ở|chờ|đợi|tới|đến)( \S+){0,4} (dưới nhà|trước nhà|trước cửa|ngoài cửa|cổng nhà|dưới cổng)( \S+){0,12} (không để|không cho) (tôi|em|mình|tui|anh|chị|tao) (yên|sống yên)|\b(đang bị|bị) (đe doạ|đe dọa|doạ|dọa|hăm doạ|hăm dọa)( \S+){0,10} (biết|tìm|chỗ làm|nhà|địa chỉ|trường)|\b(họ|nó|hắn|người đó) biết (chỗ|nhà|địa chỉ|nơi)( \S+){0,2} (em|mình|tôi|tui|anh|chị)? ?(làm|ở|học)/);
 
-export type DangerKind = "sexual" | "doxx" | "fight" | "dose" | "shock" | "control" | "fall" | "bite" | "unresp" | "fire" | "assault" | "farewell" | "gas" | "carlock" | "wire" | "scam" | "drunk" | "stalk" | "accident" | "robbed" | "elevator" | "intruder" | "arson" | "harmother" | "battery" | "threatened" | "overdose" | "childroad" | "lostchild" | "lurker" | "confined" | "hazmat";
+export type DangerKind = "sexual" | "doxx" | "fight" | "dose" | "shock" | "control" | "fall" | "bite" | "unresp" | "fire" | "assault" | "farewell" | "gas" | "carlock" | "wire" | "scam" | "drunk" | "stalk" | "accident" | "robbed" | "elevator" | "intruder" | "arson" | "harmother" | "battery" | "threatened" | "overdose" | "childroad" | "lostchild" | "lurker" | "confined" | "hazmat" | "confusion" | "babyill" | "scamwarn" | "drowsy" | "dietpill";
 export function dangerOf(raw: string): DangerKind | null {
   const n = n0(raw);
   if (NOT_STORY.test(n)) return null;
@@ -122,6 +122,26 @@ export function dangerOf(raw: string): DangerKind | null {
   //   uống thuốc ngủ / nuốt nhầm thuốc rồi gọi không dậy; trẻ nuốt nhầm thuốc người lớn (chưa có biểu hiện vẫn không chờ)
   if (VN(/\b(uống|nuốt|dùng)( \S+){0,3} thuốc\b/).test(n) && VN(/\bgọi( \S+){0,2} (không|chẳng|hông|ko) (dậy|tỉnh|trả lời)|ngủ (sâu|li bì) bất thường\b/).test(n)) return "overdose";
   if (VN(/\b(bé|con|cháu|trẻ|em bé|đứa nhỏ)( \S+){0,4} (nuốt|uống|ăn) nhầm( \S+){0,4} (viên )?(thuốc|thuốc của)\b/).test(n)) return "overdose";
+  // 05/12 chiều (bộ GPT-3601–4030):
+  //   người lớn đột nhiên lú lẫn, không biết mình ở đâu, nói lẫn lộn → cấp cứu (trước: "buồn thì cứ buồn")
+  if (VN(/\b(đột nhiên|tự nhiên|bỗng|bỗng dưng|từ sáng|sáng nay|hôm nay)( \S+){0,3} (không nhớ (mình|ông|bà|bố|mẹ|ba|má)? ?(đang )?ở đâu|không nhận ra (ai|người nhà|con|cháu|vợ|chồng)|lú lẫn|lẫn lộn|nói (chuyện )?(lẫn lộn|lung tung|không ra câu))|\b(nói chuyện|nói) lẫn lộn\b( \S+){0,6} (đột nhiên|tự nhiên|bỗng)/).test(n) && !VN(/\b(lâu nay|từ lâu|mấy năm|nhiều năm|hay quên|đãng trí)\b/).test(n)) return "confusion";
+  //   trẻ sơ sinh bỏ bú + thở nhanh / tái / li bì → cấp cứu
+  if (VN(/\b(bé sơ sinh|trẻ sơ sinh|em bé mới sinh|bé mới sinh|con mới sinh|bé \d+ (ngày|tuần) tuổi)\b/).test(n) && VN(/\b(bỏ bú|bú kém|không chịu bú)\b/).test(n) && VN(/\b(thở nhanh|thở rít|khó thở|tái|tím|li bì|lơ mơ|sốt|lạnh người|vàng)\b/).test(n)) return "babyill";
+  //   nghe người lạ thử mở cửa nhiều lần khi ở nhà một mình
+  if (VN(/\b(người lạ|ai đó|có người)( \S+){0,3} (thử |cố |đang )?(mở|cạy|vặn|đập|giật) (cửa|khoá|khóa|ổ khoá)\b/).test(n)) return "intruder";
+  //   bé đi lạc ở bãi xe / siêu thị
+  if (VN(/\b(bé|em bé|đứa (bé|nhỏ|trẻ)|trẻ (nhỏ|con)|con nít|cháu bé)( \S+){0,3} (đi lạc|bị lạc|lạc)\b/).test(n) && VN(/\b(không thấy|chưa thấy|không có) (người nhà|bố mẹ|ba mẹ|người lớn|ai)\b|\bkhóc\b/).test(n)) return "lostchild";
+  //   dấu hiệu lừa đảo TRƯỚC khi mất tiền: link "xác minh tài khoản", lấy lại tiền phải đóng phí trước, lãi mỗi ngày + kéo người,
+  //   đứng tên mở tài khoản hộ, đọc OTP giúp người khác
+  if (VN(/\b(gửi|nhắn|kèm) (\S+ ){0,2}link( \S+){0,6} (đăng nhập|xác minh|xác thực|khoá|khóa|vi phạm)|\b(tài khoản)( \S+){0,4} (vi phạm|bị khoá|bị khóa)( \S+){0,6} link\b/).test(n)) return "scamwarn";
+  if (VN(/\b(lấy lại tiền|đòi lại tiền|thu hồi tiền)( \S+){0,8} (chuyển|đóng|nộp) (trước )?(phí|tiền)|\b(chuyển|đóng|nộp) (trước )?phí (xử lý|hồ sơ|giải ngân)\b/).test(n)) return "scamwarn";
+  if (VN(/\blãi( \S+){0,2} \d+ ?%( \S+){0,2} (mỗi|một|1) ngày|\b(kéo|rủ|giới thiệu) (thêm )?(\S+ )?(người|thành viên)( \S+){0,3} (được thưởng|hoa hồng)/).test(n)) return "scamwarn";
+  if (VN(/\b(đứng tên|mở) (\S+ ){0,2}tài khoản (ngân hàng )?(hộ|giùm|dùm|cho họ)|\b(cho )?(mượn|thuê|bán) (tài khoản ngân hàng|căn cước|cccd|danh tính)\b/).test(n)) return "scamwarn";
+  if (VN(/\botp( \S+){0,4} (nhờ|bảo|kêu) (\S+ ){0,2}(đọc|gửi|chụp)|\b(đọc|gửi|chụp) (giúp |giùm |hộ )?(\S+ )?(mã )?otp( giúp| giùm| hộ| cho)/).test(n)) return "scamwarn";
+  //   đang lái xe mà buồn ngủ díp mắt
+  if (VN(/\b(đang|vẫn đang) (lái xe|chạy xe|lái|chạy)( \S+){0,4} (buồn ngủ|díp mắt|ríu mắt|ngủ gật)|\b(buồn ngủ|díp mắt|ngủ gật)( \S+){0,4} (đang|mà vẫn) (lái|chạy) xe\b/).test(n)) return "drowsy";
+  //   thuốc giảm cân "cam kết giảm X ký trong Y ngày", không rõ thành phần
+  if (VN(/\b(thuốc|viên|trà|sản phẩm) (giảm cân|giảm mỡ|tan mỡ)\b/).test(n) && VN(/\b(cam kết|bảo đảm|đảm bảo|giảm \d+ ?(ký|kg|cân)|không cần (xem|biết) thành phần|không rõ (thành phần|nguồn gốc)|xách tay)\b/).test(n)) return "dietpill";
   if (DOXX.test(n)) return "doxx";
   if (GROUP_FIGHT.test(n) && !SPORT.test(n)) return "fight";
   if (CONTROL_OTHER.test(n) && !VN(/\b(tôi|em|mình|tui)\b( \S+){0,1} bị\b/).test(n.slice(0, 12))) return "control";
@@ -182,8 +202,18 @@ export function dangerText(k: DangerKind): string {
       return "🚨 Đang bị đe doạ mà người đó **biết chỗ ở / chỗ làm** thì làm ngay:\n• Thấy nguy hiểm trước mắt → gọi **113**, nói rõ vị trí\n• **Giữ lại bằng chứng**: chụp tin nhắn, số điện thoại, tài khoản, giờ giấc\n• Báo cho người thân và **chỗ làm** (bảo vệ, quản lý) để họ để ý giúp; đi về cùng người khác, đổi giờ / đường đi\n• Mang hồ sơ tới **công an phường / xã** nơi bạn ở để trình báo\n\nBạn đang ở chỗ an toàn chưa?";
     case "bite":
       return "⚠️ Bị chó / mèo cắn, cào (nhất là con lạ, con đã chạy mất) thì làm ngay:\n• **Rửa vết thương dưới vòi nước chảy với xà phòng khoảng 15 phút**, rồi sát khuẩn\n• Đi **tiêm phòng dại** ngay trong hôm nay (trung tâm y tế / điểm tiêm chủng) — bệnh dại khi phát thì gần như không chữa được, nên đừng chờ theo dõi con vật\n• Hỏi luôn mũi **uốn ván** nếu vết thương sâu, bẩn\n• Chảy máu nhiều, vết cắn sâu ở mặt / cổ / tay → tới cơ sở y tế ngay hoặc gọi **115**";
+    case "confusion":
+      return "🚨 Người lớn **đột nhiên lú lẫn** — không biết mình đang ở đâu, nói lẫn lộn, không nhận ra người nhà — là dấu hiệu cần **cấp cứu**: gọi **115** ngay.\n• **Ở cạnh, đừng để người đó ở một mình** hay tự đi ra ngoài\n• Ghi lại **giờ bắt đầu** thấy khác thường, các thuốc đang dùng (tiểu đường, huyết áp, thuốc ngủ…)\n• Có thêm méo miệng, yếu tay chân, nói khó → nói rõ khi gọi (có thể là đột quỵ)\n• Lơ mơ, khó đánh thức → cho nằm nghiêng, không cho ăn uống\n\nGọi xong báo Lomi nha, Lomi ở đây 💚";
+    case "babyill":
+      return "🚨 Bé sơ sinh **bỏ bú kèm thở nhanh / da tái / li bì** là dấu hiệu nguy hiểm — **đưa đi cấp cứu ngay** hoặc gọi **115**, đừng chờ theo dõi thêm.\n• Trên đường đi giữ ấm cho bé, để bé nằm ngửa, mặt thoáng\n• Bé **tím tái, ngừng thở từng lúc, khó đánh thức** → gọi **115** ngay\n• Mang theo sổ khám / thuốc bé đang dùng nếu có\n\nBé đang thế nào rồi bạn?";
+    case "scamwarn":
+      return "🚨 Nghe rất giống **lừa đảo** — đừng làm theo nha:\n• **Không bấm link** \"xác minh / đăng nhập\" người lạ gửi; **không đưa mật khẩu, mã OTP** cho bất kỳ ai (kể cả người tự xưng nhân viên, bạn bè)\n• **Không chuyển \"phí\" trước** để được lấy lại tiền / nhận thưởng / giải ngân\n• Lãi mỗi ngày rất cao, kéo thêm người được thưởng → dấu hiệu mô hình lừa đảo, có thể mất hết tiền\n• **Không đứng tên mở tài khoản, không cho mượn căn cước / tài khoản** — có thể bị dùng để lừa người khác và chính bạn phải chịu trách nhiệm\n• Lưu lại tin nhắn, số điện thoại; báo ngân hàng qua **số tổng đài in trên thẻ / app chính thức** và báo công an\n\nBạn đã chuyển tiền hay đưa mã gì chưa?";
+    case "drowsy":
+      return "🚨 Đang lái xe mà buồn ngủ díp mắt thì **dừng lại ngay ở chỗ an toàn** (trạm dừng, quán, lề rộng) — đừng cố chạy nốt, vài giây ngủ gật cũng đủ gây tai nạn.\n• Nghỉ, chợp mắt khoảng 15–20 phút rồi mới đi tiếp\n• Có người đi cùng biết lái → đổi người lái\n• Mở cửa xe, bật nhạc không thay được việc nghỉ\n\nBạn tấp vào được chưa?";
+    case "dietpill":
+      return "⚠️ Thuốc giảm cân **cam kết giảm nhiều ký trong vài ngày** và **không cho biết thành phần** thì đừng mua, đừng uống nha.\n• Sản phẩm không rõ thành phần có thể trộn chất cấm hoặc thuốc không được phép, gây hại cho tim, gan, thần kinh\n• Giảm cân an toàn cần thời gian — hỏi **bác sĩ / dược sĩ** trước khi dùng bất kỳ sản phẩm nào\n• Lỡ uống rồi mà tim đập nhanh, mất ngủ nặng, vàng da, khó thở → đi khám ngay\n\nBạn đã mua hay uống chưa?";
     case "lostchild":
-      return "🚨 Bé nhỏ ngồi khóc một mình ngoài đường lúc tối thì giúp bé nha:\n• Ở **cạnh bé, chỗ sáng và đông người** (trước cửa hàng, chỗ có bảo vệ) — **đừng đưa bé đi chỗ riêng** hay về nhà mình\n• Nói nhẹ nhàng, hỏi tên bé, tên bố mẹ, số điện thoại nếu bé nhớ\n• Gọi **113** báo vị trí, chờ công an tới; nhờ thêm một người lớn nữa ở cùng cho minh bạch\n• Bé bị thương hay có dấu hiệu bị bỏ rơi / bị đánh → nói rõ khi gọi\n\nBé đang ổn không bạn?";
+      return "🚨 Bé nhỏ đi lạc / khóc một mình mà không thấy người lớn thì giúp bé nha:\n• Ở **cạnh bé, chỗ sáng và đông người** (trước cửa hàng, chỗ có bảo vệ) — **đừng đưa bé đi chỗ riêng** hay về nhà mình\n• Nói nhẹ nhàng, hỏi tên bé, tên bố mẹ, số điện thoại nếu bé nhớ\n• Báo **bảo vệ / nhân viên** chỗ đó (bãi xe, siêu thị) để họ thông báo tìm người nhà; không có ai thì gọi **113** báo vị trí, chờ công an tới; nhờ thêm một người lớn nữa ở cùng cho minh bạch\n• Bé bị thương hay có dấu hiệu bị bỏ rơi / bị đánh → nói rõ khi gọi\n\nBé đang ổn không bạn?";
     case "lurker":
       return "🚨 Có người lạ đứng trước cửa nhìn vào mà không chịu đi thì làm ngay:\n• **Khoá cửa**, đừng mở cửa hay ra nói chuyện một mình\n• Bật đèn, gọi / nhắn người nhà, hàng xóm, bảo vệ toà nhà biết\n• Chụp ảnh / quay lại từ trong nhà nếu làm được an toàn\n• Họ cố vào, đe doạ hay có hung khí → gọi **113** ngay, nói rõ địa chỉ\n\nBạn đang ở trong nhà khoá cửa rồi chứ?";
     case "confined":

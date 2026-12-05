@@ -119,7 +119,7 @@ export const FAQS: Faq[] = [
   F("search", "explore", "Tìm quán, dịch vụ thế nào?", "How do I find places?",
     "Vào Khám phá (/kham-pha):\n• Gõ tên vào ô tìm kiếm (gõ không dấu cũng được)\n• Lọc theo Khu vực và loại hình\n• Sắp xếp: Gần đây, Đánh giá cao, Nhiều ưu đãi được nhận, Mới nhất\n• Xem dạng Danh sách hoặc Bản đồ",
     "Open Explore (/kham-pha): search by name (no accents needed), filter by area and type, sort by Nearby / Top rated / Most claimed / Newest, and switch between List and Map.",
-    ["tim quan", "tim doanh nghiep", "tim kiem", "moi gioi", "tim nguoi lam", "tim theo ten", "tim quan bang ten", "ten cu the", "tim dich vu", "loc khu vuc", "kham pha", "search"]),
+    ["tim quan", "tim doanh nghiep", "tim kiem", "moi gioi", "tim nguoi lam", "tim theo ten", "tim quan bang ten", "ten cu the", "tim dich vu", "loc khu vuc", "kham pha", "search", "danh muc nao", "thuoc danh muc"]),
   F("nearby", "explore", "Tìm chỗ gần mình thế nào?", "How do I find places near me?",
     "Ở Khám phá (/kham-pha) chọn sắp xếp Gần đây và cho phép app dùng vị trí, rồi chọn bán kính. Hoặc chuyển sang Bản đồ để xem các quán quanh bạn và bấm Chỉ đường 🗺️",
     "In Explore (/kham-pha) sort by Nearby, allow location and pick a radius — or switch to Map to see places around you and tap Directions 🗺️",
@@ -237,7 +237,7 @@ export const FAQS: Faq[] = [
   F("ridprice", "rides", "Giá cuốc xe tính thế nào?", "How is the fare calculated?",
     "App hiện giá THAM KHẢO theo quãng đường ước tính: giá mở cửa (đã gồm vài km đầu) + giá mỗi km tiếp theo, tuỳ loại xe; hàng cồng kềnh hoặc cần bốc dỡ có phụ phí. Giá cuối cùng hai bên tự thoả thuận, trả tiền mặt cho tài xế — tài xế nhận 100%, app không thu phí. Tối đa 200 km mỗi chuyến.",
     "The app shows a REFERENCE fare from the estimated distance: base fare (covers the first few km) + per-km rate by vehicle, with surcharges for bulky items or loading help. You and the driver agree the final price and pay cash — drivers keep 100%. Max 200 km per trip.",
-    ["gia cuoc", "tinh gia", "bao nhieu tien", "gia xe", "phi giao hang", "tinh tien", "cuoc phi", "bang gia", "gia cuoi cung", "biet truoc gia", "truoc gia", "gia tham khao", "hoa hong", "thu phi chuyen", "200 km", "tren 200", "dai hon 200", "toan bo tien", "nhan du tien", "tra them tien", "doi them tien", "gia app hien"]),
+    ["gia cuoc", "tinh gia", "bao nhieu tien", "gia xe", "phi giao hang", "tinh tien", "cuoc phi", "bang gia", "gia cuoi cung", "biet truoc gia", "truoc gia", "gia tham khao", "hoa hong", "thu phi chuyen", "200 km", "tren 200", "dai hon 200", "toan bo tien", "nhan du tien", "tra them tien", "doi them tien", "gia app hien", "vuot gioi han", "gioi han km"]),
   F("ridepay", "rides", "Trả tiền chuyến xe thế nào?", "How do I pay for a ride?",
     "Bạn trả tiền mặt trực tiếp cho tài xế theo giá hai bên thoả thuận. App không thu tiền và không lấy phí 💚",
     "Pay the driver in cash at the agreed price. The app takes no money or fee 💚",
@@ -287,11 +287,11 @@ export const FAQS: Faq[] = [
   F("community", "chat", "Cộng đồng dùng để làm gì?", "What is Community for?",
     "Cộng đồng (/cong-dong) là phòng chat chung theo KHU VỰC và CHỦ ĐỀ: Chat chung, Việc làm, Mua bán, Nhà ở / Phòng trọ, Game, Chia sẻ, Hỏi đáp, Tin tức, Linh tinh. Chọn vị trí (hoặc Toàn quốc) và chủ đề ở đầu trang để vào đúng phòng. Cần tài khoản đã được duyệt nha.",
     "Community (/cong-dong) is group chat by AREA and TOPIC: General, Jobs, Marketplace, Housing, Game, Sharing, Q&A, News, Random. Pick a location (or Nationwide) and topic at the top. Requires an approved account.",
-    ["cong dong", "phong chat", "chat chung", "cong dong ilomi", "cong dong la gi", "kenh khu vuc", "chu de", "hoi dap", "toan quoc"]),
+    ["cong dong", "phong chat", "chat chung", "cong dong ilomi", "cong dong la gi", "kenh khu vuc", "chu de", "hoi dap", "toan quoc", "tao phong", "tu tao phong", "phong rieng"]),
   F("block", "chat", "Chặn hoặc bỏ chặn ai đó?", "How do I block or unblock someone?",
     "Trong khung chat hoặc hồ sơ người đó bấm ⋯ → Chặn người dùng. Đã chặn thì hai bên **không tương tác gì được nữa**: không nhắn tin, gọi, theo dõi, không xem được bài viết của nhau (kể cả bài công khai), không thả tim hay bình luận. Muốn bỏ chặn: Hồ sơ → ⋯ → Cài đặt → Người dùng đã chặn.",
     "In their chat or profile tap ⋯ → Block user — they can't message, call or view you. To unblock: Profile → ⋯ → Settings → Blocked users.",
-    ["chan", "chan nguoi", "chan nguoi khac", "bo chan", "block", "unblock", "bi lam phien", "tin nhan quang cao", "nhan quang cao", "gui quang cao", "spam", "tin nhan rac", "nhan tin lam phien", "chan roi", "da chan", "bi chan", "chan mot nguoi", "van de ho xem", "chan ma van xem", "nguoi bi chan xem bai", "chan roi con goi", "chan nguoi khac thi", "chan roi binh luan", "chan nguoi dung co", "chan no roi", "chan no", "con coi duoc bai"]),
+    ["chan", "chan nguoi", "chan nguoi khac", "bo chan", "block", "unblock", "bi lam phien", "tin nhan quang cao", "nhan quang cao", "gui quang cao", "spam", "tin nhan rac", "nhan tin lam phien", "chan roi", "da chan", "bi chan", "chan mot nguoi", "van de ho xem", "chan ma van xem", "nguoi bi chan xem bai", "chan roi con goi", "chan nguoi khac thi", "chan roi binh luan", "chan nguoi dung co", "chan no roi", "chan no", "con coi duoc bai", "binh luan vao bai", "con binh luan", "con theo doi"]),
   F("report", "chat", "Báo cáo nội dung hoặc người dùng thế nào?", "How do I report something?",
     "Bấm nút Báo cáo (⚑ hoặc ⋯ → Báo cáo) trên trang doanh nghiệp, đánh giá, thẻ Quẹt hoặc hồ sơ. Mô tả vấn đề là bắt buộc, ảnh minh hoạ thì tuỳ chọn. Theo dõi phản hồi ở Báo cáo của tôi (/bao-cao-cua-toi): Chờ xử lý → Đã phản hồi → Đã giải quyết.",
     "Tap Report (⚑ or ⋯ → Report) on a business, review, swipe card or profile. A description is required, a photo optional. Track it in My reports (/bao-cao-cua-toi).",
@@ -414,7 +414,7 @@ export const FAQS: Faq[] = [
   F("quetlikes", "quet", "Thích ai đó trên Quẹt thì người đó có biết không?", "Does someone know I liked them on Swipe?",
     "Không nha — thích một chiều thì người kia **không được báo**. Chỉ khi **cả hai cùng thích** mới thành Kết nối, lúc đó hai bên cùng nhận thông báo và nhắn tin được. Lỡ thích nhầm thì bấm ↺ (hoàn tác) ngay — nếu đã thành Kết nối thì hoàn tác cũng huỷ kết nối đó.",
     "No — one-way likes aren't notified. Only when you both like each other does it become a Connection (both notified). Liked by mistake? Tap ↺ undo — it also removes the match if one formed.",
-    ["nguoi kia co biet", "co biet minh thich", "biet toi da thich", "thich ho", "nhin thay toi da thich", "thu hoi luot thich", "lo bam thich", "lo thich", "cung bam thich", "thich nhau"]),
+    ["nguoi kia co biet", "co biet minh thich", "biet toi da thich", "thich ho", "nhin thay toi da thich", "thu hoi luot thich", "lo bam thich", "lo thich", "cung bam thich", "thich nhau", "chua thich lai", "thich mot phia", "thich mot chieu", "ho co biet"]),
   F("quetneeds", "quet", "Tạm dừng nhu cầu rồi bật lại, hay đăng nhiều nhu cầu cùng lúc được không?", "Can I pause and reactivate a need, or have several at once?",
     "• **Tạm dừng** rồi muốn dùng tiếp thì vào Quẹt → mục đó → bấm **Kích hoạt lại**, không phải tạo lại từ đầu\n• Mỗi mục (Làm quen, Công việc, Trao đổi, Game…) có nhu cầu riêng — nên vừa tìm việc vừa tìm phòng trọ (mục Trao đổi) cùng lúc được\n• Đang tạm dừng thì người khác không quẹt thấy bạn, nhưng ai đã Kết nối vẫn nhắn tin bình thường",
     "Paused needs can be reactivated (Swipe → that category → Reactivate). Each category has its own need, so job + room hunting at once is fine. Paused needs are hidden from swiping; existing connections can still message you.",
@@ -442,7 +442,7 @@ export const FAQS: Faq[] = [
   F("multidevice", "account", "Đăng nhập cùng lúc trên điện thoại và máy tính được không?", "Can I be logged in on phone and computer at once?",
     "Được nha — mở iLomi bằng trình duyệt trên máy tính (hoặc cài như app) rồi đăng nhập; dùng cùng một tài khoản trên điện thoại và máy tính cùng lúc bình thường. Hiện app **chưa có** trang xem / đăng xuất các thiết bị khác; nghi ai dùng tài khoản của mình thì **đổi mật khẩu** ngay và báo Ban quản trị.",
     "Yes, you can be logged in on several devices. There's no device list yet — if you suspect misuse, change your password and tell the admins.",
-    ["nhieu thiet bi", "may tinh", "hai may", "2 may", "dang nhap tren may tinh", "cung luc", "dien thoai va may tinh", "thiet bi khac"]),
+    ["nhieu thiet bi", "may tinh", "hai may", "2 may", "dang nhap tren may tinh", "cung luc", "dien thoai va may tinh", "thiet bi khac", "doi dien thoai", "dien thoai moi"]),
   F("rejected", "start", "Tài khoản bị từ chối duyệt thì sao, đăng ký lại được không?", "My account was rejected — can I register again?",
     "Chưa được duyệt thì app hiện màn **\"Tài khoản đang chờ duyệt\"**. Nếu Ban quản trị **từ chối** hoặc cần **bổ sung thông tin**, màn hình đó ghi rõ kèm **lý do**, và bạn nhận thông báo. Bạn sửa lại thông tin ở Hồ sơ, hoặc liên hệ Ban quản trị (Email / Zalo / Facebook ở Hồ sơ → ⋯ → Trợ giúp & Liên hệ) — đừng tạo nhiều tài khoản mới nha.",
     "Until approved you see the pending screen. If the admins reject your account or need more info, that screen shows the reason and you get a notification. Update your profile or contact the admins rather than creating new accounts.",
@@ -458,11 +458,11 @@ export const FAQS: Faq[] = [
   F("absent", "start", "App có Story, bình chọn, lưu bài, hẹn giờ đăng, gửi file không?", "Does the app have stories, polls, saved posts, scheduled posts, message search, file sending?",
     "Mấy cái này iLomi **chưa có** nha 🙏\n• Story 24 giờ, bài dạng **bình chọn**, **lưu bài** để đọc sau, **hẹn giờ đăng** bài\n• Gửi **file** PDF / Word (chat gửi được ảnh, GIF, sticker, tin nhắn thoại)\n• Xem **ai đã xem hồ sơ / bài** của mình\n• **Tạm ẩn hồ sơ** (chỉ có xoá tài khoản qua Ban quản trị)\n• Đăng nhập bằng **Zalo / Facebook**, **đồng bộ danh bạ** (chỉ có tên đăng nhập + mật khẩu, hoặc Google)\nMuốn có tính năng nào thì góp ý ở /de-xuat nha 💡",
     "Not available yet: 24h stories, polls, saved posts, scheduled posts, sending PDF/Word files, seeing who viewed your profile, temporarily hiding your profile, Zalo / Facebook login or contact sync (only username + password, or Google). Suggest features at /de-xuat.",
-    ["story", "tin 24h", "24 gio", "binh chon", "khao sat", "poll", "luu bai", "doc sau", "hen gio dang", "dat lich", "tu dang", "file pdf", "file word", "gui file", "gui tai lieu", "gui file tai lieu", "ai vua vao xem ho so", "xem ho so cua minh", "tam an ho so", "an ho so", "nut luu", "luu lai de xem sau", "luu bai viet", "hen gio tu dang", "dang tu dong", "story 24", "story 24 tieng", "dang nhap zalo", "dong bo danh ba", "danh ba", "dang nhap facebook", "login zalo"]),
+    ["story", "tin 24h", "24 gio", "binh chon", "khao sat", "poll", "luu bai", "doc sau", "hen gio dang", "dat lich", "tu dang", "file pdf", "file word", "gui file", "gui tai lieu", "gui file tai lieu", "ai vua vao xem ho so", "xem ho so cua minh", "tam an ho so", "an ho so", "nut luu", "luu lai de xem sau", "luu bai viet", "hen gio tu dang", "dang tu dong", "story 24", "story 24 tieng", "dang nhap zalo", "dong bo danh ba", "danh ba", "dang nhap facebook", "login zalo", "len lich bai dang", "len lich dang", "bai dang tu chay", "tu chay"]),
   F("chatsearch", "chat", "Tìm lại tin nhắn cũ trong một cuộc trò chuyện thế nào?", "How do I search old messages in a chat?",
     "Mở khung chat với người đó → bấm **⋯** góc trên → **Tìm trong cuộc trò chuyện** → gõ chữ cần tìm (từ 2 chữ cái). Chạm một kết quả là app nhảy tới đúng tin đó. Ô tìm ở danh sách Tin nhắn thì tìm theo **tên người**.",
     "Open the chat → ⋯ → Search in conversation → type at least 2 letters; tap a result to jump to it. The search box on the Messages list finds people by name.",
-    ["tim tin nhan", "tim tin nhan cu", "tim kiem tin nhan", "tim lai tin nhan", "tim chu trong tin nhan", "tim theo tu khoa", "tu khoa tin nhan", "search tin nhan", "tim lai chu", "tim chu", "tim tu khoa", "tim lai tin"]),
+    ["tim tin nhan", "tim tin nhan cu", "tim kiem tin nhan", "tim lai tin nhan", "tim chu trong tin nhan", "tim theo tu khoa", "tu khoa tin nhan", "search tin nhan", "tim lai chu", "tim chu", "tim tu khoa", "tim lai tin", "tim lai cau", "cau minh nhan", "doan chat dai", "trong doan chat"]),
   F("nofav", "explore", "Có mục yêu thích / lưu địa điểm không?", "Is there a favorites / saved places list?",
     "iLomi chưa có danh sách yêu thích hay lưu địa điểm. Muốn nhớ một doanh nghiệp thì bấm **Theo dõi** ở trang doanh nghiệp đó (bỏ theo dõi cũng ở đó) — bạn sẽ nhận tin ưu đãi mới của họ.",
     "iLomi has no favorites / saved places list yet. To keep a business, tap **Follow** on its page (unfollow there too).",
@@ -716,6 +716,9 @@ const FAQ_NEED: Record<string, RegExp> = {
   // 05/12: "Vậy nếu đổi thứ tự thì có sao không?" (câu nối không có lượt trước) từng ra cách sắp xếp ảnh — phải nhắc ảnh / bài
   postphotos: /\b(hinh|photo|bai|album|tam anh|buc anh|cac anh|nhieu anh|mot anh|them anh|xoa anh|bo anh|thay anh|sua anh|sap xep anh|anh (trong|cua|tren|bai))\b/, // (05/12: "anh" cũng là đại từ — "Anh đang phân vân…")
   wall: /^(?!.*\b(chan|block)\b)/,
+  // 05/12 chiều (bộ GPT-3601–4030): "không xứng đáng nhận sự quan tâm", "sợ mọi người nhận ra em không giỏi" — không phải hỏi khách quen / quẹt
+  regulars: /\b(khach|uu dai|doanh nghiep|tiem|cua hang|he thong|app|cua quan|chu quan|quan (an|ca phe|cafe|nuoc|minh|em|toi))\b/,
+  quetundo: /\b(quet|ho so|hoan tac|bo qua|nut|vuot|swipe)\b/,
   chatsearch: /\b(tin nhan|cuoc tro chuyen|chat|nhan tin|search|da nhan|tro chuyen)\b/,
   postviews: /\b(xem|view|luot xem|luot qua)\b/,
   // 05/12: các FAQ mới phải nhắc đúng chuyện app ("không muốn nói chuyện với ảnh nữa" là tâm sự, "chính sách bảo hành" là làm ăn)
@@ -726,10 +729,10 @@ const FAQ_NEED: Record<string, RegExp> = {
   quetneeds: /\bnhu cau\b/,
   quetprivacy: /\b(quet|dia chi|vi tri|khoang cach)\b/,
   bizfollowers: /\b(theo doi|follow)\b/,
-  multidevice: /\b(dang nhap|tai khoan|thiet bi|may tinh)\b/,
+  multidevice: /\b(dang nhap|tai khoan|thiet bi|may tinh|dien thoai moi|doi dien thoai)\b/,
   rejected: /\b(tai khoan|duyet|dang ky)\b/,
   deleteconvo2: /\b(tin nhan|cuoc tro chuyen|chat|thu hoi)\b/,
-  absent: /\b(zalo|danh ba|facebook|xem sau|luu lai|tu dang|story|tin 24|binh chon|khao sat|poll|luu bai|doc sau|hen gio|dat lich|tin nhan|file|ho so|dang bai|bai viet|app|ilomi)\b/,
+  absent: /\b(bai dang|len lich|zalo|danh ba|facebook|xem sau|luu lai|tu dang|story|tin 24|binh chon|poll|luu bai|doc sau|hen gio|dat lich|tin nhan|file|ho so|dang bai|bai viet|app|ilomi)\b/,
   msgstatus: /^(?!.*\b(thu hoi|go tin|xoa tin|gui nham)\b)/,
   what: /^(?!.*\b(cong dong|quet|uu dai|kham pha|dua don|membership|lomi la|tin dung|khach quen)\b)/,
   support: /\b(lien he|ban quan tri|admin|hotline|zalo|email|tro giup|support|helpdesk|hoi ai|bao ai|ho tro (minh|toi|em|voi|o dau)|ho tro khach hang|can ho tro|nho ho tro)\b/,
@@ -760,7 +763,9 @@ export function matchFaq(text: string): Faq | null {
   if (dangerOf(text) || cookTip(text)) return null;
   // 05/12 chiều (bộ GPT-3301–3600): xin LỜI KHUYÊN cách viết / cách nói ("nội dung bài nên viết kiểu gì", "khách bình luận, tôi nên nói sao",
   //   "đánh giá 2 sao không nói lý do, tôi trả lời sao") — không phải hỏi nút bấm trong app
-  if (VN(/\b(nên )?(viết|nói|trả lời|phản hồi|đáp) (kiểu gì|thế nào|như thế nào|sao)(\s+(cho|để)\b|\s*$)/).test(` ${n}`.replace(/[?!.…]/g, " ").replace(/ +/g, " ").trimEnd()) && !VN(/\b(app|ilomi|ở đâu|chỗ nào|bấm|nút|mục|trên trang doanh nghiệp|trong app|đánh giá|review)\b/).test(` ${n} `)) return null;
+  if (VN(/\b(nên )?(viết|nói|trả lời|phản hồi|đáp) (kiểu gì|thế nào|như thế nào|sao)(\s+(cho|để)\b|\s*$)|\b(chủ quán|tôi|em|mình|tui|anh|chị) nên (làm gì|xử lý (sao|thế nào|ra sao))\s*$/).test(` ${n}`.replace(/[?!.…]/g, " ").replace(/ +/g, " ").trimEnd()) && !VN(/\b(app|ilomi|ở đâu|chỗ nào|bấm|nút|mục|trên trang doanh nghiệp|trong app|đánh giá|review)\b/).test(` ${n} `)) return null;
+  // (05/12 chiều: "Không cần tìm quán đâu, nhà còn cơm nguội" — gạt việc tìm đi, không phải hỏi cách tìm)
+  if (VN(/\b(không cần|đừng|thôi khỏi) (tìm|kiếm)( quán| chỗ)?( đâu| nữa)?\b/).test(` ${n} `) && !VN(/\b(app|ilomi|ở đâu|làm sao)\b/).test(` ${n} `)) return null;
   // 05/12: "đăng bài quảng cáo trên Facebook mà ít người tương tác" — chuyện trên NỀN TẢNG KHÁC, không phải hỏi cách dùng iLomi
   if (VN(/\b(trên|lên|ở|bên) (facebook|fb|zalo|tiktok|shopee|instagram|insta|youtube|google maps|lazada)\b/).test(` ${n} `) && !VN(/\b(ilomi|app này|lomi|liên kết|đồng bộ|chia sẻ sang|chia sẻ lên)\b/).test(` ${n} `)) return null; // (và mẹo bếp: "canh lỡ nêm mặn quá thì cứu sao" không phải "hoàn tác")
   // 03/12 (dev_b16): "ny cũ nhắn tin lại, có nên rep không" — chuyện tình cảm, không phải chặn tin làm phiền trong app

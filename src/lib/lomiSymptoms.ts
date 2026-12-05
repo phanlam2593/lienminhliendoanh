@@ -105,7 +105,8 @@ const SYMPTOMS: Sym[] = [
   // 15/10: "sốt cao cứng cổ" — cứng cổ đi kèm sốt là dấu hiệu nguy hiểm (xem luật kết hợp trong analyzeBody); một mình thì vẫn tính như đau cổ vai gáy.
   { id: "stiffneck", label: "cứng cổ", re: VN(/\b(cứng cổ|cổ cứng|không cúi được cổ|không gập được cổ)\b/) },
   { id: "radiate", label: "đau / tê lan xuống tay chân", re: VN(/\b(đau lan xuống chân|tê lan xuống chân|đau lan xuống tay|tê lan xuống tay|đau thần kinh tọa)\b/) },
-  { id: "numb", label: "tê bì tay chân", re: VN(/\b(tê tay|tê chân|tê bì|kiến bò|tê đầu ngón)\b/) },
+  // (05/12: "nước mắm bị KIẾN BÒ VÀO" — con kiến thật, không phải cảm giác tê)
+  { id: "numb", label: "tê bì tay chân", re: VN(/\b(tê tay|tê chân|tê bì|kiến bò(?! (vào|vô|lên|đầy|quanh|trong))|tê đầu ngón)\b/) },
   { id: "jointpain", label: "đau khớp", re: VN(/\b(đau khớp|nhức khớp|đau gối|đau đầu gối|đau cổ tay|đau ngón chân cái|đau khớp ngón)\b/) },
   { id: "jointswell", label: "sưng nóng đỏ khớp", re: VN(/\b(sưng khớp|khớp sưng|sưng đỏ khớp|sưng ngón chân|ngón chân cái (sưng|đỏ|đau)|khớp đỏ nóng|sưng nóng đỏ|sưng đỏ đau)\b/) },
   { id: "morningstiff", label: "cứng khớp buổi sáng", re: VN(/\b(cứng khớp buổi sáng|sáng dậy cứng khớp|cứng khớp)\b/) },

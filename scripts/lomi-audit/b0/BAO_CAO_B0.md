@@ -502,3 +502,31 @@ Bộ cũ: doclap 81,8 · gpt_holdout 86,0 (giữ nguyên) · gpt_n3300 84,0 → 
 
 Chưa làm (thiếu nguồn đã mở): phân xanh ở bé 8 tháng, dán miếng giảm đau cả ngày, sụt cân không chủ ý, thuốc nhỏ mũi co mạch dùng lâu; mẹo bếp
 (nước mắm để ngoài, lột da mực, nồi cơm điện có mùi, bánh mì ỉu, hành phi); món ăn Phan Thiết.
+
+## §31 — 05/12 chiều: bộ ChatGPT GPT-3601–4030 (gpt_n4030.json, 430 câu; 200 sức khoẻ)
+
+**Lần chạy đầu (r0):** TỔNG 332/430 = **77,2%** · sai tự tin 44 (10,2%) · hiểu đúng mảng 87,9% · có nội dung đúng 77,3%.
+
+Lỗi gốc đã sửa:
+- **Cấp cứu:** "noi lap, mieng meo mot ben" gõ không dấu + "đang uống thuốc huyết áp" → trước ra lời về người già hay quên (thẻ thuốc giành câu,
+  luồng cấp cứu đột quỵ chỉ nhận từ lượt 2) → đột quỵ nhận ngay lượt đầu, vượt thẻ thuốc. Mới: đột nhiên lú lẫn (`confusion`), bé sơ sinh bỏ bú
+  + thở nhanh / tái (`babyill`), người lạ thử mở cửa (`intruder`), bé đi lạc ở bãi xe (`lostchild`), dấu hiệu lừa đảo trước khi mất tiền —
+  link "xác minh", phí lấy lại tiền, lãi mỗi ngày + kéo người, đứng tên tài khoản hộ, đọc OTP giùm (`scamwarn`), buồn ngủ khi đang lái (`drowsy`),
+  thuốc giảm cân cam kết (`dietpill`).
+- **Than cơ thể bị đáp như tâm sự / "nghe nè":** bodyComplaint chỉ thử chữ khớp ĐẦU TIÊN ("Em bị ĐAU họng": "dau"=đầu sai dấu → bỏ cả câu) → thử lần lượt;
+  so chữ có dấu khi câu có dấu ("nhỏ"≠"nhớ", "chỗ"≠"chó"); thêm bộ phận (xương cụt, hàm, bẹn, sườn, nốt ruồi, vết thương…). Câu than cơ thể không
+  có chữ cảm xúc không mở mạch tâm sự ("đổi kem dưỡng, da mặt bong" → trước "Lomi rất tiếc về sự mất mát").
+  Bài học: lần đầu chặn quá rộng làm doclap / gpt_holdout tụt (A012 "bị sếp chửi trước MẶT, nhục ghê", B036 "TIM nhói khi nghĩ tới người ta")
+  và thêm "đau" vào chữ than bỏ dấu làm "bắt ĐẦU từ ĐÂU" thành than đau đầu — đã siết (chữ nghĩa bóng tim / mặt / đầu cần triệu chứng thân thể rõ,
+  chữ than mới so có dấu). Hai bộ giữ riêng trở lại đúng số cũ.
+- "Em ngủ đủ mà vẫn mệt", "nhịn ăn cả ngày" → trước "Lomi là trợ lý ảo nên không cần ngủ".
+- FAQ: chặn khách quen / quẹt / bài đăng / "chưa có" giành câu tâm sự; "chủ quán nên làm gì" là xin lời khuyên; thêm từ khoá (bình luận khi bị chặn,
+  thích một phía, giới hạn km, lên lịch bài, tạo phòng, danh mục, tìm câu cũ trong chat). Bài học lặp lại: từ khoá "đi Nha Trang" làm "trong" ≈ "trang".
+- Kinh doanh: chủ đề chỉnh sửa ngoài thoả thuận, khách chờ lâu bỏ đi, khách thích món nào; thẻ dân gian / dinh dưỡng không giành câu hỏi nấu / buôn bán.
+- Trò chuyện: câu động viên, câu chúc buổi sáng, chọn số ngẫu nhiên, chơi nối từ, xin kể chuyện trong câu dài.
+
+**Sau sửa:** 372/430 = **86,5%** (đã nhìn thấy). doclap 81,8 · gpt_holdout 86,0 (giữ nguyên) · n3600 89,3 · n3300 85,3 · app200 94,0 · n2700 81,6 · n2500 90,6 · n2300 90,6 · n2100 · dev_kb 87,5 · dev_kb2 89,7.
+
+Edge function: Lovable đã deploy lại lomi-understand, lomi-claude, lomi-eval (theo 76a0f21). lomi-understand vẫn lỗi lúc chạy như trước (runtime
+không tải được @xenova/transformers từ jsDelivr; không có LOMI_MODEL_BASE) — lỗi cũ, không do lần deploy này.
+Chưa làm (thiếu nguồn đã mở): mẹo bếp (bơ chín, bò xào dai, mì gói đủ chất, nấm + cải, nướng khoai nồi chiên, măng, đậu xanh), sụt cân, đau khi quan hệ.

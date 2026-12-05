@@ -286,6 +286,12 @@ const D: Record<EmK, Def> = {
     ],
     qa: [[VN(/\b(ghi lại|lúc bắt đầu|giờ bắt đầu|mấy giờ bị)\b/), "**Có — rất cần ghi lại**, kể cả khi ông đã đỡ: ghi **giờ bắt đầu có dấu hiệu**, hoặc **lần cuối thấy ông còn bình thường** nếu không biết chính xác. Bác sĩ dựa vào mốc giờ này để chọn cách điều trị (có thuốc chỉ dùng được trong vài giờ đầu)."]],
     src: "NHS (Anh) — Stroke",
+    // 05/12 chiều (bộ GPT-3601–4030): gõ không dấu "noi lap, mieng meo mot ben" không có thẻ bệnh nào nhận → lượt đầu cũng trả lời cấp cứu
+    //   (méo miệng / nói lắp + "đang uống thuốc huyết áp": thẻ thuốc huyết áp không được giành câu → overCard)
+    first: true,
+    overCard: true,
+    // lượt đầu chỉ nhận khi các chữ đi liền nhau rõ ràng — gõ không dấu "tra tien MAT cho tai XE" (mặt … xệ) không phải đột quỵ
+    firstIf: VN(/\b(méo miệng|miệng (bị )?méo|méo mặt|mặt (bị )?(xệ|lệch|méo)|xệ mặt|nói (không rõ|ngọng|lắp|khó khăn)|yếu (nửa|một bên)|liệt (nửa|một bên))\b/),
   },
   suicide: {
     re: VN(/\b(không muốn sống|muốn chết|chán sống|tự tử|tự sát|kết thúc (cuộc đời|tất cả)|chuẩn bị (thuốc|dây))\b/),

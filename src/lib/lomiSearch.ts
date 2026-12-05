@@ -147,7 +147,7 @@ function byRadius<T extends { distKm?: number }>(cards: T[], pos: unknown, maxKm
 // Động từ "tìm" rõ ràng. (Chữ "ưu đãi", "rẻ", "ngon" chỉ là điều kiện lọc, không tự kích hoạt tìm —
 // tránh "ưu đãi hết hạn gia hạn được không?" bị hiểu thành đi tìm quán.)
 const SEEK =
-  VN(/\b(tìm(?! hiểu)|kiếm(?! tiền| sống| việc)|ở đâu|đâu có|gần đây|gần mình|gần nhất|quanh đây|quanh mình|gợi ý|giới thiệu|recommend|muốn đi|muốn ăn|muốn uống|cần tìm|có ai bán|có ai làm)\b/);
+  VN(/\b(tìm(?! hiểu| đến (khi|lúc|mình|em|tôi))|kiếm(?! tiền| sống| việc)|ở đâu|đâu có|gần đây|gần mình|gần nhất|quanh đây|quanh mình|gợi ý|giới thiệu|recommend|muốn đi|muốn ăn|muốn uống|cần tìm|có ai bán|có ai làm)\b/);
 const HOWTO = VN(/\b(làm sao|cách|thế nào|như thế nào|hướng dẫn|là gì|tại sao|bao nhiêu điểm|tạo ưu đãi|của tôi|của mình|đã nhận|đã lưu|mã ưu đãi)\b/);
 
 /** Nhận ý "tìm chỗ/ưu đãi thật" hoặc "hôm nay ăn gì". Câu hỏi cách dùng app thì trả null để FAQ lo. */

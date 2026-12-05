@@ -430,17 +430,17 @@ function upcomingHolidays(now = new Date()): typeof HOLIDAYS {
 
 // ── Nhận diện chủ đề trong câu gõ ──
 const TOPIC_RE: [BizTopic, RegExp][] = [
-  ["policy", VN(/\b(bảo hành|tự ý giảm|tự giảm giá|đặt lịch sát giờ|phút chót|phút cuối|đổi trả|trả lại hàng|đòi trả lại|đòi đổi|hoàn tiền|tới trễ|đến trễ|đến muộn|tới muộn|trễ hẹn|huỷ lịch|hủy lịch|ký gửi|thu hộ|cod|nhận hàng rồi|thanh toán sau|công nợ \d+ ngày)\b/)],
+  ["policy", VN(/\b(chỉnh sửa thêm|sửa đi sửa lại|ngoài thoả thuận|ngoài thỏa thuận|phát sinh thêm|bảo hành|tự ý giảm|tự giảm giá|đặt lịch sát giờ|phút chót|phút cuối|đổi trả|trả lại hàng|đòi trả lại|đòi đổi|hoàn tiền|tới trễ|đến trễ|đến muộn|tới muộn|trễ hẹn|huỷ lịch|hủy lịch|ký gửi|thu hộ|cod|nhận hàng rồi|thanh toán sau|công nợ \d+ ngày)\b/)],
   ["grow", VN(/\b(mở rộng|chi nhánh|nhượng quyền|làm không xuể|quá tải|lúc ngon lúc dở|không đồng đều|kênh cá nhân|thương hiệu cá nhân)\b/)],
   ["partner", VN(/\b(hùn vốn|hùn làm ăn|góp vốn|có mặt bằng|người có mặt bằng|đổi ý|nói miệng|thoả thuận miệng|thỏa thuận miệng|bắt tay|giới thiệu khách cho nhau|hợp tác|bán chéo|kol|koc|người nổi tiếng|nhà cung cấp|mối hàng|đối thủ|cạnh tranh|cộng tác viên|ctv|hoa hồng)\b/)],
   ["money", VN(/\b(chẳng còn lời|không còn lời|không có lời|chẳng có lời|thất thoát|lời lỗ|lãi lỗ|xin nợ|ghi nợ cuối tháng|nợ tiền cuối tháng|nợ tiền hàng|trả chậm|thanh toán trễ|nợ hoài|chiết khấu|grabfood|shopeefood|befood|app giao hàng|app giao đồ ăn|hoà vốn|hòa vốn|trụ được|cầm cự|trong két|hụt tiền|ghi sổ nợ|cho nợ|ghi nợ|dòng tiền|tiền mặt|thiếu tiền|cuối tháng (vẫn )?(thiếu|hết)|chia lợi nhuận|chia lời|góp vốn|trả tiền sau|mua chịu|bán chịu|ghi nợ|công nợ|hoá đơn|hóa đơn|thuế)\b/)],
   ["post", VN(/\b(viết|caption|bài đăng|đăng bài|content|nội dung|slogan|quảng cáo cho)\b/)],
   ["review", VN(/\b(đánh giá|review|phàn nàn|chê (?!đắt|mắc)|bị chê (?!đắt|mắc)|feedback|góp ý)\b/)],
-  ["slow", VN(/\b(vắng|ế ẩm|ít khách|không có khách|thấp điểm|mùa thấp|không ai|bán chậm|ế hàng|(buôn bán|bán hàng|quán|shop|tiệm|phòng) (bị |hơi |quá |)(ế|ẩm|chậm|vắng))\b/)],
+  ["slow", VN(/\b(chờ lâu|đợi lâu|phải chờ|bỏ đi|dồn một lúc|vắng|ế ẩm|ít khách|không có khách|thấp điểm|mùa thấp|không ai|bán chậm|ế hàng|(buôn bán|bán hàng|quán|shop|tiệm|phòng) (bị |hơi |quá |)(ế|ẩm|chậm|vắng))\b/)],
   ["holiday", VN(/\b(dịp lễ|ngày lễ|lễ tết|tết|noel|giáng sinh|valentine|8 3|20 10|20 11|trung thu|halloween|black friday|mùa lễ)\b/)],
   ["opening", VN(/\b(khảo sát nhu cầu|thăm dò|khảo sát thị trường|thử thị trường|khai trương|mới mở|sắp mở|mở quán|mở tiệm|mở shop|mở cửa hàng|mới khai trương|mở (một |cái |thêm |1 )?(quán|tiệm|shop|cửa hàng|spa|salon|nhà hàng|tiệm nail|quán cà phê|quán cafe))\b/)],
   ["price", VN(/\b(báo giá|so giá|chê đắt|chê mắc|hàng công nghiệp|hàng chợ|tính giá dịch vụ|tiền công|định giá|tăng giá|bảng giá|đặt giá|giá bán|giá cả|combo)\b/)],
-  ["product", VN(/\b(bỏ bớt món|cắt bớt menu|cắt menu|bán lai rai|bán đều đều|bán ế|món ế|không mua gì|xem rồi đi|menu|thực đơn|mặt hàng|sản phẩm nào|bán (mặt hàng|món|thứ) gì|ngừng (bán|kinh doanh)|đổi món|món mới|giới thiệu thêm|bán kèm|hỏi giá (xong|rồi) (đi|bỏ đi))\b/)],
+  ["product", VN(/\b(thích món nào|món nào (bán )?chạy|món nào (được )?(khách )?thích|khảo sát khách|hỏi ý kiến khách|bỏ bớt món|cắt bớt menu|cắt menu|bán lai rai|bán đều đều|bán ế|món ế|không mua gì|xem rồi đi|menu|thực đơn|mặt hàng|sản phẩm nào|bán (mặt hàng|món|thứ) gì|ngừng (bán|kinh doanh)|đổi món|món mới|giới thiệu thêm|bán kèm|hỏi giá (xong|rồi) (đi|bỏ đi))\b/)],
   ["staff", VN(/\b(nghỉ ngang|toàn thời gian|bán thời gian|theo giờ|nhân viên|người làm|tuyển người|tuyển thêm|đăng tuyển|tuyển dụng|sắp ca|xếp ca|chia ca|lịch ca|ca làm|ca tối|ca sáng|đổi ca|giữ chân (nhân viên|người làm|thợ))\b/)],
   ["loyal", VN(/\b(khách quen|giữ khách|giữ chân|quay lại|trung thành|tích điểm|chăm sóc khách)\b/)],
   ["newcust", VN(/\b(khách mới|hút khách|thu hút|quảng bá|thêm khách|tăng khách|marketing|tiếp thị|nhiều khách|nổi tiếng|khách biết)\b/)],
@@ -457,6 +457,8 @@ export function detectBizTopic(text: string): BizTopic | undefined {
       const r = ` ${normalizeVi(text)} `;
       if (tp === "review" && VN(/\b(người ta|mọi người|thiên hạ|ai cũng|bị)( \S+){0,3} đánh giá\b|\bsợ (bị )?(người ta |mọi người )?đánh giá\b/).test(r) && !VN(/\b(khách|quán|tiệm|shop|sao|review|google|trang)\b/).test(r)) continue;
       // "có NÚT xoá đánh giá không" — hỏi tính năng app (FAQ lo), không phải xin mẹo
+      // (05/12: "gửi Ý TƯỞNG cải thiện app cho đội ngũ phát triển" — góp ý cho app, không phải xin ý tưởng ưu đãi)
+      if (tp === "offer" && VN(/\b(cải thiện app|góp ý|đề xuất tính năng|đội ngũ phát triển|nhà phát triển|tính năng mới|cho app)\b/).test(r)) continue;
       if (tp === "review" && VN(/\b(nút|bấm|xoá|xóa|gỡ|ẩn) (\S+ ){0,2}(đánh giá|review)\b/).test(r) && VN(/\b(có|được|không|ở đâu|sao)\b/).test(r)) continue;
       return tp;
     }
@@ -851,7 +853,7 @@ export function bizPractical(text: string, ctx: BizCtx): string | null {
       "• Quen dần rồi thì có thể thử lộ một chút (giọng nói, góc nghiêng) nếu thấy thoải mái, không cần ép mình"
     );
   // (05/12: "bảo quản hành phi sao cho LÂU bị ỉu" — "cho lâu" ≠ "chờ lâu"; chỉ nhận "chờ lâu" khi có khách / món đi kèm)
-  if (/\b(phuc vu cham|ra mon cham|len mon cham|(khach|phai|ngoi|de khach|bat khach) cho lau|doi lau|khach phai cho)\b/.test(bn))
+  if (/\b(phuc vu cham|ra mon cham|len mon cham|(khach|phai|ngoi|de khach|bat khach|roi) cho lau|doi lau|khach phai cho|nhieu nguoi bo di|khach bo di)\b/.test(bn))
     return (
       "Khách chê phục vụ chậm thì sửa quy trình theo thứ tự này nha ⏱️\n" +
       "• **Đo thật**: ghi vài ngày xem chậm ở khâu nào — nhận order, pha chế / nấu, hay mang ra / tính tiền\n" +

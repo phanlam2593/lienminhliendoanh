@@ -722,6 +722,26 @@ export function AiChat({
   // 20/10 (audit): hook phải gọi TRƯỚC lần return sớm — trước đây useRef nằm sau dòng này, đăng nhập / đăng xuất khi khung chat đang mở
   //   làm React báo "rendered more hooks than during the previous render" và khung chat sập.
   const rawRef = useRef<string | null>(null); // câu người dùng gõ nguyên văn của lượt đang xử lý
+  // 05/12 chiều (bộ GPT-3601–4030): câu than CƠ THỂ ("đổi kem dưỡng, da mặt nóng rát và bong từng mảng", "đau vùng chậu trước kỳ kinh",
+  //   "bụng to dần, chân phù", "phân bạc màu như đất sét") không có chữ cảm xúc → không mở mạch tâm sự ("Lomi rất tiếc về sự mất mát…")
+  const bodyOnlyNow = (q: string) => {
+    const t = rawRef.current ?? q;
+    const part = bodyComplaint(t);
+    if (!part) return false;
+    const low = ` ${t.normalize("NFC").toLowerCase()} `;
+    // chữ cảm xúc / chuyện với người khác → vẫn là tâm sự ("bị sếp chửi trước mặt, nhục ghê", "tim nhói mỗi lần nghĩ tới người ta")
+    if (/(?<![\p{L}])(buồn|chán|cô đơn|tủi|khóc|tâm trạng|stress|áp lực|lo âu|lo lắng|sợ|mất ngủ|tuyệt vọng|chia tay|người yêu|nhớ|nhục|xấu hổ|quê|ghen|giận|chửi|mắng|cãi|người ta|nghĩ tới|nghĩ đến|gặp cổ|gặp ảnh|thương)(?![\p{L}])/u.test(low)) return false;
+    // bộ phận hay dùng nghĩa bóng (tim, mặt, đầu, ngực, người) chỉ tính khi có triệu chứng thân thể rõ
+    if (/^(tim|mặt|đầu|ngực|người|lòng)$/u.test(part) && !/(?<![\p{L}])(sưng|phù|bong|rát|ngứa|chảy|sốt|ra máu|tê|nổi|đau nhức|nôn)(?![\p{L}])/u.test(low)) return false;
+    return true;
+  };
+  const kitchenOrBizNow = (q: string) => {
+    const t = ` ${normalizeVi(rawRef.current ?? q)} `;
+    if (VN(/\b(bệnh|đau|tiểu đường|huyết áp|gout|bầu|mang thai|bé|trẻ|dị ứng|tác dụng|tốt cho|có hại|tính nóng|tính mát|ung thư|độc|an toàn)\b/).test(t)) return false;
+    return VN(/\b(nồi chiên|lò nướng|nhiệt độ (với|và)? ?thời gian|bao nhiêu độ|nước chấm|công thức|sơ chế|cách làm món)\b/).test(t) ||
+      VN(/\b(bán|buôn bán|mở quán|kinh doanh)\b/).test(t) && VN(/\b(khách|đơn|doanh thu|nhân viên)\b/).test(t);
+  };
+  const heartStartB: typeof heartStart = (q, ...rest) => (bodyOnlyNow(q) ? null : heartStart(q, ...rest));
   const readRef = useRef<string | null>(null); // 02/12 (viCore): câu đã sửa lỗi gõ + đoán dấu — lõi đọc câu (readVi / routeVi) đọc câu này
   const coreRef = useRef<string | null>(null); // (12/11) phần ý chính khi câu có lời mở đầu xã giao ("cho mình hỏi về sốt" → "sốt")
   const riskRef = useRef<RiskScan | null>(null); // 14/11: kết quả quét rủi ro của lượt đang xử lý (xem chú thích ở localReply)
@@ -4103,7 +4123,7 @@ export function AiChat({
       if (!en && q.split(/\s+/).length <= 4 && !lastA?.heart && !hCtx && !lastA?.tarotAwait && !lastA?.bizPick && !lastA?.bizTopicPick && !lastA?.dishAsk && !lastA?.issue) {
         const xr = expressiveReply(q, raw);
         //   ("trời ơiiii chán quá điiii" → đáp đúng sắc thái, và nhớ là đang CHÁN để câu sau "ở nhà hoài", "có gì chơi không" được hiểu tiếp.)
-        const evX = xr ? heartStart(q, false) : null;
+        const evX = xr ? heartStartB(q, false) : null;
         if (xr) return localReply(q, { role: "assistant", content: xr.text, local: true, ...(evX?.theme === "ev:bored" ? { heart: evX.theme, heartDepth: 1, story: evX.story } : {}) });
       }
       // Câu admin đã dạy, khớp y câu → trả lời luôn (ưu tiên hơn mọi luồng, kể cả câu Lomi từng đáp sai).
@@ -4125,7 +4145,8 @@ export function AiChat({
         if (lastA?.dish && (raw.startsWith("🔁") || VN(/\b(quán khác|đổi quán|chỗ khác)\b/).test(nq0)))
           return replyDishShops(q, lastA.dish, [...(lastA.places ?? []).map((p) => p.id), ...(lastA.avoidIds ?? [])]);
         if (lastA?.dishAsk) {
-          const d = detectDish(q);
+          // (05/12: "Không cần tìm quán đâu, nhà còn cơm nguội" — nêu món ĐANG CÓ Ở NHÀ, gạt việc tìm quán đi)
+          const d = VN(/\b(không cần tìm|khỏi tìm|đừng tìm|không tìm quán|nấu ở nhà|ở nhà còn|nhà còn|tự nấu)\b/).test(` ${normalizeVi(rawRef.current ?? raw)} `) ? undefined : detectDish(q);
           if (d) return replyDishShops(q, d.id);
         }
         // 20/10: vừa bốc 1 chỗ đi chơi / quán → "Đổi chỗ khác", "chỗ khác", "bốc lại" = bốc chỗ KHÁC cùng điều kiện
@@ -4374,7 +4395,7 @@ export function AiChat({
         const pt = heartThemeOf(q);
         // (câu hỏi kiến thức "rối loạn ăn uống là gì" để thẻ y khoa có nguồn trả lời)
         if (pt && PRIORITY_THEMES.includes(pt) && lastA?.heart !== pt && !VN(/\b(là gì|là bệnh gì|nghĩa là gì|là sao)\b/).test(` ${normalizeVi(q)} `)) {
-          const h = heartStart(q, false);
+          const h = heartStartB(q, false);
           if (h && h.theme === pt) {
             topicHit("love");
             return localReply(q, heartMsg(h, 1));
@@ -4467,7 +4488,7 @@ export function AiChat({
         if (ei?.intent === "capability") return localReply(q, { role: "assistant", content: ei.text, local: true });
         // (05/12 chiều: "Quán bánh căn CỦA TÔI… sau 10 giờ vắng tanh" — chủ quán kể / hỏi cách bán; "có cách nào GHIM quán cà phê lên đầu danh sách" — hỏi tính năng)
         const rawAllE = rawRef.current ?? raw;
-        if (ei?.intent === "food_place" && !(looksLikeBizQuestion(q) && detectBizTopic(q) === "opening") && !notPlaceSeek(rawAllE) && !(looksLikeBizQuestion(rawAllE) && detectBizTopic(rawAllE)) && !VN(/\b(ghim|lên đầu danh sách|có cách nào|tính năng|chức năng)\b/).test(` ${normalizeVi(rawAllE)} `)) return replyDishShops(q, ei.dish);
+        if (ei?.intent === "food_place" && !(looksLikeBizQuestion(q) && detectBizTopic(q) === "opening") && !notPlaceSeek(rawAllE) && !(looksLikeBizQuestion(rawAllE) && detectBizTopic(rawAllE)) && !VN(/\b(ghim|lên đầu danh sách|có cách nào|tính năng|chức năng|không cần tìm|khỏi tìm|đừng tìm|không tìm quán)\b/).test(` ${normalizeVi(rawAllE)} `)) return replyDishShops(q, ei.dish);
         if (ei?.intent === "food_choice") return localReply(q, { role: "assistant", content: ei.text!, local: true, quick: ei.quick, dish: ei.dish, dishPick: true });
         // Chưa nhắc món nào ("giờ ăn gì", "a đói mà không biết ăn gì") → gợi ý món, như "Hôm nay ăn gì".
         // 09/10: đang theo chuyện người ốm mà hỏi "nên cho bé ăn gì" / "nên ăn gì" → là hỏi ăn uống cho người bệnh, không phải nhờ gợi ý quán.
@@ -4552,7 +4573,7 @@ export function AiChat({
         if (!bodyAlarm(q, inTalk ? (lastA?.sx ?? []) : [])) {
           const nuId = findMedId(q);
           const nuMt = nuId ? await loadMedTopic(nuId) : null;
-          const nu = nutrientReply(q, nuMt ? { id: nuMt.id, name: medName(nuMt) } : null, Date.now(), { noNumbers: edInHistory(msgs.filter((m) => m.role === "user").map((m) => m.content), q), typed: rawRef.current });
+          const nu = kitchenOrBizNow(raw) ? null : nutrientReply(q, nuMt ? { id: nuMt.id, name: medName(nuMt) } : null, Date.now(), { noNumbers: edInHistory(msgs.filter((m) => m.role === "user").map((m) => m.content), q), typed: rawRef.current });
           if (nu) {
             topicHit("health");
             return localReply(q, {
@@ -4573,7 +4594,10 @@ export function AiChat({
           const fkId = findMedId(q);
           const fkMt = fkId ? await loadMedTopic(fkId) : null;
           const fkPrev = lastA?.med?.id ? await loadMedTopic(lastA.med.id) : null;
-          let fk0 = folkReply(q, fkMt ? { id: fkMt.id, name: medName(fkMt) } : null, fkPrev ? { id: fkPrev.id, name: medName(fkPrev) } : null);
+          // 05/12 chiều (bộ GPT-3601–4030): hỏi NẤU ("nướng khoai lang bằng nồi chiên, nhiệt độ bao nhiêu", "nước chấm không dùng tỏi") hay chuyện
+          //   BUÔN BÁN ("bán đồ ăn sáng, khách chờ lâu bỏ đi") — không đọc thẻ dân gian / dinh dưỡng ("tính nóng", "Tỏi ta — dinh dưỡng", "Bữa sáng")
+          const kitchenOrBiz = kitchenOrBizNow(raw);
+          let fk0 = kitchenOrBiz ? null : folkReply(q, fkMt ? { id: fkMt.id, name: medName(fkMt) } : null, fkPrev ? { id: fkPrev.id, name: medName(fkPrev) } : null);
           // 05/11: câu hỏi nối về vị vừa nói ("đinh lăng có tác dụng gì" → "bà bầu dùng được không" / "uống thế nào" / "có tác dụng phụ không")
           //   — câu không nêu tên vị, bệnh hay thuốc nào khác → hỏi lại kèm tên vị (trước đây: "chưa có kiến thức" / lời chung về thuốc).
           const herbPrev = lastA?.herb ? FOLK.find((x) => x.id === lastA.herb) : undefined;
@@ -5091,7 +5115,7 @@ export function AiChat({
     // 05/12 chiều (bộ GPT-3301–3600): "Muốn tìm quán đang mở cửa gần đây, LỌC ĐƯỢC KHÔNG?", "Có BẢN ĐỒ để xem quán nằm ở đoạn đường nào không?",
     //   "Có cách nào GHIM quán cà phê lên đầu danh sách" — hỏi tính năng tìm kiếm của app, không phải nhờ tìm quán
     const appFeat = (VN(/\b(app|ứng dụng|trên đây|trong đây)\b/).test(` ${normalizeVi(rawAll)} `) && !!mfS) ||
-      (!!mfS && ["search", "nearby", "openhours", "nofav"].includes(mfS.id) && VN(/\b(lọc (được|theo|quán|ra)|có bản đồ|bản đồ để|phân loại|ghim|lên đầu danh sách|lưu (lại|riêng)|có cách nào|có chức năng|có tính năng|có mục)\b/).test(` ${normalizeVi(rawAll)} `));
+      (!!mfS && ["search", "nearby", "openhours", "nofav"].includes(mfS.id) && VN(/\b(lọc (được|theo|quán|ra)|có bản đồ|bản đồ để|phân loại|danh mục|thuộc (mục|loại)|ghim|lên đầu danh sách|lưu (lại|riêng)|có cách nào|có chức năng|có tính năng|có mục)\b/).test(` ${normalizeVi(rawAll)} `));
     if (!forceAi && !en && !gateSkip && !bizOpening && !tellMe && !appFeat) {
       const it = detectSearch(q);
       // "Hôm nay ăn gì / uống gì" → gợi ý món trước (chọn món rồi mới tìm quán).
@@ -5137,7 +5161,9 @@ export function AiChat({
         const appWant = isAppish(q) && VN(/\b(muốn|định|tính|cần|đang tìm cách|chỉ cách|hướng dẫn) (\S+ ){0,2}(gọi|đặt|nhận|đăng ký|đăng|tạo|dùng|xài|mở|cài|làm|thêm|đổi)\b/).test(` ${normalizeVi(q)} `) && !VN(/\b(buồn|lo|mệt|giận|khóc|tủi|cãi|chán|sợ|stress|áp lực|thất vọng|bực)\b/).test(` ${normalizeVi(q)} `);
         // (03/12: "tiệm được khen nhiều mà khách mới vẫn lèo tèo" — chuyện làm ăn có vế "mà / nhưng" là đang hỏi, không phải tin vui để mừng)
         const bizBut = bizAct(raw) && VN(/\b(mà|nhưng|vẫn)\b/).test(` ${normalizeVi(raw)} `);
-        const h = casual || bizBut ? null : heartStart(q, (looksLikeQuestion(q) || appWant) && isAppish(q) && !!matchFaq(q));
+        // 05/12 chiều (bộ GPT-3601–4030): câu than CƠ THỂ ("đổi kem dưỡng, da mặt nóng rát và bong từng mảng", "đau vùng chậu trước kỳ kinh",
+        //   "bụng to dần, chân phù") không có chữ cảm xúc → không mở mạch tâm sự ("Lomi rất tiếc về sự mất mát", "Chuyện gia đình là chuyện khó nói")
+        const h = casual || bizBut ? null : heartStartB(q, (looksLikeQuestion(q) || appWant) && isAppish(q) && !!matchFaq(q));
         if (h) topicHit(LOVE_KEYS.has(h.theme) ? "love" : PSY_THEMES.has(h.theme) ? "mind" : "heart");
         if (h) return localReply(q, heartMsg(h, 1));
       }
@@ -5180,7 +5206,7 @@ export function AiChat({
     // 08/10: câu KỂ về mình, không có dáng câu hỏi và không nói gì về app ("a đang tính đi Nha Trang", "a đang chán") → đáp như
     // người nghe TRƯỚC khi dò câu hỏi thường gặp. Bỏ dấu thì "đang"/"đăng", "chán"/"chặn" trùng nhau nên phần dò FAQ dễ bắt nhầm.
     if (!forceAi && !en && !isAppish(q) && !looksLikeQuestion(q) && !lastA?.faqId && !looksLikeBizQuestion(q)) {
-      const ss = senseState(raw);
+      const ss = bodyOnlyNow(raw) ? null : senseState(raw);
       if (ss && ss.intent !== "state:biz_state") return localReply(q, { role: "assistant", content: ss.text, local: true, quick: ss.quick, talk: (convo?.talk ?? 0) + 1, sense: true });
     }
     // Câu hỏi nối sau câu trả lời về app ("còn … thì sao", "1 ngày quẹt đc mấy lần") → hiểu theo câu trước.
@@ -5335,7 +5361,7 @@ export function AiChat({
         const slHeart = !!mSl && feelSl && vSl < 0 && !heartOn && fr1?.subject === "self" ? { heart: VR(/^(lo|sợ|hồi hộp|căng thẳng|bất an|rối|hoang mang|sốt ruột)/).test(fr1.pred?.head ?? "") ? "anxiety" : "sad", heartDepth: 1, story: raw.length <= 90 ? raw : undefined } : {};
         // (12/11: lời "nghe nè" chung chung cho một câu đã khớp chủ đề tâm sự → mở đúng chủ đề đó)
         if (sl?.intent === "listen" && !en && heartThemeOf(q)) {
-          const hL = heartStart(q, false);
+          const hL = heartStartB(q, false);
           if (hL) return localReply(q, heartMsg(hL, 1));
         }
         // 03/12 (engine — lib/viCore.routeVi): lời "nghe nè / … hả 😄" chung chung là chỗ chót của chuỗi cũ. Lõi chấm CHẮC câu thuộc mảng
@@ -5359,7 +5385,7 @@ export function AiChat({
       if (!en && (keepHealth.health || askHealth) && !looksLikeQuestion(q) && fr1 && fr1.act !== "question" && (fr1.subject === "self" || fr1.subject === "none") && fr1.pred?.cls === "feel" && fr1.pred.val < 0 && !fr1.neg) {
         const p1 = fr1.pred;
         const worry = VR(/^(lo|sợ|hồi hộp|căng thẳng|bất an|rối|hoang mang|sốt ruột)/).test(p1.head);
-        const hh = heartStart(q, false);
+        const hh = heartStartB(q, false);
         topicHit("mind");
         return localReply(q, {
           ...(hh ? heartMsg(hh, 1) : { role: "assistant" as const, content: p1.obj ? `${p1.head.charAt(0).toUpperCase() + p1.head.slice(1)} ${p1.obj} hả 🥺 Chuyện sao vậy bạn, kể Lomi nghe với.` : `Bạn đang ${p1.head} chuyện gì vậy 🥺 Kể Lomi nghe với.`, local: true, heart: worry ? "anxiety" : "sad", heartDepth: 1 }),
@@ -5391,7 +5417,7 @@ export function AiChat({
       // 12/11 (Kir: tối ưu phần tâm sự): câu khớp RÕ một chủ đề tâm sự ("vừa chia tay nên cứ mở lại tin nhắn cũ mỗi tối…") mà các lớp trên
       //   bỏ qua → mở mạch tâm sự đúng chủ đề, không bao giờ kết thúc bằng "chưa hiểu / Dạy Lomi".
       if (!en && !forceAi && !danger0 && heartThemeOf(q) && !(isAppish(q) && looksLikeQuestion(q) && matchFaq(q))) {
-        const hR = heartStart(q, false);
+        const hR = heartStartB(q, false);
         if (hR) return localReply(q, heartMsg(hR, 1));
       }
       // Tới đây là Lomi thật sự bí: ghi câu NGUYÊN VĂN (raw) cho admin xem, khoá gộp theo câu đã chuẩn hoá (q).

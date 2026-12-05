@@ -202,29 +202,49 @@ export function feelingStory(raw: string): boolean {
 // ── Gợi ý mảng khi Lomi BÍ (B4b) ────────────────────────────────────────────────
 // Câu không khớp thẻ nào nhưng rõ là kể chuyện CƠ THỂ ("bà tôi cứ than trong tai có tiếng…", "cổ họng cứ vướng vướng") → hỏi lại đúng
 // hướng sức khoẻ, gọi tên bộ phận, thay vì "Lomi nghe nè". Chỉ gợi khi có bộ phận cơ thể + dấu hiệu đang kể chuyện khó chịu.
-const BODY = ["cổ họng", "họng", "đầu", "bụng", "dạ dày", "bao tử", "ngực", "lồng ngực", "tim", "phổi", "lưng", "cổ", "vai", "gáy", "tay", "chân", "khớp", "gối", "tai", "mắt", "mũi", "miệng", "răng", "lưỡi", "da", "tóc", "móng", "tiểu", "phân", "đi ngoài", "đi cầu", "người", "mặt", "môi", "lợi", "nướu", "hông", "bàn chân", "bàn tay", "ngón"];
+const BODY = ["cổ họng", "họng", "đầu", "bụng", "dạ dày", "bao tử", "ngực", "lồng ngực", "tim", "phổi", "lưng", "cổ", "vai", "gáy", "tay", "chân", "khớp", "gối", "tai", "mắt", "mũi", "miệng", "răng", "lưỡi", "da", "tóc", "móng", "tiểu", "phân", "đi ngoài", "đi cầu", "người", "mặt", "môi", "lợi", "nướu", "hông", "bàn chân", "bàn tay", "ngón",
+  // 05/12 chiều (bộ GPT-3601–4030): mấy câu kể đau ở các chỗ này từng chỉ được đáp "Lomi nghe nè"
+  "xương cụt", "hàm", "quai hàm", "bẹn", "sườn", "xương sườn", "mạn sườn", "nốt ruồi", "vết thương", "vết xước", "lòng bàn tay", "lòng bàn chân", "gót chân", "mắt cá", "cổ tay", "bắp chân", "bắp tay", "mí mắt", "thái dương", "xương ức", "vùng chậu", "bụng dưới", "bụng trên", "da mặt", "da đầu"];
 const BODY_RE = VN(new RegExp(`\\b(${BODY.join("|")})\\b`));
 const COMPLAIN = VN(/\b(ê ẩm|cứ|hay|bị|kêu|than|thấy|mỗi (lần|khi|lúc)|suốt|liên tục|hoài|mấy (hôm|bữa|ngày|tuần)|từ (sáng|hôm|tối|qua)|khó chịu|lạ lạ|không ổn|vướng|nặng|nhức|mỏi|rát|ngứa|tê|sưng|giật|kêu|chảy|ra máu|lạnh|nóng)\b/);
+// (05/12 chiều) chữ than thêm — so CÓ DẤU khi câu có dấu ("vàng" ≠ "vâng", "bong" ≠ "bóng", "phù" ≠ "phủ")
+const COMPLAIN2_ACC = /(?<![\p{L}])(nhói|phồng|lục cục|đỏ lan|sẫm màu|không đều|vàng|bong|phù|không xuống|mắc lại)(?![\p{L}])/u;
 const HEART_CUE = VN(/\b(người ấy|anh ấy|cô ấy|người yêu|ny|bồ|crush|chia tay|thất tình|nhớ|lòng|trong lòng|cô đơn|tủi|giận|ghét|thương|yêu)\b/);
+const HEART_CUE_ACC = /(?<![\p{L}])(người ấy|anh ấy|cô ấy|người yêu|ny|bồ|crush|chia tay|thất tình|nhớ|lòng|trong lòng|cô đơn|tủi|giận|ghét|thương|yêu)(?![\p{L}])/u;
 /** "health" khi câu kể chuyện một bộ phận cơ thể (và không phải chuyện tình cảm); kèm tên bộ phận để hỏi lại. */
 export function bodyComplaint(raw: string): string | null {
   const n = n0(raw);
-  if (HEART_CUE.test(n)) return null;
+  // (05/12: câu CÓ DẤU thì so chữ có dấu — "nốt ruồi trước giờ NHỎ" bỏ dấu thành "nho" = "nhớ")
+  if (/[^\x00-\x7F]/.test(raw) ? HEART_CUE_ACC.test(` ${raw.normalize("NFC").toLowerCase().replace(/vết thương|bị thương|tổn thương/gu, " ")} `) : HEART_CUE.test(n)) return null;
   // con vật / đồ vật ("con mèo cứ cào chân bàn", "chân ghế bị gãy") — không phải cơ thể người
-  if (VN(/\b(con mèo|con chó|mèo|chó|cún|thú cưng)\b/).test(n)) return null;
+  //   (câu có dấu so chữ có dấu — "có CHỖ phồng" bỏ dấu thành "cho" = "chó")
+  if (/[^\x00-\x7F]/.test(raw) ? /(?<![\p{L}])(con mèo|con chó|mèo|chó|cún|thú cưng)(?![\p{L}])/u.test(raw.normalize("NFC").toLowerCase()) : VN(/\b(con mèo|con chó|mèo|chó|cún|thú cưng)\b/).test(n)) return null;
   if (VN(/\b(chân|tay|mặt|lưng|đầu|cổ|tai|mắt) (bàn|ghế|tủ|giường|xe|máy|tường|cầu|núi|đồng hồ|búp bê|tượng)\b/).test(n)) return null;
   // "trước mặt", "sau lưng", "mặt bằng", "đầu tiên" — chỉ vị trí / từ ghép, không phải bộ phận cơ thể
   const n2 = n.replace(VN(/\b(lên đầu|đầu danh sách|đầu trang|đầu bảng|phân vân|phân biệt|phân loại|phân tích|phân chia|phân công|phân bổ|phân phối|phân trần|phân bua|quyền lợi|lợi nhuận|lợi ích|có lợi|lợi thế|bất lợi|tiện lợi|lời lãi|nói miệng|thoả thuận miệng|thỏa thuận miệng|truyền miệng|ngoài miệng|miệng lưỡi|trước mặt|ra mặt|mặt bằng|mặt hàng|mặt tiền|bề mặt|sau lưng|đầu tiên|đầu tư|ban đầu|bắt đầu|đầu óc|biết tay|ra tay|tay nghề|trong tay|bó tay|nhúng tay|tay chơi|tay trắng|đỡ tay|chân thành|chân dài|chân tay sai)\b/g), " ");
-  const m = BODY_RE.exec(n2);
-  // (04/12: "đau" so trên chữ CÓ DẤU khi người dùng gõ dấu — bỏ dấu thì "đâu", "đầu" cũng thành "dau": "bắt đầu từ đâu")
+  // 05/12 chiều: thử LẦN LƯỢT mọi chữ khớp tên bộ phận — "Em bị ĐAU họng": chữ đầu khớp là "dau" (= "đầu") nhưng người dùng gõ "đau",
+  //   trước đây dừng ở đó và trả null, bỏ sót "họng" phía sau
+  const BODY_G = new RegExp(BODY_RE.source, BODY_RE.flags.includes("g") ? BODY_RE.flags : BODY_RE.flags + "g");
   const lowRaw = ` ${raw.normalize("NFC").toLowerCase().replace(/[^\p{L}\p{N}\s]+/gu, " ")} `;
   const pain = /[^\x00-\x7F]/.test(raw) ? /\sđau\s/u.test(lowRaw) : /\sdau\s/.test(` ${n2} `);
-  if (!m || !(COMPLAIN.test(n2) || pain)) return null;
+  const comp2 = /[^\x00-\x7F]/.test(raw) && COMPLAIN2_ACC.test(lowRaw);
+  if (!(COMPLAIN.test(n2) || pain || comp2)) return null;
+  let first: string | null = null;
+  for (const m of n2.matchAll(BODY_G)) {
+    const r = bodyCheck(raw, n, m);
+    if (r === undefined) continue;
+    if (r === null) return null;
+    if (r.ok) return r.got;
+    if (first === null) first = r.got;
+  }
+  return first;
+}
+/** kiểm một chữ khớp tên bộ phận: undefined = bỏ qua chữ này; null = cả câu không phải than cơ thể; {ok:true} = nhận; {ok:false} = chỉ nhận nếu không có chữ nào tốt hơn */
+function bodyCheck(raw: string, n: string, m: RegExpMatchArray): { ok: boolean; got: string } | null | undefined {
   // câu gõ KHÔNG DẤU: chữ một âm tiết dễ trùng ("moi" là "mới" hay "môi", "tai" là "tài", "da" là "đã") → chỉ nhận tên bộ phận nhiều chữ
-  if (!/[^\x00-\x7F]/.test(raw) && !m[1].includes(" ")) return null;
+  if (!/[^\x00-\x7F]/.test(raw) && !m[1].includes(" ")) return undefined;
   // "người" chỉ tính khi kèm cảm giác cơ thể
-  if (m[1] === "nguoi" && !VN(/\b(nóng|lạnh|mệt|uể oải|ê ẩm|nhức|ngứa|tê|xanh|vàng|sốt|run)\b/).test(n)) return null;
-  // lấy lại chữ có dấu người dùng gõ
+  if (m[1] === "nguoi" && !VN(/\b(nóng|lạnh|mệt|uể oải|ê ẩm|nhức|ngứa|tê|xanh|vàng|sốt|run)\b/).test(n)) return undefined;
   const ws = raw.normalize("NFC").replace(/[^\p{L}\p{N}\s]+/gu, " ").split(/\s+/).filter(Boolean);
   const nw = normalizeVi(raw.normalize("NFC")).split(" ");
   const k = m[1].split(" ");
@@ -232,12 +252,11 @@ export function bodyComplaint(raw: string): string | null {
   for (let i = 0; i + k.length <= nw.length; i++)
     if (k.every((w, j) => nw[i + j] === w)) {
       const got = ws.slice(i, i + k.length).join(" ").toLowerCase();
-      // 03/12: câu có dấu thì chữ người dùng gõ phải ĐÚNG là tên bộ phận ("đã" ≠ "da", "đầu" trong "đổi ý" …) — khác dấu là chữ khác
       if (accented && /[^\x00-\x7F]/.test(got) && !BODY.includes(got)) continue;
       if (accented && !/[^\x00-\x7F]/.test(got) && !BODY.includes(got) && BODY.some((b) => normalizeVi(b) === got && b !== got)) continue;
-      return got;
+      return { ok: true, got };
     }
-  return accented ? null : m[1];
+  return accented ? undefined : { ok: false, got: m[1] };
 }
 
 // ── AN TOÀN: ý nghĩ tự hại nói gián tiếp, kế hoạch, bạo lực đang xảy ra (02/12 — bộ ChatGPT 101–300 lộ ra khi tắt AI) ───────
