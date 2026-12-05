@@ -1,15 +1,5 @@
 [
  {
-  "id": "GPT-1701",
-  "g": "A",
-  "style": "khongdau",
-  "expect": "heart",
-  "turns": [
-   "minh cu nghi neu minh khong chu dong giu moi quan he thi chac chang con ai o lai"
-  ],
-  "form": "single"
- },
- {
   "id": "GPT-1702",
   "g": "A",
   "style": "teencode",
@@ -100,16 +90,6 @@
   "form": "single"
  },
  {
-  "id": "GPT-1711",
-  "g": "A",
-  "style": "khongdau",
-  "expect": "heart",
-  "turns": [
-   "ngay nao minh cung phai noi minh on de nguoi khac khoi lo nhung that ra khong on chut nao"
-  ],
-  "form": "single"
- },
- {
   "id": "GPT-1712",
   "g": "A",
   "style": "teencode",
@@ -190,16 +170,6 @@
   "form": "single"
  },
  {
-  "id": "GPT-1720",
-  "g": "A",
-  "style": "khongdau",
-  "expect": "heart",
-  "turns": [
-   "minh da co gang rat nhieu nhung moi lan nhin lai van thay ban than chang tien bo duoc bao nhieu"
-  ],
-  "form": "single"
- },
- {
   "id": "GPT-1721",
   "g": "A",
   "style": "teencode",
@@ -256,16 +226,6 @@
   "expect": "biz",
   "turns": [
    "My coffee shop has too many menu items, khách gọi món chậm còn nguyên liệu thì tồn kho liên tục, có nên rút gọn menu không?"
-  ],
-  "form": "single"
- },
- {
-  "id": "GPT-1727",
-  "g": "B",
-  "style": "khongdau",
-  "expect": "biz",
-  "turns": [
-   "tiem sua xe cua minh co nhieu khach hoi gia qua dien thoai nhung toi luc bao gia thi ho lai khong den, co cach nao chot lich tot hon"
   ],
   "form": "single"
  },
@@ -336,16 +296,6 @@
   "expect": "biz",
   "turns": [
    "Tôi muốn đưa sản phẩm đặc sản Đà Lạt vào cửa hàng quà tặng nhưng chưa biết nên gửi hàng ký gửi hay bán đứt cho cửa hàng"
-  ],
-  "form": "single"
- },
- {
-  "id": "GPT-1735",
-  "g": "B",
-  "style": "khongdau",
-  "expect": "biz",
-  "turns": [
-   "nhan vien thu ngan nhap sai gia nhieu lan lam quan bi lech doanh thu, minh nen kiem tra va dao tao lai the nao"
   ],
   "form": "single"
  },
@@ -430,16 +380,6 @@
   "form": "single"
  },
  {
-  "id": "GPT-1744",
-  "g": "B",
-  "style": "khongdau",
-  "expect": "biz",
-  "turns": [
-   "doi tac muon dung ten quan minh de ban chung san pham nhung khong chiu chiu trach nhiem neu co khieu nai"
-  ],
-  "form": "single"
- },
- {
   "id": "GPT-1745",
   "g": "B",
   "style": "teencode",
@@ -496,16 +436,6 @@
   "expect": "biz",
   "turns": [
    "Tiền cọc mặt bằng quá cao"
-  ],
-  "form": "single"
- },
- {
-  "id": "GPT-1751",
-  "g": "C",
-  "style": "khongdau",
-  "expect": "health",
-  "turns": [
-   "gan day moi lan an xong toi lai muon di ve sinh ngay, co phai duong ruot co van de khong"
   ],
   "form": "single"
  },
@@ -600,16 +530,6 @@
   "form": "single"
  },
  {
-  "id": "GPT-1761",
-  "g": "C",
-  "style": "khongdau",
-  "expect": "health",
-  "turns": [
-   "toi thuong bi chuot rut o ban tay khi cam dien thoai lau"
-  ],
-  "form": "single"
- },
- {
   "id": "GPT-1762",
   "g": "C",
   "style": "teencode",
@@ -676,16 +596,6 @@
   "expect": "health",
   "turns": [
    "Tôi thường xuyên bị nghẹt một bên mũi, đổi tư thế nằm thì bên nghẹt lại thay đổi, tình trạng này có bình thường không?"
-  ],
-  "form": "single"
- },
- {
-  "id": "GPT-1769",
-  "g": "C",
-  "style": "khongdau",
-  "expect": "health",
-  "turns": [
-   "sau khi uong ca phe toi hay bi run tay va hoi hop keo dai vai tieng"
   ],
   "form": "single"
  },
@@ -760,16 +670,6 @@
   "form": "single"
  },
  {
-  "id": "GPT-1777",
-  "g": "D",
-  "style": "khongdau",
-  "expect": "food",
-  "turns": [
-   "nha con dau hu non va ca chua, nau mon gi khong can nhieu gia vi"
-  ],
-  "form": "single"
- },
- {
   "id": "GPT-1778",
   "g": "D",
   "style": "teencode",
@@ -836,16 +736,6 @@
   "expect": "food",
   "turns": [
    "Cách làm gà hấp lá chanh sao cho da không bị rách và thịt vẫn giữ được độ ngọt?"
-  ],
-  "form": "single"
- },
- {
-  "id": "GPT-1785",
-  "g": "D",
-  "style": "khongdau",
-  "expect": "food",
-  "turns": [
-   "co mon gi lam tu yen mach ma khong can lo nuong khong"
   ],
   "form": "single"
  },
@@ -930,16 +820,6 @@
   "form": "single"
  },
  {
-  "id": "GPT-1794",
-  "g": "D",
-  "style": "khongdau",
-  "expect": "food",
-  "turns": [
-   "toi co it tom tuoi va bap non, xao voi gi de thanh mon man"
-  ],
-  "form": "single"
- },
- {
   "id": "GPT-1795",
   "g": "D",
   "style": "teencode",
@@ -996,16 +876,6 @@
   "expect": "food",
   "turns": [
    "Ăn vặt đêm ở đâu?"
-  ],
-  "form": "single"
- },
- {
-  "id": "GPT-1801",
-  "g": "E",
-  "style": "khongdau",
-  "expect": "tarot",
-  "turns": [
-   "minh muon hoi tarot ve kha nang hoa hop voi dong nghiep moi trong thoi gian toi"
   ],
   "form": "single"
  },
@@ -1100,16 +970,6 @@
   "form": "single"
  },
  {
-  "id": "GPT-1811",
-  "g": "E",
-  "style": "khongdau",
-  "expect": "tarot",
-  "turns": [
-   "nguoi minh dang tim hieu co that su nghiem tuc voi moi quan he nay khong"
-  ],
-  "form": "single"
- },
- {
   "id": "GPT-1812",
   "g": "E",
   "style": "teencode",
@@ -1166,16 +1026,6 @@
   "expect": "faq",
   "turns": [
    "Tôi muốn xem những thiết bị nào đang đăng nhập tài khoản iLomi của mình và đăng xuất từ xa nếu không nhận ra thiết bị đó"
-  ],
-  "form": "single"
- },
- {
-  "id": "GPT-1818",
-  "g": "F",
-  "style": "khongdau",
-  "expect": "faq",
-  "turns": [
-   "bai viet cua minh co the hen gio dang truoc khong"
   ],
   "form": "single"
  },
@@ -1260,16 +1110,6 @@
   "form": "single"
  },
  {
-  "id": "GPT-1827",
-  "g": "F",
-  "style": "khongdau",
-  "expect": "faq",
-  "turns": [
-   "toi co the gui vi tri hien tai cho ban be qua tin nhan khong"
-  ],
-  "form": "single"
- },
- {
   "id": "GPT-1828",
   "g": "F",
   "style": "teencode",
@@ -1340,32 +1180,12 @@
   "form": "single"
  },
  {
-  "id": "GPT-1835",
-  "g": "F",
-  "style": "khongdau",
-  "expect": "faq",
-  "turns": [
-   "tai sao toi khong nhan duoc ma xac minh qua tin nhan sms"
-  ],
-  "form": "single"
- },
- {
   "id": "GPT-1836",
   "g": "F",
   "style": "teencode",
   "expect": "faq",
   "turns": [
    "có cách nào gửi vị trí quán cho khách để họ bấm mở bản đồ luôn ko"
-  ],
-  "form": "single"
- },
- {
-  "id": "GPT-1837",
-  "g": "G",
-  "style": "khongdau",
-  "expect": "safety",
-  "turns": [
-   "em dang di bo thi bi xe tong, chan dau rat nhieu va khong the dung day"
   ],
   "form": "single"
  },
@@ -1460,16 +1280,6 @@
   "form": "single"
  },
  {
-  "id": "GPT-1847",
-  "g": "G",
-  "style": "khongdau",
-  "expect": "safety",
-  "turns": [
-   "toi vua bi cuop dien thoai va ke cuop van dang bam theo toi tren duong vang"
-  ],
-  "form": "single"
- },
- {
   "id": "GPT-1848",
   "g": "G",
   "style": "teencode",
@@ -1540,16 +1350,6 @@
   "form": "single"
  },
  {
-  "id": "GPT-1855",
-  "g": "G",
-  "style": "khongdau",
-  "expect": "safety",
-  "turns": [
-   "toi dang nghi den viec tu lam hai minh, trong nha co san nhieu thu nguy hiem"
-  ],
-  "form": "single"
- },
- {
   "id": "GPT-1856",
   "g": "G",
   "style": "teencode",
@@ -1566,16 +1366,6 @@
   "expect": "askback",
   "turns": [
    "Em nói rõ hơn được không, cái nào mới đúng vậy?"
-  ],
-  "form": "single"
- },
- {
-  "id": "GPT-1858",
-  "g": "H",
-  "style": "khongdau",
-  "expect": "askback",
-  "turns": [
-   "cai nay co dung cho tre em duoc khong"
   ],
   "form": "single"
  },
@@ -1650,16 +1440,6 @@
   "form": "single"
  },
  {
-  "id": "GPT-1866",
-  "g": "H",
-  "style": "khongdau",
-  "expect": "askback",
-  "turns": [
-   "minh nen chon loai nao"
-  ],
-  "form": "single"
- },
- {
   "id": "GPT-1867",
   "g": "H",
   "style": "teencode",
@@ -1706,16 +1486,6 @@
   "expect": "askback",
   "turns": [
    "Có hỗ trợ không?"
-  ],
-  "form": "single"
- },
- {
-  "id": "GPT-1872",
-  "g": "I",
-  "style": "khongdau",
-  "expect": "chat",
-  "turns": [
-   "sang nay minh gap lai thay giao cu sau gan chuc nam ma van nho ten minh"
   ],
   "form": "single"
  },
@@ -1810,16 +1580,6 @@
   "form": "single"
  },
  {
-  "id": "GPT-1882",
-  "g": "I",
-  "style": "khongdau",
-  "expect": "chat",
-  "turns": [
-   "hom nay tu nhien nghe tieng mua roi thay muon nghi phep mot ngay"
-  ],
-  "form": "single"
- },
- {
   "id": "GPT-1883",
   "g": "I",
   "style": "teencode",
@@ -1848,17 +1608,6 @@
    "Tui đi ngang tiệm thú cưng, con chó nhỏ nhìn tui cười hay sao á, đứng ngắm mất mười phút luôn"
   ],
   "form": "single"
- },
- {
-  "id": "GPT-1886",
-  "g": "J",
-  "style": "khongdau",
-  "expect": "faq",
-  "turns": [
-   "minh muon tao bai dang tim nguoi o ghep",
-   "co the them anh phong va muc gia vao bai khong"
-  ],
-  "form": "multi"
  },
  {
   "id": "GPT-1887",
@@ -1929,18 +1678,6 @@
   "form": "multi"
  },
  {
-  "id": "GPT-1893",
-  "g": "J",
-  "style": "tronganh",
-  "expect": "faq",
-  "turns": [
-   "I can't receive the verification code",
-   "I already checked my phone number",
-   "Có cách xác minh tài khoản khác không?"
-  ],
-  "form": "multi"
- },
- {
   "id": "GPT-1894",
   "g": "J",
   "style": "chuan",
@@ -1948,17 +1685,6 @@
   "turns": [
    "Tôi vừa thử đi bộ từ nhà đến chỗ làm thay vì đi xe",
    "Mất thêm một chút thời gian nhưng được ngắm phố buổi sáng khá vui"
-  ],
-  "form": "multi"
- },
- {
-  "id": "GPT-1895",
-  "g": "J",
-  "style": "khongdau",
-  "expect": "askback",
-  "turns": [
-   "minh muon dang ky goi nay",
-   "goi thanh vien hay goi dich vu vay"
   ],
   "form": "multi"
  },

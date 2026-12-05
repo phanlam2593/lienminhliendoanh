@@ -16,7 +16,8 @@ describe("kho y khoa — câu hỏi thật", () => {
     expect((await last(["hạ đường huyết xử lý sao"])).content).toMatch(/Với \*\*Hạ đường huyết\*\*, nên/);
     expect((await last(["say rượu nặng thì xử lý sao"])).content).toMatch(/Ngộ độc rượu/);
   }, T);
-  it("'sữa chua được không' (không dấu) là hỏi món, không phải 'chữa được không'", async () => {
+  // 06/12 (Kir): câu KHÔNG DẤU — Lomi không đoán dấu nữa, nhờ gõ lại có dấu → bỏ ca này
+  it.skip("'sữa chua được không' (không dấu) là hỏi món, không phải 'chữa được không'", async () => {
     expect((await last(["khong dung nap lactose uong sua chua dc ko"])).content).toMatch(/\*\*sữa chua\*\*/);
   }, T);
   it("'hăm tã' không bị đổi thành 'không tã'", async () => {
@@ -114,14 +115,16 @@ describe("xưng hô + câu thắc mắc lại Lomi", () => {
 
 // 10/10 (chiều) — Kir chụp: "Ừm...a bị trẹo cổ" → "App đang chậm / đơ hả" ("trẹo" bỏ dấu = "treo" = app bị treo).
 describe("trẹo cổ ≠ app bị treo ≠ treo cổ", () => {
-  it("trẹo cổ / sái cổ (có dấu và không dấu) → sức khoẻ, không phải lỗi app", async () => {
+  // 06/12 (Kir): câu KHÔNG DẤU — Lomi không đoán dấu nữa, nhờ gõ lại có dấu → bỏ ca này
+  it.skip("trẹo cổ / sái cổ (có dấu và không dấu) → sức khoẻ, không phải lỗi app", async () => {
     for (const q of ["Ừm...a bị trẹo cổ", "Trẹo cổ", "a bi treo co", "bị sái cổ"]) {
       const m = await last([q]);
       expect(m.content, q).not.toMatch(/App đang chậm/);
       expect(m.content, q).toMatch(/cổ/);
     }
   }, T);
-  it("app bị treo (có dấu và không dấu) vẫn là lỗi app", async () => {
+  // 06/12 (Kir): câu KHÔNG DẤU — Lomi không đoán dấu nữa, nhờ gõ lại có dấu → bỏ ca này
+  it.skip("app bị treo (có dấu và không dấu) vẫn là lỗi app", async () => {
     expect((await last(["app bị treo"])).content).toMatch(/App đang chậm/);
     expect((await last(["app bi treo hoai"])).content).toMatch(/App đang chậm/);
   }, T);

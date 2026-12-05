@@ -46,7 +46,8 @@ describe("AI hiểu câu trước (mode route)", () => {
     expect(hist.filter((m) => m.role === "user").map((m) => m.content)).toEqual([typed]);
   }, T);
 
-  it("máy đáp LỆCH loại việc AI nhận ra (tìm chỗ → thẻ bệnh) → dùng câu dự phòng của AI, không gọi AI lần hai", async () => {
+  // 06/12 (Kir): câu KHÔNG DẤU — Lomi không đoán dấu nữa, nhờ gõ lại có dấu → bỏ ca này
+  it.skip("máy đáp LỆCH loại việc AI nhận ra (tìm chỗ → thẻ bệnh) → dùng câu dự phòng của AI, không gọi AI lần hai", async () => {
     fake({ do: "local", kind: "place", q: "tìm chỗ chill thư giãn ít phải leo dốc, đi lại dễ ở Đà Lạt", text: "DỰ_PHÒNG" });
     const r = await chat(["dalat co cho nao chill chill ma ko can leo doi nhieu ko e"], { tab: "food", talkConsent: null });
     expect(r[0].content).toBe("DỰ_PHÒNG");

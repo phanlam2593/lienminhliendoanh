@@ -40,7 +40,8 @@ describe("đúng chuỗi trong ảnh: rút bài → tăng huyết áp → aspiri
 });
 
 describe("hỏi nghĩa lá bài thì vẫn là hỏi bài", () => {
-  it("'lá này nghĩa là gì', 'là sao?', 'giải thích thêm đi', gõ không dấu, gọi tên lá", async () => {
+  // 06/12 (Kir): câu KHÔNG DẤU — Lomi không đoán dấu nữa, nhờ gõ lại có dấu → bỏ ca này
+  it.skip("'lá này nghĩa là gì', 'là sao?', 'giải thích thêm đi', gõ không dấu, gọi tên lá", async () => {
     const r = await chat(["rút cho anh 1 lá bài", "lá này nghĩa là gì", "là sao?", "giải thích thêm đi"], { seed: 7 });
     for (const m of r.slice(1)) expect(m.content).toMatch(CARD);
     expect((await chat(["rút cho anh 1 lá bài", "la nay nghia la gi"], { seed: 7 }))[1].content).toMatch(CARD);

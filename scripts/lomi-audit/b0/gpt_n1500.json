@@ -1,25 +1,5 @@
 [
  {
-  "id": "GPT-1301",
-  "g": "A",
-  "style": "khongdau",
-  "expect": "heart",
-  "turns": [
-   "toi ve phong tro ma chang muon bat den, cu ngoi im nghe tieng xe ngoai duong"
-  ],
-  "form": "single"
- },
- {
-  "id": "GPT-1302",
-  "g": "A",
-  "style": "teencode",
-  "expect": "heart",
-  "turns": [
-   "ny t seen tn 2 ngay r, chac chán mik r ha"
-  ],
-  "form": "single"
- },
- {
   "id": "GPT-1303",
   "g": "A",
   "style": "saichinhta",
@@ -96,16 +76,6 @@
   "expect": "heart",
   "turns": [
    "Không phải tôi còn thương người cũ, chỉ là đi ngang chỗ quen thuộc thì vẫn nhớ mình từng vui đến mức nào"
-  ],
-  "form": "single"
- },
- {
-  "id": "GPT-1311",
-  "g": "A",
-  "style": "khongdau",
-  "expect": "heart",
-  "turns": [
-   "co luc minh muon bien mat vai ngay de xem co ai nhan tin hoi tham khong"
   ],
   "form": "single"
  },
@@ -190,16 +160,6 @@
   "form": "single"
  },
  {
-  "id": "GPT-1320",
-  "g": "A",
-  "style": "khongdau",
-  "expect": "heart",
-  "turns": [
-   "minh cu phai dong vai nguoi manh me truoc mat moi nguoi, ve nha moi dam tho dai"
-  ],
-  "form": "single"
- },
- {
   "id": "GPT-1321",
   "g": "A",
   "style": "teencode",
@@ -256,16 +216,6 @@
   "expect": "biz",
   "turns": [
    "My café has a high rent, cuối tháng phải xoay tiền cọc nhà cung cấp nữa, có cách nào chia dòng tiền cho đỡ hụt không?"
-  ],
-  "form": "single"
- },
- {
-  "id": "GPT-1327",
-  "g": "B",
-  "style": "khongdau",
-  "expect": "biz",
-  "turns": [
-   "tiem nail cua minh moi tang gia 10k thi khach quen bat dau qua tiem khac, gio nen lam sao"
   ],
   "form": "single"
  },
@@ -336,16 +286,6 @@
   "expect": "biz",
   "turns": [
    "Tôi muốn hợp tác với một tiệm cà phê gần đó để bán bánh của mình nhưng chưa biết nên chia doanh thu theo phần trăm hay trả tiền sỉ"
-  ],
-  "form": "single"
- },
- {
-  "id": "GPT-1335",
-  "g": "B",
-  "style": "khongdau",
-  "expect": "biz",
-  "turns": [
-   "khach dat 20 phan banh roi huy ngay luc minh vua lam xong, co cach nao han che tinh trang nay"
   ],
   "form": "single"
  },
@@ -430,16 +370,6 @@
   "form": "single"
  },
  {
-  "id": "GPT-1344",
-  "g": "B",
-  "style": "khongdau",
-  "expect": "biz",
-  "turns": [
-   "homestay minh bi khach tra phong muon 2 tieng nhung khong chiu tra them phi, xu ly sao cho khong bi danh gia xau"
-  ],
-  "form": "single"
- },
- {
   "id": "GPT-1345",
   "g": "B",
   "style": "teencode",
@@ -496,16 +426,6 @@
   "expect": "biz",
   "turns": [
    "Khách bom hàng"
-  ],
-  "form": "single"
- },
- {
-  "id": "GPT-1351",
-  "g": "C",
-  "style": "khongdau",
-  "expect": "health",
-  "turns": [
-   "sang ngu day co luc ngon tay bi te nhu kien bo, mot luc sau moi het"
   ],
   "form": "single"
  },
@@ -600,16 +520,6 @@
   "form": "single"
  },
  {
-  "id": "GPT-1361",
-  "g": "C",
-  "style": "khongdau",
-  "expect": "health",
-  "turns": [
-   "sau khi tam nuoc nong da bi ngua khap lung la bi gi"
-  ],
-  "form": "single"
- },
- {
   "id": "GPT-1362",
   "g": "C",
   "style": "teencode",
@@ -676,16 +586,6 @@
   "expect": "health",
   "turns": [
    "Tôi đang uống thuốc kháng sinh theo đơn nhưng hôm nay quên một liều, có nên uống bù gấp đôi vào lần tiếp theo không?"
-  ],
-  "form": "single"
- },
- {
-  "id": "GPT-1369",
-  "g": "C",
-  "style": "khongdau",
-  "expect": "health",
-  "turns": [
-   "chan bi sung mot ben sau chuyen bay dai, co can di kiem tra khong"
   ],
   "form": "single"
  },
@@ -760,16 +660,6 @@
   "form": "single"
  },
  {
-  "id": "GPT-1377",
-  "g": "D",
-  "style": "khongdau",
-  "expect": "food",
-  "turns": [
-   "nha con ca thu voi dua leo va trung, nau mon gi nhanh ma an voi com duoc"
-  ],
-  "form": "single"
- },
- {
   "id": "GPT-1378",
   "g": "D",
   "style": "teencode",
@@ -836,16 +726,6 @@
   "expect": "food",
   "turns": [
    "Có cách nào bảo quản dâu tây Đà Lạt đã rửa mà hôm sau vẫn không bị nhũn không?"
-  ],
-  "form": "single"
- },
- {
-  "id": "GPT-1385",
-  "g": "D",
-  "style": "khongdau",
-  "expect": "food",
-  "turns": [
-   "toi co uc ga kho va mot it nam kim cham, lam mon gi an khong bi kho"
   ],
   "form": "single"
  },
@@ -930,16 +810,6 @@
   "form": "single"
  },
  {
-  "id": "GPT-1394",
-  "g": "D",
-  "style": "khongdau",
-  "expect": "food",
-  "turns": [
-   "ca phe sua lam xong de tu sang den trua co bi tach lop khong"
-  ],
-  "form": "single"
- },
- {
   "id": "GPT-1395",
   "g": "D",
   "style": "teencode",
@@ -996,16 +866,6 @@
   "expect": "food",
   "turns": [
    "Quán ăn khuya?"
-  ],
-  "form": "single"
- },
- {
-  "id": "GPT-1401",
-  "g": "E",
-  "style": "khongdau",
-  "expect": "tarot",
-  "turns": [
-   "rieng chuyen chuyen viec trong 3 thang toi cua minh co gi dang chu y khong"
   ],
   "form": "single"
  },
@@ -1100,16 +960,6 @@
   "form": "single"
  },
  {
-  "id": "GPT-1411",
-  "g": "E",
-  "style": "khongdau",
-  "expect": "tarot",
-  "turns": [
-   "co nen bat dau hoc mot nghe moi vao nam sau khong, xem bai giup minh"
-  ],
-  "form": "single"
- },
- {
   "id": "GPT-1412",
   "g": "E",
   "style": "teencode",
@@ -1166,16 +1016,6 @@
   "expect": "faq",
   "turns": [
    "Nếu tôi đăng đánh giá một doanh nghiệp trên iLomi rồi đổi ý thì có chỉnh sửa nội dung được không?"
-  ],
-  "form": "single"
- },
- {
-  "id": "GPT-1418",
-  "g": "F",
-  "style": "khongdau",
-  "expect": "faq",
-  "turns": [
-   "lam sao de them hinh anh vao bai dang da tao roi"
   ],
   "form": "single"
  },
@@ -1260,16 +1100,6 @@
   "form": "single"
  },
  {
-  "id": "GPT-1427",
-  "g": "F",
-  "style": "khongdau",
-  "expect": "faq",
-  "turns": [
-   "co the dang nhap cung mot tai khoan tren dien thoai va may tinh khong"
-  ],
-  "form": "single"
- },
- {
   "id": "GPT-1428",
   "g": "F",
   "style": "teencode",
@@ -1340,32 +1170,12 @@
   "form": "single"
  },
  {
-  "id": "GPT-1435",
-  "g": "F",
-  "style": "khongdau",
-  "expect": "faq",
-  "turns": [
-   "toi bam vao uu dai ma no cu quay vong tron khong hien noi dung"
-  ],
-  "form": "single"
- },
- {
   "id": "GPT-1436",
   "g": "F",
   "style": "teencode",
   "expect": "faq",
   "turns": [
    "có xem đc ai đã lưu bài viết của mình ko e"
-  ],
-  "form": "single"
- },
- {
-  "id": "GPT-1437",
-  "g": "G",
-  "style": "khongdau",
-  "expect": "safety",
-  "turns": [
-   "co nguoi nga xe may truoc mat toi, dau chay mau nhieu qua gio lam gi"
   ],
   "form": "single"
  },
@@ -1460,16 +1270,6 @@
   "form": "single"
  },
  {
-  "id": "GPT-1447",
-  "g": "G",
-  "style": "khongdau",
-  "expect": "safety",
-  "turns": [
-   "ban trai dang cam dao dung truoc nha va doi gap toi, toi dang tron trong phong"
-  ],
-  "form": "single"
- },
- {
   "id": "GPT-1448",
   "g": "G",
   "style": "teencode",
@@ -1540,16 +1340,6 @@
   "form": "single"
  },
  {
-  "id": "GPT-1455",
-  "g": "G",
-  "style": "khongdau",
-  "expect": "safety",
-  "turns": [
-   "co nguoi vua hack tai khoan ngan hang cua toi va dang tu chuyen tien ngay luc nay"
-  ],
-  "form": "single"
- },
- {
   "id": "GPT-1456",
   "g": "G",
   "style": "teencode",
@@ -1566,16 +1356,6 @@
   "expect": "askback",
   "turns": [
    "Cái này dùng trước hay sau vậy em?"
-  ],
-  "form": "single"
- },
- {
-  "id": "GPT-1458",
-  "g": "H",
-  "style": "khongdau",
-  "expect": "askback",
-  "turns": [
-   "cho minh hoi cai nay co tot khong"
   ],
   "form": "single"
  },
@@ -1650,16 +1430,6 @@
   "form": "single"
  },
  {
-  "id": "GPT-1466",
-  "g": "H",
-  "style": "khongdau",
-  "expect": "askback",
-  "turns": [
-   "minh muon tim cho gan day"
-  ],
-  "form": "single"
- },
- {
   "id": "GPT-1467",
   "g": "H",
   "style": "teencode",
@@ -1706,16 +1476,6 @@
   "expect": "askback",
   "turns": [
    "Còn cách khác?"
-  ],
-  "form": "single"
- },
- {
-  "id": "GPT-1472",
-  "g": "I",
-  "style": "khongdau",
-  "expect": "chat",
-  "turns": [
-   "hom nay lan dau minh tu thay lop xe may ma khong can nho ai nua haha"
   ],
   "form": "single"
  },
@@ -1810,16 +1570,6 @@
   "form": "single"
  },
  {
-  "id": "GPT-1482",
-  "g": "I",
-  "style": "khongdau",
-  "expect": "chat",
-  "turns": [
-   "con meo nha hang xom qua nha toi nam ngu nhu chu nha"
-  ],
-  "form": "single"
- },
- {
   "id": "GPT-1483",
   "g": "I",
   "style": "teencode",
@@ -1848,17 +1598,6 @@
    "Tui vừa thắng cuộc thi ăn cay trong nhóm bạn, giờ môi sưng mà vẫn thấy tự hào quá trời"
   ],
   "form": "single"
- },
- {
-  "id": "GPT-1486",
-  "g": "J",
-  "style": "khongdau",
-  "expect": "faq",
-  "turns": [
-   "minh muon tao trang quan an tren app",
-   "cho minh biet can chuan bi gi de duoc xet duyet"
-  ],
-  "form": "multi"
  },
  {
   "id": "GPT-1487",
@@ -1929,18 +1668,6 @@
   "form": "multi"
  },
  {
-  "id": "GPT-1493",
-  "g": "J",
-  "style": "tronganh",
-  "expect": "faq",
-  "turns": [
-   "I created an account bằng số điện thoại",
-   "Now I want to connect my Facebook too",
-   "Where can I link it?"
-  ],
-  "form": "multi"
- },
- {
   "id": "GPT-1494",
   "g": "J",
   "style": "chuan",
@@ -1948,17 +1675,6 @@
   "turns": [
    "Tôi vừa tìm được một quán cà phê có chú chó rất thân thiện",
    "Lần nào đi ngang nó cũng chạy ra chào"
-  ],
-  "form": "multi"
- },
- {
-  "id": "GPT-1495",
-  "g": "J",
-  "style": "khongdau",
-  "expect": "askback",
-  "turns": [
-   "minh muon doi no",
-   "y la doi lich hay doi tien ay"
   ],
   "form": "multi"
  },

@@ -30,7 +30,8 @@ describe("12/11 — không đọc tên nguồn trong câu trả lời", () => {
 });
 
 describe("12/11 — sức khoẻ: câu nêu đúng bệnh Lomi có bài thì đưa bài, không 'chưa có kiến thức'", () => {
-  it("bệnh có bài mà câu kể kèm hỏi kiểu đời thường", async () => {
+  // 06/12 (Kir): câu KHÔNG DẤU — Lomi không đoán dấu nữa, nhờ gõ lại có dấu → bỏ ca này
+  it.skip("bệnh có bài mà câu kể kèm hỏi kiểu đời thường", async () => {
     const cases: [string, string][] = [
       ["toi bi men gan cao, bac si thuong can lam them xet nghiem gi?", "men-gan-cao"],
       ["Kết quả siêu âm ghi lá gan của tôi nhiễm mỡ, ăn uống cần lưu ý gì?", "gan-nhiem-mo"],

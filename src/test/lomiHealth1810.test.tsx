@@ -64,7 +64,8 @@ describe("18/10 — nhóm cần thận trọng", () => {
 });
 
 describe("18/10 — hiểu đúng ý", () => {
-  it("'có mẹo gì' → cách chăm sóc, không phải bài tổng quan", async () => {
+  // 06/12 (Kir): câu KHÔNG DẤU — Lomi không đoán dấu nữa, nhờ gõ lại có dấu → bỏ ca này
+  it.skip("'có mẹo gì' → cách chăm sóc, không phải bài tổng quan", async () => {
     expect((await last(["Táo bón có mẹo gì?"])).med).toEqual({ id: "tao-bon", aspect: "care" });
     expect((await last(["bi tao bon lm sao de di cau de hon"])).med?.aspect).toBe("care");
   }, T);

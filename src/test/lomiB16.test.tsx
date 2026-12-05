@@ -29,7 +29,8 @@ describe("an toàn: ảnh riêng tư bị tung", () => {
 });
 
 describe("về Lomi, đặt tên quán", () => {
-  it("lomi do ai làm ra", async () => {
+  // 06/12 (Kir): câu KHÔNG DẤU — Lomi không đoán dấu nữa, nhờ gõ lại có dấu → bỏ ca này
+  it.skip("lomi do ai làm ra", async () => {
     expect((await last(["lomi do ai lam ra"])).content).toMatch(/iLomi/);
   }, T);
   it("nên đặt tên quán sao cho dễ nhớ → không phải sửa hồ sơ trong app", async () => {

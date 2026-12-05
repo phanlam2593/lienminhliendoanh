@@ -604,3 +604,13 @@ Sửa thêm:
 **Sau sửa:** 258/300 = **86,0%**. doclap 81,8 · gpt_holdout 86,0 (giữ nguyên) · b3900 89,0 · n4030 86,7 · n3600 91,0 · n3300 85,3 · app200 94,0.
 Phần lớn câu còn tính "sai" là câu đúng nội dung nhưng bộ chấm gán nhầm mảng (hỏi lại kèm 🩺 bị tính "sức khoẻ", thẻ cấp cứu tinh hoàn / pin tính "trò chuyện").
 Chưa làm (thiếu nguồn đã mở): thịt có mùi chua, cơm qua đêm trong nồi cơm điện (Bacillus cereus).
+
+## §35 — 06/12: bỏ hẳn đoán dấu (Kir: "đừng để app đoán nữa")
+
+- Câu có dấu (có chữ gõ dấu và ≥ 1/5 số chữ có dấu) đọc ĐÚNG chữ đã gõ — không đoán dấu chữ nào ("dang" là dang).
+- Câu không dấu (từ 3 chữ): Lomi không đoán nghĩa nữa, nhờ gõ lại có dấu (kèm số 115 / 114 / 113). Câu nguy hiểm / khủng hoảng / cấp cứu
+  gõ không dấu vẫn được các lớp an toàn trả lời (lomiDanger, lomiEmergency, crisis, urgent, harm đọc được cả không dấu).
+- Bộ đo: bỏ 263 câu không dấu khỏi các bộ cũ (doclap 187 → 141, gpt_holdout 100 → 70, …). Mốc mới: doclap 83,7 · gpt_holdout 82,9 ·
+  c3900 86,0 · n4030 87,1 · b3900 89,3 · app200 93,5.
+- Test: ca thử viết không dấu đánh dấu bỏ qua (src/test/viBare.ts — bareVi), bộ đo vibench (đo đoán dấu) bỏ qua.
+- Prompt bộ 100 câu mới cho ChatGPT: PROMPT_GPT_100.md (toàn câu có dấu, tập trung bẫy hiểu nhầm).

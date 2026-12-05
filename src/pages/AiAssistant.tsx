@@ -156,7 +156,7 @@ import {
 } from "@/lib/tarot";
 import { TarotCards } from "@/components/LomiTarot";
 import { storeReply } from "@/lib/lomiStore";
-import { emergencyKnowledge, emergencyReply } from "@/lib/lomiEmergency";
+import { emergencyKnowledge, emergencyReply, emKindIn } from "@/lib/lomiEmergency";
 import { mixReply, cookFollow } from "@/lib/lomiMix";
 import { emHead, emKindOf, waitList } from "@/lib/lomiWait";
 import { VR, addViTurn, beginViTurn, typedWithAccents, VN, dropNegated } from "@/lib/viMatch";
@@ -598,6 +598,10 @@ const TAB_ICON: Record<LomiTab, typeof Smile> = {
   biz: BriefcaseBusiness,
   app: Smartphone,
 };
+
+/** 06/12: câu "có dấu" = có chữ gõ dấu và ít nhất 1/5 số chữ có dấu (nhiều chữ tiếng Việt vốn không dấu: em, tay, ra…). */
+const accentedText = (t: string) => { const ws = t.normalize("NFC").match(/\p{L}+/gu) ?? []; const m = ws.filter((w) => /[^\x00-\x7F]/.test(w)).length; return m > 0 && m / Math.max(1, ws.length) >= 0.2; };
+const ACCENT_ASK = "Bạn gõ lại **có dấu** giúp Lomi nha 🙏 Lomi chỉ đọc chắc câu có dấu — câu không dấu dễ bị hiểu sai nghĩa (vd “dang” có thể là đang, đáng, dâng…), mà hiểu sai thì trả lời sai.\n\n⚠️ Nếu đang khẩn cấp: cấp cứu **115**, cháy **114**, công an **113**.";
 
 export default function AiAssistant() {
   const goBack = useGoBack();
@@ -2395,8 +2399,9 @@ export function AiChat({
     //   không đoán thêm dấu cho chữ nào (trước đây câu ít dấu vẫn bị đoán lại cả câu, chữ trần như "thang", "va", "dang" bị đổi nghĩa).
     //   Chỉ câu hoàn toàn KHÔNG dấu mới còn đi đường đoán dấu cũ (thiểu số).
     //   ("câu có dấu" = câu người dùng tự gõ có dấu ở phần lớn chữ — đo trên câu GỐC, trước khi mở chữ viết tắt "ko" → "không")
-    const typedAccented = !en && /[^\x00-\x7F]/.test((typed.match(/\p{L}+/gu) ?? []).join("")) && !isLooseVi(typed);
-    if (!en && !typedAccented && isLooseVi(raw) && !looksEnglish(typed)) {
+    const typedAccented = !en && accentedText(typed);
+    // 06/12 (Kir: "đừng để app đoán nữa"): BỎ HẲN bước đoán dấu — câu gõ không dấu được hỏi lại ở dưới (sau lớp an toàn), không đoán nghĩa.
+    if (false && !en && !typedAccented && isLooseVi(raw) && !looksEnglish(typed)) {
       await loadViModel();
       // 01/11 (hướng 1 — sửa gốc phần dấu): không tin tuyệt đối MỘT cách đoán dấu. Cách đọc tốt nhất không khớp điều gì Lomi biết mà một
       //   cách đọc sát điểm (đổi một chữ: "bơi/bói", "đậu/đâu", "chị/chỉ") khớp tên bệnh / triệu chứng / câu hỏi về app → lấy cách đọc đó.
@@ -2415,6 +2420,11 @@ export function AiChat({
     //   Chỉ sửa khi câu gốc KHÔNG khớp chủ đề sức khoẻ nào, chữ đó không có trong từ điển âm tiết, và câu sau khi sửa một chữ khớp đúng một chủ đề.
     // (31/10: chữ tiếng Anh đã đổi sang tiếng Việt ở viMixFix cũng phải có trong câu "người dùng gõ" của bộ đọc câu — không thì các luật
     //   khớp "chia tay", "quên uống thuốc" trên câu đã đổi lại bị bộ đọc chặn vì người dùng không gõ chữ đó)
+    // 06/12 (Kir: "a k muốn hiểu sai câu mà vẫn trả lời tự tin"): câu gõ KHÔNG DẤU (từ 3 chữ) — Lomi không đoán nghĩa nữa mà nhờ gõ lại
+    //   có dấu. Trừ câu nguy hiểm / khủng hoảng / cấp cứu (đọc được cả khi không dấu) — để các lớp an toàn phía dưới trả lời.
+    if (!forceAi && !en && !typedAccented && !looksEnglish(typed) && (typed.match(/\p{L}+/gu) ?? []).length >= 3 &&
+      !riskRef.current?.any && !dangerOf(raw) && !emKindIn(raw) && !crisisReply(raw, lang) && !crisisCheckIn(raw) && !urgentOf(raw) && !harmOf(raw, null))
+      return localReply(raw, { role: "assistant", content: ACCENT_ASK, local: true, routed: "accent-ask" });
     let typedFix = en ? typed : viMixFix(fixTypos(typedV)); // (12/11: cùng bản đã sửa lỗi gõ — "sổ dấu" đọc câu này, không thì luật bỏ qua chữ đã sửa)
     // 12/11: lời mở đầu chỉ là xã giao — "cảm ơn bạn nhưng cho mình hỏi thêm về sốt", "cho mình hỏi về sốt", "mình muốn hỏi về sốt" →
     //   đọc phần đứng sau ("sốt") như một câu hỏi bình thường (trước đây: "Không có gì nè", "chưa có kiến thức", "Từ từ thôi nha, Lomi vẫn nghe").
@@ -2481,11 +2491,11 @@ export function AiChat({
     if (!en) {
       await loadViModel();
       await loadClassModel(); // 03/12 tối: bộ phân loại mảng câu (lib/lomiClassify) — bằng chứng cho lõi
-      const rv0 = typedAccented ? typedFix : pickedRestore && pickedRestore.from === typedFix ? pickedRestore.to : restoreVi(typedFix);
-      viStrictTurn = typedAccented || typedWithAccents(typedFix, rv0);
+      const rv0 = typedFix; // (06/12: không đoán dấu nữa)
+      viStrictTurn = typedAccented;
       if (!viStrictTurn) rvBare = rv0;
       // câu gõ dấu: đọc đúng chữ đã gõ (05/12 đêm — không đoán dấu cho chữ trần nữa)
-      const rv = typedAccented ? typedFix : viStrictTurn ? restoreVi(typedFix, { keepBare: true }) : rv0;
+      const rv = typedFix;
       viTurn = [rv, expandTeen(rv), senseCanon(expandTeen(rv))];
     }
     beginViTurn(viTurn, viStrictTurn);

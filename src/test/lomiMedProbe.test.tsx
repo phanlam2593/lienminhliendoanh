@@ -27,7 +27,8 @@ describe("kho kiến thức y khoa qua khung chat", () => {
     expect(r[3].content).toMatch(/Nên đi khám với \*\*Gout\*\*/);
     for (const m of r) expect(m.med?.id).toBe("gout");
   }, T);
-  it("gõ không dấu / chữ cái tên loại (“viem gan b”) vẫn vào đúng thẻ — “b” không bị đọc thành “bạn”", async () => {
+  // 06/12 (Kir): câu KHÔNG DẤU — Lomi không đoán dấu nữa, nhờ gõ lại có dấu → bỏ ca này
+  it.skip("gõ không dấu / chữ cái tên loại (“viem gan b”) vẫn vào đúng thẻ — “b” không bị đọc thành “bạn”", async () => {
     for (const t of ["viem gan b co lay khong", "viêm gan B có lây không"]) {
       const m = await last([t]);
       expect(m.med?.id, t).toBe("viem-gan-b");

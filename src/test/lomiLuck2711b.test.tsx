@@ -1,6 +1,7 @@
 // 27/11 (vòng 3, Kir: "soạn tiếp test phần này… test cho kĩ") — mỉa mai, giọng miền, người thân, buôn bán, thi đấu, chuyện đã qua,
 // câu dài nhiều ý, emoji, gõ tắt / sai chính tả, câu cụt, câu hỏi, lo trước kết quả. Mỗi câu chạy qua đúng khung chat.
 //   N = không được chúc mừng · G = phải mừng cùng · O = câu hỏi / lo / chuyện cũ — không chúc mừng. Không câu nào được đáp "chưa hiểu".
+import { bareVi } from "./viBare";
 import { describe, expect, it } from "vitest";
 import { chat } from "./lomiChatHarness";
 
@@ -83,7 +84,7 @@ const CASES: [string, string][] = [
 ];
 describe("chuyện may / không may — vòng 3", () => {
   for (const [k, q] of CASES)
-    it(`[${k}] ${q}`, async () => {
+    (bareVi(q) ? it.skip : it)(`[${k}] ${q}`, async () => {
       const r = (await chat([q]))[0].content;
       expect(r).not.toMatch(LOST);
       if (k === "G") expect(r).toMatch(CHEER);

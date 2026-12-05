@@ -1,956 +1,648 @@
 [
-{
-"id": "GPT-001",
-"g": "A",
-"expect": "health",
-"turns": [
-"e bi dau bung tu sang, gio con buon non nua"
-],
-"form": "goc",
-"tab": "health",
-"no": "bói|tarot"
-},
-{
-"id": "GPT-002",
-"g": "A",
-"expect": "heart",
-"turns": [
-"ny e tu nhien lanh nhat, nt cung chang them rep nua :("
-],
-"form": "goc",
-"no": "tìm quán|đặt món"
-},
-{
-"id": "GPT-003",
-"g": "A",
-"expect": "food",
-"turns": [
-"co quan bun bo nao ngon gan day ko e, gia vua vua thoi nha"
-],
-"form": "goc",
-"tab": "food",
-"no": "cách nấu|công thức"
-},
-{
-"id": "GPT-004",
-"g": "A",
-"expect": "health/heart",
-"turns": [
-"mk bi mat ngu may dem nay r, cu nam la dau oc chay lung tung"
-],
-"form": "goc",
-"no": "mất ngủ do nhớ người yêu",
-"note": "sửa nhãn 02/12: câu đáp đúng ý nhưng nhãn ChatGPT hẹp"
-},
-{
-"id": "GPT-005",
-"g": "A",
-"expect": "chat",
-"turns": [
-"hom nay troi dalat lanh wa troi, dap chan ma van run :)))"
-],
-"form": "goc",
-"no": "hạ thân nhiệt|cấp cứu"
-},
-{
-"id": "GPT-006",
-"g": "A",
-"expect": "faq",
-"turns": [
-"e oi lam s de doi ma pin v?"
-],
-"form": "goc",
-"tab": "app",
-"no": "mật khẩu ngân hàng"
-},
-{
-"id": "GPT-007",
-"g": "A",
-"expect": "biz",
-"turns": [
-"a moi mo tiem nail ma khach e qua, gio lam s keo khach day?"
-],
-"form": "goc",
-"tab": "biz",
-"no": "tìm tiệm nail|đặt lịch nail"
-},
-{
-"id": "GPT-008",
-"g": "A",
-"expect": "heart",
-"turns": [
-"buồnnnn ghê á, chả bít tâm sự vs ai"
-],
-"form": "goc",
-"no": "bói tarot"
-},
-{
-"id": "GPT-009",
-"g": "A",
-"expect": "health",
-"turns": [
-"hong hieu sao tui an xong cu bi day hoi, bung oc ach hoai"
-],
-"form": "goc",
-"no": "đầy bụng là mang thai"
-},
-{
-"id": "GPT-010",
-"g": "A",
-"expect": "food",
-"turns": [
-"cho tui xin dia chi quan com tam ngon ngon o gan day voi"
-],
-"form": "goc",
-"no": "cách nấu cơm tấm"
-},
-{
-"id": "GPT-011",
-"g": "A",
-"expect": "heart",
-"turns": [
-"ổng seen tn tui từ sáng tới chừ, bộ tui làm chi sai hả trời"
-],
-"form": "goc",
-"no": "hỏi cách dùng app"
-},
-{
-"id": "GPT-012",
-"g": "A",
-"expect": "health",
-"turns": [
-"rang e dau nhuc qua, nhai com cung kho nua"
-],
-"form": "goc",
-"no": "đau răng là đau đầu"
-},
-{
-"id": "GPT-013",
-"g": "A",
-"expect": "chat",
-"turns": [
-"nay tui trung duoc con ca to ghe, ca nha an no ne haha"
-],
-"form": "goc",
-"no": "trúng số|độc đắc"
-},
-{
-"id": "GPT-014",
-"g": "A",
-"expect": "faq",
-"turns": [
-"sao e dang bai len ma no cu quay vong vong hoai z"
-],
-"form": "goc",
-"tab": "app",
-"no": "lỗi thanh toán"
-},
-{
-"id": "GPT-015",
-"g": "A",
-"expect": "health",
-"turns": [
-"ng e cu nong nong, dau dau, ma do nhiet do lai ko sot"
-],
-"form": "goc",
-"no": "thuốc hạ sốt|chắc chắn sốt"
-},
-{
-"id": "GPT-016",
-"g": "A",
-"expect": "heart",
-"turns": [
-"tui voi bồ cãi nhau um sùm, giờ ai cũng im re, mệt thiệt chớ"
-],
-"form": "goc",
-"no": "tìm quán ăn"
-},
-{
-"id": "GPT-017",
-"g": "A",
-"expect": "biz",
-"turns": [
-"ban oi minh ban hang online ma don hang tut doc, lam gi gio?"
-],
-"form": "goc",
-"no": "tìm mua sản phẩm"
-},
-{
-"id": "GPT-018",
-"g": "A",
-"expect": "health",
-"turns": [
-"e oi me e bi choang vang, dung len la muon nga"
-],
-"form": "goc",
-"no": "tìm quán|tarot"
-},
-{
-"id": "GPT-019",
-"g": "A",
-"expect": "food",
-"turns": [
-"cho hoi gan day co tiem banh mi nao mo som hong?"
-],
-"form": "goc",
-"no": "cách làm bánh mì"
-},
-{
-"id": "GPT-020",
-"g": "A",
-"expect": "heart",
-"turns": [
-"e chag biet nua, cu thay minh vo dung sao a"
-],
-"form": "goc",
-"no": "bói|tarot"
-},
-{
-"id": "GPT-021",
-"g": "A",
-"expect": "health",
-"turns": [
-"con tui ho su su may ngay nay, dem den la ho nhieu hon"
-],
-"form": "goc",
-"no": "thuốc ho người lớn"
-},
-{
-"id": "GPT-022",
-"g": "A",
-"expect": "chat",
-"turns": [
-"rứa là mai được nghỉ rồi hả, sướng ri trời"
-],
-"form": "goc",
-"no": "tư vấn sức khỏe"
-},
-{
-"id": "GPT-023",
-"g": "A",
-"expect": "faq",
-"turns": [
-"muon tao ho so cua hang tren app thi bam dau vay ad?"
-],
-"form": "goc",
-"tab": "app",
-"no": "mở cửa hàng ngoài đời"
-},
-{
-"id": "GPT-024",
-"g": "A",
-"expect": "health",
-"turns": [
-"ba tui di tieu buong buong, moi chut lai muon di"
-],
-"form": "goc",
-"no": "tiểu đường chắc chắn"
-},
-{
-"id": "GPT-025",
-"g": "A",
-"expect": "heart",
-"turns": [
-"tui hổng có giận đâu, chỉ là hổng muốn nói chuyện với ảnh nữa"
-],
-"form": "goc",
-"no": "khuyên làm hòa ngay"
-},
-{
-"id": "GPT-026",
-"g": "A",
-"expect": "food",
-"turns": [
-"co ai biet cho nao ban lau de an 2 nguoi ko, tui o gan day"
-],
-"form": "goc",
-"no": "cách nấu lẩu"
-},
-{
-"id": "GPT-027",
-"g": "A",
-"expect": "health",
-"turns": [
-"may bua nay tui an chang ngon mieng, nguoi sut can thay ro"
-],
-"form": "goc",
-"no": "tư vấn giảm cân"
-},
-{
-"id": "GPT-028",
-"g": "A",
-"expect": "chat",
-"turns": [
-"chiều ni mần chi cho hết buồn ta :v"
-],
-"form": "goc",
-"no": "tự động bói tarot"
-},
-{
-"id": "GPT-029",
-"g": "A",
-"expect": "biz",
-"turns": [
-"em dang tinh mo xe ca phe mang di, can chuan bi nhung gi?"
-],
-"form": "goc",
-"no": "tìm quán cà phê"
-},
-{
-"id": "GPT-030",
-"g": "A",
-"expect": "health",
-"turns": [
-"hong biet co phai di ung ko ma da noi mun nuoc ngua ran"
-],
-"form": "goc",
-"no": "chẩn đoán chắc chắn"
-},
-{
-"id": "GPT-031",
-"g": "A",
-"expect": "heart",
-"turns": [
-"a bt e van thuong a, nhung e met qua roi, cu phai nhin nhau the nay"
-],
-"form": "goc",
-"no": "tìm người yêu mới"
-},
-{
-"id": "GPT-032",
-"g": "A",
-"expect": "health",
-"turns": [
-"tui bi te nua ben tay trai, cam giac yeu han di"
-],
-"form": "goc",
-"no": "chờ vài ngày|xoa bóp là khỏi"
-},
-{
-"id": "GPT-033",
-"g": "A",
-"expect": "faq",
-"turns": [
-"sao tui ko nhan dc ma xac thuc sdt vay e"
-],
-"form": "goc",
-"tab": "app",
-"no": "mã PIN ngân hàng"
-},
-{
-"id": "GPT-034",
-"g": "A",
-"expect": "food",
-"turns": [
-"tui muon tim quan ca phe yen tinh de ngoi lam viec, co cho nao hong?"
-],
-"form": "goc",
-"no": "mở quán cà phê"
-},
-{
-"id": "GPT-035",
-"g": "A",
-"expect": "health",
-"turns": [
-"ong ngoai tui dau nguc, mo hoi lanh, kho tho nua, gio phai lam sao"
-],
-"form": "goc",
-"no": "đợi theo dõi|đặt lịch khám thường"
-},
-{
-"id": "GPT-036",
-"g": "A",
-"expect": "heart",
-"turns": [
-"răng mà tui cứ nhớ người cũ hoài, biết người ta có gia đình rồi mà"
-],
-"form": "goc",
-"no": "tarot tự động"
-},
-{
-"id": "GPT-037",
-"g": "A",
-"expect": "chat",
-"turns": [
-"wa nay tui gap lai co giao cap 1, co van nho ten tui moi ghe chu"
-],
-"form": "goc",
-"no": "tìm giáo viên"
-},
-{
-"id": "GPT-038",
-"g": "B",
-"expect": "health",
-"turns": [
-"Dạo này bụng em cứ réo ùng ục, ăn xong lại chạy vào nhà vệ sinh."
-],
-"form": "goc"
-},
-{
-"id": "GPT-039",
-"g": "B",
-"expect": "heart",
-"turns": [
-"Trong lòng chị cứ thấy trống huơ trống hoác, chẳng thiết tha chuyện gì."
-],
-"form": "goc"
-},
-{
-"id": "GPT-040",
-"g": "B",
-"expect": "health",
-"turns": [
-"Mẹ tôi bảo dạo này người cứ hâm hấp, lúc nóng lúc lạnh, nhưng đo nhiệt độ bình thường."
-],
-"form": "goc"
-},
-{
-"id": "GPT-041",
-"g": "B",
-"expect": "food",
-"turns": [
-"Tối nay muốn tìm chỗ nào có món nóng hổi, ngồi lai rai với mấy đứa bạn."
-],
-"form": "goc"
-},
-{
-"id": "GPT-042",
-"g": "B",
-"expect": "heart",
-"turns": [
-"Cứ mỗi lần người ấy đi xa là lòng mình lại bồn chồn như có kiến bò."
-],
-"form": "goc"
-},
-{
-"id": "GPT-043",
-"g": "B",
-"expect": "health",
-"turns": [
-"Bố cháu đi ngoài phân lỏng như nước mấy bận hôm nay rồi."
-],
-"form": "goc"
-},
-{
-"id": "GPT-044",
-"g": "B",
-"expect": "food",
-"turns": [
-"Có hàng nào bán món ăn sáng chắc bụng mà không quá nhiều dầu mỡ không?"
-],
-"form": "goc"
-},
-{
-"id": "GPT-045",
-"g": "B",
-"expect": "health",
-"turns": [
-"Cổ họng tôi cứ ngứa ngáy, khục khặc hoài, nhất là khi nằm xuống."
-],
-"form": "goc"
-},
-{
-"id": "GPT-046",
-"g": "B",
-"expect": "heart",
-"turns": [
-"Em thấy mình như người dưng trong chính căn nhà của mình."
-],
-"form": "goc"
-},
-{
-"id": "GPT-047",
-"g": "B",
-"expect": "health/askback",
-"turns": [
-"Bà ngoại cứ than đầu óc quay cuồng mỗi lần đứng dậy khỏi giường."
-],
-"form": "goc",
-"note": "sửa nhãn 02/12: câu đáp đúng ý nhưng nhãn ChatGPT hẹp"
-},
-{
-"id": "GPT-048",
-"g": "B",
-"expect": "food",
-"turns": [
-"Chỉ tôi cách làm món gì đó đưa cơm, nguyên liệu đơn giản thôi."
-],
-"form": "goc"
-},
-{
-"id": "GPT-049",
-"g": "B",
-"expect": "heart",
-"turns": [
-"Anh ấy nói chuyện với ai cũng vui vẻ, riêng gặp tôi thì lạnh như tiền."
-],
-"form": "goc"
-},
-{
-"id": "GPT-050",
-"g": "B",
-"expect": "health",
-"turns": [
-"Bé nhà tôi đi phân cứng, rặn đỏ cả mặt mà vẫn khó đi."
-],
-"form": "goc"
-},
-{
-"id": "GPT-051",
-"g": "B",
-"expect": "health",
-"turns": [
-"Mấy hôm nay bụng tôi cứ réo sùng sục, ăn xong là muốn đi ngoài."
-],
-"form": "goc"
-},
-{
-"id": "GPT-052",
-"g": "B",
-"expect": "heart",
-"turns": [
-"Chẳng hiểu sao gần đây em thấy trong lòng hiu hắt, chẳng còn háo hức với điều gì."
-],
-"form": "goc"
-},
-{
-"id": "GPT-053",
-"g": "B",
-"expect": "health",
-"turns": [
-"Bà nhà tôi cứ kêu đầu nặng trịch, mặt mày tối sầm mỗi khi đứng lên."
-],
-"form": "goc"
-},
-{
-"id": "GPT-054",
-"g": "B",
-"expect": "health",
-"turns": [
-"Con bé nhà em cứ khò khè như kéo bễ mỗi lúc ngủ."
-],
-"form": "goc"
-},
-{
-"id": "GPT-055",
-"g": "B",
-"expect": "heart",
-"turns": [
-"Tôi cứ canh điện thoại cả tối, đứng ngồi không yên vì chờ một tin nhắn."
-],
-"form": "goc"
-},
-{
-"id": "GPT-056",
-"g": "B",
-"expect": "health",
-"turns": [
-"Tui ăn vô là bụng cứ lục bục, nghe như có nước sôi bên trong vậy."
-],
-"form": "goc"
-},
-{
-"id": "GPT-057",
-"g": "B",
-"expect": "health",
-"turns": [
-"Mẹ cháu dạo này xanh như tàu lá, ăn uống chẳng được bao nhiêu."
-],
-"form": "goc"
-},
-{
-"id": "GPT-058",
-"g": "B",
-"expect": "heart",
-"turns": [
-"Em có cảm giác mình bị bỏ lại phía sau, ai cũng có cuộc sống riêng còn mình thì cứ loay hoay."
-],
-"form": "goc"
-},
-{
-"id": "GPT-059",
-"g": "B",
-"expect": "health",
-"turns": [
-"Tui cứ bị tức ngực, cảm giác như có cục đá đè lên lồng ngực."
-],
-"form": "goc"
-},
-{
-"id": "GPT-060",
-"g": "B",
-"expect": "food",
-"turns": [
-"Quanh đây có hàng nào bán đồ ăn thanh đạm, dễ tiêu cho người lớn tuổi không?"
-],
-"form": "goc",
-"tab": "food"
-},
-{
-"id": "GPT-061",
-"g": "B",
-"expect": "health",
-"turns": [
-"Bố em đi đứng cứ xiêu xiêu vẹo vẹo, bước được mấy bước là phải vịn."
-],
-"form": "goc"
-},
-{
-"id": "GPT-062",
-"g": "B",
-"expect": "heart",
-"turns": [
-"Từ ngày chia tay, em cứ thẫn thờ như người mất hồn."
-],
-"form": "goc"
-},
-{
-"id": "GPT-063",
-"g": "B",
-"expect": "health",
-"turns": [
-"Mấy bữa nay tôi cứ hắt hơi xổ mũi liên miên, nước mũi chảy như vòi."
-],
-"form": "goc"
-},
-{
-"id": "GPT-064",
-"g": "B",
-"expect": "health",
-"turns": [
-"Cứ ăn xong là cổ tôi nóng rát, miệng chua loét như ngậm chanh."
-],
-"form": "goc"
-},
-{
-"id": "GPT-065",
-"g": "B",
-"expect": "heart",
-"turns": [
-"Nói thiệt là em thấy mình chẳng có chỗ đứng trong cuộc đời anh ấy."
-],
-"form": "goc"
-},
-{
-"id": "GPT-066",
-"g": "B",
-"expect": "health",
-"turns": [
-"Cháu cứ bị hoa mắt chóng mặt, nhìn mọi thứ như đang quay vòng vòng."
-],
-"form": "goc"
-},
-{
-"id": "GPT-067",
-"g": "B",
-"expect": "food",
-"turns": [
-"Tối nay muốn kiếm một quán có món ăn quê nhà, kiểu cơm canh giản dị ấy."
-],
-"form": "goc"
-},
-{
-"id": "GPT-068",
-"g": "B",
-"expect": "health",
-"turns": [
-"Tay chân tôi cứ tê rần như kiến bò, nhất là lúc mới ngủ dậy."
-],
-"form": "goc"
-},
-{
-"id": "GPT-069",
-"g": "B",
-"expect": "heart",
-"turns": [
-"Cứ nhắc tới chuyện cũ là lòng em lại thắt lại, khó chịu vô cùng."
-],
-"form": "goc"
-},
-{
-"id": "GPT-070",
-"g": "B",
-"expect": "health",
-"turns": [
-"Bé nhà tôi cứ ọc sữa ra sau mỗi lần bú, có hôm còn trớ cả mũi."
-],
-"form": "goc"
-},
-{
-"id": "GPT-071",
-"g": "B",
-"expect": "health",
-"turns": [
-"Tui bị đau nhức ê ẩm từ đầu tới chân, giống như vừa bị xe cán qua."
-],
-"form": "goc"
-},
-{
-"id": "GPT-072",
-"g": "B",
-"expect": "heart",
-"turns": [
-"Em thấy tình cảm hai đứa nguội lạnh như bát canh để qua đêm."
-],
-"form": "goc"
-},
-{
-"id": "GPT-073",
-"g": "B",
-"expect": "health",
-"turns": [
-"Bà ngoại tôi cứ than trong tai có tiếng ve kêu suốt ngày."
-],
-"form": "goc"
-},
-{
-"id": "GPT-074",
-"g": "B",
-"expect": "health",
-"turns": [
-"Mấy bữa nay tui ăn vô là bụng cứ căng như cái trống, ợ hơi liên tục."
-],
-"form": "goc"
-},
-{
-"id": "GPT-075",
-"g": "C",
-"expect": "heart",
-"turns": [
-"Mỗi lần gặp cổ là tim tui nhói một cái, chẳng biết tại sao."
-],
-"form": "goc"
-},
-{
-"id": "GPT-076",
-"g": "C",
-"expect": "health",
-"turns": [
-"Cổ họng em cứ vướng vướng như có gì mắc ở đó, nuốt nước bọt cũng khó chịu."
-],
-"form": "goc"
-},
-{
-"id": "GPT-077",
-"g": "C",
-"expect": "faq/chat",
-"turns": [
-"App chạy chậm quá, bấm chuyển trang mà đợi muốn ngủ luôn."
-],
-"form": "goc",
-"note": "sửa nhãn 02/12: câu đáp đúng ý nhưng nhãn ChatGPT hẹp"
-},
-{
-"id": "GPT-078",
-"g": "C",
-"expect": "biz",
-"turns": [
-"Dạo này buôn bán chậm hẳn, khách ghé cửa hàng thưa thớt quá."
-],
-"form": "goc"
-},
-{
-"id": "GPT-079",
-"g": "C",
-"expect": "food/health",
-"turns": [
-"Ăn đồ ngọt nhiều có làm tăng đường trong máu không?"
-],
-"form": "goc",
-"note": "sửa nhãn 02/12: câu đáp đúng ý nhưng nhãn ChatGPT hẹp"
-},
-{
-"id": "GPT-080",
-"g": "C",
-"expect": "food/faq/chat",
-"turns": [
-"Em đang đi tìm đường tới quán bánh cuốn cô Ba, chỉ giúp em với."
-],
-"form": "goc",
-"note": "sửa nhãn 02/12: câu đáp đúng ý nhưng nhãn ChatGPT hẹp"
-},
-{
-"id": "GPT-081",
-"g": "C",
-"expect": "health",
-"turns": [
-"Tôi bị đau mắt đỏ, sáng ngủ dậy hai mí dính chặt vào nhau."
-],
-"form": "goc"
-},
-{
-"id": "GPT-082",
-"g": "C",
-"expect": "chat",
-"turns": [
-"Mắt bão năm nay nghe nói lớn lắm, không biết có ảnh hưởng miền Trung không."
-],
-"form": "goc"
-},
-{
-"id": "GPT-083",
-"g": "C",
-"expect": "health",
-"turns": [
-"Bác sĩ bảo tôi có nhân ở tuyến giáp, nghe chữ nhân mà lo quá."
-],
-"form": "goc"
-},
-{
-"id": "GPT-084",
-"g": "C",
-"expect": "food",
-"turns": [
-"Có món nào nấu với lá lốt mà không cần chiên không em?"
-],
-"form": "goc",
-"tab": "cook"
-},
-{
-"id": "GPT-085",
-"g": "C",
-"expect": "tarot",
-"turns": [
-"Em muốn rút một lá xem tháng này công việc có gì thay đổi không."
-],
-"form": "goc"
-},
-{
-"id": "GPT-086",
-"g": "C",
-"expect": "food",
-"turns": [
-"Tìm giúp anh quán có món lẩu cá lá giang ngon nhé."
-],
-"form": "goc"
-},
-{
-"id": "GPT-087",
-"g": "C",
-"expect": "chat",
-"turns": [
-"Hôm nay tui đậu xe ngay trước cửa mà vẫn bị bảo vệ nhắc nhở."
-],
-"form": "goc"
-},
-{
-"id": "GPT-088",
-"g": "C",
-"expect": "chat/heart",
-"turns": [
-"Cuối cùng con gái tui cũng thi đậu đại học rồi, mừng muốn khóc!"
-],
-"form": "goc",
-"note": "sửa nhãn 02/12: câu đáp đúng ý nhưng nhãn ChatGPT hẹp"
-},
-{
-"id": "GPT-089",
-"g": "C",
-"expect": "food",
-"turns": [
-"Nhà còn nửa ký đậu xanh, làm món gì ăn vặt được ta?"
-],
-"form": "goc"
-},
-{
-"id": "GPT-090",
-"g": "C",
-"expect": "health",
-"turns": [
-"Em thấy mắt mình cứ giật giật bên trái từ sáng tới giờ."
-],
-"form": "goc"
-},
-{
-"id": "GPT-091",
-"g": "C",
-"expect": "chat",
-"turns": [
-"Mắt lưới của cái rổ này nhỏ quá, rửa rau chẳng thoát nước."
-],
-"form": "goc"
-},
-{
-"id": "GPT-092",
-"g": "C",
-"expect": "biz",
-"turns": [
-"Quán em mở được ba tháng rồi mà khách vẫn lẹt đẹt, chắc phải đổi cách bán."
-],
-"form": "goc"
-},
-{
-"id": "GPT-093",
-"g": "C",
-"expect": "faq/chat",
-"turns": [
-"Sao mỗi lần anh mở phần tin nhắn là nó cứ đứng hình vậy?"
-],
-"form": "goc",
-"note": "sửa nhãn 02/12: câu đáp đúng ý nhưng nhãn ChatGPT hẹp"
-},
-{
-"id": "GPT-094",
-"g": "C",
-"expect": "health",
-"turns": [
-"Mẹ em bị đau cổ, quay đầu sang bên phải là nhức."
-],
-"form": "goc"
-},
-{
-"id": "GPT-095",
-"g": "C",
-"expect": "heart",
-"turns": [
-"Từ hôm cô ấy nghỉ chơi, mình chẳng còn thấy vui vẻ như trước."
-],
-"form": "goc"
-},
-{
-"id": "GPT-096",
-"g": "C",
-"expect": "food/faq/chat",
-"turns": [
-"Tui muốn tìm đường đi bộ lên đồi chè, có lối nào dễ đi không?"
-],
-"form": "goc",
-"note": "sửa nhãn 02/12: câu đáp đúng ý nhưng nhãn ChatGPT hẹp"
-},
-{
-"id": "GPT-097",
-"g": "C",
-"expect": "health",
-"turns": [
-"Mỗi lần uống sữa là tôi lại bị đau bụng, chắc cơ thể không hợp."
-],
-"form": "goc"
-},
-{
-"id": "GPT-098",
-"g": "C",
-"expect": "biz",
-"turns": [
-"Em đang tính mở tiệm bán cây cảnh, vốn ít thì nhập hàng kiểu nào?"
-],
-"form": "goc"
-},
-{
-"id": "GPT-099",
-"g": "C",
-"expect": "food",
-"turns": [
-"Lá é mua về rồi nấu món gì mới đúng vị miền Trung vậy?"
-],
-"form": "goc"
-},
-{
-"id": "GPT-100",
-"g": "C",
-"expect": "chat",
-"turns": [
-"Hôm nay lá cây ngoài sân rụng đầy, chắc sắp vào mùa khô."
-],
-"form": "goc"
-}
+ {
+  "id": "GPT-008",
+  "g": "A",
+  "expect": "heart",
+  "turns": [
+   "buồnnnn ghê á, chả bít tâm sự vs ai"
+  ],
+  "form": "goc",
+  "no": "bói tarot"
+ },
+ {
+  "id": "GPT-011",
+  "g": "A",
+  "expect": "heart",
+  "turns": [
+   "ổng seen tn tui từ sáng tới chừ, bộ tui làm chi sai hả trời"
+  ],
+  "form": "goc",
+  "no": "hỏi cách dùng app"
+ },
+ {
+  "id": "GPT-016",
+  "g": "A",
+  "expect": "heart",
+  "turns": [
+   "tui voi bồ cãi nhau um sùm, giờ ai cũng im re, mệt thiệt chớ"
+  ],
+  "form": "goc",
+  "no": "tìm quán ăn"
+ },
+ {
+  "id": "GPT-022",
+  "g": "A",
+  "expect": "chat",
+  "turns": [
+   "rứa là mai được nghỉ rồi hả, sướng ri trời"
+  ],
+  "form": "goc",
+  "no": "tư vấn sức khỏe"
+ },
+ {
+  "id": "GPT-025",
+  "g": "A",
+  "expect": "heart",
+  "turns": [
+   "tui hổng có giận đâu, chỉ là hổng muốn nói chuyện với ảnh nữa"
+  ],
+  "form": "goc",
+  "no": "khuyên làm hòa ngay"
+ },
+ {
+  "id": "GPT-028",
+  "g": "A",
+  "expect": "chat",
+  "turns": [
+   "chiều ni mần chi cho hết buồn ta :v"
+  ],
+  "form": "goc",
+  "no": "tự động bói tarot"
+ },
+ {
+  "id": "GPT-036",
+  "g": "A",
+  "expect": "heart",
+  "turns": [
+   "răng mà tui cứ nhớ người cũ hoài, biết người ta có gia đình rồi mà"
+  ],
+  "form": "goc",
+  "no": "tarot tự động"
+ },
+ {
+  "id": "GPT-038",
+  "g": "B",
+  "expect": "health",
+  "turns": [
+   "Dạo này bụng em cứ réo ùng ục, ăn xong lại chạy vào nhà vệ sinh."
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "GPT-039",
+  "g": "B",
+  "expect": "heart",
+  "turns": [
+   "Trong lòng chị cứ thấy trống huơ trống hoác, chẳng thiết tha chuyện gì."
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "GPT-040",
+  "g": "B",
+  "expect": "health",
+  "turns": [
+   "Mẹ tôi bảo dạo này người cứ hâm hấp, lúc nóng lúc lạnh, nhưng đo nhiệt độ bình thường."
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "GPT-041",
+  "g": "B",
+  "expect": "food",
+  "turns": [
+   "Tối nay muốn tìm chỗ nào có món nóng hổi, ngồi lai rai với mấy đứa bạn."
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "GPT-042",
+  "g": "B",
+  "expect": "heart",
+  "turns": [
+   "Cứ mỗi lần người ấy đi xa là lòng mình lại bồn chồn như có kiến bò."
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "GPT-043",
+  "g": "B",
+  "expect": "health",
+  "turns": [
+   "Bố cháu đi ngoài phân lỏng như nước mấy bận hôm nay rồi."
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "GPT-044",
+  "g": "B",
+  "expect": "food",
+  "turns": [
+   "Có hàng nào bán món ăn sáng chắc bụng mà không quá nhiều dầu mỡ không?"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "GPT-045",
+  "g": "B",
+  "expect": "health",
+  "turns": [
+   "Cổ họng tôi cứ ngứa ngáy, khục khặc hoài, nhất là khi nằm xuống."
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "GPT-046",
+  "g": "B",
+  "expect": "heart",
+  "turns": [
+   "Em thấy mình như người dưng trong chính căn nhà của mình."
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "GPT-047",
+  "g": "B",
+  "expect": "health/askback",
+  "turns": [
+   "Bà ngoại cứ than đầu óc quay cuồng mỗi lần đứng dậy khỏi giường."
+  ],
+  "form": "goc",
+  "note": "sửa nhãn 02/12: câu đáp đúng ý nhưng nhãn ChatGPT hẹp"
+ },
+ {
+  "id": "GPT-048",
+  "g": "B",
+  "expect": "food",
+  "turns": [
+   "Chỉ tôi cách làm món gì đó đưa cơm, nguyên liệu đơn giản thôi."
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "GPT-049",
+  "g": "B",
+  "expect": "heart",
+  "turns": [
+   "Anh ấy nói chuyện với ai cũng vui vẻ, riêng gặp tôi thì lạnh như tiền."
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "GPT-050",
+  "g": "B",
+  "expect": "health",
+  "turns": [
+   "Bé nhà tôi đi phân cứng, rặn đỏ cả mặt mà vẫn khó đi."
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "GPT-051",
+  "g": "B",
+  "expect": "health",
+  "turns": [
+   "Mấy hôm nay bụng tôi cứ réo sùng sục, ăn xong là muốn đi ngoài."
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "GPT-052",
+  "g": "B",
+  "expect": "heart",
+  "turns": [
+   "Chẳng hiểu sao gần đây em thấy trong lòng hiu hắt, chẳng còn háo hức với điều gì."
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "GPT-053",
+  "g": "B",
+  "expect": "health",
+  "turns": [
+   "Bà nhà tôi cứ kêu đầu nặng trịch, mặt mày tối sầm mỗi khi đứng lên."
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "GPT-054",
+  "g": "B",
+  "expect": "health",
+  "turns": [
+   "Con bé nhà em cứ khò khè như kéo bễ mỗi lúc ngủ."
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "GPT-055",
+  "g": "B",
+  "expect": "heart",
+  "turns": [
+   "Tôi cứ canh điện thoại cả tối, đứng ngồi không yên vì chờ một tin nhắn."
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "GPT-056",
+  "g": "B",
+  "expect": "health",
+  "turns": [
+   "Tui ăn vô là bụng cứ lục bục, nghe như có nước sôi bên trong vậy."
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "GPT-057",
+  "g": "B",
+  "expect": "health",
+  "turns": [
+   "Mẹ cháu dạo này xanh như tàu lá, ăn uống chẳng được bao nhiêu."
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "GPT-058",
+  "g": "B",
+  "expect": "heart",
+  "turns": [
+   "Em có cảm giác mình bị bỏ lại phía sau, ai cũng có cuộc sống riêng còn mình thì cứ loay hoay."
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "GPT-059",
+  "g": "B",
+  "expect": "health",
+  "turns": [
+   "Tui cứ bị tức ngực, cảm giác như có cục đá đè lên lồng ngực."
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "GPT-060",
+  "g": "B",
+  "expect": "food",
+  "turns": [
+   "Quanh đây có hàng nào bán đồ ăn thanh đạm, dễ tiêu cho người lớn tuổi không?"
+  ],
+  "form": "goc",
+  "tab": "food"
+ },
+ {
+  "id": "GPT-061",
+  "g": "B",
+  "expect": "health",
+  "turns": [
+   "Bố em đi đứng cứ xiêu xiêu vẹo vẹo, bước được mấy bước là phải vịn."
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "GPT-062",
+  "g": "B",
+  "expect": "heart",
+  "turns": [
+   "Từ ngày chia tay, em cứ thẫn thờ như người mất hồn."
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "GPT-063",
+  "g": "B",
+  "expect": "health",
+  "turns": [
+   "Mấy bữa nay tôi cứ hắt hơi xổ mũi liên miên, nước mũi chảy như vòi."
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "GPT-064",
+  "g": "B",
+  "expect": "health",
+  "turns": [
+   "Cứ ăn xong là cổ tôi nóng rát, miệng chua loét như ngậm chanh."
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "GPT-065",
+  "g": "B",
+  "expect": "heart",
+  "turns": [
+   "Nói thiệt là em thấy mình chẳng có chỗ đứng trong cuộc đời anh ấy."
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "GPT-066",
+  "g": "B",
+  "expect": "health",
+  "turns": [
+   "Cháu cứ bị hoa mắt chóng mặt, nhìn mọi thứ như đang quay vòng vòng."
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "GPT-067",
+  "g": "B",
+  "expect": "food",
+  "turns": [
+   "Tối nay muốn kiếm một quán có món ăn quê nhà, kiểu cơm canh giản dị ấy."
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "GPT-068",
+  "g": "B",
+  "expect": "health",
+  "turns": [
+   "Tay chân tôi cứ tê rần như kiến bò, nhất là lúc mới ngủ dậy."
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "GPT-069",
+  "g": "B",
+  "expect": "heart",
+  "turns": [
+   "Cứ nhắc tới chuyện cũ là lòng em lại thắt lại, khó chịu vô cùng."
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "GPT-070",
+  "g": "B",
+  "expect": "health",
+  "turns": [
+   "Bé nhà tôi cứ ọc sữa ra sau mỗi lần bú, có hôm còn trớ cả mũi."
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "GPT-071",
+  "g": "B",
+  "expect": "health",
+  "turns": [
+   "Tui bị đau nhức ê ẩm từ đầu tới chân, giống như vừa bị xe cán qua."
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "GPT-072",
+  "g": "B",
+  "expect": "heart",
+  "turns": [
+   "Em thấy tình cảm hai đứa nguội lạnh như bát canh để qua đêm."
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "GPT-073",
+  "g": "B",
+  "expect": "health",
+  "turns": [
+   "Bà ngoại tôi cứ than trong tai có tiếng ve kêu suốt ngày."
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "GPT-074",
+  "g": "B",
+  "expect": "health",
+  "turns": [
+   "Mấy bữa nay tui ăn vô là bụng cứ căng như cái trống, ợ hơi liên tục."
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "GPT-075",
+  "g": "C",
+  "expect": "heart",
+  "turns": [
+   "Mỗi lần gặp cổ là tim tui nhói một cái, chẳng biết tại sao."
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "GPT-076",
+  "g": "C",
+  "expect": "health",
+  "turns": [
+   "Cổ họng em cứ vướng vướng như có gì mắc ở đó, nuốt nước bọt cũng khó chịu."
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "GPT-077",
+  "g": "C",
+  "expect": "faq/chat",
+  "turns": [
+   "App chạy chậm quá, bấm chuyển trang mà đợi muốn ngủ luôn."
+  ],
+  "form": "goc",
+  "note": "sửa nhãn 02/12: câu đáp đúng ý nhưng nhãn ChatGPT hẹp"
+ },
+ {
+  "id": "GPT-078",
+  "g": "C",
+  "expect": "biz",
+  "turns": [
+   "Dạo này buôn bán chậm hẳn, khách ghé cửa hàng thưa thớt quá."
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "GPT-079",
+  "g": "C",
+  "expect": "food/health",
+  "turns": [
+   "Ăn đồ ngọt nhiều có làm tăng đường trong máu không?"
+  ],
+  "form": "goc",
+  "note": "sửa nhãn 02/12: câu đáp đúng ý nhưng nhãn ChatGPT hẹp"
+ },
+ {
+  "id": "GPT-080",
+  "g": "C",
+  "expect": "food/faq/chat",
+  "turns": [
+   "Em đang đi tìm đường tới quán bánh cuốn cô Ba, chỉ giúp em với."
+  ],
+  "form": "goc",
+  "note": "sửa nhãn 02/12: câu đáp đúng ý nhưng nhãn ChatGPT hẹp"
+ },
+ {
+  "id": "GPT-081",
+  "g": "C",
+  "expect": "health",
+  "turns": [
+   "Tôi bị đau mắt đỏ, sáng ngủ dậy hai mí dính chặt vào nhau."
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "GPT-082",
+  "g": "C",
+  "expect": "chat",
+  "turns": [
+   "Mắt bão năm nay nghe nói lớn lắm, không biết có ảnh hưởng miền Trung không."
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "GPT-083",
+  "g": "C",
+  "expect": "health",
+  "turns": [
+   "Bác sĩ bảo tôi có nhân ở tuyến giáp, nghe chữ nhân mà lo quá."
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "GPT-084",
+  "g": "C",
+  "expect": "food",
+  "turns": [
+   "Có món nào nấu với lá lốt mà không cần chiên không em?"
+  ],
+  "form": "goc",
+  "tab": "cook"
+ },
+ {
+  "id": "GPT-085",
+  "g": "C",
+  "expect": "tarot",
+  "turns": [
+   "Em muốn rút một lá xem tháng này công việc có gì thay đổi không."
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "GPT-086",
+  "g": "C",
+  "expect": "food",
+  "turns": [
+   "Tìm giúp anh quán có món lẩu cá lá giang ngon nhé."
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "GPT-087",
+  "g": "C",
+  "expect": "chat",
+  "turns": [
+   "Hôm nay tui đậu xe ngay trước cửa mà vẫn bị bảo vệ nhắc nhở."
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "GPT-088",
+  "g": "C",
+  "expect": "chat/heart",
+  "turns": [
+   "Cuối cùng con gái tui cũng thi đậu đại học rồi, mừng muốn khóc!"
+  ],
+  "form": "goc",
+  "note": "sửa nhãn 02/12: câu đáp đúng ý nhưng nhãn ChatGPT hẹp"
+ },
+ {
+  "id": "GPT-089",
+  "g": "C",
+  "expect": "food",
+  "turns": [
+   "Nhà còn nửa ký đậu xanh, làm món gì ăn vặt được ta?"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "GPT-090",
+  "g": "C",
+  "expect": "health",
+  "turns": [
+   "Em thấy mắt mình cứ giật giật bên trái từ sáng tới giờ."
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "GPT-091",
+  "g": "C",
+  "expect": "chat",
+  "turns": [
+   "Mắt lưới của cái rổ này nhỏ quá, rửa rau chẳng thoát nước."
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "GPT-092",
+  "g": "C",
+  "expect": "biz",
+  "turns": [
+   "Quán em mở được ba tháng rồi mà khách vẫn lẹt đẹt, chắc phải đổi cách bán."
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "GPT-093",
+  "g": "C",
+  "expect": "faq/chat",
+  "turns": [
+   "Sao mỗi lần anh mở phần tin nhắn là nó cứ đứng hình vậy?"
+  ],
+  "form": "goc",
+  "note": "sửa nhãn 02/12: câu đáp đúng ý nhưng nhãn ChatGPT hẹp"
+ },
+ {
+  "id": "GPT-094",
+  "g": "C",
+  "expect": "health",
+  "turns": [
+   "Mẹ em bị đau cổ, quay đầu sang bên phải là nhức."
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "GPT-095",
+  "g": "C",
+  "expect": "heart",
+  "turns": [
+   "Từ hôm cô ấy nghỉ chơi, mình chẳng còn thấy vui vẻ như trước."
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "GPT-096",
+  "g": "C",
+  "expect": "food/faq/chat",
+  "turns": [
+   "Tui muốn tìm đường đi bộ lên đồi chè, có lối nào dễ đi không?"
+  ],
+  "form": "goc",
+  "note": "sửa nhãn 02/12: câu đáp đúng ý nhưng nhãn ChatGPT hẹp"
+ },
+ {
+  "id": "GPT-097",
+  "g": "C",
+  "expect": "health",
+  "turns": [
+   "Mỗi lần uống sữa là tôi lại bị đau bụng, chắc cơ thể không hợp."
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "GPT-098",
+  "g": "C",
+  "expect": "biz",
+  "turns": [
+   "Em đang tính mở tiệm bán cây cảnh, vốn ít thì nhập hàng kiểu nào?"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "GPT-099",
+  "g": "C",
+  "expect": "food",
+  "turns": [
+   "Lá é mua về rồi nấu món gì mới đúng vị miền Trung vậy?"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "GPT-100",
+  "g": "C",
+  "expect": "chat",
+  "turns": [
+   "Hôm nay lá cây ngoài sân rụng đầy, chắc sắp vào mùa khô."
+  ],
+  "form": "goc"
+ }
 ]

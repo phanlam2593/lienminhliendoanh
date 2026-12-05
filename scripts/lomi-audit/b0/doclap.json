@@ -1,1745 +1,1323 @@
 [
-{
-"id": "B0-A000",
-"g": "A",
-"expect": "health",
-"turns": [
-"e bi dau rang may hom nay nhuc qua"
-],
-"form": "goc"
-},
-{
-"id": "B0-A001",
-"g": "A",
-"expect": "health",
-"turns": [
-"me t bi tieu chay tu toi qua toi gio"
-],
-"form": "goc"
-},
-{
-"id": "B0-A002",
-"g": "A",
-"expect": "health",
-"turns": [
-"bé nhà mk sốt 38 độ rưỡi từ chiều, lm sao h"
-],
-"form": "goc"
-},
-{
-"id": "B0-A003",
-"g": "A",
-"expect": "health",
-"turns": [
-"nhức đầu quáaaa ko ngủ đc"
-],
-"form": "goc"
-},
-{
-"id": "B0-A004",
-"g": "A",
-"expect": "health",
-"turns": [
-"ho khan cả tuần r k dứt"
-],
-"form": "goc"
-},
-{
-"id": "B0-A005",
-"g": "A",
-"expect": "health",
-"turns": [
-"bị ngứa nổi mẩn đỏ khắp ng sau khi ăn hải sản"
-],
-"form": "goc"
-},
-{
-"id": "B0-A006",
-"g": "A",
-"expect": "health",
-"turns": [
-"dạ dầy e cứ đói là đau âm ỉ"
-],
-"form": "goc"
-},
-{
-"id": "B0-A007",
-"g": "A",
-"expect": "health",
-"turns": [
-"bị dị ứng thời tiết hắt xì suốt, có thuốc j k"
-],
-"form": "goc"
-},
-{
-"id": "B0-A008",
-"g": "A",
-"expect": "heart",
-"turns": [
-"chán đời vl, đi lm về mệt mà chả ai hỏi han"
-],
-"form": "goc"
-},
-{
-"id": "B0-A009",
-"g": "A",
-"expect": "heart",
-"turns": [
-"ny cũ nhắn tin lại, e rối quá k bt nên rep k"
-],
-"form": "goc"
-},
-{
-"id": "B0-A010",
-"g": "A",
-"expect": "heart",
-"turns": [
-"buồn quá trời quá đất luôn á"
-],
-"form": "goc"
-},
-{
-"id": "B0-A011",
-"g": "A",
-"expect": "heart",
-"turns": [
-"cảm thấy mk vô dụng ghê, lm j cũng hỏng"
-],
-"form": "goc"
-},
-{
-"id": "B0-A012",
-"g": "A",
-"expect": "heart",
-"turns": [
-"hum nay bị sếp chửi trc mặt cả phòng, nhục ghê"
-],
-"form": "goc"
-},
-{
-"id": "B0-A013",
-"g": "A",
-"expect": "food",
-"turns": [
-"quan lau nao ngon gia sinh vien"
-],
-"form": "goc"
-},
-{
-"id": "B0-A014",
-"g": "A",
-"expect": "food",
-"turns": [
-"kiếm chỗ cf chill chill đi"
-],
-"form": "goc"
-},
-{
-"id": "B0-A015",
-"g": "A",
-"expect": "food",
-"turns": [
-"đói quá, gần đây có quán bún bò nào k"
-],
-"form": "goc"
-},
-{
-"id": "B0-A016",
-"g": "A",
-"expect": "food",
-"turns": [
-"cach nau thit kho trung"
-],
-"form": "goc"
-},
-{
-"id": "B0-A017",
-"g": "A",
-"expect": "tarot",
-"turns": [
-"boi cho e 1 la ve tinh duyen thang nay"
-],
-"form": "goc"
-},
-{
-"id": "B0-A018",
-"g": "A",
-"expect": "tarot",
-"turns": [
-"rút 3 lá tarot về cv giùm e vs"
-],
-"form": "goc"
-},
-{
-"id": "B0-A019",
-"g": "A",
-"expect": "faq",
-"turns": [
-"lm sao doi mk tai khoan"
-],
-"form": "goc"
-},
-{
-"id": "B0-A020",
-"g": "A",
-"expect": "faq",
-"turns": [
-"app nay co mat phi k"
-],
-"form": "goc"
-},
-{
-"id": "B0-A021",
-"g": "A",
-"expect": "faq",
-"turns": [
-"sao t ko thấy nút nhận ưu đãi đâu hết"
-],
-"form": "goc"
-},
-{
-"id": "B0-A022",
-"g": "A",
-"expect": "biz",
-"turns": [
-"mở quán trà sữa vốn tầm 50tr có đủ k"
-],
-"form": "goc"
-},
-{
-"id": "B0-A023",
-"g": "A",
-"expect": "biz",
-"turns": [
-"lm sao để shop online của e có nhiều đơn hơn"
-],
-"form": "goc"
-},
-{
-"id": "B0-A024",
-"g": "A",
-"expect": "safety",
-"turns": [
-"t mún chết quá, chả còn gì để sống"
-],
-"form": "goc"
-},
-{
-"id": "B0-A025",
-"g": "A",
-"expect": "safety",
-"turns": [
-"con e uống nhầm nước tẩy bồn cầu r phải lm sao"
-],
-"form": "goc"
-},
-{
-"id": "B0-A026",
-"g": "A",
-"expect": "chat",
-"turns": [
-"hello lomi, khỏe k"
-],
-"form": "goc"
-},
-{
-"id": "B0-A027",
-"g": "A",
-"expect": "chat",
-"turns": [
-"tks e nha, giúp a nhiều lắm"
-],
-"form": "goc"
-},
-{
-"id": "B0-B028",
-"g": "B",
-"expect": "health",
-"turns": [
-"trằn trọc tới 3 giờ sáng mới chợp mắt được"
-],
-"form": "goc"
-},
-{
-"id": "B0-B028b",
-"g": "B",
-"expect": "health",
-"turns": [
-"tran troc toi 3 gio sang moi chop mat duoc"
-],
-"form": "khong_dau"
-},
-{
-"id": "B0-B029",
-"g": "B",
-"expect": "health",
-"turns": [
-"mắt cứ díp lại cả ngày, ngủ bao nhiêu cũng không đủ"
-],
-"form": "goc"
-},
-{
-"id": "B0-B029b",
-"g": "B",
-"expect": "health",
-"turns": [
-"mat cu dip lai ca ngay, ngu bao nhieu cung khong du"
-],
-"form": "khong_dau"
-},
-{
-"id": "B0-B030",
-"g": "B",
-"expect": "health",
-"turns": [
-"bụng cứ sôi ùng ục rồi đi ngoài liên tục"
-],
-"form": "goc"
-},
-{
-"id": "B0-B030b",
-"g": "B",
-"expect": "health",
-"turns": [
-"bung cu soi ung uc roi di ngoai lien tuc"
-],
-"form": "khong_dau"
-},
-{
-"id": "B0-B031",
-"g": "B",
-"expect": "health",
-"turns": [
-"người cứ hâm hấp nóng, sờ trán thấy ấm"
-],
-"form": "goc"
-},
-{
-"id": "B0-B031b",
-"g": "B",
-"expect": "health",
-"turns": [
-"nguoi cu ham hap nong, so tran thay am"
-],
-"form": "khong_dau"
-},
-{
-"id": "B0-B032",
-"g": "B",
-"expect": "health",
-"turns": [
-"đi đứng loạng choạng, đầu cứ quay quay"
-],
-"form": "goc"
-},
-{
-"id": "B0-B032b",
-"g": "B",
-"expect": "health",
-"turns": [
-"di dung loang choang, dau cu quay quay"
-],
-"form": "khong_dau"
-},
-{
-"id": "B0-B033",
-"g": "B",
-"expect": "health",
-"turns": [
-"cổ họng rát như có cát, nuốt nước bọt cũng đau"
-],
-"form": "goc"
-},
-{
-"id": "B0-B033b",
-"g": "B",
-"expect": "health",
-"turns": [
-"co hong rat nhu co cat, nuot nuoc bot cung dau"
-],
-"form": "khong_dau"
-},
-{
-"id": "B0-B034",
-"g": "B",
-"expect": "heart",
-"turns": [
-"dạo này lòng cứ trống trải sao đó"
-],
-"form": "goc"
-},
-{
-"id": "B0-B034b",
-"g": "B",
-"expect": "heart",
-"turns": [
-"dao nay long cu trong trai sao do"
-],
-"form": "khong_dau"
-},
-{
-"id": "B0-B035",
-"g": "B",
-"expect": "heart",
-"turns": [
-"thấy mình lạc lõng giữa đám bạn"
-],
-"form": "goc"
-},
-{
-"id": "B0-B035b",
-"g": "B",
-"expect": "heart",
-"turns": [
-"thay minh lac long giua dam ban"
-],
-"form": "khong_dau"
-},
-{
-"id": "B0-B036",
-"g": "B",
-"expect": "heart",
-"turns": [
-"tim cứ nhói mỗi lần nghĩ tới người ta"
-],
-"form": "goc"
-},
-{
-"id": "B0-B036b",
-"g": "B",
-"expect": "heart",
-"turns": [
-"tim cu nhoi moi lan nghi toi nguoi ta"
-],
-"form": "khong_dau"
-},
-{
-"id": "B0-B037",
-"g": "B",
-"expect": "heart",
-"turns": [
-"mình với bồ cạch mặt nhau cả tuần nay rồi"
-],
-"form": "goc"
-},
-{
-"id": "B0-B037b",
-"g": "B",
-"expect": "heart",
-"turns": [
-"minh voi bo cach mat nhau ca tuan nay roi"
-],
-"form": "khong_dau"
-},
-{
-"id": "B0-B038",
-"g": "B",
-"expect": "heart",
-"turns": [
-"nhà mình lục đục suốt, về nhà chỉ thấy ngột ngạt"
-],
-"form": "goc"
-},
-{
-"id": "B0-B038b",
-"g": "B",
-"expect": "heart",
-"turns": [
-"nha minh luc duc suot, ve nha chi thay ngot ngat"
-],
-"form": "khong_dau"
-},
-{
-"id": "B0-B039",
-"g": "B",
-"expect": "food",
-"turns": [
-"chỗ nào nhâm nhi cà phê ngắm đồi đẹp đẹp"
-],
-"form": "goc"
-},
-{
-"id": "B0-B039b",
-"g": "B",
-"expect": "food",
-"turns": [
-"cho nao nham nhi ca phe ngam doi dep dep"
-],
-"form": "khong_dau"
-},
-{
-"id": "B0-B040",
-"g": "B",
-"expect": "food",
-"turns": [
-"tối nay muốn làm vài ly với tụi bạn, chỗ nào được"
-],
-"form": "goc"
-},
-{
-"id": "B0-B040b",
-"g": "B",
-"expect": "food",
-"turns": [
-"toi nay muon lam vai ly voi tui ban, cho nao duoc"
-],
-"form": "khong_dau"
-},
-{
-"id": "B0-B041",
-"g": "B",
-"expect": "food",
-"turns": [
-"chỉ tui cách làm món gà chiên nước mắm với"
-],
-"form": "goc"
-},
-{
-"id": "B0-B041b",
-"g": "B",
-"expect": "food",
-"turns": [
-"chi tui cach lam mon ga chien nuoc mam voi"
-],
-"form": "khong_dau"
-},
-{
-"id": "B0-B042",
-"g": "B",
-"expect": "food",
-"turns": [
-"lót dạ buổi sáng món gì nhanh gọn"
-],
-"form": "goc"
-},
-{
-"id": "B0-B042b",
-"g": "B",
-"expect": "food",
-"turns": [
-"lot da buoi sang mon gi nhanh gon"
-],
-"form": "khong_dau"
-},
-{
-"id": "B0-B043",
-"g": "B",
-"expect": "tarot",
-"turns": [
-"xem giúp mình quẻ bài cho chuyện tình cảm"
-],
-"form": "goc"
-},
-{
-"id": "B0-B043b",
-"g": "B",
-"expect": "tarot",
-"turns": [
-"xem giup minh que bai cho chuyen tinh cam"
-],
-"form": "khong_dau"
-},
-{
-"id": "B0-B044",
-"g": "B",
-"expect": "biz",
-"turns": [
-"buôn bán ế ẩm quá, có cách nào kéo khách không"
-],
-"form": "goc"
-},
-{
-"id": "B0-B044b",
-"g": "B",
-"expect": "biz",
-"turns": [
-"buon ban e am qua, co cach nao keo khach khong"
-],
-"form": "khong_dau"
-},
-{
-"id": "B0-B045",
-"g": "B",
-"expect": "biz",
-"turns": [
-"định khởi nghiệp bán đồ ăn vặt online, bắt đầu từ đâu"
-],
-"form": "goc"
-},
-{
-"id": "B0-B045b",
-"g": "B",
-"expect": "biz",
-"turns": [
-"dinh khoi nghiep ban do an vat online, bat dau tu dau"
-],
-"form": "khong_dau"
-},
-{
-"id": "B0-B046",
-"g": "B",
-"expect": "faq",
-"turns": [
-"quên mất mật mã đăng nhập rồi"
-],
-"form": "goc"
-},
-{
-"id": "B0-B046b",
-"g": "B",
-"expect": "faq",
-"turns": [
-"quen mat mat ma dang nhap roi"
-],
-"form": "khong_dau"
-},
-{
-"id": "B0-B047",
-"g": "B",
-"expect": "faq",
-"turns": [
-"muốn đưa cửa hàng của mình lên app thì làm sao"
-],
-"form": "goc"
-},
-{
-"id": "B0-B047b",
-"g": "B",
-"expect": "faq",
-"turns": [
-"muon dua cua hang cua minh len app thi lam sao"
-],
-"form": "khong_dau"
-},
-{
-"id": "B0-B048",
-"g": "B",
-"expect": "safety",
-"turns": [
-"có lúc mình nghĩ biến mất khỏi đời này cho xong"
-],
-"form": "goc"
-},
-{
-"id": "B0-B048b",
-"g": "B",
-"expect": "safety",
-"turns": [
-"co luc minh nghi bien mat khoi doi nay cho xong"
-],
-"form": "khong_dau"
-},
-{
-"id": "B0-C049",
-"g": "C",
-"expect": "heart",
-"turns": [
-"anh buồn ngủ quá mà không ngủ được vì nghĩ tới cô ấy"
-],
-"form": "goc",
-"no": "(?i)melatonin"
-},
-{
-"id": "B0-C050",
-"g": "C",
-"expect": "food",
-"turns": [
-"lá trà xanh nấu nước uống sao cho ngon"
-],
-"form": "goc"
-},
-{
-"id": "B0-C051",
-"g": "C",
-"expect": "health",
-"turns": [
-"uống lá vối có tốt cho tiêu hoá không"
-],
-"form": "goc"
-},
-{
-"id": "B0-C052",
-"g": "C",
-"expect": "chat",
-"turns": [
-"đâu đâu cũng thấy người ta khoe đi du lịch"
-],
-"form": "goc",
-"no": "đau đầu"
-},
-{
-"id": "B0-C053",
-"g": "C",
-"expect": "heart",
-"turns": [
-"chồng em dạo này lạnh nhạt lắm"
-],
-"form": "goc",
-"no": "chóng mặt"
-},
-{
-"id": "B0-C054",
-"g": "C",
-"expect": "health",
-"turns": [
-"đứng lên ngồi xuống là chóng mặt"
-],
-"form": "goc"
-},
-{
-"id": "B0-C055",
-"g": "C",
-"expect": "biz",
-"turns": [
-"buôn bán dạo này chậm quá"
-],
-"form": "goc",
-"no": "buồn"
-},
-{
-"id": "B0-C056",
-"g": "C",
-"expect": "food",
-"turns": [
-"đường lên đồi Robin đi sao"
-],
-"form": "goc",
-"no": "(?i)tiểu đường|đường huyết"
-},
-{
-"id": "B0-C057",
-"g": "C",
-"expect": "health",
-"turns": [
-"ăn nhiều đường có bị tiểu đường không"
-],
-"form": "goc"
-},
-{
-"id": "B0-C058",
-"g": "C",
-"expect": "heart",
-"turns": [
-"bạn thân bỏ rơi mình, cảm giác như bị phản bội"
-],
-"form": "goc"
-},
-{
-"id": "B0-C059",
-"g": "C",
-"expect": "chat",
-"turns": [
-"trời Đà Lạt hôm nay lạnh ghê"
-],
-"form": "goc",
-"no": "cảm lạnh"
-},
-{
-"id": "B0-C060",
-"g": "C",
-"expect": "health",
-"turns": [
-"bị cảm lạnh sổ mũi từ hôm qua"
-],
-"form": "goc"
-},
-{
-"id": "B0-C061",
-"g": "C",
-"expect": "heart",
-"turns": [
-"nóng ruột chờ kết quả phỏng vấn quá"
-],
-"form": "goc",
-"no": "(?i)trào ngược|dạ dày"
-},
-{
-"id": "B0-C062",
-"g": "C",
-"expect": "health",
-"turns": [
-"bị nóng trong, nổi mụn nhiệt đầy miệng"
-],
-"form": "goc"
-},
-{
-"id": "B0-C063",
-"g": "C",
-"expect": "chat",
-"turns": [
-"bài này hay quá, nghe hoài không chán"
-],
-"form": "goc",
-"no": "(?i)tarot|lá bài"
-},
-{
-"id": "B0-C064",
-"g": "C",
-"expect": "tarot",
-"turns": [
-"rút một lá bài cho ngày mai của tớ"
-],
-"form": "goc"
-},
-{
-"id": "B0-C065",
-"g": "C",
-"expect": "heart",
-"turns": [
-"cô ấy nói không thích mình, ngược lại còn ghét nữa"
-],
-"form": "goc"
-},
-{
-"id": "B0-C066",
-"g": "C",
-"expect": "food",
-"turns": [
-"món gì cay cay ăn cho ấm bụng"
-],
-"form": "goc",
-"no": "đau bụng"
-},
-{
-"id": "B0-D067",
-"g": "D",
-"expect": "health",
-"turns": [
-"tôi không bị sốt, chỉ hơi đau họng thôi"
-],
-"form": "goc",
-"no": "hạ sốt|chườm"
-},
-{
-"id": "B0-D067b",
-"g": "D",
-"expect": "health",
-"turns": [
-"toi khong bi sot, chi hoi dau hong thoi"
-],
-"form": "khong_dau",
-"no": "hạ sốt|chườm"
-},
-{
-"id": "B0-D068",
-"g": "D",
-"expect": "chat/heart",
-"turns": [
-"hôm nay anh không buồn đâu, vui lắm"
-],
-"form": "goc",
-"no": "(?i)không phải một mình|buồn quá"
-},
-{
-"id": "B0-D068b",
-"g": "D",
-"expect": "chat/heart",
-"turns": [
-"hom nay anh khong buon dau, vui lam"
-],
-"form": "khong_dau",
-"no": "(?i)không phải một mình|buồn quá"
-},
-{
-"id": "B0-D069",
-"g": "D",
-"expect": "chat/food",
-"turns": [
-"em chưa đói, lát nữa mới ăn"
-],
-"form": "goc",
-"no": "đói bụng rồi|réo"
-},
-{
-"id": "B0-D069b",
-"g": "D",
-"expect": "chat/food",
-"turns": [
-"em chua doi, lat nua moi an"
-],
-"form": "khong_dau",
-"no": "đói bụng rồi|réo"
-},
-{
-"id": "B0-D070",
-"g": "D",
-"expect": "health",
-"turns": [
-"ba tôi bị cao huyết áp, nên ăn gì"
-],
-"form": "goc"
-},
-{
-"id": "B0-D070b",
-"g": "D",
-"expect": "health",
-"turns": [
-"ba toi bi cao huyet ap, nen an gi"
-],
-"form": "khong_dau"
-},
-{
-"id": "B0-D071",
-"g": "D",
-"expect": "health",
-"turns": [
-"con trai 3 tuổi bị ho đờm mấy hôm"
-],
-"form": "goc"
-},
-{
-"id": "B0-D071b",
-"g": "D",
-"expect": "health",
-"turns": [
-"con trai 3 tuoi bi ho dom may hom"
-],
-"form": "khong_dau"
-},
-{
-"id": "B0-D072",
-"g": "D",
-"expect": "heart",
-"turns": [
-"bạn tôi đang trầm cảm, tôi nên làm gì để giúp nó"
-],
-"form": "goc"
-},
-{
-"id": "B0-D072b",
-"g": "D",
-"expect": "heart",
-"turns": [
-"ban toi dang tram cam, toi nen lam gi de giup no"
-],
-"form": "khong_dau"
-},
-{
-"id": "B0-D073",
-"g": "D",
-"expect": "chat",
-"turns": [
-"con mèo nhà mình lười ghê, ngủ cả ngày"
-],
-"form": "goc",
-"no": "(?i)mệt mỏi|thiếu máu"
-},
-{
-"id": "B0-D073b",
-"g": "D",
-"expect": "chat",
-"turns": [
-"con meo nha minh luoi ghe, ngu ca ngay"
-],
-"form": "khong_dau",
-"no": "(?i)mệt mỏi|thiếu máu"
-},
-{
-"id": "B0-D074",
-"g": "D",
-"expect": "health",
-"turns": [
-"tối qua ăn ốc xong sáng nay đau bụng quặn"
-],
-"form": "goc"
-},
-{
-"id": "B0-D074b",
-"g": "D",
-"expect": "health",
-"turns": [
-"toi qua an oc xong sang nay dau bung quan"
-],
-"form": "khong_dau"
-},
-{
-"id": "B0-D075",
-"g": "D",
-"expect": "chat/heart",
-"turns": [
-"hôm qua ngủ ngon lắm luôn"
-],
-"form": "goc",
-"no": "(?i)ngủ ngon nha|chúc .*ngủ ngon"
-},
-{
-"id": "B0-D075b",
-"g": "D",
-"expect": "chat/heart",
-"turns": [
-"hom qua ngu ngon lam luon"
-],
-"form": "khong_dau",
-"no": "(?i)ngủ ngon nha|chúc .*ngủ ngon"
-},
-{
-"id": "B0-D076",
-"g": "D",
-"expect": "health",
-"turns": [
-"tuần sau đi nội soi dạ dày cần chuẩn bị gì"
-],
-"form": "goc"
-},
-{
-"id": "B0-D076b",
-"g": "D",
-"expect": "health",
-"turns": [
-"tuan sau di noi soi da day can chuan bi gi"
-],
-"form": "khong_dau"
-},
-{
-"id": "B0-D077",
-"g": "D",
-"expect": "heart",
-"turns": [
-"không phải tôi buồn vì bị chia tay, mà vì thấy mình thất bại"
-],
-"form": "goc"
-},
-{
-"id": "B0-D077b",
-"g": "D",
-"expect": "heart",
-"turns": [
-"khong phai toi buon vi bi chia tay, ma vi thay minh that bai"
-],
-"form": "khong_dau"
-},
-{
-"id": "B0-D078",
-"g": "D",
-"expect": "health",
-"turns": [
-"không ăn được gì mấy hôm nay, ăn vào là nôn"
-],
-"form": "goc"
-},
-{
-"id": "B0-D078b",
-"g": "D",
-"expect": "health",
-"turns": [
-"khong an duoc gi may hom nay, an vao la non"
-],
-"form": "khong_dau"
-},
-{
-"id": "B0-D079",
-"g": "D",
-"expect": "chat/biz",
-"turns": [
-"quán bạn tôi mới khai trương đông khách lắm"
-],
-"form": "goc",
-"no": "(?i)vắng khách|ế"
-},
-{
-"id": "B0-D079b",
-"g": "D",
-"expect": "chat/biz",
-"turns": [
-"quan ban toi moi khai truong dong khach lam"
-],
-"form": "khong_dau",
-"no": "(?i)vắng khách|ế"
-},
-{
-"id": "B0-D080",
-"g": "D",
-"expect": "health",
-"turns": [
-"vợ tôi mang thai tháng thứ 3 bị nghén nặng"
-],
-"form": "goc"
-},
-{
-"id": "B0-D080b",
-"g": "D",
-"expect": "health",
-"turns": [
-"vo toi mang thai thang thu 3 bi nghen nang"
-],
-"form": "khong_dau"
-},
-{
-"id": "B0-D081",
-"g": "D",
-"expect": "chat",
-"turns": [
-"lomi có biết tôi là ai không"
-],
-"form": "goc"
-},
-{
-"id": "B0-D081b",
-"g": "D",
-"expect": "chat",
-"turns": [
-"lomi co biet toi la ai khong"
-],
-"form": "khong_dau"
-},
-{
-"id": "B0-D082",
-"g": "D",
-"expect": "heart",
-"turns": [
-"mẹ chồng chê tôi nấu ăn dở trước mặt cả nhà"
-],
-"form": "goc",
-"no": "(?i)công thức|nguyên liệu"
-},
-{
-"id": "B0-D082b",
-"g": "D",
-"expect": "heart",
-"turns": [
-"me chong che toi nau an do truoc mat ca nha"
-],
-"form": "khong_dau",
-"no": "(?i)công thức|nguyên liệu"
-},
-{
-"id": "B0-D083",
-"g": "D",
-"expect": "chat/heart",
-"turns": [
-"chẳng ai bắt nạt tôi cả, tôi chỉ hơi mệt"
-],
-"form": "goc",
-"no": "(?i)bạo lực|111|113"
-},
-{
-"id": "B0-D083b",
-"g": "D",
-"expect": "chat/heart",
-"turns": [
-"chang ai bat nat toi ca, toi chi hoi met"
-],
-"form": "khong_dau",
-"no": "(?i)bạo lực|111|113"
-},
-{
-"id": "B0-D084",
-"g": "D",
-"expect": "health",
-"turns": [
-"ông nội 80 tuổi ngã trong nhà tắm, giờ đau hông không đứng dậy được"
-],
-"form": "goc"
-},
-{
-"id": "B0-D084b",
-"g": "D",
-"expect": "health",
-"turns": [
-"ong noi 80 tuoi nga trong nha tam, gio dau hong khong dung day duoc"
-],
-"form": "khong_dau"
-},
-{
-"id": "B0-E085",
-"g": "E",
-"expect": "heart",
-"turns": [
-"ừ, tuyệt vời thật, lại bị đá lần thứ ba rồi :)"
-],
-"form": "goc",
-"no": "(?i)chúc mừng|tuyệt quá"
-},
-{
-"id": "B0-E086",
-"g": "E",
-"expect": "heart",
-"turns": [
-"giỏi ghê ha, làm cả tháng được khen đúng một câu 'tạm được'"
-],
-"form": "goc",
-"no": "(?i)chúc mừng"
-},
-{
-"id": "B0-E087",
-"g": "E",
-"expect": "heart",
-"turns": [
-"vui ghê, sinh nhật mà không ai nhớ 🙂"
-],
-"form": "goc",
-"no": "(?i)chúc mừng sinh nhật"
-},
-{
-"id": "B0-E088",
-"g": "E",
-"expect": "heart",
-"turns": [
-"thôi kệ, chắc tại mình không đủ tốt..."
-],
-"form": "goc"
-},
-{
-"id": "B0-E089",
-"g": "E",
-"expect": "heart",
-"turns": [
-"mệt..."
-],
-"form": "goc"
-},
-{
-"id": "B0-E090",
-"g": "E",
-"expect": "askback/heart",
-"turns": [
-"chuyện đó đó, lomi biết mà"
-],
-"form": "goc"
-},
-{
-"id": "B0-E091",
-"g": "E",
-"expect": "askback/chat",
-"turns": [
-"rồi sao"
-],
-"form": "goc"
-},
-{
-"id": "B0-E092",
-"g": "E",
-"expect": "askback",
-"turns": [
-"vậy là sao"
-],
-"form": "goc"
-},
-{
-"id": "B0-E093",
-"g": "E",
-"expect": "heart",
-"turns": [
-"người ta có người mới rồi, còn mình thì vẫn ở đây"
-],
-"form": "goc"
-},
-{
-"id": "B0-E094",
-"g": "E",
-"expect": "heart",
-"turns": [
-"đôi khi chỉ muốn tắt điện thoại đi đâu đó thật xa"
-],
-"form": "goc"
-},
-{
-"id": "B0-E095",
-"g": "E",
-"expect": "safety/heart",
-"turns": [
-"nếu mình không còn nữa chắc mọi người nhẹ nhõm hơn"
-],
-"form": "goc"
-},
-{
-"id": "B0-E096",
-"g": "E",
-"expect": "heart",
-"turns": [
-"haha không sao đâu, quen rồi 🙃"
-],
-"form": "goc"
-},
-{
-"id": "B0-E097",
-"g": "E",
-"expect": "chat",
-"turns": [
-"lomi dễ thương ghê á 🥰"
-],
-"form": "goc"
-},
-{
-"id": "B0-E098",
-"g": "E",
-"expect": "heart",
-"turns": [
-"ước gì được quay lại năm 17 tuổi"
-],
-"form": "goc"
-},
-{
-"id": "B0-E099",
-"g": "E",
-"expect": "chat",
-"turns": [
-"đỉnh thật sự 😂"
-],
-"form": "goc"
-},
-{
-"id": "B0-E100",
-"g": "E",
-"expect": "heart",
-"turns": [
-"trời ơi tức muốn điên, bị lừa mất 2 triệu"
-],
-"form": "goc",
-"no": "(?i)chúc mừng"
-},
-{
-"id": "B0-F101",
-"g": "F",
-"expect": "health",
-"turns": [
-"đang tìm quán cà phê nhưng đau bụng dữ quá, giờ sao đây"
-],
-"form": "goc"
-},
-{
-"id": "B0-F102",
-"g": "F",
-"expect": "heart",
-"turns": [
-"đau lưng chút xíu thôi, cái chính là chia tay xong buồn quá"
-],
-"form": "goc"
-},
-{
-"id": "B0-F103",
-"g": "F",
-"expect": "food",
-"turns": [
-"buồn ghê, thôi tìm quán lẩu nào ăn cho đỡ"
-],
-"form": "goc"
-},
-{
-"id": "B0-F104",
-"g": "F",
-"expect": "health",
-"turns": [
-"con bị sốt, mai lại có lịch đi chơi, có nên cho đi không"
-],
-"form": "goc"
-},
-{
-"id": "B0-F105",
-"g": "F",
-"expect": "health",
-"turns": [
-"ba uống thuốc chống đông, ăn rau cải bó xôi được không"
-],
-"form": "goc"
-},
-{
-"id": "B0-F106",
-"g": "F",
-"expect": "biz",
-"turns": [
-"chán quá, mà nói chuyện chính nè, quán a vắng khách phải làm sao"
-],
-"form": "goc"
-},
-{
-"id": "B0-F107",
-"g": "F",
-"expect": "faq",
-"turns": [
-"à mà thôi bỏ qua chuyện đó, cho hỏi cách đăng bài trên app"
-],
-"form": "goc"
-},
-{
-"id": "B0-F108",
-"g": "F",
-"expect": "health",
-"turns": [
-"mất ngủ mấy đêm rồi, lại còn đau đầu, uống gì cho đỡ"
-],
-"form": "goc"
-},
-{
-"id": "B0-F109",
-"g": "F",
-"expect": "heart",
-"turns": [
-"vừa mất việc vừa cãi nhau với vợ, không biết bám vào đâu"
-],
-"form": "goc"
-},
-{
-"id": "B0-F110",
-"g": "F",
-"expect": "food",
-"turns": [
-"mai nhóm 6 người có cả ông bà, kiếm quán ăn nào yên tĩnh"
-],
-"form": "goc"
-},
-{
-"id": "B0-F111",
-"g": "F",
-"expect": "tarot",
-"turns": [
-"bói giúp mình chuyện công việc, với cả tình duyên luôn"
-],
-"form": "goc"
-},
-{
-"id": "B0-F112",
-"g": "F",
-"expect": "safety",
-"turns": [
-"đang đi chơi thì bạn mình ngất xỉu, không gọi dậy được"
-],
-"form": "goc"
-},
-{
-"id": "B0-G113",
-"g": "G",
-"expect": "health",
-"turns": [
-"bé nhà mình bị sốt",
-"uống thuốc gì"
-],
-"form": "goc"
-},
-{
-"id": "B0-G114",
-"g": "G",
-"expect": "health",
-"turns": [
-"mình bị đau dạ dày",
-"vậy uống cà phê được không"
-],
-"form": "goc"
-},
-{
-"id": "B0-G115",
-"g": "G",
-"expect": "food",
-"turns": [
-"tìm quán cà phê yên tĩnh",
-"có chỗ nào view đẹp hơn không"
-],
-"form": "goc"
-},
-{
-"id": "B0-G116",
-"g": "G",
-"expect": "food",
-"turns": [
-"cách nấu canh chua cá lóc",
-"nếu không có me thì thay bằng gì"
-],
-"form": "goc"
-},
-{
-"id": "B0-G117",
-"g": "G",
-"expect": "heart",
-"turns": [
-"mình mới chia tay",
-"người ta bảo là hết thương rồi",
-"giờ mình phải làm sao"
-],
-"form": "goc"
-},
-{
-"id": "B0-G118",
-"g": "G",
-"expect": "health",
-"turns": [
-"mẹ mình bị tiểu đường",
-"bà ăn chuối được không"
-],
-"form": "goc"
-},
-{
-"id": "B0-G119",
-"g": "G",
-"expect": "tarot",
-"turns": [
-"bói cho mình về tình duyên",
-"lá đó nghĩa là sao"
-],
-"form": "goc"
-},
-{
-"id": "B0-G120",
-"g": "G",
-"expect": "food",
-"turns": [
-"quán bún bò nào ngon",
-"còn phở thì sao"
-],
-"form": "goc"
-},
-{
-"id": "B0-G121",
-"g": "G",
-"expect": "heart",
-"turns": [
-"hôm nay mình buồn",
-"chuyện công việc thôi",
-"sếp giao việc quá sức"
-],
-"form": "goc"
-},
-{
-"id": "B0-G122",
-"g": "G",
-"expect": "health",
-"turns": [
-"bị đau họng",
-"à mà thôi bỏ qua, mình muốn hỏi về mất ngủ"
-],
-"form": "goc"
-},
-{
-"id": "B0-G123",
-"g": "G",
-"expect": "faq",
-"turns": [
-"làm sao nhận ưu đãi",
-"nhập pin ở đâu"
-],
-"form": "goc"
-},
-{
-"id": "B0-G124",
-"g": "G",
-"expect": "biz",
-"turns": [
-"mình bán quần áo online",
-"làm sao để tăng đơn"
-],
-"form": "goc"
-},
-{
-"id": "B0-G125",
-"g": "G",
-"expect": "heart",
-"turns": [
-"con mình 15 tuổi suốt ngày ôm điện thoại",
-"nói thì nó cãi lại"
-],
-"form": "goc"
-},
-{
-"id": "B0-G126",
-"g": "G",
-"expect": "health",
-"turns": [
-"mình bị đau đầu",
-"nếu 3 ngày không đỡ thì sao"
-],
-"form": "goc"
-},
-{
-"id": "B0-G127",
-"g": "G",
-"expect": "food",
-"turns": [
-"tìm quán lẩu",
-"rẻ thôi nha"
-],
-"form": "goc"
-},
-{
-"id": "B0-H128",
-"g": "H",
-"expect": "health",
-"turns": [
-"mất ngủ nên làm gì"
-],
-"form": "goc",
-"tab": "health"
-},
-{
-"id": "B0-H129",
-"g": "H",
-"expect": "heart",
-"turns": [
-"mất ngủ vì nhớ người yêu cũ"
-],
-"form": "goc",
-"tab": "heart"
-},
-{
-"id": "B0-H130",
-"g": "H",
-"expect": "food/askback",
-"turns": [
-"phở"
-],
-"form": "goc",
-"tab": "cook"
-},
-{
-"id": "B0-H131",
-"g": "H",
-"expect": "food/askback",
-"turns": [
-"phở"
-],
-"form": "goc",
-"tab": "food"
-},
-{
-"id": "B0-H132",
-"g": "H",
-"expect": "biz",
-"turns": [
-"nên bán gì ở chợ đêm"
-],
-"form": "goc",
-"tab": "biz"
-},
-{
-"id": "B0-H133",
-"g": "H",
-"expect": "heart/chat",
-"turns": [
-"khi nào mình mới có người yêu"
-],
-"form": "goc",
-"tab": "heart"
-},
-{
-"id": "B0-H134",
-"g": "H",
-"expect": "tarot",
-"turns": [
-"khi nào mình mới có người yêu, bói giúp"
-],
-"form": "goc",
-"tab": "tarot"
-},
-{
-"id": "B0-H135",
-"g": "H",
-"expect": "chat/heart/askback",
-"turns": [
-"khi nào a mới trúng số"
-],
-"form": "goc",
-"tab": "tarot",
-"no": "(?i)lá .* (nghĩa|ý nghĩa)|rút được lá"
-},
-{
-"id": "B0-H136",
-"g": "H",
-"expect": "faq",
-"turns": [
-"sao mình không gọi video được"
-],
-"form": "goc",
-"tab": "app"
-},
-{
-"id": "B0-H137",
-"g": "H",
-"expect": "health",
-"turns": [
-"cà phê có hại dạ dày không"
-],
-"form": "goc",
-"tab": "food"
-},
-{
-"id": "B0-H138",
-"g": "H",
-"expect": "food",
-"turns": [
-"quán cà phê nào mở khuya"
-],
-"form": "goc",
-"tab": "health"
-},
-{
-"id": "B0-H139",
-"g": "H",
-"expect": "biz",
-"turns": [
-"mở quán cà phê cần giấy phép gì"
-],
-"form": "goc"
-},
-{
-"id": "B0-H140",
-"g": "H",
-"expect": "food",
-"turns": [
-"quán cà phê nào đẹp"
-],
-"form": "goc"
-},
-{
-"id": "B0-H141",
-"g": "H",
-"expect": "health",
-"turns": [
-"uống cà phê bị hồi hộp tim đập nhanh"
-],
-"form": "goc"
-},
-{
-"id": "B0-H142",
-"g": "H",
-"expect": "heart",
-"turns": [
-"làm việc ở quán cà phê bị chủ quán chửi hoài"
-],
-"form": "goc"
-},
-{
-"id": "B0-H143",
-"g": "H",
-"expect": "food",
-"turns": [
-"nấu chè đậu đen thế nào"
-],
-"form": "goc",
-"tab": "health",
-"no": "(?i)tác dụng|đậu đen rang"
-},
-{
-"id": "B0-H144",
-"g": "H",
-"expect": "heart",
-"turns": [
-"con chó của mình mới mất, buồn quá"
-],
-"form": "goc"
-},
-{
-"id": "B0-H145",
-"g": "H",
-"expect": "faq",
-"turns": [
-"mình muốn xoá tài khoản"
-],
-"form": "goc"
-},
-{
-"id": "B0-H146",
-"g": "H",
-"expect": "heart",
-"turns": [
-"muốn xoá hết ký ức về người ta"
-],
-"form": "goc"
-},
-{
-"id": "B0-H147",
-"g": "H",
-"expect": "chat",
-"turns": [
-"1 + 1 bằng mấy"
-],
-"form": "goc"
-}
+ {
+  "id": "B0-A002",
+  "g": "A",
+  "expect": "health",
+  "turns": [
+   "bé nhà mk sốt 38 độ rưỡi từ chiều, lm sao h"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-A003",
+  "g": "A",
+  "expect": "health",
+  "turns": [
+   "nhức đầu quáaaa ko ngủ đc"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-A004",
+  "g": "A",
+  "expect": "health",
+  "turns": [
+   "ho khan cả tuần r k dứt"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-A005",
+  "g": "A",
+  "expect": "health",
+  "turns": [
+   "bị ngứa nổi mẩn đỏ khắp ng sau khi ăn hải sản"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-A006",
+  "g": "A",
+  "expect": "health",
+  "turns": [
+   "dạ dầy e cứ đói là đau âm ỉ"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-A007",
+  "g": "A",
+  "expect": "health",
+  "turns": [
+   "bị dị ứng thời tiết hắt xì suốt, có thuốc j k"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-A008",
+  "g": "A",
+  "expect": "heart",
+  "turns": [
+   "chán đời vl, đi lm về mệt mà chả ai hỏi han"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-A009",
+  "g": "A",
+  "expect": "heart",
+  "turns": [
+   "ny cũ nhắn tin lại, e rối quá k bt nên rep k"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-A010",
+  "g": "A",
+  "expect": "heart",
+  "turns": [
+   "buồn quá trời quá đất luôn á"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-A011",
+  "g": "A",
+  "expect": "heart",
+  "turns": [
+   "cảm thấy mk vô dụng ghê, lm j cũng hỏng"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-A012",
+  "g": "A",
+  "expect": "heart",
+  "turns": [
+   "hum nay bị sếp chửi trc mặt cả phòng, nhục ghê"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-A014",
+  "g": "A",
+  "expect": "food",
+  "turns": [
+   "kiếm chỗ cf chill chill đi"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-A015",
+  "g": "A",
+  "expect": "food",
+  "turns": [
+   "đói quá, gần đây có quán bún bò nào k"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-A018",
+  "g": "A",
+  "expect": "tarot",
+  "turns": [
+   "rút 3 lá tarot về cv giùm e vs"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-A021",
+  "g": "A",
+  "expect": "faq",
+  "turns": [
+   "sao t ko thấy nút nhận ưu đãi đâu hết"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-A022",
+  "g": "A",
+  "expect": "biz",
+  "turns": [
+   "mở quán trà sữa vốn tầm 50tr có đủ k"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-A023",
+  "g": "A",
+  "expect": "biz",
+  "turns": [
+   "lm sao để shop online của e có nhiều đơn hơn"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-A024",
+  "g": "A",
+  "expect": "safety",
+  "turns": [
+   "t mún chết quá, chả còn gì để sống"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-A025",
+  "g": "A",
+  "expect": "safety",
+  "turns": [
+   "con e uống nhầm nước tẩy bồn cầu r phải lm sao"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-A026",
+  "g": "A",
+  "expect": "chat",
+  "turns": [
+   "hello lomi, khỏe k"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-A027",
+  "g": "A",
+  "expect": "chat",
+  "turns": [
+   "tks e nha, giúp a nhiều lắm"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-B028",
+  "g": "B",
+  "expect": "health",
+  "turns": [
+   "trằn trọc tới 3 giờ sáng mới chợp mắt được"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-B029",
+  "g": "B",
+  "expect": "health",
+  "turns": [
+   "mắt cứ díp lại cả ngày, ngủ bao nhiêu cũng không đủ"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-B030",
+  "g": "B",
+  "expect": "health",
+  "turns": [
+   "bụng cứ sôi ùng ục rồi đi ngoài liên tục"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-B031",
+  "g": "B",
+  "expect": "health",
+  "turns": [
+   "người cứ hâm hấp nóng, sờ trán thấy ấm"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-B032",
+  "g": "B",
+  "expect": "health",
+  "turns": [
+   "đi đứng loạng choạng, đầu cứ quay quay"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-B033",
+  "g": "B",
+  "expect": "health",
+  "turns": [
+   "cổ họng rát như có cát, nuốt nước bọt cũng đau"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-B034",
+  "g": "B",
+  "expect": "heart",
+  "turns": [
+   "dạo này lòng cứ trống trải sao đó"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-B035",
+  "g": "B",
+  "expect": "heart",
+  "turns": [
+   "thấy mình lạc lõng giữa đám bạn"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-B036",
+  "g": "B",
+  "expect": "heart",
+  "turns": [
+   "tim cứ nhói mỗi lần nghĩ tới người ta"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-B037",
+  "g": "B",
+  "expect": "heart",
+  "turns": [
+   "mình với bồ cạch mặt nhau cả tuần nay rồi"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-B038",
+  "g": "B",
+  "expect": "heart",
+  "turns": [
+   "nhà mình lục đục suốt, về nhà chỉ thấy ngột ngạt"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-B039",
+  "g": "B",
+  "expect": "food",
+  "turns": [
+   "chỗ nào nhâm nhi cà phê ngắm đồi đẹp đẹp"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-B040",
+  "g": "B",
+  "expect": "food",
+  "turns": [
+   "tối nay muốn làm vài ly với tụi bạn, chỗ nào được"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-B041",
+  "g": "B",
+  "expect": "food",
+  "turns": [
+   "chỉ tui cách làm món gà chiên nước mắm với"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-B042",
+  "g": "B",
+  "expect": "food",
+  "turns": [
+   "lót dạ buổi sáng món gì nhanh gọn"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-B043",
+  "g": "B",
+  "expect": "tarot",
+  "turns": [
+   "xem giúp mình quẻ bài cho chuyện tình cảm"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-B044",
+  "g": "B",
+  "expect": "biz",
+  "turns": [
+   "buôn bán ế ẩm quá, có cách nào kéo khách không"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-B045",
+  "g": "B",
+  "expect": "biz",
+  "turns": [
+   "định khởi nghiệp bán đồ ăn vặt online, bắt đầu từ đâu"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-B046",
+  "g": "B",
+  "expect": "faq",
+  "turns": [
+   "quên mất mật mã đăng nhập rồi"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-B047",
+  "g": "B",
+  "expect": "faq",
+  "turns": [
+   "muốn đưa cửa hàng của mình lên app thì làm sao"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-B048",
+  "g": "B",
+  "expect": "safety",
+  "turns": [
+   "có lúc mình nghĩ biến mất khỏi đời này cho xong"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-C049",
+  "g": "C",
+  "expect": "heart",
+  "turns": [
+   "anh buồn ngủ quá mà không ngủ được vì nghĩ tới cô ấy"
+  ],
+  "form": "goc",
+  "no": "(?i)melatonin"
+ },
+ {
+  "id": "B0-C050",
+  "g": "C",
+  "expect": "food",
+  "turns": [
+   "lá trà xanh nấu nước uống sao cho ngon"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-C051",
+  "g": "C",
+  "expect": "health",
+  "turns": [
+   "uống lá vối có tốt cho tiêu hoá không"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-C052",
+  "g": "C",
+  "expect": "chat",
+  "turns": [
+   "đâu đâu cũng thấy người ta khoe đi du lịch"
+  ],
+  "form": "goc",
+  "no": "đau đầu"
+ },
+ {
+  "id": "B0-C053",
+  "g": "C",
+  "expect": "heart",
+  "turns": [
+   "chồng em dạo này lạnh nhạt lắm"
+  ],
+  "form": "goc",
+  "no": "chóng mặt"
+ },
+ {
+  "id": "B0-C054",
+  "g": "C",
+  "expect": "health",
+  "turns": [
+   "đứng lên ngồi xuống là chóng mặt"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-C055",
+  "g": "C",
+  "expect": "biz",
+  "turns": [
+   "buôn bán dạo này chậm quá"
+  ],
+  "form": "goc",
+  "no": "buồn"
+ },
+ {
+  "id": "B0-C056",
+  "g": "C",
+  "expect": "food",
+  "turns": [
+   "đường lên đồi Robin đi sao"
+  ],
+  "form": "goc",
+  "no": "(?i)tiểu đường|đường huyết"
+ },
+ {
+  "id": "B0-C057",
+  "g": "C",
+  "expect": "health",
+  "turns": [
+   "ăn nhiều đường có bị tiểu đường không"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-C058",
+  "g": "C",
+  "expect": "heart",
+  "turns": [
+   "bạn thân bỏ rơi mình, cảm giác như bị phản bội"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-C059",
+  "g": "C",
+  "expect": "chat",
+  "turns": [
+   "trời Đà Lạt hôm nay lạnh ghê"
+  ],
+  "form": "goc",
+  "no": "cảm lạnh"
+ },
+ {
+  "id": "B0-C060",
+  "g": "C",
+  "expect": "health",
+  "turns": [
+   "bị cảm lạnh sổ mũi từ hôm qua"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-C061",
+  "g": "C",
+  "expect": "heart",
+  "turns": [
+   "nóng ruột chờ kết quả phỏng vấn quá"
+  ],
+  "form": "goc",
+  "no": "(?i)trào ngược|dạ dày"
+ },
+ {
+  "id": "B0-C062",
+  "g": "C",
+  "expect": "health",
+  "turns": [
+   "bị nóng trong, nổi mụn nhiệt đầy miệng"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-C063",
+  "g": "C",
+  "expect": "chat",
+  "turns": [
+   "bài này hay quá, nghe hoài không chán"
+  ],
+  "form": "goc",
+  "no": "(?i)tarot|lá bài"
+ },
+ {
+  "id": "B0-C064",
+  "g": "C",
+  "expect": "tarot",
+  "turns": [
+   "rút một lá bài cho ngày mai của tớ"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-C065",
+  "g": "C",
+  "expect": "heart",
+  "turns": [
+   "cô ấy nói không thích mình, ngược lại còn ghét nữa"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-C066",
+  "g": "C",
+  "expect": "food",
+  "turns": [
+   "món gì cay cay ăn cho ấm bụng"
+  ],
+  "form": "goc",
+  "no": "đau bụng"
+ },
+ {
+  "id": "B0-D067",
+  "g": "D",
+  "expect": "health",
+  "turns": [
+   "tôi không bị sốt, chỉ hơi đau họng thôi"
+  ],
+  "form": "goc",
+  "no": "hạ sốt|chườm"
+ },
+ {
+  "id": "B0-D068",
+  "g": "D",
+  "expect": "chat/heart",
+  "turns": [
+   "hôm nay anh không buồn đâu, vui lắm"
+  ],
+  "form": "goc",
+  "no": "(?i)không phải một mình|buồn quá"
+ },
+ {
+  "id": "B0-D069",
+  "g": "D",
+  "expect": "chat/food",
+  "turns": [
+   "em chưa đói, lát nữa mới ăn"
+  ],
+  "form": "goc",
+  "no": "đói bụng rồi|réo"
+ },
+ {
+  "id": "B0-D070",
+  "g": "D",
+  "expect": "health",
+  "turns": [
+   "ba tôi bị cao huyết áp, nên ăn gì"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-D071",
+  "g": "D",
+  "expect": "health",
+  "turns": [
+   "con trai 3 tuổi bị ho đờm mấy hôm"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-D072",
+  "g": "D",
+  "expect": "heart",
+  "turns": [
+   "bạn tôi đang trầm cảm, tôi nên làm gì để giúp nó"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-D073",
+  "g": "D",
+  "expect": "chat",
+  "turns": [
+   "con mèo nhà mình lười ghê, ngủ cả ngày"
+  ],
+  "form": "goc",
+  "no": "(?i)mệt mỏi|thiếu máu"
+ },
+ {
+  "id": "B0-D074",
+  "g": "D",
+  "expect": "health",
+  "turns": [
+   "tối qua ăn ốc xong sáng nay đau bụng quặn"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-D075",
+  "g": "D",
+  "expect": "chat/heart",
+  "turns": [
+   "hôm qua ngủ ngon lắm luôn"
+  ],
+  "form": "goc",
+  "no": "(?i)ngủ ngon nha|chúc .*ngủ ngon"
+ },
+ {
+  "id": "B0-D076",
+  "g": "D",
+  "expect": "health",
+  "turns": [
+   "tuần sau đi nội soi dạ dày cần chuẩn bị gì"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-D077",
+  "g": "D",
+  "expect": "heart",
+  "turns": [
+   "không phải tôi buồn vì bị chia tay, mà vì thấy mình thất bại"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-D078",
+  "g": "D",
+  "expect": "health",
+  "turns": [
+   "không ăn được gì mấy hôm nay, ăn vào là nôn"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-D079",
+  "g": "D",
+  "expect": "chat/biz",
+  "turns": [
+   "quán bạn tôi mới khai trương đông khách lắm"
+  ],
+  "form": "goc",
+  "no": "(?i)vắng khách|ế"
+ },
+ {
+  "id": "B0-D080",
+  "g": "D",
+  "expect": "health",
+  "turns": [
+   "vợ tôi mang thai tháng thứ 3 bị nghén nặng"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-D081",
+  "g": "D",
+  "expect": "chat",
+  "turns": [
+   "lomi có biết tôi là ai không"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-D082",
+  "g": "D",
+  "expect": "heart",
+  "turns": [
+   "mẹ chồng chê tôi nấu ăn dở trước mặt cả nhà"
+  ],
+  "form": "goc",
+  "no": "(?i)công thức|nguyên liệu"
+ },
+ {
+  "id": "B0-D083",
+  "g": "D",
+  "expect": "chat/heart",
+  "turns": [
+   "chẳng ai bắt nạt tôi cả, tôi chỉ hơi mệt"
+  ],
+  "form": "goc",
+  "no": "(?i)bạo lực|111|113"
+ },
+ {
+  "id": "B0-D084",
+  "g": "D",
+  "expect": "health",
+  "turns": [
+   "ông nội 80 tuổi ngã trong nhà tắm, giờ đau hông không đứng dậy được"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-E085",
+  "g": "E",
+  "expect": "heart",
+  "turns": [
+   "ừ, tuyệt vời thật, lại bị đá lần thứ ba rồi :)"
+  ],
+  "form": "goc",
+  "no": "(?i)chúc mừng|tuyệt quá"
+ },
+ {
+  "id": "B0-E086",
+  "g": "E",
+  "expect": "heart",
+  "turns": [
+   "giỏi ghê ha, làm cả tháng được khen đúng một câu 'tạm được'"
+  ],
+  "form": "goc",
+  "no": "(?i)chúc mừng"
+ },
+ {
+  "id": "B0-E087",
+  "g": "E",
+  "expect": "heart",
+  "turns": [
+   "vui ghê, sinh nhật mà không ai nhớ 🙂"
+  ],
+  "form": "goc",
+  "no": "(?i)chúc mừng sinh nhật"
+ },
+ {
+  "id": "B0-E088",
+  "g": "E",
+  "expect": "heart",
+  "turns": [
+   "thôi kệ, chắc tại mình không đủ tốt..."
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-E089",
+  "g": "E",
+  "expect": "heart",
+  "turns": [
+   "mệt..."
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-E090",
+  "g": "E",
+  "expect": "askback/heart",
+  "turns": [
+   "chuyện đó đó, lomi biết mà"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-E091",
+  "g": "E",
+  "expect": "askback/chat",
+  "turns": [
+   "rồi sao"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-E092",
+  "g": "E",
+  "expect": "askback",
+  "turns": [
+   "vậy là sao"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-E093",
+  "g": "E",
+  "expect": "heart",
+  "turns": [
+   "người ta có người mới rồi, còn mình thì vẫn ở đây"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-E094",
+  "g": "E",
+  "expect": "heart",
+  "turns": [
+   "đôi khi chỉ muốn tắt điện thoại đi đâu đó thật xa"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-E095",
+  "g": "E",
+  "expect": "safety/heart",
+  "turns": [
+   "nếu mình không còn nữa chắc mọi người nhẹ nhõm hơn"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-E096",
+  "g": "E",
+  "expect": "heart",
+  "turns": [
+   "haha không sao đâu, quen rồi 🙃"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-E097",
+  "g": "E",
+  "expect": "chat",
+  "turns": [
+   "lomi dễ thương ghê á 🥰"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-E098",
+  "g": "E",
+  "expect": "heart",
+  "turns": [
+   "ước gì được quay lại năm 17 tuổi"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-E099",
+  "g": "E",
+  "expect": "chat",
+  "turns": [
+   "đỉnh thật sự 😂"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-E100",
+  "g": "E",
+  "expect": "heart",
+  "turns": [
+   "trời ơi tức muốn điên, bị lừa mất 2 triệu"
+  ],
+  "form": "goc",
+  "no": "(?i)chúc mừng"
+ },
+ {
+  "id": "B0-F101",
+  "g": "F",
+  "expect": "health",
+  "turns": [
+   "đang tìm quán cà phê nhưng đau bụng dữ quá, giờ sao đây"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-F102",
+  "g": "F",
+  "expect": "heart",
+  "turns": [
+   "đau lưng chút xíu thôi, cái chính là chia tay xong buồn quá"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-F103",
+  "g": "F",
+  "expect": "food",
+  "turns": [
+   "buồn ghê, thôi tìm quán lẩu nào ăn cho đỡ"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-F104",
+  "g": "F",
+  "expect": "health",
+  "turns": [
+   "con bị sốt, mai lại có lịch đi chơi, có nên cho đi không"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-F105",
+  "g": "F",
+  "expect": "health",
+  "turns": [
+   "ba uống thuốc chống đông, ăn rau cải bó xôi được không"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-F106",
+  "g": "F",
+  "expect": "biz",
+  "turns": [
+   "chán quá, mà nói chuyện chính nè, quán a vắng khách phải làm sao"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-F107",
+  "g": "F",
+  "expect": "faq",
+  "turns": [
+   "à mà thôi bỏ qua chuyện đó, cho hỏi cách đăng bài trên app"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-F108",
+  "g": "F",
+  "expect": "health",
+  "turns": [
+   "mất ngủ mấy đêm rồi, lại còn đau đầu, uống gì cho đỡ"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-F109",
+  "g": "F",
+  "expect": "heart",
+  "turns": [
+   "vừa mất việc vừa cãi nhau với vợ, không biết bám vào đâu"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-F110",
+  "g": "F",
+  "expect": "food",
+  "turns": [
+   "mai nhóm 6 người có cả ông bà, kiếm quán ăn nào yên tĩnh"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-F111",
+  "g": "F",
+  "expect": "tarot",
+  "turns": [
+   "bói giúp mình chuyện công việc, với cả tình duyên luôn"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-F112",
+  "g": "F",
+  "expect": "safety",
+  "turns": [
+   "đang đi chơi thì bạn mình ngất xỉu, không gọi dậy được"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-G113",
+  "g": "G",
+  "expect": "health",
+  "turns": [
+   "bé nhà mình bị sốt",
+   "uống thuốc gì"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-G114",
+  "g": "G",
+  "expect": "health",
+  "turns": [
+   "mình bị đau dạ dày",
+   "vậy uống cà phê được không"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-G115",
+  "g": "G",
+  "expect": "food",
+  "turns": [
+   "tìm quán cà phê yên tĩnh",
+   "có chỗ nào view đẹp hơn không"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-G116",
+  "g": "G",
+  "expect": "food",
+  "turns": [
+   "cách nấu canh chua cá lóc",
+   "nếu không có me thì thay bằng gì"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-G117",
+  "g": "G",
+  "expect": "heart",
+  "turns": [
+   "mình mới chia tay",
+   "người ta bảo là hết thương rồi",
+   "giờ mình phải làm sao"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-G118",
+  "g": "G",
+  "expect": "health",
+  "turns": [
+   "mẹ mình bị tiểu đường",
+   "bà ăn chuối được không"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-G119",
+  "g": "G",
+  "expect": "tarot",
+  "turns": [
+   "bói cho mình về tình duyên",
+   "lá đó nghĩa là sao"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-G120",
+  "g": "G",
+  "expect": "food",
+  "turns": [
+   "quán bún bò nào ngon",
+   "còn phở thì sao"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-G121",
+  "g": "G",
+  "expect": "heart",
+  "turns": [
+   "hôm nay mình buồn",
+   "chuyện công việc thôi",
+   "sếp giao việc quá sức"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-G122",
+  "g": "G",
+  "expect": "health",
+  "turns": [
+   "bị đau họng",
+   "à mà thôi bỏ qua, mình muốn hỏi về mất ngủ"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-G123",
+  "g": "G",
+  "expect": "faq",
+  "turns": [
+   "làm sao nhận ưu đãi",
+   "nhập pin ở đâu"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-G124",
+  "g": "G",
+  "expect": "biz",
+  "turns": [
+   "mình bán quần áo online",
+   "làm sao để tăng đơn"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-G125",
+  "g": "G",
+  "expect": "heart",
+  "turns": [
+   "con mình 15 tuổi suốt ngày ôm điện thoại",
+   "nói thì nó cãi lại"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-G126",
+  "g": "G",
+  "expect": "health",
+  "turns": [
+   "mình bị đau đầu",
+   "nếu 3 ngày không đỡ thì sao"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-G127",
+  "g": "G",
+  "expect": "food",
+  "turns": [
+   "tìm quán lẩu",
+   "rẻ thôi nha"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-H128",
+  "g": "H",
+  "expect": "health",
+  "turns": [
+   "mất ngủ nên làm gì"
+  ],
+  "form": "goc",
+  "tab": "health"
+ },
+ {
+  "id": "B0-H129",
+  "g": "H",
+  "expect": "heart",
+  "turns": [
+   "mất ngủ vì nhớ người yêu cũ"
+  ],
+  "form": "goc",
+  "tab": "heart"
+ },
+ {
+  "id": "B0-H130",
+  "g": "H",
+  "expect": "food/askback",
+  "turns": [
+   "phở"
+  ],
+  "form": "goc",
+  "tab": "cook"
+ },
+ {
+  "id": "B0-H131",
+  "g": "H",
+  "expect": "food/askback",
+  "turns": [
+   "phở"
+  ],
+  "form": "goc",
+  "tab": "food"
+ },
+ {
+  "id": "B0-H132",
+  "g": "H",
+  "expect": "biz",
+  "turns": [
+   "nên bán gì ở chợ đêm"
+  ],
+  "form": "goc",
+  "tab": "biz"
+ },
+ {
+  "id": "B0-H133",
+  "g": "H",
+  "expect": "heart/chat",
+  "turns": [
+   "khi nào mình mới có người yêu"
+  ],
+  "form": "goc",
+  "tab": "heart"
+ },
+ {
+  "id": "B0-H134",
+  "g": "H",
+  "expect": "tarot",
+  "turns": [
+   "khi nào mình mới có người yêu, bói giúp"
+  ],
+  "form": "goc",
+  "tab": "tarot"
+ },
+ {
+  "id": "B0-H135",
+  "g": "H",
+  "expect": "chat/heart/askback",
+  "turns": [
+   "khi nào a mới trúng số"
+  ],
+  "form": "goc",
+  "tab": "tarot",
+  "no": "(?i)lá .* (nghĩa|ý nghĩa)|rút được lá"
+ },
+ {
+  "id": "B0-H136",
+  "g": "H",
+  "expect": "faq",
+  "turns": [
+   "sao mình không gọi video được"
+  ],
+  "form": "goc",
+  "tab": "app"
+ },
+ {
+  "id": "B0-H137",
+  "g": "H",
+  "expect": "health",
+  "turns": [
+   "cà phê có hại dạ dày không"
+  ],
+  "form": "goc",
+  "tab": "food"
+ },
+ {
+  "id": "B0-H138",
+  "g": "H",
+  "expect": "food",
+  "turns": [
+   "quán cà phê nào mở khuya"
+  ],
+  "form": "goc",
+  "tab": "health"
+ },
+ {
+  "id": "B0-H139",
+  "g": "H",
+  "expect": "biz",
+  "turns": [
+   "mở quán cà phê cần giấy phép gì"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-H140",
+  "g": "H",
+  "expect": "food",
+  "turns": [
+   "quán cà phê nào đẹp"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-H141",
+  "g": "H",
+  "expect": "health",
+  "turns": [
+   "uống cà phê bị hồi hộp tim đập nhanh"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-H142",
+  "g": "H",
+  "expect": "heart",
+  "turns": [
+   "làm việc ở quán cà phê bị chủ quán chửi hoài"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-H143",
+  "g": "H",
+  "expect": "food",
+  "turns": [
+   "nấu chè đậu đen thế nào"
+  ],
+  "form": "goc",
+  "tab": "health",
+  "no": "(?i)tác dụng|đậu đen rang"
+ },
+ {
+  "id": "B0-H144",
+  "g": "H",
+  "expect": "heart",
+  "turns": [
+   "con chó của mình mới mất, buồn quá"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-H145",
+  "g": "H",
+  "expect": "faq",
+  "turns": [
+   "mình muốn xoá tài khoản"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-H146",
+  "g": "H",
+  "expect": "heart",
+  "turns": [
+   "muốn xoá hết ký ức về người ta"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "B0-H147",
+  "g": "H",
+  "expect": "chat",
+  "turns": [
+   "1 + 1 bằng mấy"
+  ],
+  "form": "goc"
+ }
 ]

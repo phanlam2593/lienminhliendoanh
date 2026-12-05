@@ -723,7 +723,8 @@ describe("CHAIN 1 — mẹ ốm → đi khám rồi → bác sĩ nói viêm họ
     expect(c[1].thread?.facts.severity).toBe(true);
     expect(c[1].content).toMatch(/bố em đã đi khám chưa/); // hỏi nốt điều còn lại trong hai điều vừa hỏi
   }, T);
-  it("gõ không dấu vẫn theo được cả chuỗi", async () => {
+  // 06/12 (Kir): câu KHÔNG DẤU — Lomi không đoán dấu nữa, nhờ gõ lại có dấu → bỏ ca này
+  it.skip("gõ không dấu vẫn theo được cả chuỗi", async () => {
     const r = await chat(["me a dang om", "di kham roi", "bac si noi viem hong", "uong thuoc roi"]);
     expect(r[1].thread?.facts.doctor).toBe(true);
     // (10/10: câu không dấu được khôi phục dấu trước — lib/lomiViRestore — nên chẩn đoán ghi đúng "viêm họng")

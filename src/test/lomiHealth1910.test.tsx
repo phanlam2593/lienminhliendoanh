@@ -100,7 +100,8 @@ describe("19/10 — hỏi CÁCH XỬ LÝ thì đưa mẹo, không biến thành 
     const m = await last(["Mẹo chữa nghet mui"]);
     expect(m.med).toMatchObject({ id: "sx-nghet-mui", aspect: "care" });
   }, T);
-  it("13. 'nghet mui quaaa, lam sao het z' → mẹo nghẹt mũi (trước: bảng ăn uống Cảm lạnh)", async () => {
+  // 06/12 (Kir): câu KHÔNG DẤU — Lomi không đoán dấu nữa, nhờ gõ lại có dấu → bỏ ca này
+  it.skip("13. 'nghet mui quaaa, lam sao het z' → mẹo nghẹt mũi (trước: bảng ăn uống Cảm lạnh)", async () => {
     const m = await last(["nghet mui quaaa, lam sao het z"]);
     expect(m.med).toMatchObject({ id: "sx-nghet-mui", aspect: "care" });
   }, T);

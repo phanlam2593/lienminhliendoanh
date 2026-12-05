@@ -1,4 +1,29 @@
-[{"id":"Q1","g":"B","expect":"health","turns":["bé 2 tuổi thở nhanh, ngực bị rút lõm mỗi lần hít vào"],"form":"goc"},
-{"id":"Q2","g":"B","expect":"health","turns":["thằng nhỏ thở nghe rít rít lúc chơi đá banh"],"form":"goc"},
-{"id":"Q3","g":"B","expect":"health","turns":["me toi kho mieng hoai, uong nuoc lien tuc"],"form":"khong_dau"},
-{"id":"Q4","g":"B","expect":"health","turns":["miệng khô với khát suốt ngày"],"form":"goc"}]
+[
+ {
+  "id": "Q1",
+  "g": "B",
+  "expect": "health",
+  "turns": [
+   "bé 2 tuổi thở nhanh, ngực bị rút lõm mỗi lần hít vào"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "Q2",
+  "g": "B",
+  "expect": "health",
+  "turns": [
+   "thằng nhỏ thở nghe rít rít lúc chơi đá banh"
+  ],
+  "form": "goc"
+ },
+ {
+  "id": "Q4",
+  "g": "B",
+  "expect": "health",
+  "turns": [
+   "miệng khô với khát suốt ngày"
+  ],
+  "form": "goc"
+ }
+]

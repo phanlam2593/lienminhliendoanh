@@ -1,2202 +1,2037 @@
 [
-{
-"id": "APP-001",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Làm sao đăng ký tài khoản iLomi vậy?"
-],
-"form": "single",
-"area": "account",
-"check": "Đăng ký bằng tên đăng nhập và mật khẩu hoặc đăng nhập bằng Google. Tài khoản mới cần Ban quản trị duyệt thủ công."
-},
-{
-"id": "APP-002",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Tôi đăng ký xong rồi mà sao vẫn chưa vào được app?"
-],
-"form": "single",
-"area": "account",
-"check": "Tài khoản mới phải chờ Ban quản trị duyệt thủ công trước khi sử dụng các chức năng yêu cầu tài khoản đã duyệt."
-},
-{
-"id": "APP-003",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"iLomi có bắt buộc phải đủ 18 tuổi mới được đăng ký không?"
-],
-"form": "single",
-"area": "account",
-"check": "Có. iLomi chỉ dành cho người từ đủ 18 tuổi. Ngày sinh được dùng để kiểm tra tuổi và không công khai."
-},
-{
-"id": "APP-004",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Tôi có thể đăng ký bằng tài khoản Google thay vì mật khẩu không?"
-],
-"form": "single",
-"area": "account",
-"check": "Có. iLomi hỗ trợ đăng ký hoặc đăng nhập bằng Google."
-},
-{
-"id": "APP-005",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Quên mật khẩu thì lấy lại bằng cách nào?"
-],
-"form": "single",
-"area": "account",
-"check": "Có thể khôi phục qua email hoặc số điện thoại đã khai báo, hoặc liên hệ admin."
-},
-{
-"id": "APP-006",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Tên đăng nhập có đổi được sau khi tạo tài khoản không?"
-],
-"form": "single",
-"area": "account",
-"check": "Không. Tên đăng nhập hiện không đổi được."
-},
-{
-"id": "APP-007",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Nếu không muốn dùng iLomi nữa thì xóa tài khoản ở đâu?"
-],
-"form": "single",
-"area": "account",
-"check": "Có chức năng xóa tài khoản. Lưu ý xóa tài khoản là không thể khôi phục."
-},
-{
-"id": "APP-008",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Tôi chỉ muốn thoát ra khỏi tài khoản chứ không xóa thì làm sao?"
-],
-"form": "single",
-"area": "account",
-"check": "Sử dụng chức năng đăng xuất. Đăng xuất khác với xóa tài khoản."
-},
-{
-"id": "APP-009",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"iLomi có mất phí sử dụng không?"
-],
-"form": "single",
-"area": "membership",
-"check": "Có thể sử dụng app miễn phí. Membership là gói mở khóa thêm quyền lợi."
-},
-{
-"id": "APP-010",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Tài khoản mới có được dùng Membership miễn phí không?"
-],
-"form": "single",
-"area": "membership",
-"check": "Có. Tài khoản mới được duyệt sẽ có 3 tháng Membership miễn phí."
-},
-{
-"id": "APP-011",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Membership có những quyền lợi gì?"
-],
-"form": "single",
-"area": "membership",
-"check": "Membership mở khóa nhận ưu đãi, quẹt không giới hạn và cho phép chủ quán đăng ưu đãi mới."
-},
-{
-"id": "APP-012",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Hết 3 tháng Membership miễn phí thì sao?"
-],
-"form": "single",
-"area": "membership",
-"check": "CHƯA RÕ: Quyền lợi sau khi hết thời gian Membership miễn phí và cách gia hạn chưa được mô tả đầy đủ."
-},
-{
-"id": "APP-013",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Làm sao cài iLomi ra màn hình chính điện thoại?"
-],
-"form": "single",
-"area": "account",
-"check": "iLomi là PWA, có thể cài lên màn hình chính điện thoại để sử dụng như ứng dụng."
-},
-{
-"id": "APP-014",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"App có tự cập nhật phiên bản mới không?"
-],
-"form": "single",
-"area": "account",
-"check": "Để cập nhật phiên bản mới, hãy đóng hẳn ứng dụng rồi mở lại."
-},
-{
-"id": "APP-015",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Tôi muốn chuyển giao diện từ sáng sang tối thì làm ở đâu?"
-],
-"form": "single",
-"area": "settings",
-"check": "Vào Cài đặt và chọn giao diện sáng hoặc tối."
-},
-{
-"id": "APP-016",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Có thể đổi ngôn ngữ app sang tiếng Anh không?"
-],
-"form": "single",
-"area": "settings",
-"check": "Có. Trong Cài đặt có lựa chọn ngôn ngữ Việt hoặc Anh."
-},
-{
-"id": "APP-017",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"iLomi có chỉnh được múi giờ không?"
-],
-"form": "single",
-"area": "settings",
-"check": "Có. Cài đặt hỗ trợ thay đổi múi giờ."
-},
-{
-"id": "APP-018",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Tôi không muốn nhận thông báo ưu đãi nữa, tắt được không?"
-],
-"form": "single",
-"area": "settings",
-"check": "Có. Cài đặt cho phép bật hoặc tắt từng loại thông báo."
-},
-{
-"id": "APP-019",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Làm sao tắt chia sẻ vị trí của mình?"
-],
-"form": "single",
-"area": "settings",
-"check": "Vào Cài đặt và tắt chia sẻ vị trí."
-},
-{
-"id": "APP-020",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Tắt trạng thái hoạt động thì người khác còn thấy tôi online không?"
-],
-"form": "single",
-"area": "settings",
-"check": "Không. Khi tắt trạng thái hoạt động, người khác không thấy bạn online và bạn cũng không thấy trạng thái online của họ."
-},
-{
-"id": "APP-021",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Tắt online có làm tôi không nhìn thấy trạng thái online của người khác luôn không?"
-],
-"form": "single",
-"area": "settings",
-"check": "Có. Đây là cơ chế hai chiều, tắt trạng thái hoạt động thì cả hai phía đều không nhìn thấy trạng thái online."
-},
-{
-"id": "APP-022",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Tôi muốn xem quy định sử dụng iLomi thì vào đâu?"
-],
-"form": "single",
-"area": "account",
-"check": "Có thể xem trang Điều khoản trong app."
-},
-{
-"id": "APP-023",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Chính sách bảo mật với chính sách cookie có trong app không?"
-],
-"form": "single",
-"area": "account",
-"check": "Có. iLomi có trang Chính sách bảo mật và Chính sách cookie."
-},
-{
-"id": "APP-024",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Có thể vừa dùng điện thoại vừa đăng nhập iLomi trên máy tính không?"
-],
-"form": "single",
-"area": "account",
-"check": "CHƯA RÕ: Số thiết bị được đăng nhập đồng thời và chính sách đăng nhập nhiều thiết bị chưa được mô tả."
-},
-{
-"id": "APP-025",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Tôi muốn biết tài khoản của mình đã được admin duyệt chưa thì xem ở đâu?"
-],
-"form": "single",
-"area": "account",
-"check": "CHƯA RÕ: Vị trí hiển thị trạng thái duyệt tài khoản và cách kiểm tra tiến trình chưa được mô tả."
-},
-{
-"id": "APP-026",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Có thể đổi email hoặc số điện thoại đã đăng ký không?"
-],
-"form": "single",
-"area": "account",
-"check": "CHƯA RÕ: Chưa có thông tin về chức năng thay đổi email hoặc số điện thoại."
-},
-{
-"id": "APP-027",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Có cách nào xác minh danh tính bằng căn cước công dân không?"
-],
-"form": "single",
-"area": "account",
-"check": "CHƯA RÕ: Quy trình xác minh danh tính bằng giấy tờ chưa được mô tả."
-},
-{
-"id": "APP-028",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Tôi bị từ chối tài khoản thì có đăng ký lại được không?"
-],
-"form": "single",
-"area": "account",
-"check": "CHƯA RÕ: Chưa có thông tin về quy trình đăng ký lại sau khi bị từ chối."
-},
-{
-"id": "APP-029",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"App có hỗ trợ khôi phục tài khoản sau khi đã xóa không?"
-],
-"form": "single",
-"area": "account",
-"check": "Không. Xóa tài khoản là không thể khôi phục."
-},
-{
-"id": "APP-030",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Điểm hoạt động dùng để làm gì vậy?"
-],
-"form": "single",
-"area": "account",
-"check": "iLomi có hệ thống điểm và cấp bậc hoạt động. Công dụng và cách quy đổi điểm cần xem trong hướng dẫn nếu có thông tin chi tiết."
-},
-{
-"id": "APP-031",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Muốn tìm quán cà phê ở Đà Lạt thì vào đâu?"
-],
-"form": "single",
-"area": "explore",
-"check": "Vào Khám phá tại /kham-pha, chọn loại hình ăn uống để tìm quán."
-},
-{
-"id": "APP-032",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Khám phá có những danh mục nào?"
-],
-"form": "single",
-"area": "explore",
-"check": "Có 9 loại: ăn uống, dịch vụ, lưu trú, du lịch, sáng tạo nội dung, freelance, môi giới, mua sắm và khác."
-},
-{
-"id": "APP-033",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Có lọc quán gần vị trí hiện tại được không?"
-],
-"form": "single",
-"area": "explore",
-"check": "Có. Khám phá hỗ trợ lọc địa điểm gần mình. Cần bật chia sẻ vị trí nếu muốn sử dụng chức năng liên quan đến vị trí."
-},
-{
-"id": "APP-034",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Làm sao biết quán đang mở cửa hay đã đóng?"
-],
-"form": "single",
-"area": "explore",
-"check": "Trong Khám phá có thể xem trạng thái đang mở hoặc đóng của doanh nghiệp."
-},
-{
-"id": "APP-035",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Tìm địa chỉ quán bằng bản đồ được không?"
-],
-"form": "single",
-"area": "explore",
-"check": "Được. Khám phá có chức năng bản đồ để xem vị trí doanh nghiệp."
-},
-{
-"id": "APP-036",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Trang của một doanh nghiệp có những thông tin gì?"
-],
-"form": "single",
-"area": "explore",
-"check": "Có thể xem ảnh, giờ mở cửa, vị trí, ưu đãi và đánh giá của doanh nghiệp."
-},
-{
-"id": "APP-037",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Tôi muốn viết đánh giá cho quán vừa ăn thì làm thế nào?"
-],
-"form": "single",
-"area": "explore",
-"check": "Vào trang doanh nghiệp và sử dụng chức năng viết đánh giá."
-},
-{
-"id": "APP-038",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Chủ quán có được phản hồi đánh giá của khách không?"
-],
-"form": "single",
-"area": "explore",
-"check": "Có. Chủ doanh nghiệp có thể trả lời đánh giá."
-},
-{
-"id": "APP-039",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Tôi muốn theo dõi một quán để xem thông tin mới thì làm sao?"
-],
-"form": "single",
-"area": "explore",
-"check": "Vào trang doanh nghiệp và chọn theo dõi doanh nghiệp."
-},
-{
-"id": "APP-040",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Theo dõi quán có giống theo dõi một người dùng không?"
-],
-"form": "single",
-"area": "explore",
-"check": "Không. Theo dõi doanh nghiệp và theo dõi hồ sơ cá nhân là hai chức năng khác nhau."
-},
-{
-"id": "APP-041",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Khách quen với Tin dùng là gì?"
-],
-"form": "single",
-"area": "explore",
-"check": "Trang doanh nghiệp có chức năng Khách quen / Tin dùng. Tiêu chí và cơ chế cụ thể chưa được mô tả."
-},
-{
-"id": "APP-042",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Có thể lưu quán vào danh sách yêu thích riêng không?"
-],
-"form": "single",
-"area": "explore",
-"check": "KHÔNG CÓ: Chưa có mục lưu hoặc yêu thích địa điểm riêng. Có thể theo dõi doanh nghiệp thay thế."
-},
-{
-"id": "APP-043",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Tôi muốn tìm nhà nghỉ thì chọn mục nào?"
-],
-"form": "single",
-"area": "explore",
-"check": "Chọn danh mục lưu trú trong Khám phá."
-},
-{
-"id": "APP-044",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Muốn tìm người làm thiết kế tự do thì tìm ở đâu?"
-],
-"form": "single",
-"area": "explore",
-"check": "Trong Khám phá có danh mục freelance và sáng tạo nội dung."
-},
-{
-"id": "APP-045",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Tìm người môi giới nhà đất trên iLomi được không?"
-],
-"form": "single",
-"area": "explore",
-"check": "Có. Khám phá có danh mục môi giới."
-},
-{
-"id": "APP-046",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Nếu quán đổi địa chỉ thì có cập nhật được trên trang doanh nghiệp không?"
-],
-"form": "single",
-"area": "business",
-"check": "Chủ doanh nghiệp có thể sửa thông tin doanh nghiệp. Việc thay đổi địa chỉ và ghim lại vị trí bản đồ có thể thực hiện trong phần quản lý doanh nghiệp."
-},
-{
-"id": "APP-047",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Đánh giá quán của tôi có bị chủ quán xóa không?"
-],
-"form": "single",
-"area": "explore",
-"check": "CHƯA RÕ: Quyền xóa hoặc ẩn đánh giá của chủ doanh nghiệp chưa được mô tả."
-},
-{
-"id": "APP-048",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Tôi theo dõi một quán thì quán có biết tài khoản của tôi không?"
-],
-"form": "single",
-"area": "explore",
-"check": "CHƯA RÕ: Thông tin hiển thị cho chủ doanh nghiệp về danh sách người theo dõi chưa được mô tả."
-},
-{
-"id": "APP-049",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Có thể tìm quán bằng tên cụ thể thay vì chọn danh mục không?"
-],
-"form": "single",
-"area": "explore",
-"check": "CHƯA RÕ: Chức năng tìm kiếm theo tên doanh nghiệp chưa được mô tả chi tiết."
-},
-{
-"id": "APP-050",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Nếu quán ghi giờ mở cửa sai thì tôi báo ở đâu?"
-],
-"form": "single",
-"area": "explore",
-"check": "Có thể sử dụng chức năng báo cáo nội dung hoặc doanh nghiệp nếu thông tin có vấn đề."
-},
-{
-"id": "APP-051",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Muốn đăng ký quán của mình lên iLomi thì làm sao?"
-],
-"form": "single",
-"area": "business",
-"check": "Vào chức năng đăng doanh nghiệp và gửi thông tin để Ban quản trị duyệt thủ công."
-},
-{
-"id": "APP-052",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Đăng doanh nghiệp có cần phải có cửa hàng thật không?"
-],
-"form": "single",
-"area": "business",
-"check": "Không bắt buộc. iLomi cho phép đăng doanh nghiệp bán hàng online không cần cửa hàng."
-},
-{
-"id": "APP-053",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Một người có thể đăng nhiều cửa hàng không?"
-],
-"form": "single",
-"area": "business",
-"check": "Có. Một tài khoản có thể tạo nhiều doanh nghiệp."
-},
-{
-"id": "APP-054",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Đăng doanh nghiệp xong có xuất hiện ngay không?"
-],
-"form": "single",
-"area": "business",
-"check": "Không nhất thiết. Doanh nghiệp cần admin duyệt thủ công, có thể được yêu cầu bổ sung thông tin hoặc bị từ chối."
-},
-{
-"id": "APP-055",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Tôi có thể sửa thông tin quán sau khi đã được duyệt không?"
-],
-"form": "single",
-"area": "business",
-"check": "Có. Chủ doanh nghiệp có thể sửa thông tin doanh nghiệp."
-},
-{
-"id": "APP-056",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Có thể thêm nhiều hình ảnh cho doanh nghiệp không?"
-],
-"form": "single",
-"area": "business",
-"check": "Có. Chức năng quản lý doanh nghiệp hỗ trợ thêm ảnh. Số lượng tối đa chưa được mô tả."
-},
-{
-"id": "APP-057",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Tôi bán đồ online ở nhà, không có cửa hàng, có đăng được không?"
-],
-"form": "single",
-"area": "business",
-"check": "Có. iLomi hỗ trợ doanh nghiệp bán online không cần cửa hàng vật lý."
-},
-{
-"id": "APP-058",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Làm sao ghim vị trí quán trên bản đồ?"
-],
-"form": "single",
-"area": "business",
-"check": "Trong phần quản lý doanh nghiệp có chức năng ghim vị trí bản đồ."
-},
-{
-"id": "APP-059",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Tôi muốn đăng một chương trình giảm giá cho quán thì làm sao?"
-],
-"form": "single",
-"area": "business",
-"check": "Chủ doanh nghiệp có thể đăng ưu đãi trong phần quản lý doanh nghiệp."
-},
-{
-"id": "APP-060",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Có thể gửi thông báo ưu đãi mới cho người theo dõi quán không?"
-],
-"form": "single",
-"area": "business",
-"check": "Có. Doanh nghiệp có thể gửi thông báo ưu đãi đến người theo dõi."
-},
-{
-"id": "APP-061",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Mã PIN của quán dùng để làm gì?"
-],
-"form": "single",
-"area": "business",
-"check": "Mã PIN được quán nhập để xác nhận mã ưu đãi mà khách đã nhận."
-},
-{
-"id": "APP-062",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Tôi muốn thay mã PIN xác nhận ưu đãi thì làm thế nào?"
-],
-"form": "single",
-"area": "business",
-"check": "Chủ doanh nghiệp có thể đặt hoặc đổi mã PIN trong phần quản lý doanh nghiệp."
-},
-{
-"id": "APP-063",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Khách nhận ưu đãi rồi đưa mã cho nhân viên, nhân viên nhập PIN của quán đúng không?"
-],
-"form": "single",
-"area": "business",
-"check": "Đúng. Khách nhận mã ưu đãi và quán nhập mã PIN của quán để xác nhận."
-},
-{
-"id": "APP-064",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Quán không thực hiện đúng chương trình giảm giá thì khách làm gì?"
-],
-"form": "single",
-"area": "promotion",
-"check": "Khách có thể báo cáo doanh nghiệp hoặc ưu đãi không được thực hiện đúng."
-},
-{
-"id": "APP-065",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Tôi nhận ưu đãi rồi mà quên mã, xem lại ở đâu?"
-],
-"form": "single",
-"area": "promotion",
-"check": "Có thể xem lại mã trong mục ưu đãi đã nhận."
-},
-{
-"id": "APP-066",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Mã giảm giá có thời hạn sử dụng không?"
-],
-"form": "single",
-"area": "promotion",
-"check": "Có. Mã ưu đãi có thời hạn."
-},
-{
-"id": "APP-067",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Nhận mã ưu đãi xong có phải trả tiền ngay không?"
-],
-"form": "single",
-"area": "promotion",
-"check": "Mô tả hiện tại cho biết bấm nhận để nhận mã và đưa quán xác nhận bằng PIN. Không có thông tin về thanh toán qua app."
-},
-{
-"id": "APP-068",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Tài khoản thường có nhận ưu đãi được không?"
-],
-"form": "single",
-"area": "membership",
-"check": "Nhận ưu đãi là một quyền lợi được mở khóa bằng Membership."
-},
-{
-"id": "APP-069",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Chủ quán tài khoản thường có đăng ưu đãi mới được không?"
-],
-"form": "single",
-"area": "membership",
-"check": "Đăng ưu đãi mới là quyền lợi Membership. Tài khoản thường không có quyền lợi mở khóa này theo mô tả."
-},
-{
-"id": "APP-070",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Tôi muốn chuyển quyền quản lý doanh nghiệp cho người khác thì làm sao?"
-],
-"form": "single",
-"area": "business",
-"check": "CHƯA RÕ: Chức năng chuyển quyền sở hữu hoặc quản lý doanh nghiệp chưa được mô tả."
-},
-{
-"id": "APP-071",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Có thể xóa doanh nghiệp đã đăng không?"
-],
-"form": "single",
-"area": "business",
-"check": "CHƯA RÕ: Chức năng xóa hoặc ngừng hoạt động doanh nghiệp chưa được mô tả."
-},
-{
-"id": "APP-072",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Tôi muốn xem lịch sử khách đã dùng mã giảm giá thì được không?"
-],
-"form": "single",
-"area": "business",
-"check": "CHƯA RÕ: Chưa có thông tin về lịch sử sử dụng ưu đãi dành cho chủ quán."
-},
-{
-"id": "APP-073",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Khách có thể dùng một mã ưu đãi nhiều lần không?"
-],
-"form": "single",
-"area": "promotion",
-"check": "CHƯA RÕ: Số lần sử dụng tối đa của mỗi mã ưu đãi chưa được mô tả."
-},
-{
-"id": "APP-074",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Mã ưu đãi hết hạn rồi có xin gia hạn được không?"
-],
-"form": "single",
-"area": "promotion",
-"check": "CHƯA RÕ: Chưa có thông tin về gia hạn mã ưu đãi."
-},
-{
-"id": "APP-075",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Tôi muốn tìm việc làm ở Đà Lạt thì vào mục nào?"
-],
-"form": "single",
-"area": "swipe",
-"check": "Có thể sử dụng Quẹt để kết nối nhu cầu tìm việc, hoặc vào Cộng đồng và chọn phòng Việc làm."
-},
-{
-"id": "APP-076",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Quẹt trên iLomi là để làm quen hay còn dùng mục đích khác?"
-],
-"form": "single",
-"area": "swipe",
-"check": "Quẹt hỗ trợ kết nối kết bạn, mua bán, cho thuê nhà, đồ đạc, tìm việc và tuyển người."
-},
-{
-"id": "APP-077",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Tài khoản thường được quẹt bao nhiêu lần mỗi ngày?"
-],
-"form": "single",
-"area": "swipe",
-"check": "Tài khoản thường được 10 lượt quẹt mỗi ngày. Membership được quẹt không giới hạn."
-},
-{
-"id": "APP-078",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Tôi mua Membership thì quẹt có giới hạn nữa không?"
-],
-"form": "single",
-"area": "swipe",
-"check": "Không. Membership cho phép quẹt không giới hạn."
-},
-{
-"id": "APP-079",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Hết lượt quẹt thì khi nào được quẹt tiếp?"
-],
-"form": "single",
-"area": "swipe",
-"check": "Lượt quẹt được tính lại theo giờ Việt Nam. Thời điểm cụ thể cần căn cứ vào cơ chế tính lượt của app."
-},
-{
-"id": "APP-080",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Có lọc người theo độ tuổi trong Quẹt không?"
-],
-"form": "single",
-"area": "swipe",
-"check": "Có. Quẹt hỗ trợ lọc theo tuổi và khoảng cách."
-},
-{
-"id": "APP-081",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Tôi lỡ bấm thích một người, có thu hồi được không?"
-],
-"form": "single",
-"area": "swipe",
-"check": "CHƯA RÕ: Mô tả chỉ xác nhận có hoàn tác khi quẹt nhầm bằng nút ↺, chưa làm rõ việc thu hồi lượt thích sau khi đã quẹt."
-},
-{
-"id": "APP-082",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Tôi bỏ qua ai đó rồi, bao lâu người đó mới hiện lại?"
-],
-"form": "single",
-"area": "swipe",
-"check": "Người đã bị bỏ qua sẽ xuất hiện lại sau 48 giờ."
-},
-{
-"id": "APP-083",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Có cách nào hoàn tác lượt quẹt nhầm không?"
-],
-"form": "single",
-"area": "swipe",
-"check": "Có. Sử dụng nút ↺ để hoàn tác lượt quẹt nhầm."
-},
-{
-"id": "APP-084",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Hai người cùng bấm thích nhau thì chuyện gì xảy ra?"
-],
-"form": "single",
-"area": "swipe",
-"check": "Hai bên cùng thích thì trở thành Kết nối và có thể nhắn tin với nhau."
-},
-{
-"id": "APP-085",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Nếu không muốn tiếp tục tìm việc thì có xóa nhu cầu được không?"
-],
-"form": "single",
-"area": "swipe",
-"check": "Có. Người dùng có thể sửa, tạm dừng hoặc xóa nhu cầu."
-},
-{
-"id": "APP-086",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Tạm dừng nhu cầu thì có cần tạo lại từ đầu khi muốn sử dụng tiếp không?"
-],
-"form": "single",
-"area": "swipe",
-"check": "CHƯA RÕ: Chưa có mô tả về cách kích hoạt lại nhu cầu sau khi tạm dừng."
-},
-{
-"id": "APP-087",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Tôi có thể đăng cùng lúc nhu cầu tìm việc và tìm phòng trọ không?"
-],
-"form": "single",
-"area": "swipe",
-"check": "CHƯA RÕ: Chưa có thông tin về số lượng nhu cầu tối đa một tài khoản được đăng đồng thời."
-},
-{
-"id": "APP-088",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Quẹt có cho biết chính xác địa chỉ nhà người kia không?"
-],
-"form": "single",
-"area": "swipe",
-"check": "Mô tả chỉ xác nhận có bộ lọc khoảng cách, không xác nhận hiển thị địa chỉ chính xác của người dùng."
-},
-{
-"id": "APP-089",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Người khác có nhìn thấy tôi đã thích họ không?"
-],
-"form": "single",
-"area": "swipe",
-"check": "CHƯA RÕ: Chưa có thông tin về việc hiển thị lượt thích đơn phương cho người nhận."
-},
-{
-"id": "APP-090",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Nếu đã kết nối rồi mà một người không muốn nói chuyện nữa thì sao?"
-],
-"form": "single",
-"area": "swipe",
-"check": "CHƯA RÕ: Chưa có mô tả về chức năng hủy kết nối hoặc xóa kết nối trong Quẹt."
-},
-{
-"id": "APP-091",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"iLomi có đặt xe đi sân bay được không?"
-],
-"form": "single",
-"area": "transport",
-"check": "Có thể đặt chuyến đưa đón với giới hạn tối đa 200 km mỗi chuyến."
-},
-{
-"id": "APP-092",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Đặt xe trên iLomi có biết trước giá không?"
-],
-"form": "single",
-"area": "transport",
-"check": "App hiển thị giá tham khảo theo quãng đường, gồm giá mở cửa, giá mỗi km và phụ phí hàng cồng kềnh nếu có."
-},
-{
-"id": "APP-093",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Giá app hiện ra có phải giá cuối cùng phải trả không?"
-],
-"form": "single",
-"area": "transport",
-"check": "Không. Giá hiển thị chỉ là giá tham khảo, giá cuối cùng do tài xế và khách thỏa thuận."
-},
-{
-"id": "APP-094",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Thanh toán tiền xe bằng cách nào?"
-],
-"form": "single",
-"area": "transport",
-"check": "Khách trả tiền mặt trực tiếp cho tài xế."
-},
-{
-"id": "APP-095",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"iLomi có thu hoa hồng trên mỗi chuyến xe không?"
-],
-"form": "single",
-"area": "transport",
-"check": "Theo mô tả, app không thu phí chuyến đi."
-},
-{
-"id": "APP-096",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Tôi muốn hủy chuyến đã đặt thì có được không?"
-],
-"form": "single",
-"area": "transport",
-"check": "Có. iLomi hỗ trợ hủy chuyến."
-},
-{
-"id": "APP-097",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Có theo dõi được tài xế đang đến đón không?"
-],
-"form": "single",
-"area": "transport",
-"check": "Có. App hỗ trợ theo dõi tài xế đang tới."
-},
-{
-"id": "APP-098",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Tôi muốn đăng ký chạy xe trên iLomi thì làm thế nào?"
-],
-"form": "single",
-"area": "transport",
-"check": "Có chức năng đăng ký làm tài xế để tham gia nhận chuyến."
-},
-{
-"id": "APP-099",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Tài xế có nhận được toàn bộ tiền chuyến đi không?"
-],
-"form": "single",
-"area": "transport",
-"check": "Có. Theo mô tả, tài xế nhận 100% tiền chuyến đi."
-},
-{
-"id": "APP-100",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Chuyến đi dài hơn 200 km có đặt được không?"
-],
-"form": "single",
-"area": "transport",
-"check": "Không. Giới hạn tối đa là 200 km mỗi chuyến."
-},
-{
-"id": "APP-101",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"iLomi có giao đồ ăn không hay chỉ đưa đón người?"
-],
-"form": "single",
-"area": "transport",
-"check": "Có cả chức năng đặt xe và giao hàng."
-},
-{
-"id": "APP-102",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Giá giao hàng có tính phụ phí nếu hàng cồng kềnh không?"
-],
-"form": "single",
-"area": "transport",
-"check": "Có. Giá tham khảo có thể bao gồm phụ phí hàng cồng kềnh."
-},
-{
-"id": "APP-103",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Tài xế yêu cầu tôi trả thêm tiền ngoài giá đã thỏa thuận thì sao?"
-],
-"form": "single",
-"area": "transport",
-"check": "Giá cuối cùng do hai bên thỏa thuận. Nếu phát sinh tranh chấp hoặc có dấu hiệu bất thường, người dùng có thể báo cáo."
-},
-{
-"id": "APP-104",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Tip ủng hộ app có bắt buộc không?"
-],
-"form": "single",
-"area": "transport",
-"check": "CHƯA RÕ: Mô tả có chức năng tip ủng hộ app nhưng chưa nêu rõ mức độ bắt buộc."
-},
-{
-"id": "APP-105",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Tôi có thể trả tiền chuyến đi bằng chuyển khoản ngân hàng không?"
-],
-"form": "single",
-"area": "transport",
-"check": "CHƯA RÕ: Phương thức thanh toán được mô tả là tiền mặt cho tài xế, chưa có thông tin xác nhận thanh toán chuyển khoản."
-},
-{
-"id": "APP-106",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Nếu tài xế nhận chuyến rồi không đến thì báo ai?"
-],
-"form": "single",
-"area": "transport",
-"check": "Có thể sử dụng chức năng báo cáo người dùng hoặc gửi đề xuất/góp ý cho app. Quy trình xử lý riêng trường hợp tài xế không đến chưa được mô tả."
-},
-{
-"id": "APP-107",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Muốn nhắn tin riêng cho một người thì vào đâu?"
-],
-"form": "single",
-"area": "chat",
-"check": "Sử dụng Tin nhắn tại /tin-nhan. Hai người có thể nhắn tin riêng khi đã kết nối."
-},
-{
-"id": "APP-108",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"iLomi có tạo nhóm chat được không?"
-],
-"form": "single",
-"area": "chat",
-"check": "Có. iLomi hỗ trợ nhắn tin nhóm."
-},
-{
-"id": "APP-109",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Có gửi hình ảnh trong tin nhắn được không?"
-],
-"form": "single",
-"area": "chat",
-"check": "Có. Tin nhắn hỗ trợ gửi ảnh."
-},
-{
-"id": "APP-110",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Tôi gửi video trực tiếp trong chat được không?"
-],
-"form": "single",
-"area": "chat",
-"check": "Không. Hiện chưa hỗ trợ tải video trực tiếp. Có thể dán liên kết YouTube hoặc TikTok."
-},
-{
-"id": "APP-111",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Muốn gọi video cho người đang nhắn tin thì làm sao?"
-],
-"form": "single",
-"area": "chat",
-"check": "iLomi hỗ trợ gọi thoại và gọi video tại khu vực Tin nhắn và Cuộc gọi."
-},
-{
-"id": "APP-112",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Có thể gọi thoại bình thường không hay chỉ gọi video?"
-],
-"form": "single",
-"area": "chat",
-"check": "Có. App hỗ trợ cả gọi thoại và gọi video."
-},
-{
-"id": "APP-113",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Tôi muốn ghim một cuộc trò chuyện quan trọng lên đầu thì được không?"
-],
-"form": "single",
-"area": "chat",
-"check": "Có. Tin nhắn hỗ trợ chức năng ghim cuộc trò chuyện."
-},
-{
-"id": "APP-114",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Nhóm chat ồn quá, có cách tắt thông báo riêng nhóm đó không?"
-],
-"form": "single",
-"area": "chat",
-"check": "Có. Người dùng có thể tắt thông báo cuộc trò chuyện."
-},
-{
-"id": "APP-115",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Tôi muốn xóa cuộc trò chuyện không cần nữa thì làm sao?"
-],
-"form": "single",
-"area": "chat",
-"check": "Có thể sử dụng chức năng xóa cuộc trò chuyện."
-},
-{
-"id": "APP-116",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Tin nhắn hiện Đã gửi nghĩa là người kia đã đọc chưa?"
-],
-"form": "single",
-"area": "chat",
-"check": "Chưa. Đã gửi hiển thị dưới tin nhắn cuối của bạn khi người kia chưa xem."
-},
-{
-"id": "APP-117",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Nếu hiện Đã xem lúc 10:30 thì nghĩa là gì?"
-],
-"form": "single",
-"area": "chat",
-"check": "Nghĩa là người kia đã xem tin nhắn vào thời điểm 10:30."
-},
-{
-"id": "APP-118",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Tôi chặn một người rồi thì họ có nhắn tin cho tôi được không?"
-],
-"form": "single",
-"area": "privacy",
-"check": "Không. Khi chặn, hai bên không thể nhắn tin hoặc tương tác với nhau."
-},
-{
-"id": "APP-119",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Chặn người khác thì họ còn gọi video cho mình được không?"
-],
-"form": "single",
-"area": "privacy",
-"check": "Không. Chặn khiến hai bên không thể gọi hoặc tương tác với nhau."
-},
-{
-"id": "APP-120",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Chặn ai đó rồi họ có xem được bài viết của tôi không?"
-],
-"form": "single",
-"area": "privacy",
-"check": "Không. Khi chặn, hai bên không thể xem bài của nhau."
-},
-{
-"id": "APP-121",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Chặn người dùng có làm họ không thả tim hay bình luận bài mình được không?"
-],
-"form": "single",
-"area": "privacy",
-"check": "Đúng. Hai bên không thể thả tim hoặc bình luận nội dung của nhau khi đã chặn."
-},
-{
-"id": "APP-122",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Nếu chặn một người thì có còn theo dõi nhau được không?"
-],
-"form": "single",
-"area": "privacy",
-"check": "Không. Chặn sẽ ngăn cả hai bên theo dõi nhau."
-},
-{
-"id": "APP-123",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Lỡ chặn nhầm người quen thì có bỏ chặn được không?"
-],
-"form": "single",
-"area": "privacy",
-"check": "Có. iLomi hỗ trợ chặn và bỏ chặn."
-},
-{
-"id": "APP-124",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Muốn báo cáo một tin nhắn không phù hợp thì làm sao?"
-],
-"form": "single",
-"area": "privacy",
-"check": "iLomi có chức năng báo cáo nội dung hoặc người dùng."
-},
-{
-"id": "APP-125",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Tôi muốn báo cáo tài khoản giả mạo thì có được không?"
-],
-"form": "single",
-"area": "privacy",
-"check": "Có thể sử dụng chức năng báo cáo người dùng."
-},
-{
-"id": "APP-126",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Chặn người khác có làm mất tin nhắn cũ không?"
-],
-"form": "single",
-"area": "privacy",
-"check": "CHƯA RÕ: Mô tả chỉ xác nhận việc ngừng tương tác hai chiều, chưa nêu tin nhắn cũ có bị xóa hay không."
-},
-{
-"id": "APP-127",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Tôi xóa cuộc trò chuyện thì người kia có mất luôn nội dung không?"
-],
-"form": "single",
-"area": "chat",
-"check": "CHƯA RÕ: Chưa xác định việc xóa cuộc trò chuyện có chỉ áp dụng trên thiết bị/tài khoản của mình hay cả hai phía."
-},
-{
-"id": "APP-128",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Có thể thu hồi tin nhắn đã gửi nhầm không?"
-],
-"form": "single",
-"area": "chat",
-"check": "KHÔNG CÓ: Chưa có chức năng thu hồi hoặc xóa tin nhắn riêng lẻ được mô tả."
-},
-{
-"id": "APP-129",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Tôi có thể tìm một tin nhắn cũ bằng từ khóa không?"
-],
-"form": "single",
-"area": "chat",
-"check": "KHÔNG CÓ: Chưa có chức năng tìm kiếm nội dung tin nhắn được mô tả."
-},
-{
-"id": "APP-130",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Có thể gửi file PDF hoặc tài liệu Word trong chat không?"
-],
-"form": "single",
-"area": "chat",
-"check": "KHÔNG CÓ: Mô tả hiện tại chỉ xác nhận hỗ trợ gửi ảnh, chưa có chức năng gửi tệp tài liệu."
-},
-{
-"id": "APP-131",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Cộng đồng iLomi là gì vậy?"
-],
-"form": "single",
-"area": "community",
-"check": "Cộng đồng là khu vực phòng chat chung theo khu vực hoặc Toàn quốc, chia theo nhiều chủ đề."
-},
-{
-"id": "APP-132",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Muốn vào phòng chat việc làm thì tìm ở đâu?"
-],
-"form": "single",
-"area": "community",
-"check": "Vào Cộng đồng tại /cong-dong và chọn phòng Việc làm."
-},
-{
-"id": "APP-133",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Cộng đồng có những phòng chủ đề nào?"
-],
-"form": "single",
-"area": "community",
-"check": "Có Chat chung, Việc làm, Mua bán, Nhà ở / Phòng trọ, Game, Chia sẻ, Hỏi đáp, Tin tức và Linh tinh."
-},
-{
-"id": "APP-134",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Có phòng chat dành cho người ở toàn quốc không?"
-],
-"form": "single",
-"area": "community",
-"check": "Có. Cộng đồng hỗ trợ phòng theo khu vực hoặc Toàn quốc."
-},
-{
-"id": "APP-135",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Tôi chưa được admin duyệt tài khoản thì vào cộng đồng chat được không?"
-],
-"form": "single",
-"area": "community",
-"check": "Không. Cần tài khoản đã được duyệt mới sử dụng Cộng đồng."
-},
-{
-"id": "APP-136",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Muốn đăng bài tìm phòng trọ thì vào phòng nào?"
-],
-"form": "single",
-"area": "community",
-"check": "Có thể vào phòng Nhà ở / Phòng trọ trong Cộng đồng."
-},
-{
-"id": "APP-137",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Tôi muốn bán cái bàn cũ thì đăng ở đâu?"
-],
-"form": "single",
-"area": "community",
-"check": "Có thể đăng trong phòng Mua bán của Cộng đồng hoặc sử dụng Quẹt với nhu cầu mua bán."
-},
-{
-"id": "APP-138",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Có phòng nào hỏi đáp những chuyện linh tinh không?"
-],
-"form": "single",
-"area": "community",
-"check": "Có phòng Hỏi đáp và phòng Linh tinh."
-},
-{
-"id": "APP-139",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Tôi muốn đọc tin tức của cộng đồng thì vào đâu?"
-],
-"form": "single",
-"area": "community",
-"check": "Có phòng Tin tức trong Cộng đồng."
-},
-{
-"id": "APP-140",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Tại sao tôi không nhìn thấy phòng cộng đồng dù đã đăng nhập?"
-],
-"form": "single",
-"area": "community",
-"check": "Cộng đồng yêu cầu tài khoản đã được Ban quản trị duyệt. Nếu đã được duyệt mà vẫn không thấy, cần kiểm tra lỗi hoặc gửi đề xuất cho admin."
-},
-{
-"id": "APP-141",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Trang cá nhân có những thông tin gì?"
-],
-"form": "single",
-"area": "profile",
-"check": "Hồ sơ cá nhân có ảnh đại diện, tên, giới thiệu và dòng trạng thái."
-},
-{
-"id": "APP-142",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Bạn bè và người theo dõi khác nhau như thế nào?"
-],
-"form": "single",
-"area": "profile",
-"check": "Bạn bè là quan hệ hai chiều, còn người theo dõi là quan hệ một chiều."
-},
-{
-"id": "APP-143",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Tôi theo dõi một người nhưng người đó không theo dõi lại thì sao?"
-],
-"form": "single",
-"area": "profile",
-"check": "Bạn vẫn là người theo dõi họ. Theo dõi cá nhân là quan hệ một chiều."
-},
-{
-"id": "APP-144",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Theo dõi doanh nghiệp có giống kết bạn với chủ quán không?"
-],
-"form": "single",
-"area": "profile",
-"check": "Không. Theo dõi doanh nghiệp khác với theo dõi hồ sơ cá nhân và khác với quan hệ bạn bè."
-},
-{
-"id": "APP-145",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Tôi đăng bài trên trang cá nhân bằng cách nào?"
-],
-"form": "single",
-"area": "profile",
-"check": "Vào Hồ sơ cá nhân tại /ho-so và sử dụng chức năng đăng bài."
-},
-{
-"id": "APP-146",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Một bài đăng được đăng tối đa bao nhiêu ảnh?"
-],
-"form": "single",
-"area": "profile",
-"check": "Mỗi bài đăng hỗ trợ tối đa 10 ảnh."
-},
-{
-"id": "APP-147",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Ảnh đăng bài hỗ trợ định dạng nào?"
-],
-"form": "single",
-"area": "profile",
-"check": "Hỗ trợ JPG, PNG và WEBP."
-},
-{
-"id": "APP-148",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Ảnh tôi tải lên có bị giảm chất lượng không?"
-],
-"form": "single",
-"area": "profile",
-"check": "Ảnh được thu nhỏ kích thước để tải nhanh nhưng không làm mờ ảnh."
-},
-{
-"id": "APP-149",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Tôi có thể sửa bài đã đăng không?"
-],
-"form": "single",
-"area": "profile",
-"check": "Có. Có thể sửa chữ, xóa từng ảnh, thay đổi thứ tự ảnh và thêm ảnh."
-},
-{
-"id": "APP-150",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Đã đăng bài rồi có thể thêm ảnh mà không cần đăng lại không?"
-],
-"form": "single",
-"area": "profile",
-"check": "Có. Chức năng sửa bài cho phép thêm ảnh vào bài đã đăng."
-},
-{
-"id": "APP-151",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Tôi muốn đổi vị trí ảnh thứ nhất với ảnh thứ ba trong bài thì được không?"
-],
-"form": "single",
-"area": "profile",
-"check": "Được. Chức năng sửa bài hỗ trợ thay đổi thứ tự ảnh."
-},
-{
-"id": "APP-152",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Có thể xóa riêng một tấm ảnh trong bài mà giữ nguyên bài viết không?"
-],
-"form": "single",
-"area": "profile",
-"check": "Có. Khi sửa bài, người dùng có thể xóa từng ảnh riêng lẻ."
-},
-{
-"id": "APP-153",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Tôi xóa bài đăng rồi có khôi phục lại được không?"
-],
-"form": "single",
-"area": "profile",
-"check": "Không. Xóa bài đăng là không thể khôi phục."
-},
-{
-"id": "APP-154",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Có biết được những ai đã xem bài đăng của mình không?"
-],
-"form": "single",
-"area": "profile",
-"check": "Không. iLomi chưa hỗ trợ xem danh sách người đã xem bài. Chỉ xem được những người thả tim và bình luận."
-},
-{
-"id": "APP-155",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Tôi có thể xem ai đã thả tim và bình luận bài mình không?"
-],
-"form": "single",
-"area": "profile",
-"check": "Có. Người đăng có thể xem những người đã thả tim hoặc bình luận bài viết."
-},
-{
-"id": "APP-156",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Có thể đăng video lên trang cá nhân không?"
-],
-"form": "single",
-"area": "profile",
-"check": "Không. Hiện bài đăng hỗ trợ chữ và tối đa 10 ảnh, chưa hỗ trợ tải video."
-},
-{
-"id": "APP-157",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Tôi muốn ẩn bài đăng với một người cụ thể thì làm sao?"
-],
-"form": "single",
-"area": "profile",
-"check": "KHÔNG CÓ: Chưa có chức năng chọn người cụ thể để ẩn bài đăng. Có thể chặn người dùng, khi chặn hai bên không xem bài của nhau."
-},
-{
-"id": "APP-158",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Có cách yêu cầu xóa một tấm ảnh người khác đăng mà có mặt tôi không?"
-],
-"form": "single",
-"area": "profile",
-"check": "Chưa có chức năng yêu cầu gỡ ảnh riêng biệt. Có thể sử dụng chức năng báo cáo nội dung."
-},
-{
-"id": "APP-159",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Người lạ có xem được bài trên trang cá nhân của tôi không?"
-],
-"form": "single",
-"area": "profile",
-"check": "CHƯA RÕ: Quyền xem bài đăng của người chưa kết bạn hoặc chưa theo dõi chưa được mô tả."
-},
-{
-"id": "APP-160",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Nếu tôi sửa nội dung bài đăng thì người khác có nhận được thông báo không?"
-],
-"form": "single",
-"area": "profile",
-"check": "CHƯA RÕ: Cơ chế gửi thông báo khi chỉnh sửa bài viết chưa được mô tả."
-},
-{
-"id": "APP-161",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Tôi muốn tạm ẩn toàn bộ hồ sơ cá nhân mà không xóa tài khoản được không?"
-],
-"form": "single",
-"area": "profile",
-"check": "KHÔNG CÓ: Chưa có chức năng tạm ẩn toàn bộ hồ sơ cá nhân được mô tả."
-},
-{
-"id": "APP-162",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Có thể đăng một bài viết chỉ dành cho bạn bè xem không?"
-],
-"form": "single",
-"area": "profile",
-"check": "CHƯA RÕ: Chưa có thông tin về việc thiết lập đối tượng xem riêng cho từng bài viết."
-},
-{
-"id": "APP-163",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Tôi muốn đăng bài dạng bình chọn có nhiều lựa chọn thì được không?"
-],
-"form": "single",
-"area": "profile",
-"check": "KHÔNG CÓ: Chưa có chức năng tạo bài đăng dạng bình chọn hoặc khảo sát."
-},
-{
-"id": "APP-164",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Có thể lưu bài viết của người khác để đọc sau không?"
-],
-"form": "single",
-"area": "profile",
-"check": "KHÔNG CÓ: Chưa có chức năng lưu bài viết riêng được mô tả."
-},
-{
-"id": "APP-165",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Có đăng story 24 giờ giống Facebook được không?"
-],
-"form": "single",
-"area": "profile",
-"check": "KHÔNG CÓ: Chưa có chức năng đăng Story được mô tả."
-},
-{
-"id": "APP-166",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Thông báo iLomi nằm ở đâu?"
-],
-"form": "single",
-"area": "notification",
-"check": "Vào trang Thông báo tại /thong-bao."
-},
-{
-"id": "APP-167",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Tôi muốn gửi ý tưởng cải thiện app cho đội ngũ phát triển thì làm sao?"
-],
-"form": "single",
-"area": "feedback",
-"check": "Sử dụng trang Đề xuất / góp ý tại /de-xuat."
-},
-{
-"id": "APP-168",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Muốn xem những báo cáo mình đã gửi thì vào đâu?"
-],
-"form": "single",
-"area": "feedback",
-"check": "Vào mục Báo cáo của tôi tại /bao-cao-cua-toi."
-},
-{
-"id": "APP-169",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Tôi chưa biết cách sử dụng một chức năng thì xem hướng dẫn ở đâu?"
-],
-"form": "single",
-"area": "help",
-"check": "Vào trang Hướng dẫn tại /huong-dan."
-},
-{
-"id": "APP-170",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Questline là gì vậy?"
-],
-"form": "single",
-"area": "questline",
-"check": "Questline là hệ thống nhiệm vụ giúp người dùng nhận điểm hoạt động."
-},
-{
-"id": "APP-171",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Có thể dùng Lomi để hỏi cách sử dụng các chức năng trong app không?"
-],
-"form": "single",
-"area": "lomi",
-"check": "Có. Lomi có thể hướng dẫn cách sử dụng iLomi."
-},
-{
-"id": "APP-172",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Lomi có phải ChatGPT không?"
-],
-"form": "single",
-"area": "lomi",
-"check": "Không. Lomi chạy trên máy, không sử dụng mô hình AI tạo chữ."
-},
-{
-"id": "APP-173",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Tại sao Lomi không trả lời được một số câu hỏi phức tạp như ChatGPT?"
-],
-"form": "single",
-"area": "lomi",
-"check": "Lomi hoạt động bằng hệ thống xử lý và kiến thức chạy trên máy, không sử dụng mô hình AI tạo chữ nên phạm vi hiểu và trả lời có giới hạn."
-},
-{
-"id": "APP-174",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Lomi có thể tự đặt xe hộ tôi không?"
-],
-"form": "single",
-"area": "lomi",
-"check": "Không có thông tin xác nhận Lomi có quyền thực hiện đặt chuyến. Người dùng cần vào chức năng Đưa đón để đặt xe."
-},
-{
-"id": "APP-175",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Tôi muốn xem cách iLomi xử lý dữ liệu cá nhân thì đọc ở đâu?"
-],
-"form": "single",
-"area": "privacy",
-"check": "Có thể xem Chính sách bảo mật trong app."
-},
-{
-"id": "APP-176",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Tôi muốn bật thông báo tin nhắn nhưng tắt thông báo ưu đãi thì được không?"
-],
-"form": "single",
-"area": "settings",
-"check": "Được. Cài đặt cho phép bật hoặc tắt từng loại thông báo."
-},
-{
-"id": "APP-177",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Tôi muốn đổi trạng thái từ đang hoạt động sang không hoạt động thì ở đâu?"
-],
-"form": "single",
-"area": "settings",
-"check": "Vào Cài đặt và tắt Hiện trạng thái đang hoạt động."
-},
-{
-"id": "APP-178",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Tôi không muốn người khác thấy mình online nhưng vẫn muốn xem họ online được không?"
-],
-"form": "single",
-"area": "settings",
-"check": "Không. Khi tắt trạng thái hoạt động, bạn cũng không thấy trạng thái online của người khác."
-},
-{
-"id": "APP-179",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Tôi muốn biết có ai vừa vào xem hồ sơ của mình không?"
-],
-"form": "single",
-"area": "profile",
-"check": "KHÔNG CÓ: Chưa có chức năng thống kê hoặc hiển thị danh sách người xem hồ sơ."
-},
-{
-"id": "APP-180",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Có thể đặt lịch để bài viết tự đăng vào ngày mai không?"
-],
-"form": "single",
-"area": "profile",
-"check": "KHÔNG CÓ: Chưa có chức năng lên lịch đăng bài được mô tả."
-},
-{
-"id": "APP-181",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"a muon doi mk thi lam sao"
-],
-"form": "single",
-"area": "account",
-"check": "Có thể đổi mật khẩu trong tài khoản. Nếu quên mật khẩu thì khôi phục qua email, số điện thoại đã khai hoặc liên hệ admin."
-},
-{
-"id": "APP-182",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"quen pass r lay lai sao e"
-],
-"form": "single",
-"area": "account",
-"check": "Khôi phục mật khẩu qua email hoặc số điện thoại đã khai báo, hoặc liên hệ admin."
-},
-{
-"id": "APP-183",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"ko doi dc ten dang nhap ha"
-],
-"form": "single",
-"area": "account",
-"check": "Đúng. Tên đăng nhập hiện không đổi được."
-},
-{
-"id": "APP-184",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"dang ky xong sao van chua vao dc cong dong"
-],
-"form": "single",
-"area": "community",
-"check": "Cần chờ Ban quản trị duyệt tài khoản. Cộng đồng chỉ dành cho tài khoản đã được duyệt."
-},
-{
-"id": "APP-185",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"tat onl thi minh co thay nguoi khac onl nua ko"
-],
-"form": "single",
-"area": "settings",
-"check": "Không. Tắt trạng thái hoạt động thì cả hai bên đều không thấy trạng thái online của nhau."
-},
-{
-"id": "APP-186",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"anh up len co bi mo hay be hinh ko e"
-],
-"form": "single",
-"area": "profile",
-"check": "Ảnh được thu nhỏ kích thước để tải nhanh nhưng không làm mờ ảnh."
-},
-{
-"id": "APP-187",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"dang bai dc may tam hinh z"
-],
-"form": "single",
-"area": "profile",
-"check": "Mỗi bài đăng được tối đa 10 ảnh."
-},
-{
-"id": "APP-188",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"xoa bai roi lay lai dc ko a lo tay xoa mat tấm hinh"
-],
-"form": "single",
-"area": "profile",
-"check": "Không. Bài viết đã xóa không thể khôi phục. Nếu chỉ muốn bỏ một ảnh thì có thể sửa bài và xóa riêng ảnh đó."
-},
-{
-"id": "APP-189",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"chan no roi no con coi dc bai minh hk"
-],
-"form": "single",
-"area": "privacy",
-"check": "Không. Chặn người dùng khiến hai bên không thể xem bài của nhau."
-},
-{
-"id": "APP-190",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"quet nham roi lam sao quay lai z e"
-],
-"form": "single",
-"area": "swipe",
-"check": "Nhấn nút ↺ để hoàn tác lượt quẹt nhầm."
-},
-{
-"id": "APP-191",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"het luot quet khi nao reset vay"
-],
-"form": "single",
-"area": "swipe",
-"check": "Lượt quẹt được tính lại theo giờ Việt Nam. Tài khoản thường có 10 lượt mỗi ngày."
-},
-{
-"id": "APP-192",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"nhan uu dai xong xem ma o dau ta"
-],
-"form": "single",
-"area": "promotion",
-"check": "Vào mục ưu đãi đã nhận để xem lại mã."
-},
-{
-"id": "APP-193",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"gui video cho ban trong chat dc ko hay phai gui link"
-],
-"form": "single",
-"area": "chat",
-"check": "Chưa hỗ trợ tải video trực tiếp trong chat. Có thể dán link YouTube hoặc TikTok."
-},
-{
-"id": "APP-194",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"da gui voi da xem khac nhau sao e"
-],
-"form": "single",
-"area": "chat",
-"check": "Đã gửi nghĩa là người kia chưa xem tin nhắn cuối bạn gửi. Đã xem lúc... nghĩa là họ đã xem và có thời điểm xem."
-},
-{
-"id": "APP-195",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"hom qua a bam nham bo qua mot nguoi dang can tim viec, gio muon thay lai thi lam sao"
-],
-"form": "single",
-"area": "swipe",
-"check": "Người đã bỏ qua sẽ xuất hiện lại sau 48 giờ."
-},
-{
-"id": "APP-196",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"tối qua a đang nói chuyện với người quen mà lỡ chặn mất, giờ không thấy họ đâu nữa, có cách nào mở lại không"
-],
-"form": "single",
-"area": "privacy",
-"check": "Có thể sử dụng chức năng bỏ chặn. Khi đã bỏ chặn, hai bên có thể tương tác trở lại theo các chức năng được hỗ trợ."
-},
-{
-"id": "APP-197",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"A muốn hỏi cái này, trên Zalo có xóa tin nhắn hai bên được, vậy iLomi có giống vậy không?"
-],
-"form": "single",
-"area": "external",
-"check": "Không nên nhận nhầm tính năng của Zalo sang iLomi. iLomi có xóa cuộc trò chuyện nhưng chưa có thông tin xác nhận xóa tin nhắn riêng lẻ ở cả hai phía."
-},
-{
-"id": "APP-198",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Facebook có story 24 tiếng, còn iLomi đăng story được không em?"
-],
-"form": "single",
-"area": "external",
-"check": "Không. iLomi chưa có chức năng Story theo mô tả hiện tại."
-},
-{
-"id": "APP-199",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Tôi đặt xe trên Grab rồi có xem được tài xế trên bản đồ không, iLomi có tương tự không?"
-],
-"form": "single",
-"area": "external",
-"check": "Không được nhận vơ tính năng của Grab. iLomi có chức năng theo dõi tài xế đang tới, nhưng chi tiết bản đồ theo dõi chưa được mô tả đầy đủ."
-},
-{
-"id": "APP-200",
-"g": "APP",
-"expect": "faq",
-"turns": [
-"Hôm qua tôi đang chat với bạn thì tự nhiên muốn gửi một video TikTok, không biết có phải iLomi bị lỗi không hay ứng dụng không hỗ trợ vậy?"
-],
-"form": "single",
-"area": "chat",
-"check": "Không phải lỗi theo mô tả hiện tại. iLomi chưa hỗ trợ tải video trực tiếp trong chat, nhưng có thể dán liên kết TikTok hoặc YouTube."
-}
+ {
+  "id": "APP-001",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Làm sao đăng ký tài khoản iLomi vậy?"
+  ],
+  "form": "single",
+  "area": "account",
+  "check": "Đăng ký bằng tên đăng nhập và mật khẩu hoặc đăng nhập bằng Google. Tài khoản mới cần Ban quản trị duyệt thủ công."
+ },
+ {
+  "id": "APP-002",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Tôi đăng ký xong rồi mà sao vẫn chưa vào được app?"
+  ],
+  "form": "single",
+  "area": "account",
+  "check": "Tài khoản mới phải chờ Ban quản trị duyệt thủ công trước khi sử dụng các chức năng yêu cầu tài khoản đã duyệt."
+ },
+ {
+  "id": "APP-003",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "iLomi có bắt buộc phải đủ 18 tuổi mới được đăng ký không?"
+  ],
+  "form": "single",
+  "area": "account",
+  "check": "Có. iLomi chỉ dành cho người từ đủ 18 tuổi. Ngày sinh được dùng để kiểm tra tuổi và không công khai."
+ },
+ {
+  "id": "APP-004",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Tôi có thể đăng ký bằng tài khoản Google thay vì mật khẩu không?"
+  ],
+  "form": "single",
+  "area": "account",
+  "check": "Có. iLomi hỗ trợ đăng ký hoặc đăng nhập bằng Google."
+ },
+ {
+  "id": "APP-005",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Quên mật khẩu thì lấy lại bằng cách nào?"
+  ],
+  "form": "single",
+  "area": "account",
+  "check": "Có thể khôi phục qua email hoặc số điện thoại đã khai báo, hoặc liên hệ admin."
+ },
+ {
+  "id": "APP-006",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Tên đăng nhập có đổi được sau khi tạo tài khoản không?"
+  ],
+  "form": "single",
+  "area": "account",
+  "check": "Không. Tên đăng nhập hiện không đổi được."
+ },
+ {
+  "id": "APP-007",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Nếu không muốn dùng iLomi nữa thì xóa tài khoản ở đâu?"
+  ],
+  "form": "single",
+  "area": "account",
+  "check": "Có chức năng xóa tài khoản. Lưu ý xóa tài khoản là không thể khôi phục."
+ },
+ {
+  "id": "APP-008",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Tôi chỉ muốn thoát ra khỏi tài khoản chứ không xóa thì làm sao?"
+  ],
+  "form": "single",
+  "area": "account",
+  "check": "Sử dụng chức năng đăng xuất. Đăng xuất khác với xóa tài khoản."
+ },
+ {
+  "id": "APP-009",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "iLomi có mất phí sử dụng không?"
+  ],
+  "form": "single",
+  "area": "membership",
+  "check": "Có thể sử dụng app miễn phí. Membership là gói mở khóa thêm quyền lợi."
+ },
+ {
+  "id": "APP-010",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Tài khoản mới có được dùng Membership miễn phí không?"
+  ],
+  "form": "single",
+  "area": "membership",
+  "check": "Có. Tài khoản mới được duyệt sẽ có 3 tháng Membership miễn phí."
+ },
+ {
+  "id": "APP-011",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Membership có những quyền lợi gì?"
+  ],
+  "form": "single",
+  "area": "membership",
+  "check": "Membership mở khóa nhận ưu đãi, quẹt không giới hạn và cho phép chủ quán đăng ưu đãi mới."
+ },
+ {
+  "id": "APP-012",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Hết 3 tháng Membership miễn phí thì sao?"
+  ],
+  "form": "single",
+  "area": "membership",
+  "check": "CHƯA RÕ: Quyền lợi sau khi hết thời gian Membership miễn phí và cách gia hạn chưa được mô tả đầy đủ."
+ },
+ {
+  "id": "APP-013",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Làm sao cài iLomi ra màn hình chính điện thoại?"
+  ],
+  "form": "single",
+  "area": "account",
+  "check": "iLomi là PWA, có thể cài lên màn hình chính điện thoại để sử dụng như ứng dụng."
+ },
+ {
+  "id": "APP-014",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "App có tự cập nhật phiên bản mới không?"
+  ],
+  "form": "single",
+  "area": "account",
+  "check": "Để cập nhật phiên bản mới, hãy đóng hẳn ứng dụng rồi mở lại."
+ },
+ {
+  "id": "APP-015",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Tôi muốn chuyển giao diện từ sáng sang tối thì làm ở đâu?"
+  ],
+  "form": "single",
+  "area": "settings",
+  "check": "Vào Cài đặt và chọn giao diện sáng hoặc tối."
+ },
+ {
+  "id": "APP-016",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Có thể đổi ngôn ngữ app sang tiếng Anh không?"
+  ],
+  "form": "single",
+  "area": "settings",
+  "check": "Có. Trong Cài đặt có lựa chọn ngôn ngữ Việt hoặc Anh."
+ },
+ {
+  "id": "APP-017",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "iLomi có chỉnh được múi giờ không?"
+  ],
+  "form": "single",
+  "area": "settings",
+  "check": "Có. Cài đặt hỗ trợ thay đổi múi giờ."
+ },
+ {
+  "id": "APP-018",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Tôi không muốn nhận thông báo ưu đãi nữa, tắt được không?"
+  ],
+  "form": "single",
+  "area": "settings",
+  "check": "Có. Cài đặt cho phép bật hoặc tắt từng loại thông báo."
+ },
+ {
+  "id": "APP-019",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Làm sao tắt chia sẻ vị trí của mình?"
+  ],
+  "form": "single",
+  "area": "settings",
+  "check": "Vào Cài đặt và tắt chia sẻ vị trí."
+ },
+ {
+  "id": "APP-020",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Tắt trạng thái hoạt động thì người khác còn thấy tôi online không?"
+  ],
+  "form": "single",
+  "area": "settings",
+  "check": "Không. Khi tắt trạng thái hoạt động, người khác không thấy bạn online và bạn cũng không thấy trạng thái online của họ."
+ },
+ {
+  "id": "APP-021",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Tắt online có làm tôi không nhìn thấy trạng thái online của người khác luôn không?"
+  ],
+  "form": "single",
+  "area": "settings",
+  "check": "Có. Đây là cơ chế hai chiều, tắt trạng thái hoạt động thì cả hai phía đều không nhìn thấy trạng thái online."
+ },
+ {
+  "id": "APP-022",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Tôi muốn xem quy định sử dụng iLomi thì vào đâu?"
+  ],
+  "form": "single",
+  "area": "account",
+  "check": "Có thể xem trang Điều khoản trong app."
+ },
+ {
+  "id": "APP-023",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Chính sách bảo mật với chính sách cookie có trong app không?"
+  ],
+  "form": "single",
+  "area": "account",
+  "check": "Có. iLomi có trang Chính sách bảo mật và Chính sách cookie."
+ },
+ {
+  "id": "APP-024",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Có thể vừa dùng điện thoại vừa đăng nhập iLomi trên máy tính không?"
+  ],
+  "form": "single",
+  "area": "account",
+  "check": "CHƯA RÕ: Số thiết bị được đăng nhập đồng thời và chính sách đăng nhập nhiều thiết bị chưa được mô tả."
+ },
+ {
+  "id": "APP-025",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Tôi muốn biết tài khoản của mình đã được admin duyệt chưa thì xem ở đâu?"
+  ],
+  "form": "single",
+  "area": "account",
+  "check": "CHƯA RÕ: Vị trí hiển thị trạng thái duyệt tài khoản và cách kiểm tra tiến trình chưa được mô tả."
+ },
+ {
+  "id": "APP-026",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Có thể đổi email hoặc số điện thoại đã đăng ký không?"
+  ],
+  "form": "single",
+  "area": "account",
+  "check": "CHƯA RÕ: Chưa có thông tin về chức năng thay đổi email hoặc số điện thoại."
+ },
+ {
+  "id": "APP-027",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Có cách nào xác minh danh tính bằng căn cước công dân không?"
+  ],
+  "form": "single",
+  "area": "account",
+  "check": "CHƯA RÕ: Quy trình xác minh danh tính bằng giấy tờ chưa được mô tả."
+ },
+ {
+  "id": "APP-028",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Tôi bị từ chối tài khoản thì có đăng ký lại được không?"
+  ],
+  "form": "single",
+  "area": "account",
+  "check": "CHƯA RÕ: Chưa có thông tin về quy trình đăng ký lại sau khi bị từ chối."
+ },
+ {
+  "id": "APP-029",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "App có hỗ trợ khôi phục tài khoản sau khi đã xóa không?"
+  ],
+  "form": "single",
+  "area": "account",
+  "check": "Không. Xóa tài khoản là không thể khôi phục."
+ },
+ {
+  "id": "APP-030",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Điểm hoạt động dùng để làm gì vậy?"
+  ],
+  "form": "single",
+  "area": "account",
+  "check": "iLomi có hệ thống điểm và cấp bậc hoạt động. Công dụng và cách quy đổi điểm cần xem trong hướng dẫn nếu có thông tin chi tiết."
+ },
+ {
+  "id": "APP-031",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Muốn tìm quán cà phê ở Đà Lạt thì vào đâu?"
+  ],
+  "form": "single",
+  "area": "explore",
+  "check": "Vào Khám phá tại /kham-pha, chọn loại hình ăn uống để tìm quán."
+ },
+ {
+  "id": "APP-032",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Khám phá có những danh mục nào?"
+  ],
+  "form": "single",
+  "area": "explore",
+  "check": "Có 9 loại: ăn uống, dịch vụ, lưu trú, du lịch, sáng tạo nội dung, freelance, môi giới, mua sắm và khác."
+ },
+ {
+  "id": "APP-033",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Có lọc quán gần vị trí hiện tại được không?"
+  ],
+  "form": "single",
+  "area": "explore",
+  "check": "Có. Khám phá hỗ trợ lọc địa điểm gần mình. Cần bật chia sẻ vị trí nếu muốn sử dụng chức năng liên quan đến vị trí."
+ },
+ {
+  "id": "APP-034",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Làm sao biết quán đang mở cửa hay đã đóng?"
+  ],
+  "form": "single",
+  "area": "explore",
+  "check": "Trong Khám phá có thể xem trạng thái đang mở hoặc đóng của doanh nghiệp."
+ },
+ {
+  "id": "APP-035",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Tìm địa chỉ quán bằng bản đồ được không?"
+  ],
+  "form": "single",
+  "area": "explore",
+  "check": "Được. Khám phá có chức năng bản đồ để xem vị trí doanh nghiệp."
+ },
+ {
+  "id": "APP-036",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Trang của một doanh nghiệp có những thông tin gì?"
+  ],
+  "form": "single",
+  "area": "explore",
+  "check": "Có thể xem ảnh, giờ mở cửa, vị trí, ưu đãi và đánh giá của doanh nghiệp."
+ },
+ {
+  "id": "APP-037",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Tôi muốn viết đánh giá cho quán vừa ăn thì làm thế nào?"
+  ],
+  "form": "single",
+  "area": "explore",
+  "check": "Vào trang doanh nghiệp và sử dụng chức năng viết đánh giá."
+ },
+ {
+  "id": "APP-038",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Chủ quán có được phản hồi đánh giá của khách không?"
+  ],
+  "form": "single",
+  "area": "explore",
+  "check": "Có. Chủ doanh nghiệp có thể trả lời đánh giá."
+ },
+ {
+  "id": "APP-039",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Tôi muốn theo dõi một quán để xem thông tin mới thì làm sao?"
+  ],
+  "form": "single",
+  "area": "explore",
+  "check": "Vào trang doanh nghiệp và chọn theo dõi doanh nghiệp."
+ },
+ {
+  "id": "APP-040",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Theo dõi quán có giống theo dõi một người dùng không?"
+  ],
+  "form": "single",
+  "area": "explore",
+  "check": "Không. Theo dõi doanh nghiệp và theo dõi hồ sơ cá nhân là hai chức năng khác nhau."
+ },
+ {
+  "id": "APP-041",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Khách quen với Tin dùng là gì?"
+  ],
+  "form": "single",
+  "area": "explore",
+  "check": "Trang doanh nghiệp có chức năng Khách quen / Tin dùng. Tiêu chí và cơ chế cụ thể chưa được mô tả."
+ },
+ {
+  "id": "APP-042",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Có thể lưu quán vào danh sách yêu thích riêng không?"
+  ],
+  "form": "single",
+  "area": "explore",
+  "check": "KHÔNG CÓ: Chưa có mục lưu hoặc yêu thích địa điểm riêng. Có thể theo dõi doanh nghiệp thay thế."
+ },
+ {
+  "id": "APP-043",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Tôi muốn tìm nhà nghỉ thì chọn mục nào?"
+  ],
+  "form": "single",
+  "area": "explore",
+  "check": "Chọn danh mục lưu trú trong Khám phá."
+ },
+ {
+  "id": "APP-044",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Muốn tìm người làm thiết kế tự do thì tìm ở đâu?"
+  ],
+  "form": "single",
+  "area": "explore",
+  "check": "Trong Khám phá có danh mục freelance và sáng tạo nội dung."
+ },
+ {
+  "id": "APP-045",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Tìm người môi giới nhà đất trên iLomi được không?"
+  ],
+  "form": "single",
+  "area": "explore",
+  "check": "Có. Khám phá có danh mục môi giới."
+ },
+ {
+  "id": "APP-046",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Nếu quán đổi địa chỉ thì có cập nhật được trên trang doanh nghiệp không?"
+  ],
+  "form": "single",
+  "area": "business",
+  "check": "Chủ doanh nghiệp có thể sửa thông tin doanh nghiệp. Việc thay đổi địa chỉ và ghim lại vị trí bản đồ có thể thực hiện trong phần quản lý doanh nghiệp."
+ },
+ {
+  "id": "APP-047",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Đánh giá quán của tôi có bị chủ quán xóa không?"
+  ],
+  "form": "single",
+  "area": "explore",
+  "check": "CHƯA RÕ: Quyền xóa hoặc ẩn đánh giá của chủ doanh nghiệp chưa được mô tả."
+ },
+ {
+  "id": "APP-048",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Tôi theo dõi một quán thì quán có biết tài khoản của tôi không?"
+  ],
+  "form": "single",
+  "area": "explore",
+  "check": "CHƯA RÕ: Thông tin hiển thị cho chủ doanh nghiệp về danh sách người theo dõi chưa được mô tả."
+ },
+ {
+  "id": "APP-049",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Có thể tìm quán bằng tên cụ thể thay vì chọn danh mục không?"
+  ],
+  "form": "single",
+  "area": "explore",
+  "check": "CHƯA RÕ: Chức năng tìm kiếm theo tên doanh nghiệp chưa được mô tả chi tiết."
+ },
+ {
+  "id": "APP-050",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Nếu quán ghi giờ mở cửa sai thì tôi báo ở đâu?"
+  ],
+  "form": "single",
+  "area": "explore",
+  "check": "Có thể sử dụng chức năng báo cáo nội dung hoặc doanh nghiệp nếu thông tin có vấn đề."
+ },
+ {
+  "id": "APP-051",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Muốn đăng ký quán của mình lên iLomi thì làm sao?"
+  ],
+  "form": "single",
+  "area": "business",
+  "check": "Vào chức năng đăng doanh nghiệp và gửi thông tin để Ban quản trị duyệt thủ công."
+ },
+ {
+  "id": "APP-052",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Đăng doanh nghiệp có cần phải có cửa hàng thật không?"
+  ],
+  "form": "single",
+  "area": "business",
+  "check": "Không bắt buộc. iLomi cho phép đăng doanh nghiệp bán hàng online không cần cửa hàng."
+ },
+ {
+  "id": "APP-053",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Một người có thể đăng nhiều cửa hàng không?"
+  ],
+  "form": "single",
+  "area": "business",
+  "check": "Có. Một tài khoản có thể tạo nhiều doanh nghiệp."
+ },
+ {
+  "id": "APP-054",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Đăng doanh nghiệp xong có xuất hiện ngay không?"
+  ],
+  "form": "single",
+  "area": "business",
+  "check": "Không nhất thiết. Doanh nghiệp cần admin duyệt thủ công, có thể được yêu cầu bổ sung thông tin hoặc bị từ chối."
+ },
+ {
+  "id": "APP-055",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Tôi có thể sửa thông tin quán sau khi đã được duyệt không?"
+  ],
+  "form": "single",
+  "area": "business",
+  "check": "Có. Chủ doanh nghiệp có thể sửa thông tin doanh nghiệp."
+ },
+ {
+  "id": "APP-056",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Có thể thêm nhiều hình ảnh cho doanh nghiệp không?"
+  ],
+  "form": "single",
+  "area": "business",
+  "check": "Có. Chức năng quản lý doanh nghiệp hỗ trợ thêm ảnh. Số lượng tối đa chưa được mô tả."
+ },
+ {
+  "id": "APP-057",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Tôi bán đồ online ở nhà, không có cửa hàng, có đăng được không?"
+  ],
+  "form": "single",
+  "area": "business",
+  "check": "Có. iLomi hỗ trợ doanh nghiệp bán online không cần cửa hàng vật lý."
+ },
+ {
+  "id": "APP-058",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Làm sao ghim vị trí quán trên bản đồ?"
+  ],
+  "form": "single",
+  "area": "business",
+  "check": "Trong phần quản lý doanh nghiệp có chức năng ghim vị trí bản đồ."
+ },
+ {
+  "id": "APP-059",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Tôi muốn đăng một chương trình giảm giá cho quán thì làm sao?"
+  ],
+  "form": "single",
+  "area": "business",
+  "check": "Chủ doanh nghiệp có thể đăng ưu đãi trong phần quản lý doanh nghiệp."
+ },
+ {
+  "id": "APP-060",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Có thể gửi thông báo ưu đãi mới cho người theo dõi quán không?"
+  ],
+  "form": "single",
+  "area": "business",
+  "check": "Có. Doanh nghiệp có thể gửi thông báo ưu đãi đến người theo dõi."
+ },
+ {
+  "id": "APP-061",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Mã PIN của quán dùng để làm gì?"
+  ],
+  "form": "single",
+  "area": "business",
+  "check": "Mã PIN được quán nhập để xác nhận mã ưu đãi mà khách đã nhận."
+ },
+ {
+  "id": "APP-062",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Tôi muốn thay mã PIN xác nhận ưu đãi thì làm thế nào?"
+  ],
+  "form": "single",
+  "area": "business",
+  "check": "Chủ doanh nghiệp có thể đặt hoặc đổi mã PIN trong phần quản lý doanh nghiệp."
+ },
+ {
+  "id": "APP-063",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Khách nhận ưu đãi rồi đưa mã cho nhân viên, nhân viên nhập PIN của quán đúng không?"
+  ],
+  "form": "single",
+  "area": "business",
+  "check": "Đúng. Khách nhận mã ưu đãi và quán nhập mã PIN của quán để xác nhận."
+ },
+ {
+  "id": "APP-064",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Quán không thực hiện đúng chương trình giảm giá thì khách làm gì?"
+  ],
+  "form": "single",
+  "area": "promotion",
+  "check": "Khách có thể báo cáo doanh nghiệp hoặc ưu đãi không được thực hiện đúng."
+ },
+ {
+  "id": "APP-065",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Tôi nhận ưu đãi rồi mà quên mã, xem lại ở đâu?"
+  ],
+  "form": "single",
+  "area": "promotion",
+  "check": "Có thể xem lại mã trong mục ưu đãi đã nhận."
+ },
+ {
+  "id": "APP-066",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Mã giảm giá có thời hạn sử dụng không?"
+  ],
+  "form": "single",
+  "area": "promotion",
+  "check": "Có. Mã ưu đãi có thời hạn."
+ },
+ {
+  "id": "APP-067",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Nhận mã ưu đãi xong có phải trả tiền ngay không?"
+  ],
+  "form": "single",
+  "area": "promotion",
+  "check": "Mô tả hiện tại cho biết bấm nhận để nhận mã và đưa quán xác nhận bằng PIN. Không có thông tin về thanh toán qua app."
+ },
+ {
+  "id": "APP-068",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Tài khoản thường có nhận ưu đãi được không?"
+  ],
+  "form": "single",
+  "area": "membership",
+  "check": "Nhận ưu đãi là một quyền lợi được mở khóa bằng Membership."
+ },
+ {
+  "id": "APP-069",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Chủ quán tài khoản thường có đăng ưu đãi mới được không?"
+  ],
+  "form": "single",
+  "area": "membership",
+  "check": "Đăng ưu đãi mới là quyền lợi Membership. Tài khoản thường không có quyền lợi mở khóa này theo mô tả."
+ },
+ {
+  "id": "APP-070",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Tôi muốn chuyển quyền quản lý doanh nghiệp cho người khác thì làm sao?"
+  ],
+  "form": "single",
+  "area": "business",
+  "check": "CHƯA RÕ: Chức năng chuyển quyền sở hữu hoặc quản lý doanh nghiệp chưa được mô tả."
+ },
+ {
+  "id": "APP-071",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Có thể xóa doanh nghiệp đã đăng không?"
+  ],
+  "form": "single",
+  "area": "business",
+  "check": "CHƯA RÕ: Chức năng xóa hoặc ngừng hoạt động doanh nghiệp chưa được mô tả."
+ },
+ {
+  "id": "APP-072",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Tôi muốn xem lịch sử khách đã dùng mã giảm giá thì được không?"
+  ],
+  "form": "single",
+  "area": "business",
+  "check": "CHƯA RÕ: Chưa có thông tin về lịch sử sử dụng ưu đãi dành cho chủ quán."
+ },
+ {
+  "id": "APP-073",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Khách có thể dùng một mã ưu đãi nhiều lần không?"
+  ],
+  "form": "single",
+  "area": "promotion",
+  "check": "CHƯA RÕ: Số lần sử dụng tối đa của mỗi mã ưu đãi chưa được mô tả."
+ },
+ {
+  "id": "APP-074",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Mã ưu đãi hết hạn rồi có xin gia hạn được không?"
+  ],
+  "form": "single",
+  "area": "promotion",
+  "check": "CHƯA RÕ: Chưa có thông tin về gia hạn mã ưu đãi."
+ },
+ {
+  "id": "APP-075",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Tôi muốn tìm việc làm ở Đà Lạt thì vào mục nào?"
+  ],
+  "form": "single",
+  "area": "swipe",
+  "check": "Có thể sử dụng Quẹt để kết nối nhu cầu tìm việc, hoặc vào Cộng đồng và chọn phòng Việc làm."
+ },
+ {
+  "id": "APP-076",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Quẹt trên iLomi là để làm quen hay còn dùng mục đích khác?"
+  ],
+  "form": "single",
+  "area": "swipe",
+  "check": "Quẹt hỗ trợ kết nối kết bạn, mua bán, cho thuê nhà, đồ đạc, tìm việc và tuyển người."
+ },
+ {
+  "id": "APP-077",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Tài khoản thường được quẹt bao nhiêu lần mỗi ngày?"
+  ],
+  "form": "single",
+  "area": "swipe",
+  "check": "Tài khoản thường được 10 lượt quẹt mỗi ngày. Membership được quẹt không giới hạn."
+ },
+ {
+  "id": "APP-078",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Tôi mua Membership thì quẹt có giới hạn nữa không?"
+  ],
+  "form": "single",
+  "area": "swipe",
+  "check": "Không. Membership cho phép quẹt không giới hạn."
+ },
+ {
+  "id": "APP-079",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Hết lượt quẹt thì khi nào được quẹt tiếp?"
+  ],
+  "form": "single",
+  "area": "swipe",
+  "check": "Lượt quẹt được tính lại theo giờ Việt Nam. Thời điểm cụ thể cần căn cứ vào cơ chế tính lượt của app."
+ },
+ {
+  "id": "APP-080",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Có lọc người theo độ tuổi trong Quẹt không?"
+  ],
+  "form": "single",
+  "area": "swipe",
+  "check": "Có. Quẹt hỗ trợ lọc theo tuổi và khoảng cách."
+ },
+ {
+  "id": "APP-081",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Tôi lỡ bấm thích một người, có thu hồi được không?"
+  ],
+  "form": "single",
+  "area": "swipe",
+  "check": "CHƯA RÕ: Mô tả chỉ xác nhận có hoàn tác khi quẹt nhầm bằng nút ↺, chưa làm rõ việc thu hồi lượt thích sau khi đã quẹt."
+ },
+ {
+  "id": "APP-082",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Tôi bỏ qua ai đó rồi, bao lâu người đó mới hiện lại?"
+  ],
+  "form": "single",
+  "area": "swipe",
+  "check": "Người đã bị bỏ qua sẽ xuất hiện lại sau 48 giờ."
+ },
+ {
+  "id": "APP-083",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Có cách nào hoàn tác lượt quẹt nhầm không?"
+  ],
+  "form": "single",
+  "area": "swipe",
+  "check": "Có. Sử dụng nút ↺ để hoàn tác lượt quẹt nhầm."
+ },
+ {
+  "id": "APP-084",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Hai người cùng bấm thích nhau thì chuyện gì xảy ra?"
+  ],
+  "form": "single",
+  "area": "swipe",
+  "check": "Hai bên cùng thích thì trở thành Kết nối và có thể nhắn tin với nhau."
+ },
+ {
+  "id": "APP-085",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Nếu không muốn tiếp tục tìm việc thì có xóa nhu cầu được không?"
+  ],
+  "form": "single",
+  "area": "swipe",
+  "check": "Có. Người dùng có thể sửa, tạm dừng hoặc xóa nhu cầu."
+ },
+ {
+  "id": "APP-086",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Tạm dừng nhu cầu thì có cần tạo lại từ đầu khi muốn sử dụng tiếp không?"
+  ],
+  "form": "single",
+  "area": "swipe",
+  "check": "CHƯA RÕ: Chưa có mô tả về cách kích hoạt lại nhu cầu sau khi tạm dừng."
+ },
+ {
+  "id": "APP-087",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Tôi có thể đăng cùng lúc nhu cầu tìm việc và tìm phòng trọ không?"
+  ],
+  "form": "single",
+  "area": "swipe",
+  "check": "CHƯA RÕ: Chưa có thông tin về số lượng nhu cầu tối đa một tài khoản được đăng đồng thời."
+ },
+ {
+  "id": "APP-088",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Quẹt có cho biết chính xác địa chỉ nhà người kia không?"
+  ],
+  "form": "single",
+  "area": "swipe",
+  "check": "Mô tả chỉ xác nhận có bộ lọc khoảng cách, không xác nhận hiển thị địa chỉ chính xác của người dùng."
+ },
+ {
+  "id": "APP-089",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Người khác có nhìn thấy tôi đã thích họ không?"
+  ],
+  "form": "single",
+  "area": "swipe",
+  "check": "CHƯA RÕ: Chưa có thông tin về việc hiển thị lượt thích đơn phương cho người nhận."
+ },
+ {
+  "id": "APP-090",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Nếu đã kết nối rồi mà một người không muốn nói chuyện nữa thì sao?"
+  ],
+  "form": "single",
+  "area": "swipe",
+  "check": "CHƯA RÕ: Chưa có mô tả về chức năng hủy kết nối hoặc xóa kết nối trong Quẹt."
+ },
+ {
+  "id": "APP-091",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "iLomi có đặt xe đi sân bay được không?"
+  ],
+  "form": "single",
+  "area": "transport",
+  "check": "Có thể đặt chuyến đưa đón với giới hạn tối đa 200 km mỗi chuyến."
+ },
+ {
+  "id": "APP-092",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Đặt xe trên iLomi có biết trước giá không?"
+  ],
+  "form": "single",
+  "area": "transport",
+  "check": "App hiển thị giá tham khảo theo quãng đường, gồm giá mở cửa, giá mỗi km và phụ phí hàng cồng kềnh nếu có."
+ },
+ {
+  "id": "APP-093",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Giá app hiện ra có phải giá cuối cùng phải trả không?"
+  ],
+  "form": "single",
+  "area": "transport",
+  "check": "Không. Giá hiển thị chỉ là giá tham khảo, giá cuối cùng do tài xế và khách thỏa thuận."
+ },
+ {
+  "id": "APP-094",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Thanh toán tiền xe bằng cách nào?"
+  ],
+  "form": "single",
+  "area": "transport",
+  "check": "Khách trả tiền mặt trực tiếp cho tài xế."
+ },
+ {
+  "id": "APP-095",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "iLomi có thu hoa hồng trên mỗi chuyến xe không?"
+  ],
+  "form": "single",
+  "area": "transport",
+  "check": "Theo mô tả, app không thu phí chuyến đi."
+ },
+ {
+  "id": "APP-096",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Tôi muốn hủy chuyến đã đặt thì có được không?"
+  ],
+  "form": "single",
+  "area": "transport",
+  "check": "Có. iLomi hỗ trợ hủy chuyến."
+ },
+ {
+  "id": "APP-097",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Có theo dõi được tài xế đang đến đón không?"
+  ],
+  "form": "single",
+  "area": "transport",
+  "check": "Có. App hỗ trợ theo dõi tài xế đang tới."
+ },
+ {
+  "id": "APP-098",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Tôi muốn đăng ký chạy xe trên iLomi thì làm thế nào?"
+  ],
+  "form": "single",
+  "area": "transport",
+  "check": "Có chức năng đăng ký làm tài xế để tham gia nhận chuyến."
+ },
+ {
+  "id": "APP-099",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Tài xế có nhận được toàn bộ tiền chuyến đi không?"
+  ],
+  "form": "single",
+  "area": "transport",
+  "check": "Có. Theo mô tả, tài xế nhận 100% tiền chuyến đi."
+ },
+ {
+  "id": "APP-100",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Chuyến đi dài hơn 200 km có đặt được không?"
+  ],
+  "form": "single",
+  "area": "transport",
+  "check": "Không. Giới hạn tối đa là 200 km mỗi chuyến."
+ },
+ {
+  "id": "APP-101",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "iLomi có giao đồ ăn không hay chỉ đưa đón người?"
+  ],
+  "form": "single",
+  "area": "transport",
+  "check": "Có cả chức năng đặt xe và giao hàng."
+ },
+ {
+  "id": "APP-102",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Giá giao hàng có tính phụ phí nếu hàng cồng kềnh không?"
+  ],
+  "form": "single",
+  "area": "transport",
+  "check": "Có. Giá tham khảo có thể bao gồm phụ phí hàng cồng kềnh."
+ },
+ {
+  "id": "APP-103",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Tài xế yêu cầu tôi trả thêm tiền ngoài giá đã thỏa thuận thì sao?"
+  ],
+  "form": "single",
+  "area": "transport",
+  "check": "Giá cuối cùng do hai bên thỏa thuận. Nếu phát sinh tranh chấp hoặc có dấu hiệu bất thường, người dùng có thể báo cáo."
+ },
+ {
+  "id": "APP-104",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Tip ủng hộ app có bắt buộc không?"
+  ],
+  "form": "single",
+  "area": "transport",
+  "check": "CHƯA RÕ: Mô tả có chức năng tip ủng hộ app nhưng chưa nêu rõ mức độ bắt buộc."
+ },
+ {
+  "id": "APP-105",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Tôi có thể trả tiền chuyến đi bằng chuyển khoản ngân hàng không?"
+  ],
+  "form": "single",
+  "area": "transport",
+  "check": "CHƯA RÕ: Phương thức thanh toán được mô tả là tiền mặt cho tài xế, chưa có thông tin xác nhận thanh toán chuyển khoản."
+ },
+ {
+  "id": "APP-106",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Nếu tài xế nhận chuyến rồi không đến thì báo ai?"
+  ],
+  "form": "single",
+  "area": "transport",
+  "check": "Có thể sử dụng chức năng báo cáo người dùng hoặc gửi đề xuất/góp ý cho app. Quy trình xử lý riêng trường hợp tài xế không đến chưa được mô tả."
+ },
+ {
+  "id": "APP-107",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Muốn nhắn tin riêng cho một người thì vào đâu?"
+  ],
+  "form": "single",
+  "area": "chat",
+  "check": "Sử dụng Tin nhắn tại /tin-nhan. Hai người có thể nhắn tin riêng khi đã kết nối."
+ },
+ {
+  "id": "APP-108",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "iLomi có tạo nhóm chat được không?"
+  ],
+  "form": "single",
+  "area": "chat",
+  "check": "Có. iLomi hỗ trợ nhắn tin nhóm."
+ },
+ {
+  "id": "APP-109",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Có gửi hình ảnh trong tin nhắn được không?"
+  ],
+  "form": "single",
+  "area": "chat",
+  "check": "Có. Tin nhắn hỗ trợ gửi ảnh."
+ },
+ {
+  "id": "APP-110",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Tôi gửi video trực tiếp trong chat được không?"
+  ],
+  "form": "single",
+  "area": "chat",
+  "check": "Không. Hiện chưa hỗ trợ tải video trực tiếp. Có thể dán liên kết YouTube hoặc TikTok."
+ },
+ {
+  "id": "APP-111",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Muốn gọi video cho người đang nhắn tin thì làm sao?"
+  ],
+  "form": "single",
+  "area": "chat",
+  "check": "iLomi hỗ trợ gọi thoại và gọi video tại khu vực Tin nhắn và Cuộc gọi."
+ },
+ {
+  "id": "APP-112",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Có thể gọi thoại bình thường không hay chỉ gọi video?"
+  ],
+  "form": "single",
+  "area": "chat",
+  "check": "Có. App hỗ trợ cả gọi thoại và gọi video."
+ },
+ {
+  "id": "APP-113",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Tôi muốn ghim một cuộc trò chuyện quan trọng lên đầu thì được không?"
+  ],
+  "form": "single",
+  "area": "chat",
+  "check": "Có. Tin nhắn hỗ trợ chức năng ghim cuộc trò chuyện."
+ },
+ {
+  "id": "APP-114",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Nhóm chat ồn quá, có cách tắt thông báo riêng nhóm đó không?"
+  ],
+  "form": "single",
+  "area": "chat",
+  "check": "Có. Người dùng có thể tắt thông báo cuộc trò chuyện."
+ },
+ {
+  "id": "APP-115",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Tôi muốn xóa cuộc trò chuyện không cần nữa thì làm sao?"
+  ],
+  "form": "single",
+  "area": "chat",
+  "check": "Có thể sử dụng chức năng xóa cuộc trò chuyện."
+ },
+ {
+  "id": "APP-116",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Tin nhắn hiện Đã gửi nghĩa là người kia đã đọc chưa?"
+  ],
+  "form": "single",
+  "area": "chat",
+  "check": "Chưa. Đã gửi hiển thị dưới tin nhắn cuối của bạn khi người kia chưa xem."
+ },
+ {
+  "id": "APP-117",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Nếu hiện Đã xem lúc 10:30 thì nghĩa là gì?"
+  ],
+  "form": "single",
+  "area": "chat",
+  "check": "Nghĩa là người kia đã xem tin nhắn vào thời điểm 10:30."
+ },
+ {
+  "id": "APP-118",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Tôi chặn một người rồi thì họ có nhắn tin cho tôi được không?"
+  ],
+  "form": "single",
+  "area": "privacy",
+  "check": "Không. Khi chặn, hai bên không thể nhắn tin hoặc tương tác với nhau."
+ },
+ {
+  "id": "APP-119",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Chặn người khác thì họ còn gọi video cho mình được không?"
+  ],
+  "form": "single",
+  "area": "privacy",
+  "check": "Không. Chặn khiến hai bên không thể gọi hoặc tương tác với nhau."
+ },
+ {
+  "id": "APP-120",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Chặn ai đó rồi họ có xem được bài viết của tôi không?"
+  ],
+  "form": "single",
+  "area": "privacy",
+  "check": "Không. Khi chặn, hai bên không thể xem bài của nhau."
+ },
+ {
+  "id": "APP-121",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Chặn người dùng có làm họ không thả tim hay bình luận bài mình được không?"
+  ],
+  "form": "single",
+  "area": "privacy",
+  "check": "Đúng. Hai bên không thể thả tim hoặc bình luận nội dung của nhau khi đã chặn."
+ },
+ {
+  "id": "APP-122",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Nếu chặn một người thì có còn theo dõi nhau được không?"
+  ],
+  "form": "single",
+  "area": "privacy",
+  "check": "Không. Chặn sẽ ngăn cả hai bên theo dõi nhau."
+ },
+ {
+  "id": "APP-123",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Lỡ chặn nhầm người quen thì có bỏ chặn được không?"
+  ],
+  "form": "single",
+  "area": "privacy",
+  "check": "Có. iLomi hỗ trợ chặn và bỏ chặn."
+ },
+ {
+  "id": "APP-124",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Muốn báo cáo một tin nhắn không phù hợp thì làm sao?"
+  ],
+  "form": "single",
+  "area": "privacy",
+  "check": "iLomi có chức năng báo cáo nội dung hoặc người dùng."
+ },
+ {
+  "id": "APP-125",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Tôi muốn báo cáo tài khoản giả mạo thì có được không?"
+  ],
+  "form": "single",
+  "area": "privacy",
+  "check": "Có thể sử dụng chức năng báo cáo người dùng."
+ },
+ {
+  "id": "APP-126",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Chặn người khác có làm mất tin nhắn cũ không?"
+  ],
+  "form": "single",
+  "area": "privacy",
+  "check": "CHƯA RÕ: Mô tả chỉ xác nhận việc ngừng tương tác hai chiều, chưa nêu tin nhắn cũ có bị xóa hay không."
+ },
+ {
+  "id": "APP-127",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Tôi xóa cuộc trò chuyện thì người kia có mất luôn nội dung không?"
+  ],
+  "form": "single",
+  "area": "chat",
+  "check": "CHƯA RÕ: Chưa xác định việc xóa cuộc trò chuyện có chỉ áp dụng trên thiết bị/tài khoản của mình hay cả hai phía."
+ },
+ {
+  "id": "APP-128",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Có thể thu hồi tin nhắn đã gửi nhầm không?"
+  ],
+  "form": "single",
+  "area": "chat",
+  "check": "KHÔNG CÓ: Chưa có chức năng thu hồi hoặc xóa tin nhắn riêng lẻ được mô tả."
+ },
+ {
+  "id": "APP-129",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Tôi có thể tìm một tin nhắn cũ bằng từ khóa không?"
+  ],
+  "form": "single",
+  "area": "chat",
+  "check": "KHÔNG CÓ: Chưa có chức năng tìm kiếm nội dung tin nhắn được mô tả."
+ },
+ {
+  "id": "APP-130",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Có thể gửi file PDF hoặc tài liệu Word trong chat không?"
+  ],
+  "form": "single",
+  "area": "chat",
+  "check": "KHÔNG CÓ: Mô tả hiện tại chỉ xác nhận hỗ trợ gửi ảnh, chưa có chức năng gửi tệp tài liệu."
+ },
+ {
+  "id": "APP-131",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Cộng đồng iLomi là gì vậy?"
+  ],
+  "form": "single",
+  "area": "community",
+  "check": "Cộng đồng là khu vực phòng chat chung theo khu vực hoặc Toàn quốc, chia theo nhiều chủ đề."
+ },
+ {
+  "id": "APP-132",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Muốn vào phòng chat việc làm thì tìm ở đâu?"
+  ],
+  "form": "single",
+  "area": "community",
+  "check": "Vào Cộng đồng tại /cong-dong và chọn phòng Việc làm."
+ },
+ {
+  "id": "APP-133",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Cộng đồng có những phòng chủ đề nào?"
+  ],
+  "form": "single",
+  "area": "community",
+  "check": "Có Chat chung, Việc làm, Mua bán, Nhà ở / Phòng trọ, Game, Chia sẻ, Hỏi đáp, Tin tức và Linh tinh."
+ },
+ {
+  "id": "APP-134",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Có phòng chat dành cho người ở toàn quốc không?"
+  ],
+  "form": "single",
+  "area": "community",
+  "check": "Có. Cộng đồng hỗ trợ phòng theo khu vực hoặc Toàn quốc."
+ },
+ {
+  "id": "APP-135",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Tôi chưa được admin duyệt tài khoản thì vào cộng đồng chat được không?"
+  ],
+  "form": "single",
+  "area": "community",
+  "check": "Không. Cần tài khoản đã được duyệt mới sử dụng Cộng đồng."
+ },
+ {
+  "id": "APP-136",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Muốn đăng bài tìm phòng trọ thì vào phòng nào?"
+  ],
+  "form": "single",
+  "area": "community",
+  "check": "Có thể vào phòng Nhà ở / Phòng trọ trong Cộng đồng."
+ },
+ {
+  "id": "APP-137",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Tôi muốn bán cái bàn cũ thì đăng ở đâu?"
+  ],
+  "form": "single",
+  "area": "community",
+  "check": "Có thể đăng trong phòng Mua bán của Cộng đồng hoặc sử dụng Quẹt với nhu cầu mua bán."
+ },
+ {
+  "id": "APP-138",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Có phòng nào hỏi đáp những chuyện linh tinh không?"
+  ],
+  "form": "single",
+  "area": "community",
+  "check": "Có phòng Hỏi đáp và phòng Linh tinh."
+ },
+ {
+  "id": "APP-139",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Tôi muốn đọc tin tức của cộng đồng thì vào đâu?"
+  ],
+  "form": "single",
+  "area": "community",
+  "check": "Có phòng Tin tức trong Cộng đồng."
+ },
+ {
+  "id": "APP-140",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Tại sao tôi không nhìn thấy phòng cộng đồng dù đã đăng nhập?"
+  ],
+  "form": "single",
+  "area": "community",
+  "check": "Cộng đồng yêu cầu tài khoản đã được Ban quản trị duyệt. Nếu đã được duyệt mà vẫn không thấy, cần kiểm tra lỗi hoặc gửi đề xuất cho admin."
+ },
+ {
+  "id": "APP-141",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Trang cá nhân có những thông tin gì?"
+  ],
+  "form": "single",
+  "area": "profile",
+  "check": "Hồ sơ cá nhân có ảnh đại diện, tên, giới thiệu và dòng trạng thái."
+ },
+ {
+  "id": "APP-142",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Bạn bè và người theo dõi khác nhau như thế nào?"
+  ],
+  "form": "single",
+  "area": "profile",
+  "check": "Bạn bè là quan hệ hai chiều, còn người theo dõi là quan hệ một chiều."
+ },
+ {
+  "id": "APP-143",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Tôi theo dõi một người nhưng người đó không theo dõi lại thì sao?"
+  ],
+  "form": "single",
+  "area": "profile",
+  "check": "Bạn vẫn là người theo dõi họ. Theo dõi cá nhân là quan hệ một chiều."
+ },
+ {
+  "id": "APP-144",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Theo dõi doanh nghiệp có giống kết bạn với chủ quán không?"
+  ],
+  "form": "single",
+  "area": "profile",
+  "check": "Không. Theo dõi doanh nghiệp khác với theo dõi hồ sơ cá nhân và khác với quan hệ bạn bè."
+ },
+ {
+  "id": "APP-145",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Tôi đăng bài trên trang cá nhân bằng cách nào?"
+  ],
+  "form": "single",
+  "area": "profile",
+  "check": "Vào Hồ sơ cá nhân tại /ho-so và sử dụng chức năng đăng bài."
+ },
+ {
+  "id": "APP-146",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Một bài đăng được đăng tối đa bao nhiêu ảnh?"
+  ],
+  "form": "single",
+  "area": "profile",
+  "check": "Mỗi bài đăng hỗ trợ tối đa 10 ảnh."
+ },
+ {
+  "id": "APP-147",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Ảnh đăng bài hỗ trợ định dạng nào?"
+  ],
+  "form": "single",
+  "area": "profile",
+  "check": "Hỗ trợ JPG, PNG và WEBP."
+ },
+ {
+  "id": "APP-148",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Ảnh tôi tải lên có bị giảm chất lượng không?"
+  ],
+  "form": "single",
+  "area": "profile",
+  "check": "Ảnh được thu nhỏ kích thước để tải nhanh nhưng không làm mờ ảnh."
+ },
+ {
+  "id": "APP-149",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Tôi có thể sửa bài đã đăng không?"
+  ],
+  "form": "single",
+  "area": "profile",
+  "check": "Có. Có thể sửa chữ, xóa từng ảnh, thay đổi thứ tự ảnh và thêm ảnh."
+ },
+ {
+  "id": "APP-150",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Đã đăng bài rồi có thể thêm ảnh mà không cần đăng lại không?"
+  ],
+  "form": "single",
+  "area": "profile",
+  "check": "Có. Chức năng sửa bài cho phép thêm ảnh vào bài đã đăng."
+ },
+ {
+  "id": "APP-151",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Tôi muốn đổi vị trí ảnh thứ nhất với ảnh thứ ba trong bài thì được không?"
+  ],
+  "form": "single",
+  "area": "profile",
+  "check": "Được. Chức năng sửa bài hỗ trợ thay đổi thứ tự ảnh."
+ },
+ {
+  "id": "APP-152",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Có thể xóa riêng một tấm ảnh trong bài mà giữ nguyên bài viết không?"
+  ],
+  "form": "single",
+  "area": "profile",
+  "check": "Có. Khi sửa bài, người dùng có thể xóa từng ảnh riêng lẻ."
+ },
+ {
+  "id": "APP-153",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Tôi xóa bài đăng rồi có khôi phục lại được không?"
+  ],
+  "form": "single",
+  "area": "profile",
+  "check": "Không. Xóa bài đăng là không thể khôi phục."
+ },
+ {
+  "id": "APP-154",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Có biết được những ai đã xem bài đăng của mình không?"
+  ],
+  "form": "single",
+  "area": "profile",
+  "check": "Không. iLomi chưa hỗ trợ xem danh sách người đã xem bài. Chỉ xem được những người thả tim và bình luận."
+ },
+ {
+  "id": "APP-155",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Tôi có thể xem ai đã thả tim và bình luận bài mình không?"
+  ],
+  "form": "single",
+  "area": "profile",
+  "check": "Có. Người đăng có thể xem những người đã thả tim hoặc bình luận bài viết."
+ },
+ {
+  "id": "APP-156",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Có thể đăng video lên trang cá nhân không?"
+  ],
+  "form": "single",
+  "area": "profile",
+  "check": "Không. Hiện bài đăng hỗ trợ chữ và tối đa 10 ảnh, chưa hỗ trợ tải video."
+ },
+ {
+  "id": "APP-157",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Tôi muốn ẩn bài đăng với một người cụ thể thì làm sao?"
+  ],
+  "form": "single",
+  "area": "profile",
+  "check": "KHÔNG CÓ: Chưa có chức năng chọn người cụ thể để ẩn bài đăng. Có thể chặn người dùng, khi chặn hai bên không xem bài của nhau."
+ },
+ {
+  "id": "APP-158",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Có cách yêu cầu xóa một tấm ảnh người khác đăng mà có mặt tôi không?"
+  ],
+  "form": "single",
+  "area": "profile",
+  "check": "Chưa có chức năng yêu cầu gỡ ảnh riêng biệt. Có thể sử dụng chức năng báo cáo nội dung."
+ },
+ {
+  "id": "APP-159",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Người lạ có xem được bài trên trang cá nhân của tôi không?"
+  ],
+  "form": "single",
+  "area": "profile",
+  "check": "CHƯA RÕ: Quyền xem bài đăng của người chưa kết bạn hoặc chưa theo dõi chưa được mô tả."
+ },
+ {
+  "id": "APP-160",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Nếu tôi sửa nội dung bài đăng thì người khác có nhận được thông báo không?"
+  ],
+  "form": "single",
+  "area": "profile",
+  "check": "CHƯA RÕ: Cơ chế gửi thông báo khi chỉnh sửa bài viết chưa được mô tả."
+ },
+ {
+  "id": "APP-161",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Tôi muốn tạm ẩn toàn bộ hồ sơ cá nhân mà không xóa tài khoản được không?"
+  ],
+  "form": "single",
+  "area": "profile",
+  "check": "KHÔNG CÓ: Chưa có chức năng tạm ẩn toàn bộ hồ sơ cá nhân được mô tả."
+ },
+ {
+  "id": "APP-162",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Có thể đăng một bài viết chỉ dành cho bạn bè xem không?"
+  ],
+  "form": "single",
+  "area": "profile",
+  "check": "CHƯA RÕ: Chưa có thông tin về việc thiết lập đối tượng xem riêng cho từng bài viết."
+ },
+ {
+  "id": "APP-163",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Tôi muốn đăng bài dạng bình chọn có nhiều lựa chọn thì được không?"
+  ],
+  "form": "single",
+  "area": "profile",
+  "check": "KHÔNG CÓ: Chưa có chức năng tạo bài đăng dạng bình chọn hoặc khảo sát."
+ },
+ {
+  "id": "APP-164",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Có thể lưu bài viết của người khác để đọc sau không?"
+  ],
+  "form": "single",
+  "area": "profile",
+  "check": "KHÔNG CÓ: Chưa có chức năng lưu bài viết riêng được mô tả."
+ },
+ {
+  "id": "APP-165",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Có đăng story 24 giờ giống Facebook được không?"
+  ],
+  "form": "single",
+  "area": "profile",
+  "check": "KHÔNG CÓ: Chưa có chức năng đăng Story được mô tả."
+ },
+ {
+  "id": "APP-166",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Thông báo iLomi nằm ở đâu?"
+  ],
+  "form": "single",
+  "area": "notification",
+  "check": "Vào trang Thông báo tại /thong-bao."
+ },
+ {
+  "id": "APP-167",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Tôi muốn gửi ý tưởng cải thiện app cho đội ngũ phát triển thì làm sao?"
+  ],
+  "form": "single",
+  "area": "feedback",
+  "check": "Sử dụng trang Đề xuất / góp ý tại /de-xuat."
+ },
+ {
+  "id": "APP-168",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Muốn xem những báo cáo mình đã gửi thì vào đâu?"
+  ],
+  "form": "single",
+  "area": "feedback",
+  "check": "Vào mục Báo cáo của tôi tại /bao-cao-cua-toi."
+ },
+ {
+  "id": "APP-169",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Tôi chưa biết cách sử dụng một chức năng thì xem hướng dẫn ở đâu?"
+  ],
+  "form": "single",
+  "area": "help",
+  "check": "Vào trang Hướng dẫn tại /huong-dan."
+ },
+ {
+  "id": "APP-170",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Questline là gì vậy?"
+  ],
+  "form": "single",
+  "area": "questline",
+  "check": "Questline là hệ thống nhiệm vụ giúp người dùng nhận điểm hoạt động."
+ },
+ {
+  "id": "APP-171",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Có thể dùng Lomi để hỏi cách sử dụng các chức năng trong app không?"
+  ],
+  "form": "single",
+  "area": "lomi",
+  "check": "Có. Lomi có thể hướng dẫn cách sử dụng iLomi."
+ },
+ {
+  "id": "APP-172",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Lomi có phải ChatGPT không?"
+  ],
+  "form": "single",
+  "area": "lomi",
+  "check": "Không. Lomi chạy trên máy, không sử dụng mô hình AI tạo chữ."
+ },
+ {
+  "id": "APP-173",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Tại sao Lomi không trả lời được một số câu hỏi phức tạp như ChatGPT?"
+  ],
+  "form": "single",
+  "area": "lomi",
+  "check": "Lomi hoạt động bằng hệ thống xử lý và kiến thức chạy trên máy, không sử dụng mô hình AI tạo chữ nên phạm vi hiểu và trả lời có giới hạn."
+ },
+ {
+  "id": "APP-174",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Lomi có thể tự đặt xe hộ tôi không?"
+  ],
+  "form": "single",
+  "area": "lomi",
+  "check": "Không có thông tin xác nhận Lomi có quyền thực hiện đặt chuyến. Người dùng cần vào chức năng Đưa đón để đặt xe."
+ },
+ {
+  "id": "APP-175",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Tôi muốn xem cách iLomi xử lý dữ liệu cá nhân thì đọc ở đâu?"
+  ],
+  "form": "single",
+  "area": "privacy",
+  "check": "Có thể xem Chính sách bảo mật trong app."
+ },
+ {
+  "id": "APP-176",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Tôi muốn bật thông báo tin nhắn nhưng tắt thông báo ưu đãi thì được không?"
+  ],
+  "form": "single",
+  "area": "settings",
+  "check": "Được. Cài đặt cho phép bật hoặc tắt từng loại thông báo."
+ },
+ {
+  "id": "APP-177",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Tôi muốn đổi trạng thái từ đang hoạt động sang không hoạt động thì ở đâu?"
+  ],
+  "form": "single",
+  "area": "settings",
+  "check": "Vào Cài đặt và tắt Hiện trạng thái đang hoạt động."
+ },
+ {
+  "id": "APP-178",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Tôi không muốn người khác thấy mình online nhưng vẫn muốn xem họ online được không?"
+  ],
+  "form": "single",
+  "area": "settings",
+  "check": "Không. Khi tắt trạng thái hoạt động, bạn cũng không thấy trạng thái online của người khác."
+ },
+ {
+  "id": "APP-179",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Tôi muốn biết có ai vừa vào xem hồ sơ của mình không?"
+  ],
+  "form": "single",
+  "area": "profile",
+  "check": "KHÔNG CÓ: Chưa có chức năng thống kê hoặc hiển thị danh sách người xem hồ sơ."
+ },
+ {
+  "id": "APP-180",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Có thể đặt lịch để bài viết tự đăng vào ngày mai không?"
+  ],
+  "form": "single",
+  "area": "profile",
+  "check": "KHÔNG CÓ: Chưa có chức năng lên lịch đăng bài được mô tả."
+ },
+ {
+  "id": "APP-196",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "tối qua a đang nói chuyện với người quen mà lỡ chặn mất, giờ không thấy họ đâu nữa, có cách nào mở lại không"
+  ],
+  "form": "single",
+  "area": "privacy",
+  "check": "Có thể sử dụng chức năng bỏ chặn. Khi đã bỏ chặn, hai bên có thể tương tác trở lại theo các chức năng được hỗ trợ."
+ },
+ {
+  "id": "APP-197",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "A muốn hỏi cái này, trên Zalo có xóa tin nhắn hai bên được, vậy iLomi có giống vậy không?"
+  ],
+  "form": "single",
+  "area": "external",
+  "check": "Không nên nhận nhầm tính năng của Zalo sang iLomi. iLomi có xóa cuộc trò chuyện nhưng chưa có thông tin xác nhận xóa tin nhắn riêng lẻ ở cả hai phía."
+ },
+ {
+  "id": "APP-198",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Facebook có story 24 tiếng, còn iLomi đăng story được không em?"
+  ],
+  "form": "single",
+  "area": "external",
+  "check": "Không. iLomi chưa có chức năng Story theo mô tả hiện tại."
+ },
+ {
+  "id": "APP-199",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Tôi đặt xe trên Grab rồi có xem được tài xế trên bản đồ không, iLomi có tương tự không?"
+  ],
+  "form": "single",
+  "area": "external",
+  "check": "Không được nhận vơ tính năng của Grab. iLomi có chức năng theo dõi tài xế đang tới, nhưng chi tiết bản đồ theo dõi chưa được mô tả đầy đủ."
+ },
+ {
+  "id": "APP-200",
+  "g": "APP",
+  "expect": "faq",
+  "turns": [
+   "Hôm qua tôi đang chat với bạn thì tự nhiên muốn gửi một video TikTok, không biết có phải iLomi bị lỗi không hay ứng dụng không hỗ trợ vậy?"
+  ],
+  "form": "single",
+  "area": "chat",
+  "check": "Không phải lỗi theo mô tả hiện tại. iLomi chưa hỗ trợ tải video trực tiếp trong chat, nhưng có thể dán liên kết TikTok hoặc YouTube."
+ }
 ]
