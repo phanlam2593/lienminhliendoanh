@@ -475,3 +475,30 @@ Check của ChatGPT sai so với code: 3093 (người viết xoá được đán
 3134 (Đưa đón có lựa chọn "Giao đồ ăn"); 3189 gắn nhãn biz nhưng là câu hỏi app.
 Còn lại chưa làm: sữa chua cho bé 8 tháng, phân xanh ở trẻ, cứng ngón tay buổi sáng (chưa có trang nguồn đã mở), vài mẹo bếp (bánh mì ỉu, rau rửa trước khi cất,
 mì xào bết, nước táo thâm), câu kể chuyện tâm sự ngắn còn đáp "Lomi nghe nè".
+
+## §30 — 05/12 chiều: bộ ChatGPT GPT-3301–3600 (gpt_n3600.json, 300 câu)
+
+**Lần chạy đầu (r0, chưa sửa gì):** TỔNG 228/300 = **76,0%** · sai tự tin 41 (13,7%) · hiểu đúng mảng 83,2% · có nội dung đúng 76,1%.
+
+Lỗi gốc đã sửa:
+- **An toàn:** người lạ đứng trước cửa nhìn vào (trước ra FAQ bài công khai) → `lurker`; bé ngồi khóc một mình ngoài đường lúc tối (trước an ủi cô đơn)
+  → `lostchild`; công an "ảo" bắt chuyển tiền (trước ra hướng dẫn gọi video) và bị đòi ảnh căn cước + OTP → `scam`; bị người yêu giữ điện thoại,
+  khoá cửa (trước nói chuyện tình cảm) → `confined`; đòi gặp "mang theo đồ dằn mặt" → `threatened`; mẹ uống thuốc ngủ gọi không dậy, bé nuốt nhầm
+  thuốc của bà → `overdose`; túi bột lạ / lọ hoá chất ở sân chung cư (trước an ủi chia tay) → `hazmat`.
+- **Tìm quán nhầm:** "nấc gần HAI TIẾNG", "tụt gần 3 KÝ" (gần + con số ≠ ở gần); "tiền thất thoát chỗ nào"; "muốn đi du lịch một mình mà thấy có lỗi";
+  "tăng tiền thuê mặt bằng, muốn thương lượng"; "Quán bánh căn CỦA TÔI… vắng" (lớp ý định món ăn); câu hỏi tính năng tìm kiếm của app
+  (lọc đang mở cửa, bản đồ, phân loại, ghim quán) — so lại trên câu gõ nguyên văn vì câu đã bị tách ý.
+- **FAQ:** thêm từ khoá (ai lướt qua bài, chọn giờ VN, ghim quán, nút xoá review, thu hồi ảnh trong nhóm, mấy tấm hình, bị trừ 49k, Gmail không mật khẩu);
+  mục "chưa có" thêm đăng nhập Zalo / Facebook, đồng bộ danh bạ (kiểm code: chỉ OAuth Google); xin LỜI KHUYÊN cách viết / cách nói không khớp FAQ;
+  "đánh giá" nghĩa phán xét không ra FAQ / tư vấn review; "anh" là đại từ không khớp FAQ ảnh bài đăng.
+- **Kinh doanh:** chủ đề tiền (chẳng còn lời, thất thoát, khách xin nợ); từ nhận diện kinh doanh thêm khách, nhân viên, mặt bằng, handmade;
+  "sợ khách gian lận", "nhìn giống spam" không còn bị từ chối như lời nhờ làm hại; "cho lâu" ≠ "chờ lâu".
+- **Khác:** "phân vân" → không còn hỏi "chuyện ở **phân**"; "uống nước vẫn không hết (nấc)" không còn đáp chuyện cà phê; "sợ gọi nhiều làm phiền con"
+  không ra hướng dẫn chặn; câu ngắn trỏ "nó / loại đó" khi chưa có chuyện gì → hỏi lại; chào + hỏi thăm, nói giọng miền Nam, chê trả lời chậm, xin câu đùa.
+- Bài học: thêm từ khoá có chữ "anh" ("mấy anh") làm câu "Anh đang phân vân…" khớp FAQ ảnh — đã bỏ, siết điều kiện của câu đó.
+
+**Sau sửa (r12):** 269/300 = **89,7%** · sai tự tin 15 (5,0%). (Đã nhìn thấy.)
+Bộ cũ: doclap 81,8 · gpt_holdout 86,0 (giữ nguyên) · gpt_n3300 84,0 → 85,3 · app200 93,5 → 94,0 · n2700 80,6 → 81,6 · n2500 90,6 · n2300 90,6 (sau sửa "anh") · n2100 82,2 · dev_kb 87,5 · dev_kb2 89,7.
+
+Chưa làm (thiếu nguồn đã mở): phân xanh ở bé 8 tháng, dán miếng giảm đau cả ngày, sụt cân không chủ ý, thuốc nhỏ mũi co mạch dùng lâu; mẹo bếp
+(nước mắm để ngoài, lột da mực, nồi cơm điện có mùi, bánh mì ỉu, hành phi); món ăn Phan Thiết.

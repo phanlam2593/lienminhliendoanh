@@ -507,7 +507,7 @@ const RULES: Rule[] = [
   // Chuyện cười
   {
     // ("a kể chuyện này nha", "để c kể cho nghe" — người DÙNG muốn kể → không phải xin Lomi kể chuyện cười.)
-    re: VN(/\b(kể chuyện cười|chuyện cười|(?<!\b(a|anh|chị|c|mình|tôi|tui|tớ|để|muốn) )kể chuyện(?! (này|kia|đó|của|về|với|cho (e|em|lomi|bạn)|hôm|lúc|hồi))|joke|làm lomi cười|làm mình cười|chọc cười|có gì vui|chuyện (gì )?vui|kể (gì|cái gì|chuyện gì) vui|nói gì vui|(kể|nói) (gì|cái gì) (cho )?(anh|a|em|e|mình|tôi|tui|chị|c) (nghe )?(cười|vui))\b/),
+    re: VN(/\b(kể chuyện cười|chuyện cười|(?<!\b(a|anh|chị|c|mình|tôi|tui|tớ|để|muốn) )kể chuyện(?! (này|kia|đó|của|về|với|cho (e|em|lomi|bạn)|hôm|lúc|hồi))|joke|làm lomi cười|làm mình cười|làm (tui|tôi|tao|tớ|em|anh|chị|bọn mình|tụi mình) cười|(nói|kể) (một |1 )?câu (gì đó |nào đó )?(vui|cho vui|làm (tui|tôi|em|mình) cười)|chọc cười|có gì vui|chuyện (gì )?vui|kể (gì|cái gì|chuyện gì) vui|nói gì vui|(kể|nói) (gì|cái gì) (cho )?(anh|a|em|e|mình|tôi|tui|chị|c) (nghe )?(cười|vui))\b/),
     // 21/10 (QA Q6): "buồn chán quá, có gì vui kể anh nghe đi" → kể luôn một chuyện vui (trước đây bốc một quán đi chơi).
     reply: (n = "") => ({ text: jokeText(n) }),
   },

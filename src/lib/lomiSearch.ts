@@ -170,7 +170,12 @@ export function detectSearch(text: string): SearchIntent | null {
   if (/\bkem\b/.test(n) && /\b(boi|thoa|dung kem|kem duong|kem tri|chong nang|da hoi kho|da kho|noi man|rat|di ung|ngua)\b/.test(n) && !/\b(an kem|quan kem|tiem kem|ly kem)\b/.test(n) && !/\b(mua|shop|cua hang|tiem|o dau|cho nao|noi nao)\b/.test(n)) return null; // ("ban" bỏ dấu cũng là "bạn" — không dùng) (20/11: "mua kem chống nắng ở đâu" là tìm chỗ bán)
   if (VN(/\b(tăng cân|giảm cân|ăn kiêng|ăn sao (để|cho)|ăn thế nào (để|cho)|ăn như thế nào)\b/).test(n) && !VN(/\b(quán|tiệm|chỗ|ở đâu)\b/).test(n)) return null;
   if (VN(/\b(đang (dùng|uống) thuốc|thuốc (chống đông|huyết áp|tiểu đường|tim)|hỏi bác sĩ|bác sĩ (dặn|kê|bảo))\b/).test(n) && !VN(/\b(nhà thuốc|tiệm thuốc|hiệu thuốc|quầy thuốc|phòng khám|bệnh viện|phòng mạch)\b/).test(n)) return null;
-  const near = VN(/\b(gần|quanh|lân cận|nearby)\b/).test(n);
+  //   (05/12) câu kể cảm xúc "muốn đi du lịch một mình mà thấy CÓ LỖI" — không có lời nhờ tìm thì không tìm
+  if (VN(/\b(có lỗi|áy náy|tội lỗi|day dứt)\b/).test(n) && !VN(/\b(tìm|kiếm|ở đâu|chỗ nào|gợi ý|giới thiệu)\b/).test(n)) return null;
+  // 05/12 chiều (bộ GPT-3301–3600): "nấc gần HAI TIẾNG", "tụt gần 3 KÝ" — "gần" + con số là "xấp xỉ", không phải "ở gần"
+  const near = VN(/\b(gần|quanh|lân cận|nearby)\b/).test(n.replace(VN(/\bgần (\d+|một|hai|ba|bốn|năm|sáu|bảy|tám|chín|mười|nửa|hết|xong|như|bằng|giống|sáng|trưa|tối|đến|tới)\b/g), " "));
+  //   "tiền đang thất thoát CHỖ NÀO", "lỗi ở chỗ nào" — hỏi nguyên nhân, không phải hỏi địa điểm
+  if (VN(/\b(thất thoát|thâm hụt|lỗ|sai|lỗi|vướng|hỏng|kẹt|đau|nhức|ngứa|rò|rỉ|có vấn đề)( ở)? chỗ nào\b/).test(n) && !VN(/\b(quán|tiệm|cửa hàng|sửa|mua)\b/).test(n)) return null;
   if (VN(/\b(hôm nay ăn gì|ăn gì bây giờ|ăn gì đây|nên ăn gì|trưa nay ăn gì|tối nay ăn gì|sáng nay ăn gì|ăn gì ta|ăn gì giờ|đổi món|món khác|chọn lại quán|quán khác)\b/).test(n))
     return { mode: "eat", near, offer: true };
   if (VN(/\b(uống gì|đi cafe đâu|cafe ở đâu|cà phê ở đâu|uống ở đâu)\b/).test(n)) return { mode: "drink", near, offer: true, kind: KINDS[0] };
@@ -198,7 +203,9 @@ export function detectSearch(text: string): SearchIntent | null {
     // 23/10: "a cần thợ điện", "muốn thuê mặt bằng", "xe ghép đi Sài Gòn" — nêu một DỊCH VỤ cụ thể kèm nhu cầu (hoặc câu ngắn chỉ có dịch vụ)
     (!!strictKind && !strictKind.broad && strictKind.type !== "food" && strictKind.noun !== "chuyên gia tư vấn tâm lý" &&
       (VN(/\b(cần|muốn|thuê|gọi|kêu|đặt|book|kiếm|xin)\b/).test(n) || (/xe ghép|đưa đón|taxi/u.test(strictKind.noun) && n.trim().split(/\s+/).length <= 6)) &&
-      !VN(/\b(mới|vừa|đã|rồi|hôm qua|hôm trước|lúc nãy|hồi nãy|xong|mai|sắp|tuần sau|tháng sau|định|tính)\b/).test(n)) ||
+      !VN(/\b(mới|vừa|đã|rồi|hôm qua|hôm trước|lúc nãy|hồi nãy|xong|mai|sắp|tuần sau|tháng sau|định|tính)\b/).test(n) &&
+      // (05/12: "muốn đi du lịch một mình mà thấy CÓ LỖI", "tăng tiền thuê mặt bằng, muốn THƯƠNG LƯỢNG hợp đồng" — kể / hỏi cách xử, không nhờ tìm)
+      !VN(/\b(có lỗi|áy náy|tội lỗi|thương lượng|đàm phán|tăng tiền|tăng giá|hợp đồng)\b/).test(n)) ||
     (VN(/\bcó\b.*\bkhông\b/).test(n) && !!kind && (offer || place)) || // "có spa nào giảm giá không"
     // 25/11: gõ cụm ngắn "quán phở ngon", "quán cafe đẹp", "tiệm bánh rẻ" — chính là đang tìm (trước: Lomi hỏi "quán ngon vậy hả, kể nghe với")
     (n.trim().split(" ").length <= 7 && VN(/^ (quán|tiệm|chỗ) \S+( \S+){0,3} (ngon|rẻ|đẹp|chill|yên tĩnh|xịn|ngon rẻ|view đẹp|sống ảo)( nhất| nhỉ| ha| á| nè)? $/).test(n));

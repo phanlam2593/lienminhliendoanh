@@ -407,6 +407,10 @@ const SOCIAL: [string, RegExp, string[], boolean][] = [
   ["thanks", VR(new RegExp(`^(cam on|cam on nhieu|thanks|thank|thank you|thanks nhieu|tks|thx|camon|cmon|cam on nha)${TAIL}`)), ["Không có gì nè 😊 Cần gì cứ hỏi Lomi nha!", "Lomi vui vì giúp được bạn 💚"], true],
   ["goodbye", VR(new RegExp(`^(bye|bai|bye bye|bb|pp|tam biet|thoi nha|thoi nhe|thoi bye|thoi di ngu|ngu ngon|di ngu|di ngu day|off nha|out nha|hen gap lai|gap lai sau|(a|anh|em|e|minh|tui|toi|chi|c|t) (di|ngu|off|out|di ngu|di lam) (day|nha|nhe|roi|nhen|truoc))${TAIL}`)), ["Tạm biệt nha 👋 Cần gì cứ gọi Lomi!", "Okie, hẹn gặp lại bạn nha 💚"], true],
   ["smalltalk", VR(new RegExp(`^((lomi|em|e|ban) )?((hom nay|dao nay|nay) )?(sao roi|the nao roi|on khong|khoe khong|vui khong|ra sao|co do khong|con do khong|co o do khong|online khong|dang lam gi|lam gi do|ranh khong|co ranh khong|an com chua|ngu chua)${TAIL}`)), ["Lomi vẫn ở đây, khoẻ re nè 😄 Còn bạn hôm nay sao rồi?", "Có Lomi đây nè 🙋 Bạn kể Lomi nghe hôm nay thế nào đi!"], true],
+  // 05/12 chiều (bộ GPT-3301–3600): nói chuyện kiểu vùng miền, chê trả lời chậm, khen nói chuyện vui
+  ["dialect", VR(new RegExp(`^((lomi|ban|em|e) )?(co the |co )?(noi chuyen|noi|tra loi|nhan tin) (kieu|giong|theo kieu|theo giong) (mien nam|mien bac|mien trung|nam bo|bac bo|nguoi nam|nguoi bac|nguoi hue|sai gon|ha noi|hue)( voi (tui|toi|minh|em|anh|chi))?( (duoc khong|dc khong|khong|hong|hok|ko|k|nha|di))?${TAIL}`)), ["Được nè 😄 Lomi nói giọng Nam bộ chút xíu cho vui ha: bạn cần chi cứ nói, Lomi phụ liền hà! Có điều mấy câu trả lời soạn sẵn của Lomi vẫn là giọng chung nha."], true],
+  ["slowroast", VR(new RegExp(`^((lomi|ban|em|e) )?(tra loi|rep|phan hoi|nhan) (cham|lau|ly ky) (qua|the|vay|hon)( \\S+){0,6}${TAIL}`)), ["Huhu bị so luôn rồi 🙈 Lomi xin lỗi vì để bạn chờ nha — bạn cần gì, Lomi trả lời gọn liền!"], true],
+  ["funtalk", VR(new RegExp(`^((nay|hom nay) )?(noi chuyen|tam su|tro chuyen|tam) (voi|vs) (ban|lomi|em|e|may)( thay)?( cung)? (vui|thich|hay)( phet| ghe| qua| that| day| do)*${TAIL}`)), ["Nghe vậy là Lomi thấy mình có ích rồi 😄 Lúc nào rảnh cứ ghé tám tiếp nha!"], true],
   ["opener", VR(new RegExp(`^(cho )?(a|anh|chi|c|em|e|minh|tui|toi|t|to)( muon| can)? hoi( (cai nay|cai|chut|xiu|ti|cau nay|mot chut|mot cau|voi|vs|nha|nhe|ne|lomi|duoc khong|dc khong))*$`)), ["Dạ, bạn hỏi đi nè 😄 Lomi nghe đây.", "Hỏi thoải mái luôn nha 😊"], false],
   ["ack", VN(/^(ok|oke|okie|oki|okay|ok la|okela|ừ|u|uk|ừk|uh|ừh|um|ừm|uhm|ừhm|được|dc|đc|được rồi|ổn|ổn rồi|hay|hay đó|hay quá|hay ghê|good|nice|chuẩn|đúng rồi|vâng|dạ|dạ vâng)( (nha|nhé|nhe|e|em|lomi|nè|à|ạ|a|rồi|luôn|quá|ghê|vậy))*$/), ["Okie 😊", "Dạ 👌", "Hihi okie nè 😄"], true],
   ["reaction", VN(/^(ủa|ủa vậy|wow|oa|oà|ơi|ôi|ui|oh|ồ|ô|o|hah(?:a)+|hahah(?:a)+|hihi|hehe|k(?:k)+|h(?:m)+|trời|trời ơi|trời đất|hai(?:z)+|thật hả|thật ha|thật luôn|ghê vậy)( (vậy|ta|z|hả|ha|trời|luôn))*$/), ["Sao vậy nè? 😯", "Hihi 😄", "Hửm, có gì hả? 👀"], true],
@@ -446,6 +450,9 @@ export function socialIntent(q: string): { intent: string; text: string; preferC
   // 11/10: lời GỌI ở đầu không đổi ý một câu MỞ LỜI ("e ơi cho a hỏi", "lomi ơi a hỏi cái này") → bỏ lời gọi ra rồi so khuôn mở lời.
   //        (lời chào kèm buổi — "e ơi chào buổi trưa" — vẫn để lớp khung câu đáp đúng buổi.)
   const n2 = n.replace(VN(/^(?:e|em|lomi|bạn|bé) ơi\s+(?=\S)/), "");
+  // (05/12: "hello bro, hom nay on khong" — lời chào + hỏi thăm → đáp phần hỏi thăm)
+  const n3 = n.replace(/^(hello|helo|hi|hey|chao|xin chao|alo|yo)( (bro|ban|lomi|em|e|ne|nha|ca nha|moi nguoi))*\s+(?=\S)/, "");
+  if (n3 !== n) for (const [intent, re, texts, preferChit] of SOCIAL) if (intent === "smalltalk" && re.test(n3)) return { intent, text: pickS(texts), preferChit };
   if (n2 !== n) for (const [intent, re, texts, preferChit] of SOCIAL) if (intent === "opener" && re.test(n2)) return { intent, text: pickS(texts), preferChit };
   return null;
 }
@@ -568,6 +575,12 @@ export function gate(q: string, ctx: GateCtx & { inFlow?: boolean }, correctionO
 
   // 4) Chỉ có tên đồ uống ("cà phê?") → không phải câu hỏi sức khoẻ.
   if (DRINK_ONLY.test(n)) return { action: "skip", intent: "drink_only" };
+
+  // 5a) 05/12 chiều (bộ GPT-3301–3600): câu ngắn chỉ trỏ tới "nó / loại đó / cái này" mà chưa có chuyện gì trước — "Mua loại đó ở đâu?",
+  //   "Bao nhiêu tiền vậy?", "Chỉ tui cách dùng với.", "Tui muốn đổi nó." → hỏi lại đang nói về cái gì (trước: "Lomi chưa học cái này", "Lomi nghe nè")
+  if (!ctx.topic && !ctx.lastText && n.split(" ").length <= 7 &&
+    VN(/^((tui|tôi|em|mình|anh|chị) )?((muốn|định|tính) )?(mua|đổi|dùng|thay|bán|trả|sửa) (nó|cái đó|cái này|cái kia|loại đó|loại này|món đó|món này|thứ đó)( ở đâu| thế nào| sao| được không)?( (vậy|vay|v|nhỉ|ha|hả|nha|với))?$|^(mua|kiếm) (loại|cái|món|thứ|hàng) (đó|này|kia) ở đâu( (vậy|v|nhỉ|ha|hả))?$|^(cái này |cái đó |nó )?(bao nhiêu|nhiêu|mấy) (tiền|đồng|k)( (vậy|vay|v|thế|nhỉ|ha|hả|á))?$|^chỉ (tui|tôi|em|mình|anh|chị) cách (dùng|xài|làm|sử dụng)( (với|nha|nhé|đi|dùm|giùm))?$/).test(n))
+    return { action: "skip", intent: "followup_nocontext" };
 
   // 5) Follow-up / mơ hồ ngắn.
   if (isShortFollowUp(q)) {

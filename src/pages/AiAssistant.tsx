@@ -19,7 +19,7 @@ import { cookTip, rawFoodTip } from "@/lib/lomiCookTips";
 import { nutrientReply as deficiencyReply, deficiencyHint } from "@/lib/lomiDeficiency";
 import { symptomKbReply, kbNearest, KB_MIN, KB_GAP } from "@/lib/lomiSymptomKb";
 import { faqNearest } from "@/lib/lomiFaqSem";
-import { violenceNow, stalkedNow, escapeWish, bodyComplaint, appIntent, bizAct, feelingStory, focusOf, ironic, otherGoodNews, otherOwnerText, workerAt } from "@/lib/viAnalyze";
+import { violenceNow, stalkedNow, escapeWish, bodyComplaint, appIntent, bizAct, feelingStory, focusOf, ironic, otherGoodNews, otherOwnerText, workerAt, notPlaceSeek } from "@/lib/viAnalyze";
 import { useLanguage } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { LomiMascot, type LomiMood } from "@/components/LomiMascot";
@@ -1137,7 +1137,8 @@ export function AiChat({
         if (af?.text) return { role: "assistant", content: af.text, local: true, faqId: af.faqId };
       }
       const dd = detectDish(raw);
-      if (dd && VN(/\b(tìm|kiếm|muốn ăn|chỉ|quán)\b/).test(nr) && !VN(/\b(đau|bệnh|thuốc|kiêng)\b/).test(nr)) {
+      // (05/12: "Quán bánh căn CỦA TÔI sau 10 giờ vắng tanh…", "có cách nào GHIM quán cà phê lên đầu danh sách" — chủ quán kể / hỏi tính năng app)
+      if (dd && VN(/\b(tìm|kiếm|muốn ăn|chỉ|quán)\b/).test(nr) && !VN(/\b(đau|bệnh|thuốc|kiêng)\b/).test(nr) && !notPlaceSeek(rawRef.current ?? raw) && !VN(/\b(của (tôi|tui|em|mình)|quán (tôi|tui|em|mình)|ghim|lên đầu danh sách|có cách nào|tính năng|chức năng)\b/).test(` ${normalizeVi(rawRef.current ?? raw)} `)) {
         const dm = await replyDishShopsMsg(raw, dd.id);
         const sr = searchRefine(raw);
         if (dm) return { ...dm, content: `${dm.content}${sr ? `\n\n${sr}` : ""}` };
@@ -2565,6 +2566,13 @@ export function AiChat({
         const mfE = appQ && fsE && fsE.score >= 0.25 ? matchFaq(raw) : null;
         //   (chỉ khi bộ phân loại nghiêng tìm quán / kinh doanh — các lớp app riêng như lỗi nhắn tin, câu ghép hai ý vẫn để lớp của nó lo)
         if (mfE && mfE.id === fsE?.f.id && ["biz", "food"].includes(ctA.label) && !numFactHit(raw) && !VN(/\b(rồi|với lại|xong) (chỉ|cho|giúp|hỏi|tìm|nói)\b/).test(` ${normalizeVi(raw)} `)) return answerFaq(mfE, q);
+        // 05/12 chiều: câu đã bị tách ý ("Quán em bị review 1 sao oan" | "có NÚT XOÁ đánh giá đó không?") — so lại trên CÂU GÕ NGUYÊN VĂN
+        const rawAllF = rawRef.current ?? raw;
+        if (rawAllF !== raw && ["biz", "food"].includes(ctA.label) && appIntent(rawAllF)) {
+          const fsF = faqNearest(rawAllF);
+          const mfF = fsF && fsF.score >= 0.25 ? matchFaq(rawAllF) : null;
+          if (mfF && mfF.id === fsF?.f.id && !numFactHit(rawAllF) && !VN(/\b(rồi|với lại|xong) (chỉ|cho|giúp|hỏi|tìm|nói)\b/).test(` ${normalizeVi(rawAllF)} `)) return answerFaq(mfF, q);
+        }
       }
       // TAROT: bộ phân loại chắc là xin xem bài + có chữ gợi chuyện bói / năng lượng / vận ("coi đường học hành", "Could you read my energy…",
       //   "có tín hiệu gì tốt cho chuyện tình cảm 🔮") → rút bài cho đúng câu đó (doTarot vẫn có cổng sức khoẻ / chuyện nhạy cảm riêng).
@@ -4457,7 +4465,9 @@ export function AiChat({
           return localReply(q, { role: "assistant", content: ei.text, local: true, bizPick: true, quick: BUSINESS_TYPES.map(bizLabel) });
         }
         if (ei?.intent === "capability") return localReply(q, { role: "assistant", content: ei.text, local: true });
-        if (ei?.intent === "food_place" && !(looksLikeBizQuestion(q) && detectBizTopic(q) === "opening")) return replyDishShops(q, ei.dish);
+        // (05/12 chiều: "Quán bánh căn CỦA TÔI… sau 10 giờ vắng tanh" — chủ quán kể / hỏi cách bán; "có cách nào GHIM quán cà phê lên đầu danh sách" — hỏi tính năng)
+        const rawAllE = rawRef.current ?? raw;
+        if (ei?.intent === "food_place" && !(looksLikeBizQuestion(q) && detectBizTopic(q) === "opening") && !notPlaceSeek(rawAllE) && !(looksLikeBizQuestion(rawAllE) && detectBizTopic(rawAllE)) && !VN(/\b(ghim|lên đầu danh sách|có cách nào|tính năng|chức năng)\b/).test(` ${normalizeVi(rawAllE)} `)) return replyDishShops(q, ei.dish);
         if (ei?.intent === "food_choice") return localReply(q, { role: "assistant", content: ei.text!, local: true, quick: ei.quick, dish: ei.dish, dishPick: true });
         // Chưa nhắc món nào ("giờ ăn gì", "a đói mà không biết ăn gì") → gợi ý món, như "Hôm nay ăn gì".
         // 09/10: đang theo chuyện người ốm mà hỏi "nên cho bé ăn gì" / "nên ăn gì" → là hỏi ăn uống cho người bệnh, không phải nhờ gợi ý quán.
@@ -5076,7 +5086,12 @@ export function AiChat({
     const bizOpening = looksLikeBizQuestion(q) && detectBizTopic(q) === "opening";
     const tellMe = VN(/\bkể (cho )?(anh|a|em|e|mình|tôi|tui|chị|c|tớ|t) nghe\b/).test(` ${normalizeVi(q)} `);
     // 23/10 (QA V8): "app có chỗ nào tìm việc làm không" là hỏi TÍNH NĂNG của app (Quẹt → Công việc), không phải đi tìm quán.
-    const appFeat = VN(/\b(app|ứng dụng|trên đây|trong đây)\b/).test(` ${normalizeVi(q)} `) && !!matchFaq(q);
+    const rawAll = rawRef.current ?? raw; // (câu gõ nguyên văn — "…, LỌC ĐƯỢC KHÔNG?" có thể đã bị tách sang ý sau)
+    const mfS = matchFaq(q) ?? matchFaq(raw) ?? matchFaq(rawAll);
+    // 05/12 chiều (bộ GPT-3301–3600): "Muốn tìm quán đang mở cửa gần đây, LỌC ĐƯỢC KHÔNG?", "Có BẢN ĐỒ để xem quán nằm ở đoạn đường nào không?",
+    //   "Có cách nào GHIM quán cà phê lên đầu danh sách" — hỏi tính năng tìm kiếm của app, không phải nhờ tìm quán
+    const appFeat = (VN(/\b(app|ứng dụng|trên đây|trong đây)\b/).test(` ${normalizeVi(rawAll)} `) && !!mfS) ||
+      (!!mfS && ["search", "nearby", "openhours", "nofav"].includes(mfS.id) && VN(/\b(lọc (được|theo|quán|ra)|có bản đồ|bản đồ để|phân loại|ghim|lên đầu danh sách|lưu (lại|riêng)|có cách nào|có chức năng|có tính năng|có mục)\b/).test(` ${normalizeVi(rawAll)} `));
     if (!forceAi && !en && !gateSkip && !bizOpening && !tellMe && !appFeat) {
       const it = detectSearch(q);
       // "Hôm nay ăn gì / uống gì" → gợi ý món trước (chọn món rồi mới tìm quán).

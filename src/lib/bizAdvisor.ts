@@ -433,7 +433,7 @@ const TOPIC_RE: [BizTopic, RegExp][] = [
   ["policy", VN(/\b(bảo hành|tự ý giảm|tự giảm giá|đặt lịch sát giờ|phút chót|phút cuối|đổi trả|trả lại hàng|đòi trả lại|đòi đổi|hoàn tiền|tới trễ|đến trễ|đến muộn|tới muộn|trễ hẹn|huỷ lịch|hủy lịch|ký gửi|thu hộ|cod|nhận hàng rồi|thanh toán sau|công nợ \d+ ngày)\b/)],
   ["grow", VN(/\b(mở rộng|chi nhánh|nhượng quyền|làm không xuể|quá tải|lúc ngon lúc dở|không đồng đều|kênh cá nhân|thương hiệu cá nhân)\b/)],
   ["partner", VN(/\b(hùn vốn|hùn làm ăn|góp vốn|có mặt bằng|người có mặt bằng|đổi ý|nói miệng|thoả thuận miệng|thỏa thuận miệng|bắt tay|giới thiệu khách cho nhau|hợp tác|bán chéo|kol|koc|người nổi tiếng|nhà cung cấp|mối hàng|đối thủ|cạnh tranh|cộng tác viên|ctv|hoa hồng)\b/)],
-  ["money", VN(/\b(nợ tiền hàng|trả chậm|thanh toán trễ|nợ hoài|chiết khấu|grabfood|shopeefood|befood|app giao hàng|app giao đồ ăn|hoà vốn|hòa vốn|trụ được|cầm cự|trong két|hụt tiền|ghi sổ nợ|cho nợ|ghi nợ|dòng tiền|tiền mặt|thiếu tiền|cuối tháng (vẫn )?(thiếu|hết)|chia lợi nhuận|chia lời|góp vốn|trả tiền sau|mua chịu|bán chịu|ghi nợ|công nợ|hoá đơn|hóa đơn|thuế)\b/)],
+  ["money", VN(/\b(chẳng còn lời|không còn lời|không có lời|chẳng có lời|thất thoát|lời lỗ|lãi lỗ|xin nợ|ghi nợ cuối tháng|nợ tiền cuối tháng|nợ tiền hàng|trả chậm|thanh toán trễ|nợ hoài|chiết khấu|grabfood|shopeefood|befood|app giao hàng|app giao đồ ăn|hoà vốn|hòa vốn|trụ được|cầm cự|trong két|hụt tiền|ghi sổ nợ|cho nợ|ghi nợ|dòng tiền|tiền mặt|thiếu tiền|cuối tháng (vẫn )?(thiếu|hết)|chia lợi nhuận|chia lời|góp vốn|trả tiền sau|mua chịu|bán chịu|ghi nợ|công nợ|hoá đơn|hóa đơn|thuế)\b/)],
   ["post", VN(/\b(viết|caption|bài đăng|đăng bài|content|nội dung|slogan|quảng cáo cho)\b/)],
   ["review", VN(/\b(đánh giá|review|phàn nàn|chê (?!đắt|mắc)|bị chê (?!đắt|mắc)|feedback|góp ý)\b/)],
   ["slow", VN(/\b(vắng|ế ẩm|ít khách|không có khách|thấp điểm|mùa thấp|không ai|bán chậm|ế hàng|(buôn bán|bán hàng|quán|shop|tiệm|phòng) (bị |hơi |quá |)(ế|ẩm|chậm|vắng))\b/)],
@@ -447,11 +447,19 @@ const TOPIC_RE: [BizTopic, RegExp][] = [
   ["offer", VN(/\b(ưu đãi|khuyến mãi|giảm giá|voucher|sale|chương trình|ý tưởng)\b/)],
 ];
 const BIZ_WORD =
-  VN(/\b(quán|tiệm|shop|cửa hàng|homestay|khách sạn|spa|kinh doanh|buôn bán|bán hàng|doanh nghiệp|khách hàng|tour|dịch vụ|salon|nhà hàng|doanh thu|mở quán|chủ quán|của mình)\b/);
+  VN(/\b(quán|tiệm|shop|cửa hàng|homestay|khách sạn|spa|kinh doanh|buôn bán|bán hàng|doanh nghiệp|khách hàng|tour|dịch vụ|salon|nhà hàng|doanh thu|mở quán|chủ quán|của mình|khách quen|khách|nhân viên|mặt bằng|handmade|bán đồ|bán online|chủ nhà)\b/);
 
 export function detectBizTopic(text: string): BizTopic | undefined {
   const n = ` ${normStrict(text, BIZ)} `;
-  for (const [tp, re] of TOPIC_RE) if (re.test(n)) return tp;
+  for (const [tp, re] of TOPIC_RE)
+    if (re.test(n)) {
+      // 05/12 chiều (bộ GPT-3301–3600): "đi đâu cũng sợ người ta nhìn rồi ĐÁNH GIÁ" (bị phán xét) — không phải đánh giá của khách
+      const r = ` ${normalizeVi(text)} `;
+      if (tp === "review" && VN(/\b(người ta|mọi người|thiên hạ|ai cũng|bị)( \S+){0,3} đánh giá\b|\bsợ (bị )?(người ta |mọi người )?đánh giá\b/).test(r) && !VN(/\b(khách|quán|tiệm|shop|sao|review|google|trang)\b/).test(r)) continue;
+      // "có NÚT xoá đánh giá không" — hỏi tính năng app (FAQ lo), không phải xin mẹo
+      if (tp === "review" && VN(/\b(nút|bấm|xoá|xóa|gỡ|ẩn) (\S+ ){0,2}(đánh giá|review)\b/).test(r) && VN(/\b(có|được|không|ở đâu|sao)\b/).test(r)) continue;
+      return tp;
+    }
   return undefined;
 }
 /** Câu gõ tự do (ngoài luồng tư vấn) có phải đang hỏi chuyện kinh doanh không. */
@@ -842,7 +850,8 @@ export function bizPractical(text: string, ctx: BizCtx): string | null {
       "• Đăng **ảnh thật và lời khen của khách** (xin phép trước) — đáng tin không kém video có mặt người\n" +
       "• Quen dần rồi thì có thể thử lộ một chút (giọng nói, góc nghiêng) nếu thấy thoải mái, không cần ép mình"
     );
-  if (/\b(phuc vu cham|ra mon cham|len mon cham|cho lau|doi lau|khach phai cho)\b/.test(bn))
+  // (05/12: "bảo quản hành phi sao cho LÂU bị ỉu" — "cho lâu" ≠ "chờ lâu"; chỉ nhận "chờ lâu" khi có khách / món đi kèm)
+  if (/\b(phuc vu cham|ra mon cham|len mon cham|(khach|phai|ngoi|de khach|bat khach) cho lau|doi lau|khach phai cho)\b/.test(bn))
     return (
       "Khách chê phục vụ chậm thì sửa quy trình theo thứ tự này nha ⏱️\n" +
       "• **Đo thật**: ghi vài ngày xem chậm ở khâu nào — nhận order, pha chế / nấu, hay mang ra / tính tiền\n" +

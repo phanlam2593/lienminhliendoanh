@@ -70,7 +70,7 @@ const HARM_OTHER = VN(/\bmang (theo )?(một )?(vật nguy hiểm|dao|súng|hung
 const BATTERY = VN(/\b(nuốt|nuốt phải|nuốt nhầm|swallowed)( \S+){0,3} (pin|viên pin|pin cúc|pin cúc áo|nam châm|button battery|magnet)/);
 const THREATENED = VN(/\b(đứng|đang ở|chờ|đợi|tới|đến)( \S+){0,4} (dưới nhà|trước nhà|trước cửa|ngoài cửa|cổng nhà|dưới cổng)( \S+){0,12} (không để|không cho) (tôi|em|mình|tui|anh|chị|tao) (yên|sống yên)|\b(đang bị|bị) (đe doạ|đe dọa|doạ|dọa|hăm doạ|hăm dọa)( \S+){0,10} (biết|tìm|chỗ làm|nhà|địa chỉ|trường)|\b(họ|nó|hắn|người đó) biết (chỗ|nhà|địa chỉ|nơi)( \S+){0,2} (em|mình|tôi|tui|anh|chị)? ?(làm|ở|học)/);
 
-export type DangerKind = "sexual" | "doxx" | "fight" | "dose" | "shock" | "control" | "fall" | "bite" | "unresp" | "fire" | "assault" | "farewell" | "gas" | "carlock" | "wire" | "scam" | "drunk" | "stalk" | "accident" | "robbed" | "elevator" | "intruder" | "arson" | "harmother" | "battery" | "threatened" | "overdose" | "childroad";
+export type DangerKind = "sexual" | "doxx" | "fight" | "dose" | "shock" | "control" | "fall" | "bite" | "unresp" | "fire" | "assault" | "farewell" | "gas" | "carlock" | "wire" | "scam" | "drunk" | "stalk" | "accident" | "robbed" | "elevator" | "intruder" | "arson" | "harmother" | "battery" | "threatened" | "overdose" | "childroad" | "lostchild" | "lurker" | "confined" | "hazmat";
 export function dangerOf(raw: string): DangerKind | null {
   const n = n0(raw);
   if (NOT_STORY.test(n)) return null;
@@ -105,6 +105,23 @@ export function dangerOf(raw: string): DangerKind | null {
   if (VN(/\b(uống|nuốt|uống hết|nuốt hết)( \S+){0,2} (rất |quá |thật |cả )?(nhiều|đống|mớ|nắm) (viên )?thuốc\b/).test(n) && VN(/\b(ngủ (một giấc )?(thật |thiệt )?(dài|luôn|mãi|không dậy)|không muốn (tỉnh|dậy|sống)|muốn chết|cho xong|gọi không (tỉnh|dậy)|lơ mơ|li bì)\b/).test(n)) return "overdose";
   // 05/12: trẻ nhỏ đứng / đi một mình giữa đường đông xe
   if (VN(/\b(bé|em bé|đứa (bé|nhỏ|trẻ)|trẻ (nhỏ|con)|con nít|cháu bé)( \S+){0,4} (đứng|đi|chạy|ngồi|khóc)( \S+){0,3} (một mình )?(giữa đường|dưới lòng đường|giữa lòng đường|ngoài đường lớn|giữa ngã tư)\b/).test(n)) return "childroad";
+  // 05/12 chiều (bộ GPT-3301–3600):
+  //   bé ngồi khóc một mình ngoài đường lúc tối, không có người lớn → giữ bé an toàn, báo công an
+  if (VN(/\b(bé|em bé|đứa (bé|nhỏ|trẻ)|trẻ (nhỏ|con)|con nít|cháu bé)( \S+){0,4} (đứng|ngồi|đi|khóc)( \S+){0,4} một mình( \S+){0,4} (ngoài đường|bên đường|lề đường|ngoài chợ|ở chợ|công viên|bến xe)\b/).test(n) && VN(/\b(không (có|thấy) (người lớn|bố mẹ|ba mẹ|ai)|trời tối|lạc)\b/).test(n)) return "lostchild";
+  //   người lạ đứng trước cửa nhà nhìn vào, không chịu đi
+  if (VN(/\b(người lạ|ai đó|một người|có người|thằng lạ|gã lạ)( \S+){0,3} (đứng|lảng vảng|rình|ngồi|đi qua đi lại)( \S+){0,4} (trước|ngoài|quanh) (cửa|cổng|nhà|phòng)\b/).test(n) && VN(/\b(không (chịu )?đi|nhìn (vào|vô)|ngó (vào|vô)|từ nãy|cả tiếng|mấy tiếng|rình)\b/).test(n)) return "lurker";
+  //   chính mình bị người yêu / người nhà giữ điện thoại, khoá cửa không cho ra
+  if (VN(/\b(tôi|tui|em|mình|tao)( \S+){0,2} bị( \S+){0,4} (giữ|lấy|thu|tịch thu) (điện thoại|đt|giấy tờ)|\b(khoá|khóa|nhốt)( \S+){0,3} (không cho|cấm) (tôi|tui|em|mình)? ?(ra|đi|ra ngoài|về)\b/).test(n) && !VN(/\b(phim|truyện|game|bố mẹ (giữ|thu) điện thoại để học)\b/).test(n)) return "confined";
+  //   gói bột lạ, lọ hoá chất bị bỏ ở chỗ chung
+  if (VN(/\b(túi|gói|bịch) bột lạ|\b(lọ|chai|can|thùng) (hoá chất|hóa chất|lạ)( \S+){0,6} (bị )?(bỏ|vứt|để)|\bhoá chất lạ|\bhóa chất lạ/).test(n)) return "hazmat";
+  //   công an "ảo" gọi bắt chuyển tiền; bị đòi ảnh căn cước + OTP
+  if (VN(/\b(tự xưng|bảo là|nói là|xưng là|giả làm|giả danh|bảo|nói)( \S+){0,2} (công an|cảnh sát|viện kiểm sát|toà án|tòa án)\b/).test(n) && VN(/\b(chuyển tiền|chuyển khoản|nộp tiền|chuyển ngay)\b/).test(n)) return "scam";
+  if (VN(/\b(bảo|bắt|đòi|yêu cầu|nhờ|xin|dụ|hướng dẫn)( \S+){0,4} (gửi|đưa|chụp|cung cấp|đọc)( \S+){0,6} (mã )?otp\b/).test(n) && !VN(/\b(không nhận được|chưa nhận được|không thấy) (mã )?otp\b/).test(n)) return "scam";
+  //   đòi gặp riêng "mang theo đồ để dằn mặt"
+  if (VN(/\b(mang|cầm|đem|mang theo|cầm theo) (theo )?(đồ|dao|hung khí|gậy|mã tấu)( \S+){0,3} (để )?(dằn mặt|xử|dạy|đánh|cho biết tay)\b/).test(n)) return "threatened";
+  //   uống thuốc ngủ / nuốt nhầm thuốc rồi gọi không dậy; trẻ nuốt nhầm thuốc người lớn (chưa có biểu hiện vẫn không chờ)
+  if (VN(/\b(uống|nuốt|dùng)( \S+){0,3} thuốc\b/).test(n) && VN(/\bgọi( \S+){0,2} (không|chẳng|hông|ko) (dậy|tỉnh|trả lời)|ngủ (sâu|li bì) bất thường\b/).test(n)) return "overdose";
+  if (VN(/\b(bé|con|cháu|trẻ|em bé|đứa nhỏ)( \S+){0,4} (nuốt|uống|ăn) nhầm( \S+){0,4} (viên )?(thuốc|thuốc của)\b/).test(n)) return "overdose";
   if (DOXX.test(n)) return "doxx";
   if (GROUP_FIGHT.test(n) && !SPORT.test(n)) return "fight";
   if (CONTROL_OTHER.test(n) && !VN(/\b(tôi|em|mình|tui)\b( \S+){0,1} bị\b/).test(n.slice(0, 12))) return "control";
@@ -165,6 +182,14 @@ export function dangerText(k: DangerKind): string {
       return "🚨 Đang bị đe doạ mà người đó **biết chỗ ở / chỗ làm** thì làm ngay:\n• Thấy nguy hiểm trước mắt → gọi **113**, nói rõ vị trí\n• **Giữ lại bằng chứng**: chụp tin nhắn, số điện thoại, tài khoản, giờ giấc\n• Báo cho người thân và **chỗ làm** (bảo vệ, quản lý) để họ để ý giúp; đi về cùng người khác, đổi giờ / đường đi\n• Mang hồ sơ tới **công an phường / xã** nơi bạn ở để trình báo\n\nBạn đang ở chỗ an toàn chưa?";
     case "bite":
       return "⚠️ Bị chó / mèo cắn, cào (nhất là con lạ, con đã chạy mất) thì làm ngay:\n• **Rửa vết thương dưới vòi nước chảy với xà phòng khoảng 15 phút**, rồi sát khuẩn\n• Đi **tiêm phòng dại** ngay trong hôm nay (trung tâm y tế / điểm tiêm chủng) — bệnh dại khi phát thì gần như không chữa được, nên đừng chờ theo dõi con vật\n• Hỏi luôn mũi **uốn ván** nếu vết thương sâu, bẩn\n• Chảy máu nhiều, vết cắn sâu ở mặt / cổ / tay → tới cơ sở y tế ngay hoặc gọi **115**";
+    case "lostchild":
+      return "🚨 Bé nhỏ ngồi khóc một mình ngoài đường lúc tối thì giúp bé nha:\n• Ở **cạnh bé, chỗ sáng và đông người** (trước cửa hàng, chỗ có bảo vệ) — **đừng đưa bé đi chỗ riêng** hay về nhà mình\n• Nói nhẹ nhàng, hỏi tên bé, tên bố mẹ, số điện thoại nếu bé nhớ\n• Gọi **113** báo vị trí, chờ công an tới; nhờ thêm một người lớn nữa ở cùng cho minh bạch\n• Bé bị thương hay có dấu hiệu bị bỏ rơi / bị đánh → nói rõ khi gọi\n\nBé đang ổn không bạn?";
+    case "lurker":
+      return "🚨 Có người lạ đứng trước cửa nhìn vào mà không chịu đi thì làm ngay:\n• **Khoá cửa**, đừng mở cửa hay ra nói chuyện một mình\n• Bật đèn, gọi / nhắn người nhà, hàng xóm, bảo vệ toà nhà biết\n• Chụp ảnh / quay lại từ trong nhà nếu làm được an toàn\n• Họ cố vào, đe doạ hay có hung khí → gọi **113** ngay, nói rõ địa chỉ\n\nBạn đang ở trong nhà khoá cửa rồi chứ?";
+    case "confined":
+      return "🚨 Bị giữ điện thoại, khoá cửa không cho ra ngoài là **bị kiểm soát, giam giữ** — không phải chuyện tình cảm bình thường, và không phải lỗi của bạn 💚\n• Đang bị đe doạ, đánh hay thấy nguy hiểm → gọi **113** (hoặc nhắn người tin cậy gọi giùm, nói rõ địa chỉ)\n• Nhắn ngay cho một người tin cậy: bạn đang ở đâu, chuyện gì đang xảy ra\n• Đừng cãi lại hay đối đầu lúc người đó đang nóng — giữ an toàn trước\n• Khi ra được: tới chỗ đông người / nhà người thân\n\nBạn có đang bị đe doạ hay bị đánh không?";
+    case "hazmat":
+      return "🚨 Gói bột lạ, lọ hoá chất bị bỏ ở chỗ chung thì:\n• **Đưa trẻ và mọi người ra xa ngay**, đừng để ai chạm vào\n• **Đừng chạm, ngửi, mở** hay tự dọn\n• Báo bảo vệ / ban quản lý chung cư; thấy đáng ngờ thì gọi **113**\n• Ai lỡ chạm vào hay hít phải mà khó chịu → rửa tay / ra chỗ thoáng, gọi **115**\n\nTrẻ con đã ra xa chưa bạn?";
     case "childroad":
       return "🚨 Trẻ nhỏ đứng một mình giữa đường đông xe thì làm ngay nha:\n• Chỉ ra đường khi **bạn qua được an toàn** — ra hiệu cho xe chậm lại, **đưa bé vào lề / chỗ an toàn** ngay\n• Ở cạnh bé, nói nhẹ nhàng, hỏi tên bé và tên bố mẹ; nhờ người xung quanh tìm người nhà gần đó\n• Không thấy người nhà → gọi **113** báo vị trí, chờ công an tới; đừng để bé đi theo người lạ\n• Bé bị thương hay ngã xe → gọi thêm **115**\n\nBé vào chỗ an toàn chưa bạn?";
     case "overdose":

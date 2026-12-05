@@ -214,7 +214,7 @@ export function bodyComplaint(raw: string): string | null {
   if (VN(/\b(con mèo|con chó|mèo|chó|cún|thú cưng)\b/).test(n)) return null;
   if (VN(/\b(chân|tay|mặt|lưng|đầu|cổ|tai|mắt) (bàn|ghế|tủ|giường|xe|máy|tường|cầu|núi|đồng hồ|búp bê|tượng)\b/).test(n)) return null;
   // "trước mặt", "sau lưng", "mặt bằng", "đầu tiên" — chỉ vị trí / từ ghép, không phải bộ phận cơ thể
-  const n2 = n.replace(VN(/\b(quyền lợi|lợi nhuận|lợi ích|có lợi|lợi thế|bất lợi|tiện lợi|lời lãi|nói miệng|thoả thuận miệng|thỏa thuận miệng|truyền miệng|ngoài miệng|miệng lưỡi|trước mặt|ra mặt|mặt bằng|mặt hàng|mặt tiền|bề mặt|sau lưng|đầu tiên|đầu tư|ban đầu|bắt đầu|đầu óc|biết tay|ra tay|tay nghề|trong tay|bó tay|nhúng tay|tay chơi|tay trắng|đỡ tay|chân thành|chân dài|chân tay sai)\b/g), " ");
+  const n2 = n.replace(VN(/\b(lên đầu|đầu danh sách|đầu trang|đầu bảng|phân vân|phân biệt|phân loại|phân tích|phân chia|phân công|phân bổ|phân phối|phân trần|phân bua|quyền lợi|lợi nhuận|lợi ích|có lợi|lợi thế|bất lợi|tiện lợi|lời lãi|nói miệng|thoả thuận miệng|thỏa thuận miệng|truyền miệng|ngoài miệng|miệng lưỡi|trước mặt|ra mặt|mặt bằng|mặt hàng|mặt tiền|bề mặt|sau lưng|đầu tiên|đầu tư|ban đầu|bắt đầu|đầu óc|biết tay|ra tay|tay nghề|trong tay|bó tay|nhúng tay|tay chơi|tay trắng|đỡ tay|chân thành|chân dài|chân tay sai)\b/g), " ");
   const m = BODY_RE.exec(n2);
   // (04/12: "đau" so trên chữ CÓ DẤU khi người dùng gõ dấu — bỏ dấu thì "đâu", "đầu" cũng thành "dau": "bắt đầu từ đâu")
   const lowRaw = ` ${raw.normalize("NFC").toLowerCase().replace(/[^\p{L}\p{N}\s]+/gu, " ")} `;

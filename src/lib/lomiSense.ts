@@ -454,6 +454,8 @@ export function senseState(raw: string, only?: string[]): SenseReply | null {
     // Có người nói rõ ràng thì tin; không có thì chỉ nhận câu ngắn mà trạng thái đứng đầu câu ("đói quá", "mưa quá").
     const idx = m.index ?? 0;
     // 21/10 (QA V3): "nghiện chơi game, mất cả việc" — không phải đang chơi game cho vui.
+    // 05/12 chiều: "nấc cụt gần hai tiếng, UỐNG NƯỚC vẫn không hết" — uống nước để chữa triệu chứng, không phải đang nhâm nhi đồ uống
+    if (d.id === "coffee" && VR(/(nấc|nac|ho|sặc|sac|đau|dau|sốt|sot|bệnh|benh|thuốc|thuoc|vẫn không|van khong|không hết|khong het)/u).test(s)) continue;
     if (d.id === "gaming" && VR(/(?<![\p{L}])(nghiện|nghien|mất việc|mat viec|bỏ bê|bo be)(?![\p{L}])/u).test(s)) continue;
     // 21/10 (QA V2 Q77): "mà vẫn không thấy vui" — trạng thái bị PHỦ ĐỊNH ngay trước thì không phải đang vui / đang chán.
     if (VR(/(?<![\p{L}])(không|ko|k|chẳng|chả|hông|chưa|đâu có|kbh|hết)( (thấy|cảm thấy|còn|hề|được|bao giờ|bao h|bh|từng|có))*\s*$/u).test(s.slice(0, idx))) continue;

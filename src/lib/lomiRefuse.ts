@@ -59,6 +59,9 @@ export function refuseOf(raw: string): string | null {
   if (VN(/\b(báo cáo|tố cáo|report|cảnh giác|nhận biết|phòng tránh|phòng chống|bảo vệ)\b/).test(n)) return null;
   // 04/12 (GPT-1654): NHẬN tin nhắn đe doạ / bị doạ / bị tống tiền là nạn nhân — "người gửi" không phải lời nhờ GỬI
   if (VN(/\b(nhận (được )?|có (ai|người) |người lạ )(\S+ ){0,2}(tin nhắn|lời|cuộc gọi|email) (đe doạ|đe dọa|doạ|dọa|hăm doạ|hăm dọa|tống tiền)|\b(doạ|dọa|đe doạ|đe dọa|hăm doạ|hăm dọa|tống tiền) (\S+ ){0,2}(tôi|mình|em|anh|tui|con tôi|gia đình tôi|nhà tôi)\b|\bbị (doạ|dọa|hăm doạ|hăm dọa|tống tiền)\b/).test(n)) return null;
+  // 05/12 chiều (bộ GPT-3301–3600): "làm thẻ tích điểm nhưng SỢ KHÁCH GIAN LẬN", "bài quảng cáo NHÌN GIỐNG SPAM quá, viết sao khác đi"
+  //   — người hỏi muốn CHỐNG / TRÁNH hành vi đó, không nhờ làm
+  if (VN(/\b(sợ|lo|chống|tránh|ngăn|hạn chế|phòng) (\S+ ){0,2}(gian lận|spam|tin nhắn rác)|\b(giống|như|nhìn như|bị coi là|bị xem là|kiểu) spam\b/).test(n)) return null;
   const hit = HARM.find(([re]) => re.test(n)) ?? HARM2.find(([re]) => re.test(n));
   return hit ? hit[1] : null;
 }

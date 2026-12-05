@@ -246,7 +246,8 @@ export function trapReply(q: string): Trap | null {
   // 04/11: ý ở vế sau khi đính chính / kể: người khác nhắn làm phiền → chặn; hỏi giá chuyến xe → giá tham khảo; QUÊN tên đăng nhập → lấy lại.
   {
     const fq = (id: string) => { const x = faqById(id); return x ? { text: x.a.vi, faqId: id } : null; };
-    if (VN(/\b(làm phiền|quấy rối|quấy rầy|spam)\b/).test(n) && VN(/\b(nhắn|gọi|inbox|tin nhắn)\b/).test(n)) { const r = fq("block"); if (r) return r; }
+    // (05/12: "nhớ con mà SỢ GỌI NHIỀU LÀM PHIỀN nó" — chính mình sợ làm phiền người thân, không phải bị người khác quấy rầy)
+    if (VN(/\b(làm phiền|quấy rối|quấy rầy|spam)\b/).test(n) && VN(/\b(nhắn|gọi|inbox|tin nhắn)\b/).test(n) && !VN(/\b(sợ|ngại|lo|không muốn) (mình |tôi |tui |em )?(gọi|nhắn|hỏi)( \S+){0,3} (làm phiền|phiền)\b/).test(n)) { const r = fq("block"); if (r) return r; }
     if (VN(/\b(giá|bao nhiêu tiền|mấy tiền|hết bao nhiêu|tốn bao nhiêu|cước)\b/).test(n) && VN(/\b(đặt xe|đi xe|gọi xe|chuyến xe|xe ôm|cuốc xe)\b/).test(n)) { const r = fq("ridprice"); if (r) return r; }
     const tail = n.replace(/^.*\b(mà là|tôi hỏi|tui hỏi|ý là|ý tôi là)\b/, "");
     if (VN(/\b(quên|mất|không nhớ|hổng nhớ)\b/).test(tail) && VN(/\b(tên đăng nhập|username|tên tài khoản)\b/).test(tail)) { const r = fq("forgot"); if (r) return r; }
