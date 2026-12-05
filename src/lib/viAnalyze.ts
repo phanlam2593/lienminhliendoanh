@@ -379,3 +379,16 @@ export function lightStory(raw: string): "person" | "hyper" | "pet" | "irony" | 
   if (LIGHT_PET.test(t) && !/\?/.test(t)) return "pet";
   return null;
 }
+
+// ── Hỏi tình hình TRỰC TIẾP ngoài đường (đông / kẹt / ngập / sương) ─────────
+// 06/12 (vòng 4): "tối nay chợ đêm có đông không", "đường quanh hồ có ngập không", "đèo Prenn hôm nay đông xe, tuyến nào đỡ kẹt",
+//   "đường có sương mù dày không" — Lomi không xem được tình hình lúc này; trước đây đưa danh sách điểm du lịch / tìm quán / bí.
+const LIVE_PLACE = VR(/(chợ đêm|chợ đà lạt|hồ xuân hương|hồ tuyền lâm|đèo|quanh hồ|trung tâm|đường|tuyến|khu hòa bình|khu hoà bình|thác|đồi)/iu);
+const LIVE_ASK = VR(/((có|đang) (đông|vắng|kẹt|ngập|sương mù|mưa)( \S+){0,3} (không|hông|ko|chưa)|đỡ kẹt|bớt kẹt|tránh kẹt|đông xe|kẹt xe|ngập không|sương mù (dày|nhiều)|hôm nay (có )?(đông|kẹt|ngập|mưa)|giờ nào (thường )?(đông|vắng|dễ đi)|khung giờ nào)/iu);
+export function liveAsk(raw: string): boolean {
+  const t = ` ${raw.normalize("NFC").toLowerCase()} `;
+  // (phải là câu HỎI, và không phải chuyện làm ăn — "định thuê mặt bằng ở đường đông xe" là chọn chỗ mở quán)
+  return LIVE_PLACE.test(t) && LIVE_ASK.test(t) && /\?|(không|hông|ko|chưa|nào|sao|ta)\s*[?!.…]*\s*$/iu.test(t.trim()) && !/(mặt bằng|thuê|mở quán|mở tiệm|kinh doanh|khách hàng)/iu.test(t);
+}
+export const LIVE_TEXT =
+  "Tình hình **ngay lúc này** (đông hay vắng, kẹt xe, ngập, sương mù) thì Lomi không xem trực tiếp được 🙏 Bạn thử:\n• Mở **Google Maps**, bật lớp **Giao thông** để xem đoạn nào đang kẹt (màu đỏ)\n• Hỏi người quen / người ở gần chỗ đó — tin “tại chỗ” luôn chính xác hơn\n• Đà Lạt chiều tối hay mưa, sáng sớm hay sương: đi xe máy nhớ áo mưa, bật đèn, chạy chậm ở đoạn dốc, đèo\n• Chợ đêm, quanh hồ thường đông nhất vào tối cuối tuần, lễ — muốn thong thả thì đi sớm hơn\n\nBạn định đi lúc nào? Lomi gợi ý thêm cho.";

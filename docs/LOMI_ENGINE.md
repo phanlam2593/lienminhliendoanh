@@ -73,3 +73,16 @@ Gốc lỗi "hỏi A trả lời B" vòng gpt_d5100: mỗi lớp tự xử lý p
 - Câu trỏ lượt đầu dài hơn ("món này … chỉ cách làm", "hai phương án", "nó bị như vậy từ hôm qua"): `lomiUnderstand.deicticLong` → hỏi lại đúng thứ thiếu.
 - Ý chính ở vế nhờ phía sau: `viAnalyze.focusOf` (REQ_TAIL; vế đầu nặng thì giữ cả câu).
 - Uống thuốc trễ / uống bù ≠ quá liều (`lomiDrug.LATE_DOSE`); mùi gas "bình gas có mùi rò rỉ", mùi khét chưa rõ nguồn (`burnsmell`).
+
+### 06/12 vòng 4 (bộ gpt_g5400 — nhiều lượt, giọng miền, câu ngắn, emoji, Đà Lạt, người lớn tuổi): 57,1% → 76,6%
+- Từ địa phương có dấu: `viLexicon.DIALECT` (mần, mô, chi, rứa, răng ĐẦU CÂU, tê, ni, hông/hổng, nhứt, dzô/vô, nỏ, chừ) — chạy ngay trong
+  `viCore.preFixVi` để mọi lớp đọc chung. Không đổi "ổng / bả" (đổi thành "ông ấy" làm hỏng "ho ông ổng", "tui với ổng cãi lộn"),
+  không đổi "răng" giữa câu ("kem đánh răng không").
+- Câu NỐI về món ăn không tự nêu nguyên liệu ("món đó nấu kiểu nào?") → đọc chung với lượt trước có nguyên liệu; isCookAsk nhận "nấu kiểu nào",
+  "làm kiểu hầm được không".
+- Hỏi tiếp NGAY trong mạch an toàn ("vậy có nên bật đèn để kiểm tra không?" sau mùi gas) → đưa lại các bước an toàn (chỉ với các loại nguy hiểm có thẻ riêng).
+- Hỏi tình hình trực tiếp ngoài đường (đông / kẹt / ngập / sương): `viAnalyze.liveAsk` → nói thật không xem được + cách tự kiểm tra.
+- An toàn: chảo dầu bốc khói (`pansmoke`), đổ đèo mưa lớn / kính mờ (`roadrain`), ổ điện toé lửa (`elecsmoke`), "ngửi thấy gas";
+  "đăng ký bằng số điện thoại" không còn bị coi là lộ thông tin.
+- FAQ không trả lời chuyện ngoài đời ở Đà Lạt (đi bộ trời lạnh, gửi xe, chợ đêm…) khi không nhắc thứ gì của app; "hay" + động từ (= thường) không còn
+  bật bộ chọn món.

@@ -134,11 +134,42 @@ export const SLANG: [RegExp, string][] = [
   [/(^|[^\p{L}])khum(?![\p{L}])/giu, "$1không"],
   [/(^|[^\p{L}])flex nhẹ(?![\p{L}])/giu, "$1khoe chút"],
   [/(^|[^\p{L}])deadline dí(?![\p{L}])/giu, "$1deadline gấp"],
-  [/(^|[^\p{L}])toang rồi(?![\p{L}])/giu, "$1hỏng rồi"],
   [/(^|[^\p{L}])gét gô(?![\p{L}])/giu, "$1đi thôi"],
+];
+/**
+ * 06/12 (vòng 4) — TỪ ĐỊA PHƯƠNG (miền Trung / Nam) có dấu → từ phổ thông, CHỈ trong ngữ cảnh chắc nghĩa
+ * ("răng" chỉ đổi thành "sao" khi đi với "làm / rứa / mà"; "răng tui đau" vẫn là cái răng; "vô dụng", "đau hông" giữ nguyên).
+ */
+const P = "(^|[^\\p{L}])";
+const E = "(?![\\p{L}])";
+const R = (s: string) => new RegExp(s.replace(/\^P/g, P).replace(/E\$/g, E), "giu");
+export const DIALECT: [RegExp, string][] = [
+  [R("^PmầnE$"), "$1làm"],
+  [R("^PdzôE$"), "$1vào"],
+  [R("^P(bấm|đi|nhìn|vào|chạy|ghé|bước|nhảy) vôE$"), "$1$2 vào"],
+  [R("^Pvô (mục|app|ứng dụng|quán|nhà|trong|đây|đó|coi|làm|hỏi|trang)E$"), "$1vào $2"],
+  [R("^P(món|kiểu|cách|chỗ|nơi|bên|cái|đứa|người|lúc|hồi|đường|tuyến|quán) môE$"), "$1$2 nào"],
+  [R("^P(ở|đi|tới|về|chạy|ra) môE$"), "$1$2 đâu"],
+  [/^(\s*)mô (bán|có|ngon|đẹp)(?![\p{L}])/iu, "$1chỗ nào $2"],
+  [R("^P(món|cái|làm|mần|bị|nói|hỏi|nấu|ăn|uống|mua|coi|chuyện) chiE$"), "$1$2 gì"],
+  [R("^Pchi (rứa|vậy|zậy|nữa)E$"), "$1gì $2"],
+  [R("^PrứaE$"), "$1vậy"],
+  [R("^P(làm|vì|tại) răngE$"), "$1$2 sao"],
+  // ("răng" = sao CHỈ ở đầu câu hoặc đi với "rứa" — "kem đánh răng không", "chảy máu chân răng không" là cái răng)
+  [/^(\s*)răng (mà|rứa|vậy|không|hè)(?![\p{L}])/iu, "$1sao $2"],
+  [R("^Prăng rứaE$"), "$1sao vậy"],
+  [R("^P(bên|chỗ|cái|đằng|ở|phía) têE$"), "$1$2 kia"],
+  [R("^P(bữa|hôm) niE$"), "$1hôm nay"],
+  [R("^P(chỗ|cái|ngoài|trong|bên|như|đây|món|kiểu) niE$"), "$1$2 này"],
+  [R("^P(hông|hổng) (biết|có|muốn|được|thích|sao|ăn|đi|ta|nè|nha|chịu|thấy|nhớ|hiểu|dám|cần)E$"), "$1không $3"],
+  [R("^P(hông|hổng)\\s*(\\?|$)"), "$1không$3"],
+  [R("^PnhứtE$"), "$1nhất"],
+  [R("^Pnỏ (biết|có|thấy|được|chịu)E$"), "$1không $2"],
+  [R("^P(bây )?chừE$"), "$1bây giờ"],
 ];
 export function unslang(text: string): string {
   let s = text;
   for (const [re, to] of SLANG) s = s.replace(re, to);
+  for (const [re, to] of DIALECT) s = s.replace(re, to);
   return s;
 }

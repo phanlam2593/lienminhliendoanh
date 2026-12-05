@@ -20,7 +20,8 @@ import { nutrientReply as deficiencyReply, deficiencyHint } from "@/lib/lomiDefi
 import { symptomKbReply, kbNearest, KB_MIN, KB_GAP } from "@/lib/lomiSymptomKb";
 import { faqNearest } from "@/lib/lomiFaqSem";
 import { offSenseWords } from "@/lib/viSense";
-import { lightStory, violenceNow, stalkedNow, escapeWish, bodyComplaint, appIntent, bizAct, feelingStory, focusOf, ironic, otherGoodNews, otherOwnerText, workerAt, notPlaceSeek, notDistress } from "@/lib/viAnalyze";
+import { cookIngs } from "@/lib/lomiCook";
+import { LIVE_TEXT, liveAsk, lightStory, violenceNow, stalkedNow, escapeWish, bodyComplaint, appIntent, bizAct, feelingStory, focusOf, ironic, otherGoodNews, otherOwnerText, workerAt, notPlaceSeek, notDistress } from "@/lib/viAnalyze";
 import { useLanguage } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { LomiMascot, type LomiMood } from "@/components/LomiMascot";
@@ -1801,7 +1802,7 @@ export function AiChat({
       // (04/12: câu ngắn nối lượt trước — "Có người đang đập cửa nhà em" / "Em ở một mình" — đọc chung với câu người dùng vừa gửi trước đó)
       const prevUserD = [...msgs].reverse().find((m) => m.role === "user")?.content;
       const dkNow = dangerOf(rawNow) ?? (prevUserD && rawNow.trim().split(/\s+/).length <= 8 && !(prevA && isSafetyReply(prevA)) ? dangerOf(`${prevUserD}. ${rawNow}`) : null);
-      if (!en && (!isSafetyReply(reply) || /^(carlock|gas|wire|accident|robbed|elevator|arson|harmother|battery|fire|scam|scamwarn|shock|headthin|panfire|kinscam|roadhazard|assault|burnsmell)$/.test(dkNow ?? ""))) {
+      if (!en && (!isSafetyReply(reply) || /^(carlock|gas|wire|accident|robbed|elevator|arson|harmother|battery|fire|scam|scamwarn|shock|headthin|panfire|kinscam|roadhazard|assault|burnsmell|pansmoke|roadrain|elecsmoke|gas)$/.test(dkNow ?? ""))) {
         const dk = dkNow;
         // (bị chó cắn: lớp sức khoẻ đã nói tới bệnh dại thì giữ nguyên)
         // (thay lời an toàn chung bằng lời riêng thì GIỮ các cờ mạch an toàn của câu cũ — lượt sau còn theo đúng mạch)
@@ -1814,6 +1815,10 @@ export function AiChat({
       const prevFrame = NOW_KINDS.test(prevFrame0) ? (prevFrame0 as Parameters<typeof dangerText>[0]) : null;
       if (!en && prevFrame && !/🚨|\b11[345]\b/u.test(reply.content) && !reply.routed?.startsWith("frame-") && rawNow.trim().split(/\s+/).length <= 8 && !isAskLike(rawNow.replace(/\?/g, "")))
         reply = { role: "assistant", content: `Vẫn là chuyện lúc nãy nha, làm ngay mấy việc này 🙏\n\n${dangerText(prevFrame)}`, local: true, routed: `frame-${prevFrame}` };
+      // 06/12 (vòng 4): vừa đưa lời an toàn riêng mà lượt này HỎI TIẾP đúng chuyện đó ("vậy có nên bật đèn để kiểm tra không?" sau mùi gas)
+      //   và Lomi định đáp không phải lời an toàn (hay "không quyết thay bạn") → đưa lại các bước an toàn, nói rõ là trả lời luôn câu hỏi
+      else if (!en && prevFrame0 && /^(gas|fire|panfire|pansmoke|burnsmell|elecsmoke|roadrain|roadhazard|carlock|kinscam|scam|scamwarn|wire|elevator|accident|shock|hazmat|battery|assault|intruder|threatened|arson|unresp|drunk|stalk|robbed)$/.test(prevFrame0) && !!prevA && isSafetyReply(prevA) && !isSafetyReply(reply) && !reply.routed?.startsWith("frame-") && rawNow.trim().split(/\s+/).length <= 16 && isAskLike(rawNow) && !dangerOf(rawNow))
+        reply = { role: "assistant", content: `Câu bạn hỏi nằm trong mấy bước an toàn này nha — làm theo đúng thứ tự 🙏\n\n${dangerText(prevFrame0 as Parameters<typeof dangerText>[0])}`, local: true, routed: `frame-${prevFrame0}` };
       // 04/12 LƯỚI AN TOÀN HỌC TỪ DỮ LIỆU: luật nguy hiểm chỉ bắt được kiểu câu đã gặp — mỗi bộ câu mới vẫn lọt 8–10 tình huống lạ
       //   (bé bị sóng cuốn, nuốt pin cúc áo, đổ xăng doạ phóng hoả…). Bộ phân loại (lib/lomiClassify) đo trên bộ GIẤU khi dạy bắt được
       //   71–95% câu nguy hiểm ở ngưỡng 40%, bắt nhầm 0–3 / 166 câu thường. Câu đáp đang KHÔNG phải lời an toàn mà bộ phân loại thấy nguy hiểm
@@ -2049,7 +2054,9 @@ export function AiChat({
       for (const ch of rawNow) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
       reply = { role: "assistant", content: L[kind][h % L[kind].length], local: true, routed: "grp-chat" };
     }
-    if (!en && plainMsg(prevA) && !isSafetyReply(reply) && !reply.routed?.startsWith("frame-") && reply.routed !== "grp-chat") {
+    // 06/12 (vòng 4): hỏi tình hình TRỰC TIẾP ngoài đường (đông / kẹt / ngập / sương) — nói thật là không xem được + cách tự kiểm tra
+    if (!en && !isSafetyReply(reply) && liveAsk(rawNow) && !reply.faqId) reply = { role: "assistant", content: LIVE_TEXT, local: true, routed: "grp-live" };
+    if (!en && plainMsg(prevA) && !isSafetyReply(reply) && !reply.routed?.startsWith("frame-") && reply.routed !== "grp-chat" && reply.routed !== "grp-live") {
       const ctG = classTop(rawNow);
       // (câu "chưa có kiến thức đã kiểm chứng" của lớp sức khoẻ là lời thật có chủ đích — giữ; câu có nút gợi ý / đang hỏi lại — giữ)
       const stuckG = !reply.quick?.length && !/\?\s*$|đang nói (về|tới)/u.test(reply.content.trim()) && reply.stuck !== "unknown_med" && !/chưa có kiến thức đã kiểm chứng/u.test(reply.content) &&
@@ -2669,6 +2676,15 @@ export function AiChat({
     // 02/12 (B1 — lib/viAnalyze.focusOf): câu có vế phụ đã GIẢM NHẸ trước từ chuyển ý chính ("đau lưng chút thôi, CÁI CHÍNH LÀ chia tay…"),
     //   hoặc phần bị PHỦ ĐỊNH trước "chỉ / mà" ("mẹ không bị cao huyết áp, CHỈ hay chóng mặt") → đọc theo phần chính; bong bóng vẫn hiện
     //   đúng câu người dùng gõ (như lượt chạy lại 28/11). Không áp dụng khi câu có tín hiệu nguy hiểm (đọc cả câu cho chắc).
+    // 06/12 (vòng 4): câu NỐI về món ăn mà không tự nêu nguyên liệu ("Món đó nấu kiểu nào dễ ăn?", "làm kiểu hầm được không?") ngay sau lượt
+    //   người dùng kể có nguyên liệu ("mua được ít cá hồi", "có thịt bò với khoai tây") → đọc chung hai câu (bong bóng vẫn hiện đúng câu gõ).
+    if (!ro && !forceAi && !en && !danger0 && !riskRef.current?.any) {
+      const prevU = [...msgs].reverse().find((m) => m.role === "user");
+      const prevUText = prevU ? (prevU.raw ?? prevU.content) : "";
+      if (prevUText && cookIngs(prevUText).length && !cookIngs(typed).length && typed.split(/\s+/).length <= 14 &&
+        VN(/\b(món đó|món này|nấu kiểu|làm kiểu|kiểu (nào|gì|hầm|kho|chiên|xào|nướng)|hầm|nấu (bao lâu|sao|thế nào|gì)|làm món (gì|nào)|món (gì|nào))\b/).test(` ${normalizeVi(typed)} `))
+        return send(`${prevUText.replace(/[.!?…\s]+$/u, "")}. ${typed}`, false, { show: typed });
+    }
     if (!ro && !forceAi && !en && !danger0 && !riskRef.current?.any) {
       const fo = focusOf(typed);
       // (phủ định: chỉ khi chính thứ bị phủ định là chủ đề sức khoẻ Lomi sắp chọn cho cả câu — "mẹ không bị CAO HUYẾT ÁP, chỉ hay chóng mặt";

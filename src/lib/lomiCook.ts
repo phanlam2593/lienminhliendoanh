@@ -138,6 +138,8 @@ export function isCookAsk(text: string): boolean {
   // 25/11: "nấu bún bò", "cách làm bánh xèo", "công thức phở" — động từ nấu đứng ngay trước tên món
   if (named && /^\s*(?:(?:chi|chi minh|chi em|chi toi|day|huong dan|minh muon|muon|toi muon|em muon) )?(?:nau|lam|cach nau|cach lam|cong thuc|cong thuc nau|cong thuc lam)(?: mon)? \S/.test(n.trim())) return true;
   if (named && /\b(biet (nau|lam)|bit (nau|lam)|cach (nau|lam)|nau (sao|the nao|ra sao|nhu nao)|lam (sao|the nao|ra sao|nhu nao)|(nem|uop|kho) (sao|the nao|ra sao|nhu nao)( cho vua)?)\b/.test(n)) return true;
+  // 06/12 (vòng 4): có nguyên liệu + hỏi KIỂU nấu ("món đó nấu kiểu nào", "làm kiểu hầm được không")
+  if (ing && /\b(nau|lam|che bien)( mon)? kieu (nao|gi|ham|kho|chien|xao|nuong|hap|gi cho)\b|\b(ham|kho|chien|nuong|hap|xao|rim) (duoc|dc) khong\b|\bmon (do|nay) (nau|lam|che bien)\b/.test(n)) return true;
   return (COOK_VERB.test(n) && ASK_DISH.test(n)) || (ing && /\b(tu (lanh )?(\S+ ){0,2}(con|co)|nha (\S+ )?(con|co)|o nha co|trong tu)\b/.test(n) && (COOK_VERB.test(n) || ASK_DISH.test(n)))
     || /\bmon (chay|hap|xao|kho|canh)\b(?: \S+){0,4} (de lam|nhanh|don gian|gon)\b/.test(n)
     || /\b(do an|mon an|mon)\b(?: \S+){0,4} (mang theo|mang di|de chia phan)\b/.test(n)
@@ -229,4 +231,9 @@ export function namedDish(text: string): string | null {
       if (n.includes(` ${k} `) && (!best || k.length > best.len)) best = { name: d.name, len: k.length };
     }
   return best?.name ?? null;
+}
+
+/** 06/12 (vòng 4): nguyên liệu nhắc trong một câu (để câu hỏi nối "món đó nấu kiểu nào?" mượn nguyên liệu của lượt trước). */
+export function cookIngs(text: string): string[] {
+  return ingsOf(` ${normalizeVi(text)} `);
 }

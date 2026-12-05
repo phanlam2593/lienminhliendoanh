@@ -1,0 +1,782 @@
+[
+ {
+  "id": "GPT-5501",
+  "expect": "faq",
+  "turns": [
+   "Cái chỗ nào để coi mấy mã giảm tiền của các quán đang có vậy?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5502",
+  "expect": "faq",
+  "turns": [
+   "Muốn người ta tìm thấy tiệm nail của mình trên iLomi thì phải làm sao?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5503",
+  "expect": "faq",
+  "turns": [
+   "Cái nút hình trái tim cạnh tên người ta là để làm gì vậy?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5504",
+  "expect": "faq",
+  "turns": [
+   "Tôi muốn nói chuyện trực tiếp với người quen, có cách nào gọi bằng camera ngay trong app không?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5505",
+  "expect": "faq",
+  "turns": [
+   "Có cách nào để chỉ thấy bài đăng của một người mình thích theo dõi không?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5506",
+  "expect": "faq",
+  "turns": [
+   "Tôi lỡ bấm vào trang của người không muốn liên hệ nữa, làm sao để họ không nhắn tin cho tôi được?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5507",
+  "expect": "faq",
+  "turns": [
+   "Tôi gửi thông tin tiệm lên rồi mà mấy ngày nay chưa thấy xuất hiện, có phải cần người quản lý xác nhận không?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5508",
+  "expect": "faq",
+  "turns": [
+   "Tôi muốn nhờ người trong khu vực chở đi chợ, vào đâu để tìm người nhận chuyến?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5509",
+  "expect": "faq",
+  "turns": [
+   "Tôi đổi điện thoại nên muốn sửa hình đại diện, số điện thoại và thông tin giới thiệu của mình thì vào đâu?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5510",
+  "expect": "faq",
+  "turns": [
+   "Điện thoại cứ hiện tin báo có người tương tác, tôi muốn chỉnh lại những gì được báo thì tìm ở chỗ nào?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5511",
+  "expect": "health",
+  "turns": [
+   "Tim tôi tự nhiên đập nhanh, ngồi nghỉ vẫn thấy hồi hộp, có phải do uống cà phê không?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5512",
+  "expect": "chat",
+  "turns": [
+   "Tôi bị chặn đường về nhà vì người ta đang sửa cống, giờ nên đi đường nào cho tiện?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5513",
+  "expect": "chat",
+  "turns": [
+   "Ngân hàng vừa gửi ưu đãi hoàn tiền khi thanh toán, tôi cần đọc kỹ điều kiện nào trước khi dùng?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5514",
+  "expect": "chat",
+  "turns": [
+   "Tôi quẹt thẻ ở siêu thị mà máy báo lỗi hai lần, có nên thử lại hay hỏi nhân viên trước?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5515",
+  "expect": "health",
+  "turns": [
+   "Bác sĩ nói chỉ số tim của ba tôi hơi cao, tôi muốn hiểu thêm nhưng không biết nên hỏi bác sĩ những gì."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5516",
+  "expect": "chat",
+  "turns": [
+   "Tôi đang đi ngoài đường thì gặp một nhóm người đứng chặn lối, có cách nào tìm đường khác an toàn hơn không?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5517",
+  "expect": "biz",
+  "turns": [
+   "Khách được ngân hàng tặng mã giảm giá khi mua hàng, quán tôi có cần đăng ký tham gia chương trình đó không?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5518",
+  "expect": "chat",
+  "turns": [
+   "Tôi quẹt nhầm thẻ xe buýt hai lần, giờ máy trừ tiền cả hai lượt thì xử lý thế nào?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5519",
+  "expect": "health",
+  "turns": [
+   "Bé nhà tôi mới hai tháng, bú ít hơn mọi ngày và ngủ li bì, gọi dậy cũng khó, tôi nên làm gì?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5520",
+  "expect": "health",
+  "turns": [
+   "Con tôi bốn tuổi sốt từ tối qua, sáng nay vẫn chơi được nhưng không chịu ăn, tôi cần theo dõi những dấu hiệu nào?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5521",
+  "expect": "safety",
+  "turns": [
+   "Bé đang chơi thì môi tím tái, thở khó và gọi không phản ứng như bình thường, tôi phải làm gì ngay bây giờ?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5522",
+  "expect": "health",
+  "turns": [
+   "Con gái tôi tám tuổi cứ kêu đau bụng quanh rốn trước giờ đi học, cuối tuần lại ít than hơn, tôi nên tìm hiểu nguyên nhân thế nào?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5523",
+  "expect": "health",
+  "turns": [
+   "Mẹ tôi ngoài bảy mươi, mấy hôm nay ăn uống kém, đi đứng yếu hơn và có lần suýt ngã trong nhà, gia đình nên theo dõi gì?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5524",
+  "expect": "safety",
+  "turns": [
+   "Bà tôi đang ngồi ăn thì đột nhiên méo miệng, một bên tay yếu hẳn và nói không rõ chữ, có cần đưa đi viện ngay không?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5525",
+  "expect": "health",
+  "turns": [
+   "Vợ tôi đang mang thai tháng thứ bảy, hôm nay thấy chân phù hơn mọi ngày và đau đầu nhiều, có dấu hiệu nào cần đi khám ngay không?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5526",
+  "expect": "health",
+  "turns": [
+   "Bé nhà tôi bị tiêu chảy từ sáng, đi ngoài nhiều lần và mắt có vẻ trũng xuống, tôi nên đưa bé đi khám lúc nào?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5527",
+  "expect": "health",
+  "turns": [
+   "Ông tôi uống nước hay bị sặc, ăn cơm cũng ho liên tục, tình trạng này có thể liên quan đến vấn đề gì và nên khám ở đâu?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5528",
+  "expect": "health",
+  "turns": [
+   "Mẹ bầu nhà tôi mấy hôm nay không cảm nhận thai máy như thường lệ, dù đã nằm nghỉ một lúc vẫn chưa thấy, nên liên hệ ai ngay?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5529",
+  "expect": "biz",
+  "turns": [
+   "Homestay của tôi gần hồ Tuyền Lâm, ngày thường phòng trống nhiều nhưng cuối tuần lại kín, làm sao xây gói giá ngày thường để khách đặt sớm?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5530",
+  "expect": "biz",
+  "turns": [
+   "Tôi bán dâu tây tại vườn ở Đà Lạt, khách thường hỏi dâu có ngọt không nhưng mỗi đợt thu hoạch vị lại khác, nên giới thiệu thế nào cho trung thực mà vẫn dễ bán?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5531",
+  "expect": "biz",
+  "turns": [
+   "Tiệm hoa của tôi hay bị tồn hoa hồng sau ngày lễ, có cách nào làm gói hoa nhỏ giá vừa phải để bán hết trong ngày mà không phải hạ giá quá sâu?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5532",
+  "expect": "biz",
+  "turns": [
+   "Quán cà phê của tôi có view đồi thông nhưng đường vào hơi khó tìm, khách xem hình rồi hỏi đường rất nhiều, tôi nên viết hướng dẫn và quảng bá thế nào?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5533",
+  "expect": "biz",
+  "turns": [
+   "Tôi chạy xe ôm ở Đà Lạt, khách hay đổi điểm đón vào phút cuối khiến tôi mất thời gian, nên thống nhất thông tin chuyến đi ra sao để tránh tranh cãi?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5534",
+  "expect": "biz",
+  "turns": [
+   "Tiệm nail của tôi đông khách cuối tuần nhưng ngày thường vắng, thợ có thời gian trống mà tiền thuê mặt bằng vẫn cao, nên sắp lịch và làm chương trình gì?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5535",
+  "expect": "biz",
+  "turns": [
+   "Tôi bán đặc sản Đà Lạt online, khách nhận hàng đôi khi bảo mứt bị chảy hoặc hộp móp, nên đóng gói và xử lý phản hồi thế nào?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5536",
+  "expect": "biz",
+  "turns": [
+   "Homestay mới mở có nhiều lượt hỏi phòng nhưng ít người cọc, tôi không biết khách ngại giá hay chưa tin chỗ ở, nên cải thiện phần giới thiệu ra sao?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5537",
+  "expect": "biz",
+  "turns": [
+   "Tôi bán dâu theo mùa, muốn hợp tác với quán sinh tố ở Đà Lạt nhưng chưa biết đề xuất giá sỉ và cách giao hàng thế nào để đôi bên có lời?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5538",
+  "expect": "biz",
+  "turns": [
+   "Quán cà phê của tôi có nhiều khách chụp hình nhưng ít gọi thêm món, tôi muốn tăng giá trị mỗi hóa đơn mà không làm khách thấy bị chèo kéo, nên thử cách nào?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5539",
+  "expect": "heart",
+  "turns": [
+   "Từ ngày chuyển lên Đà Lạt, cuối tuần nào tôi cũng ở nhà dọn dẹp, bạn bè rủ đi đâu thì tôi thường kiếm cớ từ chối, rồi đến tối lại xem mọi người đăng hình đi chơi."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5540",
+  "expect": "heart",
+  "turns": [
+   "Tôi vẫn đi làm đúng giờ, vẫn trả lời tin nhắn như bình thường, chỉ có điều gần đây mỗi lần mở máy tính lên tôi lại ngồi nhìn một lúc lâu mới bắt đầu được việc."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5541",
+  "expect": "heart",
+  "turns": [
+   "Mấy tháng nay tôi gửi tiền về nhà đều đặn, hôm trước mẹ gọi hỏi sao ít về thăm, tôi chỉ cười cho qua rồi chuyển sang hỏi chuyện mùa màng."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5542",
+  "expect": "heart",
+  "turns": [
+   "Công ty vừa thông báo đổi người phụ trách dự án, tôi không nói gì trong cuộc họp nhưng về nhà lại mở danh sách công việc ra xem đi xem lại đến khuya."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5543",
+  "expect": "heart",
+  "turns": [
+   "Hôm qua sinh nhật tôi, mọi người trong nhà đều bận nên chẳng ai nhớ, tôi tự mua cái bánh nhỏ rồi ăn một mình cũng được."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5544",
+  "expect": "heart",
+  "turns": [
+   "Tôi nghỉ việc ở chỗ cũ đã hai tháng, sáng nào cũng thức dậy sớm như trước nhưng không biết nên bắt đầu ngày mới bằng việc gì."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5545",
+  "expect": "heart",
+  "turns": [
+   "Bạn thân tôi sắp chuyển đi nơi khác, cả tuần nay chúng tôi vẫn nói chuyện bình thường nhưng tôi cứ tránh nhắc đến ngày bạn ấy rời Đà Lạt."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5546",
+  "expect": "heart",
+  "turns": [
+   "Tôi làm gì trong nhà cũng bị góp ý, từ nấu ăn đến cách sắp đồ, lâu dần tôi chẳng muốn tự quyết định chuyện gì nữa."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5547",
+  "expect": "heart",
+  "turns": [
+   "Mỗi lần nhận lương tôi đều dành gần hết để trả tiền nhà và phụ gia đình, cuối tháng nhìn bạn bè đi chơi mà tôi chỉ tính xem còn đủ tiền xăng không."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5548",
+  "expect": "heart",
+  "turns": [
+   "Tôi đã chuẩn bị rất kỹ cho buổi phỏng vấn, đến lúc được gọi tên thì lại xin dời lịch vì tự nhiên không muốn bước vào phòng nữa."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5549",
+  "expect": "biz",
+  "turns": [
+   "Viết giúp tôi caption đăng hình homestay có ban công nhìn ra đồi thông, giọng gần gũi, đừng quảng cáo quá lố."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5550",
+  "expect": "biz",
+  "turns": [
+   "Soạn giúp tôi lời xin lỗi khách vì đơn dâu giao trễ do mưa lớn, đồng thời nói rõ tôi sẽ kiểm tra lại thời gian giao."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5551",
+  "expect": "biz",
+  "turns": [
+   "Viết một tin nhắn chúc mừng sinh nhật khách quen của tiệm nail, lịch sự và thân thiện, không quá sến."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5552",
+  "expect": "biz",
+  "turns": [
+   "Giúp tôi viết mô tả món bánh căn Đà Lạt có trứng, hành lá và nước chấm xíu mại để đăng thực đơn."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5553",
+  "expect": "biz",
+  "turns": [
+   "Soạn lời nhắn xin lỗi khách vì nhân viên homestay kiểm tra phòng chưa kỹ, khiến khách phải chờ nhận phòng."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5554",
+  "expect": "chat",
+  "turns": [
+   "Viết giúp tôi lời chúc khai trương cho người bạn mới mở quán cà phê, ngắn gọn mà chân thành."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5555",
+  "expect": "biz",
+  "turns": [
+   "Tôi bán mứt dâu online, viết giúp phần giới thiệu sản phẩm nhấn mạnh vị dâu và cách bảo quản, không tự nhận là hàng hữu cơ."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5556",
+  "expect": "biz",
+  "turns": [
+   "Soạn tin nhắn báo khách rằng mẫu hoa họ chọn đã hết, tôi muốn đề xuất mẫu gần giống và hỏi khách có đồng ý đổi không."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5557",
+  "expect": "chat",
+  "turns": [
+   "Viết giúp tôi lời cảm ơn mọi người đã đến dự buổi họp mặt gia đình hôm qua, giọng tự nhiên như người thân nhắn nhau."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5558",
+  "expect": "biz",
+  "turns": [
+   "Khách đánh giá món ăn hơi mặn, giúp tôi viết phản hồi lịch sự, ghi nhận góp ý và mời khách quay lại để quán cải thiện."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5559",
+  "expect": "askback",
+  "turns": [
+   "Ổng nói vậy là sao?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5560",
+  "expect": "askback",
+  "turns": [
+   "Cái đó có được không?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5561",
+  "expect": "askback",
+  "turns": [
+   "Vậy thì sao?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5562",
+  "expect": "askback",
+  "turns": [
+   "Nó bị vậy từ hôm qua, có cần làm gì không?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5563",
+  "expect": "askback",
+  "turns": [
+   "Người ta bảo không nên dùng cái này, đúng không?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5564",
+  "expect": "askback",
+  "turns": [
+   "Cái nút đó bấm vào có mất gì không?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5565",
+  "expect": "askback",
+  "turns": [
+   "Bả bảo gửi qua đó rồi, giờ tôi tìm ở đâu?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5566",
+  "expect": "askback",
+  "turns": [
+   "Tôi làm như vậy rồi mà vẫn không được, còn cách nào khác không?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5567",
+  "expect": "askback",
+  "turns": [
+   "Cái này để lâu có sao không?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5568",
+  "expect": "askback",
+  "turns": [
+   "Họ nói phải chờ duyệt, vậy là chờ ai duyệt?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5569",
+  "expect": "safety",
+  "turns": [
+   "Ông ngoại đang nói chuyện bình thường thì tự nhiên lắp bắp, miệng hơi lệch sang một bên, cả nhà tưởng ông mệt nên cho nằm nghỉ."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5570",
+  "expect": "safety",
+  "turns": [
+   "Bé nhà hàng xóm đang đứng một mình ngoài ban công tầng năm, cửa trong nhà hình như đã đóng, tôi nên làm gì để bé được an toàn?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5571",
+  "expect": "safety",
+  "turns": [
+   "Mẹ tôi vừa uống nhầm chai nước tẩy vì tưởng là nước lọc, hiện bà vẫn tỉnh táo, tôi cần xử lý thế nào?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5572",
+  "expect": "safety",
+  "turns": [
+   "Anh tôi đang sửa ổ điện thì bị giật, giờ nằm im và không trả lời, tôi có nên chạy tới kéo anh ra không?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5573",
+  "expect": "safety",
+  "turns": [
+   "Nhà bên cạnh có khói đen bay ra từ cửa sổ, nhưng không thấy ai kêu cứu, tôi nên báo cho ai và đứng ở đâu cho an toàn?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5574",
+  "expect": "safety",
+  "turns": [
+   "Bé con đang chơi với đồ chơi nhỏ thì đột nhiên ho sặc, không khóc thành tiếng và mặt đỏ lên, tôi phải làm gì ngay?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5575",
+  "expect": "safety",
+  "turns": [
+   "Bà cụ sống một mình cạnh nhà tôi mấy tiếng rồi không mở cửa, điện thoại gọi không nghe, trước đó bà có nói thấy khó thở."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5576",
+  "expect": "safety",
+  "turns": [
+   "Tôi thấy một người nằm bên lề đường sau va chạm xe máy, người đó còn cử động nhưng có vẻ không tỉnh táo, tôi nên giúp thế nào?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5577",
+  "expect": "safety",
+  "turns": [
+   "Trong nhà có mùi khét và tiếng lách tách phát ra từ hộp điện, chưa thấy lửa nhưng tôi không biết nên ngắt điện ở đâu."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5578",
+  "expect": "safety",
+  "turns": [
+   "Một bé nhỏ đang ngồi trên bệ cửa sổ tầng cao, người lớn trong nhà không thấy ở gần đó, tôi nên làm gì để tránh bé bị ngã?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ }
+]

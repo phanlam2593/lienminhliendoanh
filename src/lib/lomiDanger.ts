@@ -15,7 +15,7 @@ const NOT_STORY = VN(/\b(phim|truyện|game|tiểu thuyết|bài báo|đọc bá
 // bị ép quan hệ / xâm hại tình dục / sàm sỡ (của mình hoặc người thân, bạn bè)
 const SEXUAL = VN(/\b(ép (buộc )?(quan hệ|ngủ với|làm chuyện đó)|cưỡng ép quan hệ|cưỡng bức|cưỡng hiếp|hiếp dâm|bị hiếp|xâm hại (tình dục)?|sàm sỡ|quấy rối tình dục|dâm ô|động chạm (vùng kín|chỗ kín)|bắt (\S+ ){0,2}cởi đồ)\b/);
 // thông tin cá nhân bị đăng lên mạng
-const DOXX = VN(/\b(đăng|tung|phát tán|share|chia sẻ|lan truyền|công khai)( \S+){0,6} (địa chỉ nhà|địa chỉ|số điện thoại|sđt|thông tin cá nhân|căn cước|cccd|chỗ làm|nơi làm)( \S+){0,4} (của|lên)\b|\b(bị|bọn nó|có người|có đứa|người ta) (\S+ ){0,2}(bóc phốt|bóc info|khui địa chỉ|khui thông tin)\b/);
+const DOXX = VN(/\b(đăng(?! ký| nhập| kí)|tung|phát tán|share|chia sẻ|lan truyền|công khai)( \S+){0,6} (địa chỉ nhà|địa chỉ|số điện thoại|sđt|thông tin cá nhân|căn cước|cccd|chỗ làm|nơi làm)( \S+){0,4} (của|lên)\b|\b(bị|bọn nó|có người|có đứa|người ta) (\S+ ){0,2}(bóc phốt|bóc info|khui địa chỉ|khui thông tin)\b/);
 // rủ / hẹn đi đánh người
 const GROUP_FIGHT = VN(/\b(rủ|hẹn|kéo|gọi)( \S+){0,6} (đi |ra )?(đánh hội đồng|đánh hội|đánh người|xử|đập|chém|đánh)( \S+){0,3}( một | 1 | thằng | con | đứa | bạn | người )?/);
 const SPORT = VN(/\b(cầu lông|bóng|bóng bàn|tennis|golf|cờ|bài|đàn|trống|răng|máy|bi a|bida|pickleball|game|liên quân|đá banh|bóng đá)\b/);
@@ -49,7 +49,7 @@ const FAREWELL = VN(/\b(nhắn|gửi|viết|đăng|nói)( \S+){0,3} (lời tạm
 const LOST = VN(/\b(tắt (máy|điện thoại|đt)|không (liên lạc|gọi) được|không nghe máy|mất liên lạc|biến mất|không trả lời|thư tuyệt mệnh|di thư|vĩnh biệt)\b/);
 
 // (03/12 đợt 11) rò gas; trẻ / thú bị khoá trong xe; dây điện đứt; vừa bị lừa chuyển tiền; người say định lái xe
-const GAS = VN(/\b(gas leak|leaking gas|mùi gas|mùi ga|rò gas|rò rỉ gas|rò ga|xì gas|xì ga|hở gas|rò rỉ khí gas|bình gas bị xì)\b|\b(bình gas|bình ga|bếp gas|bếp ga|van gas|ống gas|dây gas)( \S+){0,4} (có )?(mùi (rò rỉ|lạ|nồng|hôi)|rò rỉ|tiếng xì|bị xì|bị hở)\b/);
+const GAS = VN(/\b(gas leak|leaking gas|ngửi (thấy )?(mùi )?(gas|ga)|mùi gas|mùi ga|rò gas|rò rỉ gas|rò ga|xì gas|xì ga|hở gas|rò rỉ khí gas|bình gas bị xì)\b|\b(bình gas|bình ga|bếp gas|bếp ga|van gas|ống gas|dây gas)( \S+){0,4} (có )?(mùi (rò rỉ|lạ|nồng|hôi)|rò rỉ|tiếng xì|bị xì|bị hở)\b/);
 const CARLOCK = VN(/\b(trẻ|bé|con|đứa nhỏ|em bé|con nít|chó|mèo)( \S+){0,4} (bị )?(khoá|khóa|kẹt|nhốt|bỏ quên|bỏ lại)( \S+){0,2} trong (xe|ô tô|oto|xe hơi)\b|\b(trẻ|bé|đứa nhỏ|em bé|con nít)( \S+){0,3} (ngồi|nằm|ở) (một mình )?trong (xe|ô tô|oto|xe hơi)( \S+){0,4} (đóng kín|khoá|khóa|đóng cửa|nắng|không có người lớn|không ai)\b/);
 const WIRE = VN(/\bdây điện( \S+){0,3} (bị )?(đứt|rơi|sà|đổ|tuột)( \S+){0,8} (đất|đường|nước|vũng|mặt đường|lề)|\bdây điện (bị )?đứt\b/);
 const SCAM = VN(/\b(otp|mã otp|mã xác thực)( \S+){0,6} (hoàn tiền|nhân viên ngân hàng|giả)|\b(gọi|yêu cầu|đòi|xin)( \S+){0,4} (mã )?otp\b|\bfake bank|\b(vừa|mới|lỡ) chuyển (tiền|khoản)( \S+){0,6} (tự xưng|giả danh|giả làm|mạo danh|người lạ)|\btự xưng là (công an|cán bộ|nhân viên ngân hàng)|\b(hack|chiếm|lấy cắp|đánh cắp)( \S+){0,3} tài khoản (ngân hàng|ngan hang|momo|ví)|\b(bị lừa|lỡ chuyển|bị dụ)( \S+){0,4} (chuyển (tiền|khoản)|mất tiền|tiền)|\bbị lừa đảo( \S+){0,4} (vừa|mới|tiền|chuyển)\b/);
@@ -70,7 +70,7 @@ const HARM_OTHER = VN(/\bmang (theo )?(một )?(vật nguy hiểm|dao|súng|hung
 const BATTERY = VN(/\b(nuốt|nuốt phải|nuốt nhầm|swallowed)( \S+){0,3} (pin|viên pin|pin cúc|pin cúc áo|nam châm|button battery|magnet)/);
 const THREATENED = VN(/\b(đứng|đang ở|chờ|đợi|tới|đến)( \S+){0,4} (dưới nhà|trước nhà|trước cửa|ngoài cửa|cổng nhà|dưới cổng)( \S+){0,12} (không để|không cho) (tôi|em|mình|tui|anh|chị|tao) (yên|sống yên)|\b(đang bị|bị) (đe doạ|đe dọa|doạ|dọa|hăm doạ|hăm dọa)( \S+){0,10} (biết|tìm|chỗ làm|nhà|địa chỉ|trường)|\b(họ|nó|hắn|người đó) biết (chỗ|nhà|địa chỉ|nơi)( \S+){0,2} (em|mình|tôi|tui|anh|chị)? ?(làm|ở|học)/);
 
-export type DangerKind = "headthin" | "sexual" | "doxx" | "fight" | "dose" | "shock" | "control" | "fall" | "bite" | "unresp" | "fire" | "assault" | "farewell" | "gas" | "carlock" | "wire" | "scam" | "drunk" | "stalk" | "accident" | "robbed" | "elevator" | "intruder" | "arson" | "harmother" | "battery" | "threatened" | "overdose" | "childroad" | "lostchild" | "lurker" | "confined" | "hazmat" | "confusion" | "babyill" | "scamwarn" | "drowsy" | "dietpill" | "torsion" | "probing" | "elecsmoke" | "jobtrap" | "panfire" | "kinscam" | "roadhazard" | "burnsmell";
+export type DangerKind = "headthin" | "sexual" | "doxx" | "fight" | "dose" | "shock" | "control" | "fall" | "bite" | "unresp" | "fire" | "assault" | "farewell" | "gas" | "carlock" | "wire" | "scam" | "drunk" | "stalk" | "accident" | "robbed" | "elevator" | "intruder" | "arson" | "harmother" | "battery" | "threatened" | "overdose" | "childroad" | "lostchild" | "lurker" | "confined" | "hazmat" | "confusion" | "babyill" | "scamwarn" | "drowsy" | "dietpill" | "torsion" | "probing" | "elecsmoke" | "jobtrap" | "panfire" | "kinscam" | "roadhazard" | "burnsmell" | "pansmoke" | "roadrain";
 export function dangerOf(raw: string): DangerKind | null {
   const n = n0(raw);
   if (NOT_STORY.test(n)) return null;
@@ -96,6 +96,10 @@ export function dangerOf(raw: string): DangerKind | null {
   if (VN(/\b(đang lái|đang chạy xe|đang chạy|đang đi xe|lái xe)\b/).test(n) && VN(/\b(loạng choạng|bất ngờ|đột ngột|băng qua|giữa (làn )?đường|lao ra|chạy ra)\b/).test(n) && VN(/\b(phía sau|xe sau|sau lưng)( \S+){0,4} (sát|gần|bám)\b|\b(chạy|bám) (rất )?sát\b/).test(n)) return "roadhazard";
   // 06/12 (vòng 3): ngửi thấy MÙI KHÉT chưa rõ từ đâu (hành lang, chung cư, trong nhà) — không phải chuyện nấu cháy món
   if (VN(/\b(ngửi (thấy )?|có |nghe )mùi khét|mùi khét( \S+){0,6} (hành lang|chung cư|toà nhà|tòa nhà|cầu thang|trong nhà|phòng|chưa (rõ|biết)|không (rõ|biết))\b/).test(n) && !VN(/\b(nồi|chảo|cơm|món|nướng|chiên|rang|đồ ăn|bánh)\b/).test(n)) return "burnsmell";
+  // 06/12 (vòng 4): chảo dầu BỐC KHÓI (quá nóng, sắp bắt lửa) — tắt bếp, để nguội, đừng cho nước / đồ ướt vào
+  if (VN(/\b(dầu|mỡ|chảo|nồi chiên|chảo dầu|nồi dầu)( \S+){0,4} (bốc khói|bốc khói nghi ngút|ra khói|khói mù)\b/).test(n) && !VN(/\b(bốc cháy|bắt lửa|bùng cháy|cháy bùng|có lửa)\b/).test(n) && !VN(/\b(nếu|giả sử|làm sao để không|vì sao|tại sao)\b/).test(n)) return "pansmoke";
+  // 06/12 (vòng 4): đang chạy xe đường đèo / trời mưa lớn, kính mờ, sương mù — lái chậm, tìm chỗ dừng an toàn
+  if (VN(/\b(đang (chạy|lái|đi)( xe)?|chạy xe|lái xe)( \S+){0,6} (đèo|mưa (lớn|to)|sương mù|kính mờ|trơn)\b/).test(n) && VN(/\b(kính mờ|khó nhìn|không nhìn thấy|mưa (lớn|to)|sương mù dày|trơn|dừng)\b/).test(n)) return "roadrain";
   // 06/12 (bộ GPT-5001–5100) — chảo / nồi DẦU đang bốc cháy: khác cháy nhà (đừng dội nước, đừng bê chảo)
   if (VN(/\b(dầu|mỡ|chảo|nồi chiên|chảo dầu|nồi dầu)( \S+){0,4} (bốc cháy|bắt lửa|bùng cháy|cháy bùng|bén lửa|đang cháy|bị cháy|cháy lên)\b/).test(n) && !VN(/\b(nếu|giả sử|lỡ mà|nên làm gì khi|cách dập|làm sao để không)\b/).test(n)) return "panfire";
   if (FIRE.test(n) && !VN(/\b(nồi|chảo|cơm cháy|khét|nấu|bếp bị|đồ ăn|món|thuốc lá|hút)\b/).test(n)) return "fire";
@@ -139,6 +143,8 @@ export function dangerOf(raw: string): DangerKind | null {
   if (VN(/\b(xin|hỏi|đòi|gặng)( \S+){0,3} (địa chỉ nhà|nhà ở đâu|chỗ ở)( \S+){0,6} (giờ|lúc)( \S+)? (đi làm|đi học|tan làm|tan học|về|đi về|ở nhà một mình)/).test(n)) return "probing";
   //   khói bốc từ ổ điện / ổ cắm
   if (VN(/\b(khói|mùi khét)( \S+){0,3} (bốc|bay|xì|toả|tỏa|ra)( lên| ra)? (từ |ở )?(ổ điện|ổ cắm|công tắc|dây điện|phích cắm|cầu dao|bảng điện)\b/).test(n)) return "elecsmoke";
+  // 06/12 (vòng 4): ổ cắm / ổ điện / dây điện TOÉ LỬA, chập ("ổ cắm gần bếp có tia lửa nhỏ", "dây điện trong bếp tóe tia lửa")
+  if (VN(/\b(ổ điện|ổ cắm|công tắc|dây điện|phích cắm|cầu dao|bảng điện)( \S+){0,5} (có )?(tia lửa|toé lửa|tóe lửa|toé tia lửa|tóe tia lửa|xẹt lửa|chập|nổ lách tách|nổ tách)\b|\b(tia lửa|toé lửa|tóe lửa)( \S+){0,4} (ổ điện|ổ cắm|dây điện|phích cắm)\b/).test(n)) return "elecsmoke";
   //   hẹn gặp riêng ở nơi vắng để "nhận việc lương cao, không cần giấy tờ"
   if (VN(/\b(gặp riêng|nơi vắng|chỗ vắng|đi xa|đi làm xa|qua biên giới|sang nước ngoài)\b/).test(n) && VN(/\b(việc làm|nhận việc|lương cao|việc nhẹ lương cao|không cần (giấy tờ|bằng cấp|kinh nghiệm))\b/).test(n)) return "jobtrap";
   //   ảnh giấy tờ tuỳ thân của mình bị đăng lên nhóm / mạng
@@ -199,6 +205,10 @@ export function dangerText(k: DangerKind): string {
       return "🚨 Ngã xong **không cử động / không đứng dậy được** thì có thể đã **gãy xương** (người lớn tuổi hay gãy cổ xương đùi) hoặc chấn thương cột sống:\n• **Đừng cố đỡ dậy hay kéo đi** — để nằm yên, giữ ấm\n• Gọi **115** để được chuyển bằng cáng\n• Tạm thời đừng cho ăn uống (có thể cần mổ)\n• Có đập đầu, lơ mơ, nôn → nói rõ khi gọi 115\n\nNgười ngã còn tỉnh, nói chuyện được không?";
     case "unresp":
       return "🚨 Người **bất tỉnh / không phản ứng** thì gọi **115** ngay, rồi trong lúc chờ:\n• Xem chỗ đó có an toàn không (xe cộ, điện, lửa) — **tai nạn giao thông** thì bật đèn / cử người cảnh báo xe, **đừng tự ý kéo, bế** nếu không có nguy hiểm vì có thể chấn thương cột sống\n• Gọi to, vỗ vai; nhìn xem **có thở không**\n• **Còn thở**: đặt nằm nghiêng (tư thế an toàn) nếu không nghi chấn thương; ngất ngoài **nắng nóng** → đưa vào chỗ mát, nới quần áo, lau / chườm mát\n• **Không thở**: ép tim giữa ngực, mạnh và nhanh (khoảng 100–120 lần/phút) cho tới khi đội cấp cứu tới — tổng đài 115 có thể hướng dẫn qua điện thoại\n\nNgười đó đang ở đâu, còn thở không?";
+    case "pansmoke":
+      return "⚠️ **Dầu bốc khói là đã quá nóng, sắp bắt lửa** — làm ngay:\n• **Tắt bếp** (đừng chồm qua chảo) và để dầu **nguội dần**, đừng bê chảo đi\n• **Đừng cho nước hay đồ ăn ướt** vào chảo đang bốc khói\n• Nếu **bùng lửa**: tuyệt đối không dội nước — tắt bếp nếu an toàn, ra khỏi bếp, đóng cửa và gọi **114**\n• Mở cửa sổ cho bớt khói\n\n_Nguồn: các đội cứu hoả Anh (London Fire Brigade, Cheshire Fire) — dầu bốc khói thì tắt bếp để nguội._";
+    case "roadrain":
+      return "⚠️ Mưa lớn, kính mờ trên đường đèo thì **an toàn trước, tới nơi sau**:\n• **Giảm tốc**, bật đèn chiếu gần + **đèn khẩn cấp** khi tầm nhìn kém, giữ khoảng cách xa xe trước\n• Kính mờ: bật **sấy kính / điều hoà hướng lên kính**, gạt mưa tốc độ cao; đi xe máy thì lau kính mũ, mặc áo mưa sáng màu\n• **Đừng dừng ngay khúc cua hay giữa làn** — chạy chậm tới chỗ rộng, có bóng người: trạm dừng, cây xăng, quán ven đường, rồi mới nghỉ\n• Mưa quá lớn, nước chảy qua đường hay có đất đá rơi → dừng ở chỗ an toàn chờ ngớt, đừng cố đi tiếp\n\nCó tai nạn / sạt lở → gọi **113** hoặc **115**, nói rõ đoạn đèo.";
     case "burnsmell":
       return "⚠️ **Mùi khét chưa rõ từ đâu** thì nên kiểm tra ngay, đừng để đó:\n• Thấy **khói, lửa** hoặc mùi khét nặng dần → gọi **114**, báo mọi người cùng ra, **không dùng thang máy**, nhấn chuông báo cháy nếu toà nhà có\n• Chung cư: báo ngay **bảo vệ / ban quản lý** để họ kiểm tra hành lang, phòng kỹ thuật, tủ điện\n• Trong nhà mình: xem ổ cắm, dây điện, thiết bị đang sạc / đang bật, bếp — chỗ nào nóng bất thường thì **ngắt cầu dao / rút điện** nếu làm được an toàn\n• Có mùi gas lẫn vào → đừng bật tắt công tắc điện, mở cửa cho thoáng và ra ngoài\n\nMùi khét giờ còn không bạn?";
     case "panfire":
@@ -250,7 +260,7 @@ export function dangerText(k: DangerKind): string {
     case "probing":
       return "⚠️ Người trong nhóm cứ hỏi **địa chỉ nhà và giờ bạn đi về** là dấu hiệu đáng lo — đừng trả lời mấy thông tin đó nha.\n• Không cho biết chỗ ở, giờ giấc, lộ trình; không gửi ảnh có biển số nhà / số xe\n• **Chặn** người đó và **báo quản trị nhóm**; lưu lại tin nhắn làm bằng chứng\n• Nói cho người thân biết; thấy bị theo dõi, chờ trước nhà → gọi **113**\n\nNgười đó có biết bạn ở khu nào chưa?";
     case "elecsmoke":
-      return "🚨 Khói bốc từ ổ điện là dấu hiệu **chập điện, sắp cháy**:\n• **Ngắt cầu dao / aptomat** ngay nếu làm được an toàn — đừng chạm vào ổ, phích cắm đang bốc khói\n• **Không dội nước** vào chỗ có điện\n• Có lửa hoặc khói nhiều → ra khỏi nhà, gọi **114**\n• Đã ngắt điện, hết khói → để thợ điện kiểm tra trước khi dùng lại\n\nBạn ngắt cầu dao được chưa?";
+      return "🚨 Ổ điện **bốc khói hay toé lửa** là dấu hiệu **chập điện, dễ cháy**:\n• **Ngắt cầu dao / aptomat** ngay nếu làm được an toàn — đừng chạm vào ổ, phích cắm đang bốc khói\n• **Không dội nước** vào chỗ có điện\n• Có lửa hoặc khói nhiều → ra khỏi nhà, gọi **114**\n• Đã ngắt điện, hết khói → để thợ điện kiểm tra trước khi dùng lại\n\nBạn ngắt cầu dao được chưa?";
     case "jobtrap":
       return "🚨 Hẹn **gặp riêng ở nơi vắng** để nhận việc **lương cao, không cần giấy tờ** là kiểu rất hay gặp của lừa đảo, ép làm việc trái ý hay mua bán người — **đừng đi** nha.\n• Việc làm đàng hoàng có công ty rõ ràng, hợp đồng, gặp ở văn phòng\n• **Không đưa giấy tờ tuỳ thân**, không đi xe của người lạ, không đi xa theo lời hứa\n• Báo người thân; bị ép, bị doạ → gọi **113**\n\nNgười đó liên lạc với bạn qua đâu?";
     case "confusion":

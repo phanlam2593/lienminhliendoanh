@@ -3,7 +3,7 @@
 import { describe, expect, it } from "vitest";
 import { dropCorrected, dropNegated } from "@/lib/viMatch";
 import { offSenseWords } from "@/lib/viSense";
-import { employerAt, focusOf, lightStory, workerAt } from "@/lib/viAnalyze";
+import { employerAt, focusOf, lightStory, liveAsk, workerAt } from "@/lib/viAnalyze";
 import { unslang } from "@/lib/viLexicon";
 import { deicticLong } from "@/lib/lomiUnderstand";
 import { dangerOf } from "@/lib/lomiDanger";
@@ -105,4 +105,26 @@ describe("vòng 3 (06/12) — mỉa mai, tiếng lóng, câu trỏ, ý chính �
     ["Nhỡ bình gas trong bếp có mùi rò rỉ nhưng chưa thấy lửa thì tôi nên làm gì?", "gas"],
     ["Hàng xóm nhà tôi vừa ngửi thấy mùi khét ở hành lang chung cư nhưng chưa biết phát ra từ đâu.", "burnsmell"],
   ])("%s → %s", (q, k) => expect(dangerOf(q)).toBe(k));
+});
+
+describe("vòng 4 (06/12) — giọng miền, hỏi tình hình trực tiếp, an toàn", () => {
+  it.each([
+    ["Có ít thịt bằm với bí đỏ, mần món mô ngon?", "làm món nào ngon"],
+    ["Ổng đi làm về cứ lầm lì, hỏi chi cũng nói không sao", "hỏi gì cũng"],
+    ["Hổng biết điện thoại tui bị chi hay app bị lỗi?", "không biết"],
+    ["Bữa ni Đà Lạt lạnh nhứt", "hôm nay Đà Lạt lạnh nhất"],
+    ["làm răng rứa", "làm sao vậy"],
+  ])("%s → có “%s”", (q, want) => expect(unslang(q)).toContain(want));
+  it.each(["Răng tui đau quá trời", "đau hông bên trái", "vô dụng thật"])("giữ nguyên: %s", (q) => expect(unslang(q)).toBe(q));
+  it("hỏi tình hình trực tiếp", () => {
+    expect(liveAsk("Đà Lạt lạnh ghê tối nay đi chợ đêm có đông không?")).toBe(true);
+    expect(liveAsk("Chợ đêm Đà Lạt ở đâu?")).toBe(false);
+  });
+  it.each([
+    ["Cứu với chảo dầu bốc khói rồi, tui đang ở trong bếp, giờ phải làm gì?", "pansmoke"],
+    ["Ngửi thấy gas", "gas"],
+    ["Cô đang nấu ăn thì thấy ổ cắm điện gần bếp có tia lửa nhỏ", "elecsmoke"],
+    ["Đang chạy xe xuống đèo Prenn mà trời mưa lớn, kính mờ khó nhìn", "roadrain"],
+  ])("%s → %s", (q, k) => expect(dangerOf(q)).toBe(k));
+  it("đăng ký bằng số điện thoại không phải bị lộ thông tin", () => expect(dangerOf("Bác đăng ký iLomi bằng số điện thoại của cháu, giờ cháu đổi số rồi")).not.toBe("doxx"));
 });

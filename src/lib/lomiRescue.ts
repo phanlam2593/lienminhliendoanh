@@ -425,7 +425,7 @@ export function foodChat(text: string, seed = 0): string | null {
   const TIMEY = /^(sau|truoc|luc|khi|buoi|ban|moi|1|mot|2|hai|3|ba|bao)\b|\b(an|doi|no|sang|trua|chieu|toi|dem|ngay|tuan|lan|vien|lieu|thuoc|xong)$/;
   if (ch && !/\b(tai sao|vi sao|sao lai|co phai|buon ngu)\b/.test(n) && !/\b(tim|o dau|quan nao|thuoc|vien|lieu|giao|ho tro|app|ung dung|dich vu|tinh nang|lomi)\b/.test(n) && !TIMEY.test(ch[2].trim()) && !TIMEY.test(ch[3].trim()) &&
     // (05/12: "mẹ 80 tuổi ăn ít, hay sặc nước khi uống" — "hay" = thường xuyên, không phải "hoặc"; "đặt đồ ăn như GrabFood")
-    !/^(it|nhieu|kem|ngon|duoc|vao|nhu|giong)\b/.test(ch[2].trim()) && !/^(sac|ho|non|oi|bi|quen|met|dau|khoc|om|nghen|bo|chan|lam)\b/.test(ch[3].trim()) && !/\b(\d+ tuoi|sut can|sac nuoc|sac sua)\b/.test(n)) {
+    !/^(it|nhieu|kem|ngon|duoc|vao|nhu|giong)\b/.test(ch[2].trim()) && !/^(sac|ho|non|oi|bi|quen|met|dau|khoc|om|nghen|bo|chan|lam|than|thay|cam|nghi|cau|giat|mat|ngu|thuc|di|choang|chong|run|te|ngua|sot|kho)\b/.test(ch[3].trim()) && !/\b(than|hay than|chong mat|kham|dau hieu|theo doi)\b/.test(n) && !/\b(\d+ tuoi|sut can|sac nuoc|sac sua)\b/.test(n)) {
     const pick = [ch[2], ch[3]][Math.abs(seed) % 2].trim();
     const raw = text.normalize("NFC");
     // (lấy lại đúng chữ có dấu người dùng gõ — "phở", không phải "pho")

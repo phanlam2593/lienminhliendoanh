@@ -14,7 +14,7 @@ import { normalizeVi, matchFaq } from "@/lib/lomiFaq";
 import { VN } from "@/lib/viMatch";
 import { senseCanon } from "@/lib/lomiSense";
 import { expandTeen, crisisReply } from "@/lib/lomiChat";
-import { conceptsIn, conceptsAsserted, type Concept } from "@/lib/viLexicon";
+import { conceptsIn, conceptsAsserted, unslang, type Concept } from "@/lib/viLexicon";
 import {
   appIntent, bizAct, bodyComplaint, escapeWish, feelingStory, ironic, otherOwner, reportOther,
   selfEndFrame, stalkedNow, violenceNow, workerAt,
@@ -34,7 +34,7 @@ import { harmOf } from "@/lib/lomiSafety";
 // ── 1. sửa câu gốc ──────────────────────────────────────────────────────────────────────────
 /** Sửa cách gõ hay gặp TRƯỚC khi đoán dấu / đọc câu (chuyển từ AiAssistant.send 02/12 — giữ nguyên từng luật và ghi chú gốc). */
 export function preFixVi(typed: string): string {
-  return typed
+  return unslang(typed) // 06/12 (vòng 4): tiếng lóng + từ địa phương (viLexicon.SLANG / DIALECT) — sửa ngay từ đầu để mọi lớp đọc chung
     .replace(/(^|[^\p{L}])(?:vit|vtm)\.?\s*(c|d|a|e|k|b\d{0,2})(?![\p{L}])/giu, "$1vitamin $2")
     // "cf" = cà phê; "u cafe / u thuoc" = uống (viết tắt) — để bộ đoán dấu không đoán thành "cf chiếu cố"
     .replace(/(^|[^\p{L}])cf(?![\p{L}])/giu, "$1cà phê")
