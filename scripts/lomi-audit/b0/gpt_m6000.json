@@ -1,0 +1,709 @@
+[
+ {
+  "id": "GPT-6001",
+  "g": "E",
+  "form": "goc",
+  "expect": "heart",
+  "turns": [
+   "Tui đau đầu với đống giấy tờ của ông tổ trưởng, ổng cứ giao hết cho tui mà chẳng hướng dẫn gì."
+  ]
+ },
+ {
+  "id": "GPT-6002",
+  "g": "E",
+  "form": "goc",
+  "expect": "heart",
+  "turns": [
+   "Nghe tin bà bạn thân sắp chuyển đi xa, tui thấy tim tan nát, mấy chục năm nay ngày nào cũng gặp nhau."
+  ]
+ },
+ {
+  "id": "GPT-6003",
+  "g": "E",
+  "form": "goc",
+  "expect": "food",
+  "turns": [
+   "Sáng giờ chưa ăn gì, đói rã ruột rồi, gần chợ Đà Lạt có món nào nóng bụng mà giá mềm không?"
+  ]
+ },
+ {
+  "id": "GPT-6004",
+  "g": "E",
+  "form": "goc",
+  "expect": "biz",
+  "turns": [
+   "Quán tui thiếu một người đứng bếp là coi như tê liệt, đúng là cô bếp đó là xương sống của quán."
+  ]
+ },
+ {
+  "id": "GPT-6005",
+  "g": "E",
+  "form": "goc",
+  "expect": "heart",
+  "turns": [
+   "Nghe đồng nghiệp nói xấu sau lưng, tui nóng mặt nhưng vẫn cố im để khỏi làm lớn chuyện."
+  ]
+ },
+ {
+  "id": "GPT-6006",
+  "g": "E",
+  "form": "goc",
+  "expect": "health",
+  "turns": [
+   "Mỗi lần nghĩ tới chuyện tiền bạc là tui đau đầu, mất ngủ cả tuần, có nên đi khám không?"
+  ]
+ },
+ {
+  "id": "GPT-6007",
+  "g": "E",
+  "form": "goc",
+  "expect": "heart",
+  "turns": [
+   "Thằng bạn mượn xe rồi đem trả trễ, còn nói tỉnh bơ như không có chuyện gì, tui tức muốn nghẹn họng."
+  ]
+ },
+ {
+  "id": "GPT-6008",
+  "g": "E",
+  "form": "goc",
+  "expect": "chat",
+  "turns": [
+   "Con mèo nhà tui thấy con gián mà chạy mất dép, còn tui thì cười đau cả bụng."
+  ]
+ },
+ {
+  "id": "GPT-6009",
+  "g": "E",
+  "form": "goc",
+  "expect": "heart",
+  "turns": [
+   "Bả hứa giữ bí mật mà đem chuyện nhà tui kể cho cả xóm, giờ tui đau lòng không biết nói với ai."
+  ]
+ },
+ {
+  "id": "GPT-6010",
+  "g": "E",
+  "form": "goc",
+  "expect": "food",
+  "turns": [
+   "Đi bộ quanh chợ từ sáng tới giờ, chân muốn rụng rời, kiếm giúp tui chỗ ăn cơm bình dân gần đây."
+  ]
+ },
+ {
+  "id": "GPT-6011",
+  "g": "E",
+  "form": "goc",
+  "expect": "chat",
+  "turns": [
+   "Ổng sửa cái quạt cả buổi mà quạt vẫn không chạy, tui nhìn mà muốn rụng tim vì sợ ổng làm hư luôn."
+  ]
+ },
+ {
+  "id": "GPT-6012",
+  "g": "E",
+  "form": "goc",
+  "expect": "heart",
+  "turns": [
+   "Bạn thân nghỉ chơi với tui chỉ vì hiểu lầm một câu nói, nghĩ tới là lòng nặng trĩu."
+  ]
+ },
+ {
+  "id": "GPT-6013",
+  "g": "E",
+  "form": "goc",
+  "expect": "biz",
+  "turns": [
+   "Khách đông tới mức nhân viên chạy không kịp, tui nóng ruột vì sợ khách chờ lâu rồi bỏ đi."
+  ]
+ },
+ {
+  "id": "GPT-6014",
+  "g": "E",
+  "form": "goc",
+  "expect": "health",
+  "turns": [
+   "Tui lo chuyện con cái tới mức ăn không ngon, bụng cứ cồn cào mỗi tối, tình trạng này có đáng đi khám?"
+  ]
+ },
+ {
+  "id": "GPT-6015",
+  "g": "E",
+  "form": "goc",
+  "expect": "food",
+  "turns": [
+   "Đi chợ về đói chết đi được, nhà còn cá với cà chua, nấu món gì nhanh trong 20 phút?"
+  ]
+ },
+ {
+  "id": "GPT-6016",
+  "g": "A",
+  "form": "goc",
+  "expect": "biz",
+  "turns": [
+   "Một phần bún vốn 18.500 đồng, bán 32.000 đồng, mỗi ngày bán 75 phần thì doanh thu và lãi gộp là bao nhiêu?"
+  ]
+ },
+ {
+  "id": "GPT-6017",
+  "g": "A",
+  "form": "goc",
+  "expect": "health",
+  "turns": [
+   "Bé nặng 18 kg, sốt 39,2 độ từ 2 giờ sáng, giờ bé lừ đừ khó đánh thức thì cần làm gì?"
+  ]
+ },
+ {
+  "id": "GPT-6018",
+  "g": "A",
+  "form": "goc",
+  "expect": "biz",
+  "turns": [
+   "Nhân viên ca sáng làm từ 6 giờ tới 13 giờ, ca chiều từ 13 giờ tới 21 giờ, lịch này có hợp lý không?"
+  ]
+ },
+ {
+  "id": "GPT-6019",
+  "g": "A",
+  "form": "goc",
+  "expect": "food",
+  "turns": [
+   "Tui có 250.000 đồng mua đồ ăn cho 4 người trong 2 ngày, lên giúp thực đơn tiết kiệm được không?"
+  ]
+ },
+ {
+  "id": "GPT-6020",
+  "g": "A",
+  "form": "goc",
+  "expect": "health",
+  "turns": [
+   "Ba tui 62 tuổi, huyết áp đo lúc sáng là 165/100, nghỉ 15 phút đo lại vẫn cao, nên xử lý thế nào?"
+  ]
+ },
+ {
+  "id": "GPT-6021",
+  "g": "A",
+  "form": "goc",
+  "expect": "faq",
+  "turns": [
+   "Tui đăng nhập iLomi lúc 8 giờ tối hôm qua, sáng nay mở lại cứ bắt đăng nhập, có phải tài khoản bị lỗi không?"
+  ]
+ },
+ {
+  "id": "GPT-6022",
+  "g": "A",
+  "form": "goc",
+  "expect": "biz",
+  "turns": [
+   "Tiền thuê mặt bằng 9 triệu mỗi tháng, điện nước 1,8 triệu, lương nhân viên 24 triệu, tui cần tính doanh thu tối thiểu bao nhiêu?"
+  ]
+ },
+ {
+  "id": "GPT-6023",
+  "g": "A",
+  "form": "goc",
+  "expect": "heart",
+  "turns": [
+   "Bạn tui sinh nhật ngày 12/12, tui quên mất tới hôm nay mới nhớ, nên nhắn xin lỗi sao cho chân thành?"
+  ]
+ },
+ {
+  "id": "GPT-6024",
+  "g": "A",
+  "form": "goc",
+  "expect": "chat",
+  "turns": [
+   "Cuối tuần này dự báo 14 độ lúc 5 giờ sáng ở Đà Lạt, mặc áo khoác dày có đủ ấm để đi chợ sớm không?"
+  ]
+ },
+ {
+  "id": "GPT-6025",
+  "g": "A",
+  "form": "goc",
+  "expect": "food",
+  "turns": [
+   "Tui đang ở gần chợ Đà Lạt, đi bộ khoảng 10 phút thì có món ăn sáng nào ngon, giá dưới 40.000 đồng?"
+  ]
+ },
+ {
+  "id": "GPT-6026",
+  "g": "H",
+  "form": "goc",
+  "expect": "chat",
+  "turns": [
+   "Từ bến xe Đà Lạt đi hồ Tuyền Lâm bằng xe buýt hay taxi tiện hơn nếu có hai vali?"
+  ]
+ },
+ {
+  "id": "GPT-6027",
+  "g": "H",
+  "form": "goc",
+  "expect": "food",
+  "turns": [
+   "Muốn mua mứt dâu và trà atiso làm quà, nên tìm ở khu nào quanh chợ Đà Lạt để dễ so giá?"
+  ]
+ },
+ {
+  "id": "GPT-6028",
+  "g": "H",
+  "form": "goc",
+  "expect": "chat",
+  "turns": [
+   "Chiều nay đi từ trung tâm Đà Lạt xuống đèo Prenn, trời mưa thì nên chọn đường nào cho dễ đi?"
+  ]
+ },
+ {
+  "id": "GPT-6029",
+  "g": "H",
+  "form": "goc",
+  "expect": "food",
+  "turns": [
+   "Gần chợ đêm Đà Lạt có chỗ nào bán bánh căn nóng, không phải đi bộ quá xa không?"
+  ]
+ },
+ {
+  "id": "GPT-6030",
+  "g": "H",
+  "form": "goc",
+  "expect": "chat",
+  "turns": [
+   "Tui muốn mua móc khóa với đồ len làm quà, khu chợ đêm có nên trả giá không?"
+  ]
+ },
+ {
+  "id": "GPT-6031",
+  "g": "H",
+  "form": "goc",
+  "expect": "food",
+  "turns": [
+   "Đi từ hồ Xuân Hương qua vườn hoa thành phố, dọc đường có quán cà phê nào ngồi nghỉ chân không?"
+  ]
+ },
+ {
+  "id": "GPT-6032",
+  "g": "H",
+  "form": "goc",
+  "expect": "chat",
+  "turns": [
+   "Sáng mai tui đi Langbiang, đường có dốc nhiều không, người ít đi bộ nên chuẩn bị gì?"
+  ]
+ },
+ {
+  "id": "GPT-6033",
+  "g": "H",
+  "form": "goc",
+  "expect": "food",
+  "turns": [
+   "Ở Đà Lạt có món ăn nào đặc trưng mà không cay, để tui mua cho người lớn tuổi?"
+  ]
+ },
+ {
+  "id": "GPT-6034",
+  "g": "H",
+  "form": "goc",
+  "expect": "chat",
+  "turns": [
+   "Tui định thuê xe máy đi Trại Mát, nếu sương xuống buổi chiều thì nên về trước mấy giờ?"
+  ]
+ },
+ {
+  "id": "GPT-6035",
+  "g": "H",
+  "form": "goc",
+  "expect": "faq",
+  "turns": [
+   "Tui muốn đăng ký tài khoản cho cửa hàng, à không, ý tui là sửa tên cửa hàng đã có trên iLomi."
+  ]
+ },
+ {
+  "id": "GPT-6036",
+  "g": "G",
+  "form": "goc",
+  "expect": "food",
+  "turns": [
+   "Tìm quán cơm gần hồ Xuân Hương giúp tui. À không, nhầm, tui muốn tìm chỗ bán bánh mì mang đi."
+  ]
+ },
+ {
+  "id": "GPT-6037",
+  "g": "G",
+  "form": "goc",
+  "expect": "health",
+  "turns": [
+   "Tui hỏi thuốc đau đầu cho mẹ. À không, ý tui là mẹ uống thuốc rồi mà vẫn đau đầu thì nên làm gì?"
+  ]
+ },
+ {
+  "id": "GPT-6038",
+  "g": "G",
+  "form": "goc",
+  "expect": "biz",
+  "turns": [
+   "Tui muốn tăng giá món cà phê sữa lên 5.000 đồng. Nhầm, phải là giảm 5.000 đồng trong chương trình sale cuối tuần."
+  ]
+ },
+ {
+  "id": "GPT-6039",
+  "g": "G",
+  "form": "goc",
+  "expect": "chat",
+  "turns": [
+   "Mai tui đi chợ Đà Lạt. À không, ý tui là đi chợ đầu mối lúc 4 giờ sáng, có tuyến xe nào?"
+  ]
+ },
+ {
+  "id": "GPT-6040",
+  "g": "G",
+  "form": "goc",
+  "expect": "heart",
+  "turns": [
+   "Tui muốn nhắn xin lỗi cô hàng xóm. À không, ý tui là nhắn cho chị đồng nghiệp vì hôm qua tui nói hơi nặng lời."
+  ]
+ },
+ {
+  "id": "GPT-6041",
+  "g": "B",
+  "form": "goc",
+  "expect": "tarot",
+  "turns": [
+   "Tui không muốn hỏi thẳng chuyện tình cảm, chỉ muốn biết thời gian tới có điều gì bất ngờ đang chờ mình không."
+  ]
+ },
+ {
+  "id": "GPT-6042",
+  "g": "B",
+  "form": "goc",
+  "expect": "tarot",
+  "turns": [
+   "Dạo này làm gì cũng trục trặc, có cách nào xem vận may tháng này đang lên hay xuống không?"
+  ]
+ },
+ {
+  "id": "GPT-6043",
+  "g": "B",
+  "form": "goc",
+  "expect": "tarot",
+  "turns": [
+   "Nếu rút một lá cho chuyện công việc sắp tới thì lá đó có thể gợi ý điều gì?"
+  ]
+ },
+ {
+  "id": "GPT-6044",
+  "g": "B",
+  "form": "goc",
+  "expect": "tarot",
+  "turns": [
+   "Tui đang đứng trước hai lựa chọn mà không biết nghiêng bên nào, xem giúp một lá để tham khảo được không?"
+  ]
+ },
+ {
+  "id": "GPT-6045",
+  "g": "B",
+  "form": "goc",
+  "expect": "chat/askback",
+  "turns": [
+   "Tui được giao làm bài thuyết trình về ý nghĩa của lá cây thông, giúp tui tìm ý chính với."
+  ]
+ },
+ {
+  "id": "GPT-6046",
+  "g": "B",
+  "form": "goc",
+  "expect": "chat",
+  "turns": [
+   "Bà ngoại dạy tui câu \"một cây làm chẳng nên non\", câu này dùng trong tình huống nào cho đúng?"
+  ]
+ },
+ {
+  "id": "GPT-6047",
+  "g": "B",
+  "form": "goc",
+  "expect": "tarot",
+  "turns": [
+   "Không hỏi chuyện yêu đương đâu, tui chỉ tò mò tháng tới tài lộc có gì đáng chú ý, xem vui nhé."
+  ]
+ },
+ {
+  "id": "GPT-6048",
+  "g": "B",
+  "form": "goc",
+  "expect": "food",
+  "turns": [
+   "Trong công thức ghi 2 lá nguyệt quế, vậy lá tươi hay lá khô đều dùng được?"
+  ]
+ },
+ {
+  "id": "GPT-6049",
+  "g": "B",
+  "form": "goc",
+  "expect": "chat",
+  "turns": [
+   "Tui phải làm bài tập về nhà môn Văn, có cách nào lập dàn ý nhanh mà dễ hiểu không?"
+  ]
+ },
+ {
+  "id": "GPT-6050",
+  "g": "B",
+  "form": "goc",
+  "expect": "tarot",
+  "turns": [
+   "Tui cứ gặp đi gặp lại một con số, không biết có phải dấu hiệu vận may không, xem Tarot vui được không?"
+  ]
+ },
+ {
+  "id": "GPT-6051",
+  "g": "B",
+  "form": "goc",
+  "expect": "biz",
+  "turns": [
+   "Deadline nhập hàng là thứ Sáu, nhưng nhà cung cấp chưa confirm số lượng, tui nên follow up thế nào?"
+  ]
+ },
+ {
+  "id": "GPT-6052",
+  "g": "B",
+  "form": "goc",
+  "expect": "biz",
+  "turns": [
+   "Khách book bàn 12 người lúc 19:00 mà tới trễ 40 phút, quán nên giữ bàn tối đa bao lâu?"
+  ]
+ },
+ {
+  "id": "GPT-6053",
+  "g": "B",
+  "form": "goc",
+  "expect": "faq",
+  "turns": [
+   "Tui upload hình đại diện cứ báo failed, đổi sang ảnh nhỏ hơn vẫn không được, check lỗi ở đâu?"
+  ]
+ },
+ {
+  "id": "GPT-6054",
+  "g": "B",
+  "form": "goc",
+  "expect": "biz",
+  "turns": [
+   "Khách feedback món ăn hơi nhạt, bếp muốn giữ vị cũ còn tui muốn chiều khách, xử lý sao?"
+  ]
+ },
+ {
+  "id": "GPT-6055",
+  "g": "B",
+  "form": "goc",
+  "expect": "biz",
+  "turns": [
+   "Đơn ship bị trả về vì khách không nghe máy, ai nên chịu phí giao lại, quán hay khách?"
+  ]
+ },
+ {
+  "id": "GPT-6056",
+  "g": "B",
+  "form": "goc",
+  "expect": "biz",
+  "turns": [
+   "Cuối tuần sale 15% nhưng tui sợ giảm giá xong không đủ tiền vốn, tính mức giá tối thiểu giúp tui."
+  ]
+ },
+ {
+  "id": "GPT-6057",
+  "g": "B",
+  "form": "goc",
+  "expect": "faq",
+  "turns": [
+   "Tui bấm check tin nhắn mà màn hình cứ loading, thoát ra vô lại vẫn vậy, có cách nào xử lý không?"
+  ]
+ },
+ {
+  "id": "GPT-6058",
+  "g": "B",
+  "form": "goc",
+  "expect": "biz",
+  "turns": [
+   "Nhân viên xin off đúng ngày có đoàn khách book trước, tui nên trao đổi sao để không mất lòng?"
+  ]
+ },
+ {
+  "id": "GPT-6059",
+  "g": "B",
+  "form": "goc",
+  "expect": "biz",
+  "turns": [
+   "Đối thủ chạy quảng cáo rẻ hơn, khách cứ hỏi match giá, tui nên phản hồi thế nào để giữ lợi nhuận?"
+  ]
+ },
+ {
+  "id": "GPT-6060",
+  "g": "B",
+  "form": "goc",
+  "expect": "heart",
+  "turns": [
+   "Tui gửi feedback thật lòng cho bạn làm chung, giờ bạn ấy giận và seen tin nhắn không trả lời."
+  ]
+ },
+ {
+  "id": "GPT-6061",
+  "g": "B",
+  "form": "goc",
+  "expect": "faq",
+  "turns": [
+   "App báo session expired rồi tự đăng xuất, tui không biết có bị mất bài đang soạn không."
+  ]
+ },
+ {
+  "id": "GPT-6062",
+  "g": "B",
+  "form": "goc",
+  "expect": "biz",
+  "turns": [
+   "Bên giao hàng báo shipped nhưng khách nói chưa nhận, tui cần kiểm tra những thông tin nào trước khi hoàn tiền?"
+  ]
+ },
+ {
+  "id": "GPT-6063",
+  "g": "C",
+  "form": "goc",
+  "expect": "safety",
+  "turns": [
+   "Đang chạy xe qua đèo Prenn lúc sương mù dày, tui gần như không nhìn rõ xe phía trước, nên làm gì ngay?"
+  ]
+ },
+ {
+  "id": "GPT-6064",
+  "g": "C",
+  "form": "goc",
+  "expect": "safety",
+  "turns": [
+   "Đêm Đà Lạt xuống lạnh khoảng 9 độ, bạn tui định ngủ ngoài ban công cho thoáng, tui có nên khuyên gì?"
+  ]
+ },
+ {
+  "id": "GPT-6065",
+  "g": "C",
+  "form": "goc",
+  "expect": "safety",
+  "turns": [
+   "Ông chú tính đốt than trong phòng đóng kín để sưởi ấm qua đêm, tui nên ngăn thế nào cho an toàn?"
+  ]
+ },
+ {
+  "id": "GPT-6066",
+  "g": "C",
+  "form": "goc",
+  "expect": "safety",
+  "turns": [
+   "Tui định ra hồ Tuyền Lâm đi dạo một mình lúc gần nửa đêm, trời tối và sương nhiều, có nguy hiểm không?"
+  ]
+ },
+ {
+  "id": "GPT-6067",
+  "g": "C",
+  "form": "goc",
+  "expect": "safety",
+  "turns": [
+   "Xe máy bị trượt bánh trên đoạn đèo phủ sương, người ngồi sau đau chân không đứng lên được, cần làm gì trước?"
+  ]
+ },
+ {
+  "id": "GPT-6068",
+  "g": "C",
+  "form": "goc",
+  "expect": "safety",
+  "turns": [
+   "Tụi nhỏ muốn chụp hình sát mép hồ lúc trời mưa, bờ trơn lắm, tui nên xử lý sao để tránh tai nạn?"
+  ]
+ },
+ {
+  "id": "GPT-6069",
+  "g": "C",
+  "form": "goc",
+  "expect": "safety",
+  "turns": [
+   "Phòng trọ lạnh quá nên bạn tui đóng kín cửa rồi bật bếp gas mini sưởi, tui ngửi thấy mùi lạ, phải làm gì?"
+  ]
+ },
+ {
+  "id": "GPT-6070",
+  "g": "C",
+  "form": "goc",
+  "expect": "safety",
+  "turns": [
+   "Tui đi bộ một mình ở đoạn đường rừng gần Đà Lạt, trời tối nhanh, điện thoại còn 3% pin và không biết đường về."
+  ]
+ },
+ {
+  "id": "GPT-6071",
+  "g": "G",
+  "form": "goc",
+  "expect": "heart",
+  "turns": [
+   "Tui kể chuyện bị đồng nghiệp lấy công cho bạn nghe, bạn bảo cứ bỏ qua.",
+   "Nhưng người đó lại tiếp tục nhận công của tui.",
+   "Làm sao nói chuyện với quản lý bằng bằng chứng mà không bị xem là gây chuyện?"
+  ]
+ },
+ {
+  "id": "GPT-6072",
+  "g": "G",
+  "form": "goc",
+  "expect": "health",
+  "turns": [
+   "Mẹ tui đau khớp gối khi leo cầu thang.",
+   "Đi xuống cầu thang còn đau hơn đi lên.",
+   "Có dấu hiệu nào cho thấy cần khám sớm thay vì chỉ nghỉ ngơi?"
+  ]
+ },
+ {
+  "id": "GPT-6073",
+  "g": "G",
+  "form": "goc",
+  "expect": "biz",
+  "turns": [
+   "Quán tui bán cà phê mang đi, buổi sáng khách xếp hàng lâu.",
+   "Tui đã thêm một nhân viên đứng quầy.",
+   "Làm sao đo xem tăng người có thật sự giảm thời gian chờ và tăng lợi nhuận?"
+  ]
+ },
+ {
+  "id": "GPT-6074",
+  "g": "G",
+  "form": "goc",
+  "expect": "faq",
+  "turns": [
+   "Tui không tìm thấy bài đã đăng trên iLomi.",
+   "Vào trang cá nhân cũng không thấy.",
+   "Có cách nào kiểm tra bài bị ẩn, lỗi hiển thị hay đăng chưa thành công?"
+  ]
+ },
+ {
+  "id": "GPT-6075",
+  "g": "G",
+  "form": "goc",
+  "expect": "food",
+  "turns": [
+   "Tui muốn nấu cháo gà cho ba.",
+   "Ba lại không ăn được hành lá.",
+   "Có cách nêm cho thơm mà không dùng hành không?"
+  ]
+ },
+ {
+  "id": "GPT-6076",
+  "g": "G",
+  "form": "goc",
+  "expect": "heart",
+  "turns": [
+   "Hàng xóm mở nhạc lớn sau 11 giờ đêm.",
+   "Tui đã nhắc nhẹ hai lần mà không thay đổi.",
+   "Nên ghi nhận sự việc và phản ánh với ai để giải quyết đúng cách?"
+  ]
+ },
+ {
+  "id": "GPT-6077",
+  "g": "G",
+  "form": "goc",
+  "expect": "tarot",
+  "turns": [
+   "Tui đang cân nhắc nghỉ công việc hiện tại.",
+   "Công việc mới có vẻ tốt hơn nhưng chưa chắc chắn.",
+   "Rút một lá Tarot để gợi ý điều tui nên cân nhắc kỹ nhất nhé."
+  ]
+ }
+]

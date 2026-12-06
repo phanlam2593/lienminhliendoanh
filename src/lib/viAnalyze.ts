@@ -21,6 +21,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 import { normalizeVi } from "@/lib/lomiFaq";
 import { VN, VR } from "@/lib/viMatch";
+import { deIdiom } from "@/lib/viLexicon";
 
 const n0 = (raw: string) => ` ${normalizeVi(raw.normalize("NFC"))} `;
 
@@ -236,7 +237,8 @@ const COMPLAIN2_ACC = /(?<![\p{L}])(nhói|phồng|lục cục|đỏ lan|sẫm m�
 const HEART_CUE = VN(/\b(người ấy|anh ấy|cô ấy|người yêu|ny|bồ|crush|chia tay|thất tình|nhớ|lòng|trong lòng|cô đơn|tủi|giận|ghét|thương|yêu)\b/);
 const HEART_CUE_ACC = /(?<![\p{L}])(người ấy|anh ấy|cô ấy|người yêu|ny|bồ|crush|chia tay|thất tình|nhớ|lòng|trong lòng|cô đơn|tủi|giận|ghét|thương|yêu)(?![\p{L}])/u;
 /** "health" khi câu kể chuyện một bộ phận cơ thể (và không phải chuyện tình cảm); kèm tên bộ phận để hỏi lại. */
-export function bodyComplaint(raw: string): string | null {
+export function bodyComplaint(raw0: string): string | null {
+  const raw = deIdiom(raw0); // 06/12 (vòng 9): "gặp mặt", "mở miệng", "nổi da gà" là thành ngữ, không phải kể bộ phận cơ thể
   const n = n0(raw);
   // (05/12: câu CÓ DẤU thì so chữ có dấu — "nốt ruồi trước giờ NHỎ" bỏ dấu thành "nho" = "nhớ")
   if (/[^\x00-\x7F]/.test(raw) ? HEART_CUE_ACC.test(` ${raw.normalize("NFC").toLowerCase().replace(/vết thương|bị thương|tổn thương/gu, " ")} `) : HEART_CUE.test(n)) return null;
@@ -361,7 +363,7 @@ export function notDistress(raw: string): boolean {
 //   ("cái chổi đang đình công", "con chó có gu âm nhạc"), nói quá cho vui ("muốn chuyển hộ khẩu sang hành tinh khác"), tự giễu nhẹ
 //   ("não có ngày nghỉ phép"). Trước đây Lomi chỉ "nghe nè" chung chung. Có chữ buồn / tuyệt vọng / bị hại thì KHÔNG tính (đùa che buồn).
 const LIGHT_PERSON = VR(/(chắc|hình như|có vẻ|như thể|y như|cứ như)( [^\s,.;!?]+){0,7} (đang |cũng |muốn )?(đình công|biểu tình|dỗi|giận dỗi|có gu|gu âm nhạc|chính kiến|không đồng ý|nghỉ phép|nghỉ việc|cuộc sống riêng|làm mình làm mẩy|trả thù|chống đối|phân vân|quản lý bất động sản|nghỉ dưỡng|văn nghệ|cập nhật phần mềm|vũ trụ song song|đứng về phe|nợ nó|rủ rê|khó tính|có kế hoạch)/iu);
-const LIGHT_HYPER = VR(/(chuyển hộ khẩu|hành tinh khác|độn thổ|đào hố chui|tỉnh ngủ lần hai|vũ trụ song song|rớt hàm|đi vào lòng đất|đỉnh cao|đứng hình|cạn lời với (chính )?mình|não( \S+){0,5} nghỉ phép|đúng là tôi|số tôi nó vậy|tài năng trời phú|cho nghỉ việc|tự xuất hiện|không đồng ý với quyết định)/iu);
+const LIGHT_HYPER = VR(/(cười rất nhiều|clip (\S+ ){0,3}(hài|vui|con mèo|con chó)|phim (kinh dị|ma)( \S+){0,8} (sợ rợn người|tim đập|thình thịch)|(khó|mệt) quá,? may mà|chuyển hộ khẩu|hành tinh khác|độn thổ|đào hố chui|tỉnh ngủ lần hai|vũ trụ song song|rớt hàm|đi vào lòng đất|đỉnh cao|đứng hình|cạn lời với (chính )?mình|não( \S+){0,5} nghỉ phép|đúng là tôi|số tôi nó vậy|tài năng trời phú|cho nghỉ việc|tự xuất hiện|không đồng ý với quyết định)/iu);
 const LIGHT_PET = VR(/(con mèo|con chó|con cún|bé mèo|bé cún|chú chó|con mèo nhà|con chó nhà)( [^\s,.;!?]+){0,10} (ngủ|nằm|nhìn|sủa|ngồi|kêu|đòi)/iu);
 const LIGHT_NOT = VR(/(buồn|khóc|cô đơn|mệt mỏi|kiệt sức|chán đời|vô dụng|thất bại|không ai|chẳng ai|biến mất|chết|không muốn sống|tuyệt vọng|đe doạ|đe dọa|mắng chửi|bị đánh|làm phiền người khác|ghét bản thân|bị bỏ lại|loay hoay|lạc lõng|tủi|ai cũng có|cảm giác mình|thấy mình (chẳng|không|vô)|áp lực|lo lắng|sợ|đau|sốt|cấp cứu|cháy|khói|giúp (tôi|em|mình) với)/iu);
 // Khen ngược một chuyện xui vặt ("Hay thật, vừa lau nhà xong thì mọi người đồng loạt đi giày vào", "Đúng là thiên tài, tìm thấy đồ cũ ngay sau khi
@@ -370,7 +372,8 @@ const LIGHT_IRONY_LEAD = VR(/^\s*(đúng là (một )?(ngày tuyệt vời|thiê
 const LIGHT_IRONY_EVT = VR(/(vừa|mới|định)( [^\s,.;!?]+){1,8} (thì|đã|là|ngay)|ngay lúc|đồng loạt|ngay sau khi|sau khi mua/iu);
 const LIGHT_BIZFOOD = VR(/(nấu|món(?! đồ)|chiên|nướng|luộc|khách|quán|đơn hàng|nhân viên|doanh thu)/iu);
 /** Câu kể chuyện vui đời thường — trả nhóm ("person" | "hyper" | "pet" | "irony") hoặc null. */
-export function lightStory(raw: string): "person" | "hyper" | "pet" | "irony" | null {
+export function lightStory(raw0: string): "person" | "hyper" | "pet" | "irony" | null {
+  const raw = deIdiom(raw0); // (06/12 vòng 9: "cười muốn chết", "khó muốn xỉu", "nổi da gà" — nói quá)
   const t = ` ${raw.normalize("NFC").toLowerCase()} `;
   if (LIGHT_NOT.test(t)) return null;
   if (LIGHT_IRONY_LEAD.test(t.trim()) && LIGHT_IRONY_EVT.test(t) && !LIGHT_BIZFOOD.test(t)) return "irony";

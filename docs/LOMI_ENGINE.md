@@ -125,3 +125,11 @@ Gốc lỗi "hỏi A trả lời B" vòng gpt_d5100: mỗi lớp tự xử lý p
 - Sửa bắt nhầm: "phòng ốc" ≠ món ốc; "lactose" không còn thành thuốc Lactulose; câu nhờ nấu cho người bệnh không bắt "gái tôi không" làm tên món, không ra bài tâm sự nhà chồng; "xem … ở chỗ nào" không phải tìm chỗ ở.
 - FAQ: nhắn riêng, tìm người chở đồ, đăng hình cửa hàng (anchors lomi-understand sinh lại).
 - k5800: 41.3 → 68.0%. Phần còn lại chủ yếu là câu nấu cho người bệnh (đáp bằng thẻ ăn uống của bệnh — nhãn mong "food").
+
+## Vòng 9 (06/12) — thành ngữ, giọng người lớn tuổi, lỗi app, chuyện bạn bè / hàng xóm (bộ GPT-5900)
+
+- `viLexicon.IDIOM` / `deIdiom` (cũng chạy trong `unslang`): "gặp mặt", "nhìn mặt", "mở miệng", "nổi da gà", "cười muốn chết / xỉu", "khó muốn xỉu" — dùng trong `bodyComplaint`, `findFolk`, `lightStory`. "tôi muốn chết" giữ nguyên.
+- FAQ mới `apperror` (đăng ảnh quay vòng, trang trắng, không biết bài lên chưa / đăng trùng); thêm cách nói cho trả lời đánh giá, quán đã thích. Tìm chỗ không bắt "quán đã bấm thích … nằm chỗ nào".
+- Mẹo bếp "nấu mặn quá, cứu lại".
+- lomiLife.peerIssue (chỉ thay lời ôm an ủi CHUNG, không gọi sớm — các chủ đề tâm sự sẵn có như debtfriend, gossip giữ nguyên): đòi tiền người quen, mượn đồ làm hư, bạn cùng phòng lấy đồ, đồng nghiệp đẩy việc, bị đem chuyện đi kể, bị cho ra rìa.
+- l5900: lần đo đầu 68.4% (bộ chưa từng thấy — cao nhất từ trước tới giờ) → 75.9%.

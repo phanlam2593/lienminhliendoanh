@@ -21,7 +21,7 @@ import { symptomKbReply, kbNearest, KB_MIN, KB_GAP } from "@/lib/lomiSymptomKb";
 import { faqNearest } from "@/lib/lomiFaqSem";
 import { offSenseWords } from "@/lib/viSense";
 import { cookIngs } from "@/lib/lomiCook";
-import { budgetAdvice, lifeReply, parentAdvice, petOnly } from "@/lib/lomiLife";
+import { budgetAdvice, lifeReply, parentAdvice, peerIssue, petOnly } from "@/lib/lomiLife";
 import { writeReply } from "@/lib/lomiWrite";
 import { LIVE_TEXT, liveAsk, implicitStrain, lightStory, violenceNow, stalkedNow, escapeWish, bodyComplaint, appIntent, bizAct, feelingStory, focusOf, ironic, otherGoodNews, otherOwnerText, workerAt, notPlaceSeek, notDistress } from "@/lib/viAnalyze";
 import { useLanguage } from "@/lib/i18n";
@@ -2076,6 +2076,8 @@ export function AiChat({
       if (lr) reply = { role: "assistant", content: lr.content, local: true, routed: lr.routed };
       // (cha mẹ hỏi cách giúp con / sắp xếp chi tiêu: thay cả lời tâm sự chung — lời đó viết cho chính người nói, không phải cho đứa con)
       else if (offTrack && !reply.tarot && !reply.tarotRef) { const pa = parentAdvice(rawNow) ?? budgetAdvice(rawNow); if (pa) reply = { role: "assistant", content: pa, local: true, routed: "grp-parent" }; }
+      // (06/12 vòng 9: chuyện với bạn / đồng nghiệp / hàng xóm — thay lời ôm an ủi CHUNG bằng cách nói cụ thể; lời tâm sự đã đúng chủ đề thì giữ)
+      if (!/^grp-/.test(String(reply.routed ?? "")) && (reply.stuck || /^(Buồn thì cứ buồn|Lomi gửi bạn một cái ôm|Ừ, để Lomi ở đây|Lomi ở đây với bạn nè|Lomi hiểu, bị chính người nhà|Chuyện \*\*)/u.test(reply.content))) { const pi = peerIssue(rawNow); if (pi) reply = { role: "assistant", content: pi, local: true, routed: "grp-peer", heart: reply.heart }; }
     }
     // 06/12 (vòng 5): kể chuyện KHÔNG nói cảm xúc mà hành vi cho thấy đang nặng lòng (viAnalyze.implicitStrain) — Lomi đang đáp bằng
     //   danh sách điểm du lịch / câu app / "nghe nè" chung chung → hỏi thăm nhẹ đúng điều đó (không đoán bệnh, không dạy đời)

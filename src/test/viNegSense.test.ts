@@ -216,3 +216,20 @@ describe("vòng 8", () => {
     expect(budgetAdvice("quán tôi chi tiêu nhiều quá nên làm sao")).toBeNull();
   });
 });
+
+// ── Vòng 9 (06/12): thành ngữ có bộ phận cơ thể, chuyện với bạn bè / hàng xóm ─
+import { deIdiom } from "@/lib/viLexicon";
+import { bodyComplaint } from "@/lib/viAnalyze";
+import { peerIssue } from "@/lib/lomiLife";
+describe("vòng 9", () => {
+  it("thành ngữ", () => {
+    expect(bodyComplaint("giờ tự nhiên gặp mặt cứ lơ lơ, hỏi chuyện cũng trả lời cộc lốc")).toBeNull();
+    expect(bodyComplaint("tui muốn động viên mà cứ mở miệng ra là thành la rầy")).toBeNull();
+    expect(deIdiom("Tui cười muốn chết với cái clip")).not.toMatch(/chết/);
+    expect(deIdiom("tôi muốn chết")).toMatch(/chết/);
+  });
+  it("bạn bè / hàng xóm", () => {
+    expect(peerIssue("Tui cho bà bạn mượn tiền, bả hứa cuối tháng trả mà ba tháng rồi cứ im re")).toMatch(/Đòi tiền/);
+    expect(peerIssue("người yêu mượn tiền không trả")).toBeNull();
+  });
+});

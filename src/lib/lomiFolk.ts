@@ -14,6 +14,7 @@ import { normalizeVi } from "@/lib/lomiFaq";
 import { sourceLine, type DrugFact, type DrugSource } from "@/lib/lomiDrugData";
 import { V, VN } from "@/lib/viMatch";
 import { saidBefore } from "@/lib/lomiCite";
+import { deIdiom } from "@/lib/viLexicon";
 
 export type FolkVerdict = "help" | "mixed" | "unclear" | "risky" | "danger" | "myth" | "trad";
 export type FolkTopic = { id: string; text: string; src: number[]; v?: FolkVerdict };
@@ -7422,7 +7423,8 @@ export function knNote(text: string, topicId: string): string | null {
   return hits.length ? `💡 **${f.name}** — kiến thức dinh dưỡng phổ thông (Lomi tổng hợp):\n${hits.map((x) => `• ${x.text}`).join("\n")}` : null;
 }
 
-export function findFolk(text: string): FolkEntry | null {
+export function findFolk(text0: string): FolkEntry | null {
+  const text = deIdiom(text0); // 06/12 (vòng 9): "nổi da gà" không phải món da gà
   const n = ` ${normalizeVi(text)} `;
   // 05/11: câu gõ không dấu mà lớp viết tắt chèn thêm chữ có dấu ("la voi dung lm j" → "… làm gì") vẫn tính là gõ KHÔNG dấu
   const acc0 = ACCENTED.test(text.replace(TEEN_ADDED, " "));

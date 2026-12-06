@@ -167,8 +167,28 @@ export const DIALECT: [RegExp, string][] = [
   [R("^Pnỏ (biết|có|thấy|được|chịu)E$"), "$1không $2"],
   [R("^P(bây )?chừE$"), "$1bây giờ"],
 ];
+// ── Thành ngữ có chữ chỉ BỘ PHẬN CƠ THỂ / chữ "chết, xỉu" nói quá (06/12 vòng 9) ──────────────────────
+//   "gặp mặt cứ lơ lơ", "mở miệng ra là la rầy", "xem phim kinh dị nổi da gà", "cười muốn chết", "khó muốn xỉu" —
+//   trước đây ra thẻ "có chuyện ở mặt / miệng", món chân gà, da gà. Chỉ đổi khi chữ đứng trong cụm thành ngữ.
+export const IDIOM: [RegExp, string][] = [
+  [R("^P(gặp|nhìn|giáp|chạm) mặt( nhau)?E$"), "$1$2 nhau"],
+  [R("^P(không thèm|chẳng thèm|ngại|xấu hổ) nhìn mặt( nhau)?E$"), "$1$2 nhìn nhau"],
+  [R("^Pmất mặtE$"), "$1xấu hổ"],
+  [R("^P(mở|há) miệng( ra)?( là)?E$"), "$1nói ra là"],
+  [R("^Pmiệng đờiE$"), "$1người ta nói"],
+  [R("^P(nổi|sởn) (da gà|gai ốc)E$"), "$1sợ rợn người"],
+  [R("^Pcười (muốn |gần |suýt )?(chết|xỉu|đau bụng|bể bụng|té ghế|lăn lộn)E$"), "$1cười rất nhiều"],
+  [R("^P(khó|mệt|nóng|lạnh|đói|vui|mắc cười|buồn cười|hay) (muốn |gần )?xỉuE$"), "$1$2 quá"],
+  [R("^Pgiận (tím|đỏ) mặtE$"), "$1giận lắm"],
+];
+export function deIdiom(text: string): string {
+  let s = text;
+  for (const [re, to] of IDIOM) s = s.replace(re, to);
+  return s;
+}
 export function unslang(text: string): string {
   let s = text;
+  for (const [re, to] of IDIOM) s = s.replace(re, to);
   for (const [re, to] of SLANG) s = s.replace(re, to);
   for (const [re, to] of DIALECT) s = s.replace(re, to);
   return s;

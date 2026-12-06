@@ -158,7 +158,7 @@ export function detectSearch(text: string): SearchIntent | null {
   // 06/12 (vòng 6): "quán tính", "quán quân", "quán xuyến", "quán triệt" — chữ "quán" trong từ ghép khác nghĩa
   if (VN(/\bquán (tính|quân|xuyến|triệt|ngữ)\b/).test(` ${normalizeVi(text)} `) && !VN(/\b(quán (ăn|cà phê|nước|cơm|bún|phở)|tìm quán|quán nào)\b/).test(` ${normalizeVi(text)} `)) return null;
   // 06/12 (vòng 5): "chỗ nào để coi mấy MÃ giảm tiền của các quán", "chỉnh lại những gì được báo thì tìm ở chỗ nào" — hỏi chỗ TRONG APP, không phải tìm địa điểm
-  if (VN(/\b(mã (giảm|ưu đãi|khuyến mãi|giảm giá|giảm tiền)|ưu đãi (còn|đã|hết)|còn hiệu lực|hết hạn|thời gian sử dụng|thông báo|tin báo|được báo|cài đặt|nút|mục)\b/).test(` ${normalizeVi(text)} `) && VN(/\b(chỗ nào|ở đâu|tìm ở|coi ở|xem ở|vào đâu)\b/).test(` ${normalizeVi(text)} `)) return null;
+  if (VN(/\b(mã (giảm|ưu đãi|khuyến mãi|giảm giá|giảm tiền)|ưu đãi (còn|đã|hết)|bấm thích|đã thích|đã lưu|bấm theo dõi|còn hiệu lực|hết hạn|thời gian sử dụng|thông báo|tin báo|được báo|cài đặt|nút|mục)\b/).test(` ${normalizeVi(text)} `) && VN(/\b(chỗ nào|ở đâu|tìm ở|coi ở|xem ở|vào đâu)\b/).test(` ${normalizeVi(text)} `)) return null;
   // 12/11 (bộ 1.000 câu G09-027): "thôi không cần tìm quán nữa, chỉ muốn tâm sự" — gạt việc tìm quán đi thì không tìm
   if (/(?:^|\s)(?:không cần|khong can|ko cần|k cần|khỏi|khoi|thôi|thoi|đừng|dung|không|khong) (?:tìm|tim|kiếm|kiem)(?: \S+){0,2} (?:nữa|nua)\b|(?:^|\s)(?:không cần|khong can|khỏi|khoi|đừng) (?:tìm|tim)(?: quán| chỗ)?\b/iu.test(text.normalize("NFC"))) return null;
   // 11/11 (kiểm toán Lovable, P1 — phủ định): "Nào có mất ngủ đâu", "em đâu có khó ngủ đâu" — chữ "ngủ đâu" ở đây là lời CHỐI

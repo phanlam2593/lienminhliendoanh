@@ -65,6 +65,28 @@ export function budgetAdvice(raw: string): string | null {
   return "Mấy khoản dồn một lúc thì sắp theo **mức quan trọng** cho đỡ rối nha 🧾\n• **Trả trước** các khoản thiết yếu / bị phạt hay cắt nếu trễ: tiền nhà, điện nước, tiền học đến hạn, thuốc men\n• Khoản nào **xin dời hoặc trả góp** được (sửa xe chưa gấp, mua sắm) thì hỏi lùi lại vài tuần\n• **Chia tiền theo hũ** ngay khi nhận lương: thiết yếu, con cái, sức khoẻ, dự phòng — ghi vào sổ / ghi chú điện thoại\n• Mỗi tháng ghi lại khoản **phát sinh** để tháng sau để dành trước một phần (tiền học, thuốc của người lớn tuổi)\n• Cố giữ một khoản **dự phòng nhỏ** cho chuyện bất ngờ\n\nTháng này khoản nào gấp nhất với bạn?";
 }
 
+// ── Chuyện với bạn bè / đồng nghiệp / hàng xóm (06/12 vòng 9) ─────────────────
+//   "cho bà bạn mượn tiền ba tháng im re", "bạn mượn xe làm trầy mà không nói", "bạn cùng phòng tự ý lấy đồ", "đồng nghiệp đẩy việc / nhận công",
+//   "hàng xóm đem chuyện nhà tui kể khắp xóm", "nhóm chat riêng thêm ai cũng trừ tui" — trước đây chỉ có lời ôm an ủi chung.
+const PEER = VR(/(^|\s)(bạn|bà bạn|ông bạn|bạn thân|bạn cũ|bạn cùng phòng|bạn cùng trọ|bả|ổng|đồng nghiệp|con nhỏ cùng tổ|người cùng tổ|hàng xóm|anh họ|chị họ|ông anh họ|tổ làm việc|cả phòng|mọi người)(\s|$|,)/iu);
+export function peerIssue(raw: string): string | null {
+  const t = ` ${raw.normalize("NFC").toLowerCase()} `;
+  if (!PEER.test(t)) return null;
+  if (VR(/(người yêu|bạn trai|bạn gái|chồng|vợ|crush|chia tay|đánh|đe doạ|đe dọa|tự tử|muốn chết)/iu).test(t)) return null;
+  if (VR(/(mượn|vay) (\S+ ){0,2}tiền|cho (\S+ ){0,3}mượn (\S+ ){0,2}tiền|nợ (tui|tôi|mình)/iu).test(t) && VR(/(không trả|chưa trả|im re|im luôn|khất|lơ|né|hứa)/iu).test(t))
+    return "Đòi tiền người quen khó mở lời thật, nhưng nhắc **rõ ràng, nhẹ nhàng** không làm mất tình nghĩa đâu 💛\n• Nhắn riêng, nói **sự việc + mốc cụ thể**: “Bà ơi, khoản 2 triệu hồi tháng 9 bà hẹn cuối tháng trả, giờ tui đang cần, tuần này bà xoay giúp tui được không?”\n• Hỏi khó khăn của họ và **đề nghị trả dần** nếu cần: “Không tiện một lần thì mỗi tuần một ít cũng được”\n• Ghi lại thoả thuận mới (tin nhắn là đủ)\n• Sau này cho mượn chỉ số tiền **mất cũng không quá ảnh hưởng** tới mình\n\nBạn muốn Lomi viết giúp tin nhắn nhắc khéo không?";
+  if (VR(/mượn (\S+ ){0,2}(xe|đồ|máy|điện thoại|sách)/iu).test(t) && VR(/(hư|hỏng|trầy|bể|vỡ|mất|trả trễ|không trả)/iu).test(t))
+    return "Hỏi thẳng được mà, miễn là nói về **sự việc**, không trách con người 🙂\n• “Hôm trước xe mình bị trầy chỗ yên sau, lúc cho bạn mượn chưa có — bạn có biết chuyện gì không?”\n• Nói điều mình mong: cùng chia tiền sửa, hoặc lần sau báo mình ngay khi có chuyện\n• Giữ giọng bình tĩnh, nói riêng, đừng nhắc chuyện cũ khác vào\n• Sau này đặt lệ: cho mượn thì **trả đúng hẹn, có gì báo liền**\n\nBạn lo nhất là mất lòng hay mất tiền sửa?";
+  if (VR(/(tự ý|không hỏi|không xin phép)( \S+){0,3} (lấy|dùng|xài|mặc)|lấy đồ (của )?(tui|tôi|mình)/iu).test(t))
+    return "Đặt giới hạn sớm thì chuyện nhỏ mới không thành lớn 👍\n• Nói lúc cả hai bình thường: “Mình muốn đồ cá nhân thì hỏi nhau trước khi dùng nha, mình cũng sẽ vậy”\n• Nêu **cụ thể** món nào được dùng chung, món nào không\n• Có thể dán ghi chú / để đồ riêng một ngăn\n• Lặp lại vẫn vậy thì nói rõ hơn, hoặc nhờ chủ trọ / người lớn hơn nói giúp\n\nĐồ bạn ấy hay lấy là đồ gì vậy?";
+  if (VR(/(đẩy việc|đổ việc|việc khó cho|nhận công|nhận phần việc dễ|đổ lỗi)/iu).test(t))
+    return "Chuyện chia việc thì nên nói bằng **dữ kiện**, đỡ bị coi là “không hoà đồng” 💼\n• Ghi lại việc nào ai làm, ngày nào (tin nhắn, email giao việc)\n• Nói riêng với người đó trước: “Mấy việc A, B tuần này mình làm, lần tới mình chia đều nha”\n• Không đổi thì đề nghị với sếp **phân việc rõ bằng văn bản / nhóm chat** — trình bày như cách làm cho trôi việc, không phải mách\n• Lúc báo cáo kết quả, nói rõ phần mình đã làm\n\nSếp của bạn có hay giao việc trực tiếp từng người không?";
+  if (VR(/(kể chuyện (riêng|nhà)|đem chuyện (\S+ ){0,2}(đi )?kể|nói xấu|đồn)/iu).test(t))
+    return "Bị đem chuyện riêng đi kể thì mất lòng tin là phải rồi 😔\n• Nói thẳng một lần, bình tĩnh: “Chuyện nhà tui, tui mong chỉ hai người biết thôi. Nghe người khác nhắc lại tui buồn lắm”\n• Từ giờ **chia sẻ ít lại** chuyện riêng với người đó — vẫn chào hỏi, giữ quan hệ ở mức xã giao cũng được\n• Ai hỏi lại thì trả lời ngắn: “Chuyện nhà tui, tui tự lo được, cảm ơn nha”\n\nBạn muốn giữ tình bạn này hay chỉ cần họ thôi kể?";
+  if (VR(/(không ai rủ|chẳng ai rủ|cô lập|trừ (tui|tôi|mình)|bỏ (tui|tôi|mình) ra|không ai nói chuyện)/iu).test(t))
+    return "Cảm giác bị bỏ ra ngoài khó chịu lắm 🫂 Thử vài bước nhỏ nha:\n• **Chủ động một lần**: rủ một hai người đi ăn trưa / uống nước, hỏi chuyện công việc đơn giản\n• Hỏi thẳng nhẹ nhàng nếu thân hơn: “Nhóm mình có chat chung không, cho mình vô với để tiện theo việc”\n• Nếu vừa có hiểu lầm (vd góp ý sổ sách), nói rõ ý mình là vì công việc, không phải mách ai\n• Tìm một người hợp tính trước — từ một người sẽ quen dần cả nhóm\n\nChuyện này mới xảy ra gần đây hay từ lúc bạn mới vào?";
+  return null;
+}
 /** early = gọi sớm trong send() (trước FAQ / tìm chỗ): chỉ những loại chắc chắn (tin vui, phàn nàn dịch vụ, thú cưng hành vi / mới nuôi / nguy cấp).
  *  "có nên…" và thú cưng ốm thường để lớp tâm sự / thẻ có sẵn trả lời — chỉ thay khi lời đáp lạc mảng (early = false). */
 export function lifeReply(raw: string, early = false): { content: string; routed: string } | null {
