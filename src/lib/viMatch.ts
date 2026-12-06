@@ -547,6 +547,10 @@ export function dropNegated(text: string): string {
   // ("không phải ung thư chứ?", "không phải sốt xuất huyết đúng không?" là LO và hỏi lại — chưa chối gì)
   if (/(chứ|đúng không|phải không|hả|à|ha)\s*[?!.…]*\s*$/iu.test(s) && /(?:^|\s)(không|đâu) phải/iu.test(s) && !/(mà|chỉ|nhưng)\s/iu.test(s)) return s;
   const cut = (m: string, lead: string, span: string) => (NEG_KEEP.test(span) ? m : `${lead} `);
+  // 06/12 (vòng 10): gạt CHỦ ĐỀ đi rồi nói cái mình thật sự muốn: "không hỏi chuyện yêu đương đâu, chỉ tò mò tài lộc",
+  //   "không muốn hỏi thẳng chuyện tình cảm, chỉ muốn biết…" → bỏ vế bị gạt
+  const s1 = s.replace(/(^|[\s,.;!?])(?:không|chẳng|chả|hông)\s+(?:muốn\s+|cần\s+)?(?:hỏi|nói|bàn|xem|bói)(?:\s+thẳng)?\s+(?:về\s+|chuyện\s+|vụ\s+|tới\s+)?[^,.;!?]{1,30}?(?:\s+đâu)?(?=\s*[,;]\s*(?:\S+\s+){0,2}(?:chỉ|mà|muốn)\s)/giu, "$1");
+  if (s1 !== s) return dropNegated(s1);
   return s.replace(NEG_PART, cut).replace(NEG_BARE, cut)
     // chối đặt SAU: "sốt gì đâu, chỉ hơi nóng người" / "có bị táo bón đâu" ("đau ở đâu", "khám ở đâu" là hỏi CHỖ → không đụng)
     .replace(/(^|[,.;!?]\s*|\s(?:là|thì|mà|nhưng)\s)((?:[^\s,.;!?]+\s+){0,2}[^\s,.;!?]+)\s+gì\s+đâu(?=\s*(?:[,.;!?]|$|\s))/giu, (m, lead: string, span: string) => (NEG_KEEP.test(span) || /(^|\s)(ở|chỗ|nơi)(\s|$)/iu.test(span) ? m : `${lead} `))

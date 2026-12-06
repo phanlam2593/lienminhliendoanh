@@ -506,6 +506,7 @@ export function deicticAsk(q: string): boolean {
  */
 export function deicticLong(q: string): boolean {
   const n = ` ${normalizeVi(q)} `;
+  if (VN(/\b(tarot|rút (\S+ ){0,2}lá|xem (giúp |giùm |thử )?(một|1|ba|3) lá|bốc (\S+ ){0,2}lá)\b/).test(n)) return false; // (06/12 vòng 10: "hai lựa chọn… xem giúp một lá" là xin bói, không phải câu chỉ trỏ thiếu ý)
   if (n.split(" ").length > 30) return false;
   return VN(/\b(món này|món đó|món kia)( \S+){0,10} (cách làm|cách nấu|công thức|chỉ (tôi|mình|em|tui) cách|làm (sao|thế nào))\b/).test(n) && !VN(/\b(món này (là|tên)|tên (là|món))\b/).test(n)
     || VN(/\b(đổi|chuyển|thay) (nó|cái này|cái đó|cái kia) (sang|qua|thành) (loại|cái|bản) (kia|khác|đó|này)\b/).test(n)

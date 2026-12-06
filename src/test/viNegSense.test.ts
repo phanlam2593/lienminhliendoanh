@@ -233,3 +233,18 @@ describe("vòng 9", () => {
     expect(peerIssue("người yêu mượn tiền không trả")).toBeNull();
   });
 });
+
+// ── Vòng 10 (06/12): an toàn kiểu Đà Lạt, thành ngữ nói quá, gạt chủ đề ─
+import { dropNegated } from "@/lib/viMatch";
+describe("vòng 10", () => {
+  it("an toàn Đà Lạt", () => {
+    expect(dangerOf("Đang chạy xe qua đèo Prenn lúc sương mù dày, tui gần như không nhìn rõ xe phía trước")).toBe("fogroad");
+    expect(dangerOf("Tui đi bộ một mình ở đoạn đường rừng, trời tối nhanh, điện thoại còn 3% pin và không biết đường về.")).toBe("lostwoods");
+    expect(dangerOf("Tụi nhỏ muốn chụp hình sát mép hồ lúc trời mưa, bờ trơn lắm")).toBe("wateredge");
+  });
+  it("thành ngữ / gạt chủ đề", () => {
+    expect(deIdiom("tui tức muốn nghẹn họng")).not.toMatch(/nghẹn họng/);
+    expect(deIdiom("bé bị hóc xương cá nghẹn họng")).toMatch(/nghẹn họng/);
+    expect(dropNegated("Không hỏi chuyện yêu đương đâu, tui chỉ tò mò tài lộc")).not.toMatch(/yêu đương/);
+  });
+});

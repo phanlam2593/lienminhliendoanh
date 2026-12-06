@@ -227,8 +227,8 @@ const D: Record<EmK, Def> = {
     overCard: true,
   },
   gas: {
-    re: VN(/\b(đốt than|than (hoa|tổ ong)|lò than|khí than|ngạt khí|khí co|ngộ độc khí|rò (rỉ )?khí|xì gas)\b/),
-    head: "Đốt than trong phòng kín gây **ngộ độc khí CO** — khí **không màu, không mùi**, làm người bên trong ngất và có thể làm **cả người cứu ngất theo**. Gọi **114** (cứu nạn) và **115** ngay.",
+    re: VN(/\b(đốt than|than (hoa|tổ ong)|lò than|khí than|ngạt khí|khí co|ngộ độc khí|rò (rỉ )?khí|xì gas|(bếp gas|bếp ga|bếp cồn)( mini)?( \S+){0,2} (để )?sưởi|sưởi (ấm )?bằng (bếp gas|bếp ga|than|bếp cồn)|đóng kín (cửa|phòng)( \S+){0,6} (bếp gas|bếp ga|đốt than|lò than))\b/), // (06/12 vòng 10: bếp gas mini sưởi phòng đóng kín cũng sinh khí CO)
+    head: "Đốt than hay sưởi bằng bếp gas trong phòng kín gây **ngộ độc khí CO** — khí **không màu, không mùi**, làm người bên trong ngất và có thể làm **cả người cứu ngất theo**. Nếu chưa ai ngất: **tắt bếp / dập than, mở hết cửa và đưa mọi người ra chỗ thoáng ngay**. Có người ngất, lơ mơ → gọi **114** (cứu nạn) và **115** ngay.",
     delay: "**Đừng chờ** — người đã ngất trong phòng có khí CO cần được đưa ra và cấp cứu ngay, nhưng phải đúng cách để bạn không thành nạn nhân thứ hai.",
     wait: [
       "**Không vào phòng kín có khí than** — nín thở không bảo vệ được bạn; khí CO có thể làm người cứu ngất trong vài hơi thở",

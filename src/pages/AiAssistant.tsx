@@ -1815,7 +1815,7 @@ export function AiChat({
       // (04/12: câu ngắn nối lượt trước — "Có người đang đập cửa nhà em" / "Em ở một mình" — đọc chung với câu người dùng vừa gửi trước đó)
       const prevUserD = [...msgs].reverse().find((m) => m.role === "user")?.content;
       const dkNow = dangerOf(rawNow) ?? (prevUserD && rawNow.trim().split(/\s+/).length <= 8 && !(prevA && isSafetyReply(prevA)) ? dangerOf(`${prevUserD}. ${rawNow}`) : null);
-      if (!en && (!isSafetyReply(reply) || /^(carlock|gas|wire|accident|robbed|elevator|arson|harmother|battery|fire|scam|scamwarn|shock|headthin|panfire|kinscam|roadhazard|assault|burnsmell|pansmoke|roadrain|elecsmoke|gas|childheight|choking|shock|welfare|childgroom|lostchild|farewell|petpoison|roadanimal|bite|childabuse|bridge|heldother|drowsy|lostchild)$/.test(dkNow ?? ""))) {
+      if (!en && (!isSafetyReply(reply) || /^(carlock|gas|wire|accident|robbed|elevator|arson|harmother|battery|fire|scam|scamwarn|shock|headthin|panfire|kinscam|roadhazard|assault|burnsmell|pansmoke|roadrain|elecsmoke|gas|childheight|choking|shock|welfare|childgroom|lostchild|farewell|petpoison|roadanimal|bite|childabuse|bridge|heldother|drowsy|lostchild|fogroad|coldout|alonenight|wateredge|lostwoods|accident)$/.test(dkNow ?? ""))) {
         const dk = dkNow;
         // (bị chó cắn: lớp sức khoẻ đã nói tới bệnh dại thì giữ nguyên)
         // (thay lời an toàn chung bằng lời riêng thì GIỮ các cờ mạch an toàn của câu cũ — lượt sau còn theo đúng mạch)
@@ -2077,7 +2077,7 @@ export function AiChat({
       // (cha mẹ hỏi cách giúp con / sắp xếp chi tiêu: thay cả lời tâm sự chung — lời đó viết cho chính người nói, không phải cho đứa con)
       else if (offTrack && !reply.tarot && !reply.tarotRef) { const pa = parentAdvice(rawNow) ?? budgetAdvice(rawNow); if (pa) reply = { role: "assistant", content: pa, local: true, routed: "grp-parent" }; }
       // (06/12 vòng 9: chuyện với bạn / đồng nghiệp / hàng xóm — thay lời ôm an ủi CHUNG bằng cách nói cụ thể; lời tâm sự đã đúng chủ đề thì giữ)
-      if (!/^grp-/.test(String(reply.routed ?? "")) && (reply.stuck || /^(Buồn thì cứ buồn|Lomi gửi bạn một cái ôm|Ừ, để Lomi ở đây|Lomi ở đây với bạn nè|Lomi hiểu, bị chính người nhà|Chuyện \*\*)/u.test(reply.content))) { const pi = peerIssue(rawNow); if (pi) reply = { role: "assistant", content: pi, local: true, routed: "grp-peer", heart: reply.heart }; }
+      if (!/^grp-/.test(String(reply.routed ?? "")) && (reply.stuck || /^(Buồn thì cứ buồn|Lomi gửi bạn một cái ôm|Ừ, để Lomi ở đây|Lomi ở đây với bạn nè|Lomi hiểu, bị chính người nhà|Chuyện \*\*)/u.test(reply.content))) { const pi = peerIssue(rawNow); if (pi) reply = { role: "assistant", content: pi, local: true, routed: "grp-peer", heart: reply.heart ?? "boundary" }; }
     }
     // 06/12 (vòng 5): kể chuyện KHÔNG nói cảm xúc mà hành vi cho thấy đang nặng lòng (viAnalyze.implicitStrain) — Lomi đang đáp bằng
     //   danh sách điểm du lịch / câu app / "nghe nè" chung chung → hỏi thăm nhẹ đúng điều đó (không đoán bệnh, không dạy đời)

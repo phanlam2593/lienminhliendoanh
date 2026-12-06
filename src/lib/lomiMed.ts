@@ -7,6 +7,7 @@
 //   • Thẻ nạp theo nhu cầu (lazy) — chỉ mục tên (medkb/index.json, nhỏ) nằm sẵn trong gói, thẻ đầy đủ tải khi cần.
 //   • Quy tắc nguồn do test (src/test/lomiMed.test.ts) ép: tên miền tin cậy · mọi `src` hợp lệ · không có liều thuốc · ý ≤ 220 ký tự.
 // ─────────────────────────────────────────────────────────────────────────────
+import { deIdiom } from "@/lib/viLexicon";
 import { RECOVERY_Q, otherComplaint } from "@/lib/lomiQShape";
 import { diabetesFruitBlock, factLine, factOf, fruitIn, isSugarTopic } from "@/lib/lomiFoodFacts";
 import { normalizeVi } from "@/lib/lomiFaq";
@@ -209,7 +210,8 @@ function standsAlone(a: string, name: string): boolean {
 }
 
 /** Chủ đề được nhắc trong câu (tên dài nhất thắng). Tên ngắn / dễ lẫn (< 4 chữ cái) chỉ nhận khi GÕ ĐÚNG DẤU. */
-export function findMedTopicId(text: string): string | null {
+export function findMedTopicId(text0: string): string | null {
+  const text = deIdiom(text0); // 06/12 (vòng 9–10): "tức muốn nghẹn họng", "đau đầu với đống giấy tờ" là nói quá
   // 06/12: phần người dùng CHỐI ("không bị táo bón, …", "không sốt nhưng …") không phải chủ đề — bộ phủ định chung (viMatch.dropNegated).
   //   Thẻ có TÊN mở đầu bằng chữ phủ định ("Không có âm đạo", "Chưa nói được") thì vẫn tìm trên câu gốc.
   const d = findMedTopicId0(dropNegated(text));

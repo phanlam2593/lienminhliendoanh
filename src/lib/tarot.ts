@@ -8,7 +8,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { normalizeVi } from "@/lib/lomiFaq";
-import { VR, VN } from "@/lib/viMatch";
+import { VR, VN, dropNegated } from "@/lib/viMatch";
 
 type L = "vi" | "en";
 type T2 = { vi: string; en: string };
@@ -358,7 +358,7 @@ function fold(s: string): string {
 }
 
 const TRIG =
-  VN(/(?<![a-z])(xem\s+(?:một\s+|1\s+)?thông điệp|xem\s+năng lượng\s+(?:tình cảm|tình yêu|tình duyên|công việc|tiền bạc|tài chính)|lá\s+bài(?=\s+(?:hôm nay|tuần|tháng|năm|dành|muốn|nói|cho|có|về))|bài\s+(?:có\s+)?(?:lời khuyên|gợi ý|thông điệp)\s+(?:gì|nào)|thông điệp\s+(?:nào|gì)\s+dành\s+cho|xem\s+(?:thử\s+|vui\s+)?(?:xem\s+)?(?:vận may|vận số)|(?:cho mình|cho em|cho tôi)\s+(?:một\s+|1\s+)?thông điệp\s+(?:cho|dành cho)\s+(?:tuần|ngày|tháng|năm|hôm nay)|(?:xem|bốc|rút|trải|lật)\s+(?:(?:thử|giúp|giùm|dùm|cho|hộ)(?:\s+(?:mình|em|tôi|tui|anh|chị|tớ|con|bạn))?\s+)?(?:1|một|3|ba|5|năm)\s+lá|bói\s+tarot|xem\s+tarot|tarot|bói\s+bài|rút\s+bài|trải\s+bài|xem\s+bài\s+(?:(?:1|một|3|ba|5|năm|10|mười)\s+lá|tarot)|xem\s+bài(?=\s+(?:giúp|giùm|dùm|cho)\s)|xem\s+bói|bói\s+toán|rút\s+(?:1|một|3|ba|5|năm|10|mười)\s+lá|rút\s+(?:cho|giúp|giùm|dùm|hộ)(?:\s+(?:mình|em|tôi|tui|anh|chị|tớ|con|bạn|t|e|a))?\s+(?:1|một|3|ba|5|năm)\s+lá|trải\s+(?:1|một|3|ba|5|năm|10|mười)\s+lá|bói\s+(?:1|một|3|ba|5|năm|10|mười)\s+lá|bói)(?![a-z])/g);
+  VN(/(?<![a-z])(tài lộc[^.?!]{0,40}xem\s+vui|xem\s+vui[^.?!]{0,30}tài lộc|(?:điều|chuyện) gì bất ngờ đang chờ|xem\s+(?:một\s+|1\s+)?thông điệp|xem\s+năng lượng\s+(?:tình cảm|tình yêu|tình duyên|công việc|tiền bạc|tài chính)|lá\s+bài(?=\s+(?:hôm nay|tuần|tháng|năm|dành|muốn|nói|cho|có|về))|bài\s+(?:có\s+)?(?:lời khuyên|gợi ý|thông điệp)\s+(?:gì|nào)|thông điệp\s+(?:nào|gì)\s+dành\s+cho|xem\s+(?:thử\s+|vui\s+)?(?:xem\s+)?(?:vận may|vận số)|(?:cho mình|cho em|cho tôi)\s+(?:một\s+|1\s+)?thông điệp\s+(?:cho|dành cho)\s+(?:tuần|ngày|tháng|năm|hôm nay)|(?:xem|bốc|rút|trải|lật)\s+(?:(?:thử|giúp|giùm|dùm|cho|hộ)(?:\s+(?:mình|em|tôi|tui|anh|chị|tớ|con|bạn))?\s+)?(?:1|một|3|ba|5|năm)\s+lá|bói\s+tarot|xem\s+tarot|tarot|bói\s+bài|rút\s+bài|trải\s+bài|xem\s+bài\s+(?:(?:1|một|3|ba|5|năm|10|mười)\s+lá|tarot)|xem\s+bài(?=\s+(?:giúp|giùm|dùm|cho)\s)|xem\s+bói|bói\s+toán|rút\s+(?:1|một|3|ba|5|năm|10|mười)\s+lá|rút\s+(?:cho|giúp|giùm|dùm|hộ)(?:\s+(?:mình|em|tôi|tui|anh|chị|tớ|con|bạn|t|e|a))?\s+(?:1|một|3|ba|5|năm)\s+lá|trải\s+(?:1|một|3|ba|5|năm|10|mười)\s+lá|bói\s+(?:1|một|3|ba|5|năm|10|mười)\s+lá|bói)(?![a-z])/g);
 
 function findTrigger(orig: string, f: string): { start: number; end: number } | null {
   TRIG.lastIndex = 0;
@@ -566,8 +566,8 @@ export function drawForQuestion(question: string, context?: string): TarotReadin
     : false;
   const ctx = told ? ctxAll : undefined;
   // Chủ đề đọc từ câu hỏi; nếu câu hỏi chung chung thì xem thêm phần kể chuyện xung quanh.
-  const t0 = detectTopic(fold(q));
-  const t1 = t0 === "general" && ctxAll ? detectTopic(fold(ctxAll)) : t0;
+  const t0 = detectTopic(fold(dropNegated(q))); // (06/12 vòng 10: chủ đề nằm trong phần người dùng CHỐI không tính)
+  const t1 = t0 === "general" && ctxAll ? detectTopic(fold(dropNegated(ctxAll))) : t0;
   // 12/10: bộ bài KHÔNG còn đọc theo chủ đề "sức khoẻ" (lá bài nói về thể trạng, thuốc men, chuyện khỏi bệnh). Câu hỏi y khoa bị chặn
   // ở cửa bói (lib/lomiTarotGate) trước khi tới đây; đây là chốt thứ hai — có lọt tới thì cũng chỉ đọc như một câu hỏi chung.
   // (Mấy câu "Về sức khoẻ…" trong BANK / healthAnswer vì vậy không còn đường nào dẫn tới; giữ lại để kiểu dữ liệu không đổi.)
@@ -1897,7 +1897,8 @@ function sceneOfReading(r: TarotReading): Scene {
   if (it?.scene && (it.force || base === "general" || (base === "love" && it.scene === "crush"))) return it.scene;
   return base;
 }
-function detectIntent(q: string, kind: TarotKind): Intent | undefined {
+function detectIntent(q0: string, kind: TarotKind): Intent | undefined {
+  const q = dropNegated(q0); // (06/12 vòng 10: "KHÔNG hỏi chuyện yêu đương đâu, chỉ tò mò tài lộc" — bỏ phần chối trước khi chọn kiểu trải bài)
   const f = ` ${fold(q).replace(/[?!.,…"“”–-]/g, " ").replace(/\s+/g, " ")} `;
   const general = detectTopic(fold(q)) === "general";
   return INTENTS.find((it) => (it.kinds ? it.kinds.includes(kind) : kind !== "choice") && (!it.generalOnly || general) && it.re.test(f));

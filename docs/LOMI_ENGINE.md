@@ -133,3 +133,12 @@ Gốc lỗi "hỏi A trả lời B" vòng gpt_d5100: mỗi lớp tự xử lý p
 - Mẹo bếp "nấu mặn quá, cứu lại".
 - lomiLife.peerIssue (chỉ thay lời ôm an ủi CHUNG, không gọi sớm — các chủ đề tâm sự sẵn có như debtfriend, gossip giữ nguyên): đòi tiền người quen, mượn đồ làm hư, bạn cùng phòng lấy đồ, đồng nghiệp đẩy việc, bị đem chuyện đi kể, bị cho ra rìa.
 - l5900: lần đo đầu 68.4% (bộ chưa từng thấy — cao nhất từ trước tới giờ) → 75.9%.
+
+## Vòng 10 (06/12) — an toàn kiểu Đà Lạt, thành ngữ nói quá, hỏi bói vòng vo (bộ GPT-6000)
+
+- lomiDanger: `fogroad` (sương mù dày trên đèo), `coldout` (ngủ ngoài trời đêm lạnh), `alonenight` (ra hồ / rừng một mình nửa đêm), `wateredge` (mép hồ trơn lúc mưa), `lostwoods` (lạc rừng, trời tối, pin yếu); té / trượt xe mà đau không đứng dậy được → tai nạn. lomiEmergency: sưởi bằng bếp gas trong phòng kín cũng là khí CO (thêm bước "chưa ai ngất: tắt bếp, mở cửa, ra chỗ thoáng").
+- IDIOM thêm: đau đầu với đống…, xương sống của quán, tê liệt, tức muốn nghẹn họng, cười đau bụng, chạy mất dép, rụng tim, rụng rời, đói rã ruột, nóng mặt / nóng ruột, tim tan nát; `findMedTopicId` cũng đọc sau deIdiom.
+- viMatch.dropNegated: gạt chủ đề "không (muốn) hỏi chuyện X đâu, chỉ…" → bỏ vế bị gạt; tarot chọn chủ đề / kiểu trải bài trên câu đã bỏ vế chối; thêm câu hỏi bói vòng vo ("tài lộc… xem vui", "điều gì bất ngờ đang chờ"); "xem giúp một lá" không bị hỏi lại kiểu câu chỉ trỏ.
+- lomiTrap: chữ "mua" trong câu kể không còn bị coi là nhờ Lomi mua hàng; mẹo bếp "thực đơn tiết kiệm" (không áp cho câu bán hàng).
+- FAQ apperror thêm cách nói "báo failed", "cứ loading"; peerIssue thêm hàng xóm ồn / để rác (không áp khi là giận nhau với bạn thân).
+- m6000: lần đo đầu 58.4% → 76.6%; l5900 lên 79.7%. Bộ vòng 11 (n6100) lần đo đầu 60.0%.

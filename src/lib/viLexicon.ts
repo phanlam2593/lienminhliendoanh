@@ -180,6 +180,19 @@ export const IDIOM: [RegExp, string][] = [
   [R("^Pcười (muốn |gần |suýt )?(chết|xỉu|đau bụng|bể bụng|té ghế|lăn lộn)E$"), "$1cười rất nhiều"],
   [R("^P(khó|mệt|nóng|lạnh|đói|vui|mắc cười|buồn cười|hay) (muốn |gần )?xỉuE$"), "$1$2 quá"],
   [R("^Pgiận (tím|đỏ) mặtE$"), "$1giận lắm"],
+  [R("^Pđau đầu (với|vì) (đống|chuyện|mấy|cái|vụ|công việc|giấy tờ|sổ sách|bài tập|tiền)E$"), "$1mệt mỏi vì $3"],
+  [R("^Pxương sống (của|cho)E$"), "$1trụ cột $2"],
+  [R("^P(coi như |là )?tê liệt( luôn| hết| cả)?E$"), "$1$2đình trệ$3"],
+  [R("^P(tức|uất|nghẹn) (muốn |tới |đến )?nghẹn họngE$"), "$1tức lắm"],
+  [R("^Ptức nghẹnE$"), "$1tức lắm"],
+  [R("^Pcười (đau|đau cả|muốn đau|bể|lăn) bụngE$"), "$1cười rất nhiều"],
+  [R("^Pchạy mất dépE$"), "$1chạy mất"],
+  [R("^P(muốn |gần )?rụng timE$"), "$1hồi hộp lắm"],
+  [R("^P(chân|tay) (muốn |gần )?rụng rờiE$"), "$1mỏi $2 lắm"],
+  [R("^Pđói (rã ruột|cồn cào|meo|xỉu|lả|chết (đi được)?)E$"), "$1đói lắm"],
+  [R("^Pnóng mặtE$"), "$1bực"],
+  [R("^Pnóng ruộtE$"), "$1sốt ruột"],
+  [R("^Ptim (tan nát|vỡ vụn|như bị bóp)E$"), "$1buồn lắm"],
 ];
 export function deIdiom(text: string): string {
   let s = text;

@@ -384,7 +384,8 @@ export function actionReply(q: string): Trap | null {
     return say("báo cáo thay bạn", "• Bấm **⚑ / ⋯ → Báo cáo** trên hồ sơ, thẻ Quẹt, bài đăng hay trang quán đó, mô tả vấn đề (thêm ảnh nếu có)\n• Theo dõi phản hồi ở /bao-cao-cua-toi", "report");
   if (W(/\b(đăng bài|đăng tin|đăng giùm|đăng hộ|đăng)\b/u).test(low))
     return say("đăng bài thay bạn", "• Đăng ở **Cộng đồng (/cong-dong)** đúng phòng khu vực + chủ đề (vd Nhà ở / Việc làm), hoặc trên tường **Hồ sơ**\n• Muốn Lomi soạn giúp nội dung thì kể thông tin (khu vực, giá, yêu cầu…), Lomi viết cho bạn chép", "community");
-  if (W(/\b(mua)\b/u).test(low))
+  // (06/12 vòng 10: "có 250.000 đồng MUA đồ ăn cho 4 người, lên giúp thực đơn" — chữ "mua" trong câu kể, không nhờ Lomi mua)
+  if (W(/\b(mua (giúp|giùm|dùm|hộ)|mua (cho|dùm cho) (tôi|tui|mình|em|anh|chị)|đặt mua|order giùm|order hộ)\b/u).test(low))
     return say("mua hàng", "• Mua ở nhà thuốc / cửa hàng uy tín; đồ bổ sung (vitamin…) thì hỏi dược sĩ trước khi dùng, nhất là đang uống thuốc khác\n• Lomi không nhận đơn hay thanh toán");
   return null;
 }
