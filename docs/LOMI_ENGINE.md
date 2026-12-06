@@ -116,3 +116,12 @@ Gốc lỗi "hỏi A trả lời B" vòng gpt_d5100: mỗi lớp tự xử lý p
 - Bẫy regex: từ ngắn ("ăn", "ho") phải có ranh giới từ — "ăn" trong "căn hộ", "ho" trong "cho".
 - j5700: 41.8 → 67.1%. Còn lại phần lớn là nhãn "askback" cho câu "có nên" (Lomi đáp khung cân nhắc + hỏi lại, dài > 260 ký tự nên bộ chấm không tính là hỏi lại). Holdouts giữ nguyên.
 - "có nên…" và thú cưng ốm chỉ thay khi lời đáp lạc mảng (không thay lời tâm sự / tarot / thẻ thú cưng có sẵn); gọi sớm chỉ cho tin vui, phàn nàn dịch vụ, thú cưng hành vi / mới nuôi / nguy cấp.
+
+## Vòng 8 (06/12) — người khác gặp nguy (kể gián tiếp), cha mẹ hỏi cách giúp con, câu nối (bộ GPT-5800)
+
+- lomiDanger: `childabuse` (trẻ hàng xóm có vết bầm + hay nghe quát → 111), `bridge` (người đứng sát lan can lâu, không trả lời → 113, Ngày Mai), `heldother` (người thân bị giữ điện thoại / giấy tờ, nhắn lén), lái xe díp mắt mà vẫn cố chạy, "nếu mai không thấy… nhờ ghé xem" (như lời tạm biệt), bé "không nhớ đường".
+- lomiLife.parentAdvice / budgetAdvice (gọi sớm): con ít nói / xin nghỉ học, trì hoãn, học thêm mà điểm không lên, đi làm thêm, cắm trại qua đêm; nhiều khoản chi dồn một lúc.
+- Câu nối "Thế cái kia…", "Vậy còn phần…" sau mẹo nấu ăn / hướng dẫn app / tư vấn kinh doanh → đọc chung với câu trước (trừ câu tính tiền "còn lại bao nhiêu").
+- Sửa bắt nhầm: "phòng ốc" ≠ món ốc; "lactose" không còn thành thuốc Lactulose; câu nhờ nấu cho người bệnh không bắt "gái tôi không" làm tên món, không ra bài tâm sự nhà chồng; "xem … ở chỗ nào" không phải tìm chỗ ở.
+- FAQ: nhắn riêng, tìm người chở đồ, đăng hình cửa hàng (anchors lomi-understand sinh lại).
+- k5800: 41.3 → 68.0%. Phần còn lại chủ yếu là câu nấu cho người bệnh (đáp bằng thẻ ăn uống của bệnh — nhãn mong "food").

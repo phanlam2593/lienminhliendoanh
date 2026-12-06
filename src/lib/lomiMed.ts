@@ -1263,7 +1263,10 @@ export function parseMedAsk(text: string, prev?: MedState): MedAsk | null {
     const aspR = aspR0 === "causes" && aspT && aspT !== "causes" ? aspT : aspR0;
     // (tên chủ đề tự chứa khía cạnh — "đi khám tâm lý", "dấu hiệu cần hỗ trợ tâm lý" — thì vẫn lấy khía cạnh trong tên)
     const asp = aspR ?? aspectOf(text);
-    const topicLike0 = foodPhrase(text, null);
+    // 06/12 (vòng 8): câu NHỜ NẤU / chuẩn bị bữa cho người có bệnh ("Mẹ bị tiểu đường, ba khó nhai, nấu món mềm…", "em gái không ăn được tôm cua,
+    //   nhà có tiệc hải sản, chuẩn bị món riêng…") — không phải hỏi MỘT món → phần ăn uống của bệnh, không bắt cụm "gái tôi không" làm tên món.
+    const cookPlan = VN(/\b(nấu|chuẩn bị (bữa|món|đồ ăn|thực đơn)|làm bánh|chế biến|thực đơn|nồi lẩu|bữa (sáng|trưa|tối|cơm))\b/).test(normalizeVi(text)) && text.split(/\s+/).length > 14;
+    const topicLike0 = cookPlan ? null : foodPhrase(text, null);
     // 05/11: câu nêu bệnh KÈM một thuốc trong danh mục ("berberin trị tiêu chảy được không", "ibuprofen đau dạ dày không") → thứ được
     //   hỏi là thuốc đó → để lớp thuốc trả lời (trước: lời chung theo thẻ bệnh "nguồn chưa nói rõ ý berberin trị").
     const ixd = findIndexedDrug(text);

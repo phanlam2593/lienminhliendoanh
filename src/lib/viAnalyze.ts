@@ -406,8 +406,8 @@ export function implicitStrain(raw: string): boolean {
 // ── Khoe tin vui / thành tích ────────────────────────────────────────────────
 // 06/12 (vòng 7): "vừa thi đậu bằng lái sau ba lần thi!", "con gái tự đứng lên bước được mấy bước", "sếp thông báo tăng lương, muốn khoe",
 //   "quán được đánh giá năm sao cả tuần", "chạy xong 10 km đầu tiên" — trước đây ra bài tư vấn sếp / đánh giá / vận động.
-const GOOD_EVT = VR(/(thi đậu|đậu (đại học|tốt nghiệp|bằng|phỏng vấn)|trúng tuyển|được tăng lương|tăng lương cho (tôi|mình|em)|được thăng chức|ký được (hợp đồng|đơn)|hoàn thành (cự ly|chặng|bài|dự án|khoá)|đủ tiền mua|được chọn vào|bước được|tự đứng (lên|dậy)|biết đi|biết nói|tự gọi (video|điện)|(năm|5) sao (liên tục|cả)|chạy (được|xong) \d+ ?km|đạt giải|giành giải|có việc (rồi|mới)|nhận được (thư|giấy) báo)/iu);
-const GOOD_TONE = VR(/(!|đầu tiên|trong đời|lần đầu|không cần vay|mình thích|mơ ước|(không|chẳng) (làm|chạy|đi|học) (nổi|được)|vui quá|mừng quá|mừng ghê|tự hào|muốn khoe|khoe với|cuối cùng cũng|sung sướng|hạnh phúc|vui cả|cả nhà mừng|chia sẻ với)/iu);
+const GOOD_EVT = VR(/(giành (chức|giải|huy chương)|vô địch|quán quân|thi đậu|đậu (đại học|tốt nghiệp|bằng|phỏng vấn)|trúng tuyển|được tăng lương|tăng lương cho (tôi|mình|em)|được thăng chức|ký được (hợp đồng|đơn)|hoàn thành (cự ly|chặng|bài|dự án|khoá)|đủ tiền mua|được chọn vào|bước được|tự đứng (lên|dậy)|biết đi|biết nói|tự gọi (video|điện)|(năm|5) sao (liên tục|cả)|chạy (được|xong) \d+ ?km|đạt giải|giành giải|có việc (rồi|mới)|nhận được (thư|giấy) báo)/iu);
+const GOOD_TONE = VR(/(!|chúc mừng|ăn mừng|đầu tiên|trong đời|lần đầu|không cần vay|mình thích|mơ ước|(không|chẳng) (làm|chạy|đi|học) (nổi|được)|vui quá|mừng quá|mừng ghê|tự hào|muốn khoe|khoe với|cuối cùng cũng|sung sướng|hạnh phúc|vui cả|cả nhà mừng|chia sẻ với)/iu);
 const GOOD_BUT = VR(/(nhưng (lại |mà )?(lo|sợ|buồn|áp lực|không vui|chẳng vui)|mà (chẳng|không) (thấy )?vui|chán|trống rỗng)/iu);
 export function goodNews(raw: string): "self" | "other" | null {
   const t = ` ${raw.normalize("NFC").toLowerCase()} `;

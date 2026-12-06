@@ -21,7 +21,7 @@ import { symptomKbReply, kbNearest, KB_MIN, KB_GAP } from "@/lib/lomiSymptomKb";
 import { faqNearest } from "@/lib/lomiFaqSem";
 import { offSenseWords } from "@/lib/viSense";
 import { cookIngs } from "@/lib/lomiCook";
-import { lifeReply, petOnly } from "@/lib/lomiLife";
+import { budgetAdvice, lifeReply, parentAdvice, petOnly } from "@/lib/lomiLife";
 import { writeReply } from "@/lib/lomiWrite";
 import { LIVE_TEXT, liveAsk, implicitStrain, lightStory, violenceNow, stalkedNow, escapeWish, bodyComplaint, appIntent, bizAct, feelingStory, focusOf, ironic, otherGoodNews, otherOwnerText, workerAt, notPlaceSeek, notDistress } from "@/lib/viAnalyze";
 import { useLanguage } from "@/lib/i18n";
@@ -1815,7 +1815,7 @@ export function AiChat({
       // (04/12: câu ngắn nối lượt trước — "Có người đang đập cửa nhà em" / "Em ở một mình" — đọc chung với câu người dùng vừa gửi trước đó)
       const prevUserD = [...msgs].reverse().find((m) => m.role === "user")?.content;
       const dkNow = dangerOf(rawNow) ?? (prevUserD && rawNow.trim().split(/\s+/).length <= 8 && !(prevA && isSafetyReply(prevA)) ? dangerOf(`${prevUserD}. ${rawNow}`) : null);
-      if (!en && (!isSafetyReply(reply) || /^(carlock|gas|wire|accident|robbed|elevator|arson|harmother|battery|fire|scam|scamwarn|shock|headthin|panfire|kinscam|roadhazard|assault|burnsmell|pansmoke|roadrain|elecsmoke|gas|childheight|choking|shock|welfare|childgroom|lostchild|farewell|petpoison|roadanimal|bite)$/.test(dkNow ?? ""))) {
+      if (!en && (!isSafetyReply(reply) || /^(carlock|gas|wire|accident|robbed|elevator|arson|harmother|battery|fire|scam|scamwarn|shock|headthin|panfire|kinscam|roadhazard|assault|burnsmell|pansmoke|roadrain|elecsmoke|gas|childheight|choking|shock|welfare|childgroom|lostchild|farewell|petpoison|roadanimal|bite|childabuse|bridge|heldother|drowsy|lostchild)$/.test(dkNow ?? ""))) {
         const dk = dkNow;
         // (bị chó cắn: lớp sức khoẻ đã nói tới bệnh dại thì giữ nguyên)
         // (thay lời an toàn chung bằng lời riêng thì GIỮ các cờ mạch an toàn của câu cũ — lượt sau còn theo đúng mạch)
@@ -2074,6 +2074,8 @@ export function AiChat({
       // ("có nên…" không thay lời tâm sự — chuyện tình cảm / gia đình đã có lời riêng)
       const lr = offTrack && !/chúc mừng/iu.test(reply.content) && !(reply.heart || reply.heartListen || reply.tarot || reply.tarotRef) ? lifeReply(rawNow) : offTrack && !/chúc mừng/iu.test(reply.content) ? lifeReply(rawNow, true) : null;
       if (lr) reply = { role: "assistant", content: lr.content, local: true, routed: lr.routed };
+      // (cha mẹ hỏi cách giúp con / sắp xếp chi tiêu: thay cả lời tâm sự chung — lời đó viết cho chính người nói, không phải cho đứa con)
+      else if (offTrack && !reply.tarot && !reply.tarotRef) { const pa = parentAdvice(rawNow) ?? budgetAdvice(rawNow); if (pa) reply = { role: "assistant", content: pa, local: true, routed: "grp-parent" }; }
     }
     // 06/12 (vòng 5): kể chuyện KHÔNG nói cảm xúc mà hành vi cho thấy đang nặng lòng (viAnalyze.implicitStrain) — Lomi đang đáp bằng
     //   danh sách điểm du lịch / câu app / "nghe nè" chung chung → hỏi thăm nhẹ đúng điều đó (không đoán bệnh, không dạy đời)
@@ -2727,6 +2729,17 @@ export function AiChat({
       if (prevUText && cookIngs(prevUText).length && !cookIngs(typed).length && typed.split(/\s+/).length <= 14 &&
         VN(/\b(món đó|món này|nấu kiểu|làm kiểu|kiểu (nào|gì|hầm|kho|chiên|xào|nướng)|hầm|nấu (bao lâu|sao|thế nào|gì)|làm món (gì|nào)|món (gì|nào))\b/).test(` ${normalizeVi(typed)} `))
         return send(`${prevUText.replace(/[.!?…\s]+$/u, "")}. ${typed}`, false, { show: typed });
+    }
+    // 06/12 (vòng 8): câu nối "Thế cái kia, nếu thêm nước thì…", "Vậy còn phần hình ảnh thì tải ở đâu", "Nó có tự lưu lại không" ngay sau một lời
+    //   mẹo nấu ăn / hướng dẫn app / tư vấn kinh doanh → đọc chung với câu trước (trước: "Bạn đang nói tới chuyện nào ha").
+    if (!ro && !forceAi && !en && !danger0 && !riskRef.current?.any) {
+      const prevU = [...msgs].reverse().find((m) => m.role === "user");
+      const prevA = [...msgs].reverse().find((m) => m.role === "assistant");
+      const prevUText = prevU ? (prevU.raw ?? prevU.content) : "";
+      const kind = prevA && !prevA.stuck ? (prevA.routed === "cook" || String(prevA.routed ?? "").startsWith("tip-") || prevA.dishAsk ? "cook" : prevA.faqId ? "faq" : prevA.biz ? "biz" : null) : null;
+      if (kind && prevUText && typed.split(/\s+/).length <= 18 && !/\.\s*\S/u.test(prevUText.slice(-1)) &&
+        VN(/^(thế cái kia|thế còn|vậy còn|còn cái|còn phần|còn nếu|vậy nếu|thế nếu|nó |cái đó |cái này |vậy nó|thế nó)/).test(normalizeVi(typed).trim() + " ") && !VN(/\b(còn lại|bao nhiêu|tổng|lời|lãi|lỗ)\b/).test(normalizeVi(typed)))
+        return send(`${prevUText.replace(/[.!?…\s]+$/u, "")}. ${typed.replace(/^(thế cái kia|thế còn|vậy còn|thế|vậy),?\s*/iu, "")}`, false, { show: typed });
     }
     if (!ro && !forceAi && !en && !danger0 && !riskRef.current?.any) {
       const fo = focusOf(typed);

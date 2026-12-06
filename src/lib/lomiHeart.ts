@@ -1934,6 +1934,8 @@ export function threadAdvice(turns: string[]): HeartReply | null {
 
 export function heartThemeOf(text: string): string | undefined {
   text = maskDizzy(offSenseMask(text, "life")); // 06/12: chữ nhiều nghĩa (lib/viSense) — "thuê người QUẢN LÝ quán" không phải chuyện với sếp
+  // 06/12 (vòng 8): câu nhờ NẤU / chuẩn bị bữa (nhắc tới mẹ chồng, bố, con… chỉ là người ăn) mà không kể cảm xúc → không phải chuyện tâm sự
+  if (VN(/\b(nấu|nồi lẩu|nước dùng|chế biến|thực đơn|làm bánh|chuẩn bị (bữa|món|đồ ăn))\b/).test(` ${normalizeVi(text)} `) && !VN(/\b(buồn|tủi|giận|cãi|chán|áp lực|khó chịu|stress|bực|ghét|khóc|mệt mỏi|chê|trách|so sánh|không (vừa ý|hài lòng))\b/).test(` ${normalizeVi(text)} `)) return undefined;
   const id = (rawTheme(text) ?? themeOf(normStrict(text, HEART)))?.id;
   // 06/12: chủ đề chỉ có trong phần người dùng CHỐI ("không mất ngủ, vẫn ngủ đủ tám tiếng", "không ghen nhưng…") → đọc lại trên phần còn lại
   //   (chủ đề ưu tiên FIRST vẫn xét trên câu gốc — nhiều chủ đề cần chính chữ phủ định)

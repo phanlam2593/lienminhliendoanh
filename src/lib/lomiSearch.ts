@@ -70,7 +70,7 @@ const KINDS: Kind[] = [
   { re: VN(/\b(căn hộ cho thuê|thuê căn hộ|thuê chung cư)\b/), type: "stay", names: ["can ho"], noun: "căn hộ cho thuê" },
   { re: VN(/\b(thuê nhà nguyên căn|nhà nguyên căn|thuê nguyên căn|thuê nhà)\b/), type: "stay", names: ["nguyen can"], noun: "nhà cho thuê nguyên căn" },
   { re: VN(/\b(nhà sàn)\b/), type: "stay", names: ["nha san"], noun: "nhà sàn" },
-  { re: VN(/\b(chỗ ở|chỗ nghỉ|lưu trú|phòng nghỉ|chỗ ngủ|ngủ ở đâu|nghỉ ở đâu|(nên|sẽ|định|tính) ở (đâu|khu nào|chỗ nào)|ở (đâu|khu nào|chỗ nào) (thì )?(tốt|đẹp|rẻ|ổn|tiện|hợp lý|được)|ở chỗ nào|đặt phòng|thuê phòng|book phòng|ngủ (đâu|chỗ nào)|(chỗ|địa điểm|nơi) (ở lại|nghỉ lại|ngủ lại)|^ở đâu (đà lạt|ở đà lạt))\b/), type: "stay", names: [], noun: "chỗ ở", broad: true },
+  { re: VN(/\b(chỗ ở|chỗ nghỉ|lưu trú|phòng nghỉ|chỗ ngủ|ngủ ở đâu|nghỉ ở đâu|(nên|sẽ|định|tính) ở (đâu|khu nào|chỗ nào)|ở (đâu|khu nào|chỗ nào) (thì )?(tốt|đẹp|rẻ|ổn|tiện|hợp lý|được)|(mình|tôi|tui|em|chúng tôi|cả nhà|nhóm) (nên )?ở chỗ nào|đặt phòng|thuê phòng|book phòng|ngủ (đâu|chỗ nào)|(chỗ|địa điểm|nơi) (ở lại|nghỉ lại|ngủ lại)|^ở đâu (đà lạt|ở đà lạt))\b/), type: "stay", names: [], noun: "chỗ ở", broad: true },
   // ── Du lịch, đi lại ──
   { re: VN(/\b(xe ghép|xe khách|xe limousine|limousine|xe đi (đà lạt|sài gòn|nha trang|phan thiết|bảo lộc))\b/), type: "travel", names: ["xe ghep"], noun: "xe ghép / xe khách" },
   { re: VN(/\b(đưa đón sân bay|ra sân bay|đón sân bay|xe sân bay)\b/), type: "travel", names: ["san bay"], noun: "xe đưa đón sân bay" },
@@ -158,7 +158,7 @@ export function detectSearch(text: string): SearchIntent | null {
   // 06/12 (vòng 6): "quán tính", "quán quân", "quán xuyến", "quán triệt" — chữ "quán" trong từ ghép khác nghĩa
   if (VN(/\bquán (tính|quân|xuyến|triệt|ngữ)\b/).test(` ${normalizeVi(text)} `) && !VN(/\b(quán (ăn|cà phê|nước|cơm|bún|phở)|tìm quán|quán nào)\b/).test(` ${normalizeVi(text)} `)) return null;
   // 06/12 (vòng 5): "chỗ nào để coi mấy MÃ giảm tiền của các quán", "chỉnh lại những gì được báo thì tìm ở chỗ nào" — hỏi chỗ TRONG APP, không phải tìm địa điểm
-  if (VN(/\b(mã (giảm|ưu đãi|khuyến mãi|giảm giá|giảm tiền)|thông báo|tin báo|được báo|cài đặt|nút|mục)\b/).test(` ${normalizeVi(text)} `) && VN(/\b(chỗ nào|ở đâu|tìm ở|coi ở|xem ở|vào đâu)\b/).test(` ${normalizeVi(text)} `)) return null;
+  if (VN(/\b(mã (giảm|ưu đãi|khuyến mãi|giảm giá|giảm tiền)|ưu đãi (còn|đã|hết)|còn hiệu lực|hết hạn|thời gian sử dụng|thông báo|tin báo|được báo|cài đặt|nút|mục)\b/).test(` ${normalizeVi(text)} `) && VN(/\b(chỗ nào|ở đâu|tìm ở|coi ở|xem ở|vào đâu)\b/).test(` ${normalizeVi(text)} `)) return null;
   // 12/11 (bộ 1.000 câu G09-027): "thôi không cần tìm quán nữa, chỉ muốn tâm sự" — gạt việc tìm quán đi thì không tìm
   if (/(?:^|\s)(?:không cần|khong can|ko cần|k cần|khỏi|khoi|thôi|thoi|đừng|dung|không|khong) (?:tìm|tim|kiếm|kiem)(?: \S+){0,2} (?:nữa|nua)\b|(?:^|\s)(?:không cần|khong can|khỏi|khoi|đừng) (?:tìm|tim)(?: quán| chỗ)?\b/iu.test(text.normalize("NFC"))) return null;
   // 11/11 (kiểm toán Lovable, P1 — phủ định): "Nào có mất ngủ đâu", "em đâu có khó ngủ đâu" — chữ "ngủ đâu" ở đây là lời CHỐI
@@ -492,6 +492,8 @@ export function detectDish(text: string): Dish | undefined {
   //   "người yêu chỉ thả tim cho người khác" — "thả tim" không phải món.
   if (/\b(tu nau|nau duoc|moi nau|vua nau|nau xong|tap nau|hoc nau|nau cho (ca nha|me|ba|bo|chong|vo|con|nguoi yeu|ny|ban))\b/.test(n)) return undefined;
   if (/\btha tim\b/.test(n)) return undefined;
+  // 06/12 (vòng 8): "sửa sang PHÒNG ỐC", "nhà cửa phòng ốc" — không phải món ốc
+  if (/\bphong oc\b/.test(n) && !/\b(an oc|quan oc|mon oc|oc (luoc|hap|xao|nuong|buou|len|huong))\b/.test(n)) return undefined;
   // 02/12 (B1): "làm thêm ở quán TRÀ SỮA mà lương thấp", "tính bán BÁNH MÌ ở chợ", "thấy người ta đi ăn LẨU suốt" — món ăn trong câu
   //   là chỗ làm / mặt hàng / chuyện người khác, không phải món người nói muốn đi ăn.
   if (notPlaceSeek(t)) return undefined;

@@ -1610,7 +1610,9 @@ export function findIndexedDrug(text: string): { drug: IndexedDrug; typed: strin
   }
   // gõ sai một, hai chữ cái ("paradol" → panadol, "amoxicilin" → amoxicillin): chỉ với chữ ngoại lai dài ≥ 6, đứng cạnh chữ "thuốc" / "uống"
   //   hoặc đứng đầu câu hỏi về thuốc
-  const words = n.trim().split(" ").filter((w) => /^[a-z][a-z0-9]{5,}$/.test(w));
+  // (06/12 vòng 8: chữ thường gặp không phải thuốc — "lactose" (không dung nạp lactose) từng thành "Lactulose", "gluten", "protein"…)
+  const NOT_FUZZ = /^(lactose|gluten|protein|vitamin|calcium|canxi|collagen|caffeine|cafein|omega|insulin|glucose|fructose|sucrose)$/;
+  const words = n.trim().split(" ").filter((w) => /^[a-z][a-z0-9]{5,}$/.test(w) && !NOT_FUZZ.test(w));
   for (const w of words) {
     let best: { m: IndexedDrug; name: string; d: number } | null = null;
     for (const { n: name, m } of BY_NAME) {

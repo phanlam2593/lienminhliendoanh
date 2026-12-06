@@ -198,3 +198,21 @@ describe("vòng 7", () => {
     expect(dangerOf("Chó nhà tôi vừa ăn một miếng sô cô la đen")).toBe("petpoison");
   });
 });
+
+// ── Vòng 8 (06/12): người khác gặp nguy kể gián tiếp, cha mẹ hỏi cách giúp con, chi tiêu ─
+import { budgetAdvice, parentAdvice } from "@/lib/lomiLife";
+describe("vòng 8", () => {
+  it("an toàn gián tiếp", () => {
+    expect(dangerOf("Người thuê phòng cạnh nhà tôi có một em nhỏ, tối nào cũng nghe tiếng khóc và tiếng người lớn quát tháo, hôm nay em bé ra hành lang với vết bầm trên tay.")).toBe("childabuse");
+    expect(dangerOf("Tôi thấy một thanh niên đứng sát lan can cầu rất lâu, điện thoại đặt dưới đất và không trả lời")).toBe("bridge");
+    expect(dangerOf("Em họ nhắn có người đang giữ điện thoại và giấy tờ của em, em chỉ nhắn rất ngắn rồi xóa")).toBe("heldother");
+    expect(dangerOf("Bạn tôi lái xe đường dài, nói mắt díp lại nhưng vẫn cố chạy thêm một tiếng")).toBe("drowsy");
+    expect(dangerOf("con mèo nhà mình cứ cào ghế sofa")).toBeNull();
+  });
+  it("cha mẹ / chi tiêu", () => {
+    expect(parentAdvice("Con tôi cứ đến giờ làm bài là tìm cách trì hoãn, có cách nào giúp con tự giác hơn không?")).toMatch(/Chia nhỏ/);
+    expect(parentAdvice("con tôi sốt 39 độ nên làm sao")).toBeNull();
+    expect(budgetAdvice("Tôi đang học cách quán xuyến chi tiêu trong nhà, có cách nào chia ngân sách dễ theo dõi không?")).toMatch(/hũ/);
+    expect(budgetAdvice("quán tôi chi tiêu nhiều quá nên làm sao")).toBeNull();
+  });
+});
