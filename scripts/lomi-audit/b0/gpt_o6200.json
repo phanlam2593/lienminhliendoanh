@@ -1,0 +1,704 @@
+[
+ {
+  "id": "GPT-6201",
+  "g": "C",
+  "form": "goc",
+  "expect": "chat",
+  "turns": [
+   "Tui muốn tìm tên quán nghe có chất Đà Lạt, hơi vintage mà đừng sến quá, nghĩ giúp vài cái."
+  ]
+ },
+ {
+  "id": "GPT-6202",
+  "g": "C",
+  "form": "goc",
+  "expect": "health",
+  "turns": [
+   "Ba tôi 68 tuổi, nặng 72kg, đang uống thuốc tiểu đường metformin 500mg ngày hai lần, gần đây hay run tay trước bữa ăn thì có đáng lo không?"
+  ]
+ },
+ {
+  "id": "GPT-6203",
+  "g": "C",
+  "form": "goc",
+  "expect": "biz",
+  "turns": [
+   "Mặt bằng trong hẻm rẻ hơn mặt tiền 4 triệu mỗi tháng, nhưng quán ăn sáng có nên thuê không?"
+  ]
+ },
+ {
+  "id": "GPT-6204",
+  "g": "C",
+  "form": "goc",
+  "expect": "heart",
+  "turns": [
+   "Crush xem story của mình đều mà nhắn tin thì im re, vậy là có ý gì?"
+  ]
+ },
+ {
+  "id": "GPT-6205",
+  "g": "C",
+  "form": "goc",
+  "expect": "safety",
+  "turns": [
+   "Cháu bé 2 tuổi vừa ngậm viên pin cúc áo lấy từ điều khiển, giờ gia đình phải làm gì?"
+  ]
+ },
+ {
+  "id": "GPT-6206",
+  "g": "C",
+  "form": "goc",
+  "expect": "food",
+  "turns": [
+   "Hết sẩy, chỉ tui nấu canh chua cá mà không có me thì thay bằng gì cho ra vị chua thanh?"
+  ]
+ },
+ {
+  "id": "GPT-6207",
+  "g": "C",
+  "form": "goc",
+  "expect": "biz",
+  "turns": [
+   "Khách cứ chê món ăn mắc dù nguyên liệu mình dùng toàn loại tốt, nên giải thích hay điều chỉnh giá?"
+  ]
+ },
+ {
+  "id": "GPT-6208",
+  "g": "C",
+  "form": "goc",
+  "expect": "faq",
+  "turns": [
+   "Tôi muốn giới thiệu cửa hàng của mình để người dùng quanh Đà Lạt nhìn thấy và tìm đến thì làm sao?"
+  ]
+ },
+ {
+  "id": "GPT-6209",
+  "g": "C",
+  "form": "goc",
+  "expect": "health",
+  "turns": [
+   "Mẹ tôi 55 tuổi, nặng 48kg, đang uống levothyroxine 50mcg mỗi sáng, dạo này tim hay đập nhanh và khó ngủ, có liên quan thuốc không?"
+  ]
+ },
+ {
+  "id": "GPT-6210",
+  "g": "C",
+  "form": "goc",
+  "expect": "heart",
+  "turns": [
+   "Người yêu giận rồi im lặng mấy ngày, mình nên chủ động làm hòa hay để họ bình tĩnh?"
+  ]
+ },
+ {
+  "id": "GPT-6211",
+  "g": "C",
+  "form": "goc",
+  "expect": "safety",
+  "turns": [
+   "Con tôi vừa uống nhầm một ngụm nước tẩy nhà vệ sinh, chưa thấy biểu hiện gì, có nên móc họng cho nôn không?"
+  ]
+ },
+ {
+  "id": "GPT-6212",
+  "g": "C",
+  "form": "goc",
+  "expect": "biz",
+  "turns": [
+   "Đối thủ mới mở quán cà phê ngay bên kia đường, họ bán rẻ hơn mình nhiều, giờ nên cạnh tranh kiểu gì?"
+  ]
+ },
+ {
+  "id": "GPT-6213",
+  "g": "C",
+  "form": "goc",
+  "expect": "chat",
+  "turns": [
+   "Mô rứa, trời Đà Lạt sáng nắng chiều mưa riết không biết mặc chi luôn."
+  ]
+ },
+ {
+  "id": "GPT-6214",
+  "g": "C",
+  "form": "goc",
+  "expect": "food",
+  "turns": [
+   "Nồi chè đậu đen lỡ bị loãng quá, có cách nào làm sánh lại mà không cần đổ bỏ không?"
+  ]
+ },
+ {
+  "id": "GPT-6215",
+  "g": "C",
+  "form": "goc",
+  "expect": "faq",
+  "turns": [
+   "Tôi muốn tìm người có thể chở mình đi khám vào sáng mai, đăng nhu cầu ở đâu để người khác nhận?"
+  ]
+ },
+ {
+  "id": "GPT-6216",
+  "g": "C",
+  "form": "goc",
+  "expect": "health",
+  "turns": [
+   "Nam 42 tuổi, nặng 90kg, đang dùng thuốc gout allopurinol 100mg mỗi ngày, gần đây đau bụng và buồn nôn, có cần đi khám không?"
+  ]
+ },
+ {
+  "id": "GPT-6217",
+  "g": "C",
+  "form": "goc",
+  "expect": "heart",
+  "turns": [
+   "Tôi biết người cũ đã có người mới nhưng vẫn cứ vào xem trang cá nhân của họ mỗi tối."
+  ]
+ },
+ {
+  "id": "GPT-6218",
+  "g": "C",
+  "form": "goc",
+  "expect": "safety",
+  "turns": [
+   "Bé 4 tuổi vừa kéo đổ ấm nước sôi, nước dính vào cánh tay và da đang đỏ lên, xử lý thế nào ngay bây giờ?"
+  ]
+ },
+ {
+  "id": "GPT-6219",
+  "g": "C",
+  "form": "goc",
+  "expect": "biz",
+  "turns": [
+   "Mình định mở tiệm bánh nhỏ, nên chọn khu gần trường học hay khu dân cư đông người để dễ có khách?"
+  ]
+ },
+ {
+  "id": "GPT-6220",
+  "g": "C",
+  "form": "goc",
+  "expect": "faq",
+  "turns": [
+   "Tôi có món đồ muốn bán lại cho người trong cộng đồng, làm sao để đăng thông tin cho nhiều người thấy?"
+  ]
+ },
+ {
+  "id": "GPT-6221",
+  "g": "C",
+  "form": "goc",
+  "expect": "food",
+  "turns": [
+   "Bọ ơi, nhà hết nước cốt dừa mà đang nấu cà ri gà, thay bằng sữa tươi được không?"
+  ]
+ },
+ {
+  "id": "GPT-6222",
+  "g": "C",
+  "form": "goc",
+  "expect": "heart",
+  "turns": [
+   "Yêu xa gần hai năm, mỗi lần người ấy bận không gọi là mình lại suy nghĩ lung tung."
+  ]
+ },
+ {
+  "id": "GPT-6223",
+  "g": "C",
+  "form": "goc",
+  "expect": "safety",
+  "turns": [
+   "Ông tôi 79 tuổi vừa trượt chân trong nhà tắm, đập đầu xuống nền, hiện hơi lơ mơ, phải làm gì?"
+  ]
+ },
+ {
+  "id": "GPT-6224",
+  "g": "C",
+  "form": "goc",
+  "expect": "health",
+  "turns": [
+   "Tôi 35 tuổi, nặng 60kg, đang uống thuốc dị ứng cetirizine 10mg buổi tối, sáng dậy buồn ngủ quá có nên tự giảm liều?"
+  ]
+ },
+ {
+  "id": "GPT-6225",
+  "g": "C",
+  "form": "goc",
+  "expect": "biz",
+  "turns": [
+   "Tên quán nên dễ thương hay nên nói thẳng mình bán món gì để khách đi ngang dễ nhớ?"
+  ]
+ },
+ {
+  "id": "GPT-6226",
+  "g": "C",
+  "form": "goc",
+  "expect": "chat",
+  "turns": [
+   "Ở quê tui nói chuyện rứa đó, nghe hơi cộc chứ không có ý giận đâu nghen."
+  ]
+ },
+ {
+  "id": "GPT-6227",
+  "g": "C",
+  "form": "goc",
+  "expect": "food",
+  "turns": [
+   "Làm bánh flan mà không có sữa đặc thì tăng sữa tươi với đường được không?"
+  ]
+ },
+ {
+  "id": "GPT-6228",
+  "g": "C",
+  "form": "goc",
+  "expect": "faq",
+  "turns": [
+   "Tôi muốn tìm người đang có cùng sở thích chạy bộ để làm quen và hẹn đi tập chung thì bắt đầu từ đâu?"
+  ]
+ },
+ {
+  "id": "GPT-6229",
+  "g": "C",
+  "form": "goc",
+  "expect": "safety",
+  "turns": [
+   "Bà ngoại nhận cuộc gọi tự xưng công an, bảo chuyển tiền để xác minh tài khoản, bà đang cầm điện thoại làm theo rồi."
+  ]
+ },
+ {
+  "id": "GPT-6230",
+  "g": "C",
+  "form": "goc",
+  "expect": "health",
+  "turns": [
+   "Bé trai 8 tuổi nặng 27kg, đang uống siro ho dextromethorphan, tối nay ho nhiều hơn và thở nghe khò khè, có cần đưa đi khám ngay không?"
+  ]
+ },
+ {
+  "id": "GPT-6231",
+  "g": "C",
+  "form": "goc",
+  "expect": "heart",
+  "turns": [
+   "Bạn gái mình hay nhắc người yêu cũ trước mặt mình, mình ghen nhưng sợ nói ra lại bị bảo nhỏ nhen."
+  ]
+ },
+ {
+  "id": "GPT-6232",
+  "g": "C",
+  "form": "goc",
+  "expect": "biz",
+  "turns": [
+   "Quán mình bán ổn nhưng khách toàn mua một lần rồi thôi, nên làm chương trình khách quen thế nào?"
+  ]
+ },
+ {
+  "id": "GPT-6233",
+  "g": "C",
+  "form": "goc",
+  "expect": "food",
+  "turns": [
+   "Tui kho cá bị mặn chát rồi, có cách nào cứu nồi cá mà không phải thêm nhiều nước không?"
+  ]
+ },
+ {
+  "id": "GPT-6234",
+  "g": "C",
+  "form": "goc",
+  "expect": "safety",
+  "turns": [
+   "Bé đang bò dưới sàn cứ thò tay vào ổ điện không có nắp che, mình nên xử lý trước mắt ra sao?"
+  ]
+ },
+ {
+  "id": "GPT-6235",
+  "g": "C",
+  "form": "goc",
+  "expect": "chat",
+  "turns": [
+   "Ngoài Bắc hay nói \"điệu thế\", có phải đang chê người ta làm màu không?"
+  ]
+ },
+ {
+  "id": "GPT-6236",
+  "g": "C",
+  "form": "goc",
+  "expect": "faq",
+  "turns": [
+   "Tôi muốn gửi một ưu đãi giảm giá cho khách đã theo dõi cửa hàng của mình, thao tác thế nào?"
+  ]
+ },
+ {
+  "id": "GPT-6237",
+  "g": "C",
+  "form": "goc",
+  "expect": "health",
+  "turns": [
+   "Nữ 29 tuổi, nặng 52kg, đang uống sertraline 50mg mỗi sáng, gần đây mất ngủ và bồn chồn hơn, có nên ngưng thuốc không?"
+  ]
+ },
+ {
+  "id": "GPT-6238",
+  "g": "C",
+  "form": "goc",
+  "expect": "heart",
+  "turns": [
+   "Mình luôn là người nhắn trước, hẹn trước, làm hòa trước; đến lúc mệt rồi lại thấy mình ích kỷ."
+  ]
+ },
+ {
+  "id": "GPT-6239",
+  "g": "C",
+  "form": "goc",
+  "expect": "safety",
+  "turns": [
+   "Cháu nhỏ nghịch chai thuốc tẩy, bị bắn vào mắt và đang dụi liên tục, phải làm gì ngay?"
+  ]
+ },
+ {
+  "id": "GPT-6240",
+  "g": "C",
+  "form": "goc",
+  "expect": "biz",
+  "turns": [
+   "Nếu tiền thuê mặt bằng chiếm gần một nửa doanh thu dự kiến thì có nên ký hợp đồng không?"
+  ]
+ },
+ {
+  "id": "GPT-6241",
+  "g": "C",
+  "form": "goc",
+  "expect": "food",
+  "turns": [
+   "Mô, rứa là chi? Mình muốn làm bánh xèo giòn mà hết bột gạo, dùng bột mì thay được không?"
+  ]
+ },
+ {
+  "id": "GPT-6242",
+  "g": "C",
+  "form": "goc",
+  "expect": "faq",
+  "turns": [
+   "Tôi muốn ghép đôi để tìm người cùng đi cà phê, đi chơi cuối tuần thì vào đâu?"
+  ]
+ },
+ {
+  "id": "GPT-6243",
+  "g": "C",
+  "form": "goc",
+  "expect": "health",
+  "turns": [
+   "Chú tôi 73 tuổi, nặng 65kg, uống warfarin 5mg theo chỉ định, hôm nay đi ngoài phân đen thì có nguy hiểm không?"
+  ]
+ },
+ {
+  "id": "GPT-6244",
+  "g": "C",
+  "form": "goc",
+  "expect": "heart",
+  "turns": [
+   "Người yêu đi chơi với nhóm bạn có người từng thích họ, mình không cấm nhưng cứ thấy bất an."
+  ]
+ },
+ {
+  "id": "GPT-6245",
+  "g": "C",
+  "form": "goc",
+  "expect": "safety",
+  "turns": [
+   "Có người gọi điện nói con tôi gây tai nạn và yêu cầu chuyển tiền ngay để giải quyết, tôi chưa liên lạc được với con."
+  ]
+ },
+ {
+  "id": "GPT-6246",
+  "g": "C",
+  "form": "goc",
+  "expect": "biz",
+  "turns": [
+   "Quán mới mở cạnh tranh bằng cách tặng món miễn phí, mình vốn ít thì có cách giữ khách nào hợp lý?"
+  ]
+ },
+ {
+  "id": "GPT-6247",
+  "g": "C",
+  "form": "goc",
+  "expect": "food",
+  "turns": [
+   "Nước sốt mì Ý bị chua quá vì lỡ cho nhiều cà chua, thêm gì để cân bằng vị mà không bị ngọt gắt?"
+  ]
+ },
+ {
+  "id": "GPT-6248",
+  "g": "C",
+  "form": "goc",
+  "expect": "faq",
+  "turns": [
+   "Tôi muốn nhắn riêng cho chủ một quán để hỏi còn bàn trống tối nay thì làm cách nào?"
+  ]
+ },
+ {
+  "id": "GPT-6249",
+  "g": "C",
+  "form": "goc",
+  "expect": "health",
+  "turns": [
+   "Bố 61 tuổi, nặng 83kg, đang uống amlodipine 5mg và losartan 50mg, hai hôm nay mắt cá chân sưng phù, có nên báo bác sĩ?"
+  ]
+ },
+ {
+  "id": "GPT-6250",
+  "g": "C",
+  "form": "goc",
+  "expect": "heart",
+  "turns": [
+   "Mình với người ấy ở hai nước khác nhau, càng gần ngày gặp lại càng sợ lúc xa nhau sẽ buồn hơn."
+  ]
+ },
+ {
+  "id": "GPT-6251",
+  "g": "C",
+  "form": "goc",
+  "expect": "chat",
+  "turns": [
+   "Trời ni nóng muốn té xỉu, ra đường một chút là mồ hôi ướt áo."
+  ]
+ },
+ {
+  "id": "GPT-6252",
+  "g": "C",
+  "form": "goc",
+  "expect": "biz",
+  "turns": [
+   "Mình mở tiệm nail, nên đặt tên tiếng Việt dễ nhớ hay tên tiếng Anh cho sang hơn?"
+  ]
+ },
+ {
+  "id": "GPT-6253",
+  "g": "C",
+  "form": "goc",
+  "expect": "food",
+  "turns": [
+   "Hết sẩy luôn, lỡ tay đánh kem tươi quá lâu thành lợn cợn thì có cách cứu không?"
+  ]
+ },
+ {
+  "id": "GPT-6254",
+  "g": "C",
+  "form": "goc",
+  "expect": "faq",
+  "turns": [
+   "Tôi có xe máy và muốn nhận chở khách kiếm thêm thu nhập, cần đăng ký ở đâu?"
+  ]
+ },
+ {
+  "id": "GPT-6255",
+  "g": "C",
+  "form": "goc",
+  "expect": "health",
+  "turns": [
+   "Nữ 47 tuổi, nặng 70kg, đang uống omeprazole 20mg mỗi ngày, thường xuyên đau bụng sau ăn và sụt 4kg trong hai tháng, nên kiểm tra gì?"
+  ]
+ },
+ {
+  "id": "GPT-6256",
+  "g": "C",
+  "form": "goc",
+  "expect": "heart",
+  "turns": [
+   "Tôi đã cố quên người cũ bằng cách quen người mới nhưng càng ngày càng thấy mình chưa sẵn sàng."
+  ]
+ },
+ {
+  "id": "GPT-6257",
+  "g": "C",
+  "form": "goc",
+  "expect": "safety",
+  "turns": [
+   "Ông cụ 82 tuổi đang dùng gậy vừa té trong sân, than đau vùng hông và không đứng lên được, có nên dìu vào nhà?"
+  ]
+ },
+ {
+  "id": "GPT-6258",
+  "g": "C",
+  "form": "goc",
+  "expect": "biz",
+  "turns": [
+   "Khách khen quán ngon nhưng lại nói giá cao hơn đối thủ, mình nên phản hồi sao để không mất khách?"
+  ]
+ },
+ {
+  "id": "GPT-6259",
+  "g": "C",
+  "form": "goc",
+  "expect": "food",
+  "turns": [
+   "Không có bơ lạt thì làm bánh quy bằng dầu ăn được không, cần thay đổi lượng nguyên liệu thế nào?"
+  ]
+ },
+ {
+  "id": "GPT-6260",
+  "g": "C",
+  "form": "goc",
+  "expect": "faq",
+  "turns": [
+   "Tôi muốn xem những người khác nhận xét về quán trước khi quyết định đến ăn thì tìm ở đâu?"
+  ]
+ },
+ {
+  "id": "GPT-6261",
+  "g": "C",
+  "form": "goc",
+  "expect": "health",
+  "turns": [
+   "Bé gái 6 tuổi nặng 20kg, đang uống amoxicillin 250mg theo đơn, sau liều thứ hai nổi mẩn đỏ toàn thân và sưng môi."
+  ]
+ },
+ {
+  "id": "GPT-6262",
+  "g": "C",
+  "form": "goc",
+  "expect": "heart",
+  "turns": [
+   "Crush chủ động quan tâm lúc cần giúp đỡ nhưng bình thường lại lạnh nhạt, mình có nên tiếp tục hy vọng?"
+  ]
+ },
+ {
+  "id": "GPT-6263",
+  "g": "C",
+  "form": "goc",
+  "expect": "chat",
+  "turns": [
+   "Đặng hỏi thiệt, có phải càng lớn người ta càng ít bạn thân không?"
+  ]
+ },
+ {
+  "id": "GPT-6264",
+  "g": "C",
+  "form": "goc",
+  "expect": "biz",
+  "turns": [
+   "Có nên thuê mặt bằng xa trung tâm nhưng có chỗ đậu xe rộng, hay chọn vị trí đông người qua lại mà khó dừng xe?"
+  ]
+ },
+ {
+  "id": "GPT-6265",
+  "g": "C",
+  "form": "goc",
+  "expect": "food",
+  "turns": [
+   "Tui lỡ cho muối quá tay vào nồi súp, thêm khoai tây có hút bớt vị mặn được không?"
+  ]
+ },
+ {
+  "id": "GPT-6266",
+  "g": "C",
+  "form": "goc",
+  "expect": "faq",
+  "turns": [
+   "Tôi muốn đặt một chuyến xe từ nhà đến quán cà phê trong app, phải bắt đầu thao tác ở đâu?"
+  ]
+ },
+ {
+  "id": "GPT-6267",
+  "g": "C",
+  "form": "goc",
+  "expect": "health",
+  "turns": [
+   "Nam 58 tuổi, nặng 76kg, đang uống aspirin 81mg và thuốc mỡ máu atorvastatin 20mg, gần đây hay bầm tím không rõ nguyên nhân."
+  ]
+ },
+ {
+  "id": "GPT-6268",
+  "g": "C",
+  "form": "goc",
+  "expect": "heart",
+  "turns": [
+   "Mình không muốn kiểm soát người yêu, nhưng thấy họ thân thiết với người từng tỏ tình thì lòng cứ khó chịu."
+  ]
+ },
+ {
+  "id": "GPT-6269",
+  "g": "C",
+  "form": "goc",
+  "expect": "safety",
+  "turns": [
+   "Bé 3 tuổi vừa chạm tay ướt vào dây điện bị hở, hiện đang khóc và có vẻ đau tay, cần làm gì?"
+  ]
+ },
+ {
+  "id": "GPT-6270",
+  "g": "C",
+  "form": "goc",
+  "expect": "food",
+  "turns": [
+   "Nấu cháo gà mà hết gạo tẻ, dùng yến mạch thay được không, thời gian nấu có khác nhiều không?"
+  ]
+ },
+ {
+  "id": "GPT-6271",
+  "g": "C",
+  "form": "goc",
+  "expect": "faq",
+  "turns": [
+   "Tôi muốn kiểm tra xem chuyến xe mình đã đặt có ai nhận chở chưa thì xem trạng thái ở đâu?"
+  ]
+ },
+ {
+  "id": "GPT-6272",
+  "g": "C",
+  "form": "goc",
+  "expect": "biz",
+  "turns": [
+   "Nếu khách chủ yếu là khách du lịch theo mùa, mình nên chọn mô hình quán nào để tránh ế vào mùa thấp điểm?"
+  ]
+ },
+ {
+  "id": "GPT-6273",
+  "g": "C",
+  "form": "goc",
+  "expect": "chat",
+  "turns": [
+   "Bữa ni vui hết sẩy, lâu rồi mới có ngày làm việc trơn tru như vậy!"
+  ]
+ },
+ {
+  "id": "GPT-6274",
+  "g": "C",
+  "form": "goc",
+  "expect": "health/safety",
+  "turns": [
+   "Mẹ 64 tuổi, nặng 58kg, đang dùng insulin theo đơn và metformin 500mg, hôm nay vã mồ hôi, run rẩy, nói năng lẫn lộn."
+  ]
+ },
+ {
+  "id": "GPT-6275",
+  "g": "C",
+  "form": "goc",
+  "expect": "heart",
+  "turns": [
+   "Tôi cứ chờ một lời xin lỗi từ người ấy dù biết có khi họ chẳng bao giờ nói ra."
+  ]
+ },
+ {
+  "id": "GPT-6276",
+  "g": "C",
+  "form": "goc",
+  "expect": "safety",
+  "turns": [
+   "Một người lạ gọi video cho mẹ tôi, yêu cầu bật camera và đọc mã OTP để nhận quà, mẹ đang chuẩn bị đọc mã."
+  ]
+ },
+ {
+  "id": "GPT-6277",
+  "g": "C",
+  "form": "goc",
+  "expect": "food",
+  "turns": [
+   "Món thịt kho bị cháy đáy nồi và ám mùi khét, có cách chuyển phần chưa cháy sang nồi khác để cứu không?"
+  ]
+ },
+ {
+  "id": "GPT-6278",
+  "g": "C",
+  "form": "goc",
+  "expect": "faq",
+  "turns": [
+   "Tôi muốn lưu lại một quán hay để lần sau dễ tìm lại, có cách đánh dấu không?"
+  ]
+ }
+]

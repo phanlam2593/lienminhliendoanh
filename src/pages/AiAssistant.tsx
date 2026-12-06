@@ -2638,7 +2638,7 @@ export function AiChat({
     // 06/12 (vòng 5): NHỜ VIẾT lời xin lỗi khách, phản hồi đánh giá, caption, mô tả món, lời chúc khai trương… (lib/lomiWrite — mẫu có chỗ trống)
     if (!ro && !forceAi && !en && !danger0) {
       const wr = writeReply(typed);
-      if (wr) return localReply(typed, { role: "assistant", content: wr, local: true, routed: "write", ...(VN(/\b(khách|tiệm|quán|shop|homestay|sản phẩm|thực đơn|đơn hàng|mẫu hoa|đánh giá)\b/).test(` ${normalizeVi(typed)} `) ? { biz: {} } : {}) });
+      if (wr) return localReply(typed, { role: "assistant", content: wr, local: true, routed: "write", ...(VN(/\b(khách|tiệm|quán|shop|homestay|sản phẩm|thực đơn|đơn hàng|mẫu hoa|đánh giá|tuyển|nhân viên|thợ)\b/).test(` ${normalizeVi(typed)} `) ? { biz: {} } : {}) });
     }
     // 06/12 (vòng 7): khoe tin vui / phân vân "có nên…" / phàn nàn dịch vụ bên ngoài / chăm thú cưng — trả lời trước khi FAQ, tìm chỗ, tư vấn chủ quán bắt nhầm
     if (!ro && !forceAi && !en && (!danger0 || (petOnly(rawRef.current ?? raw) && !crisisReply(q, lang) && !harmOf(raw, fr1)))) {

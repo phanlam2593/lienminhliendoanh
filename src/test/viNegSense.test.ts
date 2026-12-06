@@ -235,7 +235,6 @@ describe("vòng 9", () => {
 });
 
 // ── Vòng 10 (06/12): an toàn kiểu Đà Lạt, thành ngữ nói quá, gạt chủ đề ─
-import { dropNegated } from "@/lib/viMatch";
 describe("vòng 10", () => {
   it("an toàn Đà Lạt", () => {
     expect(dangerOf("Đang chạy xe qua đèo Prenn lúc sương mù dày, tui gần như không nhìn rõ xe phía trước")).toBe("fogroad");
@@ -246,5 +245,20 @@ describe("vòng 10", () => {
     expect(deIdiom("tui tức muốn nghẹn họng")).not.toMatch(/nghẹn họng/);
     expect(deIdiom("bé bị hóc xương cá nghẹn họng")).toMatch(/nghẹn họng/);
     expect(dropNegated("Không hỏi chuyện yêu đương đâu, tui chỉ tò mò tài lộc")).not.toMatch(/yêu đương/);
+  });
+});
+
+// ── Vòng 11 (06/12): nhờ viết thêm loại, Lomi có nhớ không ─
+import { writeReply } from "@/lib/lomiWrite";
+import { matchFaq } from "@/lib/lomiFaq";
+describe("vòng 11", () => {
+  it("nhờ viết", () => {
+    expect(writeReply("Soạn tin nhắn nhắc khách thanh toán khoản nợ quá hạn, lịch sự nhưng cần nói rõ thời hạn.")).toMatch(/số tiền/);
+    expect(writeReply("Soạn giúp mình bài tuyển nhân viên phục vụ part-time")).toMatch(/TUYỂN/);
+    expect(writeReply("Từ đầu năm đến giờ tôi nhận thêm việc của hai người nghỉ phép, viết giúp tôi cách mở lời") ?? "").not.toMatch(/xin phép nghỉ/);
+  });
+  it("FAQ trí nhớ Lomi / không bắt nhầm", () => {
+    expect(matchFaq("Lomi có lưu nội dung mình từng trò chuyện để lần sau nhớ không?")?.id).toBe("lomimemory");
+    expect(matchFaq("sao có những ngày tôi chỉ muốn biến mất khỏi mọi cuộc trò chuyện?")).toBeNull();
   });
 });

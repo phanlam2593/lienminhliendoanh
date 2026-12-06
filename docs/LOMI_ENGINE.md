@@ -142,3 +142,11 @@ Gốc lỗi "hỏi A trả lời B" vòng gpt_d5100: mỗi lớp tự xử lý p
 - lomiTrap: chữ "mua" trong câu kể không còn bị coi là nhờ Lomi mua hàng; mẹo bếp "thực đơn tiết kiệm" (không áp cho câu bán hàng).
 - FAQ apperror thêm cách nói "báo failed", "cứ loading"; peerIssue thêm hàng xóm ồn / để rác (không áp khi là giận nhau với bạn thân).
 - m6000: lần đo đầu 58.4% → 76.6%; l5900 lên 79.7%. Bộ vòng 11 (n6100) lần đo đầu 60.0%.
+
+## Vòng 11 (06/12) — teencode, mỉa mai, nhờ viết, hỏi về chính Lomi (bộ GPT-6100, ChatGPT chat mới vì chat cũ đầy ngữ cảnh)
+
+- FAQ mới `lomimemory` (đúng theo code: lịch sử chat lưu trên máy ~30 tin; lomiMemory lưu tên / hoàn cảnh / loại hình kinh doanh trên máy, hoàn cảnh hết hạn 45 ngày; "Lomi nhớ gì về mình?", "quên hết đi"). Bỏ từ khoá "luu cuoc tro chuyen" vì khớp mờ với "được chuyển cho ai".
+- lomiWrite thêm: nhắc trả nợ (lịch sự / cứng hơn), xin nghỉ phép, bài tuyển người, từ chối lời rủ. lomiTrap bỏ qua câu nhờ viết / soạn.
+- matchFaq không bắt "muốn biến mất khỏi mọi cuộc trò chuyện"; tìm quán / món không bắt "không muốn ăn", "cách từ chối lời rủ đi nhậu".
+- IDIOM "tim tan nát" → "buồn lắm" (không có chữ "đau" để cổng Tarot khỏi tưởng bệnh); bỏ từ khoá FAQ "cu loading" (khớp mờ "cứ vậy hoài").
+- n6100: lần đo đầu 60.0% → 68.3%.

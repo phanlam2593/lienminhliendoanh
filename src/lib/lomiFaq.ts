@@ -513,6 +513,12 @@ export const FAQS: Faq[] = [
     "Mình là Lomi — trợ lý của iLomi 🌱 Mình giỏi mấy việc này:\n• 🔮 Bói Tarot: cứ gõ câu hỏi, vd “bói xem khi nào mình có việc mới”\n• 💬 Tâm sự, tư vấn tình cảm – tâm lý: buồn, áp lực, cãi nhau với người yêu… kể mình nghe nha\n• 🩺 Sức khoẻ thường gặp: kể triệu chứng, mình gợi ý nên làm gì, kiêng gì, khám khoa nào\n• 📱 Cách dùng app, gợi ý quán ăn, tư vấn kinh doanh\nTất cả đều miễn phí nha! Kéo mình đi đâu cũng được, thả sát mép thì mình nấp cho đỡ vướng 😄",
     "I'm Lomi, the iLomi assistant 🌱 Tarot readings, a listening ear (love & wellbeing), common health tips, and help with the app — all free! Drag me anywhere; drop me at the edge to hide 😄",
     ["lomi la ai", "ban la ai", "tro ly", "chatgpt", "chat gpt", "lomi co phai", "hoi lomi cach dung", "dung lomi de hoi", "lomi khong tra loi duoc", "cau hoi phuc tap", "hoi duoc gi", "who are you", "lomi lam duoc gi"]),
+  // 06/12 (vòng 11): Lomi có nhớ / lưu chuyện mình kể không — đúng theo code: lịch sử chat lưu trên máy (30 tin gần nhất, AiAssistant saveHistory),
+  //   trí nhớ (tên gọi, hoàn cảnh, loại hình kinh doanh) lưu trên máy theo tài khoản, hoàn cảnh tự hết hạn sau 45 ngày (lib/lomiMemory)
+  F("lomimemory", "account", "Lomi có nhớ, có lưu lại những gì mình kể không?", "Does Lomi remember our chats?",
+    "Có nhớ một chút nha 🌱\n• Lịch sử trò chuyện với Lomi chỉ **lưu trên chính máy của bạn** (khoảng 30 tin gần nhất), không gửi lên máy chủ — đổi máy khác thì không thấy lại\n• Lomi nhớ vài điều bạn **tự kể** để nói chuyện liền mạch: tên gọi, hoàn cảnh (đang ốm, sắp thi…), loại hình kinh doanh — chuyện hoàn cảnh tự quên sau 45 ngày\n• Gõ **“Lomi nhớ gì về mình?”** để xem, **“quên hết đi”** để xoá",
+    "A little: your chat with Lomi is stored only on this device (about the last 30 messages). Lomi remembers a few things you tell it (name, situation, business type) on this device; situations expire after 45 days. Type “what do you remember about me?” to see, “forget everything” to clear.",
+    ["lomi co nho", "lomi nho", "co nho minh", "nho ten", "nho so thich", "lan sau nho", "luu noi dung", "lomi co luu", "luu tin nhan voi lomi", "lich su tro chuyen", "nho qua nhieu lan"]),
 ];
 
 // ── Chuẩn hoá chữ (không dấu, chữ thường) ──
@@ -780,6 +786,8 @@ export function matchFaq(text0: string): Faq | null {
   if (VN(/\b(quán tính|vật lý|hiện tượng|đi bộ|trời lạnh|sương|chợ đêm|chợ đà lạt|đèo|gửi xe|đậu xe|bãi (giữ|đậu|gửi) xe|hồ xuân hương|hồ tuyền lâm|săn mây|đặc sản|dâu tây|mứt|thời tiết|mưa (lớn|to|bất chợt))\b/).test(` ${normalizeVi(text0)} `) && !APP_NOUN.test(` ${normalizeVi(maskStrict(text0, APP))} `) && !VN(/\b(đặt xe|gọi xe|đưa đón|tài xế)\b/).test(` ${normalizeVi(text0)} `)) return null;
   // 06/12 (vòng 3): câu KỂ chuyện vui không hỏi gì ("chắc nụ cười của tôi cần cập nhật phần mềm") không phải hỏi cách dùng app
   if (lightStory(text0) && !/[?]|\b(sao|thế nào|làm sao|được không|ở đâu|không)\s*[?!.…]*\s*$/iu.test(text0.normalize("NFC").trim())) return null;
+  // 06/12 (vòng 11): "chỉ muốn biến mất khỏi mọi cuộc trò chuyện", "nằm im không muốn ăn" — nói cảm xúc, không phải hỏi xoá cuộc trò chuyện
+  if (VN(/\b(muốn biến mất|biến mất khỏi|không muốn (gặp ai|nói chuyện với ai|tồn tại)|chẳng muốn gặp ai)\b/).test(` ${normalizeVi(text0)} `) && !VN(/\b(tin nhắn|bài|ảnh|app|ilomi)\b/).test(` ${normalizeVi(text0)} `)) return null;
   const text = offSenseMask(dropCorrected(text0), "app"); // (phần đính chính "chứ không phải…" cũng bỏ — viMatch.dropCorrected)
   if (!text.trim()) return null;
   // (06/12 vòng 5: chữ dính tới app trong câu đều đang mang nghĩa ngoài đời — "quẹt nhầm thẻ xe buýt, máy trừ tiền hai lượt" — và câu không còn

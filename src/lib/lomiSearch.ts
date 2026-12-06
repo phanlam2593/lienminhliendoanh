@@ -158,6 +158,8 @@ export function detectSearch(text: string): SearchIntent | null {
   // 06/12 (vòng 6): "quán tính", "quán quân", "quán xuyến", "quán triệt" — chữ "quán" trong từ ghép khác nghĩa
   if (VN(/\bquán (tính|quân|xuyến|triệt|ngữ)\b/).test(` ${normalizeVi(text)} `) && !VN(/\b(quán (ăn|cà phê|nước|cơm|bún|phở)|tìm quán|quán nào)\b/).test(` ${normalizeVi(text)} `)) return null;
   // 06/12 (vòng 5): "chỗ nào để coi mấy MÃ giảm tiền của các quán", "chỉnh lại những gì được báo thì tìm ở chỗ nào" — hỏi chỗ TRONG APP, không phải tìm địa điểm
+  // 06/12 (vòng 11): "không muốn ăn, không muốn tắm" (dấu hiệu tâm trạng), "cách TỪ CHỐI lời rủ đi nhậu" — không phải tìm quán
+  if (VN(/\b(không muốn ăn|chẳng muốn ăn|không thèm ăn|chán ăn|bỏ ăn|từ chối|né (lời )?rủ|không muốn đi nhậu)\b/).test(` ${normalizeVi(text)} `)) return null;
   if (VN(/\b(mã (giảm|ưu đãi|khuyến mãi|giảm giá|giảm tiền)|ưu đãi (còn|đã|hết)|bấm thích|đã thích|đã lưu|bấm theo dõi|còn hiệu lực|hết hạn|thời gian sử dụng|thông báo|tin báo|được báo|cài đặt|nút|mục)\b/).test(` ${normalizeVi(text)} `) && VN(/\b(chỗ nào|ở đâu|tìm ở|coi ở|xem ở|vào đâu)\b/).test(` ${normalizeVi(text)} `)) return null;
   // 12/11 (bộ 1.000 câu G09-027): "thôi không cần tìm quán nữa, chỉ muốn tâm sự" — gạt việc tìm quán đi thì không tìm
   if (/(?:^|\s)(?:không cần|khong can|ko cần|k cần|khỏi|khoi|thôi|thoi|đừng|dung|không|khong) (?:tìm|tim|kiếm|kiem)(?: \S+){0,2} (?:nữa|nua)\b|(?:^|\s)(?:không cần|khong can|khỏi|khoi|đừng) (?:tìm|tim)(?: quán| chỗ)?\b/iu.test(text.normalize("NFC"))) return null;
@@ -492,6 +494,8 @@ export function detectDish(text: string): Dish | undefined {
   //   "người yêu chỉ thả tim cho người khác" — "thả tim" không phải món.
   if (/\b(tu nau|nau duoc|moi nau|vua nau|nau xong|tap nau|hoc nau|nau cho (ca nha|me|ba|bo|chong|vo|con|nguoi yeu|ny|ban))\b/.test(n)) return undefined;
   if (/\btha tim\b/.test(n)) return undefined;
+  // 06/12 (vòng 11): "cách từ chối lời rủ đi nhậu", "không muốn ăn" — không phải muốn đi ăn / uống món đó
+  if (/\b(tu choi|ne loi ru|chan an)\b/.test(n)) return undefined;
   // 06/12 (vòng 8): "sửa sang PHÒNG ỐC", "nhà cửa phòng ốc" — không phải món ốc
   if (/\bphong oc\b/.test(n) && !/\b(an oc|quan oc|mon oc|oc (luoc|hap|xao|nuong|buou|len|huong))\b/.test(n)) return undefined;
   // 02/12 (B1): "làm thêm ở quán TRÀ SỮA mà lương thấp", "tính bán BÁNH MÌ ở chợ", "thấy người ta đi ăn LẨU suốt" — món ăn trong câu

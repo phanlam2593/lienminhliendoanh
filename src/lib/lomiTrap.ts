@@ -338,6 +338,8 @@ export function actionReply(q: string): Trap | null {
   if (low.split(/\s+/).length > 24) return null;
   const cam = W(/\b(camera|cam an ninh)\b/u).test(low) && W(/\b(mở|xem|coi|check)\b/u).test(low);
   if (!ASK_DO.test(low) && !cam) return null;
+  // 06/12 (vòng 11): "viết giúp mình lời mời khai trương", "soạn tin nhắc khách thanh toán" — nhờ VIẾT nội dung (lớp nhờ viết lo), không nhờ Lomi làm thay
+  if (W(/\b(viết|soạn|thảo|nghĩ giúp|đặt câu)\b/u).test(low)) return null;
   if (W(/\b(cấp cứu|115|113|114)\b/u).test(low)) return null;
   // 05/12 (APP-119): "chặn người khác thì họ còn gọi video cho mình được không" — hỏi app CHO / KHÔNG cho người khác làm gì, không nhờ Lomi làm
   if (W(/\b(họ|người đó|người kia|người ta|nó) (còn |có |vẫn )?(\S+ ){0,5}(được không|được ko|đc không|đc ko|được nữa không)\b/u).test(low)) return null;
