@@ -261,3 +261,24 @@ describe("vòng 11", () => {
     expect(matchFaq("sao có những ngày tôi chỉ muốn biến mất khỏi mọi cuộc trò chuyện?")).toBeNull();
   });
 });
+
+// ── 06/12 chiều: côn trùng / sinh vật cắn đốt ─
+import { urgentOf } from "@/lib/lomiUrgent";
+describe("cắn đốt", () => {
+  it("thẻ đúng", () => {
+    expect(findMedTopicId("bị ong chích sưng tay")).toBe("ong-dot");
+    expect(findMedTopicId("bị nhện cắn sưng đỏ")).toBe("nhen-can");
+    expect(findMedTopicId("bị rết cắn đau quá")).toBe("ret-can");
+    expect(findMedTopicId("đi biển bị sứa đốt")).toBe("sua-dot");
+    expect(findMedTopicId("bị kiến ba khoang đốt rát da")).toBe("kien-ba-khoang");
+    expect(findMedTopicId("rắn lục cắn")).toBe("ran-can");
+  });
+  it("cấp cứu", () => {
+    expect(urgentOf("mẹ bị ong vò vẽ đốt hơn chục nốt")?.id).toBe("bee-many");
+    expect(urgentOf("bị ong đốt 5 vết giờ hơi chóng mặt")?.id).toBe("bee-many");
+    expect(urgentOf("con bị ong chích vào lưỡi")?.id).toBe("anaphylaxis");
+    expect(urgentOf("trẻ 3 tuổi bị bọ cạp đốt")?.id).toBe("scorpion");
+    expect(urgentOf("bị sứa đốt giờ khó thở")?.id).toBe("jelly");
+    expect(urgentOf("bị ong đốt một vết sưng tay")).toBeNull();
+  });
+});

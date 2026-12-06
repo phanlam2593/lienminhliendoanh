@@ -87,6 +87,8 @@ export const TRUSTED = [
   "nhathuoclongchau.com.vn",
   // 25/11: Kir duyệt thêm nhà thuốc lớn ở VN (Pharmacity) — bài được dược sĩ duyệt, dùng làm nguồn THAM KHẢO như Long Châu.
   "pharmacity.vn",
+  // 06/12: côn trùng / sinh vật cắn đốt — MSD Manual (bản cho người bệnh), DermNet (từ điển da liễu NZ), Hội Chữ thập đỏ Hoa Kỳ, bệnh viện học thuật UC San Diego.
+  "msdmanuals.com", "dermnetnz.org", "redcross.org", "ucsd.edu",
 ];
 /** Sau chừng này ngày kể từ `verifiedAt`, lời đáp kèm ghi chú nên kiểm tra lại. */
 export const REVIEW_AFTER_DAYS = 365;

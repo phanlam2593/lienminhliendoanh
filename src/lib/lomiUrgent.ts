@@ -17,7 +17,7 @@ import { normalizeVi } from "@/lib/lomiFaq";
 import { VN } from "@/lib/viMatch";
 
 export type Urgent = {
-  id: "fall" | "poison" | "swallow" | "choke" | "drown" | "bleed" | "burn" | "anaphylaxis" | "preg" | "preeclampsia" | "hypo" | "dengue" | "dvt" | "glaucoma" | "dehydration" | "panicish" | "pmb" | "croup" | "alcohol" | "weapon" | "stroke" | "threat";
+  id: "fall" | "bee-many" | "scorpion" | "jelly" | "poison" | "swallow" | "choke" | "drown" | "bleed" | "burn" | "anaphylaxis" | "preg" | "preeclampsia" | "hypo" | "dengue" | "dvt" | "glaucoma" | "dehydration" | "panicish" | "pmb" | "croup" | "alcohol" | "weapon" | "stroke" | "threat";
   /** Thẻ medkb có nguồn để lấy phần sơ cứu / khi nào đi cấp cứu. */
   card?: string;
   /** Phần của thẻ cần đưa: "care" (sơ cứu — thẻ sơ cứu tự kèm khi nào gọi 115) hoặc "emergency" (khi nào cần xử trí khẩn). */
@@ -117,7 +117,16 @@ const CROUP = VN(/\b(ho ông ổng|ho ong ổng|ho như chó sủa|ho như hải
 const CROUP_RASP = VN(/\b(thở rít|thở khò khè rít|rít khi hít vào|thở ra tiếng rít)\b/);
 const KID = VN(/\b(bé|con|cháu|em bé|trẻ|đứa nhỏ|thằng nhỏ|con nhỏ|con gái|con trai|bé nhà)\b/);
 const CROUP_BAD = VN(/\b(khó thở (nhiều|lắm|quá|dữ)|thở rất khó|thở không nổi|không thở được|vật lộn để thở|tím|tái xanh|tái mét|xám|li bì|lừ đừ|khó đánh thức|không tỉnh|mềm oặt|mềm nhũn|chảy dãi|chảy nước dãi|khó nuốt|không nuốt được|rút lõm ngực|lõm ngực)\b/);
-const STING = VN(/\b(ong đốt|bị ong|ong vò vẽ|ong bắp cày|côn trùng đốt|kiến ba khoang|bị đốt)\b/);
+const STING = VN(/\b(ong (đốt|chích|cắn)|bị ong|ong vò vẽ|ong bắp cày|ong đất|ong vàng|côn trùng đốt|kiến ba khoang|bị đốt)\b/);
+// 06/12: ong đốt NHIỀU vết / cả đàn, hoặc bị đốt kèm dấu hiệu toàn thân — Mayo "Bee sting": "multiple stings or an allergic reaction may be a
+//   medical emergency"; UCSD "Insect stings": đốt trong miệng, mũi, họng → cấp cứu.
+const BEE = VN(/\b(ong (đốt|chích|cắn)|bị ong|ong vò vẽ|ong bắp cày|ong đất|ong vàng|ong mật|tổ ong|đàn ong|bầy ong)\b/);
+const BEE_MANY = VN(/\b(\d{1,3}|năm|sáu|bảy|tám|chín|mười|chục|vài chục|hàng chục|cả chục|nhiều) (vết|nốt|mũi|chỗ|phát|con)|cả (đàn|tổ|bầy)|đàn ong|bầy ong|ong (bu|vây|rượt|đuổi|tấn công)|bị (đốt|chích) (khắp|nhiều chỗ|liên tục)\b/);
+const BEE_SYS = VN(/\b(chóng mặt|choáng|xây xẩm|buồn nôn|nôn|ói|mệt lả|ngất|xỉu|lơ mơ|khó thở|thở khò khè|tức ngực|tim đập nhanh|vã mồ hôi|tiểu (ít|sẫm|đỏ|ra máu))\b/);
+const BEE_MOUTH = VN(/\b(ong|côn trùng)( \S+){0,3} (đốt|chích|cắn) (vào |trong |ở )?(miệng|lưỡi|họng|cổ họng|trong mũi)\b/);
+const SCORPION = VN(/\b(bọ cạp|bò cạp)( \S+){0,3} (đốt|chích|cắn)|bị (bọ cạp|bò cạp)\b/);
+const JELLY = VN(/\b(sứa)( \S+){0,3} (đốt|chích|cắn)|bị sứa\b/);
+const JELLY_BAD = VN(/\b(khó thở|đau ngực|tức ngực|đau bụng dữ|vã mồ hôi|choáng|ngất|lơ mơ|co giật|tim đập (nhanh|loạn))\b/);
 const STING_WIDE = VN(/\b(khắp người|toàn thân|cả người|nhiều chỗ|khắp mình|lan rộng)\b/);
 // 21/10 (QA V2): huyết khối, tăng nhãn áp cấp, mất nước, cơn lo kèm tim đập nhanh.
 const CALF = VN(/\b(bắp chân|cẳng chân|bắp chuối|bắp vế|một bên chân|một chân|chân trái|chân phải)\b/);
@@ -262,6 +271,19 @@ export function urgentOf(text: string): Urgent | null {
   if (FALL.test(n) && ELDER.test(n) && !VN(/\b(ngã xe đạp nhẹ|không sao rồi|ổn rồi)\b/).test(n))
     return { id: "fall", card: "te-nga", aspect: "care", head: "⚠️ Người lớn tuổi bị ngã thì nên được kiểm tra kỹ, kể cả khi trông không sao — NHS khuyên đi khám sau khi bị ngã. Nếu **có thể chấn thương đầu, lưng, cổ, hông, hoặc không tự đứng dậy được** → gọi **115** ngay." };
   // 21/10 (QA V3): bị ong / côn trùng đốt mà nổi mẩn KHẮP người — phản ứng dị ứng toàn thân, cần khám ngay.
+  if (BEE_MOUTH.test(n))
+    return { id: "anaphylaxis", card: "ong-dot", aspect: "care", head: `🚨 Bị ong / côn trùng đốt **trong miệng, lưỡi, họng** có thể sưng làm tắc đường thở → ${CALL}. Trong lúc chờ: ngồi thẳng, ngậm đá lạnh (người lớn), không ăn uống gì thêm.` };
+  if (BEE.test(n) && (BEE_MANY.test(n) || BEE_SYS.test(n)) && !HEARSAY.test(n))
+    return {
+      id: "bee-many",
+      card: "ong-dot",
+      aspect: "care",
+      head: `🚨 Bị ong đốt **nhiều vết** hoặc có **chóng mặt, buồn nôn, khó thở, mệt lả** sau khi bị đốt có thể là cấp cứu (nhiễm độc nọc hoặc sốc phản vệ) → ${CALL} / đưa đến viện **ngay**, đừng chờ. Ong vò vẽ, ong bắp cày đốt được nhiều lần — ra xa tổ ong trước đã. Trẻ nhỏ, người già càng nguy hiểm.`,
+    };
+  if (SCORPION.test(n) && !HEARSAY.test(n))
+    return { id: "scorpion", card: "bo-cap-dot", aspect: "care", head: `⚠️ Rất khó biết bọ cạp có độc hay không nên bị bọ cạp đốt hãy **đến cơ sở y tế**, nhất là **trẻ nhỏ**. Có khó thở, co giật, nhìn đôi, chảy dãi, nôn → ${CALL}.` };
+  if (JELLY.test(n) && JELLY_BAD.test(n))
+    return { id: "jelly", card: "sua-dot", aspect: "care", head: `🚨 Bị sứa đốt mà **khó thở, đau ngực / đau bụng, vã mồ hôi, choáng** → ${CALL}; đưa người lên bờ, rửa chỗ đốt bằng giấm (không có thì nước biển).` };
   if (STING.test(n) && STING_WIDE.test(n))
     return {
       id: "anaphylaxis",

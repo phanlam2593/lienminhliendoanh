@@ -695,7 +695,8 @@ export function renderMed(t: MedTopic, aspect: MedAspect | "overview", food?: st
   if (aspect === "meds") {
     // 19/10: "khói thuốc", "hút thuốc", "thuốc lá" không phải thuốc chữa bệnh — trước đây "Khói thuốc làm triệu chứng nặng hơn" lọt vào phần thuốc.
     const med = t.care.filter((c) => MED_FACT.test(c.text.replace(VR(/(khói|hút|bỏ|cai) thuốc( lá| lào)?/giu), "")));
-    return out([`💊 Về thuốc cho ${N}: Lomi **không kê thuốc hay nêu liều** — dùng thuốc nào là do bác sĩ quyết định sau khi khám.`, med.length ? `Theo nguồn:\n${bl(med, 10)}` : "", end([med])].filter(Boolean).join("\n\n"), "meds");
+    // (06/12: Kir không muốn câu mở "không…" rồi bên dưới lại liệt kê — khi nguồn CÓ nêu thuốc thường dùng thì nói thẳng là nguồn nêu, để tham khảo)
+    return out([med.length && t.kind === "other" ? `💊 Thuốc cho ${N}: Lomi không kê thuốc thay bác sĩ, nhưng nguồn y khoa có nêu loại thường dùng dưới đây — **để tham khảo**, hỏi dược sĩ trước khi dùng (nhất là trẻ nhỏ, bà bầu, người đang uống thuốc khác):` : `💊 Về thuốc cho ${N}: Lomi **không kê thuốc hay nêu liều** — dùng thuốc nào là do bác sĩ quyết định sau khi khám.`, med.length ? (t.kind === "other" ? bl(med, 10) : `Theo nguồn:\n${bl(med, 10)}`) : "", end([med])].filter(Boolean).join("\n\n"), "meds");
   }
   const sect = (head: string, fs: DrugFact[], a: MedAspect, cut = 99, none?: string) => {
     if (!fs.length) {

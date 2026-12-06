@@ -384,7 +384,9 @@ export async function dangerReply(q: string): Promise<{ text: string; medId: str
   const nm = displayName(mt);
   // 26/11: câu mở đầu theo đúng thẻ — trước đây bệnh nào cũng "hay gặp và nhiều khi tự đỡ" (kể cả bong võng mạc, ung thư).
   //   Nặng = thẻ ung thư, hoặc phần "là gì / diễn tiến" nói cấp cứu, tử vong, mất thị lực…; nhẹ = thẻ nói tự hết / không đáng lo.
-  const said = ` ${[...mt.about, ...mt.course].map((f) => f.text).join(" ").normalize("NFC").toLowerCase()} `;
+  // (06/12: "rết cắn KHÔNG gây tử vong" từng bị đọc thành nặng vì có chữ "tử vong")
+  const said0 = ` ${[...mt.about, ...mt.course].map((f) => f.text).join(" ").normalize("NFC").toLowerCase()} `;
+  const said = said0.replace(/(không|chẳng|hiếm khi|ít khi) (gây |dẫn đến |làm )?(tử vong|chết người)/gu, " không đáng lo ");
   const serious = mt.kind === "cancer" || W(/\b(cấp cứu|tử vong|đe doạ tính mạng|đe dọa tính mạng|mù|mất thị lực|nguy hiểm đến tính mạng)\b/u).test(said) || /(?<!không |ít khi |hiếm khi )nguy hiểm(?![\p{L}])/u.test(said);
   const mild = !serious && W(/\b(tự hết|tự khỏi|tự đỡ|thường không nghiêm trọng|không đáng lo|không nguy hiểm|thường lành tính)\b/u).test(said);
   const opener = serious

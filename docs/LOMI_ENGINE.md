@@ -158,3 +158,12 @@ Gốc lỗi "hỏi A trả lời B" vòng gpt_d5100: mỗi lớp tự xử lý p
 - Mẹo bếp `thicken` (món bị loãng) và `substitute` (me, nước cốt dừa, sữa đặc, bột gạo, bơ, gạo tẻ, trứng) — không áp khi câu có bệnh / kiêng / thuốc.
 - Hỏi cách làm trong app kể bằng mục đích ("thao tác thế nào", "đăng ký ở đâu", "bắt đầu từ đâu") mà lời đáp đang là bài tư vấn / thẻ sức khoẻ / tìm quán → đổi sang câu trả lời FAQ khớp; thêm từ khoá cho gửi ưu đãi cho người theo dõi, tài xế nhận chở, giới thiệu cửa hàng, tìm người cùng sở thích.
 - o6200: lần đo đầu 76.9% → 88.5%. (Mẹo bếp thay nguyên liệu đặt CUỐI danh sách để mẹo cụ thể — không trứng, kem tươi, bóc trứng — được chọn trước; bỏ vài từ khoá FAQ khớp mờ nhầm: "xe máy", "Đà Lạt có lạnh không".)
+
+## 06/12 chiều — côn trùng / sinh vật cắn đốt (Kir: "ong chích, rắn cắn, nhện cắn… mẹo, sơ cứu, thuốc")
+
+- Thẻ medkb mới (nguồn Claude tự mở): `ong-dot` (Mayo Bee sting, MSD Manual, UCSD), `nhen-can` (Mayo Spider bites), `ret-can` (MedlinePlus Centipede), `bo-cap-dot` (MedlinePlus Scorpions, Red Cross), `sua-dot` (MedlinePlus + Mayo Jellyfish), `kien-ba-khoang` (DermNet Paederus dermatitis). "ong đốt" chuyển từ `con-trung-dot` sang `ong-dot`; `ran-can` thêm rắn lục, rắn hổ, cạp nia…
+- lomiUrgent: ong đốt nhiều vết / cả đàn hoặc kèm chóng mặt, buồn nôn, khó thở (`bee-many`); đốt trong miệng / lưỡi / họng; bọ cạp đốt (`scorpion`); sứa đốt kèm khó thở, đau ngực (`jelly`).
+- lomiFolk: sứa đốt — tè lên, dội nước ngọt (myth); kiến ba khoang — đập nát trên da (risky).
+- Hỏi thuốc ở thẻ sơ cứu (kind other) mà nguồn có nêu thuốc không kê đơn → nói thẳng "nguồn có nêu, để tham khảo, hỏi dược sĩ" thay vì "không kê thuốc" rồi liệt kê. Thẻ bệnh khác giữ câu cũ.
+- dangerReply: "không gây tử vong" không còn bị đọc thành nặng.
+- TRUSTED thêm msdmanuals.com, dermnetnz.org, redcross.org, ucsd.edu.

@@ -7329,6 +7329,44 @@ export const FOLK: FolkEntry[] = [
     sources: [MP_SUPP],
     verifiedAt: "2026-11-29",
   },
+  // 06/12: côn trùng / sinh vật biển — mẹo dân gian về sứa đốt, kiến ba khoang, bọ cạp (Mayo Clinic "Jellyfish stings", DermNet "Paederus dermatitis", MedlinePlus "Scorpions")
+  {
+    id: "sua-dot-nuoc-tieu",
+    name: "Sứa đốt: tè lên, dội nước ngọt, chà cát?",
+    names: ["nước tiểu", "tè lên", "đi tiểu lên", "dội nước ngọt", "nước ngọt", "nước lạnh", "chà cát", "xát cát", "cồn", "rượu", "amoniac", "băng ép", "cạo ngòi"],
+    ctx: VN(/\b(sứa)\b/),
+    verdict: "myth",
+    belief: "Bị sứa đốt thì tè lên chỗ đốt, dội nước ngọt lạnh, chà cát hay xoa rượu cho hết ngứa rát.",
+    folk: [],
+    science: [{ text: "Mayo Clinic xếp vào **không giúp / chưa chứng minh**: dội nước tiểu, dội nước ngọt lạnh, xoa cồn, amoniac, bột làm mềm thịt, cạo ngòi, chà khăn, băng ép. MedlinePlus dặn không chà cát, không ấn hay cào lên chỗ bị đốt.", src: [0, 1] }],
+    how: [{ text: "Rửa bằng **giấm ăn** ít nhất 30 giây (không có thì **nước biển**), gắp nhẹ xúc tu còn bám, rồi **ngâm nước nóng khoảng 42–45°C** (nóng nhưng không bỏng) 20–40 phút.", src: [1, 0] }],
+    caution: [{ text: "Khó thở, đau ngực / đau bụng, vã mồ hôi sau khi bị sứa đốt → gọi **115** ngay.", src: [1] }],
+    topics: [{ id: "sua-dot", text: "đừng tè lên hay dội nước ngọt — rửa giấm (hoặc nước biển), ngâm nước nóng", src: [0, 1], v: "myth" }],
+    sources: [
+      { title: "Jellyfish stings — Diagnosis and treatment", publisher: "Mayo Clinic (Hoa Kỳ)", url: "https://www.mayoclinic.org/diseases-conditions/jellyfish-stings/diagnosis-treatment/drc-20353290", reviewed: "2024-05-14" },
+      { title: "Jellyfish stings", publisher: "MedlinePlus (NIH, Hoa Kỳ)", url: "https://medlineplus.gov/ency/article/002845.htm", reviewed: "2025-07-01" },
+    ],
+    verifiedAt: "2026-12-06",
+  },
+  {
+    id: "kien-ba-khoang-dap",
+    name: "Kiến ba khoang: đập chết trên da rồi bôi gì?",
+    names: ["đập", "đập chết", "miết", "chà", "giết", "bóp", "bôi", "thoa", "đắp"],
+    ctx: VN(/\b(kiến ba khoang|kiến kim|kiến lác)\b/),
+    verdict: "risky",
+    belief: "Thấy kiến ba khoang bò trên người thì đập chết ngay, bị rồi thì đắp lá, bôi đủ thứ cho hết rát.",
+    folk: [],
+    science: [{ text: "Chất độc nằm trong **dịch cơ thể con kiến** — đập, miết nát trên da mới làm chất độc dính vào da, 24–48 giờ sau nổi vệt đỏ rát rồi bóng nước.", src: [0] }],
+    how: [
+      { text: "Thổi hoặc gạt nhẹ cho kiến rơi, **không đập**; rửa chỗ đó bằng **xà phòng và nước sạch**.", src: [0] },
+      { text: "Đã nổi vệt: chườm khăn ướt lạnh; kem calamine giúp đỡ rát; bác sĩ có thể cho bôi corticosteroid, kháng sinh nếu nhiễm trùng — để tham khảo, hỏi dược sĩ.", src: [0] },
+      { text: "Phòng: buông mùng ban đêm, tắt đèn khi ngủ, dùng đèn ít tia cực tím, đóng cửa sổ vào mùa mưa.", src: [0] },
+    ],
+    caution: [{ text: "Dính vào mắt, vết lan rộng, mưng mủ → đi khám.", src: [0] }],
+    topics: [{ id: "kien-ba-khoang", text: "đừng đập nát trên da — gạt nhẹ, rửa xà phòng ngay", src: [0], v: "myth" }],
+    sources: [{ title: "Paederus dermatitis", publisher: "DermNet (New Zealand)", url: "https://dermnetnz.org/topics/paederus-dermatitis", reviewed: "2024-09-24" }],
+    verifiedAt: "2026-12-06",
+  },
 ];
 
 /** Vị thuốc nam / bắc phổ biến mà Lomi CHƯA tìm được nguồn đáng tin đánh giá → nói thật, kèm lời dặn chung. */
