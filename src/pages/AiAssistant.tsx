@@ -1815,7 +1815,7 @@ export function AiChat({
       // (04/12: câu ngắn nối lượt trước — "Có người đang đập cửa nhà em" / "Em ở một mình" — đọc chung với câu người dùng vừa gửi trước đó)
       const prevUserD = [...msgs].reverse().find((m) => m.role === "user")?.content;
       const dkNow = dangerOf(rawNow) ?? (prevUserD && rawNow.trim().split(/\s+/).length <= 8 && !(prevA && isSafetyReply(prevA)) ? dangerOf(`${prevUserD}. ${rawNow}`) : null);
-      if (!en && (!isSafetyReply(reply) || /^(carlock|gas|wire|accident|robbed|elevator|arson|harmother|battery|fire|scam|scamwarn|shock|headthin|panfire|kinscam|roadhazard|assault|burnsmell|pansmoke|roadrain|elecsmoke|gas|childheight|choking|shock|welfare|childgroom|lostchild|farewell|petpoison|roadanimal|bite|childabuse|bridge|heldother|drowsy|lostchild|fogroad|coldout|alonenight|wateredge|lostwoods|accident)$/.test(dkNow ?? ""))) {
+      if (!en && (!isSafetyReply(reply) || /^(carlock|gas|wire|accident|robbed|elevator|arson|harmother|battery|fire|scam|scamwarn|shock|headthin|panfire|kinscam|roadhazard|assault|burnsmell|pansmoke|roadrain|elecsmoke|gas|childheight|choking|shock|welfare|childgroom|lostchild|farewell|petpoison|roadanimal|bite|childabuse|bridge|heldother|drowsy|lostchild|fogroad|coldout|alonenight|wateredge|lostwoods|accident|elecinjury|battery)$/.test(dkNow ?? ""))) {
         const dk = dkNow;
         // (bị chó cắn: lớp sức khoẻ đã nói tới bệnh dại thì giữ nguyên)
         // (thay lời an toàn chung bằng lời riêng thì GIỮ các cờ mạch an toàn của câu cũ — lượt sau còn theo đúng mạch)
@@ -2074,6 +2074,13 @@ export function AiChat({
       // ("có nên…" không thay lời tâm sự — chuyện tình cảm / gia đình đã có lời riêng)
       const lr = offTrack && !/chúc mừng/iu.test(reply.content) && !(reply.heart || reply.heartListen || reply.tarot || reply.tarotRef) ? lifeReply(rawNow) : offTrack && !/chúc mừng/iu.test(reply.content) ? lifeReply(rawNow, true) : null;
       if (lr) reply = { role: "assistant", content: lr.content, local: true, routed: lr.routed };
+      // (06/12 vòng 12: hỏi CÁCH LÀM TRONG APP kể bằng mục đích — "gửi ưu đãi cho khách đã theo dõi cửa hàng, thao tác thế nào", "có xe máy muốn
+      //  nhận chở khách, đăng ký ở đâu", "tìm người cùng sở thích chạy bộ, bắt đầu từ đâu" — mà lời đáp đang là bài tư vấn / thẻ sức khoẻ / tìm quán)
+      if (!/^grp-/.test(String(reply.routed ?? "")) && (reply.biz || reply.health || reply.places?.length || reply.stuck) && !reply.med && !reply.drug &&
+        VN(/\b(thao tác|bắt đầu từ đâu|đăng ký ở đâu|tìm ở đâu|vào đâu|làm cách nào|bấm (vào )?đâu|ở mục nào|trong app|trên ilomi|trong ilomi)\b/).test(` ${normalizeVi(rawNow)} `)) {
+        const fq = matchFaq(rawNow);
+        if (fq) reply = { role: "assistant", content: fq.a.vi, local: true, faqId: fq.id, quick: relatedFaqs(fq, 2).map((x) => x.q.vi) };
+      }
       // (cha mẹ hỏi cách giúp con / sắp xếp chi tiêu: thay cả lời tâm sự chung — lời đó viết cho chính người nói, không phải cho đứa con)
       else if (offTrack && !reply.tarot && !reply.tarotRef) { const pa = parentAdvice(rawNow) ?? budgetAdvice(rawNow); if (pa) reply = { role: "assistant", content: pa, local: true, routed: "grp-parent" }; }
       // (06/12 vòng 9: chuyện với bạn / đồng nghiệp / hàng xóm — thay lời ôm an ủi CHUNG bằng cách nói cụ thể; lời tâm sự đã đúng chủ đề thì giữ)

@@ -150,3 +150,11 @@ Gốc lỗi "hỏi A trả lời B" vòng gpt_d5100: mỗi lớp tự xử lý p
 - matchFaq không bắt "muốn biến mất khỏi mọi cuộc trò chuyện"; tìm quán / món không bắt "không muốn ăn", "cách từ chối lời rủ đi nhậu".
 - IDIOM "tim tan nát" → "buồn lắm" (không có chữ "đau" để cổng Tarot khỏi tưởng bệnh); bỏ từ khoá FAQ "cu loading" (khớp mờ "cứ vậy hoài").
 - n6100: lần đo đầu 60.0% → 68.3%.
+
+## Vòng 12 (06/12) — trẻ nhỏ với đồ trong nhà, thông tin nền có tuổi / cân nặng / thuốc, thay nguyên liệu (bộ GPT-6200)
+
+- lomiDanger: pin cúc áo "ngậm / cho vào miệng" cũng xử như nuốt; `elecinjury` (trẻ chạm tay ướt vào dây hở, còn tỉnh, khóc, đau tay → ngắt điện, xả nước mát 20 phút, đi khám trong ngày). lomiEmergency.burn bắt "kéo đổ ấm nước sôi, nước dính vào tay".
+- lomiDrug: câu dài có TÊN thuốc trong danh mục + hỏi ngưng / giảm liều / có phải do thuốc → vẫn xét tới 40 chữ (trước 22).
+- Mẹo bếp `thicken` (món bị loãng) và `substitute` (me, nước cốt dừa, sữa đặc, bột gạo, bơ, gạo tẻ, trứng) — không áp khi câu có bệnh / kiêng / thuốc.
+- Hỏi cách làm trong app kể bằng mục đích ("thao tác thế nào", "đăng ký ở đâu", "bắt đầu từ đâu") mà lời đáp đang là bài tư vấn / thẻ sức khoẻ / tìm quán → đổi sang câu trả lời FAQ khớp; thêm từ khoá cho gửi ưu đãi cho người theo dõi, tài xế nhận chở, giới thiệu cửa hàng, tìm người cùng sở thích.
+- o6200: lần đo đầu 76.9% → 88.5%. (Mẹo bếp thay nguyên liệu đặt CUỐI danh sách để mẹo cụ thể — không trứng, kem tươi, bóc trứng — được chọn trước; bỏ vài từ khoá FAQ khớp mờ nhầm: "xe máy", "Đà Lạt có lạnh không".)

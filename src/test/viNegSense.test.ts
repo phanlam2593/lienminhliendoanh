@@ -249,7 +249,6 @@ describe("vòng 10", () => {
 });
 
 // ── Vòng 11 (06/12): nhờ viết thêm loại, Lomi có nhớ không ─
-import { writeReply } from "@/lib/lomiWrite";
 import { matchFaq } from "@/lib/lomiFaq";
 describe("vòng 11", () => {
   it("nhờ viết", () => {

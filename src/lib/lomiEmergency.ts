@@ -115,7 +115,7 @@ const D: Record<EmK, Def> = {
     firstIf: VN(/\b(đang co giật|giật (tay chân )?liên tục|co giật liên tục|lên cơn co giật)\b/),
   },
   burn: {
-    re: VN(/\b(nước sôi|dầu sôi|nước nóng|lửa|hoá chất|hóa chất)( \S+){0,4} (đổ|văng|tạt|bắn|làm bỏng|bỏng)|bị bỏng( \S+){0,4}(nặng|rộng|phồng|cả)|bỏng (nước sôi|dầu|lửa)\b/),
+    re: VN(/\b(kéo đổ|làm đổ|làm văng|làm đổ|đụng đổ) (\S+ ){0,2}(ấm nước sôi|nồi nước sôi|nước sôi|nồi canh|nồi lẩu|ly nước nóng|dầu sôi)|\b(nước sôi|dầu sôi|nước nóng)( \S+){0,6} (dính|đổ) vào|\b(nước sôi|dầu sôi|nước nóng|lửa|hoá chất|hóa chất)( \S+){0,4} (đổ|văng|tạt|bắn|làm bỏng|bỏng)|bị bỏng( \S+){0,4}(nặng|rộng|phồng|cả)|bỏng (nước sôi|dầu|lửa)\b/),
     head: "Bỏng **nước sôi diện rộng** (nhiều chỗ, ở ngực, mặt, hoặc rộng hơn bàn tay) là bỏng nặng — gọi **115** hoặc đưa đi cấp cứu ngay, không để tới mai; da phồng rộp, đau dữ càng phải đi.",
     delay: "**Đừng để mai** — bỏng rộng hơn bàn tay, có phồng rộp ở ngực là cần cấp cứu hôm nay; vết bỏng có thể sâu hơn nhìn thấy.",
     wait: [
