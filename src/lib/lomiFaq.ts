@@ -772,7 +772,7 @@ export function matchFaq(text0: string): Faq | null {
   // 06/12: chữ nhiều nghĩa đang mang nghĩa ngoài app ("mỗi lần mẹ GỌI ĐIỆN tôi không muốn bắt máy") — bảng nghĩa chung lib/viSense
   // 06/12 (vòng 4): chuyện NGOÀI ĐỜI ở Đà Lạt (đi bộ buổi sáng trời lạnh, gửi xe đi chợ đêm, đèo, săn mây, mua đặc sản) mà không nhắc thứ gì
   //   của app — "giờ nào", "gửi xe", "giá" từng khớp câu hỏi múi giờ / giá cuốc xe
-  if (VN(/\b(đi bộ|trời lạnh|sương|chợ đêm|chợ đà lạt|đèo|gửi xe|đậu xe|bãi (giữ|đậu|gửi) xe|hồ xuân hương|hồ tuyền lâm|săn mây|đặc sản|dâu tây|mứt|thời tiết|mưa (lớn|to|bất chợt))\b/).test(` ${normalizeVi(text0)} `) && !APP_NOUN.test(` ${normalizeVi(maskStrict(text0, APP))} `) && !VN(/\b(đặt xe|gọi xe|đưa đón|tài xế)\b/).test(` ${normalizeVi(text0)} `)) return null;
+  if (VN(/\b(quán tính|vật lý|hiện tượng|đi bộ|trời lạnh|sương|chợ đêm|chợ đà lạt|đèo|gửi xe|đậu xe|bãi (giữ|đậu|gửi) xe|hồ xuân hương|hồ tuyền lâm|săn mây|đặc sản|dâu tây|mứt|thời tiết|mưa (lớn|to|bất chợt))\b/).test(` ${normalizeVi(text0)} `) && !APP_NOUN.test(` ${normalizeVi(maskStrict(text0, APP))} `) && !VN(/\b(đặt xe|gọi xe|đưa đón|tài xế)\b/).test(` ${normalizeVi(text0)} `)) return null;
   // 06/12 (vòng 3): câu KỂ chuyện vui không hỏi gì ("chắc nụ cười của tôi cần cập nhật phần mềm") không phải hỏi cách dùng app
   if (lightStory(text0) && !/[?]|\b(sao|thế nào|làm sao|được không|ở đâu|không)\s*[?!.…]*\s*$/iu.test(text0.normalize("NFC").trim())) return null;
   const text = offSenseMask(dropCorrected(text0), "app"); // (phần đính chính "chứ không phải…" cũng bỏ — viMatch.dropCorrected)

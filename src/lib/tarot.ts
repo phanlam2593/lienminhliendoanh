@@ -405,8 +405,17 @@ const nWords = (x: string) => x.split(/\s+/).filter(Boolean).length;
 const DAILY_RE = VN(/(?<![a-z])(hôm nay|thông điệp|1 lá|một lá|today)(?![a-z])/);
 
 /** Câu gõ có ý muốn bói không? Trả về câu hỏi bóc ra (rỗng nếu chưa hỏi gì cụ thể). */
+/**
+ * 06/12 (vòng 6): "lá bài tẩy của đối thủ trong đàm phán", "giữ bài khi thương lượng", "quân bài cuối cùng", "lá bài chiến lược của công ty",
+ * "bài tẩy trong trò chơi dân gian" — chữ "bài" nghĩa bóng / trò chơi, không phải xin bói.
+ */
+export function tarotMetaphor(text: string): boolean {
+  const f = ` ${normalizeVi(text)} `;
+  return VN(/\b(bài tẩy|lá bài tẩy|quân bài|giữ bài|lật bài|lá bài (chiến lược|cuối cùng|quyết định)|con bài)\b/).test(f) && VN(/\b(đối thủ|đàm phán|thương lượng|chiến lược|công ty|sếp|cuộc họp|trò chơi|chơi bài|đánh bài|kinh doanh|đối tác)\b/).test(f) && !VN(/\b(tarot|bói|rút bài|xem bài|trải bài)\b/).test(f);
+}
 export function detectTarot(text: string): { question: string; daily: boolean } | null {
   const f = fold(text);
+  if (tarotMetaphor(text)) return null;
   const m = findTrigger(text, f);
   // 05/11: "lá bài hôm nay của tôi", "quẻ hôm nay của mình" — không có chữ bói / rút nhưng rõ là xin lá bài trong ngày
   if (!m && VN(/^(lá bài|quẻ|quẻ bói) (hôm nay|của tôi|của tui|của mình|cho tôi|cho mình|ngày hôm nay)( của (tôi|tui|mình|em|anh))?( là gì| là lá nào| là lá gì| thế nào| ra sao| sao)?( (vậy|ta|nè|đây|nhỉ))?\s*\??$/).test(f.trim())) return { question: "", daily: true }; // (02/12: "… là gì")

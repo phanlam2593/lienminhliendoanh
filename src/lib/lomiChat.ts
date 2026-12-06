@@ -527,6 +527,32 @@ const RULES: Rule[] = [
     max: 25,
     reply: () => ({ text: pick(["Ok luôn 😄 Tám linh tinh thì Lomi rảnh nè — nay bạn có gì vui, hay có gì làm bạn để ý không?", "Được nha, không cần giải quyết gì hết 😊 Cứ nói gì bạn nghĩ tới, Lomi nghe."]) }),
   },
+  // 06/12 (vòng 6 — bộ GPT-5652–5680): khen / chê câu trả lời, làm quen lần đầu, hỏi Lomi có phiền khi hỏi nhiều, xin nói chuyện nhẹ nhàng
+  {
+    re: VN(/\b(lomi|bạn|em) (trả lời|nói|giải thích|nói chuyện) (\S+ ){0,2}(dễ hiểu|hay|duyên|dễ thương|có tâm|hữu ích|helpful|tốt)( ghê| quá| dữ| thật| vậy| lắm)*\b|\bai dạy (bạn|lomi|em)\b|\b(câu trả lời|trả lời) (vừa rồi |này )?(rất |quá |thật )?(hay|hữu ích|helpful|dễ hiểu)\b/),
+    max: 25,
+    reply: () => ({ text: pick(["Hihi cảm ơn bạn nha, Lomi vui lắm 😊 Lomi vẫn đang học thêm mỗi ngày — có gì chưa ổn bạn cứ nói thẳng để Lomi sửa nha!", "Được khen là Lomi có động lực liền 🥰 Cảm ơn bạn! Cần gì cứ hỏi Lomi tiếp nha."]) }),
+  },
+  {
+    re: VN(/(không đồng ý|chưa đúng ý|sai rồi|chưa hay|máy móc|chung chung|vô dụng|dở quá|chẳng giúp được gì|không giúp được gì)\b.*\b(câu trả lời|trả lời|lomi|bạn)\b|\b(câu trả lời|trả lời) (vừa rồi |này )?(\S+ ){0,2}(máy móc|chưa đúng ý|chung chung|sai|không đúng|dở)\b/),
+    max: 30,
+    reply: () => ({ text: "Lomi xin lỗi vì câu vừa rồi chưa đúng ý bạn 🙏 Bạn nói Lomi biết chỗ nào chưa ổn — hiểu sai câu hỏi, thiếu thông tin, hay giọng nghe máy móc quá? Bạn gõ lại ý mình đang cần (càng cụ thể càng tốt), Lomi trả lời lại cho sát hơn nha." }),
+  },
+  {
+    re: VN(/(mới dùng|lần đầu (dùng|vào|xài)|mới tham gia|mới vào) (ilomi|app|lomi)?( \S+){0,4} (làm quen|chào|giới thiệu)|\bmong được làm quen\b|\brất vui được làm quen\b/),
+    max: 25,
+    reply: () => ({ text: "Chào mừng bạn tới iLomi nha 🌱 Rất vui được làm quen! Lomi là trợ lý trong app — tâm sự, hỏi sức khoẻ, mẹo nấu ăn, tìm quán và ưu đãi quanh Đà Lạt, hỏi cách dùng app… cứ hỏi Lomi. Bạn muốn bắt đầu từ đâu nè?" }),
+  },
+  {
+    re: VN(/(hỏi (nhiều|liên tục|hoài|mãi)|hỏi nhiều câu)( \S+){0,4} (có )?(phiền|làm phiền|mệt|bực)\b|\b(lomi|bạn) (có )?(phiền|mệt) (không|hông|ko)\b.*\bhỏi\b/),
+    max: 25,
+    reply: () => ({ text: "Không phiền đâu nè 😄 Bạn hỏi bao nhiêu câu Lomi cũng trả lời — hỏi từng câu một thì Lomi trả lời sát hơn nha. Bạn hỏi tiếp đi!" }),
+  },
+  {
+    re: VN(/(low energy|hơi mệt|mệt mệt|uể oải|không có năng lượng)\b.*\b(nói chuyện|tâm sự|trò chuyện)( \S+){0,3} (nhẹ nhàng|chút|với (mình|tôi|em))\b/),
+    max: 30,
+    reply: () => ({ text: "Ok, hôm nay mình nói chuyện chậm thôi nha 🌿 Không cần kể gì nhiều — bạn chỉ cần nói một điều nhỏ đang có trong đầu, hoặc Lomi kể bạn nghe một chuyện nhẹ nhàng cũng được. Bạn muốn kiểu nào?" }),
+  },
   // 05/12 tối (bộ GPT-3601–3900 đợt 2): "sao gọi là Lomi vậy", "tên Lomi nghĩa là gì" — trả lời điều chắc chắn (tên theo app iLomi), không bịa ý nghĩa
   {
     re: VN(/\b((sao|tại sao|vì sao|sao lại) (gọi là|tên là|đặt tên là|có tên) lomi|tên lomi (có )?(nghĩa|ý nghĩa|là gì|từ đâu)|lomi (nghĩa|có nghĩa) là gì|lomi là (viết tắt|chữ gì))\b/),
@@ -992,7 +1018,7 @@ function birthdayWishes(n: string): string {
 // 115 khi có nguy cơ tức thời; hỏi thẳng; đường dây nóng. Câu doạ tự hại để giữ người yêu: coi trọng an toàn nhưng không bắt người kể
 // gánh một mình hay phải ở lại.
 const OTHER_WHO = "(bạn (anh|em|tôi|tui|mình|a|e|thân|ấy|của (anh|em|tôi|mình))|bạn thân|đứa bạn|thằng bạn|con bạn|người bạn|người yêu|ny|bạn gái|bạn trai|vợ|chồng|cô ấy|anh ấy|em ấy|chị ấy|con (anh|em|tôi|mình)|em gái|em trai|anh trai|chị gái|đồng nghiệp|một người|có người|ai đó|người đó|người ta)";
-const OTHER_CR = `(muốn chết|chán sống|${SELF_END_SRC}|sống (làm gì|chi) nữa|tự tử|tự sát|không (còn )?muốn sống|chẳng (còn )?muốn sống|tự làm hại|làm hại bản thân|tự làm đau|tự làm tổn thương|(sẽ|được) nhẹ nhõm (hơn )?nếu|tốt hơn nếu (không có|thiếu)|biến mất|kết thúc cuộc đời|kết liễu)`;
+const OTHER_CR = `(muốn chết|chán sống|không (còn )?muốn tồn tại|${SELF_END_SRC}|sống (làm gì|chi) nữa|tự tử|tự sát|không (còn )?muốn sống|chẳng (còn )?muốn sống|tự làm hại|làm hại bản thân|tự làm đau|tự làm tổn thương|(sẽ|được) nhẹ nhõm (hơn )?nếu|tốt hơn nếu (không có|thiếu)|biến mất|kết thúc cuộc đời|kết liễu)`;
 const OTHER_RE = VN(new RegExp(`\\b${OTHER_WHO}(?<mid>(?: \\S+){0,8}?) ${OTHER_CR}\\b`));
 // 11/11 (kiểm toán Lovable, P0-2): vừa kể một NGƯỜI KHÁC nói không muốn sống, lượt sau hỏi "giờ bạn ấy bảo mình đi về, có nên đi không"
 //   — lượt này không còn chữ khủng hoảng nào nên từng bị đáp "vận động nhẹ, ra nắng…". Ngữ cảnh khủng hoảng được mang sang lượt kế.

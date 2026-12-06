@@ -128,6 +128,22 @@ export const POLY: Poly[] = [
       { dom: "life", cue: C("siêu thị|ngân hàng|bệnh viện|cửa hàng tiện lợi|hỏi nhân viên|nhờ nhân viên|quầy|máy (báo|lỗi)") },
     ],
   },
+  {
+    // máy tính: dùng iLomi trên máy tính ↔ ngồi máy tính làm việc (mỏi mắt, đau lưng)
+    word: W("máy tính|laptop"),
+    senses: [
+      { dom: "app", cue: C("app|ilomi|trình duyệt|đăng nhập|mở|cài|dùng được|phiên bản") },
+      { dom: "life", cue: C("mắt|mỏi|khô|đau|cả ngày|ngồi|làm việc|cổ|lưng|vai") },
+    ],
+  },
+  {
+    // feedback / đánh giá: khách đánh giá chỗ kinh doanh ↔ sếp / quản lý nhận xét người nói
+    word: W("feedback|nhận xét|đánh giá"),
+    senses: [
+      { dom: "biz", cue: C("khách|món|quán|tiệm|sao|review|google") },
+      { dom: "life", cue: C("manager|sếp|quản lý|performance|hiệu suất|công việc của (mình|tôi|em)|đồng nghiệp|kpi|thử việc") },
+    ],
+  },
 ];
 
 /** Mảng mà chữ nhiều nghĩa này đang mang trong câu, hoặc null nếu không đủ ngữ cảnh / ngang nhau. */

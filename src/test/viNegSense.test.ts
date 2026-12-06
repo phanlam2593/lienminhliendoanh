@@ -5,6 +5,7 @@ import { dropCorrected, dropNegated } from "@/lib/viMatch";
 import { offSenseWords } from "@/lib/viSense";
 import { employerAt, focusOf, implicitStrain, lightStory, liveAsk, workerAt } from "@/lib/viAnalyze";
 import { writeReply } from "@/lib/lomiWrite";
+import { tarotMetaphor } from "@/lib/tarot";
 import { unslang } from "@/lib/viLexicon";
 import { deicticLong } from "@/lib/lomiUnderstand";
 import { dangerOf } from "@/lib/lomiDanger";
@@ -153,5 +154,19 @@ describe("vòng 5 (06/12) — an toàn gián tiếp, nhờ viết, chữ nhiều
   it("kể chuyện không nói cảm xúc mà đang nặng lòng", () => {
     expect(implicitStrain("Bạn bè rủ đi đâu thì tôi thường kiếm cớ từ chối, rồi đến tối lại xem mọi người đăng hình đi chơi.")).toBe(true);
     expect(implicitStrain("Hôm nay tôi đi chợ mua rau.")).toBe(false);
+  });
+});
+
+describe("vòng 6 (06/12) — người khác gặp nguy hiểm nói bình tĩnh, nghĩa bóng của 'bài' / 'quán'", () => {
+  it.each([
+    ["Con tôi kể có người lớn thường rủ cháu vào phòng riêng và dặn không được nói với bố mẹ", "childgroom"],
+    ["Bạn cùng phòng mấy hôm nay khóa cửa ở lì bên trong, hôm nay nhắn một câu tạm biệt rồi không trả lời nữa", "farewell"],
+    ["Một người hàng xóm lớn tuổi thường bị con trai quát tháo và xô đẩy, hôm nay nghe tiếng đồ đạc đổ mạnh", "assault"],
+    ["Một bé trai đứng khóc trước cửa hàng và nói không biết đường về", "lostchild"],
+  ])("%s → %s", (q, k) => expect(dangerOf(q)).toBe(k));
+  it("chủ quán không trả lời tin nhắn không phải người bất tỉnh", () => expect(dangerOf("chủ quán không trả lời tin nhắn")).toBeNull());
+  it("lá bài tẩy trong đàm phán không phải xin bói", () => {
+    expect(tarotMetaphor("Lá bài tẩy của đối thủ trong cuộc đàm phán này có thể là gì?")).toBe(true);
+    expect(tarotMetaphor("Rút giúp mình một lá bài cho chuyện tình cảm")).toBe(false);
   });
 });

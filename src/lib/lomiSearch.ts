@@ -155,6 +155,8 @@ export function detectSearch(text: string): SearchIntent | null {
   // 02/12 (B1 — đọc cấu trúc câu, lib/viAnalyze): người nói đang BUÔN BÁN / mở quán, ĐI LÀM ở quán, hay KỂ chuyện người khác đi chơi —
   //   chữ "quán", "trà sữa", "đi Đà Lạt" trong câu không phải lời nhờ tìm chỗ.
   if (notPlaceSeek(text)) return null;
+  // 06/12 (vòng 6): "quán tính", "quán quân", "quán xuyến", "quán triệt" — chữ "quán" trong từ ghép khác nghĩa
+  if (VN(/\bquán (tính|quân|xuyến|triệt|ngữ)\b/).test(` ${normalizeVi(text)} `) && !VN(/\b(quán (ăn|cà phê|nước|cơm|bún|phở)|tìm quán|quán nào)\b/).test(` ${normalizeVi(text)} `)) return null;
   // 06/12 (vòng 5): "chỗ nào để coi mấy MÃ giảm tiền của các quán", "chỉnh lại những gì được báo thì tìm ở chỗ nào" — hỏi chỗ TRONG APP, không phải tìm địa điểm
   if (VN(/\b(mã (giảm|ưu đãi|khuyến mãi|giảm giá|giảm tiền)|thông báo|tin báo|được báo|cài đặt|nút|mục)\b/).test(` ${normalizeVi(text)} `) && VN(/\b(chỗ nào|ở đâu|tìm ở|coi ở|xem ở|vào đâu)\b/).test(` ${normalizeVi(text)} `)) return null;
   // 12/11 (bộ 1.000 câu G09-027): "thôi không cần tìm quán nữa, chỉ muốn tâm sự" — gạt việc tìm quán đi thì không tìm

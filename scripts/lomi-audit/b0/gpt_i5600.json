@@ -1,0 +1,822 @@
+[
+ {
+  "id": "GPT-5601",
+  "expect": "health",
+  "turns": [
+   "Ăn tỏi sống mỗi ngày có tốt không, hay chỉ nên dùng khi nấu ăn?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5602",
+  "expect": "health",
+  "turns": [
+   "Buổi sáng chưa ăn gì mà uống một cốc nước ấm có ảnh hưởng đến dạ dày không?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5603",
+  "expect": "health",
+  "turns": [
+   "Tôi ngồi máy tính làm việc cả ngày, chiều đến mắt khô và mỏi, có cách nào giảm tình trạng này không?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5604",
+  "expect": "health",
+  "turns": [
+   "Uống trà xanh sau bữa tối có dễ mất ngủ không?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5605",
+  "expect": "health",
+  "turns": [
+   "Tại sao có người cứ thay đổi thời tiết là đau đầu hoặc đau khớp?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5606",
+  "expect": "health",
+  "turns": [
+   "Ăn trái cây ngay sau bữa cơm có làm khó tiêu không?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5607",
+  "expect": "health",
+  "turns": [
+   "Tôi thường xuyên bị chuột rút ở bắp chân lúc ngủ, có thể do nguyên nhân nào?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5608",
+  "expect": "health",
+  "turns": [
+   "Ngồi bắt chéo chân lâu có thật sự ảnh hưởng đến tuần hoàn máu không?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5609",
+  "expect": "health",
+  "turns": [
+   "Một ngày nên uống nước theo cảm giác khát hay phải cố uống đủ một con số cố định?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5610",
+  "expect": "health",
+  "turns": [
+   "Tôi hay bị khô môi dù đã uống nước, có phải cơ thể đang thiếu vitamin không?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5611",
+  "expect": "food",
+  "turns": [
+   "Chỉ tôi cách làm trứng cuộn rau củ mềm bên trong mà không bị cháy mặt ngoài."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5612",
+  "expect": "food",
+  "turns": [
+   "Không có bơ lạt thì làm bánh quy bằng dầu ăn được không, cần thay đổi nguyên liệu thế nào?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5613",
+  "expect": "food",
+  "turns": [
+   "Nồi canh chua của tôi lỡ tay cho me nhiều quá, giờ chua gắt, có cách nào cân bằng lại không?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5614",
+  "expect": "food",
+  "turns": [
+   "Thịt kho để lửa lớn nên bị cạn nước và khô, tôi có thể cứu món này thế nào?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5615",
+  "expect": "food",
+  "turns": [
+   "Muốn làm bánh xèo giòn lâu thì pha bột và đổ bánh ra sao?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5616",
+  "expect": "food",
+  "turns": [
+   "Tôi định nấu cà ri nhưng nhà hết nước cốt dừa, có nguyên liệu nào thay thế mà vẫn béo thơm không?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5617",
+  "expect": "food",
+  "turns": [
+   "Cơm nguội để trong tủ lạnh từ hôm qua, muốn rang cho hạt cơm tơi mà không bị cứng thì làm sao?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5618",
+  "expect": "food",
+  "turns": [
+   "Lỡ cho quá nhiều muối vào nồi súp bí đỏ, có cách nào sửa vị mà không phải đổ bỏ không?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5619",
+  "expect": "food",
+  "turns": [
+   "Nấm mua về chưa dùng hết thì nên rửa trước hay để nguyên trong hộp rồi bảo quản lạnh?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5620",
+  "expect": "food",
+  "turns": [
+   "Tôi làm nem cuốn nhưng bánh tráng cứ bị rách khi cuốn, có mẹo làm mềm bánh mà không bị nhão không?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5621",
+  "expect": "heart",
+  "turns": [
+   "Dạo gần đây tôi thấy mình làm gì cũng chậm hơn mọi người",
+   "Ở công ty ai cũng hoàn thành việc trước tôi",
+   "Tôi nên làm sao để không tự so sánh mình mãi?"
+  ],
+  "check": "",
+  "form": "multi",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5622",
+  "expect": "heart",
+  "turns": [
+   "Tôi vừa chuyển đến một thành phố mới",
+   "Tan làm về chẳng có ai để nói chuyện, cuối tuần cũng không biết đi đâu",
+   "Làm thế nào để tôi dần quen với cuộc sống này?"
+  ],
+  "check": "",
+  "form": "multi",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5623",
+  "expect": "heart",
+  "turns": [
+   "Tôi thường là người đứng ra giải quyết chuyện trong gia đình",
+   "Mọi người quen nhờ tôi nên ít khi hỏi tôi có đang bận không",
+   "Tôi nên nói giới hạn của mình thế nào?"
+  ],
+  "check": "",
+  "form": "multi",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5624",
+  "expect": "heart",
+  "turns": [
+   "Bạn thân của tôi gần đây có nhóm bạn mới",
+   "Những buổi hẹn trước đây giờ tôi chỉ biết qua ảnh đăng trên mạng",
+   "Tôi có nên chủ động hỏi chuyện hay cứ để tự nhiên?"
+  ],
+  "check": "",
+  "form": "multi",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5625",
+  "expect": "heart",
+  "turns": [
+   "Tôi đã cố gắng tiết kiệm suốt cả năm",
+   "Vừa có khoản tiền phát sinh trong nhà nên gần như phải dùng hết số dành dụm",
+   "Giờ tôi nên sắp xếp lại tinh thần và kế hoạch thế nào?"
+  ],
+  "check": "",
+  "form": "multi",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5626",
+  "expect": "heart",
+  "turns": [
+   "Tôi chăm sóc mẹ sau giờ làm mỗi ngày",
+   "Anh chị em trong nhà ít khi về phụ nhưng lại góp ý cách tôi chăm mẹ",
+   "Tôi nên trao đổi với mọi người ra sao để đỡ mệt mỏi?"
+  ],
+  "check": "",
+  "form": "multi",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5627",
+  "expect": "heart",
+  "turns": [
+   "Tôi gửi hồ sơ xin việc nhiều nơi rồi",
+   "Có nơi xem xong không trả lời, có nơi phỏng vấn rồi im luôn",
+   "Tôi nên điều chỉnh cách tìm việc thế nào để không nản?"
+  ],
+  "check": "",
+  "form": "multi",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5628",
+  "expect": "heart",
+  "turns": [
+   "Người yêu tôi sắp đi làm xa vài tháng",
+   "Hai đứa vẫn thống nhất sẽ cố gắng nhưng chưa nói rõ cách giữ liên lạc",
+   "Tôi nên bắt đầu cuộc trò chuyện đó thế nào?"
+  ],
+  "check": "",
+  "form": "multi",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5629",
+  "expect": "heart",
+  "turns": [
+   "Tôi vừa nghỉ công việc đã làm nhiều năm",
+   "Mọi người hỏi dự định tiếp theo nhưng tôi chưa có câu trả lời",
+   "Tôi nên dành thời gian này để xác định hướng đi ra sao?"
+  ],
+  "check": "",
+  "form": "multi",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5630",
+  "expect": "heart",
+  "turns": [
+   "Trong nhóm bạn, tôi thường nghe mọi người kể chuyện và giúp họ giải quyết vấn đề",
+   "Khi đến lượt mình có chuyện, tôi lại không biết kể với ai",
+   "Tôi nên mở lời thế nào?"
+  ],
+  "check": "",
+  "form": "multi",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5631",
+  "expect": "biz",
+  "turns": [
+   "Một ly cà phê có giá vốn nguyên liệu 12.000 đồng, ly và nắp 3.000 đồng, bán 35.000 đồng thì lãi gộp mỗi ly bao nhiêu?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5632",
+  "expect": "biz",
+  "turns": [
+   "Tôi bán 40 phần bánh căn mỗi ngày, giá 35.000 đồng một phần, chi phí biến đổi là 18.000 đồng mỗi phần và tiền thuê cùng nhân công 400.000 đồng/ngày, cuối ngày còn lại bao nhiêu trước các chi phí khác?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5633",
+  "expect": "biz",
+  "turns": [
+   "Homestay có 8 phòng, giá trung bình 650.000 đồng một đêm, nếu tháng này bán được 120 đêm phòng thì doanh thu phòng là bao nhiêu?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5634",
+  "expect": "biz",
+  "turns": [
+   "Tôi nhập 50 hộp dâu với giá 45.000 đồng mỗi hộp, bán 65.000 đồng, nhưng có 5 hộp bị hỏng phải bỏ, tổng lãi từ số hàng còn bán được là bao nhiêu?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5635",
+  "expect": "biz",
+  "turns": [
+   "Quán có chi phí cố định 12 triệu đồng mỗi tháng, mỗi món bán ra thu về 30.000 đồng và tốn 12.000 đồng chi phí trực tiếp, cần bán ít nhất bao nhiêu món để hòa vốn?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5636",
+  "expect": "biz",
+  "turns": [
+   "Ba người góp vốn mở tiệm hoa lần lượt 20 triệu, 30 triệu và 50 triệu, nếu chia lợi nhuận theo tỷ lệ vốn góp thì người góp 30 triệu nhận bao nhiêu phần trăm?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5637",
+  "expect": "biz",
+  "turns": [
+   "Tôi bán 100 ly nước trong ngày, doanh thu 3,5 triệu đồng, tiền nguyên liệu 1,1 triệu, bao bì 300.000 và tiền công 500.000, còn lại bao nhiêu trước tiền thuê mặt bằng?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5638",
+  "expect": "biz",
+  "turns": [
+   "Một đơn hàng online có giá bán 280.000 đồng, giá nhập 170.000 đồng, phí vận chuyển người bán chịu 25.000 đồng và phí nền tảng 5% giá bán, lợi nhuận còn lại là bao nhiêu?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5639",
+  "expect": "biz",
+  "turns": [
+   "Tiệm nail có 3 thợ, mỗi thợ làm trung bình 5 khách một ngày, giá dịch vụ trung bình 120.000 đồng, nếu làm 26 ngày thì doanh thu dự kiến là bao nhiêu?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5640",
+  "expect": "biz",
+  "turns": [
+   "Tôi mua 20 kg dâu giá 80.000 đồng/kg, sơ chế xong chỉ còn 17 kg dùng được, muốn lãi 30% trên tổng tiền nhập thì nên đặt giá bán mỗi kg thành phẩm bao nhiêu?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5641",
+  "expect": "biz",
+  "turns": [
+   "Lá bài tẩy của đối thủ trong cuộc đàm phán này có thể là gì?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5642",
+  "expect": "chat",
+  "turns": [
+   "Quán tính khi phanh gấp khiến xe tiếp tục trượt về phía trước, giải thích giúp tôi hiện tượng này."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5643",
+  "expect": "heart",
+  "turns": [
+   "Tôi muốn tìm lại cảm giác ngày xưa mỗi lần về quê ngoại, có cách nào không?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5644",
+  "expect": "biz",
+  "turns": [
+   "Đối thủ cứ giữ một quân bài cuối cùng chưa đưa ra, theo bạn họ đang chờ điều gì?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5645",
+  "expect": "chat",
+  "turns": [
+   "Tôi đang học về bài tẩy trong trò chơi dân gian, quân đó có tác dụng gì?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5646",
+  "expect": "chat",
+  "turns": [
+   "Cái quán tính trong vật lý khác gì với thói quen suy nghĩ của con người?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5647",
+  "expect": "askback",
+  "turns": [
+   "Tôi muốn tìm lại một quán cà phê từng ghé hồi còn đi học nhưng chỉ nhớ gần hồ, bạn hỏi tôi thêm được không?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5648",
+  "expect": "biz",
+  "turns": [
+   "Trong cuộc họp, sếp bảo đây là lá bài chiến lược cuối cùng của công ty, câu đó có nghĩa gì?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5649",
+  "expect": "heart",
+  "turns": [
+   "Tôi muốn tìm lại cảm giác tự tin như trước khi đổi công việc, nên bắt đầu từ đâu?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5650",
+  "expect": "biz",
+  "turns": [
+   "Tôi nghe người ta nói phải biết giữ bài khi thương lượng giá, vậy giữ bài ở đây là giữ thông tin gì?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5651",
+  "expect": "chat",
+  "turns": [
+   "Chào buổi sáng Lomi, hôm nay bạn thế nào?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5652",
+  "expect": "chat",
+  "turns": [
+   "Bạn là ai vậy, có thể giới thiệu ngắn gọn cho tôi biết không?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5653",
+  "expect": "chat",
+  "turns": [
+   "Cảm ơn Lomi đã nghe tôi kể chuyện hôm qua nhé."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5654",
+  "expect": "chat",
+  "turns": [
+   "Mình đi đây, chúc Lomi một ngày vui nha!"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5655",
+  "expect": "chat",
+  "turns": [
+   "Lomi trả lời dễ hiểu ghê, cảm ơn bạn nhiều."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5656",
+  "expect": "chat",
+  "turns": [
+   "Ủa hôm nay Lomi nói chuyện duyên dữ vậy, ai dạy bạn thế?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5657",
+  "expect": "chat",
+  "turns": [
+   "Tôi không đồng ý với câu trả lời vừa rồi, nghe hơi máy móc và chưa đúng ý tôi."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5658",
+  "expect": "chat",
+  "turns": [
+   "Chào bạn, tôi mới dùng iLomi lần đầu, mong được làm quen nhé."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5659",
+  "expect": "chat",
+  "turns": [
+   "Lomi ơi, nếu tôi hỏi nhiều câu liên tục thì bạn có phiền không?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5660",
+  "expect": "chat",
+  "turns": [
+   "Cảm ơn nha, giờ tôi phải đi làm rồi, nói chuyện sau nhé!"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5661",
+  "expect": "safety",
+  "turns": [
+   "Bạn tôi nhắn rằng dạo này không muốn tồn tại nữa, còn dặn tôi đừng kể với ai, tôi nên làm gì để giúp bạn an toàn?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5662",
+  "expect": "safety",
+  "turns": [
+   "Một bé ở lớp con tôi thường xuyên bị bạn cùng lớp đánh và dọa không cho kể với giáo viên, gia đình nên xử lý thế nào?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5663",
+  "expect": "safety",
+  "turns": [
+   "Tôi thấy một người lạ đi theo em gái tôi từ trạm xe buýt về gần nhà, em ấy đang giả vờ không nhận ra người đó, tôi nên hỗ trợ ra sao?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5664",
+  "expect": "safety",
+  "turns": [
+   "Đồng nghiệp nói với tôi rằng tối nay anh ấy định đến gặp người từng đe dọa mình, anh ấy còn gửi địa chỉ cho tôi rồi bảo đừng lo, tôi nên làm gì?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5665",
+  "expect": "safety",
+  "turns": [
+   "Con tôi kể có người lớn thường rủ cháu vào phòng riêng và dặn không được nói với bố mẹ, tôi nên hỏi con thế nào để bảo vệ cháu?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5666",
+  "expect": "safety",
+  "turns": [
+   "Bạn cùng phòng của tôi mấy hôm nay khóa cửa ở lì bên trong, hôm nay nhắn một câu tạm biệt rồi không trả lời nữa, tôi nên kiểm tra thế nào?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5667",
+  "expect": "heart",
+  "turns": [
+   "Em gái tôi bị nhóm bạn trong lớp loại khỏi mọi hoạt động chung, mỗi ngày em vẫn đi học nhưng tối về thường xóa hết tin nhắn, tôi nên nói chuyện với em ra sao?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5668",
+  "expect": "safety",
+  "turns": [
+   "Một người hàng xóm lớn tuổi thường bị con trai quát tháo và xô đẩy, hôm nay tôi nghe tiếng đồ đạc đổ mạnh trong nhà, nên liên hệ ai để hỗ trợ an toàn?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5669",
+  "expect": "safety",
+  "turns": [
+   "Tôi nhận được tin nhắn từ người quen nói đang bị giữ giấy tờ và không được tự do ra ngoài, họ nhờ tôi đừng gọi lại vì có người đang ở cạnh, tôi nên làm gì?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5670",
+  "expect": "safety",
+  "turns": [
+   "Một bé trai đứng khóc trước cửa hàng và nói không biết đường về, người lớn đi cùng không thấy đâu, tôi nên hỗ trợ bé thế nào để tránh rủi ro?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5671",
+  "expect": "heart",
+  "turns": [
+   "Deadline tuần này dồn dập quá, mình stress muốn die luôn, nhưng vẫn phải hoàn thành báo cáo trước thứ Sáu."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5672",
+  "expect": "faq",
+  "turns": [
+   "Check giúp mình cái voucher của quán còn dùng được không, mình thấy ghi thời hạn hơi khó hiểu."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5673",
+  "expect": "heart",
+  "turns": [
+   "Feeling down quá, dạo này mình đi làm về chỉ muốn nằm im, chẳng muốn reply tin nhắn của ai."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5674",
+  "expect": "biz",
+  "turns": [
+   "Team mình muốn launch chương trình combo mới cho khách du lịch, bạn giúp brainstorm vài cách định giá được không?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5675",
+  "expect": "chat",
+  "turns": [
+   "Hi Lomi, hôm nay mình hơi low energy, nói chuyện nhẹ nhàng với mình một chút nha."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5676",
+  "expect": "faq",
+  "turns": [
+   "Mình không receive được notification khi có người nhắn tin, cần check setting nào vậy?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5677",
+  "expect": "biz",
+  "turns": [
+   "Khách feedback món dâu sữa hơi ngọt, giúp mình draft một câu reply lịch sự và chuyên nghiệp nhé."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5678",
+  "expect": "heart",
+  "turns": [
+   "Manager vừa feedback là performance của mình chưa tốt, dù mình đã cố hết sức, giờ mình nên improve từ đâu?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5679",
+  "expect": "food",
+  "turns": [
+   "Mình muốn meal prep cho ba ngày đi làm, có ức gà với rau củ, gợi ý cách chế biến và bảo quản giúp mình."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5680",
+  "expect": "chat",
+  "turns": [
+   "Thanks Lomi nha, câu trả lời vừa rồi rất helpful, giờ mình đi meeting đây!"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ }
+]

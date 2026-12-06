@@ -98,3 +98,12 @@ Gốc lỗi "hỏi A trả lời B" vòng gpt_d5100: mỗi lớp tự xử lý p
 - Kinh doanh: biết loại hình mà chưa đọc ra chủ đề thì đoán chủ đề theo chữ (vắng → slow, tồn / gói / giá → price, cọc / hỏi phòng → newcust).
 - Tâm sự công việc: "đã nghỉ việc hai tháng" ≠ "đang tính nghỉ việc".
 - Tìm quán không chạy khi câu kể triệu chứng lúc ăn ("ăn cơm cũng ho"), hoặc hỏi chỗ TRONG APP ("chỗ nào coi mã giảm giá").
+
+### 06/12 vòng 6 (bộ gpt_i5600 — kiến thức sức khoẻ, sửa món, tâm sự 3 lượt, toán kinh doanh, nghĩa bóng của "bài / quán", chào hỏi, người khác gặp nguy, tiếng Anh xen): 57,5% → 72,5%
+- An toàn: người lớn rủ trẻ vào phòng riêng + dặn giữ bí mật (`childgroom`, Tổng đài 111), bạn nhắn "không muốn tồn tại nữa" (otherCrisis),
+  bạn cùng phòng nhắn "một câu tạm biệt" rồi im (farewell), người già bị con xô đẩy, bé khóc không biết đường về (lostchild).
+  "chủ quán không trả lời tin nhắn" không còn bị coi là người bất tỉnh.
+- `tarot.tarotMetaphor`: "lá bài tẩy của đối thủ", "giữ bài khi thương lượng", "quân bài cuối cùng" — không rút bài.
+- "quán tính / quán quân / quán xuyến" không phải tìm quán; FAQ không bắt câu vật lý.
+- viSense thêm "máy tính" (dùng app trên máy tính ↔ ngồi máy tính mỏi mắt) và "feedback / nhận xét / đánh giá" (khách ↔ sếp nhận xét).
+- Trò chuyện: khen / chê câu trả lời, làm quen lần đầu, hỏi nhiều có phiền không, xin nói chuyện nhẹ nhàng.

@@ -64,7 +64,7 @@ const FACTS: Fact[] = [
   },
   {
     id: "water",
-    re: VN(/\b(uống bao nhiêu nước|uống nước bao nhiêu|uống mấy (ly|cốc|lít|chai) nước|bao nhiêu (ly|cốc|lít|chai) nước|uống đủ nước|uống ít nước|uống nhiều nước|nước lọc|thiếu nước)\b/),
+    re: VN(/\b(uống bao nhiêu nước|uống nước bao nhiêu|uống mấy (ly|cốc|lít|chai) nước|bao nhiêu (ly|cốc|lít|chai) nước|uống đủ nước|uống ít nước|uống nhiều nước|nước lọc|thiếu nước|uống nước theo (cảm giác )?khát|khát (mới|thì) uống|uống đủ (một )?con số)\b/),
     a: "💧 **Uống nước:** NHS khuyên uống khoảng **6–8 cốc / ly mỗi ngày**, đủ để **nước tiểu có màu vàng nhạt, trong**. Nước lọc, sữa ít béo, đồ uống ít / không đường, cả trà và cà phê đều được tính.\n• Nước ép trái cây, sinh tố cũng tính nhưng có đường tự do — gộp lại chỉ nên khoảng 150 ml/ngày.\n• Người bệnh thận, tim nên hỏi bác sĩ lượng nước phù hợp.",
     src: "NHS (Anh) — The Eatwell Guide, rà soát 29/11/2022",
   },
@@ -88,7 +88,7 @@ const FACTS: Fact[] = [
     // 21/10 (QA Q50): làm máy tính cả ngày → bảo vệ mắt.
     id: "screeneyes",
     first: true,
-    re: VN(/\b(bảo vệ mắt|mỏi mắt|khô mắt|nhức mắt|đau mắt)( \S+){0,6} (máy tính|màn hình|điện thoại|laptop)|(máy tính|màn hình|điện thoại|laptop)( \S+){0,6} (bảo vệ mắt|mỏi mắt|khô mắt|nhức mắt|hại mắt|đau mắt)\b/),
+    re: VN(/\b(bảo vệ mắt|mỏi mắt|khô mắt|nhức mắt|đau mắt)( \S+){0,6} (máy tính|màn hình|điện thoại|laptop)|(máy tính|màn hình|điện thoại|laptop)( \S+){0,10} (bảo vệ mắt|mỏi mắt|khô mắt|nhức mắt|hại mắt|đau mắt|mắt (\S+ ){0,2}(khô|mỏi|nhức|cay))\b/),
     a:
       "👀 **Nhìn màn hình cả ngày** — Hội Nhãn khoa Hoa Kỳ (AAO) khuyên:\n" +
       "• Quy tắc **20-20-20**: cứ 20 phút, nhìn một vật cách khoảng 6 m (20 feet) trong ít nhất 20 giây\n" +

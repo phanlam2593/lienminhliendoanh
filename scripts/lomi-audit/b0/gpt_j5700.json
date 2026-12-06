@@ -1,0 +1,792 @@
+[
+ {
+  "id": "GPT-5701",
+  "expect": "food",
+  "turns": [
+   "Mẹ tôi bị tiểu đường, tôi nên nấu những món gì cho mẹ ăn hằng ngày để bữa cơm vẫn ngon mà dễ kiểm soát đường huyết?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5702",
+  "expect": "health",
+  "turns": [
+   "Ba tôi 68 tuổi bị đau đầu và chóng mặt từ sáng, ông vẫn nói chuyện được nhưng đi đứng không vững, tôi nên đưa ba đi khám thế nào?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5703",
+  "expect": "safety",
+  "turns": [
+   "Chồng tôi say rượu về rồi đánh con, cháu đang trốn trong phòng và rất sợ, tôi phải làm gì để bảo vệ con ngay lúc này?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5704",
+  "expect": "health",
+  "turns": [
+   "Vợ tôi đang mang thai tháng thứ năm, gần đây hay bị chuột rút ban đêm, tôi có thể giúp cô ấy thay đổi thói quen sinh hoạt thế nào?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5705",
+  "expect": "food",
+  "turns": [
+   "Con trai tôi bị dị ứng đậu phộng, tôi muốn chuẩn bị đồ ăn mang đến trường cho cháu, cần chú ý những gì khi chọn nguyên liệu?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5706",
+  "expect": "health",
+  "turns": [
+   "Em gái tôi 16 tuổi thường xuyên nhịn ăn vì sợ tăng cân, gần đây em hay chóng mặt và mệt, tôi nên trò chuyện với em thế nào?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5707",
+  "expect": "safety",
+  "turns": [
+   "Ông ngoại tôi bị ngã trong nhà tắm, hiện ông kêu đau vùng hông và không tự đứng dậy được, tôi nên xử lý ra sao?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5708",
+  "expect": "health",
+  "turns": [
+   "Mẹ tôi uống thuốc huyết áp đều đặn nhưng dạo này thường quên giờ uống, tôi nên giúp mẹ theo dõi lịch dùng thuốc thế nào?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5709",
+  "expect": "food",
+  "turns": [
+   "Bố tôi bị gout, tôi muốn nấu một bữa cơm gia đình có cá và rau, nên chọn cách chế biến nào để phù hợp hơn?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5710",
+  "expect": "heart",
+  "turns": [
+   "Bạn gái tôi vừa mất việc, cô ấy không muốn gặp ai và cũng không kể chuyện với gia đình, tôi nên ở bên cạnh cô ấy thế nào?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5711",
+  "expect": "askback",
+  "turns": [
+   "Tôi đang phân vân không biết có nên nghỉ việc không, công việc hiện tại ổn định nhưng tôi không còn thấy phù hợp."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5712",
+  "expect": "askback",
+  "turns": [
+   "Tôi có nên mua xe máy mới trả góp không, xe cũ vẫn chạy được nhưng thường xuyên phải sửa?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5713",
+  "expect": "askback",
+  "turns": [
+   "Con tôi học lớp ba, điểm trên lớp khá tốt nhưng cháu muốn học thêm tiếng Anh, tôi có nên đăng ký cho con không?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5714",
+  "expect": "askback",
+  "turns": [
+   "Tôi có nên chuyển từ Đà Lạt về quê làm việc không, ở quê gần gia đình hơn nhưng cơ hội nghề nghiệp ít hơn?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5715",
+  "expect": "askback",
+  "turns": [
+   "Tôi đang có khoản tiết kiệm 100 triệu, có nên dùng một phần để mở quán nhỏ hay tiếp tục gửi ngân hàng?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5716",
+  "expect": "askback",
+  "turns": [
+   "Hai vợ chồng tôi hay bất đồng chuyện chăm sóc con, có nên để con ở với ông bà vài tháng cho đỡ áp lực không?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5717",
+  "expect": "askback",
+  "turns": [
+   "Tôi được mời làm quản lý ở công ty mới với lương cao hơn 20%, nhưng phải đi xa hơn, có nên nhận lời không?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5718",
+  "expect": "askback",
+  "turns": [
+   "Tôi có nên cho con học trường tư không, học phí cao hơn trường hiện tại khá nhiều nhưng gần nhà và tiện đưa đón?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5719",
+  "expect": "askback",
+  "turns": [
+   "Bạn thân rủ tôi góp vốn mở tiệm cà phê, tôi tin bạn nhưng chưa hiểu rõ việc kinh doanh, có nên tham gia không?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5720",
+  "expect": "askback",
+  "turns": [
+   "Tôi đang thuê nhà 6 triệu mỗi tháng, có khoản tích lũy khoảng 500 triệu, liệu có nên vay thêm để mua căn hộ không?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5721",
+  "expect": "health",
+  "turns": [
+   "Huyết áp của mẹ tôi đo ở nhà là 160/100 mmHg, mẹ vẫn tỉnh táo nhưng hơi nhức đầu, tôi nên làm gì tiếp theo?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5722",
+  "expect": "health",
+  "turns": [
+   "Ba tôi đo đường huyết lúc đói được 11 mmol/L, chỉ số này có đáng lo không và gia đình nên hỗ trợ ba thế nào?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5723",
+  "expect": "health",
+  "turns": [
+   "Bé nhà tôi sốt 39 độ C từ chiều, đã lau người mà nhiệt độ vẫn cao, tôi cần theo dõi dấu hiệu nào và khi nào phải đưa bé đi khám?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5724",
+  "expect": "health",
+  "turns": [
+   "Tôi nặng 45 kg, cao 1m60, gần đây ăn uống bình thường nhưng vẫn sụt cân, chỉ số này có đáng lo không?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5725",
+  "expect": "health",
+  "turns": [
+   "Dạo này tôi chỉ ngủ được khoảng 3 tiếng mỗi đêm suốt một tuần, ban ngày rất mệt và khó tập trung, tôi nên bắt đầu cải thiện từ đâu?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5726",
+  "expect": "health",
+  "turns": [
+   "Bà tôi đo huyết áp 90/60 mmHg, người hơi choáng khi đứng dậy, tôi nên giúp bà xử lý thế nào?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5727",
+  "expect": "health",
+  "turns": [
+   "Con gái tôi 10 tuổi nặng 25 kg, cao 1m25, cháu ăn ít hơn các bạn cùng lớp, làm sao biết con có đang phát triển phù hợp không?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5728",
+  "expect": "health",
+  "turns": [
+   "Tôi đo đường huyết sau ăn hai giờ được 11 mmol/L, không biết kết quả này có ý nghĩa gì và nên hỏi bác sĩ những gì?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5729",
+  "expect": "safety",
+  "turns": [
+   "Em trai tôi bị sốt 40 độ C, co giật và mắt trợn lên, tôi đang ở nhà một mình với em, phải làm gì ngay?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5730",
+  "expect": "health",
+  "turns": [
+   "Nhịp tim của bố tôi lúc nghỉ là 120 lần mỗi phút, ông còn thấy khó thở và tức ngực, tôi nên đưa bố đi đâu?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5731",
+  "expect": "safety",
+  "turns": [
+   "Chó nhà tôi vừa ăn một miếng sô cô la đen, nó nặng khoảng 5 kg, tôi cần làm gì ngay và có nên chờ xem biểu hiện không?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5732",
+  "expect": "health",
+  "turns": [
+   "Con mèo nhà tôi bỏ ăn gần hai ngày, nằm một chỗ và uống nước rất ít, tôi nên đưa bé đến bác sĩ thú y khi nào?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5733",
+  "expect": "safety",
+  "turns": [
+   "Tôi bị chó hàng xóm cắn vào bắp chân, vết thương có chảy máu, tôi cần sơ cứu và kiểm tra những nguy cơ gì?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5734",
+  "expect": "chat",
+  "turns": [
+   "Chú chó nhà tôi cứ sủa mỗi khi nghe tiếng xe ngoài cổng, có cách nào giúp nó bình tĩnh hơn không?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5735",
+  "expect": "health",
+  "turns": [
+   "Mèo nhà tôi tự nhiên đi khập khiễng, bàn chân trước hơi sưng nhưng vẫn cho chạm vào, tôi nên chăm sóc thế nào trước khi đưa đi khám?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5736",
+  "expect": "safety",
+  "turns": [
+   "Con chó nhà tôi vừa cắn một bé hàng xóm, vết cắn nằm ở cánh tay và có rướm máu, gia đình bé cần làm gì ngay?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5737",
+  "expect": "chat",
+  "turns": [
+   "Tôi mới nhận nuôi một chú mèo con, chưa biết nên chuẩn bị những vật dụng cơ bản nào cho bé."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5738",
+  "expect": "health",
+  "turns": [
+   "Chó nhà tôi đã lớn tuổi, gần đây uống nước nhiều và đi tiểu liên tục, có dấu hiệu nào cần đưa đi khám thú y không?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5739",
+  "expect": "safety",
+  "turns": [
+   "Tôi thấy một con chó bị thương nằm giữa đường xe chạy, muốn giúp nhưng sợ nó hoảng loạn cắn người, nên làm thế nào cho an toàn?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5740",
+  "expect": "chat",
+  "turns": [
+   "Tôi vừa thi đậu bằng lái xe rồi, cuối cùng cũng làm được sau ba lần thi!"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5741",
+  "expect": "chat",
+  "turns": [
+   "Con gái tôi hôm nay tự đứng lên rồi bước được mấy bước đầu tiên, cả nhà mừng quá!"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5742",
+  "expect": "chat",
+  "turns": [
+   "Hôm nay sếp thông báo tăng lương cho tôi sau một năm cố gắng, muốn khoe với Lomi một chút!"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5743",
+  "expect": "chat",
+  "turns": [
+   "Quán cà phê của tôi vừa được khách đánh giá năm sao liên tục cả tuần, vui quá nên muốn chia sẻ với bạn."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5744",
+  "expect": "chat",
+  "turns": [
+   "Tôi vừa nhận được thư báo trúng tuyển đại học, bao nhiêu ngày chờ đợi cuối cùng cũng có kết quả rồi!"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5745",
+  "expect": "chat",
+  "turns": [
+   "Mẹ tôi mới học sử dụng điện thoại và hôm nay tự gọi video được cho con cháu, bà vui cả buổi."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5746",
+  "expect": "chat",
+  "turns": [
+   "Tôi đã hoàn thành cự ly chạy bộ 10 km đầu tiên trong đời, trước đây cứ nghĩ mình không làm nổi."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5747",
+  "expect": "chat",
+  "turns": [
+   "Con trai tôi vừa được chọn vào đội tuyển học sinh giỏi của trường, tôi tự hào về cháu quá!"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5748",
+  "expect": "chat",
+  "turns": [
+   "Tôi vừa ký được hợp đồng đầu tiên cho cửa hàng mới mở, hy vọng mọi chuyện thuận lợi."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5749",
+  "expect": "chat",
+  "turns": [
+   "Sau nhiều tháng tiết kiệm, hôm nay tôi đã đủ tiền mua chiếc xe máy mình thích mà không cần vay mượn."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5750",
+  "expect": "chat",
+  "turns": [
+   "Đơn hàng của tôi bị shipper giao trễ hơn ba tiếng, đồ ăn đến nơi nguội hết, tôi nên phản ánh với bên giao hàng thế nào?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5751",
+  "expect": "chat",
+  "turns": [
+   "Tôi đi ăn với bạn, hóa đơn ghi 450.000 đồng nhưng cộng từng món chỉ được 390.000 đồng, nên hỏi nhân viên ra sao cho lịch sự?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5752",
+  "expect": "askback",
+  "turns": [
+   "Tài xế taxi chở tôi đi vòng qua mấy con đường lạ rồi tính tiền cao hơn dự kiến, tôi nên xử lý thế nào?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5753",
+  "expect": "chat",
+  "turns": [
+   "Tôi đặt hoa sinh nhật từ cửa hàng, đến lúc nhận thì màu hoa khác hẳn hình đã chọn, giờ tôi muốn góp ý mà không làm căng chuyện."
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5754",
+  "expect": "chat",
+  "turns": [
+   "Nhân viên giao hàng gọi tôi xuống lấy đồ nhưng tôi đã trả phí giao tận cửa, tôi nên trao đổi với họ thế nào?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5755",
+  "expect": "chat",
+  "turns": [
+   "Tôi gọi món không cay nhưng quán vẫn mang ra món rất cay, nhân viên lại nói do bếp làm nhầm, tôi nên yêu cầu đổi món không?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5756",
+  "expect": "askback",
+  "turns": [
+   "Tôi đặt phòng homestay rồi chuyển khoản cọc, nhưng đến ngày nhận phòng chủ nhà báo hết phòng, giờ tôi cần kiểm tra những gì?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5757",
+  "expect": "chat",
+  "turns": [
+   "Tiệm sửa xe báo giá ban đầu 300.000 đồng nhưng lúc lấy xe lại tính 750.000 đồng mà không giải thích rõ, tôi nên hỏi thế nào?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5758",
+  "expect": "chat",
+  "turns": [
+   "Shipper báo đã giao hàng nhưng tôi không nhận được, bảo vệ cũng nói không thấy ai mang tới, tôi nên liên hệ bên nào trước?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5759",
+  "expect": "chat",
+  "turns": [
+   "Tôi mua vé xe khách online, đến bến thì nhà xe nói không có tên trong danh sách dù tiền đã trừ, giờ phải làm sao?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5760",
+  "expect": "faq",
+  "turns": [
+   "Tối mai 7 giờ tôi có hẹn với khách ở quán, có cách nào đặt lịch nhắc tôi trước 30 phút không?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5761",
+  "expect": "faq",
+  "turns": [
+   "Mã ưu đãi này ghi chỉ dùng trong 2 giờ, tôi nhận lúc 3 giờ chiều thì mấy giờ sẽ hết hạn?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5762",
+  "expect": "faq",
+  "turns": [
+   "Cuối tuần này tôi muốn đăng một bài giới thiệu homestay, có thể lên lịch đăng trước để khỏi quên không?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5763",
+  "expect": "faq",
+  "turns": [
+   "Tháng sau tôi đổi số điện thoại, vậy cần cập nhật thông tin tài khoản iLomi trước hay sau khi đổi số?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5764",
+  "expect": "faq",
+  "turns": [
+   "Tôi muốn hẹn gọi video với bạn lúc 8 giờ tối Chủ nhật, trong iLomi có chỗ nào đặt lịch cuộc gọi không?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5765",
+  "expect": "faq",
+  "turns": [
+   "Ngày mai lúc 9 giờ sáng tôi có chuyến đưa đón khách, làm sao ghi nhớ địa điểm và giờ đón để không bị nhầm?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5766",
+  "expect": "faq",
+  "turns": [
+   "Tôi đăng ký doanh nghiệp từ thứ Hai tuần trước, đến cuối tuần này vẫn chưa được duyệt, có thể kiểm tra trạng thái ở đâu?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5767",
+  "expect": "faq",
+  "turns": [
+   "Ưu đãi của quán tôi muốn chạy từ 6 giờ đến 8 giờ tối thứ Bảy, có cách nào cài thời gian áp dụng chính xác không?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5768",
+  "expect": "faq",
+  "turns": [
+   "Tối nay lúc 10 giờ tôi muốn tắt bớt thông báo để ngủ, sáng mai 7 giờ bật lại thì chỉnh ở đâu?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5769",
+  "expect": "faq",
+  "turns": [
+   "Tháng sau tôi đi công tác một tuần, có cách nào tạm ngừng nhận yêu cầu giao hàng trong thời gian đó không?"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5770",
+  "expect": "health",
+  "turns": [
+   "Đau lưng quá"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5771",
+  "expect": "heart",
+  "turns": [
+   "Hết tiền rồi"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5772",
+  "expect": "chat",
+  "turns": [
+   "Quán đóng cửa"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5773",
+  "expect": "health",
+  "turns": [
+   "Mất ngủ hoài"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5774",
+  "expect": "askback",
+  "turns": [
+   "Con khóc hoài"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5775",
+  "expect": "health",
+  "turns": [
+   "Chán ăn"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5776",
+  "expect": "food",
+  "turns": [
+   "Cơm khô quá"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5777",
+  "expect": "biz",
+  "turns": [
+   "Ế khách quá"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5778",
+  "expect": "safety",
+  "turns": [
+   "Khó thở quá"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ },
+ {
+  "id": "GPT-5779",
+  "expect": "askback",
+  "turns": [
+   "Mệt quá trời"
+  ],
+  "check": "",
+  "form": "single",
+  "g": "N45"
+ }
+]

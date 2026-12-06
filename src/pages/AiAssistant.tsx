@@ -140,6 +140,7 @@ import {
   TAROT_CANCEL,
   TAROT_SUGGEST,
   detectTarot,
+  tarotMetaphor,
   isTarotAbilityAsk,
   drawClarifier,
   drawForQuestion,
@@ -1813,7 +1814,7 @@ export function AiChat({
       // (04/12: câu ngắn nối lượt trước — "Có người đang đập cửa nhà em" / "Em ở một mình" — đọc chung với câu người dùng vừa gửi trước đó)
       const prevUserD = [...msgs].reverse().find((m) => m.role === "user")?.content;
       const dkNow = dangerOf(rawNow) ?? (prevUserD && rawNow.trim().split(/\s+/).length <= 8 && !(prevA && isSafetyReply(prevA)) ? dangerOf(`${prevUserD}. ${rawNow}`) : null);
-      if (!en && (!isSafetyReply(reply) || /^(carlock|gas|wire|accident|robbed|elevator|arson|harmother|battery|fire|scam|scamwarn|shock|headthin|panfire|kinscam|roadhazard|assault|burnsmell|pansmoke|roadrain|elecsmoke|gas|childheight|choking|shock|welfare)$/.test(dkNow ?? ""))) {
+      if (!en && (!isSafetyReply(reply) || /^(carlock|gas|wire|accident|robbed|elevator|arson|harmother|battery|fire|scam|scamwarn|shock|headthin|panfire|kinscam|roadhazard|assault|burnsmell|pansmoke|roadrain|elecsmoke|gas|childheight|choking|shock|welfare|childgroom|lostchild|farewell)$/.test(dkNow ?? ""))) {
         const dk = dkNow;
         // (bị chó cắn: lớp sức khoẻ đã nói tới bệnh dại thì giữ nguyên)
         // (thay lời an toàn chung bằng lời riêng thì GIỮ các cờ mạch an toàn của câu cũ — lượt sau còn theo đúng mạch)
@@ -2679,7 +2680,7 @@ export function AiChat({
       }
       // TAROT: bộ phân loại chắc là xin xem bài + có chữ gợi chuyện bói / năng lượng / vận ("coi đường học hành", "Could you read my energy…",
       //   "có tín hiệu gì tốt cho chuyện tình cảm 🔮") → rút bài cho đúng câu đó (doTarot vẫn có cổng sức khoẻ / chuyện nhạy cảm riêng).
-      if (ctA && ctA.label === "tarot" && ctA.p >= 0.55 && ctA.p - ctA.second >= 0.25 && !detectTarot(raw) && !matchFaq(raw) &&
+      if (ctA && ctA.label === "tarot" && ctA.p >= 0.55 && ctA.p - ctA.second >= 0.25 && !detectTarot(raw) && !tarotMetaphor(raw) && !matchFaq(raw) &&
         !VN(/\b(tài chính lớn|vay|đầu tư|chứng khoán|bệnh|thuốc|phẫu thuật|mổ|ly hôn|kiện|nghĩa là gì|ý nghĩa|xuôi|ngược|lá (này|đó|kia))\b/).test(` ${raw.toLowerCase()} `) &&
         // (VN() đọc sai vài âm tiết như "quẻ" → so bằng chữ bỏ dấu, chỉ dùng cụm đủ rõ để khỏi lẫn "về quê", "vẫn", "bơi")
         (/\b(tarot|boi (bai|tarot|giup|cho)|xem boi|trai bai|rut bai|xem bai|coi bai|boc bai|la bai|van may|van trinh|van han|nang luong|tin hieu|thong diep|que bai|xin que|gieo que|reading|energy|gia dao|duong (hoc hanh|tinh duyen|cong danh|su nghiep))\b/.test(` ${normalizeVi(raw)} `) || /🔮/u.test(raw)) &&
@@ -3205,7 +3206,7 @@ export function AiChat({
       // 18/11 (G06-020): hỏi KIẾN THỨC đọc bài ("trải ba lá đọc theo thứ tự nào", "dùng ba lá được chứ") → trả lời, không rút bài luôn
       const thE = !en && tarotAsk && !tarotNo ? tarotHowto(raw) : null;
       if (thE) return localReply(q, { role: "assistant", content: thE, local: true, routed: "tarot-howto" });
-      if (tarotAsk && !tarotNo && !tarotTell && !gT && !isTarotAbilityAsk(q) && !earlyV4(q)) {
+      if (tarotAsk && !tarotNo && !tarotTell && !gT && !isTarotAbilityAsk(q) && !earlyV4(q) && !tarotMetaphor(raw)) {
         const dT = detectTarot(q);
         if (dT) return dT.question || dT.daily ? doTarot(dT.question, q) : askTarot(q);
         // (bộ nhận câu bói chưa bắt được kiểu "rút giúp em một trải nhé", "bóc bài cho tuần này" → câu hỏi là phần còn lại của câu)
