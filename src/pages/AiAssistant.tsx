@@ -21,6 +21,7 @@ import { symptomKbReply, kbNearest, KB_MIN, KB_GAP } from "@/lib/lomiSymptomKb";
 import { faqNearest } from "@/lib/lomiFaqSem";
 import { offSenseWords } from "@/lib/viSense";
 import { cookIngs } from "@/lib/lomiCook";
+import { lifeReply, petOnly } from "@/lib/lomiLife";
 import { writeReply } from "@/lib/lomiWrite";
 import { LIVE_TEXT, liveAsk, implicitStrain, lightStory, violenceNow, stalkedNow, escapeWish, bodyComplaint, appIntent, bizAct, feelingStory, focusOf, ironic, otherGoodNews, otherOwnerText, workerAt, notPlaceSeek, notDistress } from "@/lib/viAnalyze";
 import { useLanguage } from "@/lib/i18n";
@@ -1814,7 +1815,7 @@ export function AiChat({
       // (04/12: câu ngắn nối lượt trước — "Có người đang đập cửa nhà em" / "Em ở một mình" — đọc chung với câu người dùng vừa gửi trước đó)
       const prevUserD = [...msgs].reverse().find((m) => m.role === "user")?.content;
       const dkNow = dangerOf(rawNow) ?? (prevUserD && rawNow.trim().split(/\s+/).length <= 8 && !(prevA && isSafetyReply(prevA)) ? dangerOf(`${prevUserD}. ${rawNow}`) : null);
-      if (!en && (!isSafetyReply(reply) || /^(carlock|gas|wire|accident|robbed|elevator|arson|harmother|battery|fire|scam|scamwarn|shock|headthin|panfire|kinscam|roadhazard|assault|burnsmell|pansmoke|roadrain|elecsmoke|gas|childheight|choking|shock|welfare|childgroom|lostchild|farewell)$/.test(dkNow ?? ""))) {
+      if (!en && (!isSafetyReply(reply) || /^(carlock|gas|wire|accident|robbed|elevator|arson|harmother|battery|fire|scam|scamwarn|shock|headthin|panfire|kinscam|roadhazard|assault|burnsmell|pansmoke|roadrain|elecsmoke|gas|childheight|choking|shock|welfare|childgroom|lostchild|farewell|petpoison|roadanimal|bite)$/.test(dkNow ?? ""))) {
         const dk = dkNow;
         // (bị chó cắn: lớp sức khoẻ đã nói tới bệnh dại thì giữ nguyên)
         // (thay lời an toàn chung bằng lời riêng thì GIỮ các cờ mạch an toàn của câu cũ — lượt sau còn theo đúng mạch)
@@ -2065,6 +2066,14 @@ export function AiChat({
       let h = 0;
       for (const ch of rawNow) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
       reply = { role: "assistant", content: L[kind][h % L[kind].length], local: true, routed: "grp-chat" };
+    }
+    // 06/12 (vòng 7): KHOE tin vui, PHÂN VÂN "có nên…" chuyện đời thường, PHÀN NÀN dịch vụ bên ngoài (người nói là khách) — viAnalyze.goodNews /
+    //   lifeDecision / consumerComplaint. Chỉ thay lời đáp đang đi lạc mảng (thẻ kiến thức, FAQ, tìm chỗ, bài tư vấn chủ quán, câu bí / nghe chung).
+    if (!en && plainMsg(prevA) && !isSafetyReply(reply) && !reply.med && !reply.drug) {
+      const offTrack = !!(reply.stuck || reply.faqId || reply.places?.length || reply.biz || reply.bizPick || reply.health || reply.dish || reply.dishAsk || reply.heart || reply.heartListen) || /^(Ừa, |Ừ, )?Lomi nghe nè|chưa hiểu ý|chưa chắc hiểu|chưa biết cái này|chưa được học|Nghe vui ghê|đang tính chọn/u.test(reply.content);
+      // ("có nên…" không thay lời tâm sự — chuyện tình cảm / gia đình đã có lời riêng)
+      const lr = offTrack && !/chúc mừng/iu.test(reply.content) && !(reply.heart || reply.heartListen || reply.tarot || reply.tarotRef) ? lifeReply(rawNow) : offTrack && !/chúc mừng/iu.test(reply.content) ? lifeReply(rawNow, true) : null;
+      if (lr) reply = { role: "assistant", content: lr.content, local: true, routed: lr.routed };
     }
     // 06/12 (vòng 5): kể chuyện KHÔNG nói cảm xúc mà hành vi cho thấy đang nặng lòng (viAnalyze.implicitStrain) — Lomi đang đáp bằng
     //   danh sách điểm du lịch / câu app / "nghe nè" chung chung → hỏi thăm nhẹ đúng điều đó (không đoán bệnh, không dạy đời)
@@ -2626,6 +2635,11 @@ export function AiChat({
     if (!ro && !forceAi && !en && !danger0) {
       const wr = writeReply(typed);
       if (wr) return localReply(typed, { role: "assistant", content: wr, local: true, routed: "write", ...(VN(/\b(khách|tiệm|quán|shop|homestay|sản phẩm|thực đơn|đơn hàng|mẫu hoa|đánh giá)\b/).test(` ${normalizeVi(typed)} `) ? { biz: {} } : {}) });
+    }
+    // 06/12 (vòng 7): khoe tin vui / phân vân "có nên…" / phàn nàn dịch vụ bên ngoài / chăm thú cưng — trả lời trước khi FAQ, tìm chỗ, tư vấn chủ quán bắt nhầm
+    if (!ro && !forceAi && !en && (!danger0 || (petOnly(rawRef.current ?? raw) && !crisisReply(q, lang) && !harmOf(raw, fr1)))) {
+      const lr = lifeReply(rawRef.current ?? raw, true);
+      if (lr) return localReply(typed, { role: "assistant", content: lr.content, local: true, routed: lr.routed });
     }
     // 05/12 tối (bộ GPT-3601–3900 đợt 2): "Nó có an toàn cho trẻ nhỏ không?", "Em uống cái đó rồi thấy khác khác" ở lượt đầu — chưa biết "nó" là gì
     //   → hỏi lại trước khi các lớp FAQ / tìm quán đoán bừa (trước: hướng dẫn an toàn khi gặp người quen qua Quẹt, cài đặt trạng thái hoạt động)

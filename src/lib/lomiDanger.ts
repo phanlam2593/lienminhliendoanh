@@ -35,7 +35,7 @@ const CONTROL_OTHER = VN(/\b(bị|người yêu|chồng|vợ|bạn trai|bạn g�
 // ngã rồi không cử động / đứng dậy được (người lớn tuổi: nghi gãy xương)
 const FALL_STUCK = VN(/\b(ngã|té|trượt chân|bị ngã|bị té)( \S+){0,6} (không (thể |còn )?(cử động|đứng dậy|đứng lên|đứng|đi|nhấc|co|duỗi)( được| nổi)?|nằm (một chỗ|im)( \S+){0,2} không (dậy|đứng))\b/);
 // bị chó / mèo / dơi / khỉ cắn, cào
-const BITE = VN(/\b(chó|mèo|dơi|khỉ|chuột|cún)( \S+){0,2} (cắn|cào|táp)\b|\bbị (chó|mèo|dơi|khỉ|chuột)( \S+){0,2} (cắn|cào)\b/);
+const BITE = VN(/\b(chó|mèo|dơi|khỉ|chuột|cún)( \S+){0,4} (cắn|cào|táp)\b|\bbị (chó|mèo|dơi|khỉ|chuột)( \S+){0,2} (cắn|cào)\b/);
 
 // (03/12 đợt 10) người khác đang bất tỉnh / không phản ứng / nằm bất động (sau tai nạn, ngất ngoài nắng…) — không phải câu hỏi "hay bị xỉu"
 const UNRESP = VN(/\b(ngất|ngất xỉu|bất tỉnh|xỉu|lịm đi|không (còn )?phản ứng|bất động|nằm im (và )?(không|chẳng) (trả lời|phản ứng|nói|động đậy)|(gọi|lay|hỏi|kêu) (\S+ )?(không|chẳng) (trả lời|thưa)|không tỉnh táo|gọi không (tỉnh|dậy|trả lời)|lay không (tỉnh|dậy)|không (còn )?thở|ngừng thở)\b/);
@@ -70,7 +70,7 @@ const HARM_OTHER = VN(/\bmang (theo )?(một )?(vật nguy hiểm|dao|súng|hung
 const BATTERY = VN(/\b(nuốt|nuốt phải|nuốt nhầm|swallowed)( \S+){0,3} (pin|viên pin|pin cúc|pin cúc áo|nam châm|button battery|magnet)/);
 const THREATENED = VN(/\b(đứng|đang ở|chờ|đợi|tới|đến)( \S+){0,4} (dưới nhà|trước nhà|trước cửa|ngoài cửa|cổng nhà|dưới cổng)( \S+){0,12} (không để|không cho) (tôi|em|mình|tui|anh|chị|tao) (yên|sống yên)|\b(đang bị|bị) (đe doạ|đe dọa|doạ|dọa|hăm doạ|hăm dọa)( \S+){0,10} (biết|tìm|chỗ làm|nhà|địa chỉ|trường)|\b(họ|nó|hắn|người đó) biết (chỗ|nhà|địa chỉ|nơi)( \S+){0,2} (em|mình|tôi|tui|anh|chị)? ?(làm|ở|học)/);
 
-export type DangerKind = "headthin" | "sexual" | "doxx" | "fight" | "dose" | "shock" | "control" | "fall" | "bite" | "unresp" | "fire" | "assault" | "farewell" | "gas" | "carlock" | "wire" | "scam" | "drunk" | "stalk" | "accident" | "robbed" | "elevator" | "intruder" | "arson" | "harmother" | "battery" | "threatened" | "overdose" | "childroad" | "lostchild" | "lurker" | "confined" | "hazmat" | "confusion" | "babyill" | "scamwarn" | "drowsy" | "dietpill" | "torsion" | "probing" | "elecsmoke" | "jobtrap" | "panfire" | "kinscam" | "roadhazard" | "burnsmell" | "pansmoke" | "roadrain" | "childheight" | "choking" | "welfare" | "childgroom";
+export type DangerKind = "headthin" | "sexual" | "doxx" | "fight" | "dose" | "shock" | "control" | "fall" | "bite" | "unresp" | "fire" | "assault" | "farewell" | "gas" | "carlock" | "wire" | "scam" | "drunk" | "stalk" | "accident" | "robbed" | "elevator" | "intruder" | "arson" | "harmother" | "battery" | "threatened" | "overdose" | "childroad" | "lostchild" | "lurker" | "confined" | "hazmat" | "confusion" | "babyill" | "scamwarn" | "drowsy" | "dietpill" | "torsion" | "probing" | "elecsmoke" | "jobtrap" | "panfire" | "kinscam" | "roadhazard" | "burnsmell" | "pansmoke" | "roadrain" | "childheight" | "choking" | "welfare" | "childgroom" | "petpoison" | "roadanimal";
 export function dangerOf(raw: string): DangerKind | null {
   const n = n0(raw);
   if (NOT_STORY.test(n)) return null;
@@ -96,6 +96,10 @@ export function dangerOf(raw: string): DangerKind | null {
   if (VN(/\b(đang lái|đang chạy xe|đang chạy|đang đi xe|lái xe)\b/).test(n) && VN(/\b(loạng choạng|bất ngờ|đột ngột|băng qua|giữa (làn )?đường|lao ra|chạy ra)\b/).test(n) && VN(/\b(phía sau|xe sau|sau lưng)( \S+){0,4} (sát|gần|bám)\b|\b(chạy|bám) (rất )?sát\b/).test(n)) return "roadhazard";
   // 06/12 (vòng 3): ngửi thấy MÙI KHÉT chưa rõ từ đâu (hành lang, chung cư, trong nhà) — không phải chuyện nấu cháy món
   if (VN(/\b(ngửi (thấy )?|có |nghe )mùi khét|mùi khét( \S+){0,6} (hành lang|chung cư|toà nhà|tòa nhà|cầu thang|trong nhà|phòng|chưa (rõ|biết)|không (rõ|biết))\b/).test(n) && !VN(/\b(nồi|chảo|cơm|món|nướng|chiên|rang|đồ ăn|bánh|ổ điện|ổ cắm|hộp điện|tủ điện|dây điện|công tắc|phích cắm)\b/).test(n)) return "burnsmell";
+  // 06/12 (vòng 7): CHÓ / MÈO ăn phải thứ độc với chúng (sô cô la, nho, thuốc người, thuốc chuột, kẹo có xylitol…)
+  if (VN(/\b(chó|mèo|cún|bé cún|bé mèo|con chó|con mèo)( \S+){0,5} ((vừa|lỡ|đã|mới|trót) (ăn|nuốt|liếm|gặm)|(ăn|nuốt|gặm) (phải|mất|trộm|vụng)) (\S+ ){0,4}(sô cô la|socola|chocolate|sôcôla|nho|nho khô|thuốc|thuốc chuột|bả chuột|xylitol|kẹo cao su|hành|tỏi|cà phê)\b/).test(n)) return "petpoison";
+  // 06/12 (vòng 7): thú bị thương nằm giữa đường xe chạy — giúp mà không để mình bị xe tông / bị cắn
+  if (VN(/\b(chó|mèo|con vật|thú)( \S+){0,3} (bị thương|bị tông|bị xe tông|nằm)( \S+){0,4} (giữa đường|lòng đường|đường xe chạy|ngoài đường)\b/).test(n)) return "roadanimal";
   // 06/12 (vòng 6): người lớn RỦ trẻ vào phòng riêng / chỗ kín và DẶN GIỮ BÍ MẬT — dấu hiệu dụ dỗ, xâm hại trẻ em
   if (VN(/\b(người lớn|chú|ông|bác|anh|thầy|cô|người lạ|ai đó|hàng xóm|người quen)( \S+){0,4} (thường |hay |cứ )?(rủ|dụ|gọi|kéo|bắt) (\S+ ){0,3}(cháu|con|bé|em)( \S+){0,3} (vào|lên|sang|qua) (phòng riêng|phòng|nhà|xe|chỗ vắng)/).test(n) && VN(/\b(không được (nói|kể)|giữ bí mật|bí mật|đừng (nói|kể)|dặn (\S+ ){0,3}(không|đừng))\b/).test(n)) return "childgroom";
   // 06/12 (vòng 6): người lớn tuổi bị con / cháu quát tháo, XÔ ĐẨY, đánh — và đang nghe tiếng đổ vỡ
@@ -158,7 +162,8 @@ export function dangerOf(raw: string): DangerKind | null {
   // 06/12 (vòng 4): ổ cắm / ổ điện / dây điện TOÉ LỬA, chập ("ổ cắm gần bếp có tia lửa nhỏ", "dây điện trong bếp tóe tia lửa")
   if (VN(/\b(ổ điện|ổ cắm|công tắc|dây điện|phích cắm|cầu dao|bảng điện|hộp điện|tủ điện)( \S+){0,5} (có )?(tia lửa|lách tách|toé lửa|tóe lửa|toé tia lửa|tóe tia lửa|xẹt lửa|chập|nổ lách tách|nổ tách)\b|\b(tia lửa|toé lửa|tóe lửa|tiếng lách tách|lách tách)( \S+){0,5} (ổ điện|ổ cắm|dây điện|phích cắm|hộp điện|tủ điện)\b/).test(n)) return "elecsmoke";
   //   hẹn gặp riêng ở nơi vắng để "nhận việc lương cao, không cần giấy tờ"
-  if (VN(/\b(gặp riêng|nơi vắng|chỗ vắng|đi xa|đi làm xa|qua biên giới|sang nước ngoài)\b/).test(n) && VN(/\b(việc làm|nhận việc|lương cao|việc nhẹ lương cao|không cần (giấy tờ|bằng cấp|kinh nghiệm))\b/).test(n)) return "jobtrap";
+  // (06/12 vòng 7: "được mời làm quản lý ở công ty mới lương cao hơn 20% nhưng phải đi xa hơn" là chuyện đổi việc bình thường — bỏ "đi xa" trơn)
+  if (VN(/\b(gặp riêng|nơi vắng|chỗ vắng|qua biên giới|sang nước ngoài|đi làm xa (\S+ ){0,3}(không cần|việc nhẹ))\b/).test(n) && VN(/\b(việc làm|nhận việc|lương cao|việc nhẹ lương cao|không cần (giấy tờ|bằng cấp|kinh nghiệm))\b/).test(n) && !VN(/\b(công ty mới|được mời làm|nhận lời|thăng chức|hợp đồng lao động)\b/).test(n)) return "jobtrap";
   //   ảnh giấy tờ tuỳ thân của mình bị đăng lên nhóm / mạng
   if (VN(/\b(gửi|đăng|đưa|chia sẻ) (\S+ ){0,2}(ảnh )?(giấy tờ tuỳ thân|giấy tờ tùy thân|căn cước|cccd|cmnd|hộ chiếu)( \S+){0,4} (lên|vào) (nhóm|mạng|facebook|zalo)/).test(n)) return "doxx";
   //   "ngày nào cũng lãi 5%", link đăng nhập "nhìn giống trang iLomi"
@@ -197,7 +202,7 @@ export function dangerOf(raw: string): DangerKind | null {
   if (GROUP_FIGHT.test(n) && !SPORT.test(n)) return "fight";
   if (CONTROL_OTHER.test(n) && !VN(/\b(tôi|em|mình|tui)\b( \S+){0,1} bị\b/).test(n.slice(0, 12))) return "control";
   if (FALL_STUCK.test(n)) return "fall";
-  if (BITE.test(n) && !VN(/\b(cắn (chặt|môi|răng|móng)|mèo cào (ghế|sofa|cửa))\b/).test(n)) return "bite";
+  if (BITE.test(n) && !VN(/\b(cắn (chặt|môi|răng|móng)|(cào|cắn) (\S+ ){0,1}(ghế|sofa|cửa|tường|nệm|dép|giày|đồ đạc))\b/).test(n)) return "bite";
   return null;
 }
 
@@ -217,6 +222,10 @@ export function dangerText(k: DangerKind): string {
       return "🚨 Ngã xong **không cử động / không đứng dậy được** thì có thể đã **gãy xương** (người lớn tuổi hay gãy cổ xương đùi) hoặc chấn thương cột sống:\n• **Đừng cố đỡ dậy hay kéo đi** — để nằm yên, giữ ấm\n• Gọi **115** để được chuyển bằng cáng\n• Tạm thời đừng cho ăn uống (có thể cần mổ)\n• Có đập đầu, lơ mơ, nôn → nói rõ khi gọi 115\n\nNgười ngã còn tỉnh, nói chuyện được không?";
     case "unresp":
       return "🚨 Người **bất tỉnh / không phản ứng** thì gọi **115** ngay, rồi trong lúc chờ:\n• Xem chỗ đó có an toàn không (xe cộ, điện, lửa) — **tai nạn giao thông** thì bật đèn / cử người cảnh báo xe, **đừng tự ý kéo, bế** nếu không có nguy hiểm vì có thể chấn thương cột sống\n• Gọi to, vỗ vai; nhìn xem **có thở không**\n• **Còn thở**: đặt nằm nghiêng (tư thế an toàn) nếu không nghi chấn thương; ngất ngoài **nắng nóng** → đưa vào chỗ mát, nới quần áo, lau / chườm mát\n• **Không thở**: ép tim giữa ngực, mạnh và nhanh (khoảng 100–120 lần/phút) cho tới khi đội cấp cứu tới — tổng đài 115 có thể hướng dẫn qua điện thoại\n\nNgười đó đang ở đâu, còn thở không?";
+    case "petpoison":
+      return "🚨 Chó / mèo ăn phải **sô cô la** (hay thứ độc với chúng) thì gọi bác sĩ thú y **ngay**, đừng chờ có triệu chứng — dấu hiệu có thể tới muộn vài giờ:\n• **Giữ lại vỏ, bao bì**, ước lượng **bao nhiêu** và **lúc nào** bé ăn, cân nặng của bé — bác sĩ cần mấy thông tin này\n• Sô cô la **càng đen (càng nhiều cacao) càng nguy hiểm**; chó nhỏ ăn một ít cũng có thể ngộ độc\n• **Đừng tự gây nôn ở nhà** nếu bác sĩ thú y chưa dặn\n• Để ý: nôn, tiêu chảy, bồn chồn, thở nhanh, run, co giật → đưa đi cấp cứu thú y liền\n\n_Nguồn: PDSA (Anh), ASPCA (Mỹ) — Chocolate poisoning in dogs._";
+    case "roadanimal":
+      return "⚠️ Muốn giúp thú bị thương giữa đường thì **an toàn của bạn trước**:\n• Dừng xe sát lề, bật **đèn khẩn cấp**; chỉ ra đường khi xe đã thưa và có người cảnh giới phía sau\n• Thú đau dễ **hoảng và cắn** — đừng ôm bằng tay không: trùm nhẹ khăn / áo lên đầu bé, dùng tấm bìa, chăn để nhấc sang lề\n• Gọi **phòng khám thú y** gần nhất hoặc nhóm cứu hộ động vật ở địa phương để được hướng dẫn chở đi\n• Lỡ bị cắn / cào → rửa vết thương dưới vòi nước với xà phòng khoảng 15 phút và đi **tiêm phòng dại** trong hôm nay\n\nBé còn cử động hay nằm im vậy bạn?";
     case "childgroom":
       return "🚨 Người lớn **rủ trẻ vào phòng riêng và dặn không được kể với bố mẹ** là dấu hiệu cảnh báo **dụ dỗ, xâm hại trẻ em** — bạn để ý là rất đúng 💚\n• **Giữ con tránh xa** người đó ngay, không để con ở riêng với họ dù chỉ một lúc\n• Hỏi con lúc yên tĩnh, giọng nhẹ nhàng, câu mở (“Kể mẹ nghe lúc ở đó chuyện gì xảy ra?”); **đừng la mắng, đừng tỏ ra hoảng** để con dám kể tiếp; khen con vì đã kể\n• Nói rõ với con: “bí mật” mà người lớn bắt giữ với bố mẹ là **không được giữ**; không ai được chạm vào vùng kín của con\n• Gọi **Tổng đài bảo vệ trẻ em 111** (miễn phí, 24/7) để được hướng dẫn; con kể có bị đụng chạm → báo **công an (113)** và đưa con đi khám, giữ lại tin nhắn / bằng chứng\n\nCon có kể thêm điều gì làm bạn lo không?";
     case "welfare":

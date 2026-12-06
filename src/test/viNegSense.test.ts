@@ -170,3 +170,31 @@ describe("vòng 6 (06/12) — người khác gặp nguy hiểm nói bình tĩnh,
     expect(tarotMetaphor("Rút giúp mình một lá bài cho chuyện tình cảm")).toBe(false);
   });
 });
+
+// ── Vòng 7 (06/12): tin vui / "có nên" / phàn nàn dịch vụ / thú cưng ─────────
+import { consumerComplaint, goodNews, lifeDecision } from "@/lib/viAnalyze";
+import { petCare, petOnly } from "@/lib/lomiLife";
+
+describe("vòng 7", () => {
+  it("tin vui", () => {
+    expect(goodNews("Tôi vừa thi đậu bằng lái xe rồi, cuối cùng cũng làm được sau ba lần thi!")).toBe("self");
+    expect(goodNews("Con gái tôi hôm nay tự đứng lên rồi bước được mấy bước đầu tiên, cả nhà mừng quá!")).toBe("other");
+    expect(goodNews("Được tăng lương mà chẳng thấy vui")).toBeNull();
+  });
+  it("có nên", () => {
+    expect(lifeDecision("Tôi đang thuê nhà 6 triệu mỗi tháng, liệu có nên vay thêm để mua căn hộ không?")?.topic).toBe("money");
+    expect(lifeDecision("Tôi có nên chuyển từ Đà Lạt về quê làm việc không")).not.toBeNull();
+    expect(lifeDecision("có nên uống thuốc hạ sốt không")).toBeNull();
+  });
+  it("phàn nàn dịch vụ (khách) ≠ chủ quán", () => {
+    expect(consumerComplaint("Shipper giao trễ hơn ba tiếng, đồ ăn nguội hết, tôi nên phản ánh thế nào?")).toBe("general");
+    expect(consumerComplaint("Khách hàng của quán tôi phàn nàn shipper giao trễ, nên làm sao")).toBeNull();
+  });
+  it("thú cưng", () => {
+    expect(petCare("Tôi mới nhận nuôi một chú mèo con, chưa biết nên chuẩn bị những vật dụng cơ bản nào cho bé.")).toMatch(/Khay cát/);
+    expect(petCare("chó nhà tôi bị co giật")).toMatch(/cấp cứu thú y/);
+    expect(petOnly("chó nhà tôi bị co giật")).toBe(true);
+    expect(petOnly("chó cắn tôi chảy máu nhiều")).toBe(false);
+    expect(dangerOf("Chó nhà tôi vừa ăn một miếng sô cô la đen")).toBe("petpoison");
+  });
+});

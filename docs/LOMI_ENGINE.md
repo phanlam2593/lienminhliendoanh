@@ -107,3 +107,12 @@ Gốc lỗi "hỏi A trả lời B" vòng gpt_d5100: mỗi lớp tự xử lý p
 - "quán tính / quán quân / quán xuyến" không phải tìm quán; FAQ không bắt câu vật lý.
 - viSense thêm "máy tính" (dùng app trên máy tính ↔ ngồi máy tính mỏi mắt) và "feedback / nhận xét / đánh giá" (khách ↔ sếp nhận xét).
 - Trò chuyện: khen / chê câu trả lời, làm quen lần đầu, hỏi nhiều có phiền không, xin nói chuyện nhẹ nhàng.
+
+## Vòng 7 (06/12) — tin vui, "có nên", phàn nàn dịch vụ, thú cưng (bộ GPT-5700)
+
+- `viAnalyze.goodNews / lifeDecision / consumerComplaint` + `lib/lomiLife.ts` (`lifeReply`, `petCare`, `petOnly`). Gọi SỚM trong `send()` ngay sau `writeReply` (trước FAQ / tìm chỗ / tư vấn chủ quán) và gọi lại ở cửa ra khi lời đáp lạc mảng.
+- Thú cưng: bệnh vặt → khi nào đưa thú y, không cho uống thuốc người; hành vi (sủa…); mới nuôi → đồ cơ bản. `petOnly`: triệu chứng của CHÓ/MÈO ("co giật", "khó thở") không đi vào thẻ cấp cứu người.
+- lomiDanger: `petpoison` (chó/mèo ăn sô cô la, nho, thuốc… — gọi thú y ngay, không tự gây nôn; nguồn PDSA/ASPCA), `roadanimal`; BITE nới khoảng cách ("chó nhà tôi vừa cắn một bé"); `jobtrap` bỏ "đi xa" trơn + loại trừ "công ty mới / được mời làm".
+- Bẫy regex: từ ngắn ("ăn", "ho") phải có ranh giới từ — "ăn" trong "căn hộ", "ho" trong "cho".
+- j5700: 41.8 → 67.1%. Còn lại phần lớn là nhãn "askback" cho câu "có nên" (Lomi đáp khung cân nhắc + hỏi lại, dài > 260 ký tự nên bộ chấm không tính là hỏi lại). Holdouts giữ nguyên.
+- "có nên…" và thú cưng ốm chỉ thay khi lời đáp lạc mảng (không thay lời tâm sự / tarot / thẻ thú cưng có sẵn); gọi sớm chỉ cho tin vui, phàn nàn dịch vụ, thú cưng hành vi / mới nuôi / nguy cấp.

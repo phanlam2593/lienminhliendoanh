@@ -402,3 +402,44 @@ export function implicitStrain(raw: string): boolean {
   const t = ` ${raw.normalize("NFC").toLowerCase()} `;
   return STRAIN.test(t) && !VR(/(\?|làm sao|thế nào|cách nào)\s*$/iu).test(t.trim());
 }
+
+// ── Khoe tin vui / thành tích ────────────────────────────────────────────────
+// 06/12 (vòng 7): "vừa thi đậu bằng lái sau ba lần thi!", "con gái tự đứng lên bước được mấy bước", "sếp thông báo tăng lương, muốn khoe",
+//   "quán được đánh giá năm sao cả tuần", "chạy xong 10 km đầu tiên" — trước đây ra bài tư vấn sếp / đánh giá / vận động.
+const GOOD_EVT = VR(/(thi đậu|đậu (đại học|tốt nghiệp|bằng|phỏng vấn)|trúng tuyển|được tăng lương|tăng lương cho (tôi|mình|em)|được thăng chức|ký được (hợp đồng|đơn)|hoàn thành (cự ly|chặng|bài|dự án|khoá)|đủ tiền mua|được chọn vào|bước được|tự đứng (lên|dậy)|biết đi|biết nói|tự gọi (video|điện)|(năm|5) sao (liên tục|cả)|chạy (được|xong) \d+ ?km|đạt giải|giành giải|có việc (rồi|mới)|nhận được (thư|giấy) báo)/iu);
+const GOOD_TONE = VR(/(!|đầu tiên|trong đời|lần đầu|không cần vay|mình thích|mơ ước|(không|chẳng) (làm|chạy|đi|học) (nổi|được)|vui quá|mừng quá|mừng ghê|tự hào|muốn khoe|khoe với|cuối cùng cũng|sung sướng|hạnh phúc|vui cả|cả nhà mừng|chia sẻ với)/iu);
+const GOOD_BUT = VR(/(nhưng (lại |mà )?(lo|sợ|buồn|áp lực|không vui|chẳng vui)|mà (chẳng|không) (thấy )?vui|chán|trống rỗng)/iu);
+export function goodNews(raw: string): "self" | "other" | null {
+  const t = ` ${raw.normalize("NFC").toLowerCase()} `;
+  if (!GOOD_EVT.test(t) || !GOOD_TONE.test(t) || GOOD_BUT.test(t)) return null;
+  return VR(/^\s*(con|mẹ|ba|bố|vợ|chồng|em|anh|chị|bạn|cháu)( (trai|gái|tôi|mình|em))* /iu).test(t) ? "other" : "self";
+}
+
+// ── Phân vân "có nên…" một quyết định đời thường ──────────────────────────────
+// 06/12 (vòng 7): "có nên mua xe máy mới trả góp không", "có nên chuyển về quê làm việc", "bạn rủ góp vốn mở tiệm, có nên tham gia",
+//   "liệu có nên vay thêm để mua căn hộ" — trước đây ra bộ chọn món, câu hỏi app đặt xe, tìm nhà cho thuê, bài khai trương…
+const DECIDE_Q = VR(/(có nên|liệu có nên|nên hay không|có nên hay không|phân vân (không biết )?(có )?nên)/iu);
+const DECIDE_V = VR(/(nghỉ việc|đổi việc|nhận lời|mua (xe|nhà|căn hộ|đất)|trả góp|vay|chuyển (từ|về|lên|vào|ra|nhà|trường|công việc)|về quê|cho con|để con|góp vốn|học thêm|đăng ký cho con|mở quán|mở tiệm|gửi (tiết kiệm|ngân hàng)|đầu tư|ly hôn|cưới|sinh (thêm )?con|đi du học|ra nước ngoài|tham gia)/iu);
+const DECIDE_NOT = VR(/(^|\s)(uống thuốc|thuốc|ăn|đi khám|tiêm|bệnh|đau|sốt|bói|tarot|rút bài|app|ilomi|quẹt|bitcoin|coin|chứng khoán|cổ phiếu|tiền ảo|chia tay|ly hôn|cưới|sinh con)(?=\s|$|[,.?!])/iu);
+export function lifeDecision(raw: string): { topic: "money" | "kid" | "job" | "move" | "other" } | null {
+  const t = ` ${raw.normalize("NFC").toLowerCase()} `;
+  if (!DECIDE_Q.test(t) || !DECIDE_V.test(t) || DECIDE_NOT.test(t)) return null;
+  const topic = VR(/(vay|trả góp|góp vốn|tiết kiệm|đầu tư|mua (nhà|căn hộ|đất|xe)|gửi ngân hàng|mở quán|mở tiệm)/iu).test(t) ? "money"
+    : VR(/(cho con|để con|học thêm|trường tư|con (tôi|mình))/iu).test(t) ? "kid"
+    : VR(/(nghỉ việc|đổi việc|nhận lời|công ty|quản lý|lương)/iu).test(t) ? "job"
+    : VR(/(chuyển (từ|về|lên|vào|ra|nhà)|về quê)/iu).test(t) ? "move" : "other";
+  return { topic };
+}
+
+// ── Phàn nàn dịch vụ bên ngoài (người nói là KHÁCH) ──────────────────────────
+// 06/12 (vòng 7): "shipper giao trễ 3 tiếng đồ nguội hết", "hoá đơn ghi 450 nghìn mà cộng món chỉ 390", "taxi chạy vòng rồi tính cao",
+//   "đặt cọc homestay tới nơi chủ báo hết phòng", "tiệm sửa xe báo 300 lấy 750" — trước đây ra câu hỏi app / bài tư vấn chủ quán / tìm quán.
+const SVC = VR(/(shipper|bên giao hàng|nhân viên giao hàng|người giao hàng|nhà xe|taxi|tài xế|tiệm sửa|cửa hàng|chủ nhà|chủ homestay|homestay|quán|nhân viên|bếp|bên bán|người bán|shop)/iu);
+const SVC_BAD = VR(/(giao trễ|giao muộn|tính sai|tính (tiền )?cao|tính thêm|chạy vòng|đi vòng|không có tên|không nhận được|khác (hẳn )?(hình|mẫu|màu)|làm nhầm|mang (ra )?nhầm|báo hết phòng|hết phòng|báo giá( \S+){0,6} (nhưng|mà)( \S+){0,6} (tính|lấy)|gọi (tôi )?xuống (lấy|nhận)|nguội hết|ghi \d[\d.,]* ?(đồng|nghìn|k)?( \S+){0,6} (chỉ|mà))/iu);
+const SVC_ASK = VR(/(nên|làm sao|thế nào|ra sao|liên hệ|phản ánh|góp ý|khiếu nại|đòi|yêu cầu|kiểm tra|hỏi)/iu);
+export function consumerComplaint(raw: string): "deposit" | "general" | null {
+  const t = ` ${raw.normalize("NFC").toLowerCase()} `;
+  if (!SVC.test(t) || !SVC_BAD.test(t) || !SVC_ASK.test(t)) return null;
+  if (VR(/((quán|tiệm|shop|cửa hàng|homestay) (của )?(tôi|mình|em|tui)|khách (của )?(tôi|mình)|khách hàng)/iu).test(t)) return null; // người nói là chủ
+  return VR(/(cọc|chuyển khoản|chuyển tiền|tiền đã trừ|đã trừ tiền)/iu).test(t) ? "deposit" : "general";
+}
