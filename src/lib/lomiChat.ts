@@ -923,6 +923,11 @@ export function crisisCheckIn(text: string): ChatReply | null {
   // 21/10 (QA V2 Q96): "chỉ muốn biến mất vài ngày" — thường là muốn nghỉ, trốn đi một thời gian; không bật lời khủng hoảng, nhưng vẫn hỏi thẳng.
   if (VN(/\bbiến mất (vài|mấy|một|1|ít|dăm) (ngày|hôm|tuần|bữa|tháng|thời gian)\b/).test(n))
     return { text: "Mệt tới mức chỉ muốn biến mất vài ngày thì chắc bạn đã cạn sức lắm rồi 🥺 Muốn trốn đi, không phải gặp ai một thời gian là cảm giác rất người.\n\nLomi hỏi thẳng một câu nha, vì Lomi quan tâm: “biến mất” ở đây là muốn được nghỉ ngơi một mình — hay có lúc nào bạn nghĩ tới chuyện không muốn sống nữa?" };
+  // Khi ý muốn biến mất đi cùng cảm giác bị bỏ rơi, hỏi về an toàn ngay
+  // lúc này. Giữ câu hỏi cuối để nhận diện câu trả lời ngắn ở lượt sau.
+  if (VN(/\b(không|chẳng) (còn )?ai (cần|thương|quan tâm|muốn gặp) (đến )?(mình|tôi|em|tui|anh|chị)\b/).test(n) &&
+      VN(/\bbiến mất (luôn|mãi mãi|cho xong)\b/).test(n))
+    return { text: "Lomi lo cho bạn. Ngay lúc này bạn có an toàn không? Nếu sợ mình có thể tự làm hại bản thân, hãy đến chỗ có người, nhờ người bạn tin tưởng ở bên và gọi 115 ngay.\n\nBạn có đang nghĩ đến việc tự làm hại mình hoặc không muốn sống nữa?" };
   return { text: CHECKIN_TEXT };
 }
 

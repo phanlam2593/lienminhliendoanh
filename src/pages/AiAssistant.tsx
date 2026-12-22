@@ -13,7 +13,7 @@ import { claudeEligible, isHardOff, markClaudeOff, OFF_TOPIC_REPLY, offTopic, pa
 import { useAuth } from "@/lib/auth";
 import { aiInvoke, lomiAiOn } from "@/lib/lomiAi";
 import { recipeFollow } from "@/lib/lomiCookFollow";
-import { preFixVi, requestedClause, readVi, resetViDocs, routeVi } from "@/lib/viCore";
+import { preFixVi, topicSwitch, requestedClause, readVi, resetViDocs, routeVi } from "@/lib/viCore";
 import { dangerOf, dangerText } from "@/lib/lomiDanger";
 import { cookTip, rawFoodTip } from "@/lib/lomiCookTips";
 import { nutrientReply as deficiencyReply, deficiencyHint } from "@/lib/lomiDeficiency";
@@ -232,6 +232,7 @@ function setShortPref(uid: string, on: boolean) {
 // local = câu hỏi/đáp trả lời ngay trên máy từ danh sách soạn sẵn (lomiFaq) — không gọi AI, không tính lượt,
 // và không gửi kèm làm ngữ cảnh khi gọi AI. ask = câu gốc (để bấm "Hỏi Lomi AI" nếu muốn hỏi sâu hơn).
 type Msg = {
+  startsTopic?: boolean;
   role: "user" | "assistant";
   content: string;
   /** 09/10: Lomi vừa đáp chuyện của một người / con vật ("mẹ anh", "con mèo nhà anh") — câu sau lược chủ ngữ vẫn là nói về người đó. */
@@ -636,7 +637,11 @@ export function AiChat({
   const { t } = useLanguage();
   const { user, profile, isAdmin } = useAuth();
   const [quota, setQuota] = useState<Quota | null>(null);
-  const [msgs, setMsgs] = useState<Msg[]>([]);
+  const [history, setMsgs] = useState<Msg[]>([]);
+  // Chỉ giới hạn ngữ cảnh suy luận. Giữ đủ tin cho giao diện, phản hồi và lưu trữ.
+  const boundary = history.map((m) => !!m.startsTopic).lastIndexOf(true);
+  let msgs = boundary < 0 ? history : history.slice(boundary);
+  let topicMessage: string | undefined;
   // Nút ⁉️ (01/10): tin Lomi đang được báo cáo (vị trí trong msgs).
   const [fbIdx, setFbIdx] = useState<number | null>(null);
   // 27/11 tối (Kir duyệt): AI tự bật, không hỏi đồng ý — lần đầu Lomi nhờ AI trả lời thì báo một lần (chỉ nút OK).
@@ -728,7 +733,7 @@ export function AiChat({
 
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
-  }, [msgs.length, busy]);
+  }, [history.length, busy]);
 
   // 20/10 (audit): hook phải gọi TRƯỚC lần return sớm — trước đây useRef nằm sau dòng này, đăng nhập / đăng xuất khi khung chat đang mở
   //   làm React báo "rendered more hooks than during the previous render" và khung chat sập.
@@ -883,7 +888,9 @@ export function AiChat({
       const li = add.map((m) => m.role).lastIndexOf("assistant");
       add = add.map((m, i) => (i === li ? { ...m, content: `${m.content}\n\n💬 Còn ý “${sp}” — bấm nút bên dưới để Lomi trả lời tiếp nha.`, quick: [sp, ...(m.quick ?? []).slice(0, 2)] } : m));
     }
-    const next = [...msgs, ...add];
+    const original = topicMessage;
+    if (original) add = add.map((m) => m.role === "user" ? { ...m, content: original, startsTopic: true } : m);
+    const next = [...history, ...add];
     setMsgs(next);
     saveHistory(user.id, next);
     return next;
@@ -2481,11 +2488,19 @@ export function AiChat({
       }
       const pre = raw.normalize("NFC").match(/^\s*(?:(?:thôi\s+)?(?:cảm ơn|cám ơn|thanks|thank you)[^,.!?]{0,25}?[,.!]?\s*(?:nhưng mà|nhưng|mà)\s+)?(?:(?:lomi|bạn)\s*(?:ơi)?\s*,?\s*)?(?:cho\s+(?:mình|em|tôi|tui|anh|chị|cháu|con)\s+hỏi|(?:mình|em|tôi|tui|anh|chị|cháu|con)\s+(?:muốn|cần)\s+hỏi)(?:\s+(?:thêm|chút|xíu|tí))?\s+về\s+(.{2,})$/iu);
       // ("Thôi bỏ qua, tối nay quanh Hồ Tây có quán bún nào ngon?", "Giờ bỏ bài đi, gợi ý món tối…", "Chuyện khác hoàn toàn nha: …" — đổi chủ đề)
-      const sw = raw.normalize("NFC").match(/^\s*(?:thôi|giờ|ok|okie)?\s*(?:bỏ qua(?: chuyện (?:nhà|đó|này|kia|đó đi|cũ))?|bỏ chủ đề (?:đó|này|kia)(?: đi)?(?: nha| nhé)?|bỏ đi|bỏ bài đi|bỏ vụ app(?: đi)?(?: nha| nhé)?|thôi bỏ đi|chuyển đề tài(?: nha| nhé)?|nói chuyện khác(?: đi)?|chuyện khác(?: hoàn toàn)?(?: nha| nhé)?|đổi chủ đề(?: nha| nhé)?)\s*[,.:!]\s*(\S+(?:\s+\S+){2,})$/iu);
-      if (sw) {
-        raw = sw[1].trim();
+      const nextTopic = topicSwitch(raw);
+      if (nextTopic !== null && !riskRef.current?.any && !dangerOf(raw) && !urgentOf(raw) &&
+          !crisisReply(raw, lang) && !crisisCheckIn(raw) && !harmOf(raw, null) && !emKindIn(raw)) {
+        topicMessage = typed;
+        msgs = [];
+        carryRef.current = null;
+        splitRef.current = null;
+        raw = nextTopic;
         typedFix = raw;
         coreRef.current = raw;
+        if (!raw || /^(?:vậy )?(?:có nên|có được|được|nên làm thế) không[?.!]*$/iu.test(raw))
+          return localReply(typed, { role: "assistant", local: true, routed: "topic-clarify",
+            content: raw ? "Bạn đang cân nhắc làm gì vậy? Kể Lomi nghe cụ thể hơn nhé." : "Mình đổi chuyện nhé. Bạn muốn nói về điều gì tiếp theo?" });
       }
       if (pre && !/(chuyện|việc) (của )?(mình|em|tôi|tui)/iu.test(pre[1]) && !/^(thuốc|cách|vụ|chuyện|cái)\s/iu.test(pre[1].trim())) {
         raw = pre[1].trim();
@@ -5742,7 +5757,7 @@ export function AiChat({
         <div className="flex-1 min-w-0">
           <div className="font-bold text-sm">{t("ai.title")}</div>
         </div>
-        {msgs.length > 0 && (
+        {history.length > 0 && (
           <button
             type="button"
             onClick={() => {
@@ -5808,12 +5823,12 @@ export function AiChat({
       <div className="flex-1 overflow-y-auto p-3 space-y-3" onClick={() => showTop && setShowTop(false)}>
         {/* Lời chào luôn nằm đầu khung chat (01/10, theo ý Kir) — bấm gợi ý thì trả lời nối tiếp bên dưới,
             không đổi màn hình. */}
-        <div className={cn("text-center px-6 space-y-2", msgs.length === 0 ? "min-h-[70%] flex flex-col items-center justify-center" : "pt-4 pb-2")}>
+        <div className={cn("text-center px-6 space-y-2", history.length === 0 ? "min-h-[70%] flex flex-col items-center justify-center" : "pt-4 pb-2")}>
           <LomiMascot size={64} className="mx-auto" track />
           <p className="text-base font-bold leading-snug">{en ? t("ai.welcome") : greetLine}</p>
         </div>
-        {msgs.length === 0 ? null : (
-          msgs.map((m, i) => (
+        {history.length === 0 ? null : (
+          history.map((m, i) => (
             <div key={i} className={cn("flex flex-col", m.role === "user" ? "items-end" : "items-start")}>
               {m.role === "user" && parseStickerToken(m.content) ? (
                 <img src={stickerUrl(parseStickerToken(m.content)!)} alt="Sticker" className="w-24 h-auto" />
@@ -5860,7 +5875,7 @@ export function AiChat({
               </>
               )}
               {m.places && <LomiPlaceCards places={m.places} />}
-              {m.quick && i === msgs.length - 1 && !busy && <QuickReplies items={m.quick} onPick={(v) => void send(v)} />}
+              {m.quick && i === history.length - 1 && !busy && <QuickReplies items={m.quick} onPick={(v) => void send(v)} />}
               {m.role === "assistant" && m.local && (
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1 ml-1 text-[11px] text-muted-foreground">
                   {m.note === "member" && (
@@ -5868,7 +5883,7 @@ export function AiChat({
                       {t("offers.viewMembership")} ›
                     </button>
                   )}
-                  {m.tarot && i === msgs.length - 1 && (
+                  {m.tarot && i === history.length - 1 && (
                     <>
                       {!!m.tarot.question && m.tarot.cards.length > 1 && (
                         <button onClick={() => void send(en ? "One more card" : "Rút thêm 1 lá")} className="font-semibold text-primary">
@@ -5888,7 +5903,7 @@ export function AiChat({
                     </>
                   )}
                   {/* 25/11 (Kir): bỏ nút 💡 Dạy Lomi — câu bí vẫn tự ghi vào lomi_unanswered để ban quản trị xem. */}
-                  {AI_ENABLED && !m.note && m.ask && quota?.member && left !== 0 && i === msgs.length - 1 && (
+                  {AI_ENABLED && !m.note && m.ask && quota?.member && left !== 0 && i === history.length - 1 && (
                     <button onClick={() => void send(m.ask!, true)} className="font-semibold text-primary">
                       {t("ai.askAi")}
                     </button>
@@ -5975,8 +5990,8 @@ export function AiChat({
             disabled={fbBusy}
             onClick={async () => {
               if (fbIdx === null) return;
-              const m = msgs[fbIdx];
-              const um = [...msgs.slice(0, fbIdx)].reverse().find((x) => x.role === "user");
+              const m = history[fbIdx];
+              const um = [...history.slice(0, fbIdx)].reverse().find((x) => x.role === "user");
               // Câu người dùng gõ NGUYÊN VĂN là nguồn gốc — không gửi câu đã chuẩn hoá.
               const askedQ = um?.raw ?? um?.content ?? "";
               setFbBusy(true);

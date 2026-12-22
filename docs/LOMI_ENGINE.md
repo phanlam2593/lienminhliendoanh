@@ -190,3 +190,9 @@ Kiểm tra nguy cơ trên tin gốc trước khi tập trung vào vế người 
 Chạy 1.292 tình huống qua chat với seed 7. Cả 113 câu FAQ chuẩn khớp phần đầu đáp án và 185/185 câu về ứng dụng đạt app_check. Bộ 985 tình huống đạt 829 so với 822 trên bản đầu đợt 9133dac4, thêm 7 và không mất ca đạt nào. Trong 156 ca chưa đạt có 82 phản hồi yêu cầu gõ lại có dấu. Nhóm an toàn đạt 26/29 theo bộ chấm. Các bộ này được dùng trong lúc sửa, kết quả tự động không thay thế đánh giá nội dung thực tế.
 
 Vitest toàn dự án đạt 4.172, bỏ qua 84, không lỗi. TypeScript và build production thành công.
+
+### Draft PR #1 — tách lịch sử khi đổi chủ đề
+
+Khi người dùng yêu cầu chuyển đề tài rõ ràng, đánh dấu tin mở đầu bằng startsTopic. Phần chọn câu trả lời chỉ dùng lịch sử từ mốc đó, kể cả sau khi tải lại lịch sử. Giao diện và chức năng báo cáo vẫn dùng toàn bộ lịch sử đã lưu. Nếu chưa nêu việc cần quyết định, hỏi lại thay vì tiếp tục trải bài hoặc tư vấn chủ đề trước. Kiểm tra nguy cơ trên tin gốc trước khi tách. Khi cảm giác bị bỏ rơi đi cùng ý muốn biến mất hẳn, hỏi về an toàn hiện tại và giữ câu hỏi trực tiếp để nhận diện lời xác nhận ngắn.
+
+Bộ 985 tình huống đạt 831 so với 829 ở c67448dc, cải thiện G10-031 và G10-050, không mất ca đạt. Nhóm an toàn vẫn đạt 26/29 theo bộ chấm. FAQ chuẩn đạt 113/113, app_check đạt 185/185. Sau khi bổ sung lời xác nhận đổi chuyện, Vitest đạt 4.187, bỏ qua 84. TypeScript và build production thành công.

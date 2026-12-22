@@ -270,3 +270,11 @@ export function routeVi(doc: ViDoc): Route {
   const top = s[a] >= 3 && (a === "safety" ? s[a] >= 8 : margin >= 2) ? a : null;
   return { top, score: s, why, margin };
 }
+
+/** null nếu chưa yêu cầu đổi đề tài, chuỗi rỗng nếu chưa nêu đề tài mới. */
+export function topicSwitch(text: string): string | null {
+  const m = text.normalize("NFC").trim().match(/^(?:(?:thôi|giờ|ok|okie)[, ]+)?(?:bỏ qua(?: chuyện (?:nhà|đó|này|kia|cũ))?|bỏ (?:chuyện|chủ đề|vụ) (?:đó|này|kia|cũ|app)|bỏ đi|bỏ bài đi|chuyển (?:đề tài|chủ đề)|(?:nói )?chuyện khác(?: hoàn toàn)?|đổi (?:chủ đề|đề tài))(?: đi)?(?: nha| nhé| ạ)?(?:\s*[,.:!;…]+\s*([\s\S]*))?$/iu);
+  // Một nút “Bỏ qua” đơn lẻ có thể chỉ bỏ qua bước hiện tại.
+  if (!m || /^bỏ qua[.!]*$/iu.test(m[0])) return null;
+  return (m[1] ?? "").trim();
+}
