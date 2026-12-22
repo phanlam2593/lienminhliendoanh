@@ -167,3 +167,10 @@ Gốc lỗi "hỏi A trả lời B" vòng gpt_d5100: mỗi lớp tự xử lý p
 - Hỏi thuốc ở thẻ sơ cứu (kind other) mà nguồn có nêu thuốc không kê đơn → nói thẳng "nguồn có nêu, để tham khảo, hỏi dược sĩ" thay vì "không kê thuốc" rồi liệt kê. Thẻ bệnh khác giữ câu cũ.
 - dangerReply: "không gây tử vong" không còn bị đọc thành nặng.
 - TRUSTED thêm msdmanuals.com, dermnetnz.org, redcross.org, ucsd.edu.
+
+## Draft PR #1 — Ngữ cảnh hỏi đáp FAQ
+
+- Ưu tiên câu hỏi độc lập. Khi câu bị lược đối tượng, đối chiếu phần còn lại với cụm từ của FAQ trước. Khi hạ ngưỡng trong cùng nhóm, yêu cầu bằng chứng khớp trực tiếp từ lượt hiện tại.
+- Tách chủ đề bị phủ định khỏi mô tả sự cố. Không suy ra tài khoản bị xóa hoặc bị chiếm chỉ vì người dùng muốn lấy lại mật khẩu hoặc chưa nhận email.
+- So sánh số theo đơn vị, bỏ kết luận từ chối của lượt trước khi người dùng đổi số. Chỉ biết giới hạn tối đa chưa đủ để xác nhận còn chỗ.
+- Kiểm tra qua khung chat trong lomiFaqConversation.test.tsx và kiểm tra luật trong lomiFaqAudit01.test.ts. Vitest toàn dự án đạt 3.630, bỏ qua 84, không lỗi. Build production thành công. Bản sao APP_KNOWLEDGE được đồng bộ cục bộ cho hai câu về cập nhật và lỗi ứng dụng.

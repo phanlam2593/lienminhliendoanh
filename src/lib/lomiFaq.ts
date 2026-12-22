@@ -12,7 +12,7 @@ import { dangerOf } from "@/lib/lomiDanger";
 import { cookTip } from "@/lib/lomiCookTips";
 import { registerVi, VN } from "@/lib/viMatch";
 import { APP, maskStrict } from "@/lib/lomiAccent";
-import { VR, dropCorrected } from "@/lib/viMatch";
+import { VR, dropCorrected, dropNegated } from "@/lib/viMatch";
 import { bizAct, bodyComplaint, otherOwner } from "@/lib/viAnalyze";
 import { faqNearest } from "@/lib/lomiFaqSem";
 import { offSenseMask, offSenseWords } from "@/lib/viSense";
@@ -660,7 +660,7 @@ const accKey = (w: string) => `${normalizeVi(w)}|${[...w.normalize("NFD")].filte
 function accVocab(t: string): Map<string, Set<string>> {
   const m = new Map<string, Set<string>>();
   for (const w of t.normalize("NFC").toLowerCase().match(/\p{L}+/gu) ?? []) {
-    if (!/[^\x00-\x7F]/.test(w)) continue;
+    if (!/\P{ASCII}/u.test(w)) continue;
     const b = normalizeVi(w);
     if (!m.has(b)) m.set(b, new Set());
     m.get(b)!.add(accKey(w));
@@ -673,9 +673,9 @@ function accClash(qAcc: Map<string, string>, acc: Map<string, Set<string>>, w: s
   const forms = acc.get(w);
   return !!forms && !forms.has(a);
 }
-export function scoreAll(text0: string): { f: Faq; score: number; cover: number }[] {
+export function scoreAll(text0: string, exactOnly = false): { f: Faq; score: number; cover: number }[] {
   const qAcc = new Map<string, string>();
-  for (const w of text0.normalize("NFC").toLowerCase().match(/\p{L}+/gu) ?? []) if (/[^\x00-\x7F]/.test(w)) qAcc.set(normalizeVi(w), accKey(w));
+  for (const w of text0.normalize("NFC").toLowerCase().match(/\p{L}+/gu) ?? []) if (/\P{ASCII}/u.test(w)) qAcc.set(normalizeVi(w), accKey(w));
   // 11/10: "đau chân lắm" gõ có dấu không phải hỏi cách "chặn" người dùng (bỏ dấu thì trùng) — lib/lomiAccent.
   const text = maskStrict(text0, APP);
   const n = ` ${canon(text)} `;
@@ -697,7 +697,7 @@ export function scoreAll(text0: string): { f: Faq; score: number; cover: number 
       for (const w of qt) {
         if (accClash(qAcc, acc, w)) continue;
         if (toks.has(w)) hit++;
-        else if (w.length >= 4) for (const t of toks) if (near(w, t)) { hit += 0.8; break; }
+        else if (!exactOnly && w.length >= 4) for (const t of toks) if (near(w, t)) { hit += 0.8; break; }
       }
       for (let i = 0; i + 1 < qt.length; i++) if (ft.includes(` ${qt[i]} ${qt[i + 1]} `)) score += 1.5;
       const cover = hit / qt.length;
@@ -724,6 +724,9 @@ const FAQ_NEED: Record<string, RegExp> = {
   // 27/11 (bộ ChatGPT): "đi phỏng vấn mà hỏi mức lương mong muốn thì trả lời sao" từng ra cách dùng Quẹt; "thi rớt đại học có được đăng ký xét
   //   tuyển cao đẳng không" từng ra cách đăng ký tài khoản — hai câu này phải nhắc tới app / tài khoản.
   quetjob: /\b(quet|app|ilomi|dang tin|dang bai|muc|tim viec|viec lam them|lam them|tuyen nguoi|tuyen nhan vien|xin viec|kiem viec)\b/,
+  // Không suy ra sự cố chỉ từ động từ chung ("lấy lại", "không nhận").
+  deleterestore: /\b(xoa|khoi phuc tai khoan|mo lai tai khoan|deleted|restore)\b/,
+  hacked: /\b(hack|hacked|may la|thiet bi la|dang nhap la|nguoi la|bi chiem|dung trom|nguoi khac|ai do|lo mat khau|khong nhan ra|trai phep|someone else)\b/,
   register: /\b(tai khoan|app|ilomi|dang nhap|nick|acc|account|thanh vien|ung dung)\b/,
   ridprice: /\b(xe|cuoc|chuyen (xe|di)|dat chuyen|huy chuyen|giao|ship|tai xe|km|dua don|dat xe|grab|taxi|cho nguoi|cho hang|van chuyen|gia app|gia cuoi cung)\b/,
   claimexp: /\b(ma|uu dai|voucher|khuyen mai|code|giam gia|da nhan|nhan lai)\b/,
@@ -779,6 +782,14 @@ export function faqNeedOk(id: string, text: string): boolean {
   const need = FAQ_NEED[id];
   return !need || need.test(` ${normalizeVi(text.normalize("NFC").replace(/(^|\s)mà(?=\s|$)/giu, " "))} `);
 }
+// Chỉ gạt chủ đề bị chối. "Không thấy thông báo", "không có email"
+// là mô tả sự cố, cần giữ phủ định để chọn đúng hướng dẫn.
+function faqIntent(input: string): string {
+  const text = dropCorrected(input);
+  return /(?:^|\s)(?:không|chẳng|chả|hông|khong|ko|k)\s+(?:(?:muốn|cần)\s+)?(?:hỏi|hoi|nói|noi|bàn)\s/iu.test(text)
+    ? dropNegated(text) : text;
+}
+
 export function matchFaq(text0: string): Faq | null {
   // 06/12: chữ nhiều nghĩa đang mang nghĩa ngoài app ("mỗi lần mẹ GỌI ĐIỆN tôi không muốn bắt máy") — bảng nghĩa chung lib/viSense
   // 06/12 (vòng 4): chuyện NGOÀI ĐỜI ở Đà Lạt (đi bộ buổi sáng trời lạnh, gửi xe đi chợ đêm, đèo, săn mây, mua đặc sản) mà không nhắc thứ gì
@@ -788,11 +799,12 @@ export function matchFaq(text0: string): Faq | null {
   if (lightStory(text0) && !/[?]|\b(sao|thế nào|làm sao|được không|ở đâu|không)\s*[?!.…]*\s*$/iu.test(text0.normalize("NFC").trim())) return null;
   // 06/12 (vòng 11): "chỉ muốn biến mất khỏi mọi cuộc trò chuyện", "nằm im không muốn ăn" — nói cảm xúc, không phải hỏi xoá cuộc trò chuyện
   if (VN(/\b(muốn biến mất|biến mất khỏi|không muốn (gặp ai|nói chuyện với ai|tồn tại)|chẳng muốn gặp ai)\b/).test(` ${normalizeVi(text0)} `) && !VN(/\b(tin nhắn|bài|ảnh|app|ilomi)\b/).test(` ${normalizeVi(text0)} `)) return null;
-  const text = offSenseMask(dropCorrected(text0), "app"); // (phần đính chính "chứ không phải…" cũng bỏ — viMatch.dropCorrected)
+  const intent = faqIntent(text0);
+  const text = offSenseMask(intent, "app"); // (phần đính chính "chứ không phải…" cũng bỏ — viMatch.dropCorrected)
   if (!text.trim()) return null;
   // (06/12 vòng 5: chữ dính tới app trong câu đều đang mang nghĩa ngoài đời — "quẹt nhầm thẻ xe buýt, máy trừ tiền hai lượt" — và câu không còn
   //  nhắc thứ gì của app → không phải hỏi app; các chữ còn lại "lượt", "tiền" từng khớp câu hỏi gói thành viên)
-  if (offSenseWords(dropCorrected(text0), "app").length && !APP_NOUN.test(` ${normalizeVi(maskStrict(text, APP))} `)) return null;
+  if (offSenseWords(intent, "app").length && !APP_NOUN.test(` ${normalizeVi(maskStrict(text, APP))} `)) return null;
   const n = normalizeVi(text);
   // (05/12: "viết bài trước rồi HẸN GIỜ tự đăng được không" là hỏi tính năng, không phải nhờ viết)
   if (!n || n.length > 300 || (CREATIVE.test(` ${n} `) && !VN(/\b(hẹn giờ|tự đăng|lưu nháp|bản nháp)\b/).test(` ${n} `))) return null;
@@ -802,7 +814,7 @@ export function matchFaq(text0: string): Faq | null {
   // 01/11: câu nói về GIẤC NGỦ / triệu chứng mà không nhắc thứ gì của app ("ngủ được nhưng không ngon giấc") — chữ rời rạc
   //   ("ngon", "ngủ") từng khớp từ khoá "ngôn ngữ" của câu đổi giao diện. Không phải câu hỏi app → để lớp sức khoẻ trả lời.
   //   (so trên chữ CÓ DẤU — bỏ dấu thì "đâu" trùng "đau", "hồ" trùng "ho"; câu gõ không dấu thì bỏ qua bước này)
-  if (/[^\x00-\x7F]/.test(text) && HEALTH_TALK.test(` ${text.normalize("NFC").toLowerCase()} `) && !APP_NOUN.test(` ${normalizeVi(maskStrict(text, APP))} `)) return null;
+  if (/\P{ASCII}/u.test(text) && HEALTH_TALK.test(` ${text.normalize("NFC").toLowerCase()} `) && !APP_NOUN.test(` ${normalizeVi(maskStrict(text, APP))} `)) return null;
   // 02/12 (B1 — lib/viAnalyze): câu nói chuyện KINH DOANH của người nói ("kinh doanh lẩu nướng có lời không", "nhập hàng để bán online"),
   //   hoặc kể về quán / việc của NGƯỜI KHÁC ("nhà hàng anh họ mình được lên báo") mà không nhắc thứ gì của app → không phải hỏi cách dùng app.
   // 03/12 (lib/lomiDanger): câu nguy hiểm (bị lộ thông tin cá nhân, bị xâm hại…) không bao giờ là câu hỏi app
@@ -843,21 +855,46 @@ export function matchFaq(text0: string): Faq | null {
   return null;
 }
 
+// Xét ý hiện tại trước khi dùng lời đáp cũ ở cả hai đường nối mạch.
+function followUpText(input: string): string {
+  if (dangerOf(input) || cookTip(input)) return "";
+  const text = faqIntent(input);
+  const n = normalizeVi(text);
+  if (!n || CREATIVE.test(" " + n + " ")) return "";
+  if (!APP_NOUN.test(" " + normalizeVi(maskStrict(text, APP)) + " ") &&
+      (offSenseWords(text, "app").length || bodyComplaint(text) ||
+       (/\P{ASCII}/u.test(text) && HEALTH_TALK.test(text.toLowerCase())))) return "";
+  return offSenseMask(text, "app");
+}
+
 /**
  * Câu hỏi NỐI sau một câu trả lời FAQ (vd vừa hỏi "Quẹt là gì" rồi hỏi "1 ngày quẹt đc mấy lần",
- * "còn đăng doanh nghiệp thì sao"): chỉ so với các câu cùng nhóm / các gợi ý vừa hiện, ngưỡng thấp hơn.
+ * "còn đăng doanh nghiệp thì sao"): ưu tiên câu độc lập, chỉ hạ ngưỡng trong nhóm cũ / gợi ý vừa hiện.
  */
 export function matchFaqFollowUp(text: string, prevId: string, chips: string[] = []): Faq | null {
   const prev = faqById(prevId);
   if (!prev) return null;
-  const n = normalizeVi(text);
-  if (!n || CREATIVE.test(` ${n} `) || dangerOf(text) || cookTip(text)) return null;
+  text = followUpText(text);
+  if (!text) return null;
+  const direct = matchFaq(text);
+  if (direct) return direct;
+  // "Làm sao lấy lại?" là phần đầu của "lấy lại mật khẩu". Chỉ giữ
+  // chủ đề nếu toàn bộ phần có nghĩa khớp một cụm đang nói dở.
+  const fragment = tokens(canon(text));
+  if (fragment.length >= 2 && prev.kw.some((kw) => {
+    const words = tokens(canon(kw));
+    return words.length > fragment.length && fragment.every((w, i) => words[i] === w);
+  })) return prev;
   const chipIds = chips.map((c) => FAQS.find((f) => f.q.vi === c || f.q.en === c)?.id).filter(Boolean) as string[];
   const pool = new Set([...FAQS.filter((f) => f.cat === prev.cat).map((f) => f.id), ...chipIds]);
   pool.delete(prev.id);
   // Ghép ngữ cảnh câu trước để hiểu câu cụt ("tin nhắn nữa", "k có email thì sao").
-  const withCtx = scoreAll(`${text} ${prev.q.vi}`).filter((x) => pool.has(x.f.id));
-  const own = scoreAll(text).filter((x) => pool.has(x.f.id));
+  const combined = text + " " + prev.q.vi;
+  const own = scoreAll(text, true).filter((x) => pool.has(x.f.id) && faqNeedOk(x.f.id, combined));
+  // Không để riêng câu cũ quyết định ứng viên.
+  const supported = new Set(own.map((x) => x.f.id));
+  if (!supported.size) return null;
+  const withCtx = scoreAll(combined).filter((x) => supported.has(x.f.id));
   const best = [...own.map((x) => ({ ...x, score: x.score + 1 })), ...withCtx].sort((a, b) => b.score - a.score)[0];
   return best && best.score >= 3 ? best.f : null;
 }
@@ -867,12 +904,15 @@ export function matchFaqFollowUp(text: string, prevId: string, chips: string[] =
  * → trích đúng câu đó ra. Trả null nếu không có câu nào khớp đủ.
  */
 export function answerFromPrev(text: string, prevAnswer: string): string | null {
-  const nq = canon(text);
+  const nq = canon(followUpText(text));
   // Chỉ từ có nghĩa rõ (≥3 chữ cái hoặc là số) — tránh "ho" (họ) trùng "hồ sơ"…
-  const qt = tokens(nq).filter((w) => (w.length >= 3 || /\d/.test(w)) && !["khong", "sao", "biet", "roi", "nua", "thi"].includes(w));
+  const qt = [...new Set(tokens(nq))].filter((w) => (w.length >= 3 || /\d/.test(w)) && !["khong", "sao", "biet", "roi", "nua", "thi"].includes(w));
   const qty = VN(/\b(mấy|bao nhiêu|tối đa|tối thiểu|bao lâu)\b/).test(` ${nq} `);
   if (!qt.length) return null;
-  const sents = prevAnswer.split(/(?<=[.!?])\s+|\n+/).map((x) => x.replace(/^[•\d.\s]+/, "").trim()).filter((x) => x.length > 8);
+  const sents = prevAnswer
+    .replace(/^(?:Như Lomi vừa nói ở trên nè: |Chưa được đâu — )+/iu, "")
+    .split(/(?<=[.!?])\s+|\n+/)
+    .map((x) => x.replace(/^(?:•|\d+\.)\s+/, "").trim()).filter((x) => x.length > 8);
   let best: { s: string; hit: number } | null = null;
   for (const x of sents) {
     const st = new Set(tokens(canon(x)));
@@ -880,19 +920,26 @@ export function answerFromPrev(text: string, prevAnswer: string): string | null 
     if (hit && (!best || hit > best.hit)) best = { s: x, hit };
   }
   // 18/11 (G09-052): hỏi kèm một CON SỐ ("thêm 60 người có được ko") mà câu trước có "tối đa 50 người" → so luôn, trả lời được / không.
-  const askN = nq.match(/(?:^| )(\d{1,5})(?: |$)/);
-  if (askN) {
+  const amounts = [...nq.matchAll(/\b(\d{1,5}) ([a-z]+)\b/g)];
+  if (amounts.length) {
     for (const x of sents) {
-      const m = canon(x).match(/\b(?:toi da|nhieu nhat|khong qua)( \S+){0,3}? (\d{1,5}) (\S+)/);
-      if (m && ` ${nq} `.includes(` ${m[3]} `)) {
+      const m = canon(x).match(/\b(?:toi da|nhieu nhat|khong qua)(?: \S+){0,3}? (\d{1,5}) (\S+)/);
+      if (!m) continue;
+      const values = amounts.filter((a) => a[2] === m[2]);
+      if (values.length) {
         // A maximum alone cannot establish eligibility or remaining capacity.
-        if (Number(askN[1]) > Number(m[2])) return `Chưa được đâu — ${x.replace(/[.!]$/, "")}.`;
+        if (values.length === 1 && Number(values[0][1]) > Number(m[1])) return `Chưa được đâu — ${x.replace(/[.!]$/, "")}.`;
         return `${x.replace(/[.!]$/, "")}. Bạn còn cần kiểm tra các điều kiện khác nếu có nha.`;
       }
     }
   }
   // Hỏi số lượng ("tối đa mấy người") → câu có con số và trùng ít nhất 1 từ là đủ.
   if (qty) {
+    const unit = nq.match(/\b(?:may|bao nhieu) ([a-z]+)\b/)?.[1];
+    if (unit && (!STOP.has(unit) || unit === "nguoi")) {
+      const amount = new RegExp("\\b\\d+ " + unit + "\\b");
+      return sents.find((x) => amount.test(canon(x))) ?? null;
+    }
     const raw = nq.split(" ").filter((w) => w.length >= 2 && !["may", "bao", "nhieu", "la", "co", "khong", "duoc"].includes(w));
     const num = sents.find((x) => /\d/.test(x) && raw.some((w) => ` ${canon(x)} `.includes(` ${w} `)));
     if (num) return num;

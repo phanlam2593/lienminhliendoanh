@@ -55,7 +55,8 @@ describe("câu hỏi nối về app", () => {
     const a = (await last(["Tôi đang tạo nhóm chat trong iLomi.", "thêm 60 người có được ko"])) as M;
     expect(a.content).toMatch(/^Chưa được.*50 người/);
     const b = (await last(["Tôi đang tạo nhóm chat trong iLomi.", "30 người được không"])) as M;
-    expect(b.content).toMatch(/^Được nha.*50 người/);
+    expect(b.content).toMatch(/tối đa 50 người/);
+    expect(b.content).not.toMatch(/^(Được nha|Chưa được)/);
   }, T);
   it("Đưa đón trả tiền mặt được chứ → trả lời cách trả tiền", async () => {
     const a = (await last(["Ba mình muốn gọi ô tô bằng mục Đưa đón iLomi", "trả tiền mặt được chứ"])) as M;

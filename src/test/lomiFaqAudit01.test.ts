@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { answerFromPrev, faqById, matchFaqFollowUp } from "@/lib/lomiFaq";
+import { answerFromPrev, faqById, matchFaq, matchFaqFollowUp } from "@/lib/lomiFaq";
 
 describe("FAQ audit 01", () => {
   it("does not promise immediate PWA updates", () => {
@@ -16,5 +16,55 @@ describe("FAQ audit 01", () => {
   });
   it("does not let FAQ context override a dangerous new turn", () => {
     expect(matchFaqFollowUp("Tôi bị đau ngực và khó thở", "group")).toBeNull();
+  });
+});
+
+describe("Ngữ cảnh FAQ tiếng Việt", () => {
+  const group = faqById("group")!.a.vi;
+  it.each(["Vậy thì sao?", "Tôi đau chân", "Mẹ gọi điện cho tôi", "Không phải tin nhắn mà là thời tiết"])(
+    "không suy ra FAQ từ lượt cũ khi nghe %s", (q) => {
+      expect(matchFaqFollowUp(q, "forgot")).toBeNull();
+      expect(answerFromPrev(q, group)).toBeNull();
+    },
+  );
+  it("ưu tiên câu hỏi mới dù có gợi ý cùng nhóm", () => {
+    expect(matchFaqFollowUp("Quên mật khẩu thì làm sao?", "group")?.id).toBe("forgot");
+  });
+  it("vẫn hiểu câu nối thiếu chủ ngữ", () => {
+    expect(matchFaqFollowUp("Không nhớ email thì sao?", "forgot")?.id).toBe("forgotnoemail");
+  });
+  it.each(["Sau 60 ngày thêm 2 người được không?", "Thêm 20 người chứ không phải 60 người", "50 nguoi duoc ko"])(
+    "đối chiếu đúng số và đơn vị trong %s", (q) => {
+      const answer = answerFromPrev(q, group);
+      expect(answer).toContain("50 người");
+      expect(answer).not.toContain("Chưa được đâu");
+    },
+  );
+  it("so sánh lượng sau khi đính chính", () => {
+    expect(answerFromPrev("Không phải 2 người mà là 60 người", group)).toContain("Chưa được đâu");
+  });
+  it("không lặp kết luận từ chối khi số lượng đã thay đổi", () => {
+    const first = answerFromPrev("Thêm 60 người?", group)!;
+    const next = answerFromPrev("Vậy 20 người?", "Như Lomi vừa nói ở trên nè: " + first);
+    expect(next).toContain("50 người");
+    expect(next).not.toContain("Chưa được đâu");
+  });
+  it("không lấy giới hạn người làm giới hạn thời gian", () => {
+    expect(answerFromPrev("Tối đa bao nhiêu ngày?", group)).toBeNull();
+  });
+});
+
+describe("Phân biệt phủ định và sự cố tài khoản", () => {
+  it("bỏ chủ đề bị từ chối trước khi so khớp", () => {
+    const q = "Không hỏi về quên mật khẩu đâu, chỉ muốn tạo nhóm chat";
+    expect(matchFaq(q)?.id).toBe("group");
+    expect(matchFaqFollowUp(q, "forgot")?.id).toBe("group");
+  });
+  it("không suy diễn việc xóa hay chiếm tài khoản", () => {
+    expect(matchFaqFollowUp("Làm sao lấy lại?", "forgot")?.id).toBe("forgot");
+    expect(matchFaqFollowUp("Quên mật khẩu", "forgotnoemail")?.id).toBe("forgot");
+    expect(matchFaqFollowUp("Không nhận được email", "forgot")?.id).not.toBe("hacked");
+    expect(matchFaq("Tài khoản bị hack")?.id).toBe("hacked");
+    expect(matchFaq("Xoá tài khoản rồi có lấy lại được không?")?.id).toBe("deleterestore");
   });
 });
