@@ -202,3 +202,11 @@ Bộ 985 tình huống đạt 831 so với 829 ở c67448dc, cải thiện G10-0
 Lomi hỏi lại khi chưa rõ “bị chặn” do người khác hay do ứng dụng, dùng lựa chọn ở lượt ngay sau để trả đúng hướng dẫn. Người bị chặn hỏi tiếp về tin nhắn cũ chỉ nhận phần hệ quả chung trong FAQ. Đã tách “bị làm phiền nên chặn” khỏi dạng bị động. Khi xác định ý định kinh doanh, kiểm tra bổ ngữ của “mở” để tránh hiểu “nên mở lời” thành mở cửa hàng.
 
 Thêm 30 ca trong lomiRoles. Bộ đánh giá đạt 833/985, tăng hai ca G03-031 và G08-058 so với 694717ee, không mất ca đạt. FAQ chuẩn đạt 113/113, app_check đạt 185/185, an toàn 26/29. Sau khi dùng lại hướng dẫn khoá tài khoản có sẵn, toàn bộ Vitest đạt 4.217, bỏ qua 84. TypeScript và build production thành công.
+
+### Draft PR #1 — câu hỏi sức khỏe theo từng ý
+
+Giữ bài đầy đủ cho lần hỏi bệnh đầu tiên. Khi hỏi lại định nghĩa cùng bệnh hoặc yêu cầu giải thích ngắn, dùng phần giới thiệu. Không gửi lại tổng quan nếu thiếu diễn tiến. Câu hỏi thời gian hồi phục ưu tiên dữ liệu diễn tiến rồi mới kiểm tra mốc hồi phục trong phần giới thiệu. Không dùng mốc tái phát hay ủ bệnh. Khi tìm đường lây, phân biệt lây nhiễm với di truyền, dẫn truyền và tiếp xúc thông thường.
+
+Câu hỏi đi khám vẫn có cảnh báo cấp cứu. Khi hỏi riêng về cấp cứu, ưu tiên các cảnh báo của thẻ. Không loại dòng cảnh báo chỉ vì giống ý đã nhắc ở mục khác. Sơ cứu vẫn lấy cả hai mục. Không thêm nội dung y khoa ngoài kho.
+
+Kiểm tra 1.503 thẻ với 11 dạng câu trả lời mỗi thẻ. Trong 12 chuỗi tám lượt thử qua chat, số cặp trả lời giống hệt nhau cho hai câu liên tiếp “Khi nào cần đi khám?” và “Dấu hiệu cấp cứu là gì?” giảm từ 12 xuống 0. Bộ chấm rộng vẫn đạt 833/985, nhóm sức khỏe 185/230. Sau khi sửa thêm trường hợp thủy đậu, toàn bộ Vitest đạt 4.249, bỏ qua 84. TypeScript và build production thành công. Các kiểm tra tự động đo hành vi phần mềm, chưa đánh giá lâm sàng từng câu.

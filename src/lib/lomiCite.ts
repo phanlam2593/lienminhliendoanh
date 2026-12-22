@@ -37,7 +37,7 @@ const RULES: [RegExp, string | ((...a: string[]) => string)][] = [
   // "**Sỏi niệu quản** — Nhà thuốc Long Châu xếp vào nhóm bệnh: thận - tiết niệu." → "… — thuộc nhóm bệnh: thận - tiết niệu."
   [new RegExp(`${PUBS} xếp (?:bệnh này )?vào nhóm`, "gu"), "thuộc nhóm"],
   // "Theo tra cứu dược chất Long Châu, Nepafenac là: …" → "Nepafenac là: …"
-  [new RegExp(`(^|[.;:!?]\\s+|\\n(?:• )?|• )[Tt]heo ${PUBS},\\s*`, "gu"), "$1\u0001"],
+  [new RegExp(`(^|[.;:!?]\\s+|\\n(?:• )?|• )[Tt]heo ${PUBS},\\s*`, "gu"), "$1\uE000"],
   // số khẩn của Anh không dùng được ở Việt Nam: "(NHS 111 ở Anh)", "(ở Anh là gọi đường dây NHS 111)", "(NHS Anh nêu gọi 111)"
   [/\s*\((?:ở Anh là |gọi )?(?:gọi )?(?:đường dây )?NHS(?: Anh)? (?:nêu gọi )?111(?: ở Anh)?\)/gu, ""],
   // (30/10) các cách ghi số 111 của Anh còn sót — người dùng ở Việt Nam không gọi được
@@ -49,29 +49,29 @@ const RULES: [RegExp, string | ((...a: string[]) => string)][] = [
   [new RegExp(`\\s*\\((?:theo |nguồn:? )?${PUBS}\\)`, "gu"), ""],
   [new RegExp(`\\((?:theo )?${PUBS} ${CUE} `, "gu"), "("],
   // "Theo NHS, …" / "Theo NHS thì …"
-  [new RegExp(`${S}[Tt]heo ${PUBS}(?:,| thì)?\\s+(?!${CUE}|:)`, "gu"), "$1\u0001"],
+  [new RegExp(`${S}[Tt]heo ${PUBS}(?:,| thì)?\\s+(?!${CUE}|:)`, "gu"), "$1\uE000"],
   // "NHS (khi nôn hoặc tiêu chảy): …" → "Khi nôn hoặc tiêu chảy: …"; "NHS (về rung nhĩ) nêu …" → "Với rung nhĩ, …"
-  [new RegExp(`${S}${PUBS} \\(về ([^()]{2,40})\\) (?:${CUE}|${ADVISE})\\s+`, "gu"), "$1\u0001với $2, "],
-  [new RegExp(`${S}${PUBS} \\((?:về |nói về )?([^()]{2,60})\\):\\s*`, "gu"), "$1\u0001$2: "],
+  [new RegExp(`${S}${PUBS} \\(về ([^()]{2,40})\\) (?:${CUE}|${ADVISE})\\s+`, "gu"), "$1\uE000với $2, "],
+  [new RegExp(`${S}${PUBS} \\((?:về |nói về )?([^()]{2,60})\\):\\s*`, "gu"), "$1\uE000$2: "],
   // "Mayo Clinic, đợi cấp cứu: …"
-  [new RegExp(`${S}${PUBS}, (?=[a-zà-ỹđ])`, "gu"), "$1\u0001"],
+  [new RegExp(`${S}${PUBS}, (?=[a-zà-ỹđ])`, "gu"), "$1\uE000"],
   // 18/10: "CDC nêu thêm vẹm, sò điệp…" — bỏ tên cơ quan mà cắt cả động từ thì còn trơ một danh sách ("Vẹm, sò điệp…", 36 thẻ có kiểu
   //   câu này) → giữ ý "thêm" bằng lời thường: "Ngoài ra còn vẹm, sò điệp…".
-  [new RegExp(`${S}(?:[Tt]heo )?${PUBS}(?: (?:cũng|còn))? nêu thêm(?: rằng)?:?\\s+`, "gu"), "$1\u0001ngoài ra còn "],
+  [new RegExp(`${S}(?:[Tt]heo )?${PUBS}(?: (?:cũng|còn))? nêu thêm(?: rằng)?:?\\s+`, "gu"), "$1\uE000ngoài ra còn "],
   // "NHS: …", "NHS cũng nêu: …", "MedlinePlus nêu thêm: …", "Theo MedlinePlus: …", "Mayo Clinic ghi rõ …"
-  [new RegExp(`${S}(?:[Tt]heo )?${PUBS}(?: (?:cũng|còn|thì))?(?: ${CUE})?(?: rằng| là)?\\s*:\\s*`, "gu"), "$1\u0001"],
-  [new RegExp(`${S}(?:[Tt]heo )?${PUBS}(?: (?:cũng|còn))? ${CUE}(?: rằng| là)?\\s+`, "gu"), "$1\u0001"],
+  [new RegExp(`${S}(?:[Tt]heo )?${PUBS}(?: (?:cũng|còn|thì))?(?: ${CUE})?(?: rằng| là)?\\s*:\\s*`, "gu"), "$1\uE000"],
+  [new RegExp(`${S}(?:[Tt]heo )?${PUBS}(?: (?:cũng|còn))? ${CUE}(?: rằng| là)?\\s+`, "gu"), "$1\uE000"],
   // "NHS gợi ý kiểu ăn Địa Trung Hải" → "Nên theo kiểu ăn Địa Trung Hải"
-  [new RegExp(`${S}${PUBS}(?: (?:cũng|còn))? ${ADVISE} (kiểu|chế độ|cách ăn)`, "gu"), "$1\u0001nên theo $2"],
+  [new RegExp(`${S}${PUBS}(?: (?:cũng|còn))? ${ADVISE} (kiểu|chế độ|cách ăn)`, "gu"), "$1\uE000nên theo $2"],
   [new RegExp(`(?<=[\\p{L}\\d,;)] )${PUBS}(?: (?:cũng|còn))? ${ADVISE} (kiểu|chế độ|cách ăn)`, "gu"), "nên theo $1"],
   // "NHS khuyên tránh …" → "Tránh …"; "NHS khuyên mọi người cân nhắc …" → "Mọi người nên cân nhắc …"; "khuyên ăn …" → "Nên ăn …"
-  [new RegExp(`${S}${PUBS}(?: (?:cũng|còn))? ${ADVISE}(?: rằng)? ${WHO_TO} (?!${IMPER}${NB})`, "gu"), "$1\u0001$2 nên "],
-  [new RegExp(`${S}${PUBS}(?: (?:cũng|còn))? ${ADVISE}(?: rằng)?(?: ${WHO_TO})?\\s+(?=${NEG}${NB})`, "gu"), "$1\u0001$2 "],
-  [new RegExp(`${S}${PUBS}(?: (?:cũng|còn))? ${ADVISE}(?: rằng)?(?: ${WHO_TO})?\\s+`, "gu"), "$1\u0001$2 nên "],
+  [new RegExp(`${S}${PUBS}(?: (?:cũng|còn))? ${ADVISE}(?: rằng)? ${WHO_TO} (?!${IMPER}${NB})`, "gu"), "$1\uE000$2 nên "],
+  [new RegExp(`${S}${PUBS}(?: (?:cũng|còn))? ${ADVISE}(?: rằng)?(?: ${WHO_TO})?\\s+(?=${NEG}${NB})`, "gu"), "$1\uE000$2 "],
+  [new RegExp(`${S}${PUBS}(?: (?:cũng|còn))? ${ADVISE}(?: rằng)?(?: ${WHO_TO})?\\s+`, "gu"), "$1\uE000$2 nên "],
   // "NHS xếp cà phê vào …" → "cà phê được xếp vào …"
-  [new RegExp(`${S}${PUBS} xếp (.{2,80}?) vào `, "gu"), "$1\u0001$2 được xếp vào "],
+  [new RegExp(`${S}${PUBS} xếp (.{2,80}?) vào `, "gu"), "$1\uE000$2 được xếp vào "],
   // "NIDDK không nêu …" → "Hướng dẫn y khoa không nêu …"
-  [new RegExp(`${S}${PUBS} (không|chưa) `, "gu"), "$1\u0001hướng dẫn y khoa $2 "],
+  [new RegExp(`${S}${PUBS} (không|chưa) `, "gu"), "$1\uE000hướng dẫn y khoa $2 "],
   // giữa câu
   //  "được Mayo Clinic gợi ý" → "được gợi ý", "mức NHS khuyến cáo" → "mức khuyến cáo"
   [new RegExp(`(được|do|mà|mức) ${PUBS} (${ADVISE}|${CUE})`, "gu"), "$1 $2"],
@@ -92,7 +92,7 @@ const RULES: [RegExp, string | ((...a: string[]) => string)][] = [
   //  "Nguồn MedlinePlus ghi …" → "Nguồn ghi …"; "lời khuyên của NHS và Mayo Clinic" → "lời khuyên y khoa"
   [new RegExp(`([Nn]guồn) ${PUBS}`, "gu"), "$1"],
   // còn lại: tên cơ quan đứng đầu ý trước một động từ ("NHS chỉ cho ăn …") → bỏ tên
-  [new RegExp(`${S}${PUBS} (?=[a-zà-ỹđ])`, "gu"), "$1\u0001"],
+  [new RegExp(`${S}${PUBS} (?=[a-zà-ỹđ])`, "gu"), "$1\uE000"],
 ];
 
 const PUB_RE = new RegExp(PUB, "gu");
@@ -112,9 +112,9 @@ function plainLine(line: string): string {
     s = s.replace(/(^|[.!?]\s+|• )có nguồn/gu, "$1Có nguồn");
   }
   for (const [re, to] of RULES) s = s.replace(re, to as string);
-  s = s.replace(/\u0001\s+/gu, "\u0001");
+  s = s.replace(/\uE000\s+/gu, "\uE000");
   // viết hoa lại chữ đầu ý chỗ vừa bỏ tên ("NHS: tránh …" → "Tránh …"); trong ngoặc / sau dấu ":" thì giữ chữ thường
-  s = s.replace(/\u0001([a-zà-ỹđ])?/gu, (_m, c: string | undefined, off: number, all: string) => {
+  s = s.replace(/\uE000([a-zà-ỹđ])?/gu, (_m, c: string | undefined, off: number, all: string) => {
     if (!c) return "";
     const before = all.slice(0, off);
     return before === "" || /([.!?]\s+|• )$/u.test(before) ? c.toUpperCase() : c;
@@ -177,7 +177,15 @@ export function dropRepeats(text: string): string {
   const sig = (x: string) => `${[...SENT_TOKS(x)].filter((w) => NEG.has(w)).sort().join(",")}|${(x.match(/\d+/g) ?? []).join(",")}`;
   const seen: { t: Set<string>; g: string }[] = [];
   const out: string[] = [];
+  let urgent = false;
   for (const line of text.split("\n")) {
+    // Không loại cảnh báo chỉ vì câu trước đó cùng nhắc một triệu chứng.
+    if (!line.trim()) urgent = false;
+    if (/^\s*🚨/u.test(line)) urgent = true;
+    if (urgent) {
+      out.push(line);
+      continue;
+    }
     const m = line.match(/^(\s*(?:• |- |\d+\. )?)(.*)$/u)!;
     // chỉ bỏ câu trong các ý gạch đầu dòng; dòng tóm tắt ("🚫 Nên tránh: …") là khung trả lời, giữ nguyên
     // (05/12 tối: ý mở đầu bằng tên in đậm — "• **Mã đề** — …" — là một mục riêng; bỏ nó thì các dòng ↳ của nó dính sang mục trên)
@@ -204,7 +212,7 @@ const toks = (x: string) => normalizeVi(x.replace(/\*\*|[^\p{L}\p{N}\s]/gu, " ")
 export function dropSummaryRepeats(text: string): string {
   const lines = text.split("\n");
   const out: string[] = [];
-  let before = new Set<string>();
+  const before = new Set<string>();
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
     const m = line.match(/^(\s*(?:🚫|👍|✅|⚠️|❌|🟢|🟡|🔴)\s*[^:：]{2,30}[:：]\s*)(.+)$/u);

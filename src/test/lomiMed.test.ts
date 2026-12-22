@@ -2,6 +2,7 @@
 import { describe, expect, it } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
+import { dedupeReply } from "@/lib/lomiCite";
 import { TRUSTED } from "@/lib/lomiDrugData";
 import { aspectOf, findMedTopicId, loadAllMedTopics, medTopicIds, renderMed, parseMedAsk, type MedTopic } from "@/lib/lomiMed";
 import { normalizeVi } from "@/lib/lomiFaq";
@@ -106,12 +107,18 @@ describe("kho kiến thức y khoa", () => {
   });
 
   it("dựng được lời đáp mọi khía cạnh cho mọi thẻ, luôn có dòng nguồn và không văng lỗi", () => {
-    const aspects = ["overview", "define", "signs", "causes", "course", "care", "diet", "doctor", "emergency", "meds"] as const;
+    const aspects = ["overview", "define", "signs", "causes", "course", "spread", "care", "diet", "doctor", "emergency", "meds"] as const;
     for (const t of all)
       for (const a of aspects) {
         const r = renderMed(t, a);
         expect(r.text.length, `${t.id}/${a}`).toBeGreaterThan(20);
         if (!r.partial) expect(r.text, `${t.id}/${a}`).toMatch(/📚 Nguồn:/);
+        if (a === "doctor" || a === "emergency") {
+          const cleaned = dedupeReply(r.text);
+          for (const fact of t.emergency) expect(cleaned, t.id).toContain(fact.text);
+        }
+        if (r.partial && ["course", "causes", "care", "signs"].includes(a))
+          expect(r.text, t.id).not.toContain("kiến thức đã kiểm chứng");
         expect(r.text).not.toMatch(/undefined|\[object/);
       }
   });

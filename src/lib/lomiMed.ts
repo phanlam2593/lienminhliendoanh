@@ -302,12 +302,12 @@ export function foodPhrase(text: string, topic?: MedTopic | null): string | null
   const words = m[1].split(" ").filter(Boolean);
   // ("sỏi thận uống NƯỚC GÌ tốt", "ăn loại cá NÀO" — hỏi chọn món nào, không phải hỏi một món cụ thể)
   //   (gõ có dấu thì chỉ nhận đúng chữ "gì / nào" — "ăn NÃO heo" là tên món)
-  const wh = /[^\x00-\x7F]/.test(text) ? /(?<![\p{L}])(gì|nào|j)(?![\p{L}])/iu.test(text.normalize("NFC")) : true;
+  const wh = /\P{ASCII}/u.test(text) ? /(?<![\p{L}])(gì|nào|j)(?![\p{L}])/iu.test(text.normalize("NFC")) : true;
   if (wh && words.some((w) => w === "gi" || w === "nao" || w === "j")) return null;
   // (01/11 vòng 23: "bị gout ăn TỎI được không" — bỏ dấu "tỏi" trùng đại từ "tôi" trong bộ chữ đệm; gõ có dấu "tỏi" thì giữ là tên món)
   const garlic = /(?<![\p{L}])tỏi(?![\p{L}])/iu.test(text.normalize("NFC"));
   //   Tổng quát: câu gõ có dấu mà KHÔNG có chữ đệm nào (dạng có dấu) bỏ dấu ra chữ này → đây là chữ của tên món ("đồ ĐỎ" ≠ "đó").
-  const accW = /[^\x00-\x7F]/.test(text) ? new Set(text.normalize("NFC").toLowerCase().split(/[^\p{L}]+/u).filter(Boolean)) : null;
+  const accW = /\P{ASCII}/u.test(text) ? new Set(text.normalize("NFC").toLowerCase().split(/[^\p{L}]+/u).filter(Boolean)) : null;
   const fillAcc = (w: string) => !accW || [...accW].some((a) => FILL_ACC.has(a) && normalizeVi(a) === w);
   const fill = (w: string) => FILL.has(w) && !(garlic && w === "toi") && fillAcc(w);
   // (01/11: "ăn được đậu không" — "được" đứng trước món là trợ từ, không thuộc tên món)
@@ -337,7 +337,7 @@ export function matchFood(t: MedTopic, phrase: string, shown?: string, question?
   const sa = shown ? acc(shown) : null;
   // 01/11 (vòng 23): câu gõ CÓ DẤU thì chữ không dấu trong món là cố ý không dấu — "ăn CHUA" không phải "chứa" trong
   //   "đồ uống CHỨA caffeine" (trước đây "trào ngược ăn chua được không" ra phần cà phê).
-  const strict = !!question && /[^\x00-\x7F]/.test(question.replace(new RegExp(shown ?? "\\0", "g"), ""));
+  const strict = !!question && /\P{ASCII}/u.test(shown ? question.split(shown).join("") : question);
   let best: { f: MedFood; len: number } | null = null;
   for (const f of t.diet.foods)
     for (const nm of [f.name, ...f.aliases]) {
@@ -402,7 +402,7 @@ export function aspectOf(text: string): MedAspect | null {
   if (/ (khong|chang|khoi|ngoai|tranh|it) (uong|dung|xai) thuoc /.test(n)) return "care";
   if (CHARS_ACC_CHUA.test(text.normalize("NFC").toLowerCase())) return "care";
   // (01/11: "do đâu" bỏ dấu trùng "đỏ đau" — "ngón chân sưng đỏ đau quá phải làm sao" không phải hỏi nguyên nhân → câu có dấu thì so đúng dấu)
-  if (/[^\x00-\x7F]/.test(text) ? /(?:^|\s)do đâu(?=\s|$|[?!.,])/u.test(text.normalize("NFC").toLowerCase()) : / do dau /.test(n)) return "causes";
+  if (/\P{ASCII}/u.test(text) ? /(?:^|\s)do đâu(?=\s|$|[?!.,])/u.test(text.normalize("NFC").toLowerCase()) : / do dau /.test(n)) return "causes";
   for (const [a, re] of ASPECTS) if (re.test(n)) return a;
   // 19/10 (audit sức khoẻ): "tư vấn cho a đau bụng kinh", "khuyên mình cách…" là xin LỜI KHUYÊN chăm sóc — trước đây không có khía cạnh nào,
   //   câu rơi vào mạch hỏi han triệu chứng ("bị bao lâu rồi?") thay vì đưa mẹo. "tư vấn về bệnh gout" (hỏi chung về bệnh) giữ nguyên.
@@ -493,7 +493,7 @@ function caution(note: string): string {
 }
 const LAB: Record<string, string> = { avoid: "🚫 Nên tránh", limit: "⚠️ Nên hạn chế", ok: "✅ Được (theo nguồn)", good: "👍 Nên ăn / uống" };
 
-export type MedReply = { text: string; quick: string[]; aspect: MedAspect | "overview" | "focus"; partial?: boolean; topic: MedTopic };
+export type MedReply = { text: string; quick: string[]; aspect: MedAspect | "overview" | "focus"; partial?: boolean; fullOverview?: boolean; topic: MedTopic };
 
 // ── Hỏi đúng MỘT Ý trong thẻ ("thuốc lá điện tử có giúp bỏ không", "polyp có thành ung thư không") ──
 // Không rõ khía cạnh → tìm trong thẻ các ý chứa đúng cụm từ người dùng hỏi (cặp chữ liền nhau, bỏ tên chủ đề và chữ đệm).
@@ -581,7 +581,7 @@ function foodList(typed: string): string[] | null {
   return xs.length >= 2 ? xs : null;
 }
 /** Lời đáp cho một khía cạnh của một thẻ. food = cụm món được hỏi (đã bỏ dấu) nếu aspect là "food". */
-export function renderMed(t: MedTopic, aspect: MedAspect | "overview", food?: string | null, now = Date.now(), shown?: string, question?: string, typed?: string): MedReply {
+export function renderMed(t: MedTopic, aspect: MedAspect | "overview", food?: string | null, now = Date.now(), shown?: string, question?: string, typed?: string, previous?: MedState): MedReply {
   const N = title(t);
   const end = (used: DrugFact[][]) => `${sourceLine(t, srcs(...used), now)}`;
   const out = (text: string, a: MedReply["aspect"], partial = false): MedReply => ({ text, aspect: a, partial, topic: t, quick: chipsOf(t, a === "overview" ? undefined : a === "food" ? "diet" : a) });
@@ -698,22 +698,54 @@ export function renderMed(t: MedTopic, aspect: MedAspect | "overview", food?: st
     // (06/12: Kir không muốn câu mở "không…" rồi bên dưới lại liệt kê — khi nguồn CÓ nêu thuốc thường dùng thì nói thẳng là nguồn nêu, để tham khảo)
     return out([med.length && t.kind === "other" ? `💊 Thuốc cho ${N}: Lomi không kê thuốc thay bác sĩ, nhưng nguồn y khoa có nêu loại thường dùng dưới đây — **để tham khảo**, hỏi dược sĩ trước khi dùng (nhất là trẻ nhỏ, bà bầu, người đang uống thuốc khác):` : `💊 Về thuốc cho ${N}: Lomi **không kê thuốc hay nêu liều** — dùng thuốc nào là do bác sĩ quyết định sau khi khám.`, med.length ? (t.kind === "other" ? bl(med, 10) : `Theo nguồn:\n${bl(med, 10)}`) : "", end([med])].filter(Boolean).join("\n\n"), "meds");
   }
-  const sect = (head: string, fs: DrugFact[], a: MedAspect, cut = 99, none?: string) => {
+  const sect = (head: string, fs: DrugFact[], a: "signs" | "causes" | "course" | "care" | "spread" | "doctor" | "emergency", cut = 99, none?: string) => {
     if (!fs.length) {
       if (none) return out(none, a, true);
-      // 30/10 (rà câu hiểu lầm: "con 3 tuổi chưa biết nói có sao không" → chỉ đáp "không nêu phần này"): thẻ không có đúng phần được hỏi
-      //   thì vẫn đưa phần tổng quan đã kiểm chứng (có phần khi nào cần đi khám), thay vì bỏ người hỏi lửng lơ.
-      const ov = renderMed(t, "overview", null, now);
-      return out(`${ov.text}\n\nRiêng ý bạn hỏi thì Lomi chưa có thông tin riêng — hỏi bác sĩ cho chắc nha.`, a, true);
+      // Với câu lo cho trẻ, vẫn cho biết khi nào cần đi khám ở lần hỏi đầu.
+      if (t.kind === "child" && previous?.id !== t.id && typed && /co sao khong/.test(normalizeVi(typed)))
+        return out(overviewText(t, now), a, true);
+      if (a === "course" && typed && /\b(co sao|nguy hiem|co nang)\b/.test(normalizeVi(typed)) && (t.doctor.length || t.emergency.length))
+        return renderMed(t, "doctor", null, now);
+      const label: Partial<Record<MedAspect, string>> = { signs: "triệu chứng", causes: "nguyên nhân", course: "diễn tiến", care: "cách chăm sóc" };
+      return out(`Lomi chưa có thông tin riêng về ${label[a] ?? "vấn đề này"} của ${N}. Bạn nên hỏi bác sĩ để được tư vấn theo tình trạng cụ thể.`, a, true);
     }
-    return out([head, bl(fs, cut), end([fs])].join("\n\n"), a);
+    return out([head, bl(fs, cut), end([fs.slice(0, cut)])].join("\n\n"), a);
   };
   if (aspect === "signs") return sect(`🩺 Dấu hiệu thường gặp của ${N}:`, t.signs, "signs");
   if (aspect === "causes") return sect(`🔎 Nguyên nhân và yếu tố nguy cơ của ${N}:`, t.causes, "causes");
-  if (aspect === "course") return sect(`📈 Diễn tiến của ${N}:`, t.course, "course");
+  if (aspect === "course") {
+    if (typed && RECOVERY_Q.test(normalizeVi(typed))) {
+      // Mốc tái phát hoặc thời gian ủ bệnh không phải thời gian hồi phục.
+      const hasDuration = ({ text }: DrugFact) =>
+        /(?<!\p{L})(khỏi|thuyên giảm|kéo dài|đỡ|bình phục|hồi phục|tự hết|cải thiện|biến mất|lành)(?!\p{L})/iu.test(text) &&
+        /(?<!\p{L})(phút|giờ|ngày|tuần|tháng|năm)(?!\p{L})/iu.test(text) &&
+        !/ủ bệnh|tái phát|thời gian lây|bẩm sinh|hằng ngày|hàng ngày/iu.test(text);
+      const duration = t.course.filter(hasDuration);
+      // Một số thẻ nêu mốc tự khỏi trong phần giới thiệu. Chỉ lấy khi
+      // động từ và mốc thời gian đi cùng nhau, tránh “trồi lên khỏi nướu”.
+      if (!duration.length) duration.push(...t.about.filter(f => hasDuration(f) &&
+        /(?:khỏi|lành|đỡ|tự hết|biến mất|hồi phục|thuyên giảm|bình phục|cải thiện)\** (?:sau|trong|khoảng|mất|từ|vài|một|\d)[^.;]{0,45}(?:phút|giờ|ngày|tuần|tháng|năm)/iu.test(f.text)));
+      if (duration.length) {
+        const warnings = t.course.filter(f => !duration.includes(f) && /nguy hiểm|thể nặng|cấp cứu|đi khám|cảnh báo|nguy kịch|nghiêm trọng|tính mạng/iu.test(f.text));
+        return sect(`📈 Diễn tiến của ${N}:`, [...duration, ...warnings], "course");
+      }
+      const recovery = t.course.filter(f => /tự khỏi|không (?:thể )?(?:chữa )?khỏi|kiểm soát được|hồi phục hoàn toàn/iu.test(f.text));
+      const missing = `Lomi chưa có mốc thời gian hồi phục cụ thể cho ${N}.`;
+      if (recovery.length)
+        return out([`📈 Diễn tiến của ${N}:`, bl(recovery), missing, end([recovery])].join("\n\n"), "course", true);
+      return out(`${missing} Bạn nên hỏi bác sĩ về diễn tiến trong trường hợp của mình.`, "course", true);
+    }
+    return sect(`📈 Diễn tiến của ${N}:`, t.course, "course");
+  }
   if (aspect === "spread") {
     // "có lây không": gom các ý nói về lây truyền (thẻ ghi ở nguyên nhân / diễn tiến / phòng ngừa); không có thì nói thẳng.
-    const fs = [...t.causes, ...t.course, ...t.care].filter((f) => VR(/lây|truyền(?! (dịch|nước|máu))|nhiễm từ|qua đường|tiếp xúc/i).test(f.text));
+    // Di truyền, dẫn truyền, truyền dịch hay tiếp xúc tiếng ồn không phải đường lây.
+    const transmission = ({ text }: DrugFact) =>
+      /(?<!\p{L})(?:lây|truyền nhiễm|truyền bệnh|từ người (?:này )?sang người)(?!\p{L})/iu.test(text) ||
+      (t.kind === "infection" && /(?<!di )truyền (?:từ|sang|qua)|nhiễm từ/iu.test(text)) ||
+      (t.kind === "infection" && /(?:nhiễm|virus|vi khuẩn|mầm bệnh|người bệnh|người mắc)/iu.test(text) && /tiếp xúc|qua đường/iu.test(text));
+    const fs = [...t.causes, ...t.course, ...t.care].filter(transmission);
+    if (!fs.length) fs.push(...t.about.filter(transmission));
     return sect(`🦠 Về chuyện lây của ${N}:`, fs, "spread", 6, `Lomi **chưa có thông tin** về chuyện ${N} có lây hay không — bạn hỏi bác sĩ để chắc nha.`);
   }
   if (aspect === "care") {
@@ -742,8 +774,16 @@ export function renderMed(t: MedTopic, aspect: MedAspect | "overview", food?: st
     return r;
   }
   if (aspect === "doctor" || aspect === "emergency") {
-    const fs = [...t.doctor, ...t.emergency];
-    if (!fs.length) return sect("", [], "doctor", 0, `Lomi **chưa có hướng dẫn riêng** khi nào cần đi khám với ${N}. Nếu bạn thấy lo, hoặc triệu chứng nặng lên, kéo dài, đi khám là cách an toàn nhất nha.`);
+    if (aspect === "emergency") {
+      if (!t.emergency.length) {
+        const urgent = t.doctor.filter(f => /cấp cứu|khẩn|khám (ngay|gấp)|gọi 115/iu.test(f.text));
+        if (!urgent.length)
+          return out(`Lomi chưa có danh sách dấu hiệu cấp cứu riêng cho ${N}. Nếu đang gặp tình trạng khẩn cấp, hãy gọi **115** tại Việt Nam hoặc đến cơ sở y tế gần nhất.`, aspect, true);
+        return sect(`🚨 Với ${N}, cần lưu ý những trường hợp sau:`, urgent, aspect);
+      }
+      return out([`🚨 Cần xử trí **khẩn** với ${N} khi:\n${bl(t.emergency)}\n(Ở Việt Nam gọi **115** hoặc tới cơ sở y tế gần nhất.)`, end([t.emergency])].join("\n\n"), aspect);
+    }
+    if (!t.doctor.length && !t.emergency.length) return sect("", [], "doctor", 0, `Lomi **chưa có hướng dẫn riêng** khi nào cần đi khám với ${N}. Nếu bạn thấy lo, hoặc triệu chứng nặng lên, kéo dài, đi khám là cách an toàn nhất nha.`);
     return out(
       [
         t.doctor.length ? `🧑‍⚕️ Nên đi khám với ${N} khi:\n${bl(t.doctor)}` : "",
@@ -755,7 +795,9 @@ export function renderMed(t: MedTopic, aspect: MedAspect | "overview", food?: st
   }
   // 19/10 (Kir): hỏi "X là gì / là bệnh gì" về một BỆNH → trả lời đủ phần (như tóm tắt). Thuật ngữ (thiền, CBT…) vẫn chỉ giải thích.
   //   (giữ nhãn "define": người dùng HỎI "là gì" — nhánh chống lặp "vẫn là X nè" chỉ dành cho câu nhắc lại tên bệnh sau một bài tóm tắt.)
-  if (aspect === "define" && DRUG_KINDS.has(t.kind) && t.about.length) return out(overviewText(t, now), "define");
+  const brief = typed && /\b(ngan gon|tom tat|van tat|chi (can )?(dinh nghia|giai thich)|noi ngan)\b/.test(normalizeVi(typed));
+  const justExplained = previous?.id === t.id && (previous.aspect === "define" || previous.aspect === "overview");
+  if (aspect === "define" && DRUG_KINDS.has(t.kind) && t.about.length && !brief && !justExplained) return { ...out(overviewText(t, now), "define"), fullOverview: true };
   if (aspect === "define") {
     const body = t.about.length ? bl(t.about) : "";
     return out([TERM_HINT(t) + (body ? `📖 ${N} là gì:\n${body}` : `📖 ${N}`), end([t.about])].join("\n\n").replace(/^\n+/, ""), "define");
@@ -1262,7 +1304,7 @@ export function parseMedAsk(text: string, prev?: MedState): MedAsk | null {
     const rest0 = names.reduce((acc2, nm) => acc2.replace(` ${normalizeVi(nm)} `, " "), ` ${normalizeVi(text)} `);
     const aspR0 = aspectOf(rest0);
     // (01/11: rest0 đã bỏ dấu — chữ trùng khi bỏ dấu ("đỏ đau" ↔ "do đâu") làm sai khía cạnh; câu gõ có dấu thì tin khía cạnh đọc trên câu có dấu)
-    const aspT = /[^\x00-\x7F]/.test(text) ? aspectOf(text) : null;
+    const aspT = /\P{ASCII}/u.test(text) ? aspectOf(text) : null;
     const aspR = aspR0 === "causes" && aspT && aspT !== "causes" ? aspT : aspR0;
     // (tên chủ đề tự chứa khía cạnh — "đi khám tâm lý", "dấu hiệu cần hỗ trợ tâm lý" — thì vẫn lấy khía cạnh trong tên)
     const asp = aspR ?? aspectOf(text);

@@ -1682,7 +1682,7 @@ export function AiChat({
     const fa = followAspect(raw);
     if (fa === "course" || fa === "school" || (fa === "diet" && !foodPhrase(raw, null))) {
       const asp = fa === "school" ? "spread" : fa;
-      const mr = renderMed(mt, asp);
+      const mr = renderMed(mt, asp, null, Date.now(), undefined, undefined, raw);
       const school = fa === "school" ? "\n\n🏫 Chuyện nghỉ học / đi học lại: tuỳ bệnh còn lây bao lâu — hỏi bác sĩ khám cho bé hoặc nhà trường / trạm y tế về số ngày cần nghỉ, cho bé đi học lại khi bác sĩ nói đã hết lây." : "";
       // (01/11: hỏi chuyện đi học → câu trả lời về đi học đứng ĐẦU, không bị coi là lặp lại câu "có lây không" vừa nói)
       return { role: "assistant", content: school ? `${school.trim()}\n\n${mr.text}` : mr.text, local: true, quick: mr.quick, med: { id: mt.id, aspect: asp }, health: hCtx ?? {} };
@@ -4043,7 +4043,8 @@ export function AiChat({
       const ug = urgentOf(raw) ?? (raw !== q ? urgentOf(q) : null);
       if (ug) {
         const mt = ug.card ? await loadMedTopic(ug.card) : null;
-        const part = (a: "care" | "emergency") => (mt ? renderMed(mt, a).text : "");
+        // Sơ cứu vẫn cần đủ cả các chỉ dẫn đi khám và cấp cứu.
+        const part = (a: "care" | "emergency") => (mt ? renderMed(mt, a === "emergency" ? "doctor" : a).text : "");
         const body = !mt ? "" : ug.aspect === "both" ? `${part("care").replace(/\n\n📚[^\n]*$/u, "")}\n\n${part("emergency")}` : part(ug.aspect ?? "care");
         topicHit("health");
         return localReply(q, {
@@ -4940,7 +4941,7 @@ export function AiChat({
             const fm = ph ? matchFood(mt, ph) : null;
             if (ph && fm && [fm.name, ...fm.aliases].some((x) => normalizeVi(x) === ph)) Object.assign(mk, { aspect: "food", food: ph });
           }
-          const mr00 = mt ? renderMed(mt, mk.aspect, mk.food, Date.now(), mk.food ? foodDisplay(q, mk.food) : undefined, mk.aspect === "overview" ? q : undefined, q) : null;
+          const mr00 = mt ? renderMed(mt, mk.aspect, mk.food, Date.now(), mk.food ? foodDisplay(q, mk.food) : undefined, mk.aspect === "overview" ? q : undefined, q, lastA?.med) : null;
           // 15/10: thẻ TÊN GỌI CHUNG ("viêm khớp") + hỏi ăn uống / một món → trả lời theo từng loại bệnh (lib/lomiMed.renderUmbrella).
           const mr0 = mt && mr00 ? await umbrellaMed(mt, mr00, mk.food, mk.food ? foodDisplay(q, mk.food) : undefined) : mr00;
           // Câu nối chung chung theo chủ đề đang nói: chỉ trả lời khi thẻ có đúng ý được hỏi, không thì để các lớp sau xử lý.
@@ -4963,7 +4964,7 @@ export function AiChat({
                 : told
                   ? `Lomi gửi những điều cần biết về **${medName(mt)}** để tham khảo nha 🩺\n\n`
                   : "";
-            if (told) mr.text = mr.text.replace(VR(/(^|\n\n)Về \*\*[^*\n]+\*\*, Lomi có kiến thức đã kiểm chứng như sau:\n\n/u), "$1");
+            if (ack) mr.text = mr.text.replace(VR(/(^|\n\n)Về \*\*[^*\n]+\*\*, Lomi có kiến thức đã kiểm chứng như sau:\n\n/u), "$1");
             // Nhắc lại đúng chủ đề vừa tóm tắt ("Bệnh gút á") → không đọc lại cả bài, chỉ mời chọn phần muốn xem.
             const again = mr.aspect === "overview" && !ack && lastA?.med?.id === mt.id && lastA.med.aspect === "overview";
             if (again) mr.text = `Dạ đúng rồi, vẫn là **${medName(mt)}** nè 🩺 Bạn muốn xem kỹ phần nào? Chọn bên dưới nha 👇`;
@@ -4981,7 +4982,7 @@ export function AiChat({
               mr.text = at >= 0 ? `${mr.text.slice(0, at)}\n\n${folkBlk}${mr.text.slice(at)}` : `${mr.text}\n\n${folkBlk}`;
             }
             // 04/11 (Kir): hỏi tổng quan / kiêng gì của một bệnh → kèm dòng ngắn các dược liệu hay dùng (và vị cần tránh) cho bệnh đó.
-            const herbBlk = !folkBlk && !again && (mr.aspect === "overview" || mr.aspect === "define" || mr.aspect === "diet") ? herbHintFor(mt.id, medName(mt), mr.aspect === "diet" ? "diet" : "overview", mr.text) : null;
+            const herbBlk = !folkBlk && !again && (mr.aspect === "overview" || mr.fullOverview || mr.aspect === "diet") ? herbHintFor(mt.id, medName(mt), mr.aspect === "diet" ? "diet" : "overview", mr.text) : null;
             if (herbBlk) {
               const at = mr.text.lastIndexOf("\n\n📚");
               mr.text = at >= 0 ? `${mr.text.slice(0, at)}\n\n${herbBlk}${mr.text.slice(at)}` : `${mr.text}\n\n${herbBlk}`;
