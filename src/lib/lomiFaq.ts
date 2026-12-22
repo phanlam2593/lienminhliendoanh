@@ -83,12 +83,12 @@ export const FAQS: Faq[] = [
     "• Android (Chrome): Profile → ⋯ → Settings → Install app, or browser menu ⋮ → Add to Home screen.\n• iPhone (Safari): tap Share ⬆️ → Add to Home Screen.\nOnce installed it opens full-screen and can receive notifications.",
     ["cai app", "cai dat app", "tai app", "man hinh chinh", "install", "them vao man hinh", "tai ung dung", "download app", "app store", "ch play"]),
   F("update", "start", "App không hiện tính năng mới?", "I don't see the new features",
-    "App lưu sẵn bản cũ để mở cho nhanh. Khi có bản mới app sẽ hiện nút Cập nhật; nếu không thấy thì bạn tắt hẳn app (vuốt khỏi đa nhiệm) rồi mở lại là có bản mới nhất nha 🔄",
-    "The app caches the previous version to open fast. When there's an update you'll see an Update button; otherwise fully close the app and reopen it 🔄",
+    "App lưu sẵn bản cũ để mở cho nhanh. Khi có bản mới app sẽ hiện nút Cập nhật; nếu không thấy thì bạn tắt hẳn app (vuốt khỏi đa nhiệm) rồi mở lại khi có mạng để app kiểm tra bản mới. Nếu vẫn chưa thấy, thử lại sau hoặc liên hệ Ban quản trị nha 🔄",
+    "The app caches the previous version to open fast. When there's an update you'll see an Update button; otherwise fully close and reopen it while online to check for updates. If the update still doesn't appear, try again later or contact the admins 🔄",
     ["khong cap nhat", "ban moi", "tinh nang moi", "khong thay thay doi", "cap nhat app", "update", "phien ban moi"]),
   // 06/12 (vòng 9): lỗi lặt vặt khi dùng — ảnh đăng quay vòng mãi, trang trắng, bấm đăng không biết lên chưa
   F("apperror", "start", "App bị lỗi: đăng ảnh quay vòng mãi, trang trắng, bấm không ăn?", "The app is glitching (upload spinning, blank page)?",
-    "Thử lần lượt mấy bước này nha 🔧\n1. Kiểm tra **mạng** (đổi Wi-Fi / 4G) rồi thử lại\n2. Đăng ảnh: thử **ít ảnh hơn** một lần (tối đa 10 ảnh một bài)\n3. **Tắt hẳn app** (vuốt khỏi đa nhiệm) rồi mở lại — app cũng tự lấy bản mới nhất\n4. Không chắc bài đã lên chưa: mở **Hồ sơ** của bạn xem bài mới nhất; lỡ đăng trùng thì xoá bớt bài thừa\nVẫn lỗi thì vào Hồ sơ → ⋯ → **Trợ giúp & Liên hệ** báo Ban quản trị, kèm ảnh chụp màn hình.",
+    "Thử lần lượt mấy bước này nha 🔧\n1. Kiểm tra **mạng** (đổi Wi-Fi / 4G) rồi thử lại\n2. Đăng ảnh: thử **ít ảnh hơn** một lần (tối đa 10 ảnh một bài)\n3. **Tắt hẳn app** (vuốt khỏi đa nhiệm) rồi mở lại khi có mạng để app kiểm tra bản mới\n4. Không chắc bài đã lên chưa: mở **Hồ sơ** của bạn xem bài mới nhất; lỡ đăng trùng thì xoá bớt bài thừa\nVẫn lỗi thì vào Hồ sơ → ⋯ → **Trợ giúp & Liên hệ** báo Ban quản trị, kèm ảnh chụp màn hình.",
     "Try: check your connection, upload fewer photos at once (max 10 per post), fully close and reopen the app, check your Profile for the newest post (delete duplicates). Still broken? Profile → ⋯ → Help & Contact with a screenshot.",
     ["quay vong vong", "quay hoai", "dung im", "trang trang", "trang tron", "khong hien gi", "bam khong an", "bi loi", "loi app", "app loi", "dang trung", "khong biet bai co len chua", "hinh khong len", "anh khong len", "bam dang hoai", "bao failed", "failed", "loading", "man hinh loading", "upload hinh"]),
   F("home", "start", "Trang chủ có những gì?", "What's on the Home page?",
@@ -836,7 +836,7 @@ export function matchFaq(text0: string): Faq | null {
     const sem = faqNearest(text);
     if (sem && sem.f.id !== best.f.id && sem.score >= 0.6 && sem.score - sem.second >= 0.25 && best.score < 14) {
       const needS = FAQ_NEED[sem.f.id];
-      if (!needS || needS.test(` ${normalizeVi(text.normalize("NFC"))} `)) return sem.f;
+      if (!needS || faqNeedOk(sem.f.id, text)) return sem.f;
     }
     return best.f;
   }
@@ -851,12 +851,12 @@ export function matchFaqFollowUp(text: string, prevId: string, chips: string[] =
   const prev = faqById(prevId);
   if (!prev) return null;
   const n = normalizeVi(text);
-  if (!n || CREATIVE.test(` ${n} `)) return null;
+  if (!n || CREATIVE.test(` ${n} `) || dangerOf(text) || cookTip(text)) return null;
   const chipIds = chips.map((c) => FAQS.find((f) => f.q.vi === c || f.q.en === c)?.id).filter(Boolean) as string[];
   const pool = new Set([...FAQS.filter((f) => f.cat === prev.cat).map((f) => f.id), ...chipIds]);
   pool.delete(prev.id);
   // Ghép ngữ cảnh câu trước để hiểu câu cụt ("tin nhắn nữa", "k có email thì sao").
-  const withCtx = scoreAll(`${text} ${prev.q.vi}`).filter((x) => x.f.id !== prev.id);
+  const withCtx = scoreAll(`${text} ${prev.q.vi}`).filter((x) => pool.has(x.f.id));
   const own = scoreAll(text).filter((x) => pool.has(x.f.id));
   const best = [...own.map((x) => ({ ...x, score: x.score + 1 })), ...withCtx].sort((a, b) => b.score - a.score)[0];
   return best && best.score >= 3 ? best.f : null;
@@ -885,8 +885,9 @@ export function answerFromPrev(text: string, prevAnswer: string): string | null 
     for (const x of sents) {
       const m = canon(x).match(/\b(?:toi da|nhieu nhat|khong qua)( \S+){0,3}? (\d{1,5}) (\S+)/);
       if (m && ` ${nq} `.includes(` ${m[3]} `)) {
-        const ok = Number(askN[1]) <= Number(m[2]);
-        return `${ok ? "Được nha" : "Chưa được đâu"} — ${x.replace(/[.!]$/, "")}.`;
+        // A maximum alone cannot establish eligibility or remaining capacity.
+        if (Number(askN[1]) > Number(m[2])) return `Chưa được đâu — ${x.replace(/[.!]$/, "")}.`;
+        return `${x.replace(/[.!]$/, "")}. Bạn còn cần kiểm tra các điều kiện khác nếu có nha.`;
       }
     }
   }
