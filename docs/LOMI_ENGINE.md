@@ -174,3 +174,9 @@ Gốc lỗi "hỏi A trả lời B" vòng gpt_d5100: mỗi lớp tự xử lý p
 - Tách chủ đề bị phủ định khỏi mô tả sự cố. Không suy ra tài khoản bị xóa hoặc bị chiếm chỉ vì người dùng muốn lấy lại mật khẩu hoặc chưa nhận email.
 - So sánh số theo đơn vị, bỏ kết luận từ chối của lượt trước khi người dùng đổi số. Chỉ biết giới hạn tối đa chưa đủ để xác nhận còn chỗ.
 - Kiểm tra qua khung chat trong lomiFaqConversation.test.tsx và kiểm tra luật trong lomiFaqAudit01.test.ts. Vitest toàn dự án đạt 3.630, bỏ qua 84, không lỗi. Build production thành công. Bản sao APP_KNOWLEDGE được đồng bộ cục bộ cho hai câu về cập nhật và lỗi ứng dụng.
+
+## Draft PR #1 — Hai câu hỏi về ứng dụng trong một lượt
+
+Lomi kiểm tra từng vế độc lập trước khi chọn một FAQ cho cả tin. Khi hai vế khớp rõ với hai mục khác nhau, Lomi trả lời theo thứ tự người dùng hỏi và giữ hai câu gợi ý để chọn lại. Nếu câu tiếp theo chỉ hỏi chung cách làm, Lomi hỏi người dùng muốn xem ý nào. Câu đính chính, hai vế trùng mục và tin có hơn hai câu tách biệt không đi qua nhánh ghép này.
+
+Thêm 12 ca kiểm thử trong lomiFaqAudit01 và lomiFaqConversation. Bốn nhóm liên quan đạt 79/79. Toàn bộ Vitest đạt 3.642, bỏ qua 84, không lỗi. Build production thành công. Bộ lomiNoAi đạt 11/11.

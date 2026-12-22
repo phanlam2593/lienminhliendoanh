@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { answerFromPrev, faqById, matchFaq, matchFaqFollowUp } from "@/lib/lomiFaq";
+import { answerFromPrev, faqById, matchFaq, matchFaqPair, matchFaqFollowUp } from "@/lib/lomiFaq";
 
 describe("FAQ audit 01", () => {
   it("does not promise immediate PWA updates", () => {
@@ -66,5 +66,25 @@ describe("Phân biệt phủ định và sự cố tài khoản", () => {
     expect(matchFaqFollowUp("Không nhận được email", "forgot")?.id).not.toBe("hacked");
     expect(matchFaq("Tài khoản bị hack")?.id).toBe("hacked");
     expect(matchFaq("Xoá tài khoản rồi có lấy lại được không?")?.id).toBe("deleterestore");
+  });
+});
+
+describe("Hai ý độc lập trong một tin nhắn", () => {
+  it.each([
+    ["Đổi mật khẩu ở đâu? Còn tạo nhóm chat thế nào?", "password", "group"],
+    ["Quên mật khẩu thì làm sao và tạo nhóm chat thế nào?", "forgot", "group"],
+    ["Tạo nhóm chat thế nào? Quên mật khẩu thì làm sao?", "group", "forgot"],
+  ])("giữ thứ tự của %s", (q, first, second) => {
+    expect(matchFaqPair(q)?.map(f => f.id)).toEqual([first, second]);
+  });
+  it.each([
+    "Tạo nhóm chat thế nào? Tạo nhóm chat thế nào?",
+    "Quên mật khẩu thì làm sao? Tôi bị đau ngực và khó thở",
+    "Đổi mật khẩu ở đâu? Không phải tạo nhóm chat thế nào",
+    "Tạo nhóm chat thế nào và thời tiết hôm nay ra sao?",
+    "Không nhớ email và số điện thoại thì làm sao?",
+    "Tạo nhóm chat thế nào? Quên mật khẩu thì làm sao? Đổi mật khẩu ở đâu?",
+  ])("không ghép nhầm hai hướng dẫn cho %s", (q) => {
+    expect(matchFaqPair(q)).toBeNull();
   });
 });

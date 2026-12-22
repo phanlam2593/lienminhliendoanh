@@ -855,6 +855,31 @@ export function matchFaq(text0: string): Faq | null {
   return null;
 }
 
+/** Hai câu độc lập trong một tin. Không tách danh sách, lời đính chính
+ * hay một câu gồm cả sự cố và điều kiện của chính sự cố đó. */
+export function matchFaqPair(input: string): [Faq, Faq] | null {
+  if (input.length > 300) return null;
+  const text = input.normalize("NFC").trim().replace(/\s+/g, " ").replace(/[?!.…]+$/u, "");
+  const parts = text.split(/(?:[?;]+\s*(?:(?:còn|và|tiện hỏi)\s+)?|\s+(?:và|với lại|ngoài ra)\s+|,\s*(?:còn|tiện hỏi|và)\s+)/iu);
+  if (parts.length !== 2 || dangerOf(input) || faqIntent(text) !== text) return null;
+
+  const resolve = (part: string) => {
+    const n = normalizeVi(part);
+    if (!/\b(cach|lam sao|the nao|ra sao|o dau|bao nhieu|may lan|la gi|duoc khong)\b/.test(n)) return null;
+    if (/\b(khong|chang|dau) (phai|muon|can|hoi|noi)\b/.test(n)) return null;
+    if (bodyComplaint(part) || HEALTH_TALK.test(part.toLowerCase())) return null;
+    const f = matchFaq(part);
+    if (!f) return null;
+    // Từng vế phải tự khớp, không mượn từ của vế kia hoặc dựa vào sửa lỗi gõ.
+    const [best, second] = scoreAll(part, true);
+    return best?.f.id === f.id && best.cover >= 0.6 && best.score >= 6 &&
+      best.score - (second?.score ?? 0) >= 1.5 ? f : null;
+  };
+  const first = resolve(parts[0]);
+  const second = first && resolve(parts[1]);
+  return first && second && first.id !== second.id ? [first, second] : null;
+}
+
 // Xét ý hiện tại trước khi dùng lời đáp cũ ở cả hai đường nối mạch.
 function followUpText(input: string): string {
   if (dangerOf(input) || cookTip(input)) return "";

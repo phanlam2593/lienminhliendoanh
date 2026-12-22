@@ -29,8 +29,10 @@ import { cn } from "@/lib/utils";
 import { LomiMascot, type LomiMood } from "@/components/LomiMascot";
 import {
   POPULAR_FAQ_IDS,
+  FAQS,
   faqById,
   matchFaq,
+  matchFaqPair,
   faqNeedOk,
   matchFaqFollowUp,
   answerFromPrev,
@@ -2674,6 +2676,27 @@ export function AiChat({
       const la = msgs[msgs.length - 1];
       const busy = la?.role === "assistant" ? !plainMsg(la) : false;
       const nW = raw.trim().split(/\s+/).length;
+      if (la?.role === "assistant" && la.routed === "faq-pair" && la.quick?.length === 2) {
+        const n = normalizeVi(raw);
+        const pick = n.match(/^(?:con )?(?:y|phan|cau) (?:thu |so )?(dau tien|dau|nhat|mot|1|hai|2|sau)(?: nha| a| nhe)?$/);
+        const index = pick ? (["hai", "2", "sau"].includes(pick[1]) ? 1 : 0) : la.quick.indexOf(raw);
+        const selected = index >= 0 && FAQS.find((f) => f.q.vi === la.quick?.[index]);
+        if (selected) return answerFaq(selected, q);
+        if (/^(?:vay |the )?(?:lam sao|lam the nao|lam nhu nao|lam kieu gi|o dau|can gi)(?: vay| a| nhi)?$/.test(n))
+          return localReply(q, {
+            role: "assistant", local: true, routed: "faq-pair", quick: la.quick,
+            content: "Bạn muốn hỏi kỹ hơn về ý nào? Chọn một trong hai câu bên dưới nhé.",
+          });
+      }
+      // Hai hướng dẫn riêng, không gán toàn bộ câu trả lời cho một FAQ.
+      if ((!busy || la?.faqId || la?.routed === "faq-pair") && /[?;,]|\s(?:và|với lại|ngoài ra)\s/iu.test(raw) && !healthishAsk(raw)) {
+        const pair = matchFaqPair(raw);
+        if (pair) return localReply(q, {
+          role: "assistant", local: true, routed: "faq-pair",
+          content: pair.map((f) => '**' + f.q.vi + '**\n' + f.a.vi).join("\n\n"),
+          quick: pair.map((f) => f.q.vi),
+        });
+      }
       const ctA = busy || nW > 35 ? null : classTop(raw);
       // 05/12 (bộ APP-001–200): câu hỏi CÁCH DÙNG APP khớp RẤT chắc một câu hỏi đáp theo nghĩa (lib/lomiFaqSem) mà bộ phân loại / dấu hiệu
       //   nghiêng về hỏi app → trả lời câu đó trước khi các lớp tìm quán / tư vấn kinh doanh giành ("Làm sao biết quán đang mở hay đóng",
@@ -3155,7 +3178,7 @@ export function AiChat({
     // 18/11 (G09-052, G09-050): câu trước người dùng KỂ đang dùng một phần của app ("Tôi đang tạo nhóm chat", "Ba mình muốn gọi ô tô
     //   bằng mục Đưa đón") rồi hỏi cụt ("thêm 60 người có được ko", "trả tiền mặt được chứ") → lấy câu hỏi đáp của phần đó để trả lời.
     const lastAc = msgs[msgs.length - 1]?.role === "assistant" ? msgs[msgs.length - 1] : undefined;
-    if (!forceAi && !en && !danger0 && !riskRef.current?.any && !lastAc?.faqId && !lastAc?.med && !lastAc?.drug && q.split(/\s+/).length <= 12 && !isAppish(q) && (looksLikeQuestion(q) || VN(/\b(được (chứ|không|ko|k|hông|hok)|được ko|đc (không|ko|k)|cần (chuẩn bị )?gì|làm sao|thế nào|ra sao)\b/).test(` ${normalizeVi(q)} `))) {
+    if (!forceAi && !en && !danger0 && !riskRef.current?.any && lastAc?.routed !== "faq-pair" && !lastAc?.faqId && !lastAc?.med && !lastAc?.drug && q.split(/\s+/).length <= 12 && !isAppish(q) && (looksLikeQuestion(q) || VN(/\b(được (chứ|không|ko|k|hông|hok)|được ko|đc (không|ko|k)|cần (chuẩn bị )?gì|làm sao|thế nào|ra sao)\b/).test(` ${normalizeVi(q)} `))) {
       const prevU = [...msgs].reverse().find((m) => m.role === "user")?.content ?? "";
       // (chỉ khi câu trước NHẮC RÕ một phần của app, và không phải mạch an toàn / tâm sự — "Bạn thân nhắn tin bảo muốn chết" → "A không biết
       //   làm sao" là chuyện cứu người, không phải câu hỏi đáp về tin nhắn)
