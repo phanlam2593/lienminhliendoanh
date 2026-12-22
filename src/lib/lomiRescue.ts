@@ -1,3 +1,4 @@
+import { numWords } from "@/lib/viNumbers";
 // 11/11 — "Cứu" những câu có nội dung thật nhưng từng rơi xuống lớp nghe chung chung ("Vậy hả 😄 Có gì kể tiếp Lomi nghe nha")
 //   hoặc "Dạy Lomi" trong bộ 1.000 câu kiểm toán của Lovable: lỗi gõ ở chữ sức khoẻ / kinh doanh, phép tính đơn giản,
 //   lời chào ghé qua và lời tạm biệt. Tất cả chạy trên máy, không gọi AI.
@@ -94,23 +95,7 @@ export function calcReply(text: string, prev?: string): string | null {
 
 // 12/11 — bài toán đố ngắn ("3 phần, mỗi phần 25 nghìn", "chạy ba vòng, mỗi vòng hai cây số", "bill 85 nghìn đưa 100 nghìn thối bao nhiêu",
 //   "chia đều hoá đơn sáu trăm nghìn cho bốn người") và câu nối phép tính trước ("rồi nhân đôi số đó lên", "thêm 10 nghìn phí nữa thì tổng bao nhiêu").
-const DIG: Record<string, number> = { khong: 0, mot: 1, hai: 2, ba: 3, bon: 4, nam: 5, sau: 6, bay: 7, tam: 8, chin: 9 };
-const DW = "(khong|mot|hai|ba|bon|nam|sau|bay|tam|chin)";
-const TAIL = "(?: (mot|hai|ba|bon|tu|nam|lam|sau|bay|tam|chin))?";
 const UNITW = "(?:k|nghin|ngan|trieu|tr|ty)";
-// từ đếm đứng sau số ("ba vòng", "hai bàn", "một cây bút") — chỉ đổi chữ số khi có từ đếm, để "ba" (bố), "năm" (năm tháng) không bị đổi bừa
-const COUNTER = "(?:vong|ban|phan|quyen|cay|cai|nguoi|doi|ly|coc|chai|hop|km|lan|mon|to|dia|chiec|ve|buoi|tang|qua|trai|con|bo|suat|tieng|gio|phut|dong|nghin|ngan|trieu|tr|k|tram)";
-const D1 = (w?: string) => (w ? (w === "tu" ? 4 : w === "lam" ? 5 : DIG[w]) : 0);
-function numWords(n: string): string {
-  return n
-    .replace(new RegExp(`\\b${DW} tram ruoi\\b`, "g"), (_m, a: string) => String(DIG[a] * 100 + 50))
-    .replace(new RegExp(`\\b${DW} tram(?: (?:le|linh) ${DW}| ${DW} muoi${TAIL}| muoi${TAIL})?\\b`, "g"), (_m, a: string, l?: string, t?: string, u?: string, u2?: string) =>
-      String(DIG[a] * 100 + (l ? DIG[l] : t ? DIG[t] * 10 + D1(u) : u2 !== undefined || /muoi/.test(_m) ? 10 + D1(u2) : 0)))
-    .replace(new RegExp(`\\b${DW} muoi${TAIL}\\b`, "g"), (_m, a: string, b?: string) => String(DIG[a] * 10 + D1(b)))
-    .replace(new RegExp(`\\bmuoi${TAIL}\\b`, "g"), (_m, b?: string) => String(10 + D1(b)))
-    .replace(new RegExp(`\\b${DW}(?= ${COUNTER}\\b)`, "g"), (_m, a: string) => String(DIG[a]))
-    .replace(/\b(\d+) (nghin|ngan|trieu|tr|k) ruoi\b/g, (_m, a: string, u: string) => `${Number(a) + 0.5} ${u}`);
-}
 type Amt = { v: number; money: boolean; at: number; end: number };
 const AMT = new RegExp(`(\\d+(?:[.,]\\d+)*)(?: ?(${UNITW}))?(?: (dong|d|vnd))?\\b`, "g");
 function amounts(n: string): Amt[] {
@@ -411,7 +396,7 @@ export function outOfScope(text: string): string | null {
 const NOT_FOOD_TALK = /(?<![\p{L}])(bệnh|bị|đau|sốt|tiểu đường|huyết áp|bầu|mang thai|kiêng|dị ứng|giảm cân|ăn kiêng|con nhỏ|bé)(?![\p{L}])/u;
 export function foodChat(text: string, seed = 0): string | null {
   const n = ` ${normalizeVi(text).replace(/\bj\b/g, "gi").replace(/\bz\b/g, "vay")} `;
-  if (NOT_FOOD_TALK.test(text.normalize("NFC").toLowerCase()) || (!/[^\x00-\x7F]/.test(text) && /\b(benh|bi|sot|tieu duong|bau|kieng)\b/.test(n))) return null;
+  if (NOT_FOOD_TALK.test(text.normalize("NFC").toLowerCase()) || (!/\P{ASCII}/u.test(text) && /\b(benh|bi|sot|tieu duong|bau|kieng)\b/.test(n))) return null;
   const cook =
     /\b(nau|lam|che bien|xao|hap|chien|kho)\b(?: (cai do|mon|nhanh|gi do))?(?: \S+){0,2} (mon gi|gi|kieu gi|the nao|sao cho|ra sao)\b/.test(n) && /\b(nau|che bien|lam mon|mon)\b/.test(n)
     || /\bmon (gi|nao|chay|hap|xao)\b(?: \S+){0,3} (de lam|nhanh gon|lam nhanh|nau nhanh|don gian)\b/.test(n)
@@ -464,7 +449,7 @@ export function appAskId(text: string, faqMatch: (t: string) => { id: string } |
     if (/\b(dang nhu cau|tao nhu cau|viet nhu cau)\b/.test(n)) return "quetwhat";
   }
   if (/\b(nhom|chat nhom)\b/.test(n) && /\b(toi da|bao nhieu nguoi|\d+ nguoi|them .{0,12}nguoi)\b/.test(n)) return "group";
-  if (/\b(chan)\b/.test(n) && /\b(tai khoan|nguoi|nick|nhan tin|lam phien)\b/.test(n) && /[^\x00-\x7F]/.test(text) && /chặn/u.test(text.toLowerCase())) return "block";
+  if (/\b(chan)\b/.test(n) && /\b(tai khoan|nguoi|nick|nhan tin|lam phien)\b/.test(n) && /\P{ASCII}/u.test(text) && /chặn/u.test(text.toLowerCase())) return "block";
   if (/\b(bao cao|quay roi|to cao)\b/.test(n)) return "report";
   if (/\b(doanh nghiep|ho so doanh nghiep)\b/.test(n) && /\b(ai duyet|cho duyet|duyet)\b/.test(n)) return "bizcreate";
   if (/\buu dai\b/.test(n) && /\b(thanh vien|ai nhan|nhan ma|nhan duoc|bam (cho )?nao|kieu gi)\b/.test(n)) return "claim";
@@ -493,7 +478,7 @@ function cardKeys(): CardKey[] {
 // ("nghĩa LÀ sao" bỏ dấu cũng là "la" — so chữ có dấu khi câu có dấu; câu không dấu thì cần "la bai", "rut la", "tarot"…)
 function tarotCue(text: string): boolean {
   const t = ` ${text.normalize("NFC").toLowerCase()} `;
-  if (/[^\x00-\x7F]/.test(text)) return /(?<![\p{L}])(lá|bài|tarot|ngược|xuôi|trải|rút)(?![\p{L}])/u.test(t);
+  if (/\P{ASCII}/u.test(text)) return /(?<![\p{L}])(lá|bài|tarot|ngược|xuôi|trải|rút)(?![\p{L}])/u.test(t);
   return /\b(la bai|rut la|tarot|nguoc|xuoi|trai bai)\b/.test(normalizeVi(text));
 }
 export function cardNamed(text: string): { id: number; rev: boolean } | null {

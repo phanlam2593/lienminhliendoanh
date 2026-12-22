@@ -34,7 +34,7 @@ import { harmOf } from "@/lib/lomiSafety";
 // ── 1. sửa câu gốc ──────────────────────────────────────────────────────────────────────────
 /** Sửa cách gõ hay gặp TRƯỚC khi đoán dấu / đọc câu (chuyển từ AiAssistant.send 02/12 — giữ nguyên từng luật và ghi chú gốc). */
 export function preFixVi(typed: string): string {
-  return unslang(typed) // 06/12 (vòng 4): tiếng lóng + từ địa phương (viLexicon.SLANG / DIALECT) — sửa ngay từ đầu để mọi lớp đọc chung
+  return unslang(typed.normalize("NFC")) // 06/12 (vòng 4): tiếng lóng + từ địa phương (viLexicon.SLANG / DIALECT) — sửa ngay từ đầu để mọi lớp đọc chung
     .replace(/(^|[^\p{L}])(?:vit|vtm)\.?\s*(c|d|a|e|k|b\d{0,2})(?![\p{L}])/giu, "$1vitamin $2")
     // "cf" = cà phê; "u cafe / u thuoc" = uống (viết tắt) — để bộ đoán dấu không đoán thành "cf chiếu cố"
     .replace(/(^|[^\p{L}])cf(?![\p{L}])/giu, "$1cà phê")
@@ -43,7 +43,6 @@ export function preFixVi(typed: string): string {
     .replace(/(^|[^\p{L}])onl(?![\p{L}])/giu, "$1online")
     .replace(/(^|[^\p{L}])u\s+(?=(?:cafe|cà phê|nuoc|nước|thuoc|thuốc|sua|sữa|tra|trà|bia|ruou|rượu|vitamin)(?![\p{L}]))/giu, "$1uống ")
     // 31/10 (list 7): tiếng miền Trung / lóng hay gặp — "làm răng" = làm sao, "quán ni" = quán này, "chi" = gì, "chừ" = giờ, "khum" = không
-    .replace(/(^|[^\p{L}])làm răng(?![\p{L}])/giu, "$1làm sao")
     .replace(/(^|[^\p{L}])(quán|bữa|lá bài|lá|cái|chủ quán|người|bài|chỗ|thuốc) ni(?![\p{L}])/giu, "$1$2 này")
     .replace(/(^|[^\p{L}])(nói|làm|có|ăn|uống|hỏi|là) chi(?![\p{L}])/giu, "$1$2 gì")
     .replace(/(^|[^\p{L}])chừ(?![\p{L}])/giu, "$1giờ")
@@ -93,7 +92,7 @@ export function preFixVi(typed: string): string {
     .replace(/^(\s*)răng\s+(mà|lại|không|hông|ri)(?![\p{L}])/iu, "$1sao $2")
     .replace(/(^|[^\p{L}])(bị|thuốc|món|cái) chi(?![\p{L}])/giu, "$1$2 gì")
     .replace(/(^|[^\p{L}])lm\s+j(?![\p{L}])/giu, "$1làm gì")
-    .replace(/(?<!(?:đau|viêm|rát|ngứa|khàn|sưng|dau|viem|rat|ngua|khan|sung)\s+)(?<=\s)(hong|hông|hok|hơm)(\s*(?:nhen|nha|ta|vậy)?)\s*([?!.…]*)\s*$/iu, (_m, _w, p2, p3, _o, all: string) => `${/[^\x00-\x7F]/.test(all.replace(/(hông|hơm)\s*\S*\s*[?!.…]*\s*$/iu, "")) ? "không" : "khong"}${p2}${p3}`);
+    .replace(/(?<!(?:đau|viêm|rát|ngứa|khàn|sưng|dau|viem|rat|ngua|khan|sung)\s+)(?<=\s)(hong|hông|hok|hơm)(\s*(?:nhen|nha|ta|vậy)?)\s*([?!.…]*)\s*$/iu, (_m, _w, p2, p3, _o, all: string) => `${/\P{ASCII}/u.test(all.replace(/(hông|hơm)\s*\S*\s*[?!.…]*\s*$/iu, "")) ? "không" : "khong"}${p2}${p3}`);
 }
 
 // ── 2. đọc câu một lần ──────────────────────────────────────────────────────────────────────
@@ -130,8 +129,21 @@ function memo<T>(f: () => T): () => T {
 
 // Vế bị GẠT ĐI ("…, không phải tìm mặt bằng kinh doanh nhé", "chứ không phải quán nhậu") không làm bằng chứng cho mảng nào.
 const NEG_CLAUSE = /(^|[,;.!?]|\s)(?:chứ |mà |nhưng )?(?:không phải|chẳng phải|đâu phải|hổng phải|khong phai|chu khong phai)(?: là| la)?\s[^,;.!?]*/giu;
+// Chỉ bỏ lời từ chối chủ đề khi vế sau nêu yêu cầu thay thế rõ ràng.
+// Câu không nhận được mã, không ngủ được... vẫn là mô tả sự cố.
+export function requestedClause(text: string): string {
+  const parts = text.normalize("NFC").match(/^([^,;.!?]{3,120})[,;]\s*(.{5,})$/u);
+  if (!parts) return text;
+  const [, first, rest] = parts;
+  // "Nào có …, tôi chỉ …" khác với câu hỏi "lúc nào có …".
+  if (/^(?:(?:mình|tôi|em|anh|chị|tui) )?(?:nào có|đâu có) (?:bị )?[^?]+$/iu.test(first) &&
+      /^(?:mình|tôi|em|anh|chị|tui|chỉ|mà|nhưng)\s/iu.test(rest)) return rest;
+  if (!/^(?:(?:mình|tôi|em|anh|chị|tui|a|e)\s+)?(?:đừng|thôi khỏi|khỏi|(?:không|ko|k|chẳng)(?: cần| muốn)?)\s+(?:chỉ|hướng dẫn|hỏi|bàn|nói|tìm|xem|bói|nhắc|tư vấn)(?!\p{L})/iu.test(first)) return text;
+  return /^(?:mà |nhưng )?(?:(?:mình|tôi|em|anh|chị|tui|a|e) )?(?:chỉ )?(?:cần|muốn|hỏi|tìm|nhờ|giúp|cho hỏi|hãy)\s/iu.test(rest) ? rest : text;
+}
+
 export function mainClause(text: string): string {
-  const m = text.replace(NEG_CLAUSE, "$1 ").replace(/\s+/g, " ").trim();
+  const m = requestedClause(text).replace(NEG_CLAUSE, "$1 ").replace(/\s+/g, " ").trim();
   return m.length >= 4 ? m : text;
 }
 

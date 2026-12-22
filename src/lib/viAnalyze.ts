@@ -241,19 +241,19 @@ export function bodyComplaint(raw0: string): string | null {
   const raw = deIdiom(raw0); // 06/12 (vòng 9): "gặp mặt", "mở miệng", "nổi da gà" là thành ngữ, không phải kể bộ phận cơ thể
   const n = n0(raw);
   // (05/12: câu CÓ DẤU thì so chữ có dấu — "nốt ruồi trước giờ NHỎ" bỏ dấu thành "nho" = "nhớ")
-  if (/[^\x00-\x7F]/.test(raw) ? HEART_CUE_ACC.test(` ${raw.normalize("NFC").toLowerCase().replace(/vết thương|bị thương|tổn thương/gu, " ")} `) : HEART_CUE.test(n)) return null;
+  if (/\P{ASCII}/u.test(raw) ? HEART_CUE_ACC.test(` ${raw.normalize("NFC").toLowerCase().replace(/vết thương|bị thương|tổn thương/gu, " ")} `) : HEART_CUE.test(n)) return null;
   // con vật / đồ vật ("con mèo cứ cào chân bàn", "chân ghế bị gãy") — không phải cơ thể người
   //   (câu có dấu so chữ có dấu — "có CHỖ phồng" bỏ dấu thành "cho" = "chó")
-  if (/[^\x00-\x7F]/.test(raw) ? /(?<![\p{L}])(con mèo|con chó|mèo|chó|cún|thú cưng)(?![\p{L}])/u.test(raw.normalize("NFC").toLowerCase()) : VN(/\b(con mèo|con chó|mèo|chó|cún|thú cưng)\b/).test(n)) return null;
+  if (/\P{ASCII}/u.test(raw) ? /(?<![\p{L}])(con mèo|con chó|mèo|chó|cún|thú cưng)(?![\p{L}])/u.test(raw.normalize("NFC").toLowerCase()) : VN(/\b(con mèo|con chó|mèo|chó|cún|thú cưng)\b/).test(n)) return null;
   if (VN(/\b(chân|tay|mặt|lưng|đầu|cổ|tai|mắt) (bàn|ghế|tủ|giường|xe|máy|tường|cầu|núi|đồng hồ|búp bê|tượng)\b/).test(n)) return null;
   // "trước mặt", "sau lưng", "mặt bằng", "đầu tiên" — chỉ vị trí / từ ghép, không phải bộ phận cơ thể
-  const n2 = n.replace(VN(/\b(người thân|người nhà|người yêu|người ta|người khác|mọi người|người lạ|người ấy|người kia|người đó|người bạn|người quen|nổi nóng|nóng tính|nóng giận|nóng nảy|lên đầu|đầu danh sách|đầu trang|đầu bảng|phân vân|phân biệt|phân loại|phân tích|phân chia|phân công|phân bổ|phân phối|phân trần|phân bua|quyền lợi|lợi nhuận|lợi ích|có lợi|lợi thế|bất lợi|tiện lợi|lời lãi|nói miệng|thoả thuận miệng|thỏa thuận miệng|truyền miệng|ngoài miệng|miệng lưỡi|trước mặt|ra mặt|mặt bằng|mặt hàng|mặt tiền|bề mặt|sau lưng|đầu tiên|đầu tư|ban đầu|bắt đầu|đầu óc|biết tay|ra tay|tay nghề|trong tay|bó tay|nhúng tay|tay chơi|tay trắng|đỡ tay|chân thành|chân dài|chân tay sai)\b/g), " ");
+  const n2 = n.replace(VN(/\b(thả tim|bấm tim|biểu tượng tim|lượt tim|người thân|người nhà|người yêu|người ta|người khác|mọi người|người lạ|người ấy|người kia|người đó|người bạn|người quen|nổi nóng|nóng tính|nóng giận|nóng nảy|lên đầu|đầu danh sách|đầu trang|đầu bảng|phân vân|phân biệt|phân loại|phân tích|phân chia|phân công|phân bổ|phân phối|phân trần|phân bua|quyền lợi|lợi nhuận|lợi ích|có lợi|lợi thế|bất lợi|tiện lợi|lời lãi|nói miệng|thoả thuận miệng|thỏa thuận miệng|truyền miệng|ngoài miệng|miệng lưỡi|trước mặt|ra mặt|mặt bằng|mặt hàng|mặt tiền|bề mặt|sau lưng|đầu tiên|đầu tư|ban đầu|bắt đầu|đầu óc|biết tay|ra tay|tay nghề|trong tay|bó tay|nhúng tay|tay chơi|tay trắng|đỡ tay|chân thành|chân dài|chân tay sai)\b/g), " ");
   // 05/12 chiều: thử LẦN LƯỢT mọi chữ khớp tên bộ phận — "Em bị ĐAU họng": chữ đầu khớp là "dau" (= "đầu") nhưng người dùng gõ "đau",
   //   trước đây dừng ở đó và trả null, bỏ sót "họng" phía sau
   const BODY_G = new RegExp(BODY_RE.source, BODY_RE.flags.includes("g") ? BODY_RE.flags : BODY_RE.flags + "g");
   const lowRaw = ` ${raw.normalize("NFC").toLowerCase().replace(/[^\p{L}\p{N}\s]+/gu, " ")} `;
-  const pain = /[^\x00-\x7F]/.test(raw) ? /\sđau\s/u.test(lowRaw) : /\sdau\s/.test(` ${n2} `);
-  const comp2 = /[^\x00-\x7F]/.test(raw) && COMPLAIN2_ACC.test(lowRaw);
+  const pain = /\P{ASCII}/u.test(raw) ? /\sđau\s/u.test(lowRaw) : /\sdau\s/.test(` ${n2} `);
+  const comp2 = /\P{ASCII}/u.test(raw) && COMPLAIN2_ACC.test(lowRaw);
   if (!(COMPLAIN.test(n2) || pain || comp2)) return null;
   let first: string | null = null;
   for (const m of n2.matchAll(BODY_G)) {
@@ -268,18 +268,18 @@ export function bodyComplaint(raw0: string): string | null {
 /** kiểm một chữ khớp tên bộ phận: undefined = bỏ qua chữ này; null = cả câu không phải than cơ thể; {ok:true} = nhận; {ok:false} = chỉ nhận nếu không có chữ nào tốt hơn */
 function bodyCheck(raw: string, n: string, m: RegExpMatchArray): { ok: boolean; got: string } | null | undefined {
   // câu gõ KHÔNG DẤU: chữ một âm tiết dễ trùng ("moi" là "mới" hay "môi", "tai" là "tài", "da" là "đã") → chỉ nhận tên bộ phận nhiều chữ
-  if (!/[^\x00-\x7F]/.test(raw) && !m[1].includes(" ")) return undefined;
+  if (!/\P{ASCII}/u.test(raw) && !m[1].includes(" ")) return undefined;
   // "người" chỉ tính khi kèm cảm giác cơ thể
   if (m[1] === "nguoi" && !VN(/\b(nóng|lạnh|mệt|uể oải|ê ẩm|nhức|ngứa|tê|xanh|vàng|sốt|run)\b/).test(n)) return undefined;
   const ws = raw.normalize("NFC").replace(/[^\p{L}\p{N}\s]+/gu, " ").split(/\s+/).filter(Boolean);
   const nw = normalizeVi(raw.normalize("NFC")).split(" ");
   const k = m[1].split(" ");
-  const accented = /[^\x00-\x7F]/.test(raw);
+  const accented = /\P{ASCII}/u.test(raw);
   for (let i = 0; i + k.length <= nw.length; i++)
     if (k.every((w, j) => nw[i + j] === w)) {
       const got = ws.slice(i, i + k.length).join(" ").toLowerCase();
-      if (accented && /[^\x00-\x7F]/.test(got) && !BODY.includes(got)) continue;
-      if (accented && !/[^\x00-\x7F]/.test(got) && !BODY.includes(got) && BODY.some((b) => normalizeVi(b) === got && b !== got)) continue;
+      if (accented && /\P{ASCII}/u.test(got) && !BODY.includes(got)) continue;
+      if (accented && !/\P{ASCII}/u.test(got) && !BODY.includes(got) && BODY.some((b) => normalizeVi(b) === got && b !== got)) continue;
       return { ok: true, got };
     }
   return accented ? undefined : { ok: false, got: m[1] };

@@ -8,6 +8,7 @@
 //   Không chắc → Lomi gợi ý vài câu gần nhất để người dùng chọn (suggestFaqs) thay vì trả lời bừa.
 // ─────────────────────────────────────────────────────────────────────────────
 
+import { numWords } from "@/lib/viNumbers";
 import { dangerOf } from "@/lib/lomiDanger";
 import { cookTip } from "@/lib/lomiCookTips";
 import { registerVi, VN } from "@/lib/viMatch";
@@ -790,7 +791,92 @@ function faqIntent(input: string): string {
     ? dropNegated(text) : text;
 }
 
+// Giữ nguyên dấu và thứ tự từ. Câu mẫu do chính giao diện gợi ý phải
+// quay về đúng mục, kể cả khi bộ chấm điểm thích một mục gần nghĩa hơn.
+function questionKey(text: string): string {
+  return text.normalize("NFC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+}
+
+const questions = new Map<string, Faq>();
+for (const f of FAQS) {
+  for (const q of [f.q.vi, f.q.en]) questions.set(questionKey(q), f);
+}
+
+export function exactFaq(text: string): Faq | undefined {
+  if (text.length > 350) return;
+  const key = questionKey(text);
+  return questions.get(key) ?? questions.get(key
+    .replace(/^(?:lomi ơi |lomi )?(?:cho (?:mình|em|anh|chị|tôi) hỏi |mình muốn hỏi )?/u, "")
+    .replace(/ (?:ạ|vậy ạ|nhỉ|nha)$/u, ""));
+}
+
+/** Ai thực hiện việc chặn? Cùng một động từ nhưng hướng dẫn khác nhau. */
+export function blockActor(text: string): "app" | "other" | null {
+  const n = normalizeVi(maskStrict(text, APP));
+  if (/\b(bi (app|ilomi|ung dung) chan|(app|ilomi|ung dung) (da )?chan (toi|minh|tui|em|tai khoan))\b/.test(n)) return "app";
+  if (/\bbi (?:\S+ ){0,4}(chan|block)\b|\b(nguoi khac|nguoi ta|ho|ai do|nguoi ay|ban ay) (da |co )?(chan|block) (minh|toi|em|tui|anh|chi)\b/.test(n)) return "other";
+  return null;
+}
+
+// Xét đối tượng + hành động + khía cạnh được hỏi. Đây là các mục dễ
+// nhầm nếu chỉ đếm từ chung ("theo dõi", "hạn", "thu hồi", "chặn").
+// Có nhiều cách hiểu thì nhường bước cho luồng tách câu / hỏi lại.
+export function specificFaq(input: string): Faq | null {
+  if (input.length > 260) return null;
+  const text = faqIntent(input);
+  const n = normalizeVi(maskStrict(text, APP));
+  if (!n || /\b(zalo|facebook|messenger|instagram|telegram|tiktok|shopee)\b/.test(n) && !/\bilomi\b/.test(n)) return null;
+  const hits = new Set<string>();
+  const place = /\b(quan|cua hang|doanh nghiep|tiem|shop)\b/.test(n);
+  const profile = /\b(dang ky|dang|tao|lap|mo ho so)\b/.test(n);
+  const post = /\b(bai viet|dang bai|dang mot bai|bai dang|bai tren trang)\b/.test(n);
+  const swipe = /\b(quet|nhu cau|match)\b/.test(n);
+  const message = /\b(tin nhan|doan chat|cuoc tro chuyen)\b/.test(n);
+  // Câu bị động hoặc đảo chủ thể phải để nhánh xử lý tình huống bị
+  // chặn trả lời. Hướng dẫn thao tác chỉ dành cho người chủ động chặn.
+  const block = /(?:^|\s)chặn(?!\p{L})/iu.test(text) && !blockActor(text) && /\b(nguoi dung|nguoi khac|tai khoan|tin nhan|binh luan|tha tim|xem bai|nhan tin)\b/.test(n);
+  // "Thu hồi" có thể là tin nhắn hoặc một lượt thích. Cần xác định
+  // vật được thu hồi trước khi chọn thao tác và phạm vi ảnh hưởng.
+  if (!message && !post && /\b(bam thich|quet thich|thich nham|luot thich)\b/.test(n) &&
+      /\b(thu hoi|hoan tac|nham|huy luot|bo thich)\b/.test(n) && /\b(nguoi|ai do|quet)\b/.test(n)) hits.add("quetlikes");
+  if (place && /\b(bao cao|bao sai|phan anh|bao o dau|bao cho ai)\b/.test(n) &&
+      /\b(sai|khong dung|khong chinh xac|gian lan)\b/.test(n) && !/\b(doanh thu|thue|ke toan)\b/.test(n)) hits.add("report");
+  // Phân biệt hỏi đường dẫn trong giao diện với yêu cầu tìm địa điểm ngay.
+  if (place && /\b(tim|tim kiem|tra cuu)\b/.test(n) &&
+      /\b(theo ten|bang ten|o tim kiem|chon danh muc|vao dau|vao muc nao|bam vao dau|dung muc nao)\b/.test(n) &&
+      !/\b(duong di|cong vao|loi vao|dang ky|tao ho so)\b/.test(n)) hits.add("search");
+  if (/\b(tai xe|cuoc xe|chuyen xe)\b/.test(n) &&
+      /\b(doi them|tra them|thu them|phu thu)\b/.test(n) && /\b(gia|tien|thoa thuan)\b/.test(n)) hits.add("ridprice");
+  if (block) {
+    hits.add(/\b(tin nhan cu|lich su|mat tin nhan|xoa tin nhan|bo chan|theo doi)\b/.test(n) ? "blockold" : "block");
+  } else if (message && /\b(xoa|thu hoi)\b/.test(n) && /\b(hai ben|ca hai|nguoi kia|doi phuong|moi nguoi)\b/.test(n)) {
+    hits.add("deleteconvo2");
+  }
+  if (post && /\b(chi|rieng|cong khai|rieng tu|an voi)\b/.test(n) && /\b(ban be|nguoi la|ai xem|ai doc)\b/.test(n)) hits.add("postpublic");
+  if (!block && place && /\btheo doi\b/.test(n) && !/\b(bo theo doi|huy|benh|suc khoe|trieu chung|chuyen hang)\b/.test(n)) {
+    if (/\b(ai theo doi|ai dang theo doi|co biet|co thay|biet minh|lo danh tinh|danh sach nguoi theo doi)\b/.test(n)) hits.add("bizfollowers");
+    else if (/\b(thong tin moi|cap nhat|tin moi|lam sao|cach theo doi|de lam gi)\b/.test(n)) hits.add("follow");
+  }
+  if (/\b(ma (uu dai|giam gia|khuyen mai)|voucher|ma da nhan)\b/.test(n) &&
+      /\b(het han|han dung|thoi han|han su dung|hieu luc|gia han|bao lau|con han)\b/.test(n)) hits.add("claimexp");
+  if (place && /\b(uu dai|giam gia|khuyen mai)\b/.test(n) &&
+      /\b(khong (giu|ap dung|thuc hien|chap nhan|lam dung)|tu choi ap dung)\b/.test(n)) hits.add("offerbad");
+  if (place && profile && !post && !/\b(tuyen|ban lai|co nen|kinh nghiem|von|phap ly|giay phep|thue|mat bang)\b/.test(n)) {
+    if (/\b(dang|tao|lap) (duoc )?nhieu (cua hang|doanh nghiep|quan|tiem)\b/.test(n)) hits.add("bizmulti");
+    if (/\b(chi ban online|ban (do |hang )?online|khong co cua hang|cua hang that|dia diem co dinh)\b/.test(n)) hits.add("bizonline");
+  }
+  if (swipe && /\b(nhieu|cung luc|dong thoi)\b/.test(n) && /\b(dang|tao|bat) (nhieu |cung luc )?nhu cau\b/.test(n)) hits.add("quetneeds");
+  if (/\b(chuyen xe|cuoc xe|tai xe|dat xe)\b/.test(n) &&
+      /\b(hoa hong|chiet khau|thu phi nen tang|phi trung gian)\b/.test(n)) hits.add("ridepay");
+  if (/\b(cong dong ilomi|muc cong dong)\b/.test(n) && /\b(la gi|lam gi|la sao)\b/.test(n)) hits.add("community");
+  if (hits.size !== 1 || dangerOf(input) || bodyComplaint(text) || HEALTH_TALK.test(text.toLowerCase())) return null;
+  const [id] = hits;
+  return FAQS.find(f => f.id === id) ?? null;
+}
+
 export function matchFaq(text0: string): Faq | null {
+  const exact = exactFaq(text0);
+  if (exact) return exact;
   // 06/12: chữ nhiều nghĩa đang mang nghĩa ngoài app ("mỗi lần mẹ GỌI ĐIỆN tôi không muốn bắt máy") — bảng nghĩa chung lib/viSense
   // 06/12 (vòng 4): chuyện NGOÀI ĐỜI ở Đà Lạt (đi bộ buổi sáng trời lạnh, gửi xe đi chợ đêm, đèo, săn mây, mua đặc sản) mà không nhắc thứ gì
   //   của app — "giờ nào", "gửi xe", "giá" từng khớp câu hỏi múi giờ / giá cuốc xe
@@ -831,6 +917,8 @@ export function matchFaq(text0: string): Faq | null {
   if ((bizAct(text) || otherOwner(text) || bodyComplaint(text)) && !APP_NOUN.test(` ${normalizeVi(maskStrict(text, APP))} `)) return null;
   // 01/11: "không / chưa" ĐỨNG CUỐI câu là từ hỏi có / không, không phải phủ định — "quán này có ưu đãi không" từng khớp
   //   "Quán KHÔNG giữ đúng ưu đãi thì sao" (báo cáo quán). Chỉ bỏ khi câu còn từ khác để chấm điểm.
+  const specific = specificFaq(text);
+  if (specific) return specific;
   const qTail = text.replace(/\s+(?:không|ko|k|hông|hong|khum|chưa)\s*[?!.…]*\s*$/iu, " ").trim();
   const [best, second] = scoreAll(qTail.split(/\s+/).length >= 3 ? qTail : text);
   if (!best) return null;
@@ -855,14 +943,13 @@ export function matchFaq(text0: string): Faq | null {
   return null;
 }
 
-/** Hai câu độc lập trong một tin. Không tách danh sách, lời đính chính
- * hay một câu gồm cả sự cố và điều kiện của chính sự cố đó. */
-export function matchFaqPair(input: string): [Faq, Faq] | null {
-  if (input.length > 300) return null;
+/** Chỉ ghép khi mọi vế đều có lời giải độc lập. Thử khớp nguyên mục
+ * trước khi tách tiếp vì câu mẫu cũng có thể chứa "và" hoặc dấu hỏi. */
+export function matchFaqList(input: string): Faq[] | null {
+  if (input.length > 600 || !/[?;,]|\s(?:và|với lại|ngoài ra)\s/iu.test(input)) return null;
   const text = input.normalize("NFC").trim().replace(/\s+/g, " ").replace(/[?!.…]+$/u, "");
-  const parts = text.split(/(?:[?;]+\s*(?:(?:còn|và|tiện hỏi)\s+)?|\s+(?:và|với lại|ngoài ra)\s+|,\s*(?:còn|tiện hỏi|và)\s+)/iu);
-  if (parts.length !== 2 || dangerOf(input) || faqIntent(text) !== text) return null;
-
+  const boundaries = [...text.matchAll(/(?:[?;]+\s*(?:(?:còn|và|tiện hỏi|ngoài ra)\s+)?|\s+(?:và|với lại|ngoài ra)\s+|,\s*(?:còn|tiện hỏi|và)\s+)/giu)];
+  if (!boundaries.length || boundaries.length > 12 || exactFaq(text) || dangerOf(input) || faqIntent(text) !== text) return null;
   const resolve = (part: string) => {
     const n = normalizeVi(part);
     if (!/\b(cach|lam sao|the nao|ra sao|o dau|bao nhieu|may lan|la gi|duoc khong)\b/.test(n)) return null;
@@ -875,9 +962,44 @@ export function matchFaqPair(input: string): [Faq, Faq] | null {
     return best?.f.id === f.id && best.cover >= 0.6 && best.score >= 6 &&
       best.score - (second?.score ?? 0) >= 1.5 ? f : null;
   };
-  const first = resolve(parts[0]);
-  const second = first && resolve(parts[1]);
-  return first && second && first.id !== second.id ? [first, second] : null;
+  const result: Faq[] = [];
+  let start = 0;
+  const ends = [...boundaries.map(m => ({ end: m.index!, next: m.index! + m[0].length })), { end: text.length, next: text.length }];
+  while (start < text.length) {
+    let f: Faq | undefined;
+    for (let i = ends.length - 1; i >= 0 && ends[i].end > start; i--) {
+      f = exactFaq(text.slice(start, ends[i].end));
+      if (f) {
+        start = ends[i].next;
+        break;
+      }
+    }
+    if (!f) {
+      const boundary = ends.find(x => x.end >= start);
+      if (!boundary || boundary.end === start) return null;
+      f = resolve(text.slice(start, boundary.end)) ?? undefined;
+      if (!f) return null;
+      start = boundary.next;
+    }
+    if (result.some(item => item.id === f.id)) return null;
+    result.push(f);
+  }
+  return result.length >= 2 ? result : null;
+}
+
+export function matchFaqPair(input: string): [Faq, Faq] | null {
+  const list = matchFaqList(input);
+  return list?.length === 2 ? [list[0], list[1]] : null;
+}
+
+export function faqChoice(input: string, choices: string[]): Faq | "ask" | null {
+  const n = normalizeVi(input);
+  if (/^(?:vay |the )?(?:lam sao|lam the nao|lam nhu nao|lam kieu gi|o dau|can gi)(?: vay| a| nhi)?$/.test(n)) return "ask";
+  const pick = n.match(/^(?:con )?(?:y|phan|cau|muc) (?:thu |so )?(dau tien|dau|nhat|mot|hai|ba|tu|bon|nam|sau|cuoi|cuoi cung|\d+)(?: nha| a| nhe)?$/);
+  if (!pick) return null;
+  const ordinals: Record<string, number> = { "dau tien": 1, dau: 1, nhat: 1, mot: 1, hai: 2, ba: 3, tu: 4, bon: 4, nam: 5, sau: choices.length === 2 ? 2 : 0, cuoi: choices.length, "cuoi cung": choices.length };
+  const index = (ordinals[pick[1]] ?? Number(pick[1])) - 1;
+  return choices[index] ? exactFaq(choices[index]) ?? "ask" : "ask";
 }
 
 // Xét ý hiện tại trước khi dùng lời đáp cũ ở cả hai đường nối mạch.
@@ -899,6 +1021,8 @@ function followUpText(input: string): string {
 export function matchFaqFollowUp(text: string, prevId: string, chips: string[] = []): Faq | null {
   const prev = faqById(prevId);
   if (!prev) return null;
+  const exact = exactFaq(text);
+  if (exact) return exact;
   text = followUpText(text);
   if (!text) return null;
   const direct = matchFaq(text);
@@ -924,12 +1048,29 @@ export function matchFaqFollowUp(text: string, prevId: string, chips: string[] =
   return best && best.score >= 3 ? best.f : null;
 }
 
+// "Thành viên" là đơn vị đếm người khi đứng sau một số. Không đổi
+// "gói thành viên", cũng không cộng hai số nếu chưa biết vai trò của chúng.
+function countedPeople(n: string): string {
+  return numWords(n.replace(/\b(\d+|mot|hai|ba|bon|nam|sau|bay|tam|chin|muoi|tram|lam|tu) thanh vien\b/g, "$1 nguoi"));
+}
+
+function groupTotal(n: string, limit: number): string | null {
+  const m = n.match(/\b(?:dang co|da co|hien co|nhom co|nhom minh co) (\d{1,5}) nguoi (?:(?:roi|gio|minh|muon|thi|co the|moi) )*them (\d{1,5}) nguoi\b/);
+  if (!m || /\b(khong (them|moi|muon|co)|chua|tru|bot|roi nhom|xoa|neu khong)\b/.test(n)) return null;
+  const count = Number(m[1]);
+  const extra = Number(m[2]);
+  if (count > limit || !extra) return null;
+  const sum = count + extra;
+  return 'Nếu thêm ' + extra + ' người thì nhóm sẽ có ' + sum + ' người, ' +
+    (sum > limit ? 'vượt giới hạn ' + (sum - limit) + ' người.' : 'vẫn trong giới hạn về số lượng.');
+}
+
 /**
  * Câu hỏi nối mà câu trả lời vừa rồi ĐÃ có sẵn ý đó (vd vừa nói "tối đa 50 người" rồi hỏi "tối đa mấy người")
  * → trích đúng câu đó ra. Trả null nếu không có câu nào khớp đủ.
  */
 export function answerFromPrev(text: string, prevAnswer: string): string | null {
-  const nq = canon(followUpText(text));
+  const nq = countedPeople(canon(followUpText(text)));
   // Chỉ từ có nghĩa rõ (≥3 chữ cái hoặc là số) — tránh "ho" (họ) trùng "hồ sơ"…
   const qt = [...new Set(tokens(nq))].filter((w) => (w.length >= 3 || /\d/.test(w)) && !["khong", "sao", "biet", "roi", "nua", "thi"].includes(w));
   const qty = VN(/\b(mấy|bao nhiêu|tối đa|tối thiểu|bao lâu)\b/).test(` ${nq} `);
@@ -952,7 +1093,11 @@ export function answerFromPrev(text: string, prevAnswer: string): string | null 
       if (!m) continue;
       const values = amounts.filter((a) => a[2] === m[2]);
       if (values.length) {
-        // A maximum alone cannot establish eligibility or remaining capacity.
+        if (values.length === 2 && m[2] === "nguoi" && /\bnhom\b/.test(canon(x))) {
+          const total = groupTotal(nq, Number(m[1]));
+          if (total) return x + " " + total;
+        }
+        // Chỉ biết giới hạn chưa đủ để khẳng định còn chỗ.
         if (values.length === 1 && Number(values[0][1]) > Number(m[1])) return `Chưa được đâu — ${x.replace(/[.!]$/, "")}.`;
         return `${x.replace(/[.!]$/, "")}. Bạn còn cần kiểm tra các điều kiện khác nếu có nha.`;
       }
@@ -1066,7 +1211,17 @@ export function numFact(text: string): string | null {
 }
 /** (05/12) như numFact, kèm id câu FAQ chứa con số — để câu trả lời mang faqId (hỏi nối tiếp đúng mạch). */
 export function numFactHit(text: string): { s: string; id: string } | null {
-  const n = ` ${normalizeVi(text)} `;
+  const n = " " + normalizeVi(faqIntent(text)) + " ";
+  // Chỉ so giới hạn trong ngữ cảnh nhóm của ứng dụng, tránh nhóm đi
+  // chơi hoặc nhóm máu. Đọc giới hạn từ chính câu trả lời trong kho.
+  if (/\bnhom\b/.test(n) && /\b(ilomi|ung dung|app|chat|tin nhan)\b/.test(n) &&
+      !/\b(nhom mau|zalo|facebook|messenger|telegram)\b/.test(n) &&
+      /\b(them|moi|chua|toi da|gioi han|cho phep|duoc khong)\b/.test(n) &&
+      /\b\d+ nguoi\b/.test(countedPeople(n))) {
+    const group = faqById("group");
+    const answer = group && answerFromPrev(text, group.a.vi);
+    if (answer && group && /\d+ nguoi\b/.test(normalizeVi(answer))) return { s: answer, id: group.id };
+  }
   if (!/\b(may|bao nhieu|toi da|toi thieu|it nhat|nhieu nhat|gioi han)\b/.test(n)) return null;
   // 05/12: "Membership có lợi ích gì ngoài quẹt không giới hạn" — hỏi QUYỀN LỢI chứ không hỏi con số
   if (/\b(loi ich|quyen loi|co gi|nhung gi|ngoai)\b/.test(n) && !/\b(may|bao nhieu)\b/.test(n)) return null;
@@ -1080,7 +1235,7 @@ export function numFactHit(text: string): { s: string; id: string } | null {
   for (const f of FAQS) {
     const fq = normalizeVi(f.q.vi);
     for (const raw of f.a.vi.split(/(?<=[.!?])\s+|\n+/)) {
-      const s = raw.replace(/^[•\d.\s]+(?=\D)/, "").trim();
+      const s = raw.replace(/^(?:•|\d+\.)\s+/, "").trim();
       const ns = ` ${normalizeVi(s)} `;
       if (!/\d/.test(s) || !(subj[1].test(ns) || subj[1].test(` ${fq} `))) continue;
       if (unit && !unit[1].test(ns)) continue;

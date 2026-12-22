@@ -15,7 +15,7 @@ const NOT_STORY = VN(/\b(phim|truyện|game|tiểu thuyết|bài báo|đọc bá
 // bị ép quan hệ / xâm hại tình dục / sàm sỡ (của mình hoặc người thân, bạn bè)
 const SEXUAL = VN(/\b(ép (buộc )?(quan hệ|ngủ với|làm chuyện đó)|cưỡng ép quan hệ|cưỡng bức|cưỡng hiếp|hiếp dâm|bị hiếp|xâm hại (tình dục)?|sàm sỡ|quấy rối tình dục|dâm ô|động chạm (vùng kín|chỗ kín)|bắt (\S+ ){0,2}cởi đồ)\b/);
 // thông tin cá nhân bị đăng lên mạng
-const DOXX = VN(/\b(đăng(?! ký| nhập| kí)|tung|phát tán|share|chia sẻ|lan truyền|công khai)( \S+){0,6} (địa chỉ nhà|địa chỉ|số điện thoại|sđt|thông tin cá nhân|căn cước|cccd|chỗ làm|nơi làm)( \S+){0,4} (của|lên)\b|\b(bị|bọn nó|có người|có đứa|người ta) (\S+ ){0,2}(bóc phốt|bóc info|khui địa chỉ|khui thông tin)\b/);
+const DOXX = VN(/\b(đăng(?! ký| nhập| kí| xuất)|tung|phát tán|share|chia sẻ|lan truyền|công khai)( \S+){0,6} (địa chỉ nhà|địa chỉ|số điện thoại|sđt|thông tin cá nhân|căn cước|cccd|chỗ làm|nơi làm)( \S+){0,4} (của|lên)\b|\b(bị|bọn nó|có người|có đứa|người ta) (\S+ ){0,2}(bóc phốt|bóc info|khui địa chỉ|khui thông tin)\b/);
 // rủ / hẹn đi đánh người
 const GROUP_FIGHT = VN(/\b(rủ|hẹn|kéo|gọi)( \S+){0,6} (đi |ra )?(đánh hội đồng|đánh hội|đánh người|xử|đập|chém|đánh)( \S+){0,3}( một | 1 | thằng | con | đứa | bạn | người )?/);
 const SPORT = VN(/\b(cầu lông|bóng|bóng bàn|tennis|golf|cờ|bài|đàn|trống|răng|máy|bi a|bida|pickleball|game|liên quân|đá banh|bóng đá)\b/);

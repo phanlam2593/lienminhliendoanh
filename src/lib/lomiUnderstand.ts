@@ -54,7 +54,7 @@ export function expressive(raw: string): Expr {
 /** Trả lời khi người dùng CHỈ gửi emoji — đọc đúng cảm xúc thay vì đáp một kiểu. */
 export function emojiOnlyReply(raw: string): string | null {
   const t = raw.trim();
-  if (!t || !/^[\p{Extended_Pictographic}‍️\s]+$/u.test(t)) return null;
+  if (!t || !/^[\p{Extended_Pictographic}\u200D\s\uFE0F]+$/u.test(t)) return null;
   // 22/10: mặt ốm / mệt / lo — trước đây "🤒" nhận "👍😄".
   if (/(🤒|🤕|🤧|😷|🤢|🤮|🥵|🥶|😵)/u.test(t)) return pick(["Ơ bạn đang mệt / ốm hả 🥺 Bị sao vậy — sốt, đau đầu hay đau ở đâu? Kể Lomi nghe nha."]);
   if (/(😰|😨|😟|😧|😣|😖)/u.test(t)) return pick(["Có chuyện gì làm bạn lo vậy nè 😟 Kể Lomi nghe nha."]);
@@ -297,7 +297,7 @@ export function understand(q: string, raw: string, ctx: UCtx, faqHit?: string): 
   // 10/10: "a bị trẹo cổ" bỏ dấu = "bi treo" → tưởng app bị treo. Chữ gõ CÓ DẤU khác nghĩa ("trẹo", "chân"…) bị che trước khi so (lib/lomiAccent APP).
   const kind = detectIssue(` ${normStrict(raw || q, APP)} `, n);
   // 01/11: câu ngắn kể chuyện CƠ THỂ ("bị gì mà mệt dữ vậy", "sao mà ho hoài") không nhắc app → không phải báo lỗi app
-  const bodyTalk = !has(n, APP_REF) && VN(/\b(mệt|đau|sốt|ho|chóng mặt|buồn nôn|nôn|ói|ngứa|mỏi|nhức|khó thở|mất ngủ|tiêu chảy)\b/).test(` ${n} `) && /[^\x00-\x7F]/.test(raw || q);
+  const bodyTalk = !has(n, APP_REF) && VN(/\b(mệt|đau|sốt|ho|chóng mặt|buồn nôn|nôn|ói|ngứa|mỏi|nhức|khó thở|mất ngủ|tiêu chảy)\b/).test(` ${n} `) && /\P{ASCII}/u.test(raw || q);
   // 01/11 (vòng 25): "membership có LỢI gì" — bỏ dấu trùng "lỗi gì"; câu (đã đoán dấu) viết "lợi" mà không có "lỗi" thì không phải báo lỗi
   const benefit = kind === "generic" && /(?<![\p{L}])lợi(?![\p{L}])/iu.test(raw || q) && !/(?<![\p{L}])lỗi(?![\p{L}])/iu.test(raw || q);
   if (kind && !bodyTalk && !benefit && !(faqHit && PROBLEM_FAQ.has(faqHit)) && (has(n, APP_REF) || w <= 7)) {
@@ -482,6 +482,11 @@ const DRINK_ONLY = VN(/^(cà phê|cafe|trà sữa|trà|bia|rượu)( (à|a|hả|
 export function vagueRequest(q: string): string | null {
   const n = normalizeVi(q);
   if (n.split(" ").length > 12) return null;
+  // Chỉ hỏi lại ở lượt đầu, để "vẫn chưa" sau một hướng dẫn giữ được mạch.
+  if (/^(?:van |mai |gio )?(?:chua|chua duoc|khong duoc|chua thay|khong thay|chua xong)(?: dau| nua| a| vay| gi)?$/.test(n))
+    return "Bạn đang làm việc gì và chưa được ở bước nào vậy? Nói thêm một chút để Lomi chỉ đúng chỗ nhé.";
+  if (/^(?:bi )?(?:mat|mat roi|lo xoa|xoa roi) (?:thi )?(?:lam sao |cach )?(?:lay lai|khoi phuc)(?: sao| the nao| duoc khong)?$/.test(n))
+    return "Bạn muốn lấy lại thứ gì vậy? Tài khoản, mật khẩu, tin nhắn hay nội dung khác?";
   const P = "((tui|tôi|em|mình|anh|chị|a|e) )?";
   if (VN(new RegExp(`^${P}(cần|xin|muốn được) (hỗ trợ|giúp|giúp đỡ|cứu) (khẩn cấp|gấp|ngay)( (với|đi|nha|nhé))?$|^(cứu|cứu tôi|cứu em|cứu với|giúp với|giúp tôi với)$`)).test(n))
     return "🚨 Bạn đang gặp chuyện gì và đang ở đâu? Nói Lomi một câu ngắn thôi cũng được.\n• Có người bất tỉnh, khó thở, chảy máu nhiều, ngộ độc → gọi **115**\n• Cháy, khói, mắc kẹt → gọi **114**\n• Bị đe doạ, đánh, cướp, bám theo → gọi **113**";

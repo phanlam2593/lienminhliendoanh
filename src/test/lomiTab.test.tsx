@@ -8,11 +8,19 @@ type M = { content: string; med?: { id: string }; heart?: string; places?: unkno
 
 describe("tab Sức khoẻ", () => {
   it("câu KỂ có nhắc bệnh trong kho → thẻ kiến thức (tự do vẫn là tâm sự)", async () => {
-    const q = "Nào có mất ngủ, tôi ngủ đủ mà sáng vẫn mệt rũ.";
+    const q = "Dạo này mình mất ngủ, buồn lắm.";
     const free = (await last([q])) as M;
     expect(free.med).toBeUndefined();
     const h = (await last([q], { tab: "health" })) as M;
     expect(h.med?.id).toBe("mat-ngu");
+  }, T);
+  it("không gán bệnh đã phủ nhận, trả lời đúng vấn đề vẫn mệt sau khi ngủ đủ", async () => {
+    const q = "Nào có mất ngủ, tôi ngủ đủ mà sáng vẫn mệt rũ.";
+    for (const tab of [undefined, "health"]) {
+      const reply = await last([q], { tab });
+      expect(reply.med?.id).not.toBe("mat-ngu");
+      expect(reply.content).toContain("Ngủ đủ giờ mà dậy vẫn mệt");
+    }
   }, T);
   it("cùng câu đó ở tab Tâm sự → vẫn là tâm sự", async () => {
     const a = (await last(["dạo này mình mất ngủ, buồn lắm"], { tab: "heart" })) as M;

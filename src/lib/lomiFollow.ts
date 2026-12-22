@@ -6,7 +6,7 @@
 //   • Vừa nhận lời hỗ trợ khủng hoảng mà kể tiếp ("Em đang một mình", "Không biết có chịu nổi không") → trước đây quay về giọng tâm sự thường.
 //   Hàm ở đây chỉ ĐỌC câu; AiAssistant quyết định dùng lúc nào (cần biết lượt trước đang nói gì).
 // ─────────────────────────────────────────────────────────────────────────────
-import { normalizeVi } from "@/lib/lomiFaq";
+import { blockActor, normalizeVi } from "@/lib/lomiFaq";
 import { VN } from "@/lib/viMatch";
 
 const N = (q: string) => ` ${normalizeVi(q)} `;
@@ -38,7 +38,7 @@ export function parseDetail(q: string): Detail | null {
   const age = n.match(VN(/\b(\d+|một|hai|ba|bốn|năm|sáu|bảy|tám|chín|mười)\s*(tháng|tuổi|t)\b(?! (nay|rồi nay))/));
   if (age) {
     const v = num(age[1]);
-    if (!Number.isNaN(v)) (normalizeVi(age[2]) === "thang" ? (d.months = v) : (d.years = v));
+    if (!Number.isNaN(v)) d[normalizeVi(age[2]) === "thang" ? "months" : "years"] = v;
   }
   const kg = n.match(VN(/\b(nặng )?(\d+(?:[.,]\d+)?)\s*(ký|kí|kg|cân|ky)\b/));
   if (kg) d.kg = Number(kg[2].replace(",", "."));
@@ -174,8 +174,10 @@ export type AppFollow = { faqId?: string; text?: string; keep?: string };
 export function appFollow(q: string, prevFaqId: string | undefined, recentFaqIds: string[] = []): AppFollow | null {
   const n = N(q);
   if (words(q) > 14) return null;
-  const ctx = new Set([prevFaqId, ...recentFaqIds].filter(Boolean) as string[]);
-  const inCtx = (...ids: string[]) => ids.some((x) => ctx.has(x));
+  // Mỗi luật đã liệt kê những mục có chung ngữ cảnh. Không trộn các
+  // chủ đề cũ vào mục hiện tại chỉ vì chúng cùng nằm trong ba lượt gần nhất.
+  const active = prevFaqId ?? recentFaqIds[recentFaqIds.length - 1];
+  const inCtx = (...ids: string[]) => !!active && ids.includes(active);
   // 01/11 (hiểu câu vòng 10): câu hỏi tiếp NGẮN trong mạch một câu hỏi app — "hết hạn chưa", "hết lượt thì sao", "trả bằng gì"
   if (inCtx("claim", "offerlist", "claimexp", "bizoffer") && VN(/\b(hết hạn|còn hạn|hạn dùng|dùng được bao lâu|bao lâu thì hết|mấy giờ hết)\b/).test(n)) return { faqId: "claimexp" };
   if (inCtx("quetwhat", "quetlimit", "quetfilter") && VN(/\b(hết lượt|hết quẹt|quẹt thêm|thêm lượt|không quẹt được nữa)\b/).test(n)) return { faqId: "quetlimit" };
@@ -206,11 +208,14 @@ export function appFollow(q: string, prevFaqId: string | undefined, recentFaqIds
   //   #13 "Nếu họ đăng ưu đãi mới thì mình có thấy ko?" (vừa hỏi theo dõi cửa hàng) — trước: cách CHỦ DN đăng ưu đãi.
   if (inCtx("follow") && VN(/\b(ưu đãi mới|đăng ưu đãi|có ưu đãi|khuyến mãi mới|có thấy|được báo|thông báo)\b/).test(n))
     return { faqId: "follow", text: "Có nha 🔔 Đã **Theo dõi** cửa hàng thì khi họ đăng ưu đãi mới hoặc gửi thông báo, bạn sẽ được báo trong mục **Thông báo** (/thong-bao). Muốn chắc là không bị lỡ thì vào **Hồ sơ → ⋯ → Cài đặt** xem đã bật thông báo ưu đãi chưa." };
+  // Phân biệt phương thức xác minh với việc không nhận được thư.
+  if (VN(/\b(xác minh|xác thực)\b/).test(n) && VN(/\b(danh tính|căn cước|cccd|cmnd|giấy tờ)\b/).test(n))
+    return { faqId: "approve" };
   // Xác minh email sau đăng ký — app không gửi mail xác minh; tài khoản chờ Ban quản trị duyệt.
   if (VN(/\b(xác minh|xác thực|kích hoạt|không thấy mail|không thấy email|chưa nhận được mail|chưa nhận được email|email (vẫn )?chưa xác minh|mail xác nhận)\b/).test(n))
     return { faqId: "approve", text: "iLomi **không gửi email xác minh** đâu nha 📭 Đăng ký xong, tài khoản sẽ **chờ Ban quản trị duyệt tay** — trong lúc chờ bạn vẫn xem được Hồ sơ, Tin nhắn và Thông báo; duyệt xong app sẽ báo cho bạn 🔔\n\nChờ lâu mà chưa thấy duyệt thì liên hệ Ban quản trị: Hồ sơ → ⋯ → Trợ giúp & Liên hệ." };
   // ("chặn" bỏ dấu trùng "chân" — "đau gót chan", "giữ chan nhân viên": chỉ nhận khi gõ đúng dấu hoặc đang nói chuyện tin nhắn / báo cáo)
-  if ((/chặn/u.test(q.normalize("NFC").toLowerCase()) || inCtx("msgstart", "report", "block", "msgmanage", "quetconnect")) && VN(/\bchặn\b/).test(n) && !VN(/\b(chặn quảng cáo)\b/).test(n)) return { faqId: "block" };
+  if ((/chặn/u.test(q.normalize("NFC").toLowerCase()) || inCtx("msgstart", "report", "block", "msgmanage", "quetconnect")) && VN(/\bchặn\b/).test(n) && !blockActor(q) && !VN(/\b(chặn quảng cáo)\b/).test(n)) return { faqId: "block" };
   if (VN(/\b(quấy rối|làm phiền|nhắn bậy|vẫn nhắn|cứ nhắn|spam)\b/).test(n) && inCtx("msgstart", "report", "block", "msgmanage"))
     return { faqId: "block", text: "Người đó vẫn nhắn thì bạn **chặn** luôn nha: trong khung chat hoặc hồ sơ người đó bấm ⋯ → **Chặn người dùng** — người bị chặn không nhắn tin, gọi hay xem hồ sơ của bạn được nữa. Báo cáo bạn đã gửi vẫn được Ban quản trị xem; theo dõi phản hồi ở /bao-cao-cua-toi.\n\nĐừng trả lời hay gửi thông tin cá nhân cho người đó; chụp màn hình giữ lại làm bằng chứng nếu cần." };
   if (VN(/\b(quấy rối|nhắn tin quấy rối|bị làm phiền)\b/).test(n)) return { faqId: "report", text: "Bị nhắn tin quấy rối thì bạn làm 2 bước nha:\n1. **Chặn**: trong khung chat hoặc hồ sơ người đó bấm ⋯ → Chặn người dùng\n2. **Báo cáo**: bấm ⋯ → Báo cáo, mô tả chuyện gì xảy ra (thêm ảnh chụp màn hình nếu có) để Ban quản trị xử lý\n\nĐừng trả lời hay gửi thông tin cá nhân cho người đó." };

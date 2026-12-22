@@ -180,3 +180,13 @@ Gốc lỗi "hỏi A trả lời B" vòng gpt_d5100: mỗi lớp tự xử lý p
 Lomi kiểm tra từng vế độc lập trước khi chọn một FAQ cho cả tin. Khi hai vế khớp rõ với hai mục khác nhau, Lomi trả lời theo thứ tự người dùng hỏi và giữ hai câu gợi ý để chọn lại. Nếu câu tiếp theo chỉ hỏi chung cách làm, Lomi hỏi người dùng muốn xem ý nào. Câu đính chính, hai vế trùng mục và tin có hơn hai câu tách biệt không đi qua nhánh ghép này.
 
 Thêm 12 ca kiểm thử trong lomiFaqAudit01 và lomiFaqConversation. Bốn nhóm liên quan đạt 79/79. Toàn bộ Vitest đạt 3.642, bỏ qua 84, không lỗi. Build production thành công. Bộ lomiNoAi đạt 11/11.
+
+### Draft PR #1 — phân biệt chủ thể, vế đính chính và câu hỏi nối tiếp
+
+Ưu tiên câu FAQ khớp nguyên văn sau các bước kiểm tra an toàn. Khi suy luận từ cách diễn đạt khác, xét đối tượng, hành động và điều đang hỏi. Ví dụ, người bị chặn cần biết tình trạng của mình, nên không hướng dẫn họ chặn người khác. Khi có nhiều ý, giữ thứ tự các mục và chỉ dùng ngữ cảnh đang hoạt động cho câu nối tiếp. Nếu lựa chọn không rõ, hỏi lại.
+
+Kiểm tra nguy cơ trên tin gốc trước khi tập trung vào vế người dùng khẳng định. Tách test mất ngủ thành một ca xác nhận và một ca phủ nhận. Câu kể ngủ đủ mà vẫn mệt có thể khớp mục sleeptired dù không có dấu hỏi. Bộ luật vẫn dùng kho kiến thức cục bộ.
+
+Chạy 1.292 tình huống qua chat với seed 7. Cả 113 câu FAQ chuẩn khớp phần đầu đáp án và 185/185 câu về ứng dụng đạt app_check. Bộ 985 tình huống đạt 829 so với 822 trên bản đầu đợt 9133dac4, thêm 7 và không mất ca đạt nào. Trong 156 ca chưa đạt có 82 phản hồi yêu cầu gõ lại có dấu. Nhóm an toàn đạt 26/29 theo bộ chấm. Các bộ này được dùng trong lúc sửa, kết quả tự động không thay thế đánh giá nội dung thực tế.
+
+Vitest toàn dự án đạt 4.172, bỏ qua 84, không lỗi. TypeScript và build production thành công.

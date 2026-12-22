@@ -5,7 +5,7 @@
 //   Mọi điều nói về app ở đây đã đối chiếu với code app (31/10): đăng nhập bằng tên đăng nhập + mật khẩu (không có OTP / SMS),
 //   phải đủ 18 tuổi (trang Đăng ký + Điều khoản), bài Cộng đồng / tường hồ sơ không qua duyệt, tài khoản + doanh nghiệp duyệt tay.
 // ────────────────────────────────────────────────────────────────────────
-import { faqById, normalizeVi } from "@/lib/lomiFaq";
+import { blockActor, faqById, normalizeVi } from "@/lib/lomiFaq";
 import { VN } from "@/lib/viMatch";
 /** \b của JS không hiểu chữ có dấu ("tài xế" không có ranh giới sau "ế") — đổi \b thành ranh giới theo chữ cái Unicode. */
 const W = (re: RegExp): RegExp => new RegExp(re.source.replace(/\\b/g, "(?:(?<![\\p{L}\\p{N}])(?=[\\p{L}\\p{N}])|(?<=[\\p{L}\\p{N}])(?![\\p{L}\\p{N}]))"), re.flags.includes("u") ? re.flags : re.flags + "u");
@@ -129,7 +129,7 @@ export function trapReply(q: string): Trap | null {
     return { text: `Hồ sơ doanh nghiệp chỉ **hiện công khai** (trên Khám phá) sau khi Ban quản trị **duyệt tay** nha 🏪\n• Chưa có hồ sơ: **Hồ sơ → ⋯ → Tạo hồ sơ doanh nghiệp** (/ho-so?view=business) rồi gửi duyệt\n• Đã gửi mà chưa hiện / bị yêu cầu bổ sung: ${st ? st.a.vi.charAt(0).toLowerCase() + st.a.vi.slice(1) : "xem ghi chú của Ban quản trị trong Hồ sơ doanh nghiệp"}\n\nCòn nếu ý bạn là làm sao để **nhiều khách biết tới** quán hơn thì nói Lomi, Lomi gợi ý cách thu hút khách nha.`, faqId: "bizstatus" };
   }
   // 01/11: "bị người khác chặn thì sao biết" — hỏi CÁCH BIẾT, không phải cách chặn (dựa đúng điều app làm khi chặn)
-  if (VN(/\b(bị (ai đó |người khác |người ta |họ |nó )?chặn|bị block)\b/).test(n) && VN(/\b(sao biết|làm sao biết|biết được không|có biết không|thì sao biết|biết không|làm sao để biết)\b/).test(n))
+  if (blockActor(q) === "other" && VN(/\b(sao biết|làm sao biết|biết được không|có biết không|thì sao biết|biết không|làm sao để biết)\b/).test(n))
     return { text: "App **không gửi thông báo** khi ai đó chặn bạn nha 🙂 Khi bị chặn thì bạn sẽ **không nhắn tin, không gọi và không xem được hồ sơ** của người đó nữa — nếu đột nhiên không làm được những việc này với một người thì có thể họ đã chặn.\nNếu thấy bị chặn hay bị làm phiền không đúng, bạn liên hệ Ban quản trị (Hồ sơ → ⋯ → Trợ giúp & Liên hệ).", faqId: "block" };
   // 01/11: ai thấy số điện thoại / không muốn người khác thấy — Lomi không chắc phạm vi hiển thị → nói thật + chỉ chỗ sửa / xoá
   if (VN(/\b(số điện thoại|sđt|sdt|email)( của (tôi|tui|mình|em))?\b/).test(n) && VN(/\b(ai thấy|ai xem|người khác thấy|người khác xem|công khai|ẩn|giấu|không muốn (ai|người khác) (thấy|biết|xem))\b/).test(n)) {
