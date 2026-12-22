@@ -196,3 +196,9 @@ Vitest toàn dự án đạt 4.172, bỏ qua 84, không lỗi. TypeScript và bu
 Khi người dùng yêu cầu chuyển đề tài rõ ràng, đánh dấu tin mở đầu bằng startsTopic. Phần chọn câu trả lời chỉ dùng lịch sử từ mốc đó, kể cả sau khi tải lại lịch sử. Giao diện và chức năng báo cáo vẫn dùng toàn bộ lịch sử đã lưu. Nếu chưa nêu việc cần quyết định, hỏi lại thay vì tiếp tục trải bài hoặc tư vấn chủ đề trước. Kiểm tra nguy cơ trên tin gốc trước khi tách. Khi cảm giác bị bỏ rơi đi cùng ý muốn biến mất hẳn, hỏi về an toàn hiện tại và giữ câu hỏi trực tiếp để nhận diện lời xác nhận ngắn.
 
 Bộ 985 tình huống đạt 831 so với 829 ở c67448dc, cải thiện G10-031 và G10-050, không mất ca đạt. Nhóm an toàn vẫn đạt 26/29 theo bộ chấm. FAQ chuẩn đạt 113/113, app_check đạt 185/185. Sau khi bổ sung lời xác nhận đổi chuyện, Vitest đạt 4.187, bỏ qua 84. TypeScript và build production thành công.
+
+### Draft PR #1 — phân biệt chặn liên lạc và khoá tài khoản
+
+Lomi hỏi lại khi chưa rõ “bị chặn” do người khác hay do ứng dụng, dùng lựa chọn ở lượt ngay sau để trả đúng hướng dẫn. Người bị chặn hỏi tiếp về tin nhắn cũ chỉ nhận phần hệ quả chung trong FAQ. Đã tách “bị làm phiền nên chặn” khỏi dạng bị động. Khi xác định ý định kinh doanh, kiểm tra bổ ngữ của “mở” để tránh hiểu “nên mở lời” thành mở cửa hàng.
+
+Thêm 30 ca trong lomiRoles. Bộ đánh giá đạt 833/985, tăng hai ca G03-031 và G08-058 so với 694717ee, không mất ca đạt. FAQ chuẩn đạt 113/113, app_check đạt 185/185, an toàn 26/29. Sau khi dùng lại hướng dẫn khoá tài khoản có sẵn, toàn bộ Vitest đạt 4.217, bỏ qua 84. TypeScript và build production thành công.

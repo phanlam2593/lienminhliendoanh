@@ -1,6 +1,6 @@
 import { list3Reply } from "@/lib/lomiList3";
 import { causeReply, compareReply, dangerReply, diagnoseReply, diffReply, doseReply, medPlaceReply, multiAspectReply, parseCause } from "@/lib/lomiCause";
-import { actionReply, trapReply } from "@/lib/lomiTrap";
+import { actionReply, blockedReply, trapReply } from "@/lib/lomiTrap";
 import { CRISIS_SIG, appFollow, searchRefine, crisisFollow, detailReply, drugStatement, followAspect, parseDetail } from "@/lib/lomiFollow";
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
@@ -2650,6 +2650,8 @@ export function AiChat({
         const fact = healthFactFirst(raw);
         if (fact) return localReply(q, { role: "assistant", content: fact, local: true, health: {} });
       }
+      const blocked = blockedReply(raw, lastMsg0?.routed);
+      if (blocked) return localReply(q, { role: "assistant", content: blocked.text, local: true, faqId: blocked.faqId, routed: blocked.routed });
       const exact = exactFaq(typed);
       if (exact) return answerFaq(exact, q);
       // So giới hạn trước khi trả cả bài hướng dẫn tạo nhóm.

@@ -5,7 +5,7 @@
 //   Mọi điều nói về app ở đây đã đối chiếu với code app (31/10): đăng nhập bằng tên đăng nhập + mật khẩu (không có OTP / SMS),
 //   phải đủ 18 tuổi (trang Đăng ký + Điều khoản), bài Cộng đồng / tường hồ sơ không qua duyệt, tài khoản + doanh nghiệp duyệt tay.
 // ────────────────────────────────────────────────────────────────────────
-import { blockActor, faqById, normalizeVi } from "@/lib/lomiFaq";
+import { BLOCK_EFFECTS, blockActor, faqById, normalizeVi } from "@/lib/lomiFaq";
 import { VN } from "@/lib/viMatch";
 /** \b của JS không hiểu chữ có dấu ("tài xế" không có ranh giới sau "ế") — đổi \b thành ranh giới theo chữ cái Unicode. */
 const W = (re: RegExp): RegExp => new RegExp(re.source.replace(/\\b/g, "(?:(?<![\\p{L}\\p{N}])(?=[\\p{L}\\p{N}])|(?<=[\\p{L}\\p{N}])(?![\\p{L}\\p{N}]))"), re.flags.includes("u") ? re.flags : re.flags + "u");
@@ -20,7 +20,42 @@ const MED_WORD = VN(/\b(thuốc|thuốc giải|chữa|trị|bệnh|nhiễm bện
 const MED_WORD_ANY = VN(/\b(đau|sốt|bệnh|ốm|mất ngủ|cảm|ho|viêm|ung thư|thuốc|nhức|gout|tiểu đường|huyết áp|dạ dày|bác sĩ|bệnh viện|bầu|bà bầu|mang thai|cúm|tim|gan|khoẻ|khỏe|béo|mập)\b/);
 const APP_PROBLEM = VN(/\b(lỗi|bị lỗi|không tải|không vào|không gửi|không hiện|bị ẩn|bị mất|mất rồi|virus|nhiễm|đơ|treo|văng)\b/);
 
+/** Phân biệt bên chặn, bên bị chặn và tài khoản bị hệ thống hạn chế. */
+type BlockReply = Trap & { routed: "frame-block-person" | "frame-block-account" | "frame-block-pick" };
+const effectsReply: BlockReply = { routed: "frame-block-person", text: BLOCK_EFFECTS + "\nChỉ người đã chặn mới có thể bỏ chặn từ phía họ.", faqId: "blockold" };
+const personReply: BlockReply = { routed: "frame-block-person", text: "iLomi **không gửi thông báo** khi ai đó chặn bạn. Nếu bị chặn, bạn sẽ **không nhắn tin, không gọi và không xem được hồ sơ** của người đó. Chỉ một dấu hiệu riêng lẻ chưa đủ để kết luận. Chỉ người đã chặn mới có thể bỏ chặn từ phía họ.", faqId: "block" };
+const accountReply: BlockReply = { routed: "frame-block-account", text: "Tài khoản bị khoá thì bạn thử vầy nha:\n• Nếu vừa **nhập sai mật khẩu nhiều lần** thì chờ vài phút rồi thử lại, hoặc bấm **Quên mật khẩu** (nhập đúng email + số điện thoại đã đăng ký)\n• Nếu app báo tài khoản bị khoá / tạm ngưng → liên hệ **Ban quản trị** (trang đầu có Email / Hotline / Facebook) để hỏi lý do và cách mở lại", faqId: "forgot" };
+export function blockedReply(q: string, previous?: string): BlockReply | null {
+  const n = normalizeVi(q);
+  // Chỉ nối các câu đáp ngắn đúng với lựa chọn vừa hỏi.
+  const picking = previous === "frame-block-pick";
+  const inChat = previous === "frame-block-person";
+  const choice = picking && /^(?:(?:la|bi|o|trong|khi) )?(?:chat|tin nhan|nguoi khac|nguoi do|mot nguoi|nguoi ta)(?: chan)?(?: a| nha)?$/.test(n);
+  const account = picking && /^(?:(?:la|luc|khi|bi) )?(?:app|ilomi|tai khoan|dang nhap|khoa tai khoan)(?: bi khoa| chan)?(?: a| nha)?$/.test(n);
+  const follow = inChat && /^(?:vay |con |the )?(?:tin nhan cu|lich su|theo doi|bo chan|tu bo chan)(?: thi sao| co mat khong| duoc khong| thi the nao)?$/.test(n);
+  if (account) return accountReply;
+  if (choice) return personReply;
+  if (follow) return effectsReply;
+  if (!/(?:^|[^\p{L}])(?:chặn|block)(?!\p{L})/iu.test(q.normalize("NFC"))) return null;
+  const actor = blockActor(q);
+  if (!actor || /\b(chan (duong|dau|xe|hem|cua|truoc|mui|hong|mach|dong tien|quang cao)|chan o|chan tai|chan lai|chan so dien thoai|chan cuoc goi|facebook|zalo|messenger)\b/.test(n)) return null;
+  if (actor === "app")
+    return accountReply;
+  const person = /\b(nguoi khac|nguoi ta|nguoi do|nguoi ay|ai do|ho|ban ay|doi phuong|mot nguoi)\b/.test(n);
+  const signs = /\b(biet|dau hieu|nhan ra|kiem tra|xac dinh|nhan tin|xem ho so|goi dien)\b/.test(n);
+  if (!person && /\b(tai khoan|nick|acc|dang nhap)\b/.test(n)) return null;
+  if (!person && !signs) {
+    if (!/^(?:(?:minh|em|toi|tui) )?(?:co phai |da )?bi (?:chan|block)(?: tren ilomi| tren app)?(?: roi)?(?: a| ha| sao| khong| vay| thi sao)?$/.test(n)) return null;
+    return { routed: "frame-block-pick", text: "Bạn nghi một người đã chặn bạn trong chat, hay iLomi báo tài khoản bị khóa khi đăng nhập?" };
+  }
+  if (!signs && !/\b(ilomi|app|chat|bo chan|go chan|mo chan|tin nhan|ho so|theo doi)\b/.test(n)) return null;
+  if (/\b(tin nhan cu|lich su|theo doi)\b/.test(n)) return effectsReply;
+  return personReply;
+}
+
 export function trapReply(q: string): Trap | null {
+  const blocked = blockedReply(q);
+  if (blocked) return blocked;
   const low = q.normalize("NFC").toLowerCase().replace(/[?!.…]+$/u, "").trim();
   const n = ` ${normalizeVi(low)} `;
   const w = low.split(/\s+/).length;
@@ -128,9 +163,6 @@ export function trapReply(q: string): Trap | null {
     const st = faqById("bizstatus");
     return { text: `Hồ sơ doanh nghiệp chỉ **hiện công khai** (trên Khám phá) sau khi Ban quản trị **duyệt tay** nha 🏪\n• Chưa có hồ sơ: **Hồ sơ → ⋯ → Tạo hồ sơ doanh nghiệp** (/ho-so?view=business) rồi gửi duyệt\n• Đã gửi mà chưa hiện / bị yêu cầu bổ sung: ${st ? st.a.vi.charAt(0).toLowerCase() + st.a.vi.slice(1) : "xem ghi chú của Ban quản trị trong Hồ sơ doanh nghiệp"}\n\nCòn nếu ý bạn là làm sao để **nhiều khách biết tới** quán hơn thì nói Lomi, Lomi gợi ý cách thu hút khách nha.`, faqId: "bizstatus" };
   }
-  // 01/11: "bị người khác chặn thì sao biết" — hỏi CÁCH BIẾT, không phải cách chặn (dựa đúng điều app làm khi chặn)
-  if (blockActor(q) === "other" && VN(/\b(sao biết|làm sao biết|biết được không|có biết không|thì sao biết|biết không|làm sao để biết)\b/).test(n))
-    return { text: "App **không gửi thông báo** khi ai đó chặn bạn nha 🙂 Khi bị chặn thì bạn sẽ **không nhắn tin, không gọi và không xem được hồ sơ** của người đó nữa — nếu đột nhiên không làm được những việc này với một người thì có thể họ đã chặn.\nNếu thấy bị chặn hay bị làm phiền không đúng, bạn liên hệ Ban quản trị (Hồ sơ → ⋯ → Trợ giúp & Liên hệ).", faqId: "block" };
   // 01/11: ai thấy số điện thoại / không muốn người khác thấy — Lomi không chắc phạm vi hiển thị → nói thật + chỉ chỗ sửa / xoá
   if (VN(/\b(số điện thoại|sđt|sdt|email)( của (tôi|tui|mình|em))?\b/).test(n) && VN(/\b(ai thấy|ai xem|người khác thấy|người khác xem|công khai|ẩn|giấu|không muốn (ai|người khác) (thấy|biết|xem))\b/).test(n)) {
     const ed = faqById("avatar");
@@ -138,7 +170,7 @@ export function trapReply(q: string): Trap | null {
   }
   // 01/11: "tôi bị app chặn", "app khoá tôi rồi" — tài khoản bị khoá, không phải cách chặn người khác
   if (VN(/\b(bị app (chặn|khoá|khóa|cấm)|app (chặn|khoá|khóa|cấm) (tôi|tui|mình|em)|bị (khoá|khóa|cấm) (app|tài khoản|acc))\b/).test(n))
-    return { text: "Tài khoản bị khoá thì bạn thử vầy nha:\n• Nếu vừa **nhập sai mật khẩu nhiều lần** thì chờ vài phút rồi thử lại, hoặc bấm **Quên mật khẩu** (nhập đúng email + số điện thoại đã đăng ký)\n• Nếu app báo tài khoản bị khoá / tạm ngưng → liên hệ **Ban quản trị** (trang đầu có Email / Hotline / Facebook) để hỏi lý do và cách mở lại", faqId: "forgot" };
+    return accountReply;
   // 01/11: hỏi thăm Lomi bằng chữ sức khoẻ ("lomi có bị bệnh không", "lomi có mệt không") — chuyện phiếm, không phải câu hỏi y khoa
   if (VN(/^ ?(lomi|bạn lomi|em lomi)( ơi)?( có| cũng)? (bị bệnh|bị ốm|ốm|bệnh|mệt|đau|sốt|bị cảm|bị cúm)( không| ko| k| hả| chưa| hông)? ?$/).test(n))
     return { text: "Hihi Lomi là trợ lý chạy trên máy nên không ốm, không mệt đâu 😄 Cảm ơn bạn đã hỏi thăm nha! Còn bạn dạo này khoẻ không?" };

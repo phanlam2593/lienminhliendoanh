@@ -41,6 +41,8 @@ const F = (id: string, cat: FaqCat, qvi: string, qen: string, avi: string, aen: 
   kw,
 });
 
+export const BLOCK_EFFECTS = "Khi chặn:\n• Tin nhắn cũ **không tự xoá** — nhưng hai bên không nhắn, gọi, xem bài, thả tim hay bình luận gì được nữa\n• Theo dõi giữa hai người **tự gỡ** (cả hai chiều); bỏ chặn rồi muốn theo dõi lại thì bấm Theo dõi lại";
+
 export const FAQS: Faq[] = [
   // ── Bắt đầu ──
   F("what", "start", "iLomi là gì?", "What is iLomi?",
@@ -422,7 +424,7 @@ export const FAQS: Faq[] = [
     "Two ways, like Facebook: a single message → Unsend for everyone (your own messages; removed for both, an 'unsent' line stays) or Delete for you (hidden only for you). A whole conversation → Delete for you (hides old messages for you; new ones still show) or Delete for both (permanent). Deleted messages can't be restored.",
     ["xoa cuoc tro chuyen", "xoa tin nhan", "thu hoi tin nhan", "thu hoi tin nhan da gui", "tin nhan da gui nham", "go tin nhan", "unsend", "xoa hai ben", "xoa tin nhan hai ben", "ca hai ben", "hai phia", "nguoi kia con thay", "nguoi kia co mat", "xoa tin gui nham", "gui nham tin", "xoa 2 ben", "nguoi kia co con doc", "thu hoi cho tat ca", "thu hoi voi moi nguoi", "gui nham hinh", "gui nham anh", "thu hoi anh"]),
   F("blockold", "chat", "Chặn rồi thì tin nhắn cũ, theo dõi và bỏ chặn thế nào?", "What happens to old messages and follows when I block someone?",
-    "Khi chặn:\n• Tin nhắn cũ **không tự xoá** — nhưng hai bên không nhắn, gọi, xem bài, thả tim hay bình luận gì được nữa\n• Theo dõi giữa hai người **tự gỡ** (cả hai chiều); bỏ chặn rồi muốn theo dõi lại thì bấm Theo dõi lại\n• Bỏ chặn: Hồ sơ → ⋯ → Cài đặt → Người dùng đã chặn → Bỏ chặn, hoặc mở khung chat với người đó → ⋯ → Bỏ chặn",
+    BLOCK_EFFECTS + "\n• Bỏ chặn: Hồ sơ → ⋯ → Cài đặt → Người dùng đã chặn → Bỏ chặn, hoặc mở khung chat với người đó → ⋯ → Bỏ chặn",
     "Blocking doesn't delete old messages, but you can't message, call, see posts or react. Follows between you are removed both ways. Unblock from Settings → Blocked users or the chat ⋯ menu.",
     ["chan roi tin nhan cu", "tin nhan cu", "chan nham", "lo chan", "bo chan", "mo chan", "chan roi theo doi", "con theo doi nhau", "nguoi da chan", "danh sach chan"]),
   F("unmatch", "quet", "Đã kết nối trên Quẹt mà không muốn nói chuyện nữa thì sao?", "How do I unmatch on Swipe?",
@@ -813,8 +815,9 @@ export function exactFaq(text: string): Faq | undefined {
 /** Ai thực hiện việc chặn? Cùng một động từ nhưng hướng dẫn khác nhau. */
 export function blockActor(text: string): "app" | "other" | null {
   const n = normalizeVi(maskStrict(text, APP));
-  if (/\b(bi (app|ilomi|ung dung) chan|(app|ilomi|ung dung) (da )?chan (toi|minh|tui|em|tai khoan))\b/.test(n)) return "app";
-  if (/\bbi (?:\S+ ){0,4}(chan|block)\b|\b(nguoi khac|nguoi ta|ho|ai do|nguoi ay|ban ay) (da |co )?(chan|block) (minh|toi|em|tui|anh|chi)\b/.test(n)) return "other";
+  if (/\b(bi (app|ilomi|ung dung|he thong) (chan|block)|(app|ilomi|ung dung|he thong) (da )?(chan|block) (toi|minh|tui|em|tai khoan))\b/.test(n)) return "app";
+  // “Bị làm phiền nên chặn” không có cấu trúc bị động của “bị chặn”.
+  if (/\bbi (?:nguoi khac |nguoi ta |nguoi do |nguoi ay |ban ay |ho |ai do |mot nguoi |doi phuong )?(chan|block)\b|\b(nguoi khac|nguoi ta|ho|ai do|nguoi ay|nguoi do|ban ay|doi phuong) (da |co |vua )?(chan|block) (minh|toi|em|tui|anh|chi)\b/.test(n)) return "other";
   return null;
 }
 
