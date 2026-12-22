@@ -221,3 +221,9 @@ Kiểm tra 1.503 thẻ với 11 dạng câu trả lời mỗi thẻ. Trong 12 ch
 - Phân biệt câu hỏi “lá nào ra ngược?” (lọc theo kết quả thật) với “nếu ra ngược thì sao?” (giải nghĩa giả định). Khi hỏi cả trải gốc, giải đủ 5 hoặc 10 lá kể cả sau khi rút thêm. Câu không dấu như “la nao ra nguoc” được hỏi lại bằng hai nút chọn chiều và vẫn giữ trải cũ.
 - “Chia 3 tụ Tarot về công việc” hoặc “Tarot chọn tụ” chia trước 9 lá thành 3 tụ. Giữ nguyên khi chọn sai số, mở đúng một tụ khi chọn hợp lệ và loại cả 9 lá khỏi các lần rút thêm. Chủ đề hỗ trợ trực tiếp gồm tình yêu, tình cảm, công việc, học tập và tài chính. Nếu không ghi chủ đề, dùng câu hỏi chung.
 - Câu “lá 2 và 5” giữ nhóm vị trí cho câu nối tiếp. Vị trí lặp chỉ giải một lần. Câu giả định không đổi chiều thực tế. Kiểm tra bằng 48 test trong lomiTarotFlow.test.tsx.
+
+### Kết luận Tarot tiếng Việt
+
+- Lời giải ban đầu và câu hỏi tóm tắt cùng gọi `readingConclusion` trên trải gốc. Sau khi rút thêm, phần tóm tắt nêu riêng lá bổ sung. Không tính lại kết quả từ một lá làm rõ.
+- Giữ câu hỏi thực tế thay cho câu có/không mặc định theo chủ đề. Phân biệt hỏi thời điểm, nguyên nhân, hành động, lựa chọn và quyết định. Câu hỏi thời điểm dùng chung vị trí lá với phần diễn giải. Khoảng thời gian chỉ có ý nghĩa tượng trưng.
+- `lomiTarotConclusion.test.tsx` kiểm tra riêng phần kết luận, đối chiếu với hai dạng tóm tắt và kiểm tra qua khung chat. Các mẫu chưa bao quát mọi cách diễn đạt và câu nhiều ý.
