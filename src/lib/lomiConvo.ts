@@ -371,16 +371,25 @@ export function resolveTurn(q: string, raw: string, c: Convo, opts: { correcting
     };
   }
   // 3) Vừa bói xong, hỏi nghĩa xuôi / ngược của CHÍNH các lá vừa rút → giải theo trải bài đó, không rút bài mới.
-  const selected = rd?.focusedIndex !== undefined && !/\b(cac la|tat ca|ca trai|tung la)\b/.test(n)
+  const asksWhich = /\b(la (bai )?nao|may la|bao nhieu la)\b/.test(n);
+  const allCards = asksWhich || /\b(cac la|tat ca|ca trai|tung la|trai goc)\b/.test(n);
+  const selected = rd?.focusedIndex !== undefined && !allCards
       ? (rd.original ?? rd).cards[rd.focusedIndex] : undefined;
   const orientation = /\b(nguoc|xuoi)\b/.test(n) && (tWord || /^(?:con |vay |the |neu |ra |thi |chieu |la |o )*(?:nguoc|xuoi)(?: thi| la| co| nghia| sao| gi| khong| the| nao| vay| a| ha| xau| tot)*$/.test(n));
   if (rd && orientation && words <= 12 && !detectTarot(q) && !findMedTopicId(raw)) {
-    const r = selected ? { ...rd, cards: [selected] } : rd;
+    const r = selected ? { ...rd, cards: [selected] } : allCards ? rd.original ?? rd : rd;
     // 21/10 (audit P3): hỏi ĐÚNG một chiều ("nếu lá ngược thì sao") → mỗi lá chỉ đọc nghĩa chiều đó (lá đang ra đúng chiều đó thì nói rõ);
     //   trước đây mỗi lá đọc cả hai chiều, lời đáp dài tới ~1.000 ký tự khi rút trúng lá có lời giải dài.
     const wantRev = VR(/\bnguoc\b/).test(n) && !VR(/\bxuoi\b/).test(n);
     const wantUp = VR(/\bxuoi\b/).test(n) && !VR(/\bnguoc\b/).test(n);
-    const cards = r.cards.slice(0, 3).map((d) => {
+    // Hỏi kết quả thực tế khác với hỏi nghĩa giả định của một chiều.
+    if ((wantRev || wantUp) && asksWhich && !/\b(neu|gia su)\b/.test(n)) {
+      const direction = wantRev ? "ngược" : "xuôi";
+      const matches = r.cards.flatMap((d, i) => d.rev === wantRev ? [`Lá thứ ${i + 1} — **${tarotCard(d.id).name.vi}**`] : []);
+      const text = matches.length ? `Có ${matches.length} lá ra ${direction}:\n${matches.join("\n")}` : `Không có lá nào ra ${direction} trong trải này.`;
+      return { kind: "reply", keep: true, why: "tarot:reverse", tarotRef: { ...rd, focusedIndex: undefined }, reply: { text } };
+    }
+    const cards = r.cards.map((d) => {
       const k = tarotCard(d.id);
       if (wantRev) return d.rev ? `• **${k.name.vi}** đang ra ngược sẵn rồi: ${k.rev.vi}` : `• **${k.name.vi}** đang ra xuôi — nếu ra ngược: ${k.rev.vi}`;
       if (wantUp) return d.rev ? `• **${k.name.vi}** đang ra ngược — nếu ra xuôi: ${k.up.vi}` : `• **${k.name.vi}** đang ra xuôi sẵn rồi: ${k.up.vi}`;
@@ -391,8 +400,10 @@ export function resolveTurn(q: string, raw: string, c: Convo, opts: { correcting
       kind: "reply",
       keep: true,
       why: "tarot:reverse",
+      tarotRef: allCards ? { ...rd, focusedIndex: undefined } : rd,
       reply: {
-        text: `${head}\n\n${cards.join("\n")}${r.cards.length > 3 ? "\n• … (các lá còn lại cũng đọc theo cách đó)" : ""}\n\nLá ngược không hẳn là xấu — thường là năng lượng đang bị chặn, chậm lại hoặc cần nhìn lại thôi.`,
+        text: `${head}\n\n${cards.join("\n")}` +
+          (wantUp ? "" : "\n\nLá ngược không hẳn là xấu — thường là năng lượng đang bị chặn, chậm lại hoặc cần nhìn lại thôi."),
         quick: ["Rút thêm", "Bói lại"],
       },
     };
@@ -408,8 +419,8 @@ export function resolveTurn(q: string, raw: string, c: Convo, opts: { correcting
   //     và chủ ngữ là một thứ khác), nhường cho lớp kiến thức trả lời.
   const otherAsk = !!rd && !tWord && (foreignSubject(n, rd) || !!findMedTopicId(q));
   if (rd && (c.reading || tWord) && !otherAsk && words <= 9 && !detectTarot(q) && VN(/\b(nghĩa là|ý nghĩa|nghĩa gì|nghĩa sao|là sao|giải thích|nói rõ|nói thêm|nói kỹ|nói kĩ|hiểu sao|nói về gì|nói gì|là gì)\b/).test(n) && (tWord || VN(/\b(nó|cái này|cái đó|thêm|hơn)\b/).test(n) || words <= 4 || meanSubject(n, rd) === "card")) {
-    const r = selected ? { ...rd, cards: [selected] } : rd;
-    const cards = r.cards.slice(0, 3).map((d) => {
+    const r = selected ? { ...rd, cards: [selected] } : allCards ? rd.original ?? rd : rd;
+    const cards = r.cards.map((d) => {
       const k = tarotCard(d.id);
       return `• **${k.name.vi}** (${d.rev ? "ngược" : "xuôi"}): ${d.rev ? k.rev.vi : k.up.vi}`;
     });
@@ -417,8 +428,9 @@ export function resolveTurn(q: string, raw: string, c: Convo, opts: { correcting
       kind: "reply",
       keep: true,
       why: "tarot:meaning",
+      tarotRef: allCards ? { ...rd, focusedIndex: undefined } : rd,
       reply: {
-        text: `${r.cards.length > 1 ? "Mấy lá bạn vừa rút" : "Lá bạn vừa rút"} nói thế này nè 🔮\n\n${cards.join("\n")}${r.cards.length > 3 ? "\n• … (các lá còn lại đọc theo cách đó)" : ""}\n\nNói gọn: bài không phán số phận, mà chỉ ra năng lượng đang nổi lên để bạn tự chọn cách đi tiếp. Bạn muốn xem kỹ hơn về mảng nào?`,
+        text: `${r.cards.length > 1 ? "Mấy lá bạn vừa rút" : "Lá bạn vừa rút"} nói thế này nè 🔮\n\n${cards.join("\n")}\n\nNói gọn: bài không phán số phận, mà chỉ ra năng lượng đang nổi lên để bạn tự chọn cách đi tiếp. Bạn muốn xem kỹ hơn về mảng nào?`,
         quick: ["Thế còn tình cảm thì sao?", "Thế còn công việc thì sao?", "Rút thêm"],
       },
     };

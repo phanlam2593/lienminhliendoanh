@@ -143,3 +143,26 @@ it("không so sánh điều trị bằng bài", async () => {
   expect(r.tarot).toBeUndefined();
   expect(r.content).not.toContain("Nên A hay B");
 }, timeout);
+
+it("hỏi xác nhận khi thiếu dấu, giữ trải cho lượt sau", async () => {
+  const [, ask, answer] = await chat([start, "la nao ra nguoc", "Lá nào ra ngược?"], {seed:7});
+  expect(ask.quick).toContain("Lá nào ra ngược?");
+  expect(answer.content).toContain("ra ngược");
+}, timeout);
+
+it.each(["Lá nào đang ngược?", "Những lá nào ra xuôi?"])("liệt kê đúng chiều thực tế %s", async q => {
+  const [draw, reply] = await chat([start, q], { seed: 7 });
+  const rev = !q.includes("xuôi");
+  expect(reply.tarot).toBeUndefined();
+  expect(reply.content).toContain(rev ? "ngược" : "xuôi");
+  for (const d of draw.tarot!.cards as TarotDraw[])
+    expect(reply.content.includes(tarotCard(d.id).name.vi)).toBe(d.rev === rev);
+}, timeout);
+
+it.each(["5 lá", "10 lá"])("giải đủ cả trải %s sau khi hỏi riêng và rút thêm", async shape => {
+  const [draw, , , answer] = await chat(["Bói cho mình " + shape + " về công việc", "Rút thêm", "Lá thứ hai là gì?", "Nếu tất cả các lá trong trải gốc ra xuôi thì sao?"], {seed:7});
+  expect(answer.tarot).toBeUndefined();
+  for (const d of draw.tarot!.cards as TarotDraw[]) expect(answer.content).toContain(tarotCard(d.id).up.vi);
+  expect(answer.content).not.toContain("các lá còn lại");
+  expect(answer.content).not.toContain("Lá ngược không hẳn");
+}, timeout);

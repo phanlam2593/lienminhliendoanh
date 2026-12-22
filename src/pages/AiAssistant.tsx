@@ -2479,8 +2479,14 @@ export function AiChat({
     // 06/12 (Kir: "a k muốn hiểu sai câu mà vẫn trả lời tự tin"): câu gõ KHÔNG DẤU (từ 3 chữ) — Lomi không đoán nghĩa nữa mà nhờ gõ lại
     //   có dấu. Trừ câu nguy hiểm / khủng hoảng / cấp cứu (đọc được cả khi không dấu) — để các lớp an toàn phía dưới trả lời.
     if (!forceAi && !en && !typedAccented && !looksEnglish(typed) && (typed.match(/\p{L}+/gu) ?? []).length >= 3 &&
-      !riskRef.current?.any && !dangerOf(raw) && !emKindIn(raw) && !crisisReply(raw, lang) && !crisisCheckIn(raw) && !urgentOf(raw) && !harmOf(raw, null))
+      !riskRef.current?.any && !dangerOf(raw) && !emKindIn(raw) && !crisisReply(raw, lang) && !crisisCheckIn(raw) && !urgentOf(raw) && !harmOf(raw, null)) {
+      const last = msgs[msgs.length - 1];
+      const reading = last?.tarot ?? last?.tarotRef;
+      if (reading && /^(?:nhung )?la nao (?:dang |ra )?(?:nguoc|xuoi)$/.test(normalizeVi(typed)))
+        return localReply(raw, { role: "assistant", content: "Bạn muốn xem những lá nào trong trải vừa rồi?", local: true,
+          routed: "accent-ask", tarotRef: reading, quick: ["Lá nào ra ngược?", "Lá nào ra xuôi?"] });
       return localReply(raw, { role: "assistant", content: ACCENT_ASK, local: true, routed: "accent-ask" });
+    }
     let redirected = false;
     let typedFix = en ? typed : viMixFix(fixTypos(typedV)); // (12/11: cùng bản đã sửa lỗi gõ — "sổ dấu" đọc câu này, không thì luật bỏ qua chữ đã sửa)
     // 12/11: lời mở đầu chỉ là xã giao — "cảm ơn bạn nhưng cho mình hỏi thêm về sốt", "cho mình hỏi về sốt", "mình muốn hỏi về sốt" →

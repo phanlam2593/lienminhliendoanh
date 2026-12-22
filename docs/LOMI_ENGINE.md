@@ -218,3 +218,4 @@ Kiểm tra 1.503 thẻ với 11 dạng câu trả lời mỗi thẻ. Trong 12 ch
 - Khi so sánh hai hướng mà chưa nêu phương án, Lomi hỏi lại theo mẫu “Nên A hay B?”. Chỉ dừng sớm khi cả câu yêu cầu dừng. Nếu còn câu hỏi mới, chuyển cho lớp xử lý chủ đề tiếp theo.
 - Không dùng lá bài dự đoán cho tình huống trẻ không đáp ứng, chấn thương kèm thay đổi ý thức hay bạo lực gia đình. Bộ thử mù kiểm tra 769 tình huống cần chặn. Trong 388 câu đối chứng, 2 câu vẫn bị chặn để làm rõ.
 - Kiểm tra bằng `src/test/lomiTarotFlow.test.tsx` và `src/test/lomiTarotGate.test.ts`. Bộ chấm hội thoại tự động đạt 64/77 câu Tarot. Đây là kết quả trên bộ câu mẫu, chưa phản ánh mọi cách viết tiếng Việt.
+- Phân biệt câu hỏi “lá nào ra ngược?” (lọc theo kết quả thật) với “nếu ra ngược thì sao?” (giải nghĩa giả định). Khi hỏi cả trải gốc, giải đủ 5 hoặc 10 lá kể cả sau khi rút thêm. Câu không dấu như “la nao ra nguoc” được hỏi lại bằng hai nút chọn chiều và vẫn giữ trải cũ.
