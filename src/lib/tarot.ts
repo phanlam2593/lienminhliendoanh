@@ -24,6 +24,10 @@ export type TarotReading = {
   topic: TarotTopic;
   spread: TarotSpread;
   cards: TarotDraw[];
+  /** Lá bổ sung giữ trải gốc và các mã đã rút, không lồng cả chuỗi tin nhắn. */
+  original?: Omit<TarotReading, "original" | "usedIds">;
+  usedIds?: number[];
+  focusedIndex?: number;
   at: number;
   kind?: TarotKind;
   question?: string;
@@ -358,7 +362,7 @@ function fold(s: string): string {
 }
 
 const TRIG =
-  VN(/(?<![a-z])(tài lộc[^.?!]{0,40}xem\s+vui|xem\s+vui[^.?!]{0,30}tài lộc|(?:điều|chuyện) gì bất ngờ đang chờ|xem\s+(?:một\s+|1\s+)?thông điệp|xem\s+năng lượng\s+(?:tình cảm|tình yêu|tình duyên|công việc|tiền bạc|tài chính)|lá\s+bài(?=\s+(?:hôm nay|tuần|tháng|năm|dành|muốn|nói|cho|có|về))|bài\s+(?:có\s+)?(?:lời khuyên|gợi ý|thông điệp)\s+(?:gì|nào)|thông điệp\s+(?:nào|gì)\s+dành\s+cho|xem\s+(?:thử\s+|vui\s+)?(?:xem\s+)?(?:vận may|vận số)|(?:cho mình|cho em|cho tôi)\s+(?:một\s+|1\s+)?thông điệp\s+(?:cho|dành cho)\s+(?:tuần|ngày|tháng|năm|hôm nay)|(?:xem|bốc|rút|trải|lật)\s+(?:(?:thử|giúp|giùm|dùm|cho|hộ)(?:\s+(?:mình|em|tôi|tui|anh|chị|tớ|con|bạn))?\s+)?(?:1|một|3|ba|5|năm)\s+lá|bói\s+tarot|xem\s+tarot|tarot|bói\s+bài|rút\s+bài|trải\s+bài|xem\s+bài\s+(?:(?:1|một|3|ba|5|năm|10|mười)\s+lá|tarot)|xem\s+bài(?=\s+(?:giúp|giùm|dùm|cho)\s)|xem\s+bói|bói\s+toán|rút\s+(?:1|một|3|ba|5|năm|10|mười)\s+lá|rút\s+(?:cho|giúp|giùm|dùm|hộ)(?:\s+(?:mình|em|tôi|tui|anh|chị|tớ|con|bạn|t|e|a))?\s+(?:1|một|3|ba|5|năm)\s+lá|trải\s+(?:1|một|3|ba|5|năm|10|mười)\s+lá|bói\s+(?:1|một|3|ba|5|năm|10|mười)\s+lá|bói)(?![a-z])/g);
+  VN(/(?<![a-z])(tài lộc[^.?!]{0,40}xem\s+vui|xem\s+vui[^.?!]{0,30}tài lộc|(?:điều|chuyện) gì bất ngờ đang chờ|xem\s+(?:một\s+|1\s+)?thông điệp|xem\s+năng lượng\s+(?:tình cảm|tình yêu|tình duyên|công việc|tiền bạc|tài chính)|lá\s+bài(?=\s+(?:hôm nay|tuần|tháng|năm|dành|muốn|nói|cho|có|về))|bài\s+(?:có\s+)?(?:lời khuyên|gợi ý|thông điệp)\s+(?:gì|nào)|thông điệp\s+(?:nào|gì)\s+dành\s+cho|xem\s+(?:thử\s+|vui\s+)?(?:xem\s+)?(?:vận may|vận số)|(?:cho mình|cho em|cho tôi)\s+(?:một\s+|1\s+)?thông điệp\s+(?:cho|dành cho)\s+(?:tuần|ngày|tháng|năm|hôm nay)|(?:xem|bốc|rút|trải|lật)\s+(?:(?:thử|giúp|giùm|dùm|cho|hộ)(?:\s+(?:mình|em|tôi|tui|anh|chị|tớ|con|bạn))?\s+)?(?:1|một|3|ba|5|năm|10|mười)\s+lá|bói\s+tarot|xem\s+tarot|tarot|bói\s+bài|rút\s+bài|trải\s+bài|xem\s+bài\s+(?:(?:1|một|3|ba|5|năm|10|mười)\s+lá|tarot)|xem\s+bài(?=\s+(?:giúp|giùm|dùm|cho)\s)|xem\s+bói|bói\s+toán|rút\s+(?:1|một|3|ba|5|năm|10|mười)\s+lá|rút\s+(?:cho|giúp|giùm|dùm|hộ)(?:\s+(?:mình|em|tôi|tui|anh|chị|tớ|con|bạn|t|e|a))?\s+(?:1|một|3|ba|5|năm|10|mười)\s+lá|trải\s+(?:1|một|3|ba|5|năm|10|mười)\s+lá|bói\s+(?:1|một|3|ba|5|năm|10|mười)\s+lá|bói)(?![a-z])/g);
 
 function findTrigger(orig: string, f: string): { start: number; end: number } | null {
   TRIG.lastIndex = 0;
@@ -453,19 +457,25 @@ export function isDailyAsk(text: string) {
   return VN(/^(cho |xem |rút )?(thông điệp( hôm nay)?|hôm nay|ngày hôm nay|1 lá|một lá|today('s message)?)\s*[?.!]*$/).test(f);
 }
 export function isTarotMore(text: string) {
+  if (/\b(?:rut them|rut tiep) (?:tien|von|ho so|don|tiet kiem|\d+ (?:trieu|nghin|ngan|dong))\b/.test(fold(text))) return false;
+  if (/\b(khong|dung|khoi|thoi|chua|ko) (?:can |muon )?(?:rut|boc|lat|them|lam ro)\b/.test(fold(text))) return false;
   return VN(/(?<![a-z])(rút thêm|thêm 1 lá|thêm một lá|làm rõ|rút 1 lá nữa|rút thêm 1 lá|rút tiếp|bốc thêm|lật thêm|thêm lá nữa|draw one more|one more card)(?![a-z])/).test(fold(text));
 }
 export function isTarotRedo(text: string) {
+  if (/\brut lai (?:tien|von|don|ho so|tin nhan|loi noi|quyet dinh)\b/.test(fold(text))) return false;
+  if (/\b(khong|dung|khoi|thoi|chua|ko) (?:can |muon )?(?:rut|boi|xao) lai\b/.test(fold(text))) return false;
   return VN(/(?<![a-z])(bói lại|rút lại|xáo lại|redraw|draw again)(?![a-z])/).test(fold(text));
 }
 export function isTarotCancel(text: string) {
-  return VN(/^(thôi|không|ko|hủy|khỏi|để sau|no|cancel|stop)(?![a-z])/).test(fold(text).trim());
+  return /^(?:thoi|khong|ko|huy|khoi|de sau|no|cancel|stop)(?: di| nhe| nha| a| vay| thoi| duoc roi| cam on| lomi)*$/.test(fold(text).replace(/[?!.,…]/g, " ").replace(/\s+/g, " ").trim());
 }
 /** 11/10 — "thôi không bói nữa", "đừng bói nữa", "khỏi rút bài" — người dùng muốn DỪNG bói: có chữ "bói" nhưng không phải nhờ bói.
  *  (Trước đây câu này bị rút luôn 3 lá cho câu hỏi "Thôi không?".) */
-export function isTarotStop(text: string): boolean {
+export function isTarotStop(text: string, inReading = false): boolean {
   const f = fold(text).replace(/[?!.,…]/g, " ").replace(/\s+/g, " ").trim();
-  if (f.split(" ").length > 9) return false;
+  if (f.split(" ").length > 9 || /(?:^|\s)dùng\s/iu.test(text.normalize("NFC"))) return false;
+  // Chặn sớm chỉ khi cả câu là lệnh dừng. Câu còn ý khác để lớp chuyển chủ đề xử lý.
+  if (inReading) return /^(?:thoi )?(?:(?:minh|em|anh|toi) )?(?:dung|khong|ko|khoi|ngung|thoi)(?: can| muon)? (?:boi|boi lai|tarot|xem boi|xem tarot|xem nua|rut bai|rut them|rut lai|xao lai|trai bai)(?: la| bai| tarot| nua| nhe| nha| di| a| lomi)*$/.test(f);
   return VN(/(?<![a-z])(thôi|không|ko|k|dừng|khỏi|chưa|hết|ngưng|nghỉ|chán)( (muốn|cần|có|thêm|phải))?( (xem|rút|trải))? (bói|bài|tarot|lá nào)(?![a-z])/).test(f) && !VN(/(?<![a-z])(sao|tại sao|vì sao|được không|đc không|có nên)(?![a-z])/).test(f);
 }
 /** 11/10 — câu hỏi bài mang tính CHẨN ĐOÁN ("mình có bị bệnh gì không", "tarot nói a bị ung thư hả", "có thai không", "sống được bao lâu"):
@@ -609,10 +619,16 @@ export function drawForQuestion(question: string, context?: string): TarotReadin
 
 /** Rút thêm 1 lá làm rõ cho lượt bói trước (không trùng các lá đã ra). */
 export function drawClarifier(prev: TarotReading): TarotReading {
+  const original = prev.original ?? prev;
+  const used = prev.usedIds ?? prev.cards.map(c => c.id);
+  if (used.length >= TAROT_DECK_SIZE) throw new RangeError("Tarot deck exhausted");
+  const cards = drawCards(1, used);
   return {
+    original,
+    usedIds: [...used, cards[0].id],
     topic: prev.topic,
     spread: "one",
-    cards: drawCards(1, prev.cards.map((c) => c.id)),
+    cards,
     at: Date.now(),
     kind: "open",
     question: prev.question ?? "",
@@ -883,8 +899,14 @@ function subjectOf(q: string, topic: TarotTopic): string {
     }
   }
   let fw = f();
-  while (w.length && LEAD_W.has(fw[0])) (w.shift(), (fw = f()));
-  while (w.length && TRAIL_W.has(fw[fw.length - 1])) (w.pop(), (fw = f()));
+  while (w.length && LEAD_W.has(fw[0])) {
+    w.shift();
+    fw = f();
+  }
+  while (w.length && TRAIL_W.has(fw[fw.length - 1])) {
+    w.pop();
+    fw = f();
+  }
   if (w.length >= 2 && fw[w.length - 2] === "cua") w = w.slice(0, -2); // "... của mình"
   // Câu dài, nhiều chữ nói kiểu miệng ("ổng cho uống uống hết bệnh") → dùng tên chủ đề cho gọn, dễ đọc.
   if (!w.length || w.length > 5) return TOPIC_NOUN[topic];
@@ -2470,12 +2492,19 @@ function readingTextRaw(r: TarotReading, lang: L): string {
   // Tiếng Việt, có câu hỏi, trải 2–3 lá → lời giải kiểu kể chuyện (nghĩa lá → áp vào câu hỏi → tóm lại).
   if (!en && r.question && r.cards.length >= 2) return readingNarrativeVi(r);
   // Lá bài hôm nay (1 lá, không câu hỏi) → bản giải CHI TIẾT theo từng mặt, khác với popup (chỉ có nghĩa ngắn).
+  if (r.original && !r.question && r.cards.length === 1) {
+    const d = r.cards[0];
+    const card = tarotCard(d.id);
+    const meaning = d.rev ? card.rev : card.up;
+    return en ? "Clarifier — " + card.name.en + (d.rev ? " (reversed)" : "") + "\n\n" + meaning.en
+      : "Lá làm rõ cho thông điệp hôm nay — **" + card.name.vi + "** (" + (d.rev ? "ngược" : "xuôi") + ")\n\n" + meaning.vi;
+  }
   if (!en && !r.question && r.cards.length === 1) return dailyDetailVi(r.cards[0]);
   const kind = r.kind ?? "open";
   const q = r.question ?? "";
   const clar = r.cards.length === 1 && !!q;
   const pos = r.pos ?? TAROT_SPREADS.find((s) => s.id === r.spread)?.pos ?? [];
-  const nums = ["①", "②", "③"];
+  const nums = ["①", "②", "③", "④", "⑤", "⑥", "⑦", "⑧", "⑨", "⑩"];
   const S = en ? "this" : q ? subjectOf(q, r.topic) : TOPIC_NOUN[r.topic];
   // Một lá cho một câu hỏi (không phải lá "rút thêm"): lời mở đầu và vai của lá khác với lá làm rõ.
   const single = clar && r.pos?.[0]?.vi === ONE_POS;

@@ -87,7 +87,7 @@ export type Resolved =
   /** Thêm điều kiện cho lần tìm CHỖ vừa rồi (không theo món): "giới hạn 5km thôi" sau "lựa quán cho a đi". */
   | { kind: "research"; want: Want; why: string }
   /** keep = giữ nguyên cờ ngữ cảnh của tin trước (đang tâm sự, đang nói sức khoẻ, trải bài vừa rút…). */
-  | { kind: "reply"; reply: ChatReply; keep: boolean; talk?: boolean; why: string; /** keep: giữ cờ ngữ cảnh của tin Lomi cách đây `back` tin (mặc định tin cuối) */ back?: number };
+  | { kind: "reply"; reply: ChatReply; keep: boolean; tarotRef?: TarotReading; talk?: boolean; why: string; /** keep: giữ cờ ngữ cảnh của tin Lomi cách đây `back` tin (mặc định tin cuối) */ back?: number };
 
 const dishLabel = (d: Dish) => d.name.split(/[,(]/)[0].trim();
 const cap = (x: string) => x.charAt(0).toUpperCase() + x.slice(1);
@@ -334,23 +334,48 @@ export function resolveTurn(q: string, raw: string, c: Convo, opts: { correcting
   const tWord = mentionsCard(raw);
   const rd = c.reading ?? (tWord ? c.readingBack : undefined);
   // 3a) Hỏi riêng MỘT lá theo thứ tự ("lá thứ 3 nói gì?", "lá đầu tiên là sao?", "lá cuối nghĩa gì?") → giải đúng lá đó theo vị trí của nó.
-  const nth = rd && words <= 10 && !detectTarot(q) ? n.match(VN(/\blá (?:bài )?(?:(?:thứ|số) (\d+|nhất|hai|ba|tư|bốn|năm|sáu|bảy|tám|chín|mười)|(đầu tiên|đầu|cuối cùng|cuối|giữa))\b/)) : null;
+  const nth = rd && tWord && words <= 18 && !detectTarot(q)
+    ? n.match(/\bla (?:bai )?(?:(?:thu|so) (\d+|nhat|mot|hai|ba|tu|bon|nam|sau|bay|tam|chin|muoi)|(\d+)|dau tien|dau|cuoi cung|cuoi|giua)\b/)
+    : null;
   if (rd && nth) {
-    const ORD: Record<string, number> = { nhat: 1, hai: 2, ba: 3, tu: 4, bon: 4, nam: 5, sau: 6, bay: 7, tam: 8, chin: 9, muoi: 10 };
-    const i = nth[1] ? (ORD[nth[1]] ?? Number(nth[1])) - 1 : VN(/^đầu/).test(nth[2]) ? 0 : VN(/^cuối/).test(nth[2]) ? rd.cards.length - 1 : Math.floor((rd.cards.length - 1) / 2);
-    const one = readingCardAt(rd, i);
+    const spread = rd.original ?? rd;
+    const ord: Record<string, number> = { nhat: 1, mot: 1, hai: 2, ba: 3, tu: 4, bon: 4, nam: 5, sau: 6, bay: 7, tam: 8, chin: 9, muoi: 10 };
+    const size = spread.cards.length;
+    if (nth[0].endsWith("giua") && size % 2 === 0) {
+      const mid = size / 2;
+      return { kind: "reply", keep: true, why: "tarot:card", reply: {
+        text: "Trải này có " + size + " lá. Bạn muốn hỏi lá thứ " + mid + " hay lá thứ " + (mid + 1) + "?",
+        quick: ["Lá thứ " + mid, "Lá thứ " + (mid + 1)],
+      } };
+    }
+    const number = nth[1] ?? nth[2];
+    const i = number ? (ord[number] ?? Number(number)) - 1 : nth[0].includes("dau") ? 0 : nth[0].includes("cuoi") ? size - 1 : Math.floor(size / 2);
+    const d = spread.cards[i];
+    let one = readingCardAt(spread, i);
+    if (d && /\bneu\b/.test(n) && /\bnguoc\b/.test(n) !== /\bxuoi\b/.test(n)) {
+      const rev = /\bnguoc\b/.test(n);
+      const card = tarotCard(d.id);
+      const actual = d.rev ? "ngược" : "xuôi";
+      const wanted = rev ? "ngược" : "xuôi";
+      one = "Lá thứ " + (i + 1) + " là **" + card.name.vi + "**, đang ra " + actual + ". " +
+        (rev === d.rev ? "Ở chiều này" : "Nếu ra " + wanted) + ": " + (rev ? card.rev.vi : card.up.vi);
+    }
     return {
       kind: "reply",
       keep: true,
       why: "tarot:card",
+      tarotRef: { ...rd, focusedIndex: one ? i : undefined },
       reply: one
         ? { text: one, quick: ["Rút thêm", "Bói lại"] }
-        : { text: `Trải bài vừa rồi chỉ có ${rd.cards.length} lá thôi nè 🔮 Bạn muốn Lomi giải kỹ lá nào trong ${rd.cards.length} lá đó, hay rút thêm một lá?`, quick: ["Rút thêm"] },
+        : { text: `Trải bài vừa rồi chỉ có ${size} lá thôi nè 🔮 Bạn muốn Lomi giải kỹ lá nào trong ${size} lá đó, hay rút thêm một lá?`, quick: ["Rút thêm"] },
     };
   }
   // 3) Vừa bói xong, hỏi nghĩa xuôi / ngược của CHÍNH các lá vừa rút → giải theo trải bài đó, không rút bài mới.
-  if (rd && VR(/\b(nguoc|xuoi)\b/).test(n) && words <= 10 && !detectTarot(q)) {
-    const r = rd;
+  const selected = rd?.focusedIndex !== undefined && !/\b(cac la|tat ca|ca trai|tung la)\b/.test(n)
+      ? (rd.original ?? rd).cards[rd.focusedIndex] : undefined;
+  const orientation = /\b(nguoc|xuoi)\b/.test(n) && (tWord || /^(?:con |vay |the |neu |ra |thi |chieu |la |o )*(?:nguoc|xuoi)(?: thi| la| co| nghia| sao| gi| khong| the| nao| vay| a| ha| xau| tot)*$/.test(n));
+  if (rd && orientation && words <= 12 && !detectTarot(q) && !findMedTopicId(raw)) {
+    const r = selected ? { ...rd, cards: [selected] } : rd;
     // 21/10 (audit P3): hỏi ĐÚNG một chiều ("nếu lá ngược thì sao") → mỗi lá chỉ đọc nghĩa chiều đó (lá đang ra đúng chiều đó thì nói rõ);
     //   trước đây mỗi lá đọc cả hai chiều, lời đáp dài tới ~1.000 ký tự khi rút trúng lá có lời giải dài.
     const wantRev = VR(/\bnguoc\b/).test(n) && !VR(/\bxuoi\b/).test(n);
@@ -383,7 +408,7 @@ export function resolveTurn(q: string, raw: string, c: Convo, opts: { correcting
   //     và chủ ngữ là một thứ khác), nhường cho lớp kiến thức trả lời.
   const otherAsk = !!rd && !tWord && (foreignSubject(n, rd) || !!findMedTopicId(q));
   if (rd && (c.reading || tWord) && !otherAsk && words <= 9 && !detectTarot(q) && VN(/\b(nghĩa là|ý nghĩa|nghĩa gì|nghĩa sao|là sao|giải thích|nói rõ|nói thêm|nói kỹ|nói kĩ|hiểu sao|nói về gì|nói gì|là gì)\b/).test(n) && (tWord || VN(/\b(nó|cái này|cái đó|thêm|hơn)\b/).test(n) || words <= 4 || meanSubject(n, rd) === "card")) {
-    const r = rd;
+    const r = selected ? { ...rd, cards: [selected] } : rd;
     const cards = r.cards.slice(0, 3).map((d) => {
       const k = tarotCard(d.id);
       return `• **${k.name.vi}** (${d.rev ? "ngược" : "xuôi"}): ${d.rev ? k.rev.vi : k.up.vi}`;

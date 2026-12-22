@@ -210,3 +210,11 @@ Giữ bài đầy đủ cho lần hỏi bệnh đầu tiên. Khi hỏi lại đ�
 Câu hỏi đi khám vẫn có cảnh báo cấp cứu. Khi hỏi riêng về cấp cứu, ưu tiên các cảnh báo của thẻ. Không loại dòng cảnh báo chỉ vì giống ý đã nhắc ở mục khác. Sơ cứu vẫn lấy cả hai mục. Không thêm nội dung y khoa ngoài kho.
 
 Kiểm tra 1.503 thẻ với 11 dạng câu trả lời mỗi thẻ. Trong 12 chuỗi tám lượt thử qua chat, số cặp trả lời giống hệt nhau cho hai câu liên tiếp “Khi nào cần đi khám?” và “Dấu hiệu cấp cứu là gì?” giảm từ 12 xuống 0. Bộ chấm rộng vẫn đạt 833/985, nhóm sức khỏe 185/230. Sau khi sửa thêm trường hợp thủy đậu, toàn bộ Vitest đạt 4.249, bỏ qua 84. TypeScript và build production thành công. Các kiểm tra tự động đo hành vi phần mềm, chưa đánh giá lâm sàng từng câu.
+
+### Tarot nhiều lượt trong Lomi
+
+- Giữ trải gốc, vị trí lá đang hỏi và danh sách lá đã rút trong cùng lượt xem. Lá bổ sung không trùng với trải gốc hay các lần rút thêm. Khi hết 78 lá, người dùng có thể bắt đầu trải mới.
+- Hỏi lại khi vị trí không rõ, như “lá giữa” trong trải chẵn. Câu “nếu ngược thì sao” giải nghĩa chiều giả định của lá vừa hỏi, không đổi lá đã rút. Lomi chưa chia tụ riêng.
+- Khi so sánh hai hướng mà chưa nêu phương án, Lomi hỏi lại theo mẫu “Nên A hay B?”. Chỉ dừng sớm khi cả câu yêu cầu dừng. Nếu còn câu hỏi mới, chuyển cho lớp xử lý chủ đề tiếp theo.
+- Không dùng lá bài dự đoán cho tình huống trẻ không đáp ứng, chấn thương kèm thay đổi ý thức hay bạo lực gia đình. Bộ thử mù kiểm tra 769 tình huống cần chặn. Trong 388 câu đối chứng, 2 câu vẫn bị chặn để làm rõ.
+- Kiểm tra bằng `src/test/lomiTarotFlow.test.tsx` và `src/test/lomiTarotGate.test.ts`. Bộ chấm hội thoại tự động đạt 64/77 câu Tarot. Đây là kết quả trên bộ câu mẫu, chưa phản ánh mọi cách viết tiếng Việt.

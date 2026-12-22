@@ -43,7 +43,7 @@ const TYPOS: [RegExp, string][] = [
   [/(?<![\p{L}])tai( bên)?( trái| phải)?( của)?( tôi| mình| em| tui| anh| chị)?( cứ| hay| bị| đang)? ù(?![\p{L}])/giu, "bị ù tai$2"],
 ];
 export function fixTypos(text: string): string {
-  let t = text;
+  let t = text.replace(/(?<!\p{L})tarrot(?!\p{L})/giu, "tarot");
   for (const [re, to] of TYPOS) t = t.replace(re, to);
   return t;
 }

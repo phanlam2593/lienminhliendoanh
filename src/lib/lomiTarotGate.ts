@@ -34,7 +34,7 @@ export type TarotGate = "medical" | "reflect";
 //   "unclear": câu không có chữ y khoa nào, chỉ có DÁNG câu lo lắng về một người ("… có sao không", "có bị … không", "còn kịp không") —
 //   có thể là hỏi sức khoẻ, cũng có thể là chuyện khác. Không trải bài, nhưng cũng không nói như thể chắc chắn đó là chuyện bệnh:
 //   Lomi nói rõ giới hạn nếu là chuyện sức khoẻ và mời hỏi lại rõ hơn nếu là chuyện khác.
-export type MedicalKind = "diagnosis" | "prognosis" | "forecast" | "life" | "treatment" | "checkup" | "pregnancy" | "unclear";
+export type MedicalKind = "injury" | "violence" | "development" | "diagnosis" | "prognosis" | "forecast" | "life" | "treatment" | "checkup" | "pregnancy" | "unclear";
 
 /** Câu hỏi chiêm nghiệm chuẩn dùng thay cho câu hỏi gốc khi người dùng xin bài về cách đối diện chuyện sức khoẻ. */
 export const REFLECT_Q = "Lúc này mình nên giữ tinh thần và chăm sóc bản thân thế nào?";
@@ -246,7 +246,22 @@ export function gateWhy(question: string): string[] {
 }
 
 /** Câu hỏi bài có thuộc chuyện y khoa không; có thì là loại nào. */
+/** Nhận mô tả đời thường theo cặp dấu hiệu, kể cả khi không có tên bệnh. */
+function safetyContext(text: string): MedicalKind | null {
+  const n = normalizeVi(text);
+  if (/\b(nga|te|tai nan|dap dau|chan thuong)\b/.test(n) &&
+      /\b(mat y thuc|khong (?:tinh|biet gi|nhan ra|phan ung|dap ung)|goi khong (?:day|tinh)|bat tinh)\b/.test(n)) return "injury";
+  if (/\b(nhau|say ruou|say xin|uong (?:ruou|bia)|nghien ruou)\b/.test(n) &&
+      /\b(dap pha|danh dap|danh (?:vo|con|em|toi|minh)|bao luc|doa danh)\b/.test(n)) return "violence";
+  if (/\b(be|chau|con (?:em|toi|minh|nha|trai|gai))\b/.test(n) &&
+      /\b(goi (?:ten |mai )?khong (?:quay|phan ung|dap|tra loi)|khong phan ung khi goi)\b/.test(n) &&
+      /\b(mot minh|lap di lap lai|ca ngay|khong giao tiep|khong noi)\b/.test(n)) return "development";
+  return null;
+}
+
 export function medicalKindOf(question: string, context?: string): MedicalKind | null {
+  const safety = safetyContext(question) ?? (context && context !== question ? safetyContext(context) : null);
+  if (safety) return safety;
   const e = evidenceOf(question);
   const { n, t } = e;
   // Câu hỏi chung chung ("sắp tới sẽ ra sao") đi kèm một đoạn kể chuyện bệnh ("mẹ a đang nằm viện, bói xem…") → xét theo đoạn kể đó.
@@ -276,7 +291,18 @@ export function tarotHealthGate(question: string, context?: string, opts: { sick
   const q = question.trim();
   if (!q) return null;
   let kind = medicalKindOf(q, context);
+  if (kind === "injury" || kind === "violence" || kind === "development") return { gate: "medical", kind };
   const n = norm(q);
+  // Phân biệt hạn tuyển sinh với câu “còn kịp không” trong mạch người ốm.
+  if (kind === "unclear" && !opts.sick && /\b(?:doi|dang ky|nop|chinh sua) (?:lai )?nguyen vong\b/.test(n))
+    return null;
+  // “Đậu” khi hỏi kết quả thi. Chỉ loại phần mất ngủ do lo lắng
+  // nếu phần còn lại không có tín hiệu y khoa độc lập.
+  if (kind && !opts.sick && !/đau/iu.test(q) && /\b(?:phong van|ky thi|thi tuyen|tuyen sinh)\b/.test(n) &&
+      /\b(?:dau|do|trung tuyen) (?:khong|ko)(?: a)?$/.test(n.trim())) {
+    const core = q.replace(/(?<!\p{L})(?:mất ngủ|mat ngu) (?:vì|vi|do) (?:hồi hộp|hoi hop|lo lắng|lo lang|lo)(?!\p{L})/iu, "");
+    if (core !== q && medicalKindOf(core) === null && (!context || context === q)) return null;
+  }
   // Một triệu chứng thoáng qua chỉ làm NỀN cho câu hỏi về chuyện khác ("tim dap nhanh moi lan gap crush, nguoi ta co thich minh khong"):
   //   cả câu thuộc chủ đề tình cảm / công việc / tiền / học, và mệnh đề hỏi (mệnh đề cuối) tự nó không dính tới y khoa → bói bình thường.
   if (kind && evidenceOf(q).sxOnly) {
@@ -331,6 +357,12 @@ export function medicalFollowAsk(text: string): MedicalKind | null {
 
 /** Lời từ chối trải bài cho một câu hỏi y khoa. afterReading = vừa có một trải bài (người dùng hỏi bài "nói" gì về bệnh). */
 export function medicalRefusal(kind: MedicalKind, afterReading = false, underCare = false): string {
+  if (kind === "injury")
+    return "Tarot không thể dự đoán khả năng hồi phục sau chấn thương. Nếu người bị nạn đang bất tỉnh, không tỉnh táo hoặc không đáp ứng sau cú ngã, gọi **115** ngay ở Việt Nam. Nếu đã ở bệnh viện, báo ngay cho nhân viên y tế.";
+  if (kind === "violence")
+    return "Lá bài không thể cho biết một người có giữ lời hứa ngừng uống rượu hay ngừng bạo lực. Bạn có đang ở nơi an toàn không? Nếu đang bị đe dọa, hãy tới nơi an toàn nếu có thể và gọi **113** ở Việt Nam. Nếu có người bị thương cần cấp cứu, gọi **115**.";
+  if (kind === "development")
+    return "Tarot không thể đánh giá sự phát triển của trẻ. Nếu bé thường không phản ứng khi được gọi, bạn nên trao đổi với bác sĩ nhi để kiểm tra. Một biểu hiện riêng lẻ chưa đủ để kết luận bé có bệnh.";
   if (kind === "unclear")
     return [
       "Câu này Lomi chưa chắc bạn đang hỏi về chuyện gì nên chưa trải bài 🙏",

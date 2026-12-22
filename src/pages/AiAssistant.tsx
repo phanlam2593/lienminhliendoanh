@@ -984,7 +984,16 @@ export function AiChat({
       { role: "assistant", content: `${reflect ? `${REFLECT_INTRO}\n\n` : ""}${readingText(r, lang)}`, local: true, tarot: r, ask: readingAiPrompt(r, lang), quick: en ? undefined : tarotFollowUps(r) },
     ]);
   };
+  const redoTarot = (reading: TarotReading, asked: string) => {
+    const base = reading.original ?? reading;
+    if (!base.question && !en) return doTarot(DAY3_Q, asked);
+    const shape = { one: "1 lá", five: "5 lá", celtic: "10 lá", ppf: "quá khứ hiện tại tương lai", sca: "" }[base.spread];
+    return doTarot(base.question ?? "", asked, [base.context, shape].filter(Boolean).join(" ") || undefined);
+  };
   const moreTarot = (prev: TarotReading, asked: string) => {
+    if ((prev.usedIds ?? prev.cards).length >= TAROT_DECK_SIZE)
+      return localReply(asked, { role: "assistant", local: true, tarotRef: prev, quick: [en ? "Draw again" : "Bói lại"],
+        content: en ? "All 78 cards have been drawn. Start a new reading?" : "Bạn đã rút hết 78 lá. Bạn muốn bắt đầu một trải bài mới không?" });
     setErr(null);
     const r = drawClarifier(prev);
     push([
@@ -1461,7 +1470,7 @@ export function AiChat({
             return { role: "assistant", content: VN(/\b(người kia|người ấy|anh ấy|cô ấy|họ|crush|người đó)\b/).test(nr) ? `🔮 Nếu đặt lá **${c.name.vi}** (${c.name.en}) vào phía người kia, có thể đọc là: “${c.up.vi}”\n\nNhưng tarot **không đọc được suy nghĩ thật** của ai đâu nha — đó chỉ là một góc để bạn ngẫm. Muốn biết người ấy nghĩ gì, cách chắc nhất vẫn là hỏi thẳng, nhẹ nhàng.` : `🔮 **${c.name.vi}** (${c.name.en})\n\n• **Xuôi:** ${c.up.vi}\n• **Ngược:** ${c.rev.vi}\n\nTarot là để tham khảo, soi lại lòng mình cho vui thôi nha — không lá nào quyết định tương lai của bạn.`, local: true };
         }
       }
-      const prevT = msgs.filter((m) => m.role === "assistant").slice(-4).reverse().map((m) => m.tarot ?? m.tarotRef ?? m.tarotBack?.r).find(Boolean) as TarotReading | undefined;
+      const prevT = lastA0?.tarotAwait ? undefined : msgs.filter((m) => m.role === "assistant").slice(-4).reverse().map((m) => m.tarot ?? m.tarotRef ?? m.tarotBack?.r).find(Boolean) as TarotReading | undefined;
       // "có phải người cũ không" ngay sau trải bài
       if (prevT && w <= 8 && VN(/\bcó phải (là )?(người cũ|người yêu cũ|ny cũ|ex|người đó|người ấy|anh ấy|cô ấy)\b/).test(nr))
         return { role: "assistant", content: `Bài tarot không chỉ ra **một người cụ thể** được đâu nha 🔮 Nó chỉ gợi năng lượng, cảm xúc quanh chuyện bạn đang hỏi. Nếu trong lòng bạn đang nghĩ tới người cũ thì thử đọc lại mấy lá theo hướng đó, xem chỗ nào chạm vào bạn:\n\n${readingRecap(prevT)}`, local: true, tarotRef: prevT };
@@ -2650,6 +2659,41 @@ export function AiChat({
         const fact = healthFactFirst(raw);
         if (fact) return localReply(q, { role: "assistant", content: fact, local: true, health: {} });
       }
+      // Dừng hẳn mạch Tarot trước khi các lớp hỏi tiếp tìm lại trải cũ.
+      if ((lastMsg0?.tarot || lastMsg0?.tarotRef || lastMsg0?.tarotBack || lastMsg0?.tarotAwait) &&
+          (isTarotStop(raw, true) || (lastMsg0.tarotAwait && isTarotCancel(raw)))) {
+        topicMessage = typed;
+        msgs = [];
+        carryRef.current = null;
+        return localReply(q, { role: "assistant", local: true, routed: "frame-tarot-stop",
+          content: lastMsg0.tarotAwait ? TAROT_CANCEL.vi : "Okie, mình dừng bói ở đây nha 😊 Lúc nào muốn xem tiếp thì gọi Lomi." });
+      }
+      const modeText = normalizeVi(raw);
+      // Gõ tên kiểu trải cũng giữ số lá như khi bấm nút.
+      if (/^(?:(?:trai|rut|xem|chon) (?:bai )?)?(?:celtic cross |tarot )?(?:5|nam|10|muoi) la(?: tarot)?(?: nhe| nha| di)?$/.test(modeText) &&
+          /(?:^|\s)lá(?!\p{L})/iu.test(raw)) {
+        const spread = spreadFromText(raw);
+        const mode = Object.values(TAROT_MODE).find(m => m.spread === spread);
+        if (mode?.spread && mode.ask)
+          return localReply(q, { role: "assistant", local: true, content: mode.ask, tarotAwait: true, tarotSpread: mode.spread,
+            quick: ["❤️ Tình yêu", "💼 Công việc", "💰 Tài chính", "🔮 Tương lai gần"] });
+      }
+      if (lastMsg0?.tarotAwait && lastMsg0.tarotSpread) {
+        const mode = Object.entries(TAROT_MODE).find(([label, m]) => m.q && normalizeVi(label) === modeText)?.[1];
+        const subject = mode?.q ?? (/^(?:tinh cam|tinh duyen|hoc tap|hoc hanh|tien bac|su nghiep|gia dinh)$/.test(modeText) ? raw : null);
+        if (subject) return doTarot(subject, q, lastMsg0.tarotSpread === "five" ? "5 lá" : "10 lá");
+      }
+      const currentReading = lastMsg0?.tarot ?? lastMsg0?.tarotRef;
+      const pile = raw.match(/^\s*(?:(?:anh|chị|tôi|mình|em|tui)\s+)?(?:chọn\s+)?tụ\s+(?:bài\s+)?(?:số\s+)?(\d+|một|hai|ba)(?:\s+(?:nha|nhé|ạ))?[.!?]*$/iu);
+      if (pile && (currentReading || lastMsg0?.tarotAwait)) {
+        const count = (currentReading?.original ?? currentReading)?.cards.length;
+        const number = ({ một: 1, hai: 2, ba: 3 } as Record<string, number>)[pile[1].toLowerCase()] ?? Number(pile[1]);
+        const available = count && number > 0 && number <= count;
+        return localReply(q, { role: "assistant", local: true, tarotRef: currentReading, tarotAwait: lastMsg0?.tarotAwait,
+          tarotSpread: lastMsg0?.tarotSpread, routed: "frame-tarot-pile",
+          content: "Lomi đang xem theo lá, chưa chia thành các tụ. " + (available ? "Bạn muốn xem lá thứ " + number + " trong trải vừa rồi không?" : "Bạn muốn xem về chủ đề nào?"),
+          quick: available ? ["Lá thứ " + number, "Bói lại"] : ["❤️ Tình yêu", "💼 Công việc", "💰 Tài chính"] });
+      }
       const blocked = blockedReply(raw, lastMsg0?.routed);
       if (blocked) return localReply(q, { role: "assistant", content: blocked.text, local: true, faqId: blocked.faqId, routed: blocked.routed });
       const exact = exactFaq(typed);
@@ -3258,14 +3302,14 @@ export function AiChat({
       const tCtx = readingNear || msgs.slice(-3).some((m) => !!m.tarotCard || VN(/\b(tarot|lá bài|trải bài|rút bài)\b/).test(` ${normalizeVi(m.content)} `));
       const tca = tarotCardAsk(raw, tCtx, prevTxt);
       if (tca) {
-        const rd = [...msgs].reverse().find((m) => m.tarot || m.tarotRef);
+        const rd = readingNear ? [...msgs].reverse().find((m) => m.tarot || m.tarotRef) : undefined;
         return localReply(q, { role: "assistant", content: tca, local: true, tarotCard: true, ...(rd ? { tarotRef: rd.tarot ?? rd.tarotRef } : {}) });
       }
       const nT = ` ${normalizeVi(q)} `;
-      const tarotAsk = VN(/\b(bói bài|xem bài|coi bài|bốc bài|bóc bài|trải bài|bói tarot|xem tarot|coi tarot|(xem|coi) (một |1 |ba |3 )?lá (bài|tarot)|(bốc|lật) (một |1 |ba |3 )?lá (bài|tarot|cho|về|xem)|(cho|chọn|tặng) (giúp |giùm |dùm )?(em |mình |tui |tôi |anh |chị |e )?(một |1 )lá bài|rút (giúp |cho |giùm |dùm )?(em |mình |tui |tôi |anh |chị |e |mk )?(một |1 |ba |3 |mấy |vài )?(lá|bài|trải)( tarot)?)\b(?! (đăng|viết|post|báo|hát|thơ|học|tập|kiểm tra|thi|giảng))/).test(nT);
+      const tarotAsk = VN(/\b(bói bài|xem bài|coi bài|bốc bài|bóc bài|trải bài|trải tarot|bói tarot|xem tarot|coi tarot|(xem|coi) (một |1 |ba |3 )?lá (bài|tarot)|(bốc|lật) (một |1 |ba |3 )?lá (bài|tarot|cho|về|xem)|(cho|chọn|tặng) (giúp |giùm |dùm )?(em |mình |tui |tôi |anh |chị |e )?(một |1 )lá bài|rút (giúp |cho |giùm |dùm )?(em |mình |tui |tôi |anh |chị |e |mk )?(một |1 |ba |3 |mấy |vài )?(lá|bài|trải)( tarot)?)\b(?! (đăng|viết|post|báo|hát|thơ|học|tập|kiểm tra|thi|giảng))/).test(nT);
       //   ("Đi xem tarot XONG đói bụng, gần Nhà thờ Đức Bà có món gì ăn nhẹ", "định bói tình duyên Ở QUÁN cà phê, chỉ quán nào ít ồn" → hỏi quán)
       const tarotBy = !!detectSearch(q) && VN(/\b((xem|bói|coi|rút) (bài |tarot |bói )?(xong|rồi)|(định|tính|sẽ) (đi )?(bói|xem tarot|xem bói|coi bói)( \S+){0,6} (ở|tại) (quán|chỗ))\b/).test(nT);
-      const tarotNo = tarotBy || VN(/\b(không|k|ko|chẳng|chả|khỏi|đừng|thôi) (cần |muốn |phải )?(bói|xem bài|coi bài|rút bài|trải bài|tarot)\b/).test(nT) || VN(/\b(rủ|bảo|kêu|khuyên|xúi|dẫn)( \S+){0,3} (đi )?(xem|coi) (bói|bài)\b/).test(nT);
+      const tarotNo = tarotBy || VN(/\b(không|k|ko|chẳng|chả|khỏi|đừng|thôi) (cần |muốn |phải )?(bói|xem bài|coi bài|rút bài|trải bài|(trải|xem|coi|rút) tarot|tarot)\b/).test(nT) || VN(/\b(rủ|bảo|kêu|khuyên|xúi|dẫn)( \S+){0,3} (đi )?(xem|coi) (bói|bài)\b/).test(nT);
       //   (cửa hiểu ý "gate" vẫn có quyền chặn như ở lớp bói phía sau: hỏi luật Tarot, quyết định tài chính lớn, xem lại cho tới khi ra bài đẹp…;
       //   kể chuyện đã rút bài — "rút bài vì đang lo, càng xem càng lo" — hay hỏi về Tarot — "xem tarot có thay được tư vấn tâm lý không" — không phải xin rút)
       const tarotTell = VN(/\b((rút|xem|bói) (bài|tarot|lá)( \S+){0,2} (vì|xong|rồi|mà)|càng xem càng|(tarot|xem bài|bói bài) (có|thì) (thay|đúng|thật|chính xác|tin|nên tin|khác)|tài chính lớn|quyết định lớn|quyết định tài chính|khoản tiền lớn|mua nhà|mua đất)\b/).test(nT);
@@ -3274,6 +3318,13 @@ export function AiChat({
       const thE = !en && tarotAsk && !tarotNo ? tarotHowto(raw) : null;
       if (thE) return localReply(q, { role: "assistant", content: thE, local: true, routed: "tarot-howto" });
       if (tarotAsk && !tarotNo && !tarotTell && !gT && !isTarotAbilityAsk(q) && !earlyV4(q) && !tarotMetaphor(raw)) {
+        // Chưa có A và B để gắn với từng lá, hỏi lại trước khi rút.
+        if (/\b(so sanh|phan van|can nhac|chon giua)\b/.test(nT) &&
+            /\b(hai|2) (lua chon|phuong an|huong|con duong)\b/.test(nT) &&
+            !/\b(hay|hoac)\b/.test(nT) && !tarotHealthGate(raw, raw)) {
+          return localReply(q, { role: "assistant", local: true, tarotAwait: true, routed: "frame-tarot-choice",
+            content: "Bạn muốn so sánh hai phương án nào? Viết theo mẫu “Nên A hay B?” nhé. Mình sẽ rút một lá cho mỗi hướng để bạn tham khảo." });
+        }
         const dT = detectTarot(q);
         if (dT) return dT.question || dT.daily ? doTarot(dT.question, q) : askTarot(q);
         // (bộ nhận câu bói chưa bắt được kiểu "rút giúp em một trải nhé", "bóc bài cho tuần này" → câu hỏi là phần còn lại của câu)
@@ -3281,7 +3332,7 @@ export function AiChat({
           .normalize("NFC")
           .replace(/^\s*(lomi|bạn|em|chị|anh)\s*(ơi)?\s*,?\s*/iu, "")
           .replace(/^\s*(tui|tôi|mình|em|anh|chị)\s+(muốn|định|cần)\s+/iu, "")
-          .replace(/(bói bài|xem bài|coi bài|bốc bài|bóc bài|trải bài|bói tarot|xem tarot|coi tarot|rút|xem|bốc|lật|coi|^cho|^chọn|^tặng)(\s+(giúp|cho|giùm|dùm))?(\s+(em|mình|tui|tôi|anh|chị|e|mk))?(\s+(một|1|ba|3|mấy|vài))?(\s+(lá|bài|trải))?(\s+(bài|tarot))?/iu, " ")
+          .replace(/(bói bài|xem bài|coi bài|bốc bài|bóc bài|trải bài|trải tarot|bói tarot|xem tarot|coi tarot|rút|xem|bốc|lật|coi|^cho|^chọn|^tặng)(\s+(giúp|cho|giùm|dùm))?(\s+(em|mình|tui|tôi|anh|chị|e|mk))?(\s+(một|1|ba|3|mấy|vài))?(\s+(lá|bài|trải))?(\s+(bài|tarot))?/iu, " ")
           .replace(/(\s+(đc|được)\s+(không|khôg|ko|k|hông|hk))?(\s+(nhé|nha|nhá|với|vs|đi|giúp|giùm|dùm|ạ|nghen))*\s*[.!?]*\s*$/iu, "")
           .replace(/^[\s,.:;]+|[\s,.:;]+$/g, "")
           .replace(/^(cho|về|xem)\s+/iu, "").replace(/^(để )?(suy ngẫm|chiêm nghiệm|ngẫm|xem) (về )?/iu, "")
@@ -4152,7 +4203,7 @@ export function AiChat({
         quick: rt.reply.quick,
         ...(rt.talk ? { talk: (convo?.talk ?? 0) + 1 } : {}),
         ...(k
-          ? { heart: k.heart, health: k.health, heartListen: k.heartListen, heartDepth: k.heartDepth, rel: k.rel, hsub: k.hsub, sx: k.sx, mood: k.mood, story: k.story, diet: k.diet, dish: k.dish, dishPick: k.dishPick, avoidIds: k.avoidIds, search: k.search, biz: k.biz, faqId: k.faqId, talk: k.talk, tarotRef: k.tarot ?? k.tarotRef ?? (VR(/^tarot:/).test(rt.why) ? k.tarotBack?.r : undefined) }
+          ? { heart: k.heart, health: k.health, heartListen: k.heartListen, heartDepth: k.heartDepth, rel: k.rel, hsub: k.hsub, sx: k.sx, mood: k.mood, story: k.story, diet: k.diet, dish: k.dish, dishPick: k.dishPick, avoidIds: k.avoidIds, search: k.search, biz: k.biz, faqId: k.faqId, talk: k.talk, tarotRef: rt.tarotRef ?? k.tarot ?? k.tarotRef ?? (VR(/^tarot:/).test(rt.why) ? k.tarotBack?.r : undefined) }
           : {}),
       });
     }
@@ -4464,7 +4515,7 @@ export function AiChat({
       if (!en && corr?.action === "rewrite" && (lastA0?.tarot ?? lastA0?.tarotRef) && q.split(/\s+/).length <= 14 && !isAppish(q) && VN(/(?<![a-z])(nên|hay|có nên|liệu|bao giờ|khi nào|không)(?![a-z])/).test(normalizeVi(q)) && !tarotHealthGate(q)) return doTarot(q, q);
       if (!tLast && lastA?.tarotBack && !en) {
         if (isTarotMore(q)) return moreTarot(lastA.tarotBack.r, q);
-        if (isTarotRedo(q)) return doTarot(lastA.tarotBack.r.question || DAY3_Q, q, lastA.tarotBack.r.context ?? (lastA.tarotBack.r.spread === "five" ? "5 lá" : lastA.tarotBack.r.spread === "celtic" ? "10 lá" : undefined));
+        if (isTarotRedo(q)) return redoTarot(lastA.tarotBack.r, q);
         // Vừa xem bài, Lomi mới đáp một câu ngắn về Tarot (không mở mạch nào khác) mà hỏi tiếp một câu QUYẾT ĐỊNH / THỜI ĐIỂM → vẫn là hỏi bài.
         if (lastA.tarotBack.n === 1 && !lastA.heart && !hCtx && !lastA.talk && !lastA.unk && VN(/(?<![a-z])(có nên|nên hay không|liệu có|bao giờ|khi nào)(?![a-z])/).test(normalizeVi(q)) && q.split(/\s+/).length <= 14 && !isAppish(q) && !tarotHealthGate(q))
           return doTarot(q.replace(VR(/^(vậy|thế|rồi|còn)\s+/iu), ""), q);
@@ -4473,10 +4524,7 @@ export function AiChat({
       if (lastA?.tarot ?? lastA?.tarotRef) {
         const prev = (lastA.tarot ?? lastA.tarotRef)!;
         if (isTarotMore(q)) return moreTarot(prev, q);
-        if (isTarotRedo(q)) {
-          if (!prev.question && !en) return doTarot(DAY3_Q, q);
-          return doTarot(prev.question ?? "", q, prev.context ?? (prev.spread === "five" ? "5 lá" : prev.spread === "celtic" ? "10 lá" : undefined));
-        }
+        if (isTarotRedo(q)) return redoTarot(prev, q);
         if (VN(/(?<![a-z])(thì sao|thế còn|vậy còn|còn chuyện|còn về)(?![a-z])/).test(normalizeVi(q)) && !detectTarot(q)) {
           // "Thế còn công việc thì sao?" → hỏi bài đúng chủ đề (câu hỏi chuẩn), không lấy nguyên câu cụt.
           // Bỏ cụm "thế còn / thì sao" trước khi đoán chủ đề ("thì" bỏ dấu thành "thi" = thi cử).
@@ -5888,7 +5936,7 @@ export function AiChat({
                   )}
                   {m.tarot && i === history.length - 1 && (
                     <>
-                      {!!m.tarot.question && m.tarot.cards.length > 1 && (
+                      {!!m.tarot.question && (m.tarot.usedIds ?? m.tarot.cards).length < TAROT_DECK_SIZE && (
                         <button onClick={() => void send(en ? "One more card" : "Rút thêm 1 lá")} className="font-semibold text-primary">
                           🔮 {en ? "One more card" : "Rút thêm 1 lá"}
                         </button>
