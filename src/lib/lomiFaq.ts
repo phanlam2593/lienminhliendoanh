@@ -836,7 +836,7 @@ export function matchFaq(text0: string): Faq | null {
     const sem = faqNearest(text);
     if (sem && sem.f.id !== best.f.id && sem.score >= 0.6 && sem.score - sem.second >= 0.25 && best.score < 14) {
       const needS = FAQ_NEED[sem.f.id];
-      if (!needS || needS.test(` ${normalizeVi(text.normalize("NFC"))} `)) return sem.f;
+      if (!needS || faqNeedOk(sem.f.id, text)) return sem.f;
     }
     return best.f;
   }
@@ -851,12 +851,12 @@ export function matchFaqFollowUp(text: string, prevId: string, chips: string[] =
   const prev = faqById(prevId);
   if (!prev) return null;
   const n = normalizeVi(text);
-  if (!n || CREATIVE.test(` ${n} `)) return null;
+  if (!n || CREATIVE.test(` ${n} `) || dangerOf(text) || cookTip(text)) return null;
   const chipIds = chips.map((c) => FAQS.find((f) => f.q.vi === c || f.q.en === c)?.id).filter(Boolean) as string[];
   const pool = new Set([...FAQS.filter((f) => f.cat === prev.cat).map((f) => f.id), ...chipIds]);
   pool.delete(prev.id);
   // Ghép ngữ cảnh câu trước để hiểu câu cụt ("tin nhắn nữa", "k có email thì sao").
-  const withCtx = scoreAll(`${text} ${prev.q.vi}`).filter((x) => x.f.id !== prev.id);
+  const withCtx = scoreAll(`${text} ${prev.q.vi}`).filter((x) => pool.has(x.f.id));
   const own = scoreAll(text).filter((x) => pool.has(x.f.id));
   const best = [...own.map((x) => ({ ...x, score: x.score + 1 })), ...withCtx].sort((a, b) => b.score - a.score)[0];
   return best && best.score >= 3 ? best.f : null;
@@ -885,8 +885,9 @@ export function answerFromPrev(text: string, prevAnswer: string): string | null 
     for (const x of sents) {
       const m = canon(x).match(/\b(?:toi da|nhieu nhat|khong qua)( \S+){0,3}? (\d{1,5}) (\S+)/);
       if (m && ` ${nq} `.includes(` ${m[3]} `)) {
-        const ok = Number(askN[1]) <= Number(m[2]);
-        return `${ok ? "Được nha" : "Chưa được đâu"} — ${x.replace(/[.!]$/, "")}.`;
+        // A maximum alone cannot establish eligibility or remaining capacity.
+        if (Number(askN[1]) > Number(m[2])) return `Chưa được đâu — ${x.replace(/[.!]$/, "")}.`;
+        return `${x.replace(/[.!]$/, "")}. Bạn còn cần kiểm tra các điều kiện khác nếu có nha.`;
       }
     }
   }
