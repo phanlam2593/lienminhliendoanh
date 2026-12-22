@@ -214,8 +214,10 @@ Kiểm tra 1.503 thẻ với 11 dạng câu trả lời mỗi thẻ. Trong 12 ch
 ### Tarot nhiều lượt trong Lomi
 
 - Giữ trải gốc, vị trí lá đang hỏi và danh sách lá đã rút trong cùng lượt xem. Lá bổ sung không trùng với trải gốc hay các lần rút thêm. Khi hết 78 lá, người dùng có thể bắt đầu trải mới.
-- Hỏi lại khi vị trí không rõ, như “lá giữa” trong trải chẵn. Câu “nếu ngược thì sao” giải nghĩa chiều giả định của lá vừa hỏi, không đổi lá đã rút. Lomi chưa chia tụ riêng.
+- Hỏi lại khi vị trí không rõ, như “lá giữa” trong trải chẵn. Câu “nếu ngược thì sao” giải nghĩa chiều giả định của lá vừa hỏi, không đổi lá đã rút. Nếu trải hiện tại chưa chia tụ, Lomi hỏi lại trước khi chuyển sang chọn tụ.
 - Khi so sánh hai hướng mà chưa nêu phương án, Lomi hỏi lại theo mẫu “Nên A hay B?”. Chỉ dừng sớm khi cả câu yêu cầu dừng. Nếu còn câu hỏi mới, chuyển cho lớp xử lý chủ đề tiếp theo.
 - Không dùng lá bài dự đoán cho tình huống trẻ không đáp ứng, chấn thương kèm thay đổi ý thức hay bạo lực gia đình. Bộ thử mù kiểm tra 769 tình huống cần chặn. Trong 388 câu đối chứng, 2 câu vẫn bị chặn để làm rõ.
 - Kiểm tra bằng `src/test/lomiTarotFlow.test.tsx` và `src/test/lomiTarotGate.test.ts`. Bộ chấm hội thoại tự động đạt 64/77 câu Tarot. Đây là kết quả trên bộ câu mẫu, chưa phản ánh mọi cách viết tiếng Việt.
 - Phân biệt câu hỏi “lá nào ra ngược?” (lọc theo kết quả thật) với “nếu ra ngược thì sao?” (giải nghĩa giả định). Khi hỏi cả trải gốc, giải đủ 5 hoặc 10 lá kể cả sau khi rút thêm. Câu không dấu như “la nao ra nguoc” được hỏi lại bằng hai nút chọn chiều và vẫn giữ trải cũ.
+- “Chia 3 tụ Tarot về công việc” hoặc “Tarot chọn tụ” chia trước 9 lá thành 3 tụ. Giữ nguyên khi chọn sai số, mở đúng một tụ khi chọn hợp lệ và loại cả 9 lá khỏi các lần rút thêm. Chủ đề hỗ trợ trực tiếp gồm tình yêu, tình cảm, công việc, học tập và tài chính. Nếu không ghi chủ đề, dùng câu hỏi chung.
+- Câu “lá 2 và 5” giữ nhóm vị trí cho câu nối tiếp. Vị trí lặp chỉ giải một lần. Câu giả định không đổi chiều thực tế. Kiểm tra bằng 48 test trong lomiTarotFlow.test.tsx.

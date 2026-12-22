@@ -148,6 +148,7 @@ import {
   tarotMetaphor,
   isTarotAbilityAsk,
   drawClarifier,
+  dealTarotPiles,
   drawForQuestion,
   isDailyAsk,
   isTarotCancel,
@@ -258,6 +259,7 @@ type Msg = {
   places?: PlaceCard[]; // thẻ doanh nghiệp thật (Lomi tìm chỗ / "hôm nay ăn gì") — lib/lomiSearch
   search?: SearchIntent; // lần tìm vừa rồi (để "Đổi món khác" bốc lại chỗ khác)
   searchAsk?: boolean; // 25/11: Lomi vừa hỏi "bạn ở khu vực nào" cho lần tìm `search` (chưa biết nơi, chưa có vị trí)
+  tarotPiles?: { question: string; piles: ReturnType<typeof dealTarotPiles> };
   tarotSpread?: "five" | "celtic"; // người dùng vừa chọn trải 5 / 10 lá, đang chờ câu hỏi
   sticker?: string; // Lomi đáp lại bằng sticker (id trong lib/lomiStickers) — hiện phía trên câu chữ
   hsub?: string; // chủ thể sức khoẻ đang nói (lib/lomiContext) — để hiểu câu hỏi nối
@@ -941,7 +943,7 @@ export function AiChat({
     lomiSound("pop");
   };
   // Rút bài cho câu hỏi (rỗng = thông điệp hôm nay) và trả lời ngay trên máy.
-  const doTarot = (question: string, asked: string, context?: string) => {
+  const doTarot = (question: string, asked: string, context?: string, pile?: { number: number; piles: ReturnType<typeof dealTarotPiles> }) => {
     setErr(null);
     // Câu gõ đầy đủ (kể cả phần kể chuyện trước chữ "bói") giúp Lomi hiểu tâm trạng người hỏi.
     // 08/10: chỉ coi là "có chuyện kể kèm" khi ngoài câu hỏi và mấy chữ nhờ bói ra còn ít nhất vài từ — nếu không,
@@ -975,13 +977,17 @@ export function AiChat({
     const reflect = gate?.gate === "reflect";
     const r = reflect && !gate?.own ? drawForQuestion(REFLECT_Q) : drawForQuestion(question, ctx);
     if (reflect) r.sober = true;
+    if (pile && !reflect) {
+      r.cards = pile.piles[pile.number - 1];
+      r.usedIds = pile.piles.flat().map(d => d.id);
+    }
     topicHit(question ? "tarot" : "daily");
     // Thông điệp hôm nay = đúng lá của popup "Lá bài hôm nay" (cố định trong ngày).
     if (!question) r.cards = [dailyDraw(user.id)];
     push([
       { role: "user", content: asked, local: true },
       // Gợi ý bói tiếp theo đúng bối cảnh (vd tìm việc → "hợp ngành gì", "thu nhập có ổn không").
-      { role: "assistant", content: `${reflect ? `${REFLECT_INTRO}\n\n` : ""}${readingText(r, lang)}`, local: true, tarot: r, ask: readingAiPrompt(r, lang), quick: en ? undefined : tarotFollowUps(r) },
+      { role: "assistant", content: `${pile && !reflect ? `**Tụ ${pile.number}**\n\n` : ""}${reflect ? `${REFLECT_INTRO}\n\n` : ""}${readingText(r, lang)}`, local: true, tarot: r, ask: readingAiPrompt(r, lang), quick: en ? undefined : tarotFollowUps(r) },
     ]);
   };
   const redoTarot = (reading: TarotReading, asked: string) => {
@@ -2690,15 +2696,30 @@ export function AiChat({
         if (subject) return doTarot(subject, q, lastMsg0.tarotSpread === "five" ? "5 lá" : "10 lá");
       }
       const currentReading = lastMsg0?.tarot ?? lastMsg0?.tarotRef;
-      const pile = raw.match(/^\s*(?:(?:anh|chị|tôi|mình|em|tui)\s+)?(?:chọn\s+)?tụ\s+(?:bài\s+)?(?:số\s+)?(\d+|một|hai|ba)(?:\s+(?:nha|nhé|ạ))?[.!?]*$/iu);
+      const requestPiles = raw.match(/^\s*(?:cho mình |mình muốn )?(?:(?:bói |xem )?tarot (?:chọn |chia )?|(?:chia|chọn) )(?:ba |3 )?tụ(?: bài)?(?: tarot)?(?: về (tình yêu|tình cảm|công việc|học tập|tài chính))?(?: nhé| nha)?[.!?]*$/iu);
+      if (requestPiles && (/tarot/i.test(raw) || currentReading || lastMsg0?.tarotAwait)) {
+        const question = requestPiles[1] ?? "Điều mình cần chú ý lúc này";
+        return localReply(q, { role: "assistant", local: true, routed: "frame-tarot-deal", tarotAwait: true,
+          tarotPiles: { question, piles: dealTarotPiles() },
+          content: `Mình đã chia 3 tụ, mỗi tụ 3 lá về “${question}”. Bạn muốn mở tụ nào?`,
+          quick: ["Tụ 1", "Tụ 2", "Tụ 3"] });
+      }
+      const pile = (lastMsg0?.tarotPiles && raw.match(/^\s*(\d+|một|hai|ba)\s*$/iu)) || raw.match(/^\s*(?:(?:anh|chị|tôi|mình|em|tui)\s+)?(?:chọn\s+)?tụ\s+(?:bài\s+)?(?:số\s+)?(\d+|một|hai|ba)(?:\s+(?:nha|nhé|ạ))?[.!?]*$/iu);
       if (pile && (currentReading || lastMsg0?.tarotAwait)) {
         const count = (currentReading?.original ?? currentReading)?.cards.length;
         const number = ({ một: 1, hai: 2, ba: 3 } as Record<string, number>)[pile[1].toLowerCase()] ?? Number(pile[1]);
+        const deal = lastMsg0.tarotPiles;
+        if (deal) {
+          const cards = deal.piles[number - 1];
+          if (!cards) return localReply(q, { role: "assistant", local: true, tarotAwait: true, tarotPiles: deal,
+            content: "Có 3 tụ. Bạn chọn tụ 1, 2 hay 3 nhé?", quick: ["Tụ 1", "Tụ 2", "Tụ 3"] });
+          return doTarot(deal.question, q, "3 lá", { number, piles: deal.piles });
+        }
         const available = count && number > 0 && number <= count;
         return localReply(q, { role: "assistant", local: true, tarotRef: currentReading, tarotAwait: lastMsg0?.tarotAwait,
           tarotSpread: lastMsg0?.tarotSpread, routed: "frame-tarot-pile",
           content: "Lomi đang xem theo lá, chưa chia thành các tụ. " + (available ? "Bạn muốn xem lá thứ " + number + " trong trải vừa rồi không?" : "Bạn muốn xem về chủ đề nào?"),
-          quick: available ? ["Lá thứ " + number, "Bói lại"] : ["❤️ Tình yêu", "💼 Công việc", "💰 Tài chính"] });
+          quick: available ? ["Lá thứ " + number, "Chia 3 tụ Tarot"] : ["❤️ Tình yêu", "💼 Công việc", "💰 Tài chính"] });
       }
       const blocked = blockedReply(raw, lastMsg0?.routed);
       if (blocked) return localReply(q, { role: "assistant", content: blocked.text, local: true, faqId: blocked.faqId, routed: blocked.routed });

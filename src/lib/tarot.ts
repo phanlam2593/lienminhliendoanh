@@ -27,7 +27,7 @@ export type TarotReading = {
   /** Lá bổ sung giữ trải gốc và các mã đã rút, không lồng cả chuỗi tin nhắn. */
   original?: Omit<TarotReading, "original" | "usedIds">;
   usedIds?: number[];
-  focusedIndex?: number;
+  focusedIndices?: number[];
   at: number;
   kind?: TarotKind;
   question?: string;
@@ -332,6 +332,12 @@ function randInt(n: number): number {
   } catch {
     return Math.floor(Math.random() * n);
   }
+}
+
+/** Chia trước khi chọn, mỗi tụ ba lá từ cùng một bộ. */
+export function dealTarotPiles() {
+  const cards = drawCards(9);
+  return [0, 3, 6].map(i => cards.slice(i, i + 3));
 }
 
 function drawCards(n: number, exclude: number[] = []): TarotDraw[] {

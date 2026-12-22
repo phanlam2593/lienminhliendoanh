@@ -1,6 +1,6 @@
 import { expect, it } from "vitest";
 import { chat } from "./lomiChatHarness";
-import { drawClarifier, drawForQuestion, isTarotCancel, isTarotMore, isTarotRedo, isTarotStop, readingText, readingCardAt, tarotCard, TAROT_DECK_SIZE, type TarotDraw } from "@/lib/tarot";
+import { dealTarotPiles, drawClarifier, drawForQuestion, isTarotCancel, isTarotMore, isTarotRedo, isTarotStop, readingText, readingCardAt, tarotCard, TAROT_DECK_SIZE, type TarotDraw } from "@/lib/tarot";
 
 const timeout = 60000;
 const start = "Bói cho mình 5 lá về công việc";
@@ -165,4 +165,47 @@ it.each(["5 lá", "10 lá"])("giải đủ cả trải %s sau khi hỏi riêng v
   for (const d of draw.tarot!.cards as TarotDraw[]) expect(answer.content).toContain(tarotCard(d.id).up.vi);
   expect(answer.content).not.toContain("các lá còn lại");
   expect(answer.content).not.toContain("Lá ngược không hẳn");
+}, timeout);
+
+it("chia ba tụ từ cùng một bộ", () => {
+  const piles = dealTarotPiles();
+  expect(piles.map(p => p.length)).toEqual([3, 3, 3]);
+  expect(new Set(piles.flat().map(d => d.id)).size).toBe(9);
+});
+
+it.each([1, 2, 3])("mở đúng tụ %i đã chia sau khi chọn nhầm", async number => {
+  const [ask, retry, answer, more] = await chat(["Chia 3 tụ Tarot về công việc", "Tụ 4", number === 2 ? "2" : "Tụ " + number, "Rút thêm"], {seed:7});
+  expect(ask.quick).toContain("Tụ 2");
+  expect(retry.tarot).toBeUndefined();
+  const deal = (ask as typeof ask & {tarotPiles: {piles: TarotDraw[][]}}).tarotPiles;
+  expect(answer.tarot?.cards).toEqual(deal.piles[number - 1]);
+  expect(answer.content).toContain("Tụ " + number);
+  expect(more.tarot?.cards).toHaveLength(1);
+  expect(deal.piles.flat().map(d => d.id)).not.toContain((more.tarot!.cards[0] as TarotDraw).id);
+}, timeout);
+
+it.each(["Lá 2 và 5 nói gì?", "Lá thứ hai với lá cuối nghĩa là gì?", "Lá 2 và lá 5 và lá 2"])("theo đúng nhóm lá %s", async q => {
+  const [draw, answer, next] = await chat([start, q, "Nếu ngược thì sao?"], {seed:7});
+  const cards = draw.tarot!.cards as TarotDraw[];
+  expect(answer.content.match(/Lá thứ/g)).toHaveLength(2);
+  for (const i of [1, 4]) {
+    expect(answer.content).toContain(tarotCard(cards[i].id).name.vi);
+    expect(next.content).toContain(tarotCard(cards[i].id).rev.vi);
+  }
+  expect(next.content).not.toContain(tarotCard(cards[0].id).rev.vi);
+}, timeout);
+
+it("không đổi chiều thật sau khi hỏi giả định nhiều lá", async () => {
+  const [draw, answer, real] = await chat([start, "Nếu lá 1 và 3 đều ngược thì sao?", "Lá nào ra xuôi?"], {seed:7});
+  const cards = draw.tarot!.cards as TarotDraw[];
+  for (const i of [0, 2]) {
+    expect(answer.content).toContain(tarotCard(cards[i].id).rev.vi);
+    expect(real.content.includes(tarotCard(cards[i].id).name.vi)).toBe(!cards[i].rev);
+  }
+}, timeout);
+
+it("hủy chọn tụ không mở bài", async () => {
+  const [, stop, later] = await chat(["Tarot chọn tụ", "Thôi không xem nữa", "Tụ 2"], {seed:7});
+  expect(stop.tarotAwait).toBeFalsy();
+  expect(later.tarot).toBeUndefined();
 }, timeout);
