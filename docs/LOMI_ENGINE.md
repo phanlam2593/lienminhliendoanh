@@ -233,3 +233,10 @@ Kiểm tra 1.503 thẻ với 11 dạng câu trả lời mỗi thẻ. Trong 12 ch
 - `src/lib/tarotGuidance.ts` chứa lời dẫn, câu hỏi gợi mở cho từng vị trí và bước thực hành trong năm tình huống của trải ba lá thông thường. Các tình huống gồm cân nhắc nghỉ việc, quay lại với người cũ, tình cảm, phản hồi ở nơi làm việc và phỏng vấn. Không áp bố cục này cho câu hỏi thời gian, lá bổ sung, trải theo dòng thời gian hoặc trải 5 và 10 lá.
 - Với câu hỏi nghỉ việc, so hai hướng ở lại và ra đi. Lá thứ ba chỉ dùng làm lời khuyên. Hỏi “Vì sao Lomi kết luận vậy?” để xem căn cứ hoặc “Vậy mình nên làm gì?” để nhận một bước thực tế. Hai câu này giữ trải gốc.
 - Kiểm tra qua `src/test/lomiTarotGuidance.test.tsx` cho cả lá xuôi và ngược, chuyển nghĩa giữa tình cảm và công việc, cũng như các lượt hỏi lại qua khung chat.
+
+### Trải 5 lá và Celtic Cross
+
+- Mỗi vị trí dùng lời gợi mở riêng trong `tarotGuidance.ts`. Năm tình huống trên dùng chung chủ đề với trải ba lá nhưng giữ bố cục 5 và 10 lá. Trong Celtic Cross, lá 5 là khả năng tốt nhất, lá 9 là hy vọng và nỗi sợ, lá 10 mới là kết quả.
+- `readingKeyword` chọn nghĩa phù hợp với chủ đề cho một số lá Cốc và Tiền. Khi hỏi riêng một lá, Lomi ghi rõ phần nghĩa chung và đưa thêm gợi ý theo vị trí.
+- Có thể hỏi theo tên như “Lá điều ẩn giấu nói gì?” hoặc “Lá ở vị trí người xung quanh thì sao?”. Tên vị trí trỏ về trải gốc sau khi rút thêm. Câu hỏi tiếp về chiều ngược giữ lá đang chọn.
+- Bộ kiểm tra `src/test/lomiTarotPositions.test.tsx` đối chiếu phần luận, giải riêng, kết luận và hội thoại nhiều lượt.

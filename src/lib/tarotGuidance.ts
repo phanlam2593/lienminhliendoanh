@@ -56,3 +56,41 @@ export const guides = {
 } as const satisfies Record<string, Guide>;
 
 export type GuideKey = keyof typeof guides;
+
+// Các vị trí chung dùng cùng cách diễn giải. Hai trải có thứ tự khác nhau.
+const positionPrompts = {
+  present: ["Điều gì đang giúp bạn tiến gần hơn tới mục tiêu?", "Điều gì khiến bạn phải dừng lại cân nhắc lúc này?"],
+  cause: ["Nhìn lại thời điểm mọi chuyện bắt đầu thuận lợi. Yếu tố nào bạn có thể tạo lại?", "Thử nhớ lần đầu vấn đề xuất hiện. Điều gì đã thay đổi ngay trước đó?"],
+  hidden: ["Có nguồn hỗ trợ nào bạn chưa nghĩ đến?", "Bạn đang xem điều gì là hiển nhiên dù chưa kiểm chứng?"],
+  advice: ["Chọn một việc nhỏ có thể thử ngay rồi quan sát phản hồi.", "Trước khi quyết, hãy kiểm tra lại giả định có ảnh hưởng lớn nhất."],
+  outcome: ["Đây là một khả năng thuận lợi nếu bạn duy trì được điều đang có tác dụng.", "Hãy chuẩn bị phương án khác nếu trở ngại này vẫn còn."],
+  challenge: ["Một cơ hội cũng có thể đòi hỏi bạn dành thêm thời gian. Bạn có thể thu xếp được không?", "Điểm nào đang cản bạn nhiều nhất, và phần nào bạn có thể thay đổi?"],
+  root: ["Giá trị nào khiến chuyện này quan trọng với bạn?", "Có thói quen cũ nào đang khiến bạn lặp lại cùng một khó khăn?"],
+  past: ["Lần gần nhất bạn xử lý tốt chuyện tương tự, bạn đã làm gì?", "Kinh nghiệm không vui gần đây có đang ảnh hưởng đến cách bạn nhìn sự việc?"],
+  best: ["Thử hình dung kết quả bạn thật sự mong muốn và dấu hiệu để nhận ra nó.", "Ngay cả khi chưa đạt trọn mục tiêu, điều gì vẫn đáng để bạn theo đuổi?"],
+  near: ["Tín hiệu nhỏ nào sắp tới sẽ giúp bạn biết mình đang đi đúng hướng?", "Bạn muốn kiểm tra điều gì trước khi đi xa hơn?"],
+  self: ["Điểm mạnh nào của bạn có thể phát huy ngay trong tuần này?", "Bạn có đang nhận về mình cả phần trách nhiệm của người khác?"],
+  others: ["Bạn có thể nhờ ai góp ý từ kinh nghiệm thực tế?", "Lời khuyên của ai đang tạo áp lực cho bạn? Họ có cùng ưu tiên với bạn không?"],
+  hopes: ["Bạn mong điều gì đến mức dễ bỏ qua những dấu hiệu trái chiều?", "Điều bạn sợ đã có bằng chứng hay mới chỉ là một khả năng?"],
+} as const satisfies Record<string, Prompt>;
+
+const layouts = {
+  five: ["present", "cause", "hidden", "advice", "outcome"],
+  celtic: ["present", "challenge", "root", "past", "best", "near", "self", "others", "hopes", "outcome"],
+} as const satisfies Record<string, readonly (keyof typeof positionPrompts)[]>;
+
+export type LongSpread = keyof typeof layouts;
+
+export function positionPrompt(shape: LongSpread, index: number, difficult: boolean, guide?: GuideKey): string {
+  const role = layouts[shape][index];
+  const side = difficult ? 1 : 0;
+  if (guide === "quit" && (role === "self" || role === "advice"))
+    return difficult ? "Điều khoản nào bạn cần xác nhận bằng văn bản trước khi nghỉ?" : "Bạn muốn công việc tiếp theo mang lại điều gì mà chỗ hiện tại chưa đáp ứng?";
+  if (guide) {
+    const prompts = guides[guide].prompts;
+    if (role === "present") return prompts[0][side];
+    if (role === "challenge" || role === "hidden") return prompts[1][side];
+    if (role === "self" || role === "advice") return prompts[2][side];
+  }
+  return positionPrompts[role][side];
+}

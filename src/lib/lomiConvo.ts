@@ -333,6 +333,18 @@ export function resolveTurn(q: string, raw: string, c: Convo, opts: { correcting
   //        ("Nếu lá ngược thì sao?" sau hai câu kể thêm về người ấy) — trước đây Lomi đáp "chưa bắt chắc ý bạn".
   const tWord = mentionsCard(raw);
   const rd = c.reading ?? (tWord ? c.readingBack : undefined);
+  // Tra theo tên vị trí của chính trải gốc, chỉ trong câu hỏi rõ về lá bài.
+  const original = rd?.original ?? rd;
+  if (rd && original && tWord && words <= 16 && !detectTarot(q) && !findMedTopicId(raw)) {
+    const label = n.match(/^(?:con |vay |the |giai thich |giai nghia )?la (?:bai )?(?:o )?(?:vi tri )?(.+?)(?: noi gi| nghia la gi| co y nghia gi| thi sao| la sao| la la nao)?$/)?.[1];
+    const index = label && original.kind !== "choice"
+      ? original.pos?.findIndex(p => normalizeVi(p.vi.replace(/&/g, "va")) === label) ?? -1 : -1;
+    if (index >= 0) {
+      const text = readingCardAt(original, index);
+      if (text) return { kind: "reply", keep: true, why: "tarot:card", tarotRef: { ...rd, focusedIndices: [index] },
+        reply: { text, quick: ["Nếu ngược thì sao?", "Tóm lại là sao?"] } };
+    }
+  }
   // 3a) Hỏi riêng MỘT lá theo thứ tự ("lá thứ 3 nói gì?", "lá đầu tiên là sao?", "lá cuối nghĩa gì?") → giải đúng lá đó theo vị trí của nó.
   const nth = rd && tWord && words <= 18 && !detectTarot(q)
     ? n.match(/\bla (?:bai )?(?:(?:thu|so) (\d+|nhat|mot|hai|ba|tu|bon|nam|sau|bay|tam|chin|muoi)|(\d+)|dau tien|dau|cuoi cung|cuoi|giua)\b/)
