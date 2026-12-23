@@ -278,3 +278,10 @@ Kiểm tra 1.503 thẻ với 11 dạng câu trả lời mỗi thẻ. Trong 12 ch
 - Trong `AiAssistant`, nhánh này chạy sau xử trí khẩn có sẵn. Câu trả lời thông thường nhường khi có cảnh báo nguy hiểm. Chỉ lưu vị trí, bên đau, khởi phát và mức đau trên lượt trợ lý gần nhất. Không gán bệnh nghi ngờ làm chẩn đoán trong `med`.
 - Dùng các thẻ `medkb` về đau đầu, migraine, viêm nướu, sốt xuất huyết, viêm da tiếp xúc, nấm chân và nhiệt miệng để đối chiếu nội dung. Phần môi khô là hướng dẫn phổ thông, chưa gắn nguồn riêng.
 - `src/test/lomiMinor.test.tsx` kiểm tra cả câu đơn, phủ định, đổi chủ đề và hội thoại trong khung chat. Chú ý tình huống người dùng kể dấu hiệu cảnh báo ở các lượt khác nhau.
+
+### Triệu chứng mắt, mi mắt, tai, mũi và răng
+
+- `lomiFaceSymptoms.ts` tách vùng theo câu còn dấu, để phân biệt “mắt đỏ” với “mặt đỏ”. Nội dung đối chiếu với các thẻ `kho-mat`, `viem-ket-mac`, `chap-leo-mat`, `u-tai`, `chay-mau-cam` và `dau-rang` trong `medkb`.
+- `lomiLocalSymptoms.ts` xét dấu hiệu khẩn trước lời khuyên thông thường. Câu sau có thể bổ sung thời gian chảy máu, thay đổi thị lực, giảm thính lực, sưng mặt hay khó nuốt. Chỉ ghép với lượt trợ lý gần nhất. Tách trường hợp máu đã ngừng khỏi trường hợp vẫn chảy sau khi ép mũi.
+- Khi hỏi tiếp “khám khoa nào”, ưu tiên vùng đang trao đổi để tránh tra nhầm “bong da” thành “bỏng da”. Lời khuyên theo vùng không xác nhận chẩn đoán.
+- Kiểm thử câu đơn và hội thoại qua `src/test/lomiSites.test.tsx`, gồm phủ định, đổi người, đổi bên, đổi triệu chứng và cảnh báo ở lượt sau.
