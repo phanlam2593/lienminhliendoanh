@@ -8,6 +8,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { guides, positionPrompt, type GuideKey, type LongSpread } from "./tarotGuidance";
+import type { TarotTopics } from "./tarotTopics";
 import { normalizeVi } from "@/lib/lomiFaq";
 import { VR, VN, dropNegated } from "@/lib/viMatch";
 
@@ -29,6 +30,7 @@ export type TarotReading = {
   original?: Omit<TarotReading, "original" | "usedIds">;
   usedIds?: number[];
   focusedIndices?: number[];
+  remainingTopics?: TarotTopics;
   at: number;
   kind?: TarotKind;
   question?: string;

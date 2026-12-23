@@ -240,3 +240,9 @@ Kiểm tra 1.503 thẻ với 11 dạng câu trả lời mỗi thẻ. Trong 12 ch
 - `readingKeyword` chọn nghĩa phù hợp với chủ đề cho một số lá Cốc và Tiền. Khi hỏi riêng một lá, Lomi ghi rõ phần nghĩa chung và đưa thêm gợi ý theo vị trí.
 - Có thể hỏi theo tên như “Lá điều ẩn giấu nói gì?” hoặc “Lá ở vị trí người xung quanh thì sao?”. Tên vị trí trỏ về trải gốc sau khi rút thêm. Câu hỏi tiếp về chiều ngược giữ lá đang chọn.
 - Bộ kiểm tra `src/test/lomiTarotPositions.test.tsx` đối chiếu phần luận, giải riêng, kết luận và hội thoại nhiều lượt.
+
+### Xem lần lượt nhiều chủ đề Tarot
+
+- `src/lib/tarotTopics.ts` nhận danh sách chủ đề gồm tình cảm, công việc, tài chính, học tập và kinh doanh. Chỉ tách khi toàn bộ danh sách hiểu được. Câu so sánh hai lựa chọn hay câu hỏi về ảnh hưởng giữa hai chủ đề vẫn được giữ nguyên.
+- Lomi hỏi xem phần nào trước, giữ kiểu trải và mốc thời gian chung. Chủ đề còn lại đi theo trải gốc để có thể xem tiếp sau khi rút thêm hoặc tóm tắt. Khi chuyển sang hỏi triệu chứng, câu hỏi được xử lý theo luồng sức khỏe.
+- `src/test/lomiTarotTopics.test.tsx` kiểm tra chọn theo tên và số, đính chính, dừng, chuyển chủ đề và hỏi tiếp qua khung chat.

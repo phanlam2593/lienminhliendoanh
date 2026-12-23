@@ -1,0 +1,59 @@
+// Chỉ tách danh sách chủ đề trọn vẹn. “Nên chọn A hay B?” và câu có
+// quan hệ nhân quả vẫn cần được đọc như một câu hỏi duy nhất.
+const topics = [
+  { name: "Tình cảm", aliases: ["tình yêu", "tình duyên", "chuyện tình cảm", "tình cảm"] },
+  { name: "Công việc", aliases: ["sự nghiệp", "công danh", "công việc"] },
+  { name: "Tài chính", aliases: ["tài lộc", "tiền bạc", "tài chính"] },
+  { name: "Học tập", aliases: ["học hành", "học tập", "thi cử"] },
+  { name: "Kinh doanh", aliases: ["kinh doanh", "buôn bán", "làm ăn"] },
+];
+
+export type TarotTopics = { names: string[]; period: string; shape: string };
+
+function clean(text: string) {
+  return text.normalize("NFC").toLowerCase().trim().replace(/\s+/g, " ").replace(/[.?!…]+$/u, "").trim();
+}
+function topic(text: string) {
+  return topics.find(t => t.aliases.includes(text))?.name;
+}
+
+const period = /(?:^| )((?:tuần|tháng|năm) (?:này|tới|sau)|sắp tới|thời gian tới)(?= |$)/u;
+
+export function tarotTopicList(text: string, waiting: boolean, shape: string): TarotTopics | undefined {
+  const input = clean(text);
+  const request = /^(?:lomi ơi[, ]+)?(?:(?:bói|xem|coi|trải|rút)(?: bài)?(?: tarot)?|tarot) /u;
+  if (!waiting && !request.test(input)) return;
+  const body = input.replace(request, "")
+    .replace(/^(?:(?:giúp|cho|giùm|hộ|mình|em|anh|chị|tôi|xem|về|cả|chuyện|tarot|(?:1|3|5|10|một|ba|năm|mười) lá) )+/u, "")
+    .replace(/ (?:nhé|nha|ạ|đi|với)$/u, "")
+    .replace(/ (?:sẽ )?(?:như thế nào|thế nào|ra sao|có gì đáng chú ý)$/u, "");
+  const when = body.match(period)?.[1];
+  const parts = body.replace(period, "").trim().replace(/ của (?:mình|tôi|em|anh|chị)$/u, "")
+    .split(/\s*(?:,|&|;)\s*| (?:và|với|cùng|cũng như) /u)
+    .map(s => topic(s.replace(/^và /, "")));
+  if (parts.some(name => !name)) return;
+  const names = Array.from(new Set(parts.filter((name): name is string => !!name)));
+  if (names.length < 2) return;
+  return { names, period: when ?? "thời gian tới", shape };
+}
+
+export function chooseTarotTopic(text: string, pending: TarotTopics) {
+  const input = clean(text)
+    .replace(/^(?:(?:vậy|thế|cho|mình|em|anh|chị|tôi|chọn|xem|tiếp|còn(?! lại)|về|phần|chủ đề) )+/u, "")
+    .replace(/ (?:nhé|nha|ạ)$/u, "").replace(/ (?:trước|thì sao|tiếp theo|tiếp)$/u, "");
+  const ordinal = ["nhất", "hai", "ba", "tư", "năm"];
+  const rank = input.match(/^(?:thứ |số )?(\d+|nhất|hai|ba|tư|năm)$/u)?.[1];
+  const name = rank ? pending.names[/^\d+$/.test(rank) ? Number(rank) - 1 : ordinal.indexOf(rank)]
+    : pending.names.length === 1 && /^(?:còn lại|tiếp)$/u.test(input) ? pending.names[0] : topic(input);
+  if (!name || !pending.names.includes(name)) return;
+  return {
+    question: `${name} của mình ${pending.period} thế nào?`,
+    remaining: { ...pending, names: pending.names.filter(n => n !== name) },
+  };
+}
+
+export function correctTarotTopic(text: string) {
+  const match = clean(text).match(/^(?:ý (?:mình|em|anh|tôi) là |không phải (.+?)(?:,? mà là |, (?:mình|em|anh|tôi) hỏi (?:về )?))(.+?)(?: nhé| nha| ạ)?$/u);
+  if (!match || (match[1] && !topic(match[1]))) return;
+  return topic(match[2]);
+}
