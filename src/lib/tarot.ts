@@ -537,7 +537,11 @@ function detectKind(q: string): { kind: TarotKind; options?: [string, string] } 
     b = clean(b) || rawB; // "Ở lại hay đi?" — chữ "đi" không phải chữ đệm ở đây
     if (nWords(a) >= 1 && nWords(b) >= 1 && nWords(a) <= 8 && nWords(b) <= 8) return { kind: "choice", options: [a, b] };
   }
-  if (VN(/(?<![a-z])(khi nào|bao giờ|bao lâu|lúc nào|tháng nào|năm nào|mấy tháng|bao nhiêu lâu|when|how long)(?![a-z])/).test(f)) return { kind: "timing" };
+  // “Mấy tháng nay” kể hoàn cảnh, “mấy tháng nữa” hỏi thời điểm.
+  // Chỉ bỏ cụm kể quá khứ, giữ câu hỏi thật nếu nằm ở vế sau.
+  const timingText = f.replace(/\b(?:may (?:tuan|thang|nam)|bao lau) (?:nay|qua|roi|truoc)\b|\b(?:tuan|thang|nam) nao cung\b|\b(?:chua|khong) bao gio\b/g, " ");
+  if (/\b(khi nao|bao gio|bao lau|luc nao|(?:tuan|thang|nam) nao|thang may|may (?:tuan|thang)|bao nhieu (?:lau|tuan|thang)|when|how long)\b/.test(timingText))
+    return { kind: "timing" };
   if (
     VR(/(?<![a-z])(khong|ko|chua|k|hok|hong|hem|khum|hk|kh|hn|kg)\s*[?.!…]*\s*$/).test(f) ||
     VN(/(?<![a-z])(liệu|có nên|nên không|có phải|có được|được không|will|should|can i|is it|am i|do i|does)(?![a-z])/).test(f)
@@ -1455,26 +1459,66 @@ function timingWindow(d: TarotDraw): { lo: number; hi: number; unit: "tuần" | 
   if (d.rev) w = { ...w, hi: w.hi + (w.unit === "tuần" ? 2 : 1), note: w.note || "lá ngược nên có thể trễ hơn chút" };
   return w;
 }
-function monthLabel(dt: Date) {
-  return `tháng ${dt.getMonth() + 1}/${dt.getFullYear()}`;
-}
-function calendarRange(w: { lo: number; hi: number; unit: "tuần" | "tháng" }, now = new Date()): { from: string; range: string } {
-  const add = (n: number) => new Date(now.getTime() + n * (w.unit === "tuần" ? 7 : 30) * 86400000);
-  const a = add(w.lo);
-  const b = add(w.hi);
-  const part = now.getDate() <= 10 ? "đầu" : now.getDate() <= 20 ? "giữa" : "cuối";
-  const from = `${part} tháng ${now.getMonth() + 1}/${now.getFullYear()}`;
-  const sameYear = a.getFullYear() === b.getFullYear();
-  const range =
-    a.getMonth() === b.getMonth() && sameYear
-      ? `trong ${monthLabel(a)}`
-      : sameYear
-        ? `khoảng tháng ${a.getMonth() + 1} → tháng ${b.getMonth() + 1}/${b.getFullYear()}`
-        : `khoảng ${monthLabel(a)} → ${monthLabel(b)}`;
-  return { from, range };
+// Lấy ngày Việt Nam một lần từ thời điểm rút. Phép cộng theo tháng chỉ
+// cần tháng đích, tránh ngày 31 tràn sang tháng sau khi tháng đích ngắn.
+function calendarRange(w: ReturnType<typeof timingWindow>, at: number) {
+  const date = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Ho_Chi_Minh", day: "2-digit", month: "2-digit", year: "numeric",
+  }).format(new Date(Number.isFinite(at) ? at : Date.now()));
+  const [day, month, year] = date.split("/").map(Number);
+  const label = (n: number) => {
+    const dt = w.unit === "tuần"
+      ? new Date(Date.UTC(year, month - 1, day + 7 * n))
+      : new Date(Date.UTC(year, month - 1 + n, 1));
+    return `tháng ${dt.getUTCMonth() + 1}/${dt.getUTCFullYear()}`;
+  };
+  const start = label(w.lo);
+  const end = label(w.hi);
+  return { date, range: start === end ? `trong ${start}` : `từ ${start} đến ${end}` };
 }
 
-// Câu hỏi có/không viết lại theo bối cảnh — để phần kết luận nói thẳng vào điều người hỏi muốn biết.
+function timingIndex(r: TarotReading) {
+  const index = readingGroups(r).lastIndexOf("time");
+  return r.cards[index] ? index : r.cards.length - 1;
+}
+
+function timingSummary(r: TarotReading, explain = false) {
+  const index = timingIndex(r);
+  const d = r.cards[index];
+  const w = timingWindow(d);
+  const { date, range } = calendarRange(w, r.at);
+  const card = tarotCard(d.id);
+  const span = `khoảng ${w.lo}–${w.hi} ${w.unit}`;
+  const clue = `lá ${card.name.vi}${d.rev ? " ngược" : ""}`;
+  const result = `${clue} gợi ${span} tính từ ngày rút ${date} (giờ Việt Nam), tức ${range}.`;
+  if (!explain) return `${result} Đây là mốc tượng trưng để nhìn lại tiến độ, không đảm bảo sự việc sẽ xảy ra.`;
+  const rank = (d.id - 22) % 14 + 1;
+  const rule = card.suit === "major"
+    ? "Với lá Ẩn Chính, Lomi dùng khung 1–3 tháng khi xuôi và 3–6 tháng khi ngược."
+    : rank > 10 ? "Với lá hoàng gia, Lomi dùng khung riêng theo cấp bậc của lá."
+    : `Với lá số, Lomi lấy số ${rank} trên lá làm mốc đầu và cộng 2 để có mốc cuối. Bộ Gậy và Kiếm tính theo tuần, bộ Cốc và Tiền tính theo tháng.`;
+  const reverse = d.rev && card.suit !== "major" ? ` Lá ngược nên mốc cuối được cộng thêm ${w.unit === "tuần" ? "2 tuần" : "1 tháng"}.` : "";
+  return `Ở vị trí thứ ${index + 1}, ${result} ${rule}${reverse} Đây là quy ước đọc bài, không phải lịch hẹn chắc chắn.`;
+}
+
+/** Chỉ nhận câu nối ngắn, không lấy mốc cũ cho một câu hỏi mới có chủ ngữ riêng. */
+export function tarotTimeFollowUp(reading: TarotReading, text: string): string | undefined {
+  const r = reading.original ?? reading;
+  const n = normalizeVi(text);
+  const explain = /^(?:(?:vi sao|tai sao|sao) (?:lai )?(?:la |ra )?(?:khoang|moc|thoi gian) (?:do|nay|ay)|(?:moc|khoang) (?:nay|do) tinh (?:nhu )?the nao)$/.test(n);
+  const when = /^(?:(?:vay|the|con|roi|cu the|chinh xac|la|tam|khoang|thi|phai doi|doi) )*(?:bao gio|khi nao|bao lau|(?:may|bao nhieu) (?:tuan|thang)|thang (?:may|nao)|tuan (?:may|nao)|ngay (?:may|nao)|luc nao|tinh tu (?:hom|ngay|luc|thang|khi) nao)(?: nua| thi| vay| nhi| a| ha| ban| lomi| moi toi| la toi| moi duoc)*$/.test(n);
+  if (!when && !explain) return;
+  const scene = sceneOfReading(r);
+  if (scene === "lottery" || r.sober || scene === "health" || r.intent === "third") return readingConclusion(r);
+  if (r.kind !== "timing") {
+    if (!r.question || explain) return;
+    return `Trải bài về “${r.question.replace(/[?？]+$/u, "")}” chưa có lá thời điểm. Bạn muốn hỏi khi nào điều gì sẽ xảy ra?`;
+  }
+  if (explain) return timingSummary(r, true);
+  const exact = /\b(ngay may|chinh xac|ngay nao)\b/.test(n) && !n.includes("tinh tu");
+  return (exact ? "Tarot không xác định được ngày chính xác. " : "") + readingConclusion(r);
+}
+
 // Gợi ý bói tiếp theo bối cảnh (hiện thành nút bấm; có chữ "Bói" nên bấm là bói luôn).
 const SCENE_NEXT: Record<Scene, string[]> = {
   jobseek: ["Bói tiếp: công việc sắp tới hợp ngành gì", "Bói tiếp: môi trường làm việc sắp tới thế nào", "Bói tiếp: thu nhập công việc mới có ổn không"],
@@ -1947,6 +1991,8 @@ const MYSTIC_CLOSE: Record<Domain, string[]> = {
 export function tarotFollowUps(r: TarotReading): string[] {
   if (!r.question || r.cards.length < 2) return [];
   const it = intentById(r.intent);
+  if (r.kind === "timing" && !r.sober && r.intent !== "third" && !["lottery", "health"].includes(sceneOfReading(r)))
+    return ["Vì sao lại là khoảng đó?", "Vậy mình nên làm gì?", "Rút thêm"];
   if (guideFor(r) || longSpread(r)) return ["Vì sao Lomi kết luận vậy?", "Vậy mình nên làm gì?", "Rút thêm"];
   return it?.next ?? SCENE_NEXT[sceneOfReading(r)];
 }
@@ -2205,7 +2251,7 @@ export function readingReason(r: TarotReading): string {
     const comparison = diff === 0 ? "Hai hướng có tín hiệu ngang nhau" : `Hướng “${diff > 0 ? left : right}” có tín hiệu thuận hơn`;
     return `“${left}” gắn với ${name(a)} (${readingKeyword(base, a)}), còn “${right}” gắn với ${name(b)} (${readingKeyword(base, b)}). ${comparison}.${key === "quit" ? ` ${name(c)} là lời khuyên chung cho cả hai hướng.` : ""}`;
   }
-  if (base.kind === "timing") return readingConclusion(base);
+  if (base.kind === "timing") return base.intent === "third" ? readingConclusion(base) : timingSummary(base, true);
   if (!b) return readingCardAt(base, 0) ?? readingConclusion(base);
   const pivot = base.cards[groups.indexOf("block")] ?? b;
   if (key === "reunion") return `${name(a)} gợi ${readingKeyword(base, a)}. Khi đặt cạnh ${name(b)}, điều đáng hỏi là hai bạn đã giải quyết được chuyện từng khiến mình xa nhau chưa. ${name(c)} ${cardLean(c) > 0 ? "mở ra khả năng đối thoại, nhưng một cuộc trò chuyện tốt chưa đủ để quyết định quay lại." : "nhắc bạn đừng vội quyết khi còn điều chưa rõ."}`;
@@ -2239,11 +2285,7 @@ function readingConclusion(r: TarotReading): string {
   }
   if (it?.id === "third")
     return `${subject}Tarot không thể xác nhận có người thứ ba hay không. Lá ${tarotCard(c1.id).name.vi} gợi ${readingKeyword(r, c1)}. Hãy tách điều bạn đã quan sát được khỏi điều bạn đang lo trước khi nói chuyện với người ấy.`;
-  if (kind === "timing") {
-    const d = r.cards[groups.lastIndexOf("time")] ?? last;
-    const w = timingWindow(d);
-    return `${subject}lá ${tarotCard(d.id).name.vi} gợi khoảng ${w.lo}–${w.hi} ${w.unit} tới. Đây là mốc tượng trưng để bạn nhìn lại tiến độ, không đảm bảo sự việc sẽ xảy ra.`;
-  }
+  if (kind === "timing") return subject + timingSummary(r);
   if (!c3) {
     const meaning = `lá ${tarotCard(c1.id).name.vi} gợi ${readingKeyword(r, c1)}`;
     if (kind !== "yesno") return `${subject}${meaning}.`;
@@ -2344,7 +2386,9 @@ function readingNarrativeVi(r: TarotReading): string {
   // 1) Mở đầu ngắn — vào thẳng vấn đề, giữ nguyên câu hỏi và các chi tiết (người / việc / mốc thời gian)
   const qShow = capFirst(q.replace(/\s+/g, " ").replace(/[.!…]+$/, ""));
   const intro = `${r.context ? `${vary("ctx-nod", ["Nối tiếp chuyện mình đang nói lúc nãy —", "Vẫn mạch chuyện nãy giờ của mình —"])} ` : ""}${
-    r.sober ? "Lomi trải bài cho câu hỏi này nha 🔮" : shape ? (shape === "five" ? "Mình cùng nhìn từ nguyên nhân đến bước bạn có thể làm tiếp theo." : "Mình sẽ tách điều bạn mong muốn, ảnh hưởng xung quanh và kết quả có thể xảy ra.") : guide ? guides[guide].intro : it ? vary(`intro-${it.id}`, it.intro) : vary(`open-${dom}`, [...OPEN_BY_DOMAIN[dom], ...MYSTIC_OPEN])
+    r.sober ? "Lomi trải bài cho câu hỏi này nha 🔮" : kind === "timing" && scene !== "lottery" && it?.id !== "third"
+      ? "Mình sẽ đọc lá cuối để gợi một khoảng thời gian cho câu hỏi của bạn."
+      : shape ? (shape === "five" ? "Mình cùng nhìn từ nguyên nhân đến bước bạn có thể làm tiếp theo." : "Mình sẽ tách điều bạn mong muốn, ảnh hưởng xung quanh và kết quả có thể xảy ra.") : guide ? guides[guide].intro : it ? vary(`intro-${it.id}`, it.intro) : vary(`open-${dom}`, [...OPEN_BY_DOMAIN[dom], ...MYSTIC_OPEN])
   } ${vary("disc", DISCLAIMER)}\nCâu hỏi: “${qShow}${/[?]$/.test(qShow) ? "" : "?"}”`;
   out.push(intro);
   const usedTails = new Set<string>();
@@ -2356,6 +2400,11 @@ function readingNarrativeVi(r: TarotReading): string {
     const tpl = kind === "choice" ? [CHOICE_TPL[0][i % 2], CHOICE_TPL[1][i % 2]] : g === "time" ? TIME_TPL : g === "phase" ? (bank.phase ?? PHASE_TPL) : bank[g];
     const apply = fillT(tpl[rough(d) ? 1 : 0], readingKeyword(r, d), S);
     const lines = [`**🃏 ${i + 1}. ${cardName(d)} — ${posName(i)}**`];
+    if (g === "time" && scene !== "lottery" && !r.sober && r.intent !== "third") {
+      const w = timingWindow(d);
+      out.push(`${lines[0]}\n${capFirst(readingKeyword(r, d))}. ${w.note ? capFirst(w.note) + "." : "Mốc thời gian của lá này được tính từ lúc bạn rút bài."}`);
+      return;
+    }
     if (shape && g !== "time") {
       const prompt = positionPrompt(shape, i, rough(d), guide);
       out.push(`${lines[0]}\n${capFirst(readingKeyword(r, d))}. ${prompt}`);
@@ -2380,13 +2429,6 @@ function readingNarrativeVi(r: TarotReading): string {
         lines.push(tail);
       }
     } else lines.push(kind === "choice" ? `${posName(i)}, ${apply}` : apply);
-    if (g === "time" && scene !== "lottery" && !r.sober) {
-      const w = timingWindow(d);
-      const cal = calendarRange(w);
-      lines.push(
-        `Nếu quy về thời gian theo trải bài này, Lomi đọc là: khoảng ${w.lo}–${w.hi} ${w.unit} tới${w.note ? ` (${w.note})` : ""}.\nTức nếu tính từ ${cal.from}, khung Lomi đọc được là ${cal.range}.`,
-      );
-    }
     out.push(lines.join("\n"));
   });
 
@@ -2935,7 +2977,8 @@ function readingCardAtRaw(r: TarotReading, i: number): string | null {
   return [
     `Lá thứ ${i + 1}${pos ? ` nằm ở vị trí **${r.kind === "choice" ? `Nếu chọn “${pos}”` : pos}**` : ""}: **${c.name.vi}** (${c.name.en})${d.rev ? " — ra ngược" : " — ra xuôi"} 🔮`,
     `Nghĩa chung của lá: ${d.rev ? c.rev.vi : c.up.vi}`,
-    shape ? r.kind === "timing" && i === r.cards.length - 1 ? readingConclusion(r) : positionPrompt(shape, i, cardLean(d) < 0, guide)
+    r.kind === "timing" && i === timingIndex(r) ? readingConclusion(r)
+      : shape ? positionPrompt(shape, i, cardLean(d) < 0, guide)
       : guide ? guides[guide].prompts[i][cardLean(d) < 0 ? 1 : 0] : `${q ? `Đặt vào câu hỏi “${q}”: ` : ""}${sc > 0 ? "ở vị trí này lá bài là một tín hiệu thuận." : sc < 0 ? "ở vị trí này lá bài là lời nhắc cẩn thận, chưa phải lúc vội." : "ở vị trí này lá bài để ngỏ — còn tuỳ bước tiếp theo của bạn."}`,
   ].join("\n\n");
 }

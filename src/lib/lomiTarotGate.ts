@@ -352,6 +352,9 @@ export function medicalFollowAsk(text: string): MedicalKind | null {
   const kind = medicalKindOf(text);
   if (!kind || kind === "treatment" || kind === "checkup" || kind === "unclear") return null;
   const n = norm(text);
+  // “Đau lưng bao lâu thì đi khám?” hỏi lúc đi khám, không xin dự đoán bệnh.
+  if (VN(/\b(bao lâu|khi nào|bao giờ|lúc nào|mấy ngày) (nữa )?(thì )?(đi khám|tái khám|đi viện|đi bệnh viện)\b/).test(n)
+    && !VN(/\b(tarot|bói|lá bài|trải bài)\b/).test(n)) return null;
   return tarotMedicalAsk(text) || YESNO.test(n.trim()) || WHEN.test(n) ? kind : null;
 }
 

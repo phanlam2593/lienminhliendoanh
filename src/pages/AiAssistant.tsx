@@ -142,6 +142,7 @@ import {
   dailyDraw,
   questionTopic,
   tarotFollowUps,
+  tarotTimeFollowUp,
   TAROT_CANCEL,
   TAROT_SUGGEST,
   detectTarot,
@@ -2687,6 +2688,9 @@ export function AiChat({
       }
       const modeText = normalizeVi(raw);
       const previous = lastMsg0?.tarot ?? lastMsg0?.tarotRef;
+      const timeReply = previous && tarotTimeFollowUp(previous, typed);
+      if (timeReply) return localReply(q, { role: "assistant", local: true, routed: "frame-tarot-time",
+        content: timeReply, tarotRef: previous, quick: ["Tóm lại là sao?", "Vậy mình nên làm gì?"] });
       const pending = lastMsg0?.tarotTopics ?? (previous?.original ?? previous)?.remainingTopics;
       const shape = spreadFromText(typed) ?? lastMsg0?.tarotSpread;
       const shapeText = shape === "celtic" ? "10 lá" : shape === "five" ? "5 lá" : shape === "ppf"
