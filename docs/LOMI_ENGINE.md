@@ -271,3 +271,10 @@ Kiểm tra 1.503 thẻ với 11 dạng câu trả lời mỗi thẻ. Trong 12 ch
 - `practical` trong `src/lib/tarotGuidance.ts` lưu cách đặt tên ba vị trí, câu gợi mở theo chiều hướng lá, kết luận có điều kiện và bước tiếp theo. Trải 1 lá dùng gợi ý hành động. Trải 5 và 10 lá giữ sơ đồ vị trí riêng.
 - Khi xét mức độ sẵn sàng cho các tình huống này và việc liên lạc, `decisionCards` dùng hiện tại, thử thách, bản thân, môi trường và kết quả ở Celtic Cross. Lá hy vọng không đóng vai trò kết quả. Lá làm rõ dùng câu hỏi và hướng dẫn của trải gốc, không tự đổi kết luận.
 - Kiểm thử trong `src/test/lomiTarotPractical.test.ts` đối chiếu lời đọc, giải riêng, rút thêm, tóm tắt và bước tiếp theo trên 1, 3, 5, 10 lá.
+
+### Sức khỏe – triệu chứng ngắn có vị trí
+
+- `src/lib/lomiLocalSymptoms.ts` đọc cả câu có dấu và bản chuẩn hóa để phân biệt bong/bỏng, đầu gối/đầu và “bên phải”/“phải làm sao”. Sáu nhóm gồm da tay, da chân, nướu, đau đầu, loét miệng và môi khô.
+- Trong `AiAssistant`, nhánh này chạy sau xử trí khẩn có sẵn. Câu trả lời thông thường nhường khi có cảnh báo nguy hiểm. Chỉ lưu vị trí, bên đau, khởi phát và mức đau trên lượt trợ lý gần nhất. Không gán bệnh nghi ngờ làm chẩn đoán trong `med`.
+- Dùng các thẻ `medkb` về đau đầu, migraine, viêm nướu, sốt xuất huyết, viêm da tiếp xúc, nấm chân và nhiệt miệng để đối chiếu nội dung. Phần môi khô là hướng dẫn phổ thông, chưa gắn nguồn riêng.
+- `src/test/lomiMinor.test.tsx` kiểm tra cả câu đơn, phủ định, đổi chủ đề và hội thoại trong khung chat. Chú ý tình huống người dùng kể dấu hiệu cảnh báo ở các lượt khác nhau.

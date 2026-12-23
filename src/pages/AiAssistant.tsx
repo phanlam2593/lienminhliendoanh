@@ -1,3 +1,4 @@
+import { localSymptomReply, type LocalSymptom } from "@/lib/lomiLocalSymptoms";
 import { list3Reply } from "@/lib/lomiList3";
 import { causeReply, compareReply, dangerReply, diagnoseReply, diffReply, doseReply, medPlaceReply, multiAspectReply, parseCause } from "@/lib/lomiCause";
 import { actionReply, blockedReply, trapReply } from "@/lib/lomiTrap";
@@ -279,6 +280,7 @@ type Msg = {
   avoidIds?: string[]; // quán đã gợi ý cho món này (không lặp khi bấm "Quán khác")
   dish?: string; // vừa tìm quán cho món này (bấm "Quán khác" để tìm tiếp)
   story?: string; // câu người dùng kể mở đầu câu chuyện đang tâm sự (để Lomi nhắc lại, không lạc mạch)
+  localSymptom?: LocalSymptom;
   sx?: string[]; // triệu chứng cơ thể đã kể (cộng dồn qua các tin) — lib/lomiSymptoms
   mood?: string[]; // cảm giác đã kể (cộng dồn) — lib/lomiSymptoms
   heartDepth?: number; // số lượt đã tâm sự (để đổi cách đáp, nhắc gặp chuyên gia khi cần)
@@ -4178,6 +4180,15 @@ export function AiChat({
           health: mt ? { subject: `kb:${mt.id}`, label: mt.names[0] } : {},
           ...(mt ? { med: { id: mt.id, aspect: ug.aspect === "emergency" ? "emergency" : "care" } } : {}),
         });
+      }
+    }
+
+    if (!forceAi && !en && !crisisReply(q, lang) && !harmOf(raw, fr1) && !lastA?.thread) {
+      const detail = localSymptomReply(typed, lastA);
+      if (detail && (detail.urgent || (!danger0 && !bodyAlarm(q, lastA?.sx ?? [])))) {
+        topicHit("health");
+        return localReply(q, { role: "assistant", content: detail.content, local: true, routed: "health-detail",
+          health: { label: detail.label }, sx: detail.sx, localSymptom: detail.localSymptom });
       }
     }
 
