@@ -51,7 +51,7 @@ const SYMPTOMS: Sym[] = [
   { id: "bleed", label: "chảy máu bất thường", re: VN(/\b(chảy máu cam|chảy máu chân răng|chấm đỏ trên da|xuất huyết dưới da|bầm tím dễ)\b/) },
   { id: "heavybleed", label: "chảy máu nhiều / không cầm được", re: VN(/\b(chảy máu (nhiều|không cầm|không ngừng|không dứt|xối xả|ồ ạt)|máu chảy (nhiều|không ngừng|không cầm|xối xả|ồ ạt)|mất (nhiều|rất nhiều) máu|máu phun)\b/), red: "chảy máu nhiều, không cầm được" },
   // Đầu, mắt, tai, mũi, họng
-  { id: "headache", label: "đau đầu", re: VN(/\b(đau đầu|nhức đầu|đau nửa đầu|đau vùng trán|đau vùng đỉnh|đau sau gáy|đau búa bổ)\b/) },
+  { id: "headache", label: "đau đầu", re: VN(/\b((?:đau|nhức) đầu(?! (?:gối|ngón|vai|ti|dương vật|mũi|vú)\b)|đau nửa đầu|đau vùng trán|đau vùng đỉnh|đau sau gáy|đau búa bổ)\b/) },
   { id: "suddenhead", label: "đau đầu dữ dội / đột ngột", re: VN(/\b(đau đầu (dữ dội|đột ngột|như búa bổ|nhất từ trước tới giờ))\b/), red: "đau đầu dữ dội / đột ngột" },
   { id: "eyepain", label: "đau hốc mắt", re: VN(/\b(đau hốc mắt|đau sau mắt|nhức hốc mắt)\b/) },
   { id: "light", label: "sợ ánh sáng / tiếng ồn", re: VN(/\b(sợ ánh sáng|chói mắt|sợ tiếng ồn|khó chịu với ánh sáng)\b/) },
@@ -85,7 +85,7 @@ const SYMPTOMS: Sym[] = [
   { id: "heartburn", label: "ợ chua / nóng rát ngực", re: VN(/\b(ợ chua|ợ nóng|ợ hơi|trào ngược|nóng rát (ngực|thượng vị|cổ họng)|đắng miệng|chua miệng)\b/) },
   { id: "bloat", label: "đầy bụng, khó tiêu", re: VN(/\b(đầy bụng|chướng bụng|khó tiêu|ăn không tiêu|bụng ành ạch|xì hơi nhiều)\b/) },
   { id: "bellyache", label: "đau bụng", re: VN(/\b(đau bụng|quặn bụng|đau quặn bụng|đau tức bụng)\b/) },
-  { id: "rightlow", label: "đau bụng dưới bên phải", re: VN(/\b((bên |phía bên )?phải,? (phía |ở )?dưới|dưới,? (bên |phía )?phải|đau bụng dưới bên phải|đau hố chậu phải|đau bụng phải|đau bụng (ở |phía )?bên phải|đau (phía |vùng )?bụng dưới phải|đau bên phải bụng|đau quanh rốn rồi lan xuống bên phải)\b/), red: "đau bụng dưới bên phải tăng dần (cần loại trừ ruột thừa)" },
+  { id: "rightlow", label: "đau bụng dưới bên phải", re: VN(/\b((?:bên )?phải (?:phía )?dưới bụng|dưới (?:bên )?phải (?:vùng )?bụng|bụng (?:bên |phía bên )?phải,? (?:phía |ở )?dưới|bụng (?:phía )?dưới,? (?:bên |phía )?phải|đau bụng dưới bên phải|đau (?:ở |vùng )?(?:hố chậu|hochaux) phải|đau bụng phải|đau bụng (ở |phía )?bên phải|đau (phía |vùng )?bụng dưới phải|đau bên phải bụng|đau quanh rốn rồi lan xuống bên phải)\b/), red: "đau bụng dưới bên phải (cần loại trừ viêm ruột thừa)" },
   { id: "diarrhea", label: "tiêu chảy", re: VN(/\b(tiêu chảy|đi ngoài nhiều|phân lỏng|đi cầu nhiều|đi toilet liên tục|đau bụng đi ngoài)\b/) },
   { id: "constip", label: "táo bón", re: VN(/\b(táo bón|khó đi ngoài|lâu không đi ngoài|phân cứng|đi cầu khó)\b/) },
   { id: "bloodstool", label: "đi ngoài ra máu / phân đen", re: VN(/\b(đi ngoài ra máu|phân có máu|phân đen|đi cầu ra máu)\b/), red: "đi ngoài ra máu hoặc phân đen" },
@@ -856,7 +856,7 @@ export type BodyResult = { text: string; sx: string[] };
 const CTX_SYM: [RegExp, string][] = [
   [VN(/\b(ngồi máy tính|ngồi lâu|ngồi nhiều|cúi điện thoại|văn phòng)\b/), "screen"],
   [VN(/\b(trên rốn|vùng thượng vị|lúc đói|khi đói)\b/), "epigastric"],
-  [VN(/\b(dưới bên phải|bụng dưới bên phải|hố chậu phải)\b/), "rightlow"],
+  [VN(/\b((bên |phía bên )?phải,? (phía |ở )?dưới|dưới,? (bên |phía )?phải|(?:hố chậu|hochaux) phải)\b/), "rightlow"],
   [VN(/\b(sau xương ức|nóng rát ngực|rát ngực)\b/), "heartburn"],
   [VN(/\b(khạc đờm|có đờm|đờm vàng|đờm xanh)\b/), "phlegm"],
   [VN(/\b(sợ ánh sáng|chói mắt)\b/), "light"],
@@ -1063,13 +1063,24 @@ export function analyzeBody(text: string, prev: string[] = [], inHealth = false,
   const notes: string[] = [];
   let detail = false;
   if (inHealth) {
-    for (const [re, id] of CTX_SYM) if (re.test(` ${n} `) && !now.includes(id)) (now.push(id), (detail = true));
+    for (const [re, id] of CTX_SYM) {
+      if (now.includes(id) || !re.test(` ${n} `)) continue;
+      // "Dưới bên phải" chỉ định vị bụng khi đang nói về bụng.
+      if (id === "rightlow" && (!BELLY.some(s => prev.includes(s) || now.includes(s))
+        || VN(/\b(lưng|gối|răng|hàm|mắt|tay|chân|vai|không phải|không đau)\b/).test(n))) continue;
+      now.push(id);
+      detail = true;
+    }
     const t = tempOf(n);
     if (t !== null) {
       detail = true;
-      if (t >= 39) now.push("highfever", "fever"), notes.push(`🌡️ ${String(t).replace(".", ",")} độ là **sốt cao** rồi nha.`);
-      else if (t >= 37.5) now.push("fever"), notes.push(`🌡️ ${String(t).replace(".", ",")} độ là đang **sốt**.`);
-      else notes.push(`🌡️ ${String(t).replace(".", ",")} độ thì chưa tính là sốt đâu, cứ theo dõi thêm nha.`);
+      if (t >= 39) {
+        now.push("highfever", "fever");
+        notes.push(`🌡️ ${String(t).replace(".", ",")} độ là **sốt cao** rồi nha.`);
+      } else if (t >= 37.5) {
+        now.push("fever");
+        notes.push(`🌡️ ${String(t).replace(".", ",")} độ là đang **sốt**.`);
+      } else notes.push(`🌡️ ${String(t).replace(".", ",")} độ thì chưa tính là sốt đâu, cứ theo dõi thêm nha.`);
     }
     const d = durOf(n);
     if (d) {

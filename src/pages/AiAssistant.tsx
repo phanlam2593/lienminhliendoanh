@@ -1,3 +1,4 @@
+import { painSiteReply, type PainSite } from "@/lib/lomiPainSite";
 import { localSymptomReply, type LocalSymptom } from "@/lib/lomiLocalSymptoms";
 import { list3Reply } from "@/lib/lomiList3";
 import { causeReply, compareReply, dangerReply, diagnoseReply, diffReply, doseReply, medPlaceReply, multiAspectReply, parseCause } from "@/lib/lomiCause";
@@ -281,6 +282,7 @@ type Msg = {
   dish?: string; // vừa tìm quán cho món này (bấm "Quán khác" để tìm tiếp)
   story?: string; // câu người dùng kể mở đầu câu chuyện đang tâm sự (để Lomi nhắc lại, không lạc mạch)
   localSymptom?: LocalSymptom;
+  painSite?: PainSite;
   sx?: string[]; // triệu chứng cơ thể đã kể (cộng dồn qua các tin) — lib/lomiSymptoms
   mood?: string[]; // cảm giác đã kể (cộng dồn) — lib/lomiSymptoms
   heartDepth?: number; // số lượt đã tâm sự (để đổi cách đáp, nhắc gặp chuyên gia khi cần)
@@ -3954,7 +3956,14 @@ export function AiChat({
       q = corr.q;
       shownRef.current = { from: q, to: typed };
     }
-    const lastA = corr?.action === "rewrite" ? undefined : lastA0;
+    // Đổi sang vùng khác khi người dùng chủ động mở câu hỏi mới.
+    // Giữ triệu chứng kèm theo và các tổ hợp cảnh báo để đánh giá cùng nhau.
+    const changeSite = (lastA0?.localSymptom || lastA0?.painSite)
+      && /^(?:(?:còn )?giờ|bây giờ|hỏi chuyện khác|chuyển sang|cho (?:mình|em|anh) hỏi thêm) (?:mình |em |anh |tôi )?(?:bị )?(?:đau|nhức|mỏi|ngứa) /i.test(typed)
+      && !/\b(kem|them|nua|dong thoi|lan sang|lan xuong)\b/.test(normalizeVi(typed))
+      && !bodyAlarm(q, lastA0.sx ?? [])
+      && analyzeBody(q)?.sx.some(id => !lastA0.sx?.includes(id));
+    const lastA = corr?.action === "rewrite" || changeSite ? undefined : lastA0;
     // 11/11 (kiểm toán Lovable — "cần hỏi lại"): chưa có mạch nào đang mở mà câu chỉ gồm chữ thay thế + hư từ → hỏi lại một câu.
     //   Câu HỎI / câu nhắc một người chưa rõ thì hỏi lại ngay ở đây (trước FAQ, lời hỏi thăm Lomi…); câu kể trơn thì để tới lớp "nghe nè".
     //   "Chưa có mạch" = đây là câu ĐẦU của cuộc trò chuyện (chưa có lượt người dùng nào trước đó) — cuộc trò chuyện đã có vài lượt thì
@@ -4184,11 +4193,13 @@ export function AiChat({
     }
 
     if (!forceAi && !en && !crisisReply(q, lang) && !harmOf(raw, fr1) && !lastA?.thread) {
-      const detail = localSymptomReply(typed, lastA);
+      const pain = painSiteReply(typed, lastA);
+      const local = localSymptomReply(typed, changeSite ? undefined : lastA0);
+      const detail = local?.urgent ? local : pain ?? local;
       if (detail && (detail.urgent || (!danger0 && !bodyAlarm(q, lastA?.sx ?? [])))) {
         topicHit("health");
         return localReply(q, { role: "assistant", content: detail.content, local: true, routed: "health-detail",
-          health: { label: detail.label }, sx: detail.sx, localSymptom: detail.localSymptom });
+          health: { label: detail.label }, sx: detail.sx, localSymptom: detail.localSymptom, painSite: detail === pain ? pain?.painSite : undefined });
       }
     }
 

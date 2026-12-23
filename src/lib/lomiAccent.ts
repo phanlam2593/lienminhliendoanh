@@ -45,6 +45,7 @@ export const HEALTH: Table = {
   },
   bare: ["treo"], // câu có dấu mà gõ "treo" trơn là treo thật (treo cổ, treo đồ), không phải trẹo
   p: [
+    ["hố chậu", "hochaux"], // giữ cụm giải phẫu, tránh nhầm "hố" với triệu chứng ho
     ["mọi người", "moix nguoi"], // "trước mặt mọi người" ≠ mỏi mắt
     ["đỏ mặt", "do matx"],
     ["mới mở", "moi mox"],
@@ -114,7 +115,7 @@ export const APP: Table = {
 };
 
 const WORD = /[\p{L}\p{M}]+/gu;
-const HAS_MARK = /[^\u0000-\u007f]/;
+const HAS_MARK = /\P{ASCII}/u;
 
 /** Giữ nguyên câu, chỉ đổi những chữ CÓ DẤU mang nghĩa khác bảng thành chữ lạ ("chân" → "chanx") — cho các lớp tự chuẩn hoá bên trong. */
 export function maskStrict(text: string, table: Table): string {

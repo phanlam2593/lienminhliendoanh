@@ -24,7 +24,7 @@ export function faceSites(text: string): FaceSite[] {
   if (/(?:ê(?: buốt)?|buốt|đau|nhức) (?:cả |chân |cái )?răng|răng(?: hàm| cửa| bên| trái| phải| bị| hay| rất| cứ| em| mình| tôi){0,5} (?:ê|buốt|nhức|đau)(?: |$)/.test(text)) sites.push("tooth");
   if (/(?:^| )ù (?:một |hai |bên )*tai(?: |$)|(?:^| )tai(?: bên| trái| phải| bị| hay| cứ| em| tôi| mình| tự nhiên){0,5} ù(?: |$)/.test(text)) sites.push("ear");
   if (/(?:mi|mí) mắt.{0,28}(?:nổi|mọc|có) (?:một )?(?:cục|mụn|hột)|(?:cục|mụn|hột).{0,15}(?:mi|mí) mắt|lẹo (?:ở )?mắt/.test(text)) sites.push("lid");
-  else if (/mắt(?: bên| trái| phải| em| tôi| mình| bị| cứ| hơi| rất){0,5} (?:đỏ|cộm|khô rát)|(?:đỏ|cộm|rát) (?:một |hai |bên )*mắt/.test(text)) sites.push("eye");
+  else if (/mắt(?: bên| trái| phải| em| tôi| mình| bị| cứ| hơi| rất){0,5} (?:đỏ|cộm|ngứa|khô rát)|(?:đỏ|cộm|ngứa|rát) (?:một |hai |bên )*mắt/.test(text)) sites.push("eye");
   return sites;
 }
 
@@ -105,6 +105,7 @@ export function faceAdvice(site: FaceSite, n: string, text: string, follow: bool
       if (follow && /\b(co ghen|nhieu ghen|dinh ghen)\b/.test(n)) return "Nếu có ghèn, dùng bông sạch thấm nước đun sôi để nguội lau nhẹ lông mi, dùng riêng cho mỗi mắt. Rửa tay trước và sau khi lau. Nếu đau hoặc thị lực thay đổi, cần khám ngay.";
       if (follow && !/\b(chay nuoc mat|ngua|com|co cat)\b/.test(n)) return;
       if (site === "lid") return `**Cục ở mi mắt${where}** có thể là lẹo hoặc chắp. Chườm khăn sạch ấm vừa phải lên mắt nhắm 5–10 phút, vài lần mỗi ngày. Không nặn hoặc chích.\n\n${faceDoctor.lid}`;
+      if (text.includes("ngứa")) return `**Ngứa mắt${where}** có thể gặp khi dị ứng, khô mắt hoặc viêm kết mạc. Tránh dụi mắt, thử chườm mát bằng khăn sạch và không dùng chung khăn. ${faceDoctor.eye}`;
       return `Tình trạng **đỏ mắt hoặc cộm mắt${where}** có thể do khô mắt, kích ứng hoặc viêm kết mạc. Không dụi mắt, rửa tay thường xuyên, dùng khăn riêng và nghỉ mắt khi nhìn màn hình.\n\n${faceDoctor.eye}\n\nMắt có đau, nhìn mờ hoặc sợ ánh sáng không?`;
   }
 }

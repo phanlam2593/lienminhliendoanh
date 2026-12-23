@@ -285,3 +285,10 @@ Kiểm tra 1.503 thẻ với 11 dạng câu trả lời mỗi thẻ. Trong 12 ch
 - `lomiLocalSymptoms.ts` xét dấu hiệu khẩn trước lời khuyên thông thường. Câu sau có thể bổ sung thời gian chảy máu, thay đổi thị lực, giảm thính lực, sưng mặt hay khó nuốt. Chỉ ghép với lượt trợ lý gần nhất. Tách trường hợp máu đã ngừng khỏi trường hợp vẫn chảy sau khi ép mũi.
 - Khi hỏi tiếp “khám khoa nào”, ưu tiên vùng đang trao đổi để tránh tra nhầm “bong da” thành “bỏng da”. Lời khuyên theo vùng không xác nhận chẩn đoán.
 - Kiểm thử câu đơn và hội thoại qua `src/test/lomiSites.test.tsx`, gồm phủ định, đổi người, đổi bên, đổi triệu chứng và cảnh báo ở lượt sau.
+
+### Vị trí đau và chuyển chủ đề sức khỏe
+
+- `lomiSymptoms` và `lomiMed` đọc “đầu gối”, “đầu ngón tay” như cụm từ. Một cơn đau đầu được nêu riêng trong cùng câu vẫn được ghi nhận. `lomiAccent` giữ cụm “hố chậu” để không nhầm với ho.
+- “Dưới bên phải” chỉ gợi vị trí bụng khi người dùng nêu bụng hoặc đang trả lời câu hỏi về bụng. Không lấy riêng hướng này để suy ra đau bụng khi người dùng nói về lưng, hàm hay mắt.
+- `lomiPainSite` xử lý vị trí đau gối, lưng, cổ vai gáy, vai, cổ tay, ngón tay và ngón chân. `painSite` lưu vùng và bên đau cho lượt tiếp theo. Với câu trả lời từ thẻ có sẵn, dùng mã thẻ đau lưng, cổ vai gáy hoặc gối để nối lượt. Cảnh báo khi đau lưng kèm tê yếu hai chân hoặc thay đổi đại tiểu tiện dựa trên thẻ `dau-lung`.
+- `src/test/lomiPain.test.tsx` kiểm tra từ bước nhận diện triệu chứng, tra thẻ đến hội thoại thực tế, gồm chuyển vùng đau, đính chính, phủ định và các cảnh báo qua nhiều lượt.

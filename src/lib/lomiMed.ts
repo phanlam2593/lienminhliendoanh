@@ -231,6 +231,8 @@ function findMedTopicId0(text0: string): string | null {
   for (const k of NAME_KEYS) {
     if (!(k.short ? a.includes(k.acc) : b.includes(k.bare) && accentAgrees(a, k.acc))) continue;
     if (!standsAlone(a, k.acc.trim())) continue;
+    // "Đầu" là một phần của tên bộ phận. Vẫn nhận nếu có cơn đau đầu riêng.
+    if (k.id === "dau-dau" && !b.replace(/\b(?:dau|nhuc) dau (?:goi|ngon|vai|ti|duong vat|mui|vu)\b/g, " ").includes(k.bare)) continue;
     // Thẻ chỉ nói ăn uống ("bầu", "mang thai") chỉ nhận khi câu nói tới ăn uống — "bầu cử là gì" không phải.
     if (DIET_ONLY.has(k.id) && !DIET_CUE.test(b)) continue;
     // 18/11 — "cảm nắng / say nắng một người" là thích thầm, không phải bệnh do nóng.

@@ -54,6 +54,8 @@ export function localSymptomReply(input: string, prev?: Previous) {
   ).trim();
   const old = prev?.localSymptom;
   const face = faceSites(text);
+  const correctedEye = old && original.match(/(?:không phải|ý (?:mình|em|tôi) là).{0,35}(?:mà |là )mắt (?:bên )?(trái|phải)[.?! ]*$/u);
+  if (correctedEye && !face.length) face.push("eye");
   const newPerson = /(?:^| )(?:mẹ|ba|bố|con|bé|chồng|vợ) (?:tôi|mình|em|bị)/.test(text);
   const priorSite = old?.site;
   const priorFace = priorSite && priorSite in faceDetails ? priorSite as FaceSite : undefined;
@@ -103,7 +105,7 @@ export function localSymptomReply(input: string, prev?: Previous) {
   if (skin) sites.push(skin);
   const duration = /^(?:tu )?(?:hom qua|hom kia|sang nay|toi qua|dem qua|chieu qua)$/.test(n) || /^(?:bi |da |hon |gan |khoang |duoc |tam |may |tu |nay |ca |mot |hai |ba |bon |nam |\d+ )+(?:ngay|tuan|thang|hom)(?: roi| nay)?$/.test(n);
   const brushing = old?.site === "gum" && /\b(danh rang|chai rang|tu chay)\b/.test(n);
-  const handDetail = old?.site === "hand" && /\b(ngua|nut rat|mun nuoc|ri dich|chay mu)\b/.test(n);
+  const handDetail = old?.site === "hand" && !/\b(da dau|lung|chan|bung|co hong|tai|mui|mat|vung kin)\b/.test(n) && /\b(ngua|nut rat|mun nuoc|ri dich|chay mu)\b/.test(n);
   const irritant = old?.site === "hand" && /\b(rua bat|rua chen|xa phong|chat tay|nuoc rua)\b/.test(n);
   const doctor = /^(?:(?:minh|em|toi|nen|can|di|phai|vay|the|thi|co|o|cho) )*(?:kham (?:o dau|dau|khoa nao|chuyen khoa nao|bac si nao|gi)|di kham|gap bac si nao)(?: khong| a| vay| nhi)?$/.test(n);
   const worse = /^(?:(?:gio|cang ngay cang|con|van|thay|no) )*(?:dau tang dan|dau hon|dau tang|dau nhieu hon|nang hon|khong do|khong het|tai phat|lai bi)(?: roi| nua| a)?$/.test(n);
@@ -113,7 +115,8 @@ export function localSymptomReply(input: string, prev?: Previous) {
     if (/đau mắt đỏ/.test(text) || /\b(la gi|co lay|phong ngua|nguyen nhan|vi sao|ngam muoi|bi danh|danh nhau|hoa chat|di vat|vay vao|ban vao|bi dam|sau mo)\b/.test(n)
         || /\b(kham o dau|dia chi|gan day nhat)\b/.test(n) && !followFace) return;
     const which = location ?? text.match(/(?:tai|mắt|răng|răng hàm) (trái|phải)(?! (?:làm|đi|uống|khám|dùng|không|sao))(?= |$)/)?.[1] ?? (followFace ? old?.side : undefined);
-    const body = duration || doctor || worse ? faceDoctor[site]
+    const body = correctedEye ? `Bạn đang nói về **mắt ${correctedEye[1]}**. Mắt bị đau, đỏ, cộm hay nhìn mờ? Nếu thị lực thay đổi đột ngột, hãy đi cấp cứu ngay.`
+      : duration || doctor || worse ? faceDoctor[site]
       : faceAdvice(site, n, text.replace(/(?:không|chưa) (?:bị |có )?đau/g, ""), !!followFace, which)
         ?? (followFace && denies ? faceDoctor[site] : undefined);
     if (!body) return;
