@@ -110,7 +110,12 @@ export function TarotCards({
               </div>
             </div>
             <div className={cn("text-muted-foreground text-center leading-tight min-h-[24px]", small ? "text-[9px]" : "text-[10px]")}>
-              {reading.cards.length > 1 && pos[i] && <div className="font-semibold line-clamp-2">{en ? pos[i].en : pos[i].vi}</div>}
+              {reading.cards.length > 1 && pos[i] && (
+                <div className={cn("font-semibold", reading.kind === "choice" ? "w-[80px] break-words" : "line-clamp-2")}>
+                  {reading.kind === "choice" && (i === 0 ? "A. " : "B. ")}
+                  {en ? pos[i].en : pos[i].vi}
+                </div>
+              )}
               {up && <div className="text-foreground/80 line-clamp-2">{en ? c.name.en : c.name.vi}</div>}
             </div>
           </div>

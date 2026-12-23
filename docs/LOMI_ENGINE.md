@@ -252,3 +252,9 @@ Kiểm tra 1.503 thẻ với 11 dạng câu trả lời mỗi thẻ. Trong 12 ch
 - Lomi tính khoảng thời gian tượng trưng từ ngày rút của trải gốc theo giờ Việt Nam. Tháng được cộng theo lịch, tuần được cộng theo số ngày. Lượt tóm tắt, hỏi riêng lá thời điểm hoặc hỏi sau khi rút thêm đều dùng cùng mốc gốc.
 - “Vậy tháng mấy?”, “Tính từ ngày nào?” và “Vì sao lại là khoảng đó?” giữ nguyên trải. Câu kể quá khứ như “mấy tháng nay” không tự tạo câu hỏi dự đoán. Câu hỏi về thời điểm đi khám chuyển về luồng sức khỏe.
 - Kiểm tra bằng `src/test/lomiTarotTime.test.tsx` gồm cuối tháng, năm nhuận, giao năm, nhiều kiểu trải và chuyển chủ đề qua khung chat.
+
+### Tarot khi so sánh hai lựa chọn
+
+- `choiceOptions` trong `src/lib/tarot.ts` tách hai hướng theo cấu trúc câu, giữ tên đầy đủ của mỗi bên (tối đa 8 từ mỗi bên). Phân biệt “ở lại hay đi?” với “sếp hay phê bình mình?” và “có nên đi hay không?”.
+- Khi nhận ra câu chọn nhiều hơn hai hướng nối bằng “hay” hoặc “hoặc”, Lomi hỏi lại trước khi rút. Chỉ trong lượt chờ này, cặp chữ cái như “A hay B?” được giữ nguyên qua bước kiểm tra dấu.
+- `choiceFollowUp` dùng lại lá của trải cũ khi hỏi theo tên, vị trí hoặc yêu cầu so lại. Nếu chưa biết người hỏi đang xem bên nào, Lomi hỏi rõ “phương án kia” là bên nào. Kiểm thử hội thoại trong `src/test/lomiTarotChoice.test.tsx`.

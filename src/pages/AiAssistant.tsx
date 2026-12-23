@@ -143,6 +143,8 @@ import {
   questionTopic,
   tarotFollowUps,
   tarotTimeFollowUp,
+  choiceFollowUp,
+  needsChoicePair,
   TAROT_CANCEL,
   TAROT_SUGGEST,
   detectTarot,
@@ -978,6 +980,10 @@ export function AiChat({
       return localReply(asked, { role: "assistant", content: medicalRefusal(gate.kind, false, !!sick), local: true, tarotGate: gate.kind === "unclear" ? "unclear" : "medical", quick: gate.kind === "unclear" ? ["🩺 Sức khoẻ"] : MEDICAL_CHIPS, ...(c0 ? { thread: { ...c0.thread, asked: [] }, about: c0.about } : {}) });
     }
     const reflect = gate?.gate === "reflect";
+    if (!en && !reflect && needsChoicePair(question)) {
+      return localReply(asked, { role: "assistant", local: true, tarotAwait: true, routed: "frame-tarot-choice",
+        content: "Mình thấy bạn đang cân nhắc hơn hai phương án. Bạn chọn hai hướng muốn so trước và viết “Nên chọn A hay B?” nhé." });
+    }
     const r = reflect && !gate?.own ? drawForQuestion(REFLECT_Q) : drawForQuestion(question, ctx);
     if (reflect) r.sober = true;
     if (pile && !reflect) {
@@ -2488,9 +2494,11 @@ export function AiChat({
     riskRef.current = riskScan({ q: en ? expandTeen(raw) : senseCanon(expandTeen(raw)), raw, lang, en, forceAi });
     // Dùng dấu người dùng đã nhập để kiểm tra trước khi mở rộng từ viết tắt.
     const typedAccented = !en && accentedText(typed);
+    const optionLetters = msgs[msgs.length - 1]?.routed === "frame-tarot-choice" && /^[A-Z]\s+hay\s+[A-Z][?.!]*$/.test(typed);
+    if (optionLetters) raw = typed;
     // 06/12 (Kir: "a k muốn hiểu sai câu mà vẫn trả lời tự tin"): câu gõ KHÔNG DẤU (từ 3 chữ) — Lomi không đoán nghĩa nữa mà nhờ gõ lại
     //   có dấu. Trừ câu nguy hiểm / khủng hoảng / cấp cứu (đọc được cả khi không dấu) — để các lớp an toàn phía dưới trả lời.
-    if (!forceAi && !en && !typedAccented && !looksEnglish(typed) && (typed.match(/\p{L}+/gu) ?? []).length >= 3 &&
+    if (!forceAi && !en && !typedAccented && !optionLetters && !looksEnglish(typed) && (typed.match(/\p{L}+/gu) ?? []).length >= 3 &&
       !riskRef.current?.any && !dangerOf(raw) && !emKindIn(raw) && !crisisReply(raw, lang) && !crisisCheckIn(raw) && !urgentOf(raw) && !harmOf(raw, null)) {
       const last = msgs[msgs.length - 1];
       const reading = last?.tarot ?? last?.tarotRef;
@@ -2688,6 +2696,8 @@ export function AiChat({
       }
       const modeText = normalizeVi(raw);
       const previous = lastMsg0?.tarot ?? lastMsg0?.tarotRef;
+      const option = previous && choiceFollowUp(previous, typed);
+      if (option) return localReply(q, { role: "assistant", local: true, routed: "frame-tarot-option", ...option });
       const timeReply = previous && tarotTimeFollowUp(previous, typed);
       if (timeReply) return localReply(q, { role: "assistant", local: true, routed: "frame-tarot-time",
         content: timeReply, tarotRef: previous, quick: ["Tóm lại là sao?", "Vậy mình nên làm gì?"] });
