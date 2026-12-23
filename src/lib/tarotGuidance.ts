@@ -3,6 +3,16 @@ type Prompt = readonly [string, string];
 type Guide = { intro: string; prompts: readonly [Prompt, Prompt, Prompt]; step: string; follow: string };
 
 export const guides = {
+  contact: {
+    intro: "Mình cùng xem điều khiến bạn muốn liên lạc, điều cần cân nhắc và cách mở lời.",
+    prompts: [
+      ["Bạn muốn hỏi thăm hay có chuyện cụ thể cần nói với họ?", "Nếu họ không trả lời, bạn có thấy ổn với việc mình đã mở lời không?"],
+      ["Lần trò chuyện gần nhất, cả hai có thoải mái tiếp tục câu chuyện không?", "Hãy nhìn lại lần liên lạc gần nhất. Có dấu hiệu nào cho thấy họ cần thêm khoảng cách không?"],
+      ["Nếu có dịp nói chuyện, bạn muốn bắt đầu bằng câu nào để họ dễ tự quyết định có đáp lại hay không?", "Điều gì sẽ giúp bạn bớt sốt ruột trước khi quyết định gửi tin?"],
+    ],
+    step: "Nếu cả hai vẫn thoải mái liên lạc, hãy nhắn một câu ngắn như “Dạo này bạn thế nào?”. Nếu họ im lặng, đừng nhắn dồn.",
+    follow: "Chỉ gửi khi bạn chấp nhận được cả khả năng họ không trả lời. Sau đó, hãy để họ tự quyết định có tiếp tục trò chuyện hay không.",
+  },
   reunion: {
     intro: "Mình cùng nhìn lại điều khiến bạn muốn quay lại, chuyện từng ngăn cách hai người và điều cần thay đổi nếu bắt đầu lại.",
     prompts: [

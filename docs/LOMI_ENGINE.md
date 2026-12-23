@@ -258,3 +258,9 @@ Kiểm tra 1.503 thẻ với 11 dạng câu trả lời mỗi thẻ. Trong 12 ch
 - `choiceOptions` trong `src/lib/tarot.ts` tách hai hướng theo cấu trúc câu, giữ tên đầy đủ của mỗi bên (tối đa 8 từ mỗi bên). Phân biệt “ở lại hay đi?” với “sếp hay phê bình mình?” và “có nên đi hay không?”.
 - Khi nhận ra câu chọn nhiều hơn hai hướng nối bằng “hay” hoặc “hoặc”, Lomi hỏi lại trước khi rút. Chỉ trong lượt chờ này, cặp chữ cái như “A hay B?” được giữ nguyên qua bước kiểm tra dấu.
 - `choiceFollowUp` dùng lại lá của trải cũ khi hỏi theo tên, vị trí hoặc yêu cầu so lại. Nếu chưa biết người hỏi đang xem bên nào, Lomi hỏi rõ “phương án kia” là bên nào. Kiểm thử hội thoại trong `src/test/lomiTarotChoice.test.tsx`.
+
+### Tarot ba lá về việc chủ động liên lạc
+
+- Khi người hỏi cân nhắc nhắn tin trong chuyện tình cảm, ba vị trí lần lượt nói về lý do mở lời, ranh giới và cách tiếp cận. Tách khỏi câu hỏi tái hợp, thời điểm và so sánh hai lựa chọn.
+- `contactDecision` dùng chiều và ý nghĩa của cả ba lá. Nếu có dấu hiệu người kia yêu cầu ngừng liên lạc, ưu tiên ranh giới đó. Kết luận, tóm tắt và bước tiếp theo dùng chung quyết định.
+- Với mạch ba lá thông thường, lá giữa có trở ngại và lá cuối thuận tạo mạch `mixed`. Phần tổng kết nhắc cả điều kiện cần xử lý. Xem `src/test/lomiTarotContact.test.ts`.
