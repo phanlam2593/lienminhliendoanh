@@ -7,6 +7,7 @@
 //   (nhiều lá Ẩn Chính, chất bài trội, nhiều lá ngược…) + lời khuyên — giọng thân thiện của Lomi.
 // ─────────────────────────────────────────────────────────────────────────────
 
+import { guides, type GuideKey } from "./tarotGuidance";
 import { normalizeVi } from "@/lib/lomiFaq";
 import { VR, VN, dropNegated } from "@/lib/viMatch";
 
@@ -497,6 +498,7 @@ export function tarotMedicalAsk(question: string): boolean {
 function detectTopic(f: string, noHealth = false): TarotTopic {
   if (!noHealth && VN(/(?<![a-z])(bệnh|hết bệnh|khỏi bệnh|bị ốm|ốm đau|ốm nặng|uống thuốc|thuốc men|toa thuốc|đơn thuốc|thuốc này|sức khỏe|bác sĩ|bệnh viện|khám bệnh|xét nghiệm|phẫu thuật|mổ tim|bị sốt|sốt cao|cảm cúm|bị cảm|đau bụng|đau đầu|đau lưng|nhức đầu|mang thai|có bầu|health|sick|illness|medicine|doctor)(?![a-z])/).test(f))
     return "health";
+  if (VN(/(?<![a-z])quay lại (làm việc|công ty|chỗ làm|đi làm|nghề cũ)(?![a-z])/).test(f)) return "work";
   if (VN(/(?<![a-z])(tình cảm|tình yêu|người yêu|crush|người ấy|hẹn hò|yêu|ny|vợ|chồng|kết hôn|cưới|chia tay|quay lại|ex|love|dating|boyfriend|girlfriend|marry)(?![a-z])/).test(f))
     return "love";
   // "khai trương", "thị trường" không phải trường học; "thì" bỏ dấu cũng thành "thi" — chỉ nhận "thi" khi rõ là thi cử
@@ -1897,8 +1899,9 @@ function sceneOfReading(r: TarotReading): Scene {
 function detectIntent(q0: string, kind: TarotKind): Intent | undefined {
   const q = dropNegated(q0); // (06/12 vòng 10: "KHÔNG hỏi chuyện yêu đương đâu, chỉ tò mò tài lộc" — bỏ phần chối trước khi chọn kiểu trải bài)
   const f = ` ${fold(q).replace(/[?!.,…"“”–-]/g, " ").replace(/\s+/g, " ")} `;
-  const general = detectTopic(fold(q)) === "general";
-  return INTENTS.find((it) => !(it.id === "focus" && !general) && (it.kinds ? it.kinds.includes(kind) : kind !== "choice") && (!it.generalOnly || general) && it.re.test(f));
+  const topic = detectTopic(fold(q));
+  const general = topic === "general";
+  return INTENTS.find((it) => !(it.id === "exback" && topic === "work") && !(it.id === "focus" && !general) && (it.kinds ? it.kinds.includes(kind) : kind !== "choice") && (!it.generalOnly || general) && it.re.test(f));
 }
 const intentById = (id?: string) => (id ? INTENTS.find((x) => x.id === id) : undefined);
 const MYSTIC_OPEN = [
@@ -1916,6 +1919,7 @@ const MYSTIC_CLOSE: Record<Domain, string[]> = {
 export function tarotFollowUps(r: TarotReading): string[] {
   if (!r.question || r.cards.length < 2) return [];
   const it = intentById(r.intent);
+  if (guideFor(r)) return ["Vì sao Lomi kết luận vậy?", "Vậy mình nên làm gì?", "Rút thêm"];
   return it?.next ?? SCENE_NEXT[sceneOfReading(r)];
 }
 // ── Câu dẫn xoay vòng (30/09 r8, theo ý Kir): mở đầu, danh sách lá, "quá trình", kết luận đều có nhiều
@@ -1964,7 +1968,7 @@ const DISCLAIMER = [
   "Bài không quyết định thay bạn được, nhưng có thể giúp bạn nhìn mọi chuyện rõ hơn một chút.",
   "Xem như một góc nhìn thêm để tham khảo thôi nha, đừng coi là chắc chắn 100% 😉",
 ];
-const LIST_LEAD = ["Lomi rút được {n} lá:", "{N} lá bài của bạn đây:", "Bài ra như sau:", "Đây là {n} lá vừa lật:"];
+
 const JOURNEY = [
   "Điều thú vị là bộ {names} giống một quá trình:\n{stages}.",
   "Nhìn cả {n} lá cạnh nhau, câu chuyện hiện ra khá rõ:\n{stages}.",
@@ -1976,23 +1980,6 @@ const JOURNEY = [
  *  → khung thời gian cụ thể (nếu hỏi "bao giờ") → kết luận thẳng câu hỏi → gợi ý bói tiếp. */
 // ── 03/10: đọc bài như một người đọc thật — giữ chi tiết câu hỏi, đọc theo vị trí,
 // đọc MỐI LIÊN HỆ giữa các lá và MẠCH CÂU CHUYỆN của cả trải, thay vì cộng điểm từng lá rời ──
-
-/** Chi tiết hữu ích trong câu hỏi: người, hành động/tình huống, mốc thời gian. */
-type QDetails = { person?: string; action?: string; time?: string };
-const DET_PERSON = VR(/(người ấy|người đó|anh ấy|chị ấy|em ấy|crush|người yêu cũ|người yêu|chồng|vợ|sếp|đồng nghiệp|gia đình|ba mẹ|con mình)/iu);
-const DET_ACTION =
-  VR(/(đợi|chờ đợi|nhắn tin|gọi điện|quay lại|tỏ tình|nghỉ việc|xin việc|phỏng vấn|đầu tư|mở quán|mở shop|chuyển nhà|đi xa|kết hôn|chia tay|đi thi|học lại|mua nhà|bán hàng)/iu);
-const DET_TIME = VR(/(tháng \d{1,2}|tháng này|tháng sau|tháng tới|tuần này|tuần sau|tuần tới|cuối năm|đầu năm|giữa năm|năm nay|năm sau|hôm nay)/iu);
-function extractDetails(q: string): QDetails {
-  const d: QDetails = {};
-  const p = q.match(DET_PERSON);
-  if (p) d.person = p[1];
-  const a = q.match(DET_ACTION);
-  if (a) d.action = a[1];
-  const t = q.match(DET_TIME);
-  if (t) d.time = t[1];
-  return d;
-}
 
 /**
  * Nghiêng sáng / trung lập / vướng của một lá.
@@ -2096,6 +2083,80 @@ function readingGroups(r: TarotReading): Group[] {
         : ROLES[kind as Exclude<TarotKind, "choice">].map((x) => ROLE_GROUP[x]);
 }
 
+// Các câu hỏi phản tư chỉ dùng cho đúng bố cục 3 lá, không áp lên lá bổ sung hoặc trải thời gian.
+function guideFor(r: TarotReading): GuideKey | undefined {
+  if (r.sober || r.spread !== "sca" || r.cards.length !== 3 || r.kind === "timing" || r.kind === "choice") return;
+  const f = fold(dropNegated(r.question ?? ""));
+  if (/\b(vi sao|tai sao|nguyen nhan)\b/.test(f)) return;
+  if (r.intent === "quit" && /\b(nen|can|muon|dinh|lieu)\b/.test(f)) return "quit";
+  if (r.intent === "exback" && r.topic === "love" && sceneOfReading(r) === "ex" && /\b(quay lai|tai hop)\b/.test(f)) return "reunion";
+  if (r.intent === "thinks" && r.topic === "work") return "feedback";
+  if (r.topic === "love" && ["thinks", "stilllove", "feelings"].includes(r.intent ?? "")) return "feelings";
+  if (!r.intent && sceneOfReading(r) === "jobseek" && /\bphong van\b/.test(f)) return "interview";
+}
+
+function guidedLine(r: TarotReading, key: GuideKey, i: number): string {
+  const d = r.cards[i];
+  const prompt = guides[key].prompts[i][cardLean(d) < 0 ? 1 : 0];
+  return `${capFirst(kw(d, false))}. ${prompt}`;
+}
+
+export function readingNextStep(r: TarotReading): string {
+  const base = r.original ?? r;
+  const key = guideFor(base);
+  const scene = sceneOfReading(base);
+  const step = key ? guides[key].follow : base.sober || scene === "health"
+    ? "Nếu bạn đang lo về sức khỏe, hãy trao đổi với bác sĩ."
+    : base.kind === "choice" && base.pos
+      ? `Thử ghi một lợi ích và một điều phải đánh đổi cho mỗi hướng “${base.pos[0].vi}” và “${base.pos[1].vi}”. Điều nào bạn khó chấp nhận nhất?`
+      : SCENE[scene].tip[toneTotal(base.cards) >= 1 ? 0 : 1];
+  return `${step}\n\nBài chỉ gợi một góc nhìn, quyết định vẫn là ở bạn.`;
+}
+
+// Phần đọc đầu nối các vị trí. Khi người dùng hỏi vì sao, giải riêng căn cứ của kết luận.
+function guidedStory(r: TarotReading, key: GuideKey): string {
+  const [first, middle, last] = r.cards;
+  const a = tarotCard(first.id).name.vi;
+  const b = tarotCard(middle.id).name.vi;
+  const c = tarotCard(last.id).name.vi;
+  switch (key) {
+    case "quit":
+      return `${a} đặt câu hỏi về điều bạn còn muốn giữ ở chỗ cũ. ${b} hướng sự chú ý sang những gì bạn sẽ đánh đổi nếu đi. Hãy dùng ${c} để so cả hai công việc theo cùng một tiêu chí.`;
+    case "reunion":
+      return `${a} nói về điều bạn còn lưu luyến. ${b} nhắc đến lý do hai người xa nhau. ${cardLean(middle) < 0 && cardLean(last) > 0 ? `Dù ${c} gợi hy vọng, cảm giác vui khi gặp lại chưa cho biết vấn đề cũ đã được giải quyết.` : `Đọc cùng ${c}, câu hỏi quan trọng là cả hai có sẵn lòng làm khác đi lần này không.`}`;
+    case "feedback":
+      return `Từ ${a} đến ${b}, hãy phân biệt việc bạn đã làm với cách bạn nghĩ người khác đánh giá việc đó. ${c} gợi một điểm để trao đổi trong lần nhận phản hồi tới.`;
+    case "feelings":
+      return `${a} gợi cách bạn cảm nhận sự gần gũi, còn ${b} đặt ra điều bạn chưa chắc chắn. Đọc đến ${c}, hãy xem những tín hiệu ấy có lặp lại trong hành động thường ngày của họ không.`;
+    case "interview":
+      return `${a} và ${b} giúp bạn chọn một điểm mạnh và một điều còn cần luyện tập. Với ${c}, hãy nghĩ xem bạn sẽ chứng minh năng lực ấy bằng tình huống thực tế nào.`;
+  }
+}
+
+export function readingReason(r: TarotReading): string {
+  const base = r.original ?? r;
+  const key = guideFor(base);
+  const [a, b, c] = base.cards;
+  const name = (d: TarotDraw) => tarotCard(d.id).name.vi;
+  const groups = readingGroups(base);
+  const last = base.cards[base.cards.length - 1];
+  const scene = sceneOfReading(base);
+  if (base.sober || scene === "health" || scene === "lottery") return readingConclusion(base);
+  if (key === "quit" || (base.kind === "choice" && b && base.pos)) {
+    const [left, right] = key === "quit" ? ["Ở lại", "Ra đi"] : base.pos!.map(p => p.vi);
+    const diff = cardScore(a) - cardScore(b);
+    const comparison = diff === 0 ? "Hai hướng có tín hiệu ngang nhau" : `Hướng “${diff > 0 ? left : right}” có tín hiệu thuận hơn`;
+    return `“${left}” gắn với ${name(a)} (${kw(a, false)}), còn “${right}” gắn với ${name(b)} (${kw(b, false)}). ${comparison}.${key === "quit" ? ` ${name(c)} là lời khuyên chung cho cả hai hướng.` : ""}`;
+  }
+  if (base.kind === "timing") return readingConclusion(base);
+  if (!b) return readingCardAt(base, 0) ?? readingConclusion(base);
+  const pivot = base.cards[groups.indexOf("block")] ?? b;
+  if (key === "reunion") return `${name(a)} gợi ${kw(a, false)}. Khi đặt cạnh ${name(b)}, điều đáng hỏi là hai bạn đã giải quyết được chuyện từng khiến mình xa nhau chưa. ${name(c)} ${cardLean(c) > 0 ? "mở ra khả năng đối thoại, nhưng một cuộc trò chuyện tốt chưa đủ để quyết định quay lại." : "nhắc bạn đừng vội quyết khi còn điều chưa rõ."}`;
+  if (key === "feedback" || key === "feelings") return `${name(a)} gợi ${kw(a, false)}, còn ${name(b)} gợi ${kw(b, false)}. Đọc cùng ${name(c)}, Lomi sẽ tách điều bạn quan sát được khỏi điều bạn đang đoán về họ.`;
+  if (key === "interview") return `Từ ${name(a)} đến ${name(b)}, điều cần chuẩn bị thêm là ${kw(b, false)}. ${name(c)} giúp bạn nhìn lại cách thể hiện năng lực, không quyết định kết quả tuyển dụng.`;
+  return `Lomi đọc ${name(a)} ở vị trí “${base.pos?.[0]?.vi ?? "Hiện tại"}” cùng ${name(pivot)} (${kw(pivot, false)}). ${name(last)} ở vị trí “${base.pos?.[base.cards.length - 1]?.vi ?? "Kết quả"}” ${cardLean(last) > cardLean(a) ? "gợi một hướng thuận hơn" : cardLean(last) < cardLean(a) ? "nhắc bạn thận trọng" : "tiếp nối sắc thái ban đầu"} qua hình ảnh ${kw(last, false)}.`;
+}
+
 /** Không thay câu người dùng bằng câu hỏi có/không mặc định của chủ đề. */
 function readingConclusion(r: TarotReading): string {
   const q = (r.question ?? "").replace(/[?？.!…\s]+$/u, "");
@@ -2144,15 +2205,28 @@ function readingConclusion(r: TarotReading): string {
   const f = fold(q);
   const should = VN(/(?<![a-z])(nên|should)(?![a-z])/).test(f);
   const anchor = `lá ${tarotCard(last.id).name.vi} gợi ${kw(last, false)}`;
+  const guide = guideFor(r);
+  if (guide === "interview") {
+    const outlook = ["có điểm thuận lợi", "vẫn còn điểm chưa rõ", "có trở ngại cần chuẩn bị thêm"][bucket];
+    return `${subject}trải bài ${outlook}. ${capFirst(anchor)}. Kết quả tuyển dụng chỉ được xác nhận khi bên tuyển dụng phản hồi.`;
+  }
+  if (guide === "feedback")
+    return `${subject}để hiểu cách họ nhìn nhận bạn, hãy xin phản hồi về một việc cụ thể. ${capFirst(anchor)}. Lá bài không thể thay lời đánh giá của họ.`;
   if (["stilllove", "feelings", "thinks", "theirintent"].includes(it?.id ?? "") && !/\b(vi sao|tai sao|lam gi|lam sao)\b/.test(f)) {
     const focus = it?.id === "thinks" ? "cách họ nhìn nhận bạn" : it?.id === "theirintent" ? "ý định của họ" : "tình cảm của người ấy";
     const signal = ["khả năng kết nối", "điều còn chưa rõ giữa hai người", "trở ngại trong giao tiếp"][bucket];
     return `${subject}trải bài gợi ${signal}. ${capFirst(anchor)}. Để hiểu ${focus}, hãy đối chiếu lời nói với hành động của họ. Tarot không thể đọc được suy nghĩ của người khác.`;
   }
-  if (it?.id === "quit" && !special && kind === "yesno") {
+  if (guide === "reunion") {
+    const advice = cardLean(c3) > 0 && cardLean(c2) >= 0
+      ? "có thể cân nhắc tìm hiểu lại nếu cả hai cùng muốn và đã thay đổi cách xử lý bất đồng"
+      : "chưa nên vội quay lại. Điều cần làm rõ trước là chuyện từng khiến hai người chia tay đã thay đổi thế nào";
+    return `${subject}${advice}. Tarot không thể xác nhận người kia có muốn quay lại hay không.`;
+  }
+  if (guide === "quit" || (it?.id === "quit" && !special && kind === "yesno")) {
     const diff = cardScore(c2) - cardScore(c1);
     const choice = diff === 0 ? "hai hướng ở lại và chuyển việc còn ngang nhau" : diff > 0 ? "bài nghiêng về chuyển việc" : "bài nghiêng về ở lại lúc này";
-    return `${subject}${choice}. Lá lời khuyên gợi ${kw(c3, false)}. Trước khi quyết, hãy so sánh điều kiện làm việc và thu nhập thực tế ở cả hai nơi.`;
+    return `${subject}${choice}. Lá ${tarotCard(c3.id).name.vi} gợi ${kw(c3, false)} khi cân nhắc điều bạn muốn giữ ở công việc tiếp theo.`;
   }
   if (kind === "open" && !ownYesNoAsk(q)) {
     const obstacle = r.cards[groups.indexOf("block")] ?? c2;
@@ -2201,21 +2275,15 @@ function readingNarrativeVi(r: TarotReading): string {
   };
   const posName = (i: number) => (kind === "choice" ? `Nếu chọn “${pos[i]?.vi ?? ""}”` : (pos[i]?.vi ?? ""));
   const arc = storyArc(r.cards);
-  const det = extractDetails(q);
+  const guide = guideFor(r);
   const out: string[] = [];
 
   // 1) Mở đầu ngắn — vào thẳng vấn đề, giữ nguyên câu hỏi và các chi tiết (người / việc / mốc thời gian)
   const qShow = capFirst(q.replace(/\s+/g, " ").replace(/[.!…]+$/, ""));
-  let intro = `${r.context ? `${vary("ctx-nod", ["Nối tiếp chuyện mình đang nói lúc nãy —", "Vẫn mạch chuyện nãy giờ của mình —"])} ` : ""}${
-    r.sober ? "Lomi trải bài cho câu hỏi này nha 🔮" : it ? vary(`intro-${it.id}`, it.intro) : vary(`open-${dom}`, [...OPEN_BY_DOMAIN[dom], ...MYSTIC_OPEN])
+  const intro = `${r.context ? `${vary("ctx-nod", ["Nối tiếp chuyện mình đang nói lúc nãy —", "Vẫn mạch chuyện nãy giờ của mình —"])} ` : ""}${
+    r.sober ? "Lomi trải bài cho câu hỏi này nha 🔮" : guide ? guides[guide].intro : it ? vary(`intro-${it.id}`, it.intro) : vary(`open-${dom}`, [...OPEN_BY_DOMAIN[dom], ...MYSTIC_OPEN])
   } ${vary("disc", DISCLAIMER)}\nCâu hỏi: “${qShow}${/[?]$/.test(qShow) ? "" : "?"}”`;
-  const detBits = [det.person && `về ${det.person}`, det.action && `chuyện ${det.action}`, det.time && `trong ${det.time}`].filter(Boolean);
-  if (detBits.length) intro += `\nLomi nghe rõ bạn đang hỏi ${detBits.join(", ")} — bài sẽ đọc theo đúng chuyện đó nha.`;
   out.push(intro);
-  const nWord = ["", "Một", "Hai", "Ba"][r.cards.length] ?? String(r.cards.length);
-  const lead = vary("list", LIST_LEAD).replace("{n}", String(r.cards.length)).replace("{N}", nWord);
-  out.push(`${lead}\n${r.cards.map((d, i) => `${i + 1}. ${posName(i)} — ${cardName(d)}`).join("\n")}`);
-
   const usedTails = new Set<string>();
   // 2) Từng lá: đọc THEO VỊ TRÍ (hiện trạng / trở ngại / lời khuyên / kết quả…), lá sau nối mạch lá trước
   r.cards.forEach((d, i) => {
@@ -2225,7 +2293,11 @@ function readingNarrativeVi(r: TarotReading): string {
     const tpl = kind === "choice" ? [CHOICE_TPL[0][i % 2], CHOICE_TPL[1][i % 2]] : g === "time" ? TIME_TPL : g === "phase" ? (bank.phase ?? PHASE_TPL) : bank[g];
     const apply = fillT(tpl[rough(d) ? 1 : 0], kw(d, false), S);
     const lines = [`**🃏 ${i + 1}. ${cardName(d)} — ${posName(i)}**`];
-    if (i > 0) lines.push(linkPhrase(r.cards[i - 1], d));
+    if (guide) {
+      out.push([...lines, guidedLine(r, guide, i)].join("\n"));
+      return;
+    }
+    if (i > 0 && kind !== "choice") lines.push(linkPhrase(r.cards[i - 1], d));
     // Xổ số: bỏ câu nghĩa chung của lá ("cơ hội tiền bạc… nắm lấy nha!") — dễ đọc thành hứa có tiền; chỉ giữ cách đọc theo vị trí.
     if (scene !== "lottery") lines.push(meaning);
     const dt = domainText(d, dom);
@@ -2251,7 +2323,9 @@ function readingNarrativeVi(r: TarotReading): string {
   });
 
   // 3) 🔗 Mạch câu chuyện — một câu chuyện cho cả trải bài (áp lực → nhận ra → hành động…)
-  if (r.cards.length >= 3) {
+  if (guide) {
+    out.push(`**🔗 Mạch câu chuyện**\n${guidedStory(r, guide)}`);
+  } else if (r.cards.length >= 3) {
     // Trải 10 lá: kể theo trục chính (Hiện tại → Thử thách → Tương lai gần → Kết quả) cho gọn, dễ theo.
     const keyCards = r.spread === "celtic" ? [0, 1, 5, 9].map((i) => r.cards[i]) : r.cards;
     const story0 = vary(`arc-${arc}`, ARC_STORY[arc])
@@ -2274,7 +2348,7 @@ function readingNarrativeVi(r: TarotReading): string {
 
   // 5) ⚠️ Điều cần lưu ý — chỉ nhắc khi thật sự có lá vướng (lá ngược mềm không tính là vướng)
   const weakest = r.cards.map((d, i) => ({ d, i, sc: cardScore(d) })).sort((a, b) => a.sc - b.sc)[0];
-  if (weakest && rough(weakest.d) && scene !== "lottery")
+  if (!guide && weakest && rough(weakest.d) && scene !== "lottery")
     out.push(
       `**⚠️ Điều cần lưu ý**\n${vary("caution", [
         "Đừng để {k} kéo bạn lại — đây là điểm cần giữ nhất trong trải bài (lá {n} ở vị trí “{p}”).",
@@ -2286,7 +2360,8 @@ function readingNarrativeVi(r: TarotReading): string {
     );
 
   // Không lặp lại việc cụ thể nếu kết luận đã nêu bước tiếp theo.
-  if (!bank.tip.some(t => conclusion.includes(t)) && !/\btra (het )?no\b/.test(fold(q)) && kind !== "choice") {
+  if (guide) out.push(`**💡 Lời khuyên**\n${guides[guide].step}`);
+  else if (!bank.tip.some(t => conclusion.includes(t)) && !/\btra (het )?no\b/.test(fold(q)) && kind !== "choice") {
     const tip = bank.tip[toneTotal(r.cards) >= 1 ? 0 : 1];
     const outro = (it ? vary(`outro-${it.id}`, it.outro) : vary(`close-${dom}`, MYSTIC_CLOSE[dom])).trim();
     out.push(`**💡 Lời khuyên**\n${tip}\n“${outro}”`);
@@ -2298,13 +2373,6 @@ function readingNarrativeVi(r: TarotReading): string {
   if (it?.invest)
     out.push("💡 Lá bài chỉ để tham khảo tinh thần thôi nha — quyết định bỏ vốn nên dựa trên số liệu thật, tìm hiểu kỹ và hỏi thêm người có kinh nghiệm.");
 
-  // 7) Gợi ý bói tiếp
-  const nx = (it?.next ?? SCENE_NEXT[scene]).filter((x) => x.startsWith("Bói tiếp")).map((x) => `“${x.replace("Bói tiếp: ", "")}”`);
-  out.push(
-    nx.length
-      ? `Nếu muốn, Lomi có thể bói tiếp 3 lá riêng về ${nx.slice(0, 3).join(" / ")} — bấm bên dưới nha. Hoặc gõ “rút thêm” để rút thêm 1 lá làm rõ 🔮`
-      : "Muốn rõ hơn thì gõ “rút thêm” để Lomi rút thêm 1 lá nha 🔮",
-  );
   return out.join("\n\n");
 }
 
@@ -2792,9 +2860,10 @@ function readingCardAtRaw(r: TarotReading, i: number): string | null {
   const pos = r.pos?.[i]?.vi;
   const q = (r.question ?? "").replace(/[?？\s]+$/u, "");
   const sc = cardScore(d);
+  const guide = guideFor(r);
   return [
     `Lá thứ ${i + 1}${pos ? ` nằm ở vị trí **${r.kind === "choice" ? `Nếu chọn “${pos}”` : pos}**` : ""}: **${c.name.vi}** (${c.name.en})${d.rev ? " — ra ngược" : " — ra xuôi"} 🔮`,
     d.rev ? c.rev.vi : c.up.vi,
-    `${q ? `Đặt vào câu hỏi “${q}”: ` : ""}${sc > 0 ? "ở vị trí này lá bài là một tín hiệu thuận." : sc < 0 ? "ở vị trí này lá bài là lời nhắc cẩn thận, chưa phải lúc vội." : "ở vị trí này lá bài để ngỏ — còn tuỳ bước tiếp theo của bạn."}`,
+    guide ? guidedLine(r, guide, i) : `${q ? `Đặt vào câu hỏi “${q}”: ` : ""}${sc > 0 ? "ở vị trí này lá bài là một tín hiệu thuận." : sc < 0 ? "ở vị trí này lá bài là lời nhắc cẩn thận, chưa phải lúc vội." : "ở vị trí này lá bài để ngỏ — còn tuỳ bước tiếp theo của bạn."}`,
   ].join("\n\n");
 }

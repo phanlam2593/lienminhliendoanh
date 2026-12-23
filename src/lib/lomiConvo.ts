@@ -17,7 +17,7 @@ import { DISHES, detectDish, detectSearch, type Dish } from "@/lib/lomiSearch";
 import { expandTeen, isAffirm, isAppish, isDecline, type ChatReply } from "@/lib/lomiChat";
 import { isAskLike, isTalkCont, senseLate, senseState, talkContinue } from "@/lib/lomiSense";
 import { TIP_MENU, socialIntent } from "@/lib/lomiUnderstand";
-import { detectTarot, readingCardAt, readingRecap, tarotCard, type TarotReading } from "@/lib/tarot";
+import { detectTarot, readingCardAt, readingNextStep, readingReason, readingRecap, tarotCard, type TarotReading } from "@/lib/tarot";
 import { findMedTopicId } from "@/lib/lomiMed";
 import { symptomLabel } from "@/lib/lomiSymptoms";
 import { VR, VN } from "@/lib/viMatch";
@@ -436,6 +436,8 @@ export function resolveTurn(q: string, raw: string, c: Convo, opts: { correcting
 
   // 3b) Vừa bói xong, hỏi NGHĨA của chính lá vừa rút ("lá này nghĩa là sao?", "giải thích thêm đi") → giải lá đó, vẫn giữ trải bài
   //     (để câu sau "thế còn tình cảm thì sao?" vẫn là hỏi bài).
+  if (c.reading && /^(?:vay |the )?(?:vi sao|tai sao|sao) (?:ban |lomi |bai )?(?:lai )?(?:ket luan|noi|luan|doc bai) (?:nhu )?(?:vay|the)(?: a| nhi)?$/.test(n))
+    return { kind: "reply", keep: true, why: "tarot:reason", reply: { text: readingReason(c.reading), quick: ["Tóm lại là sao?", "Vậy mình nên làm gì?"] } };
   // 3c) Hỏi lại KẾT LUẬN của trải bài ("vậy chọn A hả?", "tóm lại là sao?", "vậy là có hay không?") → nhắc lại kết luận theo đúng câu hỏi gốc,
   //     không rút bài mới và không đổi câu hỏi.
   if (c.reading && words <= 9 && !detectTarot(q) && (VN(/\b(tóm lại|nói gọn|kết luận|chốt lại|rốt cuộc|nói chung là sao|vậy là sao|vậy là (có|không|nên|được|ổn|tốt|xấu|chưa)|vậy (là )?(có|không) (hả|ha|à|a|nhỉ)|cái nào (tốt|hơn|ổn)|bên nào (tốt|hơn|ổn)|nghiêng về)\b/).test(n) || (c.reading.kind === "choice" && VN(/\b(chọn|nên chọn|vậy chọn|theo) \S+/).test(n) && ask)))
@@ -469,7 +471,7 @@ export function resolveTurn(q: string, raw: string, c: Convo, opts: { correcting
       keep: true,
       why: "tarot:advice",
       reply: {
-        text: `${readingRecap(rd, false)}\n\nLá bài chỉ gợi một góc nhìn để mình ngẫm thôi nha — quyết định vẫn là ở bạn 💚 Thử tự hỏi: điều mình thật sự mong là gì, và bước nhỏ nhất làm được trong tuần này là gì?`,
+        text: readingNextStep(rd),
         quick: ["Rút thêm", "Bói lại"],
       },
     };
