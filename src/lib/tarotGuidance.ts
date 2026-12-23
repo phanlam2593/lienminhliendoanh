@@ -2,7 +2,90 @@
 type Prompt = readonly [string, string];
 type Guide = { intro: string; prompts: readonly [Prompt, Prompt, Prompt]; step: string; follow: string };
 
+type PracticalGuide = Guide & {
+  labels: readonly [string, string, string];
+  ready: string;
+  caution: string;
+  limit: string;
+};
+
+export const practical = {
+  raise: {
+    labels: ["Đóng góp của bạn", "Điều cần chứng minh", "Cách đề xuất"],
+    intro: "Mình cùng xem bạn có gì để đưa vào cuộc trao đổi về lương và cần chuẩn bị thêm điều gì.",
+    prompts: [
+      ["Kết quả nào cho thấy bạn đã làm nhiều hơn phạm vi ban đầu?", "Có phần việc quan trọng nào quản lý chưa nhìn thấy không?"],
+      ["Bạn có thể đo tác động bằng thời gian, chi phí hoặc doanh thu không?", "Nếu ngân sách đang hạn chế, bạn có thể đề nghị xét lại vào thời điểm nào?"],
+      ["Thử mở đầu bằng trách nhiệm mới rồi nêu mức lương mong muốn.", "Hãy hỏi tiêu chí xét tăng lương trước khi đưa ra một con số."],
+    ],
+    ready: "bạn có thể đề nghị một buổi trao đổi về lương",
+    caution: "hãy chuẩn bị bằng chứng về đóng góp trước khi đề xuất tăng lương",
+    limit: "Mức điều chỉnh còn tùy đánh giá của quản lý và ngân sách.",
+    step: "Chọn hai kết quả gần nhất, ghi rõ phần bạn làm và thay đổi đo được sau đó.",
+    follow: "Thử hỏi quản lý “Mình có thể dành 20 phút để trao đổi về trách nhiệm mới và mức lương tương ứng không?”",
+  },
+  exam: {
+    labels: ["Nền tảng hiện tại", "Phần dễ mất điểm", "Cách ôn tập"],
+    intro: "Mình cùng nhìn vào phần đã nắm chắc, lỗi dễ lặp lại và việc nên ưu tiên khi ôn thi.",
+    prompts: [
+      ["Dạng bài nào bạn đã tự giải được mà không cần xem đáp án?", "Bạn đang thiếu kiến thức nền hay chỉ mất bình tĩnh khi làm đề?"],
+      ["Ở lần làm đề gần nhất, bạn còn dư thời gian ở phần nào?", "Bạn thường mất điểm vì đọc sót đề, quên kiến thức hay thiếu thời gian?"],
+      ["Hãy thử làm lại một đề cũ để đo tiến bộ.", "Chia phần khó nhất thành từng dạng nhỏ trước khi luyện cả đề."],
+    ],
+    ready: "bạn có thể chuyển sang luyện đề có bấm giờ",
+    caution: "nên ưu tiên ôn lại dạng bài hay sai trước khi tăng số đề",
+    limit: "Kết quả thi cần đối chiếu với điểm chính thức.",
+    step: "Lấy bài làm gần nhất, đánh dấu ba câu sai và ghi lý do bên cạnh từng câu.",
+    follow: "Ngày mai hãy che lời giải, làm lại các câu đã sai và so thời gian với lần trước.",
+  },
+  debt: {
+    labels: ["Nguồn tiền trả nợ", "Khoản dễ quá hạn", "Kế hoạch thanh toán"],
+    intro: "Mình cùng xem khoản nào đến hạn trước và số tiền thực sự còn lại sau chi phí thiết yếu.",
+    prompts: [
+      ["Sau các chi phí bắt buộc, mỗi tháng bạn còn dư bao nhiêu?", "Khoản thu nào bạn đang trông chờ nhưng chưa chắc nhận đúng hạn?"],
+      ["Có khoản nào cho phép trả trước mà không mất phí không?", "Khoản nào sắp đến hạn hoặc có phí trả chậm cao?"],
+      ["Bạn có thể đặt lịch thanh toán ngay sau ngày nhận lương không?", "Nếu thiếu tiền kỳ tới, hãy liên hệ bên cho vay sớm để hỏi phương án phù hợp."],
+    ],
+    ready: "hãy kiểm tra xem phần tiền dư có đủ trả nợ theo lịch không",
+    caution: "hãy tính phần thiếu hụt trước kỳ trả nợ gần nhất",
+    limit: "Thời gian trả hết nợ phụ thuộc vào dư nợ, lãi suất và số tiền trả mỗi kỳ.",
+    step: "Lập bảng từng khoản nợ, ngày đến hạn, tiền tối thiểu và phí trễ hạn.",
+    follow: "Trừ sinh hoạt phí và các khoản tối thiểu khỏi thu nhập chắc chắn. Nếu còn dư, so lãi suất và phí trả trước để chọn khoản trả thêm.",
+  },
+  capital: {
+    labels: ["Nguồn vốn", "Rủi ro mất vốn", "Điều cần kiểm chứng"],
+    intro: "Mình cùng xem nguồn vốn, mức thiệt hại có thể chịu được và những thông tin còn thiếu.",
+    prompts: [
+      ["Khoản vốn này có tách biệt với tiền sinh hoạt không?", "Nếu cần tiền gấp, bạn có phải bán khi đang lỗ không?"],
+      ["Bạn đã tính cả phí và thời gian rút vốn chưa?", "Nếu mất vốn, bạn có còn đủ tiền cho các khoản đến hạn không?"],
+      ["Hãy đối chiếu thông tin với tài liệu độc lập.", "Khoan chuyển tiền khi chưa rõ điều kiện rút vốn và bên chịu trách nhiệm."],
+    ],
+    ready: "hãy kiểm chứng chi phí và khả năng rút vốn trước khi quyết định",
+    caution: "hãy làm rõ rủi ro mất vốn trước khi cam kết",
+    limit: "Tarot không dự báo lợi nhuận hay xác định khoản đầu tư an toàn.",
+    step: "Thử tính tình huống không có lợi nhuận trong một năm và xem khoản chi nào sẽ bị ảnh hưởng.",
+    follow: "Ghi riêng số vốn có thể mất, phí giao dịch và thời hạn thu hồi. Kiểm tra các con số với nguồn độc lập.",
+  },
+  confess: {
+    labels: ["Điều bạn muốn nói", "Sự thoải mái của cả hai", "Cách bày tỏ"],
+    intro: "Mình cùng xem bạn mong gì khi tỏ tình và cách để người ấy có thể đáp lại một cách thoải mái.",
+    prompts: [
+      ["Bạn muốn chia sẻ cảm xúc hay muốn bắt đầu một mối quan hệ?", "Nếu chưa nhận được câu trả lời ngay, bạn có sẵn lòng chờ không?"],
+      ["Hai người có cùng chủ động dành thời gian cho nhau không?", "Người ấy có từng nói rằng họ cần giữ khoảng cách không?"],
+      ["Hãy chọn lúc cả hai thoải mái và có thể nói riêng.", "Tránh đặt họ vào tình huống phải trả lời trước mặt người khác."],
+    ],
+    ready: "có thể cân nhắc bày tỏ nếu cả hai đều thoải mái",
+    caution: "chưa nên vội tỏ tình khi bạn còn trông đợi một câu trả lời nhất định",
+    limit: "Chỉ người ấy mới có thể cho bạn biết họ có cùng cảm xúc hay không.",
+    step: "Thử viết điều bạn muốn nói trong một câu ngắn, bỏ phần yêu cầu họ trả lời ngay.",
+    follow: "Nếu họ từ chối hoặc đã yêu cầu giữ khoảng cách, hãy tôn trọng lựa chọn đó và dừng lại.",
+  },
+} as const satisfies Record<string, PracticalGuide>;
+
+export type PracticalKey = keyof typeof practical;
+
 export const guides = {
+  ...practical,
   contact: {
     intro: "Mình cùng xem điều khiến bạn muốn liên lạc, điều cần cân nhắc và cách mở lời.",
     prompts: [

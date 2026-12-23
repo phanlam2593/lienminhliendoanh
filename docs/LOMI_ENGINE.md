@@ -264,3 +264,10 @@ Kiểm tra 1.503 thẻ với 11 dạng câu trả lời mỗi thẻ. Trong 12 ch
 - Khi người hỏi cân nhắc nhắn tin trong chuyện tình cảm, ba vị trí lần lượt nói về lý do mở lời, ranh giới và cách tiếp cận. Tách khỏi câu hỏi tái hợp, thời điểm và so sánh hai lựa chọn.
 - `contactDecision` dùng chiều và ý nghĩa của cả ba lá. Nếu có dấu hiệu người kia yêu cầu ngừng liên lạc, ưu tiên ranh giới đó. Kết luận, tóm tắt và bước tiếp theo dùng chung quyết định.
 - Với mạch ba lá thông thường, lá giữa có trở ngại và lá cuối thuận tạo mạch `mixed`. Phần tổng kết nhắc cả điều kiện cần xử lý. Xem `src/test/lomiTarotContact.test.ts`.
+
+### Tarot theo tình huống và độ dài trải bài
+
+- `practicalKey` nhận diện năm dạng câu hỏi về xét lương, ôn thi, trả nợ, vốn đầu tư và tỏ tình sau khi bỏ phần người dùng phủ định. Câu hỏi thời điểm, so sánh, nguyên nhân vẫn đi theo luồng riêng.
+- `practical` trong `src/lib/tarotGuidance.ts` lưu cách đặt tên ba vị trí, câu gợi mở theo chiều hướng lá, kết luận có điều kiện và bước tiếp theo. Trải 1 lá dùng gợi ý hành động. Trải 5 và 10 lá giữ sơ đồ vị trí riêng.
+- Khi xét mức độ sẵn sàng cho các tình huống này và việc liên lạc, `decisionCards` dùng hiện tại, thử thách, bản thân, môi trường và kết quả ở Celtic Cross. Lá hy vọng không đóng vai trò kết quả. Lá làm rõ dùng câu hỏi và hướng dẫn của trải gốc, không tự đổi kết luận.
+- Kiểm thử trong `src/test/lomiTarotPractical.test.ts` đối chiếu lời đọc, giải riêng, rút thêm, tóm tắt và bước tiếp theo trên 1, 3, 5, 10 lá.
