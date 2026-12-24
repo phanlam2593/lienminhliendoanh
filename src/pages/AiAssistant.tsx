@@ -1,4 +1,4 @@
-import { multiPatientReply, selectPatient, type PatientPart } from "@/lib/lomiMultiPatient";
+import { multiPatientReply, childFollowUp, correctedPatient, selectPatient, type PatientPart } from "@/lib/lomiMultiPatient";
 import { namesOtherSite, patientRole, newPatientTurn } from "@/lib/lomiSymptomContext";
 import { healthAnswer, correctedSide, pendingQuestion, type HealthQuestion } from "@/lib/lomiHealthAnswers";
 import { nasalDetail } from "@/lib/lomiNasal";
@@ -2696,7 +2696,9 @@ export function AiChat({
     //   (P0-4: câu kể bị đánh / bị doạ / bị nhốt cũng là câu NGUY HIỂM — không tách vế, không viết lại câu thành "tìm quán cà phê".)
     const danger0 = !forceAi && !en && !!(crisisReply(q, lang) || crisisCheckIn(q) || urgentOf(raw) || redNow || harmOf(raw, fr1));
     if (!forceAi && !en && !crisisReply(q, lang) && !crisisCheckIn(q) && !harmOf(raw, fr1)) {
-      const multiple = multiPatientReply(typed) ?? (lastMsg0?.patients && selectPatient(typed, lastMsg0.patients));
+      const multiple = multiPatientReply(typed) ?? (lastMsg0?.role === "assistant" && !danger0
+        ? correctedPatient(typed, lastMsg0) ?? (lastMsg0.patients && selectPatient(typed, lastMsg0.patients))
+        : undefined);
       if (multiple) {
         topicHit("health");
         return localReply(q, { role: "assistant", local: true, routed: "health-multiple", ...multiple });
@@ -3978,6 +3980,13 @@ export function AiChat({
     const prior = last?.role === "assistant" ? last : undefined;
     const selected = prior?.patients?.find(person => person.role === patientRole(typed));
     const previousAssistant = selected && prior ? { ...prior, patient: selected.role, sx: selected.sx, localSymptom: selected.localSymptom } : prior;
+    if (!forceAi && !en && !danger0 && (!prior?.patients?.length || selected || prior.patient) && !/;|,(?!\d)| còn (?:bé|con) /i.test(typed)) {
+      const child = childFollowUp(typed, previousAssistant);
+      if (child) {
+        topicHit("health");
+        return localReply(q, {role:"assistant", local:true, routed:"health-detail", ...child});
+      }
+    }
     const changedPatient = (previousAssistant?.sx?.length || previousAssistant?.localSymptom || previousAssistant?.urinary || previousAssistant?.healthQuestion)
       && newPatientTurn(typed, previousAssistant.patient);
     const lastA0 = changedPatient ? undefined : previousAssistant;

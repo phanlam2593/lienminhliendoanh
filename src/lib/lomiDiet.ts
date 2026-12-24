@@ -533,7 +533,7 @@ export function dietReply(text: string, prevDiet?: string, inDiet = false): Diet
   if (!d) return null;
   const all = [...d.avoid, ...(d.limit ?? []), ...d.good];
   // Tách tên dịch cơ thể khỏi đồ uống, vẫn giữ món thật ở vế khác.
-  const foodText = text.normalize("NFC").replace(/(?:^|[^\p{L}])nước\s+(?:mũi|bọt|miếng|mắt|tiểu|ối)(?!\p{L})/giu, " ");
+  const foodText = text.normalize("NFC").replace(/(?:^|[^\p{L}])(?:máu\s+cam|nước\s+(?:mũi|bọt|miếng|mắt|tiểu|ối))(?!\p{L})/giu, " ");
   const hit = findItem(foodText, all, condPhrase);
   // Nối tiếp từ tin trước: phải nhắc đúng 1 món hoặc hỏi kiểu "còn … thì sao / ăn gì nữa".
   if (fromPrev && !hit && !VN(/\b(còn gì nữa|ăn gì nữa|kiêng gì nữa|còn nữa|thêm nữa)\b/).test(n)) return null;

@@ -337,3 +337,10 @@ Kiểm tra 1.503 thẻ với 11 dạng câu trả lời mỗi thẻ. Trong 12 ch
 - Lượt trả lời lưu danh sách vai, mô tả và triệu chứng riêng trong `Msg.patients`. Không đưa cả danh sách vào `sx` chung. Khi người dùng chọn một vai, chỉ nối triệu chứng của vai đó. Câu ngắn chưa rõ người như “2 ngày rồi” được hỏi lại.
 - Phạm vi hiện tại là 2–4 vai, tối đa 450 ký tự. Nếu không nhận ra từng vế, nghi là lời kể gián tiếp hoặc không quy được cảnh báo khẩn cho từng người, bộ định tuyến tiếp tục xử lý như trước. Chưa phân biệt hai người cùng cách gọi.
 - `lomiMultiPatient.test.tsx` kiểm tra phân vế, chuyển lượt, ưu tiên nguy cơ và các trường hợp không được tách.
+
+### Phân biệt các bé và sửa người bệnh
+
+- `lomiSymptomContext` dùng cách gọi như “bé lớn”, “con út” hoặc tuổi theo tuần, tháng, năm để phân biệt các bé. Các cụm “2 tháng nay”, “3 tuần qua” không được dùng làm tuổi. Không suy ra “bé út” chính là “bé 2 tuổi”.
+- `lomiMultiPatient` giữ dấu thập phân của nhiệt độ khi tách câu. Khi có tuổi, luật sốt ở trẻ nhỏ được áp dụng riêng cho từng bé. Với chảy máu cam, trẻ dưới 2 tuổi cần được khám theo thẻ `chay-mau-cam`. `lomiDiet` bỏ cụm “máu cam” khi tìm đồ ăn.
+- Sau khi chọn một người, có thể hỏi “còn mẹ tôi thì sao”. Lời đính chính vai chỉ được nhận khi khớp người cũ. Trường hợp trùng người đã có trong danh sách thì hỏi lại để tránh gộp triệu chứng.
+- `lomiSiblings.test.tsx` kiểm tra thay đổi vai, chọn lại người, tuổi và thời gian bị bệnh, dấu hiệu cần khám gấp, phủ định và cách hiểu từ “cam”.
