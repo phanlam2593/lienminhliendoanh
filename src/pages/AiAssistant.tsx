@@ -1,4 +1,5 @@
 import { namesOtherSite } from "@/lib/lomiSymptomContext";
+import { healthAnswer, correctedSide, pendingQuestion, type HealthQuestion } from "@/lib/lomiHealthAnswers";
 import { nasalDetail } from "@/lib/lomiNasal";
 import { activeSigns, coughDetail } from "@/lib/lomiCoughContext";
 import { urinaryReply } from "@/lib/lomiUrinary";
@@ -289,6 +290,7 @@ type Msg = {
   localSymptom?: LocalSymptom;
   painSite?: PainSite;
   urinary?: boolean;
+  healthQuestion?: HealthQuestion;
   sx?: string[]; // triệu chứng cơ thể đã kể (cộng dồn qua các tin) — lib/lomiSymptoms
   mood?: string[]; // cảm giác đã kể (cộng dồn) — lib/lomiSymptoms
   heartDepth?: number; // số lượt đã tâm sự (để đổi cách đáp, nhắc gặp chuyên gia khi cần)
@@ -4009,6 +4011,13 @@ export function AiChat({
     //   11/11 (kiểm toán Lovable, P0-4): câu kể bị đánh / bị doạ / bị nhốt ("bạn trai bảo sẽ đánh nếu mình chia tay, mình đang ở quán cà phê…")
     //   từng bị lớp này gợi ý quán cà phê — có tín hiệu bị hại thì để lớp an toàn (bên dưới) lo.
     if (!forceAi && !en && !crisisReply(q, lang) && !crisisCheckIn(q) && !harmOf(raw, fr1, { inHarm: lastA0?.harm })) {
+      if (lastA?.healthQuestion) {
+        const answer = healthAnswer(typed, lastA.healthQuestion, lastA.sx);
+        if (answer) {
+          topicHit("health");
+          return localReply(q, { role: "assistant", local: true, routed: "health-detail", localSymptom: lastA.localSymptom, ...answer });
+        }
+      }
       const fu = await followUp(q, raw, lastA0, hCtx);
       if (fu) return localReply(q, fu);
     }
@@ -4204,23 +4213,25 @@ export function AiChat({
     }
 
     if (!forceAi && !en && !crisisReply(q, lang) && !harmOf(raw, fr1) && !lastA?.thread) {
-      const pain = painSiteReply(typed, lastA);
-      const local = localSymptomReply(typed, changeSite ? undefined : lastA0);
+      const detailText = lastA?.painSite || lastA?.localSymptom || lastA?.healthQuestion === "nasalSide"
+        ? correctedSide(typed) : typed;
+      const pain = painSiteReply(detailText, lastA);
+      const local = localSymptomReply(detailText, changeSite ? undefined : lastA0);
       const previousInput = msgs[msgs.length - 2];
       const cough = coughDetail(typed, lastA0);
-      const related = cough ?? nasalDetail(typed, lastA0) ?? digestiveReply(typed, lastA0) ?? urinaryReply(typed, lastA0, previousInput?.role === "user" ? previousInput.raw ?? previousInput.content : "");
+      const related = cough ?? nasalDetail(detailText, lastA0) ?? digestiveReply(typed, lastA0) ?? urinaryReply(typed, lastA0, previousInput?.role === "user" ? previousInput.raw ?? previousInput.content : "");
       // Cảnh báo cấp cứu toàn thân vẫn ưu tiên hơn nhắc khám trong ngày.
       if (related && !pain?.urgent && !local?.urgent &&
           (related.content.startsWith("🚨") || (!danger0 && !bodyAlarm(q, lastA?.sx ?? [])))) {
         topicHit("health");
         return localReply(q, { role: "assistant", content: related.content, local: true, routed: "health-detail",
-          health: { label: related.label }, sx: related.sx, med: cough?.med, urinary: related.label === "đường tiểu" });
+          health: { label: related.label }, sx: related.sx, healthQuestion: pendingQuestion(related), med: cough?.med, urinary: related.label === "đường tiểu" });
       }
       const detail = local?.urgent ? local : pain ?? local;
       if (detail && (detail.urgent || (!danger0 && !bodyAlarm(q, lastA?.sx ?? [])))) {
         topicHit("health");
         return localReply(q, { role: "assistant", content: detail.content, local: true, routed: "health-detail",
-          health: { label: detail.label }, sx: detail.sx, localSymptom: detail.localSymptom, painSite: detail === pain ? pain?.painSite : undefined });
+          health: { label: detail.label }, sx: detail.sx, healthQuestion: pendingQuestion(detail), localSymptom: detail.localSymptom, painSite: detail === pain ? pain?.painSite : undefined });
       }
     }
 

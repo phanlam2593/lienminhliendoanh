@@ -1,3 +1,4 @@
+import { asking } from "./lomiHealthAnswers";
 // Dùng chung cách đọc dấu hiệu cho câu đầu và câu bổ sung. Không suy ra
 // tiểu nhiều từ tiểu buốt, cũng không gán máu trong phân cho đường tiểu.
 import { switchesPatient, namesOtherSite } from "./lomiSymptomContext";
@@ -122,9 +123,9 @@ export function urinaryReply(input: string, prev?: Previous, previousInput = "")
     const advice = pain || cloudy
       ? "Có thể liên quan đến nhiễm trùng đường tiểu, nhưng cần khám để tìm nguyên nhân. Uống đủ nước nếu bác sĩ không dặn hạn chế dịch và không tự dùng kháng sinh."
       : "Hãy ghi lại số lần đi, lượng nước tiểu mỗi lần và lượng nước uống. Nếu tình trạng mới xuất hiện, kéo dài hoặc làm gián đoạn giấc ngủ, nên đi khám.";
-    const ask = denied ? "Tình trạng này đã kéo dài bao lâu?" : often && !pain ? "Bạn có khát nhiều hay thấy buốt khi tiểu không?" : "Bạn bị từ khi nào, có sốt hoặc đau hông lưng không?";
-    return reply(`Bạn mô tả **${label}**. ${advice}\n\nKhám gấp nếu sốt, đau lưng, đau bụng dưới hoặc có máu trong nước tiểu. ${ask}`);
+    const ask = denied ? "Tình trạng này đã kéo dài bao lâu?" : often && !pain ? "Bạn có khát nhiều hay thấy buốt khi tiểu không?" : "Bạn có sốt hoặc đau hông lưng không?";
+    return asking(reply(`Bạn mô tả **${label}**. ${advice}\n\nKhám gấp nếu sốt, đau lưng, đau bụng dưới hoặc có máu trong nước tiểu. ${ask}`), denied ? undefined : often && !pain ? "thirstOrPain" : "urinaryWarning");
   }
-  if (foam) return reply("**Nước tiểu có bọt** chưa đủ để kết luận bệnh thận. Nếu bọt xuất hiện thường xuyên hoặc kèm phù, hãy đi khám để bác sĩ cân nhắc xét nghiệm nước tiểu tìm protein. Bạn thấy bọt ở nhiều lần đi tiểu hay chỉ thỉnh thoảng?", false, "");
+  if (foam) return asking(reply("**Nước tiểu có bọt** chưa đủ để kết luận bệnh thận. Nếu bọt xuất hiện thường xuyên hoặc kèm phù, hãy đi khám để bác sĩ cân nhắc xét nghiệm nước tiểu tìm protein. Bạn thấy bọt ở nhiều lần đi tiểu hay chỉ thỉnh thoảng?", false, ""), "foam");
   if (dark) return reply("**Nước tiểu vàng đậm** có thể do uống ít nước. Nếu không phải hạn chế dịch, hãy uống đủ nước và theo dõi. Nếu màu bất thường kéo dài, hãy đi khám. Nếu nước tiểu hồng, đỏ, nâu sẫm hoặc kèm sốt, đau lưng, cần khám trong ngày.");
 }

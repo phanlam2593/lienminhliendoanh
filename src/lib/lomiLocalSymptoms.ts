@@ -1,3 +1,4 @@
+import type { HealthQuestion } from "./lomiHealthAnswers";
 // Dùng câu gốc để giữ dấu ở các cặp bong/bỏng, đầu/đau, môi/mới.
 import { normalizeVi } from "./lomiFaq";
 import { dropNegated } from "./viMatch";
@@ -132,7 +133,7 @@ export function localSymptomReply(input: string, prev?: Previous) {
   const localSymptom: LocalSymptom = site === "head"
     ? { site, side: which, sudden: onset || (ongoingHead && old?.sudden), severe: intense || (ongoingHead && old?.severe) }
     : { site };
-  const answer = (body: string) => ({ content: source ? body + "\n\n📚 Nguồn: NHS – " + source : body, urgent: false, localSymptom, sx: sx ? [sx] : [], label });
+  const answer = (body: string, healthQuestion?: HealthQuestion) => ({ healthQuestion, content: source ? body + "\n\n📚 Nguồn: NHS – " + source : body, urgent: false, localSymptom, sx: sx ? [sx] : [], label });
   if ((duration || doctor || worse) && old) {
     const advice = {
       hand: "Nếu da tay vẫn nứt, rát hoặc tái phát dù đã tránh chất kích ứng, hãy khám da liễu. Có đỏ lan, đau tăng hay rỉ dịch thì khám trong ngày.",
@@ -147,22 +148,22 @@ export function localSymptomReply(input: string, prev?: Previous) {
   }
   if (site === "head") {
     const label = which ? "bên " + which : /thai duong/.test(n) ? "vùng thái dương" : afterHead && !old?.side ? "" : "một bên";
-    if (onsetReply && (onset || intense)) return answer("Đau đầu mới xuất hiện đột ngột hoặc đau nhiều cần được đánh giá ngay. Nếu cơn đau dữ dội đạt đỉnh trong vài giây đến vài phút, hoặc có yếu tay chân, nói khó, gọi 115 ngay. Đau có lên mức nặng nhất ngay từ đầu không?");
-    if (onsetReply) return answer("Cơn đau tăng từ từ vẫn cần khám nếu khác thường hoặc ngày càng nặng. Bạn có buồn nôn, sợ ánh sáng hay đau theo nhịp mạch không?");
+    if (onsetReply && (onset || intense)) return answer("Đau đầu mới xuất hiện đột ngột hoặc đau nhiều cần được đánh giá ngay. Nếu cơn đau dữ dội đạt đỉnh trong vài giây đến vài phút, hoặc có yếu tay chân, nói khó, gọi 115 ngay. Đau có lên mức nặng nhất ngay từ đầu không?", "headPeak");
+    if (onsetReply) return answer("Cơn đau tăng từ từ vẫn cần khám nếu khác thường hoặc ngày càng nặng. Bạn có buồn nôn, sợ ánh sáng hay đau theo nhịp mạch không?", "headFeatures");
     if (nausea) return answer(`Đau đầu ${label} kèm buồn nôn hoặc nhạy với ánh sáng, tiếng động có thể gặp trong **migraine**. Hãy nghỉ ở chỗ tối, yên tĩnh và uống nước. Khám sớm nếu cơn mới xuất hiện, kéo dài hoặc tái diễn. Nếu đau đột ngột dữ dội, yếu liệt hay nói khó, gọi 115 ngay.`);
-    if ((afterHead || correction) && old?.side) return answer(`Đau đầu **${label}** cũng có thể gặp trong migraine. Chỉ đổi bên đau chưa đủ để phân biệt nguyên nhân. Nếu kiểu đau thay đổi rõ so với trước, hãy đi khám sớm. Cơn đau có theo nhịp mạch hay kèm buồn nôn không?`);
+    if ((afterHead || correction) && old?.side) return answer(`Đau đầu **${label}** cũng có thể gặp trong migraine. Chỉ đổi bên đau chưa đủ để phân biệt nguyên nhân. Nếu kiểu đau thay đổi rõ so với trước, hãy đi khám sớm. Cơn đau có theo nhịp mạch hay kèm buồn nôn không?`, "headFeatures");
     return answer(`**Đau đầu ${label}** có thể gặp trong đau nửa đầu (migraine), nhất là khi đau theo nhịp mạch, buồn nôn hoặc sợ ánh sáng. Vị trí trái hay phải chưa đủ để xác định bệnh.\n\nNếu đau nhẹ, thử nghỉ ở nơi yên tĩnh, uống đủ nước và tránh bỏ bữa. Khám sớm nếu đau tăng, tái diễn hoặc khác thường. **Gọi 115 ngay** nếu đau đột ngột dữ dội, yếu một bên, nói khó hoặc mất thị lực.\n\nCơn đau bắt đầu từ khi nào, đột ngột hay từ từ?`);
   }
   if (site === "gum" && brushing && n.includes("tu chay"))
     return answer("Nếu nướu tự chảy máu cả khi không đánh răng, hãy đi khám sớm, nhất là khi dễ bầm tím hoặc chảy máu ở nơi khác. Nếu máu ra nhiều, không cầm được hoặc choáng, đi cấp cứu ngay.");
   if (site === "gum") return answer(brushing
     ? "Dù chỉ chảy máu khi đánh răng, bạn vẫn nên khám nha sĩ để kiểm tra viêm nướu. Chải nhẹ bằng bàn chải mềm và làm sạch kẽ răng mỗi ngày."
-    : "**Chảy máu chân răng** thường liên quan đến viêm nướu do mảng bám. Bạn nên đặt lịch khám nha sĩ. Vẫn chải nhẹ bằng kem có fluoride hai lần mỗi ngày và vệ sinh kẽ răng.\n\nNếu nướu rất đau, sưng nhiều hoặc răng lung lay, cần khám nha sĩ gấp. Nếu máu chảy nhiều không cầm được, đi cấp cứu ngay.\n\nMáu chỉ chảy khi đánh răng hay tự chảy cả lúc nghỉ?");
+    : "**Chảy máu chân răng** thường liên quan đến viêm nướu do mảng bám. Bạn nên đặt lịch khám nha sĩ. Vẫn chải nhẹ bằng kem có fluoride hai lần mỗi ngày và vệ sinh kẽ răng.\n\nNếu nướu rất đau, sưng nhiều hoặc răng lung lay, cần khám nha sĩ gấp. Nếu máu chảy nhiều không cầm được, đi cấp cứu ngay.\n\nMáu chỉ chảy khi đánh răng hay tự chảy cả lúc nghỉ?", brushing ? undefined : "gumTrigger");
   if (site === "hand" && handDetail && !skin)
     return answer("Ngứa hoặc mụn nước ở tay có thể gặp trong viêm da. Tránh gãi hay chọc vỡ mụn nước. Nếu rỉ dịch, có mủ, đau tăng hoặc đỏ lan, đi khám trong ngày. Nếu tái phát, nên khám da liễu.");
   if (site === "hand") return answer(irritant
     ? "Nước rửa chén và xà phòng có thể kích ứng da tay. Thử đeo găng khi rửa, tháo ra nếu đọng mồ hôi, lau khô nhẹ và dưỡng ẩm sau đó."
-    : "**Bong tróc da tay** có thể do da khô hoặc viêm da tiếp xúc, nhất là khi hay rửa tay, rửa chén hoặc dùng chất tẩy.\n\nTránh chất nghi gây kích ứng, dùng sản phẩm rửa dịu nhẹ, thoa kem dưỡng ẩm sau khi rửa và đeo găng khi làm việc ướt. Nếu kéo dài hoặc hay tái phát, nên khám da liễu. Khám sớm nếu đau tăng, đỏ lan hoặc rỉ dịch.\n\nBạn có ngứa, nứt rát hay nổi mụn nước không?");
+    : "**Bong tróc da tay** có thể do da khô hoặc viêm da tiếp xúc, nhất là khi hay rửa tay, rửa chén hoặc dùng chất tẩy.\n\nTránh chất nghi gây kích ứng, dùng sản phẩm rửa dịu nhẹ, thoa kem dưỡng ẩm sau khi rửa và đeo găng khi làm việc ướt. Nếu kéo dài hoặc hay tái phát, nên khám da liễu. Khám sớm nếu đau tăng, đỏ lan hoặc rỉ dịch.\n\nBạn có ngứa, nứt rát hay nổi mụn nước không?", irritant ? undefined : "handFeatures");
   if (site === "foot") return answer("**Bong da chân** có thể do khô da hoặc kích ứng. Nếu ngứa, trắng da và nứt ở kẽ ngón, cũng có thể là nấm chân. Lau khô kỹ các kẽ, thay tất sạch hằng ngày và không dùng chung khăn. Nên khám nếu không đỡ hoặc có tiểu đường. Nếu chân nóng đỏ, sưng đau, hãy đi khám ngay.");
   if (site === "mouth") return answer("**Nhiệt miệng** thường là vết loét nhỏ trong miệng, có thể do cắn vào má hoặc cọ xát. Đa số tự lành sau 1–2 tuần. Ăn mềm, tránh đồ cay, chua và dùng bàn chải mềm. Khám nha sĩ hoặc bác sĩ nếu loét quá 3 tuần, vết loét khác thường, chảy máu hoặc ngày càng đau đỏ.");
   return answer("**Môi khô nứt** có thể liên quan đến thời tiết khô lạnh hoặc thói quen liếm môi. Thử dùng son dưỡng không hương liệu, uống đủ nước, tránh liếm hay bóc da môi. Nếu môi nóng, đau, sưng hoặc không cải thiện, hãy đi khám.");

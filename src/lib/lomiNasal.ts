@@ -1,3 +1,4 @@
+import { asking } from "./lomiHealthAnswers";
 import { switchesPatient } from "./lomiSymptomContext";
 import { dropNegated } from "./viMatch";
 
@@ -28,11 +29,11 @@ export function nasalDetail(input: string, prev?: Previous) {
     return reply("Nghẹt hoặc chảy mũi kèm " + (pressure ? "**đau vùng má hoặc trán**" : "**giảm khứu giác**") + " có thể gặp khi viêm xoang. Nếu đau tăng, sốt cao hoặc rất mệt, hãy đi khám ngay. Nếu sưng quanh mắt hay nhìn mờ, đến cấp cứu. Bạn bị bao lâu rồi?");
   if (/đau|sốt|mắt|tai|họng|đờm|nước tiểu|nước mắt/.test(t)) return;
   if (side && stuffy)
-    return reply("Bạn mô tả **nghẹt mũi bên " + side + "**. Nếu nghẹt cố định một bên kéo dài, tái diễn hoặc kèm dịch hôi, máu, nên khám tai mũi họng. Bạn nghẹt liên tục bên này hay luân phiên hai bên?");
+    return asking(reply("Bạn mô tả **nghẹt mũi bên " + side + "**. Nếu nghẹt cố định một bên kéo dài, tái diễn hoặc kèm dịch hôi, máu, nên khám tai mũi họng. Bạn nghẹt liên tục bên này hay luân phiên hai bên?"), "nasalSide");
   const color = t.match(/(?:nước|dịch) mũi (?:có |màu |hơi |đặc |loãng )*(xanh|vàng|trong|trắng)(?= |$)/)?.[1]
     ?? (colorOnly.test(t) ? t.match(/xanh|vàng|trong|trắng/)?.[0] : undefined);
   if (color === "trong" && (/ngứa mũi|hắt hơi/.test(t) || before?.sx?.includes("sneeze")))
     return { ...reply("**Nước mũi trong kèm hắt hơi hoặc ngứa mũi** có thể gặp khi dị ứng. Để ý xem có liên quan đến bụi, phấn hoa hay thú nuôi không. Tránh tác nhân nghi ngờ và khám nếu triệu chứng kéo dài hoặc ảnh hưởng giấc ngủ."), sx: [...sx, ...(/hắt hơi/.test(t) || before?.sx?.includes("sneeze") ? ["sneeze"] : [])] };
   if (color)
-    return reply("Bạn mô tả **dịch mũi " + color + "**. Chỉ dựa vào màu dịch chưa thể kết luận viêm xoang hay cần kháng sinh. Có thể dùng nước muối sinh lý dạng xịt và tránh khói thuốc. Nếu đau mặt tăng, sốt cao hoặc rất mệt, hãy đi khám sớm. Bạn có đau vùng má hoặc trán không?");
+    return asking(reply("Bạn mô tả **dịch mũi " + color + "**. Chỉ dựa vào màu dịch chưa thể kết luận viêm xoang hay cần kháng sinh. Có thể dùng nước muối sinh lý dạng xịt và tránh khói thuốc. Nếu đau mặt tăng, sốt cao hoặc rất mệt, hãy đi khám sớm. Bạn có đau vùng má hoặc trán không?"), "facePressure");
 }

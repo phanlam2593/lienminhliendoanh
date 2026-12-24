@@ -317,3 +317,10 @@ Kiểm tra 1.503 thẻ với 11 dạng câu trả lời mỗi thẻ. Trong 12 ch
 - `lomiDiet.findItem` nhận phần câu đã bỏ các cụm chỉ dịch cơ thể. “Nước mũi” không được tính là đồ uống, còn “uống nước” ở vế khác vẫn được xét.
 - `lomiNasal` nối mô tả màu dịch, bên nghẹt và đau vùng má hoặc trán với ngữ cảnh mũi. `lomiCoughContext` hỏi lại nếu người dùng chỉ nói màu khi trước đó có cả đờm và triệu chứng mũi. Không dựa vào màu để kết luận cần kháng sinh.
 - `lomiFaceSymptoms` giữ hướng dẫn riêng cho chảy máu cam tái diễn và bổ sung bên chảy máu. `lomiNoseContext.test.tsx` kiểm tra hội thoại và các trường hợp phủ định, đổi người, nhầm đồ uống.
+
+### Trả lời câu hỏi làm rõ triệu chứng
+
+- `Msg.healthQuestion` lưu loại câu hỏi vừa đặt. `lomiHealthAnswers` chỉ đọc câu đáp ngắn ở lượt liền sau, trước bộ xử lý câu nối chung. Khi cần hỏi thêm, câu trả lời thiết lập loại câu hỏi mới. Không dò lại văn bản tư vấn hoặc lấy dấu hiệu trong lời cảnh báo làm dữ kiện.
+- Cùng câu “có” mang nghĩa khác nhau khi hỏi về lượng nước tiểu, dấu hiệu kèm đau đầu hoặc tiểu buốt. Với câu hỏi nhiều lựa chọn, Lomi có thể hỏi rõ hơn. “Có máu”, “khó thở”, đổi người hay đổi chủ đề được chuyển cho các luật chuyên biệt.
+- `correctedSide` chỉ rút gọn lời sửa bên đứng riêng khi đã biết vị trí đang hỏi. Giữ nguyên câu có thêm triệu chứng để kiểm tra nguy cơ.
+- `lomiHealthAnswers.test.tsx` kiểm tra trực tiếp và qua hội thoại nhiều lượt về tiêu hóa, đường tiểu, nghẹt mũi, đau đầu, da tay, răng miệng và sửa bên đau.

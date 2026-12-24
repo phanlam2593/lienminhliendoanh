@@ -1,3 +1,4 @@
+import { asking } from "./lomiHealthAnswers";
 import { switchesPatient, namesOtherSite } from "./lomiSymptomContext";
 import { dropNegated } from "./viMatch";
 
@@ -45,13 +46,13 @@ export function digestiveReply(input: string, prev?: Previous) {
     return reply("⚠️ **Khó nuốt hoặc nuốt nghẹn** cần đi khám sớm trong ngày, kể cả khi có ợ chua. Đừng cố nuốt miếng thức ăn đang mắc. Nếu không nuốt được nước bọt hoặc khó thở, gọi 115 ngay.", [], "khó nuốt");
   if (/ăn gì|uống gì|kiêng|thuốc|là gì|có lây|trẻ|em bé|sơ sinh/.test(t)) return;
   if (diarrhea && /^(?:mình |em |tôi |dạ )*(?:không|chưa|ko) (?:hề |thấy |có |lẫn |ra )*máu(?: đâu| ạ)?[.! ]*$/.test(raw))
-    return reply("Bạn chưa thấy máu trong phân. Khi tiêu chảy, hãy tiếp tục bù nước bằng oresol pha theo hướng dẫn trên gói. Nếu tiểu ít hoặc nôn không giữ được nước, cần khám gấp. Bạn còn uống được nước và đi tiểu bình thường không?", ["diarrhea"]);
+    return asking(reply("Bạn chưa thấy máu trong phân. Khi tiêu chảy, hãy tiếp tục bù nước bằng oresol pha theo hướng dẫn trên gói. Nếu tiểu ít hoặc nôn không giữ được nước, cần khám gấp. Bạn còn uống được nước và đi tiểu bình thường không?", ["diarrhea"]), "hydration");
   if (watery.test(t) && !t.includes("toàn nước"))
     return reply("Đi ngoài ra nước dễ gây **mất nước**. Nhấp từng ngụm oresol pha đúng hướng dẫn trên gói. Đi khám gấp nếu tiểu ít, nôn không giữ được nước, phân có máu hoặc đau bụng nhiều. Bạn đi mấy lần và từ khi nào?", ["diarrhea"]);
   if (blocked.test(raw) && !loose && !/nôn|ói|đau dữ|đau nhiều|máu|sốt/.test(t))
     return reply("Chưa đi ngoài được có thể do **táo bón**. Nếu vẫn xì hơi được và không đau nhiều hay nôn, hãy uống đủ nước, tăng chất xơ từ từ và đi lại nhẹ. Khám nếu kéo dài hoặc tái diễn. Nếu bí cả xì hơi, bụng chướng đau hoặc nôn, đi cấp cứu ngay.", ["constip"]);
   if (repeated.test(t) && !loose && !stopped && !/máu|phân đen|đau|sốt/.test(t))
-    return reply("Bạn đi ngoài phân vẫn thành khuôn hay phân lỏng, toàn nước? Chỉ dựa vào số lần thì chưa biết có tiêu chảy hay không.", []);
+    return asking(reply("Bạn đi ngoài phân vẫn thành khuôn hay phân lỏng, toàn nước? Chỉ dựa vào số lần thì chưa biết có tiêu chảy hay không.", []), "stool");
   if (!loose && !stopped && /ợ hơi/.test(t) && !/ợ chua|nóng rát|đau|nôn|máu/.test(t))
     return reply("**Ợ hơi** có thể do nuốt nhiều không khí khi ăn nhanh hoặc uống nước có ga. Thử ăn chậm, chia nhỏ bữa. Nếu kéo dài hoặc kèm sụt cân, nên đi khám. Bạn có thấy vị chua hoặc nóng rát sau xương ức không?", []);
   if (/ợ chua/.test(t) && previous("bloat", "kho-tieu"))
