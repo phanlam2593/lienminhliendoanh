@@ -1,3 +1,4 @@
+import { multiPatientReply, selectPatient, type PatientPart } from "@/lib/lomiMultiPatient";
 import { namesOtherSite, patientRole, newPatientTurn } from "@/lib/lomiSymptomContext";
 import { healthAnswer, correctedSide, pendingQuestion, type HealthQuestion } from "@/lib/lomiHealthAnswers";
 import { nasalDetail } from "@/lib/lomiNasal";
@@ -291,6 +292,7 @@ type Msg = {
   painSite?: PainSite;
   urinary?: boolean;
   patient?: string;
+  patients?: PatientPart[];
   healthQuestion?: HealthQuestion;
   sx?: string[]; // triệu chứng cơ thể đã kể (cộng dồn qua các tin) — lib/lomiSymptoms
   mood?: string[]; // cảm giác đã kể (cộng dồn) — lib/lomiSymptoms
@@ -911,7 +913,7 @@ export function AiChat({
     const original = topicMessage;
     if (original) add = add.map((m) => m.role === "user" ? { ...m, content: original, startsTopic: true } : m);
     if (add[0]?.role === "user" && add[1]?.role === "assistant" && (add[1].sx || add[1].health || add[1].med)) {
-      const patient = patientRole(add[0].raw ?? add[0].content) ?? (!original ? history.at(-1)?.patient : undefined);
+      const patient = add[1].patient ?? patientRole(add[0].raw ?? add[0].content) ?? (!original ? history.at(-1)?.patient : undefined);
       if (patient) add = add.map((m, i) => i === 1 ? { ...m, patient } : m);
     }
     const next = [...history, ...add];
@@ -1155,7 +1157,7 @@ export function AiChat({
     const nr = ` ${normalizeVi(raw)} `;
     const w = raw.trim().split(/\s+/).length;
     const prevA = msgs.filter((m) => m.role === "assistant").slice(-2).reverse();
-    const prevU = msgs.filter((m) => m.role === "user").slice(-3).reverse();
+    const prevU = msgs.filter((m, i) => m.role === "user" && !msgs[i + 1]?.patients).slice(-3).reverse();
     // 31/10 (list 7): vừa trả lời một câu hỏi app mà hỏi "cái đó nằm chỗ nào", "chỗ đó đặt xe ntn" → nói lại đúng câu đó (hoặc ý nối)
     if (lastA0?.faqId && w <= 9 && VN(/\b(cái đó|nó|chỗ đó|cái này|vụ đó)\b/).test(nr)) {
       const af = appFollow(raw, lastA0.faqId, msgs.filter((m) => m.role === "assistant").slice(-4).map((m) => m.faqId).filter(Boolean) as string[]);
@@ -2693,6 +2695,13 @@ export function AiChat({
     }
     //   (P0-4: câu kể bị đánh / bị doạ / bị nhốt cũng là câu NGUY HIỂM — không tách vế, không viết lại câu thành "tìm quán cà phê".)
     const danger0 = !forceAi && !en && !!(crisisReply(q, lang) || crisisCheckIn(q) || urgentOf(raw) || redNow || harmOf(raw, fr1));
+    if (!forceAi && !en && !crisisReply(q, lang) && !crisisCheckIn(q) && !harmOf(raw, fr1)) {
+      const multiple = multiPatientReply(typed) ?? (lastMsg0?.patients && selectPatient(typed, lastMsg0.patients));
+      if (multiple) {
+        topicHit("health");
+        return localReply(q, { role: "assistant", local: true, routed: "health-multiple", ...multiple });
+      }
+    }
     // 06/12 (vòng 5): NHỜ VIẾT lời xin lỗi khách, phản hồi đánh giá, caption, mô tả món, lời chúc khai trương… (lib/lomiWrite — mẫu có chỗ trống)
     if (!ro && !forceAi && !en && !danger0) {
       const wr = writeReply(typed);
@@ -3966,7 +3975,9 @@ export function AiChat({
     setInput("");
     const last = msgs[msgs.length - 1];
     // Tách người trước khi ghép triệu chứng, kể cả ở bộ hỏi tiếp chung.
-    const previousAssistant = last?.role === "assistant" ? last : undefined;
+    const prior = last?.role === "assistant" ? last : undefined;
+    const selected = prior?.patients?.find(person => person.role === patientRole(typed));
+    const previousAssistant = selected && prior ? { ...prior, patient: selected.role, sx: selected.sx, localSymptom: selected.localSymptom } : prior;
     const changedPatient = (previousAssistant?.sx?.length || previousAssistant?.localSymptom || previousAssistant?.urinary || previousAssistant?.healthQuestion)
       && newPatientTurn(typed, previousAssistant.patient);
     const lastA0 = changedPatient ? undefined : previousAssistant;
@@ -4231,7 +4242,7 @@ export function AiChat({
         ? correctedSide(typed) : typed;
       const pain = painSiteReply(detailText, lastA);
       const local = localSymptomReply(detailText, changeSite ? undefined : lastA0);
-      const previousInput = changedPatient ? undefined : msgs[msgs.length - 2];
+      const previousInput = changedPatient || prior?.patients ? undefined : msgs[msgs.length - 2];
       const cough = coughDetail(typed, lastA0);
       const related = cough ?? nasalDetail(detailText, lastA0) ?? digestiveReply(typed, lastA0) ?? urinaryReply(typed, lastA0, previousInput?.role === "user" ? previousInput.raw ?? previousInput.content : "");
       // Cảnh báo cấp cứu toàn thân vẫn ưu tiên hơn nhắc khám trong ngày.

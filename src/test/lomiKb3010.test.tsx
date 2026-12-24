@@ -651,7 +651,10 @@ describe("30/10 — trả lời qua khung chat", () => {
     // Hai người, hai chuyện → không gộp thành một người bị cả hai
     const p2 = await last(["con tôi bị sốt còn tôi bị ho"]);
     expect(p2.content).not.toMatch(/bé đang có: \*\*sốt và ho/);
-    expect(p2.content).toMatch(/Còn ý/);
+    // Trả lời trực tiếp cả hai người, thay cho nhắc bấm vào ý thứ hai.
+    expect(p2.content).toMatch(/\*\*Con bạn\*\* — sốt\. Đo nhiệt độ/);
+    expect(p2.content).toMatch(/\*\*Bạn\*\* — ho\. Tránh khói thuốc/);
+    expect(p2.sx).toBeUndefined();
     // Hai bệnh hỏi ăn chung → đặt cạnh nhau phần ăn uống của từng bệnh
     const dz = await last(["mẹ tôi bị tiểu đường, bố tôi bị gout, nấu món gì cho cả hai"]);
     expect(dz.content).toMatch(/tiểu đường/i);

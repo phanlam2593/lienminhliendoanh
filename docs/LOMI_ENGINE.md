@@ -329,4 +329,11 @@ Kiểm tra 1.503 thẻ với 11 dạng câu trả lời mỗi thẻ. Trong 12 ch
 
 - `lomiSymptomContext.patientRole` nhận dạng cách gọi ở đầu câu như “mẹ tôi”, “chị gái em”, “còn tôi thì…”. `Msg.patient` chỉ ghi vai xưng hô trên lượt sức khỏe, không ghi tên. Câu không nêu người mới có thể tiếp tục vai ở lượt trước.
 - `newPatientTurn` tách ngữ cảnh khi đổi người và nêu triệu chứng, trước khi nối câu hỏi chung. Các luật chuyên biệt cũng so sánh vai để tránh gộp sốt của người này với chảy máu của người khác. Khi vẫn kể về cùng người, kiểm tra dấu hiệu đường tiểu hoặc mất nước cần khám gấp trước khi đáp lời hỏi thăm.
-- `lomiPatient.test.tsx` kiểm tra cả chuyển người và giữ người qua nhiều lượt. Vai xưng hô không phân biệt hai người được gọi giống nhau và không tự tách nhiều người trong cùng một câu.
+- `lomiPatient.test.tsx` kiểm tra cả chuyển người và giữ người qua nhiều lượt. Vai xưng hô không phân biệt hai người được gọi giống nhau.
+
+### Nhiều người trong cùng tin nhắn
+
+- `lomiMultiPatient` tách các vế có chủ ngữ rõ, gom lại khi cùng vai (ví dụ “mẹ tôi” và “má tôi”). Từng người được kiểm tra riêng bằng các luật triệu chứng và cảnh báo hiện có. Người cần xử trí gấp được nêu trước.
+- Lượt trả lời lưu danh sách vai, mô tả và triệu chứng riêng trong `Msg.patients`. Không đưa cả danh sách vào `sx` chung. Khi người dùng chọn một vai, chỉ nối triệu chứng của vai đó. Câu ngắn chưa rõ người như “2 ngày rồi” được hỏi lại.
+- Phạm vi hiện tại là 2–4 vai, tối đa 450 ký tự. Nếu không nhận ra từng vế, nghi là lời kể gián tiếp hoặc không quy được cảnh báo khẩn cho từng người, bộ định tuyến tiếp tục xử lý như trước. Chưa phân biệt hai người cùng cách gọi.
+- `lomiMultiPatient.test.tsx` kiểm tra phân vế, chuyển lượt, ưu tiên nguy cơ và các trường hợp không được tách.
