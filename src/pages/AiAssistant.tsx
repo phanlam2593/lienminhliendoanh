@@ -1,3 +1,5 @@
+import { urinaryReply } from "@/lib/lomiUrinary";
+import { digestiveReply } from "@/lib/lomiDigestive";
 import { painSiteReply, type PainSite } from "@/lib/lomiPainSite";
 import { localSymptomReply, type LocalSymptom } from "@/lib/lomiLocalSymptoms";
 import { list3Reply } from "@/lib/lomiList3";
@@ -283,6 +285,7 @@ type Msg = {
   story?: string; // câu người dùng kể mở đầu câu chuyện đang tâm sự (để Lomi nhắc lại, không lạc mạch)
   localSymptom?: LocalSymptom;
   painSite?: PainSite;
+  urinary?: boolean;
   sx?: string[]; // triệu chứng cơ thể đã kể (cộng dồn qua các tin) — lib/lomiSymptoms
   mood?: string[]; // cảm giác đã kể (cộng dồn) — lib/lomiSymptoms
   heartDepth?: number; // số lượt đã tâm sự (để đổi cách đáp, nhắc gặp chuyên gia khi cần)
@@ -4195,6 +4198,15 @@ export function AiChat({
     if (!forceAi && !en && !crisisReply(q, lang) && !harmOf(raw, fr1) && !lastA?.thread) {
       const pain = painSiteReply(typed, lastA);
       const local = localSymptomReply(typed, changeSite ? undefined : lastA0);
+      const previousInput = msgs[msgs.length - 2];
+      const related = digestiveReply(typed, lastA0) ?? urinaryReply(typed, lastA0, previousInput?.role === "user" ? previousInput.raw ?? previousInput.content : "");
+      // Cảnh báo cấp cứu toàn thân vẫn ưu tiên hơn nhắc khám trong ngày.
+      if (related && !pain?.urgent && !local?.urgent &&
+          (related.content.startsWith("🚨") || (!danger0 && !bodyAlarm(q, lastA?.sx ?? [])))) {
+        topicHit("health");
+        return localReply(q, { role: "assistant", content: related.content, local: true, routed: "health-detail",
+          health: { label: related.label }, sx: related.sx, urinary: related.label === "đường tiểu" });
+      }
       const detail = local?.urgent ? local : pain ?? local;
       if (detail && (detail.urgent || (!danger0 && !bodyAlarm(q, lastA?.sx ?? [])))) {
         topicHit("health");

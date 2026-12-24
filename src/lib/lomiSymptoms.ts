@@ -88,16 +88,16 @@ const SYMPTOMS: Sym[] = [
   { id: "rightlow", label: "đau bụng dưới bên phải", re: VN(/\b((?:bên )?phải (?:phía )?dưới bụng|dưới (?:bên )?phải (?:vùng )?bụng|bụng (?:bên |phía bên )?phải,? (?:phía |ở )?dưới|bụng (?:phía )?dưới,? (?:bên |phía )?phải|đau bụng dưới bên phải|đau (?:ở |vùng )?(?:hố chậu|hochaux) phải|đau bụng phải|đau bụng (ở |phía )?bên phải|đau (phía |vùng )?bụng dưới phải|đau bên phải bụng|đau quanh rốn rồi lan xuống bên phải)\b/), red: "đau bụng dưới bên phải (cần loại trừ viêm ruột thừa)" },
   { id: "diarrhea", label: "tiêu chảy", re: VN(/\b(tiêu chảy|đi ngoài nhiều|phân lỏng|đi cầu nhiều|đi toilet liên tục|đau bụng đi ngoài)\b/) },
   { id: "constip", label: "táo bón", re: VN(/\b(táo bón|khó đi ngoài|lâu không đi ngoài|phân cứng|đi cầu khó)\b/) },
-  { id: "bloodstool", label: "đi ngoài ra máu / phân đen", re: VN(/\b(đi ngoài ra máu|phân có máu|phân đen|đi cầu ra máu)\b/), red: "đi ngoài ra máu hoặc phân đen" },
-  { id: "analpain", label: "đau / sưng hậu môn", re: VN(/\b(đau hậu môn|sưng hậu môn|ngứa hậu môn|có cục ở hậu môn|bị trĩ|nội trĩ|ngoại trĩ)\b/) },
+  { id: "bloodstool", label: "đi ngoài ra máu / phân đen", re: VN(/\b((?:đi ngoài|đi cầu|đi tiêu|đại tiện) (?:có |ra |lẫn )máu|phân (?:có |lẫn |dính )máu|phân đen)\b/), red: "đi ngoài ra máu hoặc phân đen" },
+  { id: "analpain", label: "đau / sưng hậu môn", re: VN(/\b(đau hậu môn|rát hậu môn|sưng hậu môn|ngứa hậu môn|có cục ở hậu môn|bị trĩ|nội trĩ|ngoại trĩ)\b/) },
   { id: "noappetite", label: "chán ăn", re: VN(/\b(chán ăn|ăn không ngon|biếng ăn|không muốn ăn)\b/) },
   { id: "yellow", label: "vàng da / vàng mắt", re: VN(/^(?!.*\b(luộc|nướng|chiên|rán|quay|hấp|giòn|(gà|vịt|ngỗng|heo|cá) (\S+ )?da vàng)\b).*\b(vàng da|da vàng|vàng mắt|mắt (hơi |bị |có vẻ |thấy )?vàng|(lòng|tròng) trắng (của )?mắt( \S+){0,2} vàng|nước tiểu sẫm)\b/) }, // 04/12: "luộc gà da vàng giòn" là nấu ăn
   { id: "afterfood", label: "khó chịu sau khi ăn", re: VN(/\b(sau khi ăn|ăn xong|ăn đồ ăn lạ|ăn đồ sống|ăn hải sản|ăn quán|ăn đồ để lâu|ăn ốc|ăn gỏi|ăn tiết canh|ăn đồ để qua đêm|ăn vỉa hè|ăn đồ lạ|ăn nhầm)\b/) },
   { id: "skipmeal", label: "hay bỏ bữa", re: VN(/\b(bỏ bữa|bỏ ăn sáng|nhịn ăn sáng|không ăn sáng|ăn uống thất thường|ăn không đúng bữa)\b/) },
   // Tiết niệu, sinh dục
-  { id: "painpee", label: "tiểu buốt, tiểu rắt", re: VN(/\b(tiểu buốt|tiểu rát|tiểu gắt|tiểu đau|buốt khi tiểu|nóng rát khi tiểu|đi tiểu nhiều lần mà ít|tiểu không hết|tiểu không hết bãi|tiểu (xong|rồi) (mà )?vẫn (\S+ ){0,3}(còn nước tiểu|buồn tiểu|muốn tiểu|mắc tiểu)|còn cảm giác (\S+ ){0,2}(nước tiểu|buồn tiểu))\b/) },
-  { id: "peemuch", label: "tiểu nhiều", re: VN(/\b(tiểu nhiều|đi tiểu nhiều|tiểu đêm|hay đi tiểu|tiểu liên tục)\b/) },
-  { id: "bloodpee", label: "tiểu ra máu", re: VN(/\b(tiểu ra máu|nước tiểu đỏ|nước tiểu có máu)\b/) },
+  { id: "painpee", label: "tiểu buốt, tiểu rắt", re: VN(/\b(tiểu (?:bị |thấy )?(?:buốt|rát|gắt|rắt|đau)|(?:buốt|rát|đau) khi (?:đi )?tiểu|đi tiểu nhiều lần mà ít|tiểu không hết|tiểu không hết bãi|tiểu (xong|rồi) (mà )?vẫn (\S+ ){0,3}(còn nước tiểu|buồn tiểu|muốn tiểu|mắc tiểu)|còn cảm giác (\S+ ){0,2}(nước tiểu|buồn tiểu))\b/) },
+  { id: "peemuch", label: "tiểu nhiều", re: VN(/\b(tiểu nhiều|đi tiểu nhiều|tiểu đêm|hay đi tiểu|tiểu liên tục|đêm (?:đi )?tiểu (?:\d+|ba|bốn|năm) lần)\b/) },
+  { id: "bloodpee", label: "tiểu ra máu", re: VN(/\b(tiểu ra máu|nước tiểu (?:màu )?(?:đỏ|hồng|nâu sẫm)|nước tiểu (?:có|lẫn) máu)\b/) },
   { id: "flankpain", label: "đau lưng vùng hông / thắt lưng một bên", re: VN(/\b(đau (?:hông|hongx) lưng|đau (?:hông|hongx) (bên|phải|trái|một bên)|đau hongx|đau thận|đau vùng thận|đau quặn thận|đau lưng lan xuống bụng|đau một bên hông)\b/) },
   // Cơ xương khớp
   { id: "backpain", label: "đau lưng", re: VN(/\b(đau lưng|mỏi lưng|đau thắt lưng|đau cột sống|cứng lưng)\b/) },
@@ -830,6 +830,8 @@ function negatedSym(s: string, re: RegExp): boolean {
 }
 /** Triệu chứng trong câu, đã bỏ cụm chung bị cụm cụ thể bao hàm và triệu chứng bị phủ nhận. */
 function symptomsIn(n: string): { ids: string[]; implied: Set<string>; negated: Set<string> } {
+  // "Không tiểu ra máu" phủ định dấu hiệu, khác "không tiểu được".
+  n = n.replace(/\b(?:khong|chua|ko) (?:he |con )?(?:di )?(?:tieu|dai) (?:ra mau|buot|rat|nhieu)\b/g, " ");
   const pad = ` ${n} `;
   let ids = found(SYMPTOMS, n).map((s) => s.id);
   ids = Array.from(new Set(ids));

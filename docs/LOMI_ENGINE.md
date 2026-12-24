@@ -292,3 +292,10 @@ Kiểm tra 1.503 thẻ với 11 dạng câu trả lời mỗi thẻ. Trong 12 ch
 - “Dưới bên phải” chỉ gợi vị trí bụng khi người dùng nêu bụng hoặc đang trả lời câu hỏi về bụng. Không lấy riêng hướng này để suy ra đau bụng khi người dùng nói về lưng, hàm hay mắt.
 - `lomiPainSite` xử lý vị trí đau gối, lưng, cổ vai gáy, vai, cổ tay, ngón tay và ngón chân. `painSite` lưu vùng và bên đau cho lượt tiếp theo. Với câu trả lời từ thẻ có sẵn, dùng mã thẻ đau lưng, cổ vai gáy hoặc gối để nối lượt. Cảnh báo khi đau lưng kèm tê yếu hai chân hoặc thay đổi đại tiểu tiện dựa trên thẻ `dau-lung`.
 - `src/test/lomiPain.test.tsx` kiểm tra từ bước nhận diện triệu chứng, tra thẻ đến hội thoại thực tế, gồm chuyển vùng đau, đính chính, phủ định và các cảnh báo qua nhiều lượt.
+
+### Triệu chứng đường tiểu và tiêu hóa trong hội thoại
+
+- `AiAssistant` kiểm tra `digestiveReply` trước `urinaryReply` để hiểu “tiểu ít” sau tiêu chảy như một dấu hiệu có thể mất nước. Cảnh báo cấp cứu toàn thân vẫn được ưu tiên hơn lời khuyên khám thông thường.
+- `lomiUrinary` phân biệt tiểu buốt, tiểu nhiều, bí tiểu, thay đổi màu nước tiểu và chảy máu khi đại tiện. Dấu `urinary` trên câu trả lời giữ chủ đề khi chưa có mã triệu chứng tương ứng. Vị trí đau ở lượt trước giúp phân biệt đau bụng dưới với đau bụng nói chung.
+- `lomiDigestive` hỏi lại tính chất phân nếu chỉ biết số lần đi ngoài. Khi đã có ngữ cảnh, kiểm tra khả năng uống giữ nước, bí trung tiện, máu trong phân và khó nuốt trước khi chuyển sang tư vấn ăn uống.
+- `lomiUrinary.test.tsx` và `lomiDigestion.test.tsx` kiểm tra cả luật riêng và hội thoại qua `chat`, gồm phủ định, đổi người, đổi vị trí và dấu hiệu cần khám gấp. Các luật chỉ dùng ngữ cảnh gần, không lưu hồ sơ sức khỏe dài hạn.
