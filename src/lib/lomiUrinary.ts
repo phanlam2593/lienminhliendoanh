@@ -1,5 +1,6 @@
 // Dùng chung cách đọc dấu hiệu cho câu đầu và câu bổ sung. Không suy ra
 // tiểu nhiều từ tiểu buốt, cũng không gán máu trong phân cho đường tiểu.
+import { switchesPatient, namesOtherSite } from "./lomiSymptomContext";
 import { dropNegated } from "./viMatch";
 
 type Previous = {
@@ -36,7 +37,7 @@ export function urinaryReply(input: string, prev?: Previous, previousInput = "")
   }
   const t = dropNegated(raw).replace(/[^\p{L}\p{N}]+/gu, " ").trim()
     .replace(/(?:^| )(?:không|chưa|ko) (?:hề |bị |có |còn |thấy |kèm )*(?:(?:đi )?(?:tiểu |đái |tè )?(?:ra máu|có máu|lẫn máu|máu|buốt|rát|xót|nhiều lần|nhiều|bí tiểu|đau lưng|sốt|ớn lạnh|rét run|chóng mặt|khát nước|lú lẫn|nói khó))(?= |$)/gu, " ").trim();
-  const changed = /(?:^| )(?:mẹ|bố|ba|con|bé|vợ|chồng|em gái|anh trai) (?:tôi|em|mình|bị)|chuyện khác|hỏi cái khác|không liên quan|đổi chủ đề/.test(raw);
+  const changed = switchesPatient(raw);
   const before = changed ? [] : prev?.sx ?? [];
   const prior = !changed && (prev?.urinary || urinaryCards.includes(prev?.med?.id ?? "") || before.some(id => urinaryIds.includes(id)));
   const explicit = urine.test(t);
@@ -57,14 +58,14 @@ export function urinaryReply(input: string, prev?: Previous, previousInput = "")
   }
   if (!explicit && !prior) return;
   if (stool && (blood.test(t) || t.includes("phân đen"))) return;
-  if (otherBleed.test(t) && !explicit) return;
+  if (!explicit && (otherBleed.test(t) || namesOtherSite(t))) return;
   if (/đau đầu|rát họng|rát mắt|buốt răng|buốt chân|buốt tay|xót mắt|ngứa mắt/.test(t) && !blood.test(t)) return;
   if (!explicit && /(?:đau đầu|đau răng|đau ngực|đau gối|đau cổ|đau mắt|ngứa mắt|đau họng|da tay|cổ tay|chân răng|đau vai|trào ngược)/.test(t)) return;
   if (/(?:^| )(?:chó|mèo|thú cưng|dịch sang|viết bài)(?: |$)/.test(t)) return;
   const urgent = (msg: string) => answer("🚨 " + msg, [], true, "");
   if ((retention.test(t) || (prior && /^(?:giờ |vẫn )?không ra (?:giọt nào|được)/.test(t))) && !/không ra (?:máu|mủ|dịch)/.test(t))
     return urgent("**Đến khoa cấp cứu ngay** nếu rất buồn tiểu nhưng không tiểu được, nhất là khi căng đau bụng dưới. Không cố uống thật nhiều nước để ép đi tiểu.");
-  const red = !otherBleed.test(t) && !stool && (blood.test(t) || (bloodColor.test(t) && /(?:nước tiểu|nước đái|nước tè|tiểu ra|đái ra|^màu )/.test(t)));
+  const red = (!namesOtherSite(t) || /(?:tiểu|đái|tè) (?:có|ra|lẫn) máu/.test(t)) && !otherBleed.test(t) && !stool && (blood.test(t) || (bloodColor.test(t) && /(?:nước tiểu|nước đái|nước tè|tiểu ra|đái ra|^màu )/.test(t)));
   if ((red || before.includes("bloodpee")) && /(?:máu (?:ra )?nhiều|nhiều máu|choáng|ngất|lả đi)/.test(t))
     return urgent("**Đi cấp cứu ngay** nếu tiểu ra nhiều máu, choáng hoặc ngất. Gọi 115 nếu cần trợ giúp, không tự lái xe.");
   const pain = burning.test(t);

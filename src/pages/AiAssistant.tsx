@@ -1,3 +1,4 @@
+import { namesOtherSite } from "@/lib/lomiSymptomContext";
 import { urinaryReply } from "@/lib/lomiUrinary";
 import { digestiveReply } from "@/lib/lomiDigestive";
 import { painSiteReply, type PainSite } from "@/lib/lomiPainSite";
@@ -3961,8 +3962,10 @@ export function AiChat({
     }
     // Đổi sang vùng khác khi người dùng chủ động mở câu hỏi mới.
     // Giữ triệu chứng kèm theo và các tổ hợp cảnh báo để đánh giá cùng nhau.
-    const changeSite = (lastA0?.localSymptom || lastA0?.painSite)
-      && /^(?:(?:còn )?giờ|bây giờ|hỏi chuyện khác|chuyển sang|cho (?:mình|em|anh) hỏi thêm) (?:mình |em |anh |tôi )?(?:bị )?(?:đau|nhức|mỏi|ngứa) /i.test(typed)
+    const namedSite = lastA0?.urinary && namesOtherSite(dropNegated(typed.toLowerCase()).replace(/[^\p{L}]+/gu, " "))
+      && !/(?:tiểu|đái|đi tè|đau lưng|đau hông|bụng dưới|rét run)/.test(typed.toLowerCase());
+    const changeSite = (namedSite || (lastA0?.localSymptom || lastA0?.painSite)
+      && /^(?:(?:còn )?giờ|bây giờ|hỏi chuyện khác|chuyển sang|cho (?:mình|em|anh) hỏi thêm) (?:mình |em |anh |tôi )?(?:bị )?(?:đau|nhức|mỏi|ngứa) /i.test(typed))
       && !/\b(kem|them|nua|dong thoi|lan sang|lan xuong)\b/.test(normalizeVi(typed))
       && !bodyAlarm(q, lastA0.sx ?? [])
       && analyzeBody(q)?.sx.some(id => !lastA0.sx?.includes(id));

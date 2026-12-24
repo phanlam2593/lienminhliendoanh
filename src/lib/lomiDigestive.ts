@@ -1,3 +1,4 @@
+import { switchesPatient, namesOtherSite } from "./lomiSymptomContext";
 import { dropNegated } from "./viMatch";
 
 type Previous = { sx?: string[]; med?: { id: string } };
@@ -15,7 +16,7 @@ export function digestiveReply(input: string, prev?: Previous) {
   if (/tarot|dịch sang|chó|mèo|năm ngoái|hồi nhỏ|đã khỏi|hết rồi|từng bị/.test(raw)) return;
   const t = dropNegated(raw).replace(/[^\p{L}\p{N}]+/gu, " ").trim()
     .replace(/(?:không|chưa|ko) (?:bị |có |thấy |còn )*(?:ra máu|dính máu|máu|tiêu chảy|táo bón|nuốt khó|khó nuốt|ợ hơi|ợ chua|nôn|tiểu ít|khô miệng|chướng bụng)(?= |$)/g, " ");
-  const changed = /(?:mẹ|bố|ba|con|bé|vợ|chồng) (?:tôi|em|mình|bị)|đổi chủ đề|chuyện khác/.test(raw);
+  const changed = switchesPatient(raw);
   const previous = (id: string, card: string) => !changed && (prev?.sx?.includes(id) || prev?.med?.id === card);
   const loose = watery.test(t) || /tiêu chảy|phân lỏng|đi (?:ngoài|tiêu|cầu) lỏng/.test(t);
   const stopped = blocked.test(raw) || /táo bón|phân cứng/.test(t);
@@ -28,7 +29,7 @@ export function digestiveReply(input: string, prev?: Previous) {
     return reply("🚨 **Gọi 115 ngay** nếu không nuốt được nước bọt. Ngồi thẳng, đừng cố ăn uống hay nuốt thêm để đẩy vật mắc xuống.", [], "khó nuốt");
   if (/(?:không|chẳng) (?:thể )?(?:đánh hơi|xì hơi|trung tiện) được|(?:xì hơi|đánh hơi) không được/.test(raw) && (constipation || bloated || /đau bụng|nôn/.test(t)))
     return reply("🚨 **Đến khoa cấp cứu ngay** vì không xì hơi được kèm bí đại tiện, chướng bụng, đau bụng hoặc nôn cần loại trừ tắc ruột. Đừng tự dùng thuốc xổ. Gọi 115 nếu đau dữ dội hoặc lả đi.", constipation ? ["constip"] : ["bloat"]);
-  if (otherSite.test(t)) return;
+  if (otherSite.test(t) || (!loose && !stopped && namesOtherSite(t) && !/nuốt|trong phân/.test(t))) return;
   if ((diarrhea || constipation) && /(?:dính|lẫn|ra|có|thấy) (?:ít |chút )?máu|máu tươi/.test(t)) {
     if (/choáng|ngất|chóng mặt|nhiều máu|máu nhiều/.test(t))
       return reply("🚨 **Gọi 115 ngay** nếu đi ngoài ra nhiều máu hoặc kèm choáng, ngất. Đừng tự lái xe.", ["bloodstool"]);
@@ -43,6 +44,8 @@ export function digestiveReply(input: string, prev?: Previous) {
   if (/khó nuốt|nuốt (?:thấy |bị |hay )?(?:khó|nghẹn|vướng)|nghẹn khi (?:ăn|nuốt)/.test(t))
     return reply("⚠️ **Khó nuốt hoặc nuốt nghẹn** cần đi khám sớm trong ngày, kể cả khi có ợ chua. Đừng cố nuốt miếng thức ăn đang mắc. Nếu không nuốt được nước bọt hoặc khó thở, gọi 115 ngay.", [], "khó nuốt");
   if (/ăn gì|uống gì|kiêng|thuốc|là gì|có lây|trẻ|em bé|sơ sinh/.test(t)) return;
+  if (diarrhea && /^(?:mình |em |tôi |dạ )*(?:không|chưa|ko) (?:hề |thấy |có |lẫn |ra )*máu(?: đâu| ạ)?[.! ]*$/.test(raw))
+    return reply("Bạn chưa thấy máu trong phân. Khi tiêu chảy, hãy tiếp tục bù nước bằng oresol pha theo hướng dẫn trên gói. Nếu tiểu ít hoặc nôn không giữ được nước, cần khám gấp. Bạn còn uống được nước và đi tiểu bình thường không?", ["diarrhea"]);
   if (watery.test(t) && !t.includes("toàn nước"))
     return reply("Đi ngoài ra nước dễ gây **mất nước**. Nhấp từng ngụm oresol pha đúng hướng dẫn trên gói. Đi khám gấp nếu tiểu ít, nôn không giữ được nước, phân có máu hoặc đau bụng nhiều. Bạn đi mấy lần và từ khi nào?", ["diarrhea"]);
   if (blocked.test(raw) && !loose && !/nôn|ói|đau dữ|đau nhiều|máu|sốt/.test(t))

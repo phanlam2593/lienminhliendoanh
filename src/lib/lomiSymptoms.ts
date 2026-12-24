@@ -68,7 +68,7 @@ const SYMPTOMS: Sym[] = [
   { id: "facepain", label: "đau nhức vùng mặt / trán", re: VN(/\b(đau nhức mặt|nhức vùng mặt|đau vùng má|đau nhức trán|nặng mặt|đau quanh mũi)\b/) },
   { id: "smell", label: "mất mùi / vị", re: VN(/\b(mất khứu giác|mất vị giác|không ngửi được mùi|không ngửi thấy mùi|ăn không có vị|mất mùi)\b/) },
   { id: "spray", label: "dùng thuốc xịt thông mũi lâu", re: VN(/\b(otilin|otrivin|naphazolin|xylometazolin|thuốc xịt mũi|xịt mũi (hoài|hàng ngày|mỗi ngày|lâu|thường xuyên)|không xịt không thở được)\b/) },
-  { id: "sorethroat", label: "đau họng", re: VN(/\b(đau họng(?! lưng| bên| phải| trái| một bên)|rát họng|viêm họng|nuốt đau|đau khi nuốt|ngứa họng|vướng họng)\b/) },
+  { id: "sorethroat", label: "đau họng", re: VN(/\b(đau họng(?! lưng| bên| phải| trái| một bên)|(?:rát|đau|ngứa) cổ họng|cổ họng (?:bị )?(?:đau|rát|ngứa)|rát họng|viêm họng|nuốt đau|đau khi nuốt|ngứa họng|vướng họng)\b/) },
   { id: "hoarse", label: "khàn tiếng", re: VN(/\b(khàn tiếng|mất tiếng|khàn giọng)\b/) },
   { id: "cough", label: "ho", re: VN(/\b((bị|đang|còn|hay|vẫn|lại|thêm|này|mấy nay|mất|chỉ|chỉ còn) ho|(a|anh|e|em|c|chị|mình|tôi|tui|bé) ho(?! (a|anh|e|em|c|chị|mình|tôi|tui|hàng|nội|ngoại|nhà|của|tên|ho|họ)\b)(?= |$)|ho (khan|có đờm|nhiều|hoài|dai|kéo dài|về đêm|liên tục|sặc sụa|không dứt|suốt|quá(?! đáng)|ghê|lắm|mãi|hoài)|ho (cả |hơn |gần |được )?(\d+|một|hai|ba|mấy|vài) (ngày|hôm|đêm|tuần|tháng)|ho từ (hôm|tuần|tháng|tối|sáng|đêm)|ho (thì (nên|uống|kiêng|làm)|nên (uống|làm|ăn|kiêng)|có sao không|có nguy hiểm))\b/) },
   // 18/10: "Ho kèm khó thở thì sao?" — cụm "ho kèm" phải đứng riêng (có khoảng trắng / đầu câu ở hai đầu) — viết lỏng hơn từng bắt nhầm "hoc ke toan".
@@ -81,7 +81,7 @@ const SYMPTOMS: Sym[] = [
   // Tiêu hoá
   { id: "nausea", label: "buồn nôn / nôn", re: VN(/\b(buồn nôn|ói mửa|muốn ói|(và|kèm|kèm theo) (nôn|ói)|(bị|đang|hay|muốn) nôn|nôn (ra|mửa|nhiều|hoài|liên tục|ói)|ói ra)\b/) },
   { id: "vomitblood", label: "nôn ra máu", re: VN(/\b(nôn ra máu|ói ra máu)\b/), red: "nôn ra máu" },
-  { id: "epigastric", label: "đau vùng thượng vị (trên rốn)", re: VN(/\b(đau thượng vị|đau vùng thượng vị|đau trên rốn|đau bao tử|đau dạ dày|cuộn ruột|xót ruột|đau bụng lúc đói|đau bụng khi đói)\b/) },
+  { id: "epigastric", label: "đau vùng thượng vị (trên rốn)", re: VN(/\b(đau thượng vị|đau vùng thượng vị|đau trên rốn|(?:đau |nóng )?rát (?:bao tử|dạ dày)|đau bao tử|đau dạ dày|cuộn ruột|xót ruột|đau bụng lúc đói|đau bụng khi đói)\b/) },
   { id: "heartburn", label: "ợ chua / nóng rát ngực", re: VN(/\b(ợ chua|ợ nóng|ợ hơi|trào ngược|nóng rát (ngực|thượng vị|cổ họng)|đắng miệng|chua miệng)\b/) },
   { id: "bloat", label: "đầy bụng, khó tiêu", re: VN(/\b(đầy bụng|chướng bụng|khó tiêu|ăn không tiêu|bụng ành ạch|xì hơi nhiều)\b/) },
   { id: "bellyache", label: "đau bụng", re: VN(/\b(đau bụng|quặn bụng|đau quặn bụng|đau tức bụng)\b/) },

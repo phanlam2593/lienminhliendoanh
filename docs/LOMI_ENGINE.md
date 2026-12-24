@@ -299,3 +299,8 @@ Kiểm tra 1.503 thẻ với 11 dạng câu trả lời mỗi thẻ. Trong 12 ch
 - `lomiUrinary` phân biệt tiểu buốt, tiểu nhiều, bí tiểu, thay đổi màu nước tiểu và chảy máu khi đại tiện. Dấu `urinary` trên câu trả lời giữ chủ đề khi chưa có mã triệu chứng tương ứng. Vị trí đau ở lượt trước giúp phân biệt đau bụng dưới với đau bụng nói chung.
 - `lomiDigestive` hỏi lại tính chất phân nếu chỉ biết số lần đi ngoài. Khi đã có ngữ cảnh, kiểm tra khả năng uống giữ nước, bí trung tiện, máu trong phân và khó nuốt trước khi chuyển sang tư vấn ăn uống.
 - `lomiUrinary.test.tsx` và `lomiDigestion.test.tsx` kiểm tra cả luật riêng và hội thoại qua `chat`, gồm phủ định, đổi người, đổi vị trí và dấu hiệu cần khám gấp. Các luật chỉ dùng ngữ cảnh gần, không lưu hồ sơ sức khỏe dài hạn.
+
+### Đổi vị trí triệu chứng và người bệnh
+
+- `lomiSymptomContext` nhận diện người khác và vị trí được nêu rõ ở lượt mới. Ví dụ, sau “tiểu buốt”, “rát cổ họng” chuyển sang đau họng. Với câu nêu thêm triệu chứng hoặc tổ hợp cần cảnh báo, bộ định tuyến vẫn kiểm tra ngữ cảnh trước.
+- “Đánh răng thấy máu” chuyển sang tư vấn nha khoa. “Không thấy có máu” sau tiêu chảy dẫn tới hỏi khả năng bù nước. `lomiHealthSwitch.test.tsx` kiểm tra các tình huống này và những câu đổi người bệnh.

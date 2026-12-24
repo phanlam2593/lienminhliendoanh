@@ -65,7 +65,9 @@ export function localSymptomReply(input: string, prev?: Previous) {
   const side = text.match(/(?:^| )(?:bên |phía |nửa đầu |đầu |thái dương |đau |nhức )(trái|phải)(?! (?:làm|đi|uống|ăn|khám|xử lý|dùng|không|sao|chăng))(?= |$)/u)?.[1];
   const sideOnly = /^(?:(?:con|la|o|dau|nhuc|chi|bi) )*(?:ben |phia )?(trai|phai)(?: thi sao| thoi| a| nua)?$/.test(n);
   const headache = (head.test(text) && !/đầu (?:ngón|gối|vai|ti|dương vật|mũi|vú)/.test(text)) || /(?:đau|nhức) (?:bên )?(?:trái|phải) (?:nửa )?đầu/.test(text);
-  const bleeding = gum.test(n);
+  const brushingBlood = /\b(?:danh|chai|xia) rang\b(?: \w+){0,4} (?:thay|co|dinh) (?:it |chut )?mau\b/.test(n)
+    && !/\b(?:khong|chua|ko) (?:he |con )?(?:thay |co |dinh )+mau\b/.test(n);
+  const bleeding = gum.test(n) || brushingBlood;
   const hadFever = !newPerson && (prev?.sx?.includes("fever") || prev?.med?.id === "sot-xuat-huyet");
   const onset = sudden.test(n);
   const intense = severe.test(n);
@@ -104,7 +106,7 @@ export function localSymptomReply(input: string, prev?: Previous) {
   if (lip) sites.push("lip");
   if (skin) sites.push(skin);
   const duration = /^(?:tu )?(?:hom qua|hom kia|sang nay|toi qua|dem qua|chieu qua)$/.test(n) || /^(?:bi |da |hon |gan |khoang |duoc |tam |may |tu |nay |ca |mot |hai |ba |bon |nam |\d+ )+(?:ngay|tuan|thang|hom)(?: roi| nay)?$/.test(n);
-  const brushing = old?.site === "gum" && /\b(danh rang|chai rang|tu chay)\b/.test(n);
+  const brushing = brushingBlood || old?.site === "gum" && /\b(danh rang|chai rang|tu chay)\b/.test(n);
   const handDetail = old?.site === "hand" && !/\b(da dau|lung|chan|bung|co hong|tai|mui|mat|vung kin)\b/.test(n) && /\b(ngua|nut rat|mun nuoc|ri dich|chay mu)\b/.test(n);
   const irritant = old?.site === "hand" && /\b(rua bat|rua chen|xa phong|chat tay|nuoc rua)\b/.test(n);
   const doctor = /^(?:(?:minh|em|toi|nen|can|di|phai|vay|the|thi|co|o|cho) )*(?:kham (?:o dau|dau|khoa nao|chuyen khoa nao|bac si nao|gi)|di kham|gap bac si nao)(?: khong| a| vay| nhi)?$/.test(n);

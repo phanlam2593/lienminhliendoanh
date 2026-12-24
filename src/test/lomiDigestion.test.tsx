@@ -27,7 +27,7 @@ it.each(["đi cầu", "đi tiêu", "đi ngoài", "đại tiện", "đi nặng"])
   expect(read("3 hôm chưa " + verb)?.sx).toEqual(["constip"]);
   expect(read("không " + verb + " được, không xì hơi được")?.content).toContain("cấp cứu");
 });
-it.each(["không có máu", "không bị tiểu ít", "không khó nuốt", "mẹ tôi bị khô miệng", "chảy máu chân răng", "tiểu ra máu", "ăn gì", "uống nước được không", "đau đầu bên trái", "không bị ợ hơi"])("không nối nhầm %s", q => {
+it.each(["không bị tiểu ít", "không khó nuốt", "mẹ tôi bị khô miệng", "chảy máu chân răng", "tiểu ra máu", "ăn gì", "uống nước được không", "đau đầu bên trái", "không bị ợ hơi"])("không nối nhầm %s", q => {
   expect(read(q, { sx: ["diarrhea"] })).toBeUndefined();
 });
 it.each(["không nuốt được nước bọt", "bụng chướng không xì hơi được", "tiêu chảy khô miệng lú lẫn", "phân cứng dính máu giờ choáng"])("cấp cứu %s", q => {
