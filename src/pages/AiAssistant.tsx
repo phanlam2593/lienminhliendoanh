@@ -1,4 +1,4 @@
-import { namesOtherSite } from "@/lib/lomiSymptomContext";
+import { namesOtherSite, patientRole, newPatientTurn } from "@/lib/lomiSymptomContext";
 import { healthAnswer, correctedSide, pendingQuestion, type HealthQuestion } from "@/lib/lomiHealthAnswers";
 import { nasalDetail } from "@/lib/lomiNasal";
 import { activeSigns, coughDetail } from "@/lib/lomiCoughContext";
@@ -290,6 +290,7 @@ type Msg = {
   localSymptom?: LocalSymptom;
   painSite?: PainSite;
   urinary?: boolean;
+  patient?: string;
   healthQuestion?: HealthQuestion;
   sx?: string[]; // triệu chứng cơ thể đã kể (cộng dồn qua các tin) — lib/lomiSymptoms
   mood?: string[]; // cảm giác đã kể (cộng dồn) — lib/lomiSymptoms
@@ -909,6 +910,10 @@ export function AiChat({
     }
     const original = topicMessage;
     if (original) add = add.map((m) => m.role === "user" ? { ...m, content: original, startsTopic: true } : m);
+    if (add[0]?.role === "user" && add[1]?.role === "assistant" && (add[1].sx || add[1].health || add[1].med)) {
+      const patient = patientRole(add[0].raw ?? add[0].content) ?? (!original ? history.at(-1)?.patient : undefined);
+      if (patient) add = add.map((m, i) => i === 1 ? { ...m, patient } : m);
+    }
     const next = [...history, ...add];
     setMsgs(next);
     saveHistory(user.id, next);
@@ -3960,7 +3965,11 @@ export function AiChat({
     setErr(null);
     setInput("");
     const last = msgs[msgs.length - 1];
-    const lastA0 = last?.role === "assistant" ? last : undefined;
+    // Tách người trước khi ghép triệu chứng, kể cả ở bộ hỏi tiếp chung.
+    const previousAssistant = last?.role === "assistant" ? last : undefined;
+    const changedPatient = (previousAssistant?.sx?.length || previousAssistant?.localSymptom || previousAssistant?.urinary || previousAssistant?.healthQuestion)
+      && newPatientTurn(typed, previousAssistant.patient);
+    const lastA0 = changedPatient ? undefined : previousAssistant;
     // Understanding Gate (01/10) — câu sửa lại ("không, a hỏi…", "ý mình là…") → bỏ ngữ cảnh cũ, hiểu phần sau như câu mới.
     const corr = !forceAi && !en ? gate(q, { lastText: lastA0?.content, inFlow: !!(lastA0?.heart || lastA0?.dishAsk || lastA0?.bizPick || lastA0?.bizTopicPick || lastA0?.issue || lastA0?.tarotAwait || lastA0?.sx?.length) }, true) : null;
     if (corr?.action === "rewrite") {
@@ -4018,7 +4027,12 @@ export function AiChat({
           return localReply(q, { role: "assistant", local: true, routed: "health-detail", localSymptom: lastA.localSymptom, ...answer });
         }
       }
-      const fu = await followUp(q, raw, lastA0, hCtx);
+      if (lastA?.thread && lastA.sx?.length && !urgentOf(raw) && !bodyAlarm(q, lastA.sx)) {
+        const warning = digestiveReply(typed, lastA) ?? urinaryReply(typed, lastA);
+        if (warning && /^(?:🚨|⚠️)/u.test(warning.content))
+          return localReply(q, { role: "assistant", local: true, content: warning.content, sx: warning.sx, health: { label: warning.label } });
+      }
+      const fu = changedPatient ? null : await followUp(q, raw, lastA0, hCtx);
       if (fu) return localReply(q, fu);
     }
     let gateSkip: string | null = null; // Gate bảo "đừng cho module chuyên biệt bắt câu này"
@@ -4217,7 +4231,7 @@ export function AiChat({
         ? correctedSide(typed) : typed;
       const pain = painSiteReply(detailText, lastA);
       const local = localSymptomReply(detailText, changeSite ? undefined : lastA0);
-      const previousInput = msgs[msgs.length - 2];
+      const previousInput = changedPatient ? undefined : msgs[msgs.length - 2];
       const cough = coughDetail(typed, lastA0);
       const related = cough ?? nasalDetail(detailText, lastA0) ?? digestiveReply(typed, lastA0) ?? urinaryReply(typed, lastA0, previousInput?.role === "user" ? previousInput.raw ?? previousInput.content : "");
       // Cảnh báo cấp cứu toàn thân vẫn ưu tiên hơn nhắc khám trong ngày.

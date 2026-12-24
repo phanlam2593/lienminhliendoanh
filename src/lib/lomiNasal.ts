@@ -2,7 +2,7 @@ import { asking } from "./lomiHealthAnswers";
 import { switchesPatient } from "./lomiSymptomContext";
 import { dropNegated } from "./viMatch";
 
-type Previous = { sx?: string[]; med?: { id: string } };
+type Previous = { patient?: string; sx?: string[]; med?: { id: string } };
 const nasal = /(?:nghẹt|ngạt|tắc|sổ|chảy|ngứa) mũi|(?:nước|dịch) mũi|mũi (?:bị )?(?:nghẹt|ngạt|tắc)/;
 const sideOnly = /^(?:chỉ |ở |mỗi |là |còn )*(?:một |1 )?bên (trái|phải)(?: thôi| ạ)?$/;
 const colorOnly = /^(?:nó |màu |hơi |đặc |loãng )*(?:xanh|vàng|trong|trắng)(?: đặc| loãng| ạ)?$/;
@@ -13,7 +13,7 @@ export function nasalDetail(input: string, prev?: Previous) {
     .replace(/(?:không|chưa|ko) (?:còn |hề |bị |thấy )*(?:đau|nhức|căng tức|nghẹt mũi|ngạt mũi|chảy nước mũi|ngứa mũi)/g, " ")
     .replace(/[^\p{L}\p{N}]+/gu," ").trim();
   if (/máu|khó thở|đau ngực|ngất|chấn thương|va đập|đập đầu|thuốc|ăn gì|uống gì|trẻ|em bé|sơ sinh|dịch sang|từng bị|năm ngoái|hết rồi/.test(raw)) return;
-  const before = switchesPatient(raw) ? undefined : prev;
+  const before = switchesPatient(raw, prev?.patient) ? undefined : prev;
   const blocked = before?.sx?.includes("stuffy") || before?.med?.id === "sx-nghet-mui";
   const runny = before?.sx?.includes("runny");
   const explicit = nasal.test(t);

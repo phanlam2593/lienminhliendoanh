@@ -5,6 +5,7 @@ import { switchesPatient, namesOtherSite } from "./lomiSymptomContext";
 import { dropNegated } from "./viMatch";
 
 type Previous = {
+  patient?: string;
   sx?: string[];
   med?: { id: string };
   painSite?: { site: string };
@@ -38,7 +39,7 @@ export function urinaryReply(input: string, prev?: Previous, previousInput = "")
   }
   const t = dropNegated(raw).replace(/[^\p{L}\p{N}]+/gu, " ").trim()
     .replace(/(?:^| )(?:không|chưa|ko) (?:hề |bị |có |còn |thấy |kèm )*(?:(?:đi )?(?:tiểu |đái |tè )?(?:ra máu|có máu|lẫn máu|máu|buốt|rát|xót|nhiều lần|nhiều|bí tiểu|đau lưng|sốt|ớn lạnh|rét run|chóng mặt|khát nước|lú lẫn|nói khó))(?= |$)/gu, " ").trim();
-  const changed = switchesPatient(raw);
+  const changed = switchesPatient(raw, prev?.patient);
   const before = changed ? [] : prev?.sx ?? [];
   const prior = !changed && (prev?.urinary || urinaryCards.includes(prev?.med?.id ?? "") || before.some(id => urinaryIds.includes(id)));
   const explicit = urine.test(t);

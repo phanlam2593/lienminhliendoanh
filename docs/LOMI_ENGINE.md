@@ -324,3 +324,9 @@ Kiểm tra 1.503 thẻ với 11 dạng câu trả lời mỗi thẻ. Trong 12 ch
 - Cùng câu “có” mang nghĩa khác nhau khi hỏi về lượng nước tiểu, dấu hiệu kèm đau đầu hoặc tiểu buốt. Với câu hỏi nhiều lựa chọn, Lomi có thể hỏi rõ hơn. “Có máu”, “khó thở”, đổi người hay đổi chủ đề được chuyển cho các luật chuyên biệt.
 - `correctedSide` chỉ rút gọn lời sửa bên đứng riêng khi đã biết vị trí đang hỏi. Giữ nguyên câu có thêm triệu chứng để kiểm tra nguy cơ.
 - `lomiHealthAnswers.test.tsx` kiểm tra trực tiếp và qua hội thoại nhiều lượt về tiêu hóa, đường tiểu, nghẹt mũi, đau đầu, da tay, răng miệng và sửa bên đau.
+
+### Phân biệt người bệnh khi hỏi tiếp
+
+- `lomiSymptomContext.patientRole` nhận dạng cách gọi ở đầu câu như “mẹ tôi”, “chị gái em”, “còn tôi thì…”. `Msg.patient` chỉ ghi vai xưng hô trên lượt sức khỏe, không ghi tên. Câu không nêu người mới có thể tiếp tục vai ở lượt trước.
+- `newPatientTurn` tách ngữ cảnh khi đổi người và nêu triệu chứng, trước khi nối câu hỏi chung. Các luật chuyên biệt cũng so sánh vai để tránh gộp sốt của người này với chảy máu của người khác. Khi vẫn kể về cùng người, kiểm tra dấu hiệu đường tiểu hoặc mất nước cần khám gấp trước khi đáp lời hỏi thăm.
+- `lomiPatient.test.tsx` kiểm tra cả chuyển người và giữ người qua nhiều lượt. Vai xưng hô không phân biệt hai người được gọi giống nhau và không tự tách nhiều người trong cùng một câu.

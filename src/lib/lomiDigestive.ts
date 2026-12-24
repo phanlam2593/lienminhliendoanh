@@ -2,7 +2,7 @@ import { asking } from "./lomiHealthAnswers";
 import { switchesPatient, namesOtherSite } from "./lomiSymptomContext";
 import { dropNegated } from "./viMatch";
 
-type Previous = { sx?: string[]; med?: { id: string } };
+type Previous = { patient?: string; sx?: string[]; med?: { id: string } };
 
 const stool = "(?:đi cầu|đi tiêu|đi ngoài|đại tiện|đi nặng)";
 const watery = new RegExp(stool + " (?:ra |toàn |toàn là )?nước(?= |$)(?! tiểu)");
@@ -17,7 +17,7 @@ export function digestiveReply(input: string, prev?: Previous) {
   if (/tarot|dịch sang|chó|mèo|năm ngoái|hồi nhỏ|đã khỏi|hết rồi|từng bị/.test(raw)) return;
   const t = dropNegated(raw).replace(/[^\p{L}\p{N}]+/gu, " ").trim()
     .replace(/(?:không|chưa|ko) (?:bị |có |thấy |còn )*(?:ra máu|dính máu|máu|tiêu chảy|táo bón|nuốt khó|khó nuốt|ợ hơi|ợ chua|nôn|tiểu ít|khô miệng|chướng bụng)(?= |$)/g, " ");
-  const changed = switchesPatient(raw);
+  const changed = switchesPatient(raw, prev?.patient);
   const previous = (id: string, card: string) => !changed && (prev?.sx?.includes(id) || prev?.med?.id === card);
   const loose = watery.test(t) || /tiêu chảy|phân lỏng|đi (?:ngoài|tiêu|cầu) lỏng/.test(t);
   const stopped = blocked.test(raw) || /táo bón|phân cứng/.test(t);

@@ -1,7 +1,7 @@
 import { dropNegated } from "./viMatch";
 import { switchesPatient } from "./lomiSymptomContext";
 
-type Previous = { sx?: string[]; med?: { id: string } };
+type Previous = { patient?: string; sx?: string[]; med?: { id: string } };
 
 // Chỉ lấy dấu hiệu từ lời người dùng. Các ví dụ trong thẻ tư vấn
 // (dị ứng, thuốc, khó thở...) không phải triệu chứng họ đã xác nhận.
@@ -13,7 +13,7 @@ export function activeSigns(raw: string) {
 
 export function coughDetail(raw: string, prev?: Previous) {
   const t = activeSigns(raw);
-  const prior = !switchesPatient(raw.toLowerCase()) && (prev?.med?.id === "ho" || prev?.sx?.some(id => ["cough","phlegm"].includes(id)));
+  const prior = !switchesPatient(raw.toLowerCase(), prev?.patient) && (prev?.med?.id === "ho" || prev?.sx?.some(id => ["cough","phlegm"].includes(id)));
   const sputum = /(?:^| )(?:đờm|đàm(?! phán| thoại| đạo))(?= |$)/.test(t);
   const cough = prior || sputum || /(?:^| )ho (?:khan|về đêm|nhiều)/.test(t);
   const reply = (content: string, sx: string[]) => ({

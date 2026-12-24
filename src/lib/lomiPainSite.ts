@@ -1,3 +1,4 @@
+import { switchesPatient } from "./lomiSymptomContext";
 import { dropNegated } from "./viMatch";
 
 // Đọc cụm giải phẫu đầy đủ, giữ dấu ở "đầu", "gối", "cổ" và "tay".
@@ -12,7 +13,7 @@ const locations = {
 } as const;
 type Site = keyof typeof locations;
 export type PainSite = { site: Site; side?: string };
-type Previous = { painSite?: PainSite; med?: { id: string } };
+type Previous = { patient?: string; painSite?: PainSite; med?: { id: string } };
 const cardSites: Record<string, Site> = { "dau-goi": "knee", "dau-lung": "back", "dau-vai-gay": "neck" };
 const pain = "(?:đau|nhức|mỏi|đau nhức|đau mỏi|đau nhói|nhức mỏi|đau âm ỉ)";
 const rules = (Object.keys(locations) as Site[]).map(site => {
@@ -41,6 +42,7 @@ const care = {
 const sources: Partial<Record<Site, string>> = { knee: "Knee pain", back: "Back pain", neck: "Neck pain and stiff neck" };
 
 export function painSiteReply(input: string, prev?: Previous) {
+  if (switchesPatient(input, prev?.patient)) prev = undefined;
   const text = dropNegated(input.normalize("NFC").toLowerCase()).replace(/[^\p{L}\p{N}]+/gu, " ").trim();
   if (!text || /(?:^| )(?:bé|trẻ em|con tôi|mang thai|có bầu|thú cưng|mèo|chó|tarot|dịch sang)(?: |$)/.test(text)) return;
   const matches = rules.filter(r => r.re.test(text));

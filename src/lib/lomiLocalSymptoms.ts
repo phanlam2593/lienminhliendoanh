@@ -1,3 +1,4 @@
+import { switchesPatient } from "./lomiSymptomContext";
 import type { HealthQuestion } from "./lomiHealthAnswers";
 // Dùng câu gốc để giữ dấu ở các cặp bong/bỏng, đầu/đau, môi/mới.
 import { normalizeVi } from "./lomiFaq";
@@ -6,7 +7,7 @@ import { faceAdvice, faceAlarm, faceDetails, faceDoctor, faceSites, type FaceSit
 
 type Site = FaceSite | "head" | "hand" | "foot" | "gum" | "mouth" | "lip";
 export type LocalSymptom = { site: Site; side?: string; sudden?: boolean; severe?: boolean };
-type Previous = { localSymptom?: LocalSymptom; sx?: string[]; med?: { id: string } };
+type Previous = { patient?: string; localSymptom?: LocalSymptom; sx?: string[]; med?: { id: string } };
 
 const head = /(?:^| )(?:đau|nhức)(?: nhói| âm ỉ)? (?:ở )?(?:một bên |một |nửa |nửa bên )?đầu|(?:^|\s)(?:đầu|thái dương) (?:bên )?(trái|phải) (?:bị |hay )?(đau|nhức)|(?:đau|nhức)(?: ở)? (?:vùng )?thái dương/u;
 const gum = /\b(?:chay|ri|tua) mau (?:o |tu )?(?:chan rang|loi|nuou)|\b(?:loi|nuou|chan rang|danh rang|chai rang|xia rang)\b(?: \w+){0,5} (?:chay|ri|tua) mau\b|\bchay mau (?:luc|moi khi|khi|sau khi) (?:chai|danh|xia) rang\b/;
@@ -53,11 +54,12 @@ export function localSymptomReply(input: string, prev?: Previous) {
   const n = normalizeVi(text).replace(
     /\b(?:khong|chua|ko) (?:he |bi |co |kem |thay )*(?:yeu (?:mot ben|tay|chan|nua nguoi)|te (?:mat|tay|chan|nua nguoi)|meo mieng|noi kho|kho noi|co giat|lu lan|cung (?:co|gay)|du doi|dot ngot|bat ngo|buon non|so anh sang|nhin mo|mo mat|mat mo|nhin khong ro|nghe kem|chong mat quay cuong|kho nuot|nuot kho|mat thi luc|chop sang|thay quang sang)\b/g, " ",
   ).trim();
-  const old = prev?.localSymptom;
+  const newPerson = switchesPatient(original, prev?.patient);
+  const old = newPerson ? undefined : prev?.localSymptom;
   const face = faceSites(text);
   const correctedEye = old && original.match(/(?:không phải|ý (?:mình|em|tôi) là).{0,35}(?:mà |là )mắt (?:bên )?(trái|phải)[.?! ]*$/u);
   if (correctedEye && !face.length) face.push("eye");
-  const newPerson = /(?:^| )(?:mẹ|ba|bố|con|bé|chồng|vợ) (?:tôi|mình|em|bị)/.test(text);
+
   const priorSite = old?.site;
   const priorFace = priorSite && priorSite in faceDetails ? priorSite as FaceSite : undefined;
   const followFace = !face.length && priorFace && !/\b(dau bung|dau lung|dau goi|da tay|da chan|nhiet mieng|chan rang|nuou|tieu chay|chuyen khac)\b/.test(n)
