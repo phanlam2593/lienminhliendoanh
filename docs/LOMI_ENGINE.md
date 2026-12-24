@@ -304,3 +304,10 @@ Kiểm tra 1.503 thẻ với 11 dạng câu trả lời mỗi thẻ. Trong 12 ch
 
 - `lomiSymptomContext` nhận diện người khác và vị trí được nêu rõ ở lượt mới. Ví dụ, sau “tiểu buốt”, “rát cổ họng” chuyển sang đau họng. Với câu nêu thêm triệu chứng hoặc tổ hợp cần cảnh báo, bộ định tuyến vẫn kiểm tra ngữ cảnh trước.
 - “Đánh răng thấy máu” chuyển sang tư vấn nha khoa. “Không thấy có máu” sau tiêu chảy dẫn tới hỏi khả năng bù nước. `lomiHealthSwitch.test.tsx` kiểm tra các tình huống này và những câu đổi người bệnh.
+
+### Ho, đờm và đau khi nuốt
+
+- Khi kiểm tra nguy cơ phản vệ, `AiAssistant` lấy thông tin tiếp xúc và triệu chứng từ lời người dùng. Các nguyên nhân hoặc thuốc trong câu trả lời trước của Lomi có thể chỉ là ví dụ.
+- `lomiCoughContext` xử lý lời bổ sung về màu đờm, máu, khò khè, tư thế nằm và khám chuyên khoa. Chỉ nối màu đứng riêng khi đã có ngữ cảnh đờm. Giữ thẻ `ho` cho câu hỏi tiếp theo, không suy diễn cần kháng sinh từ màu đờm.
+- `lomiSymptoms` nhận diện đờm lẫn máu trong bộ cảnh báo chung. Phân biệt đau khi nuốt nước bọt với không nuốt được nước bọt và với câu hỏi ăn uống.
+- `lomiCoughContext.test.tsx` kiểm tra hội thoại, phủ định, đổi vị trí chảy máu và trường hợp dễ nhầm với dị ứng.

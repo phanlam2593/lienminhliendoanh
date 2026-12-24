@@ -75,7 +75,7 @@ const SYMPTOMS: Sym[] = [
   { id: "cough", label: "ho", re: VN(/(?:^| )ho (?:kèm|kèm theo|có kèm) /) },
   { id: "phlegm", label: "ho có đờm", re: VN(/\b(ho có đờm|khạc đờm|đờm vàng|đờm xanh|nhiều đờm|có đờm)\b/) },
   { id: "wheeze", label: "thở khò khè", re: VN(/\b(khò khè|thở rít|thở khè khè)\b/) },
-  { id: "bloodcough", label: "ho ra máu", re: VN(/\b(ho ra máu|khạc ra máu)\b/), red: "ho ra máu" },
+  { id: "bloodcough", label: "ho ra máu", re: VN(/\b(ho ra máu|khạc ra máu|(?:đờm|đàm) (?:có |lẫn |dính |toàn )(?:một |vài |tí |ít |chút |vệt |tia )*máu)\b/), red: "ho ra máu" },
   { id: "mouthulcer", label: "loét miệng", re: VN(/\b(loét miệng|nhiệt miệng|lở miệng|nhiệt lưỡi)\b/) },
   { id: "toothache", label: "đau răng / chảy máu chân răng", re: VN(/\b(đau răng|ê buốt răng|sưng lợi|sưng nướu|chảy máu nướu|sâu răng|răng ê)\b/) },
   // Tiêu hoá

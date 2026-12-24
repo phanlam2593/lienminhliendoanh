@@ -1,4 +1,5 @@
 import { namesOtherSite } from "@/lib/lomiSymptomContext";
+import { activeSigns, coughDetail } from "@/lib/lomiCoughContext";
 import { urinaryReply } from "@/lib/lomiUrinary";
 import { digestiveReply } from "@/lib/lomiDigestive";
 import { painSiteReply, type PainSite } from "@/lib/lomiPainSite";
@@ -1681,8 +1682,11 @@ export function AiChat({
     const mt = medNow ? await loadMedTopic(medNow.id) : sxMed ? await loadMedTopic(sxMed) : null;
     const tname = mt ? medName(mt) : (hLabelVi ?? "");
     // (3a0) Đang dị ứng / mề đay / vừa ăn, uống gì mà kể sưng môi, lưỡi, họng hay khó thở → phản vệ, gọi 115.
-    if (VN(/\b((môi|lưỡi|họng|mặt|mí mắt|cổ họng)( \S+){0,2} sưng|sưng (môi|lưỡi|họng|mặt|mí mắt)|khó thở|thở khò khè|nghẹn họng|thở rít)\b/).test(nr) && !VN(/\b(đau (tức )?ngực|tức ngực|thắt ngực)\b/).test(nr + " " + msgs.filter((m) => m.role === "user").slice(-3).map((m) => normalizeVi(m.raw ?? m.content)).join(" ")) && VN(/\b(dị ứng|mề đay|nổi mẩn|ngứa|phát ban|ong|thuốc|hải sản|tôm|cua|đậu phộng)\b/).test(` ${normalizeVi(`${recentU} ${tname} ${lastA0?.content ?? ""}`)} `))
-      return { role: "assistant", content: "🚨 Đang nổi mề đay / dị ứng mà **sưng môi, lưỡi, mặt, họng hay khó thở** là dấu hiệu có thể **sốc phản vệ** — gọi **115** ngay hoặc nhờ người chở tới cấp cứu gần nhất, đừng chờ xem có tự hết không.\n• Nếu có bút tiêm adrenaline (epinephrine) được kê sẵn thì dùng ngay theo hướng dẫn\n• Ngồi thẳng cho dễ thở (khó thở) hoặc nằm, kê chân cao (choáng, muốn xỉu); có người ở cạnh\n\nBạn gọi được chưa?", local: true, health: hCtx ?? { label: tname }, ...(medNow ? { med: medNow } : {}) };
+    if (VN(/\b((môi|lưỡi|họng|mặt|mí mắt|cổ họng)( \S+){0,2} sưng|sưng (môi|lưỡi|họng|mặt|mí mắt)|khó thở|thở khò khè|nghẹn họng|thở rít)\b/).test(normalizeVi(activeSigns(raw))) && !VN(/\b(đau (tức )?ngực|tức ngực|thắt ngực)\b/).test(nr + " " + msgs.filter((m) => m.role === "user").slice(-3).map((m) => normalizeVi(m.raw ?? m.content)).join(" ")) && VN(/\b(dị ứng|mề đay|nổi mẩn|ngứa(?! họng| cổ họng| mũi)|phát ban|ong đốt|ong chích|uống thuốc|tiêm thuốc|hải sản|tôm|cua|đậu phộng)\b/).test(normalizeVi(activeSigns(recentU + " " + raw))))
+      return { role: "assistant", content: "🚨 **Sưng môi, lưỡi, mặt, họng hay khó thở** sau khi tiếp xúc với tác nhân gây dị ứng có thể là dấu hiệu **sốc phản vệ** — gọi **115** ngay hoặc nhờ người chở tới cấp cứu gần nhất, đừng chờ xem có tự hết không.\n• Nếu có bút tiêm adrenaline (epinephrine) được kê sẵn thì dùng ngay theo hướng dẫn\n• Ngồi thẳng cho dễ thở (khó thở) hoặc nằm, kê chân cao (choáng, muốn xỉu); có người ở cạnh\n\nBạn gọi được chưa?", local: true, health: hCtx ?? { label: tname }, ...(medNow ? { med: medNow } : {}) };
+    const respiratory = coughDetail(raw, lastA0);
+    if (respiratory && (respiratory.content.startsWith("🚨") || (!urgentOf(raw) && !bodyAlarm(q, lastA0?.sx ?? []))))
+      return { role: "assistant", local: true, content: respiratory.content, sx: respiratory.sx, health: { label: respiratory.label }, med: respiratory.med };
     // (3a) Đau bụng chuyển sang bên phải (kèm / không kèm sốt) → đi khám ngay.
     if (VN(/\b(bên phải|phía phải|hố chậu phải|bụng phải|dưới phải)\b/).test(nr) && VN(/\bđau bụng|đau quanh rốn|quanh rốn\b/).test(` ${normalizeVi(`${recentU} ${tname} ${raw}`)} `))
       return { role: "assistant", content: "⚠️ Đau bụng bắt đầu quanh rốn rồi **chuyển xuống bên phải** (nhất là phía dưới bên phải), nhất là khi kèm sốt, buồn nôn / nôn, đau tăng khi đi lại hay ho — có thể là **viêm ruột thừa**, cần **đi khám ngay** hôm nay, đừng chờ xem có tự hết không.\n• Đừng tự uống thuốc giảm đau cho đỡ (dễ che triệu chứng), đừng chườm nóng bụng\n• 🚨 Đau dữ dội lan khắp bụng, bụng cứng, sốt cao, lừ đừ → gọi **115** hoặc tới cấp cứu ngay\n\nBạn đi khám được ngay không?", local: true, health: hCtx ?? { label: tname } };
@@ -4202,13 +4206,14 @@ export function AiChat({
       const pain = painSiteReply(typed, lastA);
       const local = localSymptomReply(typed, changeSite ? undefined : lastA0);
       const previousInput = msgs[msgs.length - 2];
-      const related = digestiveReply(typed, lastA0) ?? urinaryReply(typed, lastA0, previousInput?.role === "user" ? previousInput.raw ?? previousInput.content : "");
+      const cough = coughDetail(typed, lastA0);
+      const related = cough ?? digestiveReply(typed, lastA0) ?? urinaryReply(typed, lastA0, previousInput?.role === "user" ? previousInput.raw ?? previousInput.content : "");
       // Cảnh báo cấp cứu toàn thân vẫn ưu tiên hơn nhắc khám trong ngày.
       if (related && !pain?.urgent && !local?.urgent &&
           (related.content.startsWith("🚨") || (!danger0 && !bodyAlarm(q, lastA?.sx ?? [])))) {
         topicHit("health");
         return localReply(q, { role: "assistant", content: related.content, local: true, routed: "health-detail",
-          health: { label: related.label }, sx: related.sx, urinary: related.label === "đường tiểu" });
+          health: { label: related.label }, sx: related.sx, med: cough?.med, urinary: related.label === "đường tiểu" });
       }
       const detail = local?.urgent ? local : pain ?? local;
       if (detail && (detail.urgent || (!danger0 && !bodyAlarm(q, lastA?.sx ?? [])))) {
