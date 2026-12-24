@@ -311,3 +311,9 @@ Kiểm tra 1.503 thẻ với 11 dạng câu trả lời mỗi thẻ. Trong 12 ch
 - `lomiCoughContext` xử lý lời bổ sung về màu đờm, máu, khò khè, tư thế nằm và khám chuyên khoa. Chỉ nối màu đứng riêng khi đã có ngữ cảnh đờm. Giữ thẻ `ho` cho câu hỏi tiếp theo, không suy diễn cần kháng sinh từ màu đờm.
 - `lomiSymptoms` nhận diện đờm lẫn máu trong bộ cảnh báo chung. Phân biệt đau khi nuốt nước bọt với không nuốt được nước bọt và với câu hỏi ăn uống.
 - `lomiCoughContext.test.tsx` kiểm tra hội thoại, phủ định, đổi vị trí chảy máu và trường hợp dễ nhầm với dị ứng.
+
+### Dịch mũi và vị trí nghẹt mũi
+
+- `lomiDiet.findItem` nhận phần câu đã bỏ các cụm chỉ dịch cơ thể. “Nước mũi” không được tính là đồ uống, còn “uống nước” ở vế khác vẫn được xét.
+- `lomiNasal` nối mô tả màu dịch, bên nghẹt và đau vùng má hoặc trán với ngữ cảnh mũi. `lomiCoughContext` hỏi lại nếu người dùng chỉ nói màu khi trước đó có cả đờm và triệu chứng mũi. Không dựa vào màu để kết luận cần kháng sinh.
+- `lomiFaceSymptoms` giữ hướng dẫn riêng cho chảy máu cam tái diễn và bổ sung bên chảy máu. `lomiNoseContext.test.tsx` kiểm tra hội thoại và các trường hợp phủ định, đổi người, nhầm đồ uống.

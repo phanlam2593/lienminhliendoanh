@@ -67,7 +67,7 @@ export function faceAlarm(site: FaceSite, n: string, text: string) {
 
 export function faceAdvice(site: FaceSite, n: string, text: string, follow: boolean, side?: string) {
   const where = side ? " bên " + side : "";
-  if (follow && side && /^(?:con |o |la )?(?:ben |phia )?(?:trai|phai)(?: thi sao| nua| a)?$/.test(n))
+  if (follow && side && /^(?:con |o |la |chi )*(?:ben |phia )?(?:trai|phai)(?: thi sao| nua| thoi| a)?$/.test(n))
     return `Với ${faceDetails[site][2]}${where}, riêng vị trí chưa đủ để xác định nguyên nhân. ${faceDoctor[site]}`;
   if (follow && /^(?:vay |gio |minh |em |phai |nen |can )*(?:lam gi|lam sao|cham soc the nao|xu ly the nao|lam sao cho do)(?: a| bay gio)?$/.test(n)) {
     const care: Record<FaceSite, string> = {
@@ -81,6 +81,7 @@ export function faceAdvice(site: FaceSite, n: string, text: string, follow: bool
   }
   switch (site) {
     case "nose":
+      if (follow && /^(?:minh |em |toi |hay |thuong |cu )*(?:bi lai|tai dien|lap lai|chay lai)(?: hoai| nhieu lan)?$/.test(n)) return faceDoctor.nose;
       if (bleedingStopped(n)) return "Khi máu đã ngừng, trong 24 giờ tránh xì mũi, ngoáy mũi, uống đồ nóng và gắng sức. Nếu thường xuyên tái phát, nên khám tai mũi họng.";
       if (follow && /\b(ngua dau|ngua co)\b/.test(n)) return "Không ngửa đầu vì máu có thể chảy xuống họng. Cúi nhẹ về trước và bóp liên tục phần mềm của mũi. Nếu sau 10–15 phút vẫn còn chảy máu, đi cấp cứu ngay.";
       if (follow && !stillBleeding.test(n) && !/\b(ngua dau|ngua co|bop mui|cui dau|lam sao|lam gi|phut)\b/.test(n)) return;

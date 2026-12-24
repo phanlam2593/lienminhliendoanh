@@ -1,4 +1,5 @@
 import { namesOtherSite } from "@/lib/lomiSymptomContext";
+import { nasalDetail } from "@/lib/lomiNasal";
 import { activeSigns, coughDetail } from "@/lib/lomiCoughContext";
 import { urinaryReply } from "@/lib/lomiUrinary";
 import { digestiveReply } from "@/lib/lomiDigestive";
@@ -4207,7 +4208,7 @@ export function AiChat({
       const local = localSymptomReply(typed, changeSite ? undefined : lastA0);
       const previousInput = msgs[msgs.length - 2];
       const cough = coughDetail(typed, lastA0);
-      const related = cough ?? digestiveReply(typed, lastA0) ?? urinaryReply(typed, lastA0, previousInput?.role === "user" ? previousInput.raw ?? previousInput.content : "");
+      const related = cough ?? nasalDetail(typed, lastA0) ?? digestiveReply(typed, lastA0) ?? urinaryReply(typed, lastA0, previousInput?.role === "user" ? previousInput.raw ?? previousInput.content : "");
       // Cảnh báo cấp cứu toàn thân vẫn ưu tiên hơn nhắc khám trong ngày.
       if (related && !pain?.urgent && !local?.urgent &&
           (related.content.startsWith("🚨") || (!danger0 && !bodyAlarm(q, lastA?.sx ?? [])))) {

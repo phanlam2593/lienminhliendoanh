@@ -35,7 +35,10 @@ export function coughDetail(raw: string, prev?: Previous) {
     return reply("⚠️ **Ho kèm thở khò khè** có thể do đường thở bị hẹp. Bạn nên đi khám trong ngày. Nếu thở gắng sức, không nói được trọn câu hoặc môi tím, gọi 115 ngay.", ["cough","wheeze"]);
   if (/thuốc|màu da|nước mũi|nước tiểu|phân |mắt|mũi|ăn gì|uống gì|kiêng|em bé|sơ sinh|trẻ|sốt|đau|sụt cân/.test(t)) return;
   const color = t.match(/(?:^| )(vàng xanh|xanh vàng|vàng|xanh|trắng|trong)(?: đặc| loãng)?(?: rồi| nữa)?$/)?.[1];
-  if (color && (sputum || (prior && prev?.sx?.includes("phlegm") && /^(?:màu |hơi |có màu |nó |chỉ |thì )*(?:xanh|vàng|trắng|trong)/.test(t))))
+  const colorFollow = prior && prev?.sx?.includes("phlegm") && /^(?:màu |hơi |có màu |nó |chỉ |thì )*(?:xanh|vàng|trắng|trong)(?: đặc| loãng)?(?: rồi| nữa)?$/.test(t);
+  if (color && colorFollow && prev?.sx?.some(id => id === "runny" || id === "stuffy"))
+    return reply("Bạn đang nói đến màu của đờm khi ho hay dịch mũi?", prev.sx);
+  if (color && (sputum || colorFollow))
     return reply("Bạn mô tả **đờm " + color + "**. Màu đờm riêng lẻ chưa đủ để xác định nguyên nhân hay quyết định dùng kháng sinh. Hãy uống đủ nước và tránh khói thuốc. Khám nếu ho kéo dài hơn 3 tuần. Nếu có máu, đau ngực hoặc khó thở, cần khám khẩn. Bạn ho bao lâu rồi?", ["cough","phlegm"]);
   if (prior && /^(?:nên |đi |mình |em |cần )*khám (?:ở |khoa )*(?:đâu|nào|gì)(?: ạ)?$/.test(t))
     return reply("Bạn có thể khám **nội tổng quát hoặc hô hấp** để tìm nguyên nhân ho. Nếu ho ra máu, khó thở hoặc đau ngực, hãy đi khám khẩn.", ["cough"]);

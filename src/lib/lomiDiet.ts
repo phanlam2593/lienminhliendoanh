@@ -532,7 +532,9 @@ export function dietReply(text: string, prevDiet?: string, inDiet = false): Diet
   if (!d && prevDiet) d = DIETS.find((x) => x.id === prevDiet);
   if (!d) return null;
   const all = [...d.avoid, ...(d.limit ?? []), ...d.good];
-  const hit = findItem(text, all, condPhrase);
+  // Tách tên dịch cơ thể khỏi đồ uống, vẫn giữ món thật ở vế khác.
+  const foodText = text.normalize("NFC").replace(/(?:^|[^\p{L}])nước\s+(?:mũi|bọt|miếng|mắt|tiểu|ối)(?!\p{L})/giu, " ");
+  const hit = findItem(foodText, all, condPhrase);
   // Nối tiếp từ tin trước: phải nhắc đúng 1 món hoặc hỏi kiểu "còn … thì sao / ăn gì nữa".
   if (fromPrev && !hit && !VN(/\b(còn gì nữa|ăn gì nữa|kiêng gì nữa|còn nữa|thêm nữa)\b/).test(n)) return null;
   // Hỏi chung chung về bệnh ("bị sỏi thận thì sao?", "mỡ máu á") khi đang nói chuyện ăn uống / kiêng cữ → vẫn trả lời danh sách.
