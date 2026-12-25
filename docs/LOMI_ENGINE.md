@@ -363,3 +363,9 @@ Kiểm tra 1.503 thẻ với 11 dạng câu trả lời mỗi thẻ. Trong 12 ch
 - `lomiPainSite.ts` giữ cả cụm giải phẫu và bên đau trong `painSite`. Ví dụ “mắt cá chân phải” thuộc cổ chân, “đau lòng bàn chân” thuộc gan bàn chân, “đau sau đầu gối” thuộc gối. Khi đổi bên, giữ chi tiết như cẳng tay hoặc ngón tay út.
 - `AiAssistant.tsx` xét các vị trí dễ nhầm sớm sau bước tách người bệnh. Khi người dùng chỉ bổ sung “không đi được”, “sưng nóng đỏ”, “khó thở”, luật xét vị trí của lượt trước và các dấu hiệu cảnh báo. Không tự xác nhận chẩn đoán từ vị trí đau.
 - `src/test/lomiLimbs.test.tsx` kiểm tra chat thật, phủ định, đổi người, đổi vị trí, tên gọi thông dụng và tình huống cần đi khám gấp. Các mẫu nối tiếp ngắn chưa bao phủ mọi cách nói địa phương.
+
+### Phân biệt vị trí đau và dấu hiệu đi kèm
+
+- Trong `lomiPainSite.ts`, `limbSigns` xét từng vế sau khi bỏ phủ định. “Không sưng nhưng khó thở” vẫn giữ khó thở. “Đau bắp chân trái, sưng bên phải” giữ bên đau ban đầu và hỏi lại vị trí sưng.
+- Trong `lomiUrgent.ts`, `calfAlarm` loại các cụm đau hoặc sưng gắn với bộ phận khác trước khi xét cảnh báo huyết khối. Cần giữ dấu ở bước này để phân biệt “mà” với “má” và “mới” với “môi”.
+- `src/test/lomiLimbContext.test.tsx` kiểm tra cả hai đường xử lý và hội thoại qua giao diện. Các câu thiếu dấu, đảo trật tự nhiều vế hoặc không nói rõ vị trí vẫn có thể gây nhầm lẫn.

@@ -14,7 +14,7 @@
 // Câu hỏi kiến thức ("bỏng có để lại sẹo không", "đuối nước là gì") không thuộc đây — để kho kiến thức trả lời như cũ.
 // ─────────────────────────────────────────────────────────────────────────────
 import { normalizeVi } from "@/lib/lomiFaq";
-import { VN } from "@/lib/viMatch";
+import { VN, dropNegated } from "@/lib/viMatch";
 
 export type Urgent = {
   id: "fall" | "bee-many" | "scorpion" | "jelly" | "poison" | "swallow" | "choke" | "drown" | "bleed" | "burn" | "anaphylaxis" | "preg" | "preeclampsia" | "hypo" | "dengue" | "dvt" | "glaucoma" | "dehydration" | "panicish" | "pmb" | "croup" | "alcohol" | "weapon" | "stroke" | "threat";
@@ -130,6 +130,21 @@ const JELLY_BAD = VN(/\b(khó thở|đau ngực|tức ngực|đau bụng dữ|v�
 const STING_WIDE = VN(/\b(khắp người|toàn thân|cả người|nhiều chỗ|khắp mình|lan rộng)\b/);
 // 21/10 (QA V2): huyết khối, tăng nhãn áp cấp, mất nước, cơn lo kèm tim đập nhanh.
 const CALF = VN(/\b(bắp chân|cẳng chân|bắp chuối|bắp vế|một bên chân|một chân|chân trái|chân phải)\b/);
+// Một câu có thể kể nhiều vị trí. Chỉ loại dấu hiệu đã gắn rõ với
+// bộ phận khác, giữ phần còn lại để không che mất cảnh báo ở chân.
+// Giữ dấu để phân biệt “má” với “mà”, “môi” với “mới”, “tai” với “tại”.
+const unrelated = "(?:mí mắt|mắt|mặt|môi|má|lưỡi|nướu|lợi|răng|tai|mũi|họng|bụng|cổ tay|bàn tay|ngón tay|tay|đầu gối|khuỷu tay)";
+const sign = "(?:sưng|phù|đau|nhức|nóng đỏ)";
+const elsewhere = new RegExp("(?:^| )(?:" + sign + " (?:ở |vùng )?" + unrelated +
+  "|" + unrelated + " (?:bên trái |bên phải )?(?:bị )?" + sign + ")(?= |$)", "gu");
+function calfAlarm(text: string) {
+  const active = dropNegated(text.toLowerCase()).replace(/[^\p{L}\p{N}]+/gu, " ");
+  const n = " " + normalizeVi(active.replace(/mắt cá chân/g, "cổ chân").replace(elsewhere, " ")) + " ";
+  if (!CALF.test(n)) return false;
+  const pain = CALF_PAIN.test(n);
+  const swelling = CALF_SWELL.test(n);
+  return (pain && swelling) || ((pain || swelling) && LONG_SIT.test(n));
+}
 const CALF_PAIN = VN(/\b(đau|nhức|căng tức|chuột rút)\b/);
 const CALF_SWELL = VN(/\b(sưng|phù|nóng đỏ|đỏ lên|to hơn)\b/);
 const LONG_SIT = VN(/\b(chuyến bay|bay dài|đi máy bay|ngồi lâu|ngồi xe lâu|nằm lâu|sau mổ|sau phẫu thuật|bó bột|ngồi suốt)\b/);
@@ -292,10 +307,10 @@ export function urgentOf(text: string): Urgent | null {
       head: `⚠️ Bị đốt mà **nổi mẩn khắp người** là phản ứng dị ứng toàn thân — nên đi khám **ngay**, đừng chờ. Nếu có **khó thở, khò khè, sưng môi / lưỡi / họng, chóng mặt, ngất** → ${CALL} vì có thể là **sốc phản vệ**.`,
     };
   // 21/10 (QA V2 Q31): đau + sưng MỘT bên bắp chân (nhất là sau bay dài / ngồi lâu) — nghi huyết khối tĩnh mạch sâu.
-  if (CALF.test(n) && ((CALF_PAIN.test(n) && CALF_SWELL.test(n)) || ((CALF_PAIN.test(n) || CALF_SWELL.test(n)) && LONG_SIT.test(n))))
+  if (CALF.test(n) && calfAlarm(text))
     return {
       id: "dvt",
-      head: `⚠️ Đau và sưng **một bên bắp chân** (nhất là sau chuyến bay dài, ngồi hay nằm lâu) có thể là dấu hiệu **cục máu đông ở tĩnh mạch sâu (huyết khối)** — cần được bác sĩ khám **khẩn, ngay trong hôm nay**. Đừng xoa bóp, chườm nóng hay cố tập cho chân đó.\n\nNếu kèm **khó thở, đau ngực (nhất là khi hít vào), ho ra máu** → ${CALL} ngay, vì cục máu đông có thể lên phổi.`,
+      head: `⚠️ Đau hoặc sưng chân, đặc biệt ở **một bên bắp chân** (nhất là sau chuyến bay dài, ngồi hay nằm lâu) có thể là dấu hiệu **cục máu đông ở tĩnh mạch sâu (huyết khối)** — cần được bác sĩ khám **khẩn, ngay trong hôm nay**. Đừng xoa bóp, chườm nóng hay cố tập cho chân đó.\n\nNếu kèm **khó thở, đau ngực (nhất là khi hít vào), ho ra máu** → ${CALL}, vì cục máu đông có thể lên phổi.`,
       extra: "Lomi không chẩn đoán được qua tin nhắn — cần bác sĩ khám (thường kèm siêu âm) mới biết có phải huyết khối hay không.",
     };
   // 21/10 (QA V2 Q33): đau mắt dữ dội + đỏ mắt + nhìn mờ / thấy quầng sáng quanh đèn — nghi tăng nhãn áp cấp (glôcôm góc đóng).
@@ -316,7 +331,7 @@ export function urgentOf(text: string): Urgent | null {
   if (PANICISH.test(n) && PALP_RUN.test(n))
     return {
       id: "panicish",
-      head: `⚠️ Tim đập nhanh, run, cảm giác như sắp chết khi đang lo lắng **có thể** là một cơn hoảng loạn — thường lên đỉnh trong khoảng 10 phút rồi dịu dần. Nhưng Lomi **không phân biệt được** qua tin nhắn: nếu **đây là lần đầu**, hoặc có **đau / tức ngực, khó thở nhiều, ngất, yếu tay chân, méo miệng**, hoặc bạn có bệnh tim → ${CALL} ngay.`,
+      head: `⚠️ Tim đập nhanh, run, cảm giác như sắp chết khi đang lo lắng **có thể** là một cơn hoảng loạn — thường lên đỉnh trong khoảng 10 phút rồi dịu dần. Nhưng Lomi **không phân biệt được** qua tin nhắn: nếu **đây là lần đầu**, hoặc có **đau / tức ngực, khó thở nhiều, ngất, yếu tay chân, méo miệng**, hoặc bạn có bệnh tim → ${CALL}.`,
       extra: "Nếu từng bị như vậy và bác sĩ đã nói là hoảng loạn: ngồi xuống, thở chậm (hít vào đếm 4, thở ra đếm 6), nhìn và gọi tên 5 thứ quanh mình — cơn sẽ qua. Bị lặp lại nhiều lần thì nên đi khám để được điều trị, đừng chịu một mình nha.",
     };
   if (DIABETES.test(n) && HYPO.test(n))

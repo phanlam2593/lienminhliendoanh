@@ -67,9 +67,40 @@ export function specificLimb(site: Site) {
   return lowerLimb.has(site) || site === "elbow" || site === "arm";
 }
 
+// Tách dấu hiệu tại chỗ khỏi dấu hiệu toàn thân. "Đau bắp chân và sưng
+// mắt" không đồng nghĩa với "bắp chân sưng". Giữ vế sau từ nối dù vế
+// phủ định phía trước đã bị dropNegated loại bỏ.
+const onset = /^(?:(?:nhưng|mà|và|rồi|giờ|bây giờ|lúc này|tự nhiên|đột nhiên|mình|em|tôi|nó|thấy|cũng|bị|có|hơi|rất|còn|kèm|thêm|đang|vẫn|lại|thì|bỗng|bên đó|chỗ đó) )+/;
+const localChange = /^(?:sưng|phù|đỏ|nóng|lạnh|tái|mất cảm giác|biến dạng|sốt|không (?:thể )?(?:đứng|đi|bước|chống|chịu|đặt|dẫm|giẫm)|đau nhất|mới ngủ dậy|sáng ngủ dậy|bước đầu)(?: |$)/;
+const breathing = /(?:^| )(?:khó thở|đau ngực|tức ngực|hụt hơi|thở không nổi|thở không được)(?: |$)/;
+const cannotWalk = /(?:không (?:thể )?(?:đứng|đi lại|đi|chống chân|chịu lực|bước|đặt chân|dẫm chân|giẫm chân)(?: lên| xuống đất| được| nổi|$)|(?:đứng|đi lại|đi|bước|chống chân|chịu lực) không (?:được|nổi))/;
+const circulation = /(?:lạnh tái|tái lạnh|lạnh ngắt|mất cảm giác|biến dạng|tím lạnh)/;
+
+function limbSigns(site: Site, text: string, current: boolean) {
+  const affirmed = text.replace(/(?:không|chưa|hết) (?:bị |có |còn )?(?:sưng|đỏ|nóng|khó thở|hụt hơi|đau ngực|tức ngực|sốt|mất cảm giác)(?: (?:sưng|đỏ|nóng))*/g, " ");
+  const local: string[] = [];
+  let chest = false;
+  for (const part of affirmed.split(/ (?:nhưng|mà|kèm|và|đồng thời|còn) /)) {
+    const clause = part.trim().replace(onset, "");
+    if (!clause || /(?:^| )(?:nếu|giả sử|phòng khi|lỡ bị|đã hết|hết rồi)(?: |$)/.test(clause)) continue;
+    if (breathing.test(clause) && (current || /^(?:khó thở|đau ngực|tức ngực|hụt hơi|thở không)/.test(clause)))
+      chest = true;
+    // Bỏ tên vị trí đang xét trước khi tìm một vị trí khác.
+    const same = clause.replace(locations[site].word, " ").replace(/\s+/g, " ").trim();
+    if (/(?:^| )(?:răng|mắt|mặt|đầu gối|họng|lưng|ngón|bụng|tai|mũi|môi|lợi|nướu|mí|má|cổ tay|bắp chân|cổ chân|gót chân|khuỷu tay|vai|đùi)(?: |$)/.test(same)) continue;
+    const leg = lowerLimb.has(site);
+    if (leg ? /(?:^| )tay(?: |$)/.test(same) : /(?:^| )chân(?: |$)/.test(same)) continue;
+    const symptom = same.replace(/^(?:ở )?(?:bàn )?(?:chân|tay)(?: đó| này)?(?: |$)/, "")
+      .replace(/^(?:bên )?(?:trái|phải)(?: |$)/, "").replace(onset, "");
+    if (current || localChange.test(symptom) || cannotWalk.test(symptom)) local.push(clause);
+  }
+  return { chest, local: local.join(" và ") };
+}
+
 export function painSiteReply(input: string, prev?: Previous) {
   if (switchesPatient(input, prev?.patient)) prev = undefined;
-  const raw = input.normalize("NFC").toLowerCase();
+  const raw = input.normalize("NFC").toLowerCase()
+    .replace(/(?:không còn|không có) cảm giác(?= (?:ở |tại )?(?:chân|tay|bàn chân|bàn tay)|[.!?]*$)/g, "mất cảm giác");
   const correction = prev?.painSite && raw.match(/^không phải [^,.!?]+?[, ]+mà là (.+)$/);
   const text = dropNegated(correction ? "đau " + correction[1] : raw).replace(/[^\p{L}\p{N}]+/gu, " ").trim();
   if (!text || /(?:^| )(?:bé|trẻ em|con tôi|mang thai|có bầu|thú cưng|mèo|chó|tarot|dịch sang|viết bài|viết caption|viết thơ|viết truyện|dịch câu|tiếng anh|game|nhân vật|lời bài hát|từng bị|hết đau|khỏi rồi)(?: |$)/.test(text)) return;
@@ -78,17 +109,19 @@ export function painSiteReply(input: string, prev?: Previous) {
   const last = prev?.painSite?.site ?? cardSites[prev?.med?.id ?? ""];
   const site = current ?? last;
   if (!site || (!current && /(?:^| )(?:mẹ|bố|ba|vợ|chồng|con|em gái|anh trai) (?:tôi|em|mình|bị)/.test(text))) return;
-  const side = text.match(/(?:^| )(?:bên |phía |gối |vai |lưng |tay |chân |chỏ |trỏ |cái |giữa |út |^)(trái|phải)(?! (?:làm|đi|ăn|uống|khám|dùng|sao|không))(?= |$)/)?.[1]
-    ?? (!current ? prev?.painSite?.side : undefined);
+  const mentionedSide = text.match(/(?:^| )(?:bên |phía |gối |vai |lưng |tay |chân |chỏ |trỏ |cái |giữa |út |^)(trái|phải)(?! (?:làm|đi|ăn|uống|khám|dùng|sao|không))(?= |$)/)?.[1];
+  const previousSide = !current ? prev?.painSite?.side : undefined;
+  const both = /(?:cả )?(?:hai|2) (?:bên|bắp chân|cổ chân|bàn chân|gót chân|cánh tay|khuỷu tay)/.test(text);
+  const side = both ? "hai bên" : mentionedSide ?? previousSide;
   const { label, sx } = locations[site];
   const precise = current && ["arm", "finger", "toe", "ankle", "knee"].includes(site)
     ? text.match(locations[site].word)?.[0] : undefined;
   const where = !current && prev?.painSite?.where ? prev.painSite.where : precise && !["gối", "khớp gối"].includes(precise) ? precise : site === "back" && text.includes("lưng dưới") ? "lưng dưới"
     : (site === "finger" || site === "toe") && text.includes("đầu ngón") ? "đầu " + label : label;
-  const name = where + (side ? " bên " + side : "");
-  const answer = (body: string, urgent = false) => ({
+  const name = where + (side === "hai bên" ? " hai bên" : side ? " bên " + side : "");
+  const answer = (body: string, urgent = false, painSide = side) => ({
     content: body + (sources[site] ? "\n\n📚 Nguồn: NHS – " + sources[site] : ""),
-    urgent, label, sx: sx ? [sx] : [], painSite: { site, side, where }, localSymptom: undefined,
+    urgent, label, sx: sx ? [sx] : [], painSite: { site, side: painSide, where }, localSymptom: undefined,
   });
 
   // Các dấu hiệu này có thể chỉ xuất hiện sau khi đã hỏi về đau lưng.
@@ -98,22 +131,28 @@ export function painSiteReply(input: string, prev?: Previous) {
   const bladder = /bí tiểu|không (?:đi )?tiểu (?:được|nổi)|khó (?:đi )?tiểu|(?:tiểu|đại tiện|tiểu tiện|đi ngoài) (?:tiện )?không (?:tự chủ|kiểm soát|được)|(?:mất|không) kiểm soát (?:được )?(?:tiểu|đại tiện|bàng quang)/u.test(active);
   if ((site === "back" || matches.some(m => m.site === "back")) && (bilateral || saddle || bladder))
     return answer("🚨 **Đi cấp cứu ngay**. Đau lưng kèm thay đổi đại tiểu tiện, tê vùng kín hoặc tê yếu cả hai chân có thể do chèn ép thần kinh nghiêm trọng. Nhờ người đưa đi hoặc gọi 115, đừng tự lái xe.", true);
-  // Chỉ nối dấu hiệu mới khi câu ngắn và không nêu một bộ phận khác.
-  const limbTurn = current || /^(?:giờ |bây giờ |mình |em |tôi |nó |chân |chân đó |bên đó |thấy |cũng |bị |có |hơi |rất |còn |kèm |và |thêm |đang |vẫn |lại )*(?:sưng|phù|đỏ|nóng|khó thở|hụt hơi|đau ngực|tức ngực|không (?:thể )?(?:đứng|đi|bước|chống|chịu)|đau nhất|mới ngủ dậy|sáng ngủ dậy|bước đầu)(?: |$)/.test(text)
-    && !/(?:răng|mắt|mặt|tay|đầu gối|họng|lưng|ngón|bụng|tai|mũi|môi|lợi|nướu)/.test(text);
-  if (specificLimb(site) && limbTurn && !/đã hết|hết rồi|khỏi rồi/.test(text)) {
-    const positive = active.replace(/(?:không|chưa|hết) (?:bị |có |còn )?(?:sưng|đỏ|nóng|khó thở|đau ngực|tức ngực|sốt)(?: (?:sưng|đỏ|nóng))*/g, " ");
-    if ((site === "calf" || site === "arm") && /khó thở|đau ngực|tức ngực|hụt hơi/.test(positive))
+  if (specificLimb(site)) {
+    const { chest, local } = limbSigns(site, active, !!current);
+    if ((site === "calf" || site === "arm") && chest)
       return answer(`🚨 Đau ${name} kèm triệu chứng ở ngực hoặc hô hấp có thể nguy hiểm. **Gọi 115 ngay**, không tự lái xe.`, true);
-    if (lowerLimb.has(site) && /(?:chân|bàn chân) (?:bị )?(?:lạnh tái|lạnh ngắt|mất cảm giác|biến dạng)/.test(positive))
-      return answer(`🚨 **Đi cấp cứu ngay** vì đau ${name} kèm dấu hiệu bất thường ở chân. Không cố đi lại, nhờ người đưa đi hoặc gọi 115.`, true);
-    if (site === "calf" && /sưng|nóng đỏ|đỏ nóng|phù một/.test(positive))
+    if (circulation.test(local))
+      return answer(`🚨 **Đi cấp cứu ngay** vì có dấu hiệu bất thường ở ${lowerLimb.has(site) ? "chân" : "tay"}. Hạn chế cử động vùng đau, nhờ người đưa đi hoặc gọi 115.`, true);
+    const swellingSide = local.match(/(?:sưng|phù) (?:ở )?(?:chân |tay )?(?:bên )?(trái|phải)(?= |$)|(?:chân|tay|bên) (trái|phải) (?:bị )?(?:sưng|phù)(?= |$)/);
+    const inflamed = swellingSide?.[1] ?? swellingSide?.[2];
+    const painSide = previousSide ?? mentionedSide;
+    if (!both && painSide && painSide !== "hai bên" && inflamed && painSide !== inflamed)
+      return answer(`Bạn nói đau ${where} bên ${painSide}, còn bên ${inflamed} đang sưng hoặc nóng đỏ. Hai dấu hiệu này ở hai bên khác nhau đúng không? Nếu mới sưng một bên, hãy khám gấp trong ngày. Nếu đau ngực hoặc khó thở, gọi 115 ngay.`, true, painSide);
+    if (site === "calf" && /sưng|nóng đỏ|đỏ nóng|phù(?: |$)/.test(local))
       return answer(`⚠️ Đau ${name} kèm dấu hiệu sưng hoặc nóng đỏ cần **khám gấp trong ngày** để loại trừ cục máu đông. Không xoa bóp chân. Nếu đau ngực hoặc khó thở, gọi 115 ngay.`, true);
-    if (lowerLimb.has(site) && /không (?:thể )?(?:đứng|đi lại|đi|chống chân|chịu lực|bước)(?: được| nổi|$)/.test(text))
+    if (lowerLimb.has(site) && cannotWalk.test(local))
       return answer(`⚠️ Đau ${name} đến mức không chịu lực được cần **khám gấp trong ngày**. Không cố đi lại. Nếu chân biến dạng, lạnh tái hoặc mất cảm giác, đi cấp cứu ngay.`, true);
-    if (/sưng nóng|nóng đỏ|đỏ nóng/.test(positive) && /sốt/.test(positive))
+    if (/sưng nóng|nóng đỏ|đỏ nóng/.test(local) && /sốt/.test(local))
       return answer(`⚠️ Đau ${name} kèm sưng nóng và sốt cần được khám gấp ngay để loại trừ nhiễm trùng.`, true);
-    if (!current && (site === "heel" || site === "sole") && /mới ngủ dậy|bước đầu|sáng ngủ dậy/.test(text))
+    if (current && /sưng|phù/.test(active) && !/sưng|phù/.test(local)) {
+      const other = active.match(/(?:sưng|phù) (?:ở )?(mắt cá chân|mí mắt|mắt|môi|má|mặt|cổ tay|đầu gối|bàn tay|nướu|lợi)(?= |$)/)?.[1];
+      if (other) return answer(`Bạn nói đau **${name}** và sưng **${other}**. Hai triệu chứng bắt đầu cùng lúc hay khác lúc? Nếu sưng lan nhanh, khó thở hoặc khó nuốt, gọi 115 ngay.`);
+    }
+    if (!current && (site === "heel" || site === "sole") && /mới ngủ dậy|bước đầu|sáng ngủ dậy/.test(local))
       return answer(`Đau **${name}** khi mới đứng dậy. ${care.heel} ${footWarning}`);
   }
   // Giữ thẻ chuyên biệt cho đau cách hồi khi đi bộ và co cơ.
