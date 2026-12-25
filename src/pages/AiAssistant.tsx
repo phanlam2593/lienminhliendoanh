@@ -6,7 +6,7 @@ import { nasalDetail } from "@/lib/lomiNasal";
 import { activeSigns, coughDetail } from "@/lib/lomiCoughContext";
 import { urinaryReply } from "@/lib/lomiUrinary";
 import { digestiveReply } from "@/lib/lomiDigestive";
-import { painSiteReply, type PainSite } from "@/lib/lomiPainSite";
+import { painSiteReply, specificLimb, type PainSite } from "@/lib/lomiPainSite";
 import { localSymptomReply, type LocalSymptom } from "@/lib/lomiLocalSymptoms";
 import { list3Reply } from "@/lib/lomiList3";
 import { causeReply, compareReply, dangerReply, diagnoseReply, diffReply, doseReply, medPlaceReply, multiAspectReply, parseCause } from "@/lib/lomiCause";
@@ -2721,6 +2721,15 @@ export function AiChat({
       if (multiple) {
         topicHit("health");
         return localReply(q, { role: "assistant", local: true, routed: "health-multiple", ...multiple });
+      }
+      // Đọc trọn “đau lòng bàn chân”, “mắt cá chân” trước nhánh tâm sự và từ đơn.
+      const previousPain = lastMsg0?.role === "assistant" ? lastMsg0 : undefined;
+      const limb = painSiteReply(previousPain?.painSite ? correctedSide(typed) : typed, previousPain);
+      if (limb && specificLimb(limb.painSite.site) &&
+          (limb.urgent || (!danger0 && !bodyAlarm(q, []) && !dangerOf(typed)))) {
+        topicHit("health");
+        return localReply(q, { role: "assistant", local: true, routed: "health-detail", content: limb.content,
+          health: { label: limb.label }, sx: limb.sx, painSite: limb.painSite });
       }
     }
     // 06/12 (vòng 5): NHỜ VIẾT lời xin lỗi khách, phản hồi đánh giá, caption, mô tả món, lời chúc khai trương… (lib/lomiWrite — mẫu có chỗ trống)
