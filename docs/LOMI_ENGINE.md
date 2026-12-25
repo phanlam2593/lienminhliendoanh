@@ -344,3 +344,10 @@ Kiểm tra 1.503 thẻ với 11 dạng câu trả lời mỗi thẻ. Trong 12 ch
 - `lomiMultiPatient` giữ dấu thập phân của nhiệt độ khi tách câu. Khi có tuổi, luật sốt ở trẻ nhỏ được áp dụng riêng cho từng bé. Với chảy máu cam, trẻ dưới 2 tuổi cần được khám theo thẻ `chay-mau-cam`. `lomiDiet` bỏ cụm “máu cam” khi tìm đồ ăn.
 - Sau khi chọn một người, có thể hỏi “còn mẹ tôi thì sao”. Lời đính chính vai chỉ được nhận khi khớp người cũ. Trường hợp trùng người đã có trong danh sách thì hỏi lại để tránh gộp triệu chứng.
 - `lomiSiblings.test.tsx` kiểm tra thay đổi vai, chọn lại người, tuổi và thời gian bị bệnh, dấu hiệu cần khám gấp, phủ định và cách hiểu từ “cam”.
+
+### Tuổi và nhiệt độ khi hỏi tiếp về sốt ở trẻ
+
+- `lomiChildFever` đọc số đo từ câu gốc để giữ phần thập phân trong “38,5 độ”, “38 độ 5”, “38 độ rưỡi”. Chỉ nối với tuổi của bé đang hỏi hoặc vừa được chọn, thay cho việc tìm số tuổi bất kỳ trong bốn tin trước.
+- Khi chưa rõ nhiệt độ thuộc về bé nào, `pendingTemp` giữ số đo trong lúc hỏi lại. `childTemp` giữ nhiệt độ đã gắn với bé để xử lý câu bổ sung tuổi. Phân biệt “2 tháng tuổi” với “2 tháng nay”, hỏi lại khi chỉ có “2 tháng”.
+- Mốc khám khẩn theo thẻ `sot-o-tre-em` gồm dưới 3 tháng từ 38°C, 3–6 tháng từ 39°C hoặc sốt từ 5 ngày. Câu có thêm nhiều triệu chứng vẫn qua các luật phân tích và cảnh báo chung.
+- `lomiChildFever.test.tsx` kiểm tra hội thoại nhiều lượt, chọn đúng bé, nhiệt độ sát ngưỡng, số có dấu phẩy và đơn vị dễ nhầm.

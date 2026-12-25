@@ -1,3 +1,4 @@
+import { childFeverTurn, childTemperature } from "@/lib/lomiChildFever";
 import { multiPatientReply, childFollowUp, correctedPatient, selectPatient, type PatientPart } from "@/lib/lomiMultiPatient";
 import { namesOtherSite, patientRole, newPatientTurn } from "@/lib/lomiSymptomContext";
 import { healthAnswer, correctedSide, pendingQuestion, type HealthQuestion } from "@/lib/lomiHealthAnswers";
@@ -101,7 +102,7 @@ import { v9Reply } from "@/lib/lomiV9";
 import { detectPlace } from "@/lib/lomiPlaces";
 import { therapyContinue, therapyStart, type TherapyState } from "@/lib/lomiTherapy";
 import { englishFallback, englishReply, englishSafety, looksEnglish, viMixFix } from "@/lib/lomiEnglish";
-import { allergyAteReply, budgetReply, healthFollowReply, drinkDriveReply, fixReply, inflationReply, englishMiniReply, kidFeverFollow, knowledgeReply, mathReply, outOfScopeReply, safetyNowReply, simplerReply, weightReply, whoNeedsCv, edInHistory } from "@/lib/lomiExtras";
+import { allergyAteReply, budgetReply, healthFollowReply, drinkDriveReply, fixReply, inflationReply, englishMiniReply, knowledgeReply, mathReply, outOfScopeReply, safetyNowReply, simplerReply, weightReply, whoNeedsCv, edInHistory } from "@/lib/lomiExtras";
 import { DIET_MEDKB, dietName, dietOf, dietReply } from "@/lib/lomiDiet";
 import { FOLK, asksAbout, findFolk, folkById, folkFor, folkReply, herbEffectAsk, herbHintFor, renderFolk, renderFolkForTopic } from "@/lib/lomiFolk";
 import { relationReply, relationSubject } from "@/lib/lomiRelation";
@@ -293,6 +294,8 @@ type Msg = {
   urinary?: boolean;
   patient?: string;
   patients?: PatientPart[];
+  childTemp?: number;
+  pendingTemp?: number;
   healthQuestion?: HealthQuestion;
   sx?: string[]; // triệu chứng cơ thể đã kể (cộng dồn qua các tin) — lib/lomiSymptoms
   mood?: string[]; // cảm giác đã kể (cộng dồn) — lib/lomiSymptoms
@@ -914,7 +917,9 @@ export function AiChat({
     if (original) add = add.map((m) => m.role === "user" ? { ...m, content: original, startsTopic: true } : m);
     if (add[0]?.role === "user" && add[1]?.role === "assistant" && (add[1].sx || add[1].health || add[1].med)) {
       const patient = add[1].patient ?? patientRole(add[0].raw ?? add[0].content) ?? (!original ? history.at(-1)?.patient : undefined);
-      if (patient) add = add.map((m, i) => i === 1 ? { ...m, patient } : m);
+      const measured = add[1].sx?.includes("kid") || patient && /^(?:bé|con|cháu|trẻ)(?: |$)/.test(patient)
+        ? childTemperature(add[0].raw ?? add[0].content) : undefined;
+      if (patient || measured !== undefined) add = add.map((m, i) => i === 1 ? { ...m, patient, childTemp: m.childTemp ?? measured } : m);
     }
     const next = [...history, ...add];
     setMsgs(next);
@@ -2696,6 +2701,13 @@ export function AiChat({
     //   (P0-4: câu kể bị đánh / bị doạ / bị nhốt cũng là câu NGUY HIỂM — không tách vế, không viết lại câu thành "tìm quán cà phê".)
     const danger0 = !forceAi && !en && !!(crisisReply(q, lang) || crisisCheckIn(q) || urgentOf(raw) || redNow || harmOf(raw, fr1));
     if (!forceAi && !en && !crisisReply(q, lang) && !crisisCheckIn(q) && !harmOf(raw, fr1)) {
+      const previousQuestion = msgs[msgs.length - 2];
+      const fever = !danger0 && childFeverTurn(typed, lastMsg0?.role === "assistant" ? lastMsg0 : undefined,
+        previousQuestion?.role === "user" ? previousQuestion.raw ?? previousQuestion.content : "");
+      if (fever) {
+        topicHit("health");
+        return localReply(q, {role:"assistant", local:true, routed:"health-detail", ...fever});
+      }
       const multiple = multiPatientReply(typed) ?? (lastMsg0?.role === "assistant" && !danger0
         ? correctedPatient(typed, lastMsg0) ?? (lastMsg0.patients && selectPatient(typed, lastMsg0.patients))
         : undefined);
@@ -4715,7 +4727,6 @@ export function AiChat({
         const hh = heartOn && lastA?.heart ? heartAdviceHint(lastA.heart, raw) : null;
         if (hh && !msgs.slice(-6).some((m) => m.role === "assistant" && m.content.includes(hh.slice(0, 40))))
           return localReply(q, { role: "assistant", content: hh, local: true, heart: lastA!.heart, heartDepth: (lastA!.heartDepth ?? 0) + 1, story: lastA!.story });
-        const kf = kidFeverFollow(q, userHist);
         // 04/12 tối (Kir gửi danh sách dấu hiệu thiếu vitamin): câu hỏi DẤU HIỆU thiếu vi chất → thẻ có nguồn NIH / NHS (lib/lomiDeficiency)
         const hfE = bodyAlarm(q, []) ? null : (deficiencyReply(q, msgs.filter((m) => m.role === "user").slice(-1).map((m) => m.raw ?? m.content)[0] ?? "") ?? healthFactEarly(q));
         const ex =
@@ -4723,7 +4734,6 @@ export function AiChat({
           safetyNowReply(q) ??
           drinkDriveReply(q) ??
           weightReply(q, userHist) ??
-          kf ??
           allergyAteReply(q, userHist) ??
           healthFollowReply(q, lastA?.content) ??
           mathReply(q) ??
@@ -4736,7 +4746,7 @@ export function AiChat({
           whoNeedsCv(q, userHist) ??
           knowledgeReply(q);
         // 31/10: câu sốt của bé giữ mạch sức khoẻ cho câu sau ("ho nữa", "ăn uống sao", "bao lâu khỏi").
-        if (ex) return localReply(q, { role: "assistant", content: ex, local: true, ...(kf && ex === kf ? { health: { ...(hCtx ?? {}), label: hCtx?.label ?? "sốt" } } : ex === hfE && /📚 Nguồn|🧪|Đừng tự tăng liều/u.test(ex) ? { health: {} } : {}) });
+        if (ex) return localReply(q, { role: "assistant", content: ex, local: true, ...(ex === hfE && /📚 Nguồn|🧪|Đừng tự tăng liều/u.test(ex) ? { health: {} } : {}) });
         const bk = detectBizKind(q);
         // (11/11: câu có triệu chứng cơ thể — "từ ngày mở shop mình bỏ bữa, giờ đau bụng dữ dội kèm nôn, cần đi khám ngay không?" —
         //   là chuyện sức khoẻ, không phải hỏi ngày khai trương)
