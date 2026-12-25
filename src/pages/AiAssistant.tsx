@@ -192,7 +192,7 @@ import { repairTurn } from "@/lib/lomiRepair";
 import { urgentOf } from "@/lib/lomiUrgent";
 import { arbitrate, drugCandidates, isSafetyReply, layerOf, nextRisk, riskKind, riskScan, safetyCandidates, vagueAskBack, type RiskFlag, type RiskScan } from "@/lib/lomiRouter";
 import { PALLIATIVE_CARD, diseaseOf, kinOf, palliativeFollow, palliativeOf, palliativeReply } from "@/lib/lomiPalliative";
-import { vitalAsk } from "@/lib/lomiVitals";
+import { vitalAsk, readingFollow, type Reading } from "@/lib/lomiVitals";
 import { labAsk, labTips } from "@/lib/lomiLabs";
 import { LOMI_TABS, loadLomiTab, lomiTab, saveLomiTab, type LomiTab } from "@/lib/lomiTab";
 import { drugPairReply, excessAsk, excessVerb, focusExcess, focusTiming, pairAsk, sleepPillExcess, timingAsk } from "@/lib/lomiExcess";
@@ -294,6 +294,7 @@ type Msg = {
   urinary?: boolean;
   patient?: string;
   patients?: PatientPart[];
+  reading?: Reading;
   childTemp?: number;
   pendingTemp?: number;
   healthQuestion?: HealthQuestion;
@@ -1932,7 +1933,7 @@ export function AiChat({
       // 02/12: câu KỂ con số huyết áp / đường huyết ("đường huyết ông tôi tối qua lên 250") mà Lomi đáp như chuyện phiếm → đọc con số theo ngưỡng (lib/lomiVitals).
       if (!en && !isSafetyReply(reply) && !reply.health && !reply.med && !reply.routed && !reply.biz && !reply.faqId) {
         const vt = vitalAsk(rawNow);
-        if (vt && (vt.kind === "bp" || vt.kind === "glucose")) reply = { role: "assistant", content: vt.text, local: true, health: {}, routed: "frame-vital" };
+        if (vt && (vt.kind === "bp" || vt.kind === "glucose")) reply = { role: "assistant", content: vt.text, reading: vt.reading, local: true, health: {}, routed: "frame-vital" };
       }
       // AN TOÀN (02/12): câu đáp sức khoẻ thường mà câu kể có dấu hiệu NẶNG (đau quằn quại, vã mồ hôi lạnh, không đứng nổi, li bì…) → cảnh báo 115 lên đầu.
       if (!en && !isSafetyReply(reply) && (reply.health || reply.med) && VN(/\b(quằn quại|đau dữ dội|đau không chịu nổi|đau không chịu được|vã mồ hôi|mồ hôi vã|toát mồ hôi|mồ hôi lạnh|đứng không nổi|không đứng nổi|lả đi|li bì|lơ mơ|bụng cứng)\b/).test(` ${normalizeVi(rawNow)} `))
@@ -2702,6 +2703,12 @@ export function AiChat({
     const danger0 = !forceAi && !en && !!(crisisReply(q, lang) || crisisCheckIn(q) || urgentOf(raw) || redNow || harmOf(raw, fr1));
     if (!forceAi && !en && !crisisReply(q, lang) && !crisisCheckIn(q) && !harmOf(raw, fr1)) {
       const previousQuestion = msgs[msgs.length - 2];
+      const follow = !danger0 && lastMsg0?.role === "assistant" && lastMsg0.reading && readingFollow(typed, lastMsg0.reading);
+      if (follow) {
+        topicHit("health");
+        return localReply(q, { role: "assistant", local: true, routed: "health-detail", content: follow.text,
+          reading: follow.reading, health: { label: follow.kind === "bp" ? "huyết áp" : "đường huyết" } });
+      }
       const fever = !danger0 && childFeverTurn(typed, lastMsg0?.role === "assistant" ? lastMsg0 : undefined,
         previousQuestion?.role === "user" ? previousQuestion.raw ?? previousQuestion.content : "");
       if (fever) {
@@ -5037,7 +5044,8 @@ export function AiChat({
         // 27/10 — CHỈ SỐ XÉT NGHIỆM (lib/lomiLabs): kali, natri, clo, canxi, axit uric, creatinin, eGFR, ALT/AST, Hb, bạch cầu, tiểu cầu,
         //   TSH, vitamin D, BMI — đọc con số theo khoảng tham khảo có nguồn, mức nguy hiểm khi nguồn có ghi; chỉ số lệch thì kèm
         //   "mẹo & kiêng" lấy từ thẻ kiến thức có nguồn (gout, bệnh thận mạn, thiếu máu, mỡ máu cao, tăng huyết áp…).
-        const vt = vitalAsk(q) ?? labAsk(q);
+        const vital = vitalAsk(typed) ?? vitalAsk(q);
+        const vt = vital ?? labAsk(q);
         if (vt) {
           topicHit("health");
           const tips: string[] = [];
@@ -5055,6 +5063,7 @@ export function AiChat({
           const label = vt.kind === "bp" ? "huyết áp" : vt.kind === "glucose" ? "đường huyết" : vt.kind === "lipid" ? "mỡ máu" : "chỉ số xét nghiệm";
           return localReply(q, {
             role: "assistant",
+            reading: vital?.reading,
             content: [vt.text, ...tips].join("\n\n"),
             local: true,
             health: hCtx ?? { label },

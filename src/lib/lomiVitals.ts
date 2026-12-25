@@ -19,7 +19,12 @@
 import { normalizeVi } from "@/lib/lomiFaq";
 import { VN } from "@/lib/viMatch";
 
-export type VitalReply = { kind: "bp" | "glucose" | "lipid"; text: string; /** 27/10: thẻ kiến thức để đưa mẹo & kiêng khi chỉ số lệch */ cards?: string[] };
+type Unit = "mg" | "mmol";
+export type Reading =
+  | { kind: "bp"; pair: string; home: boolean }
+  | { kind: "glucose"; value: number; unit?: Unit; needsUnit?: boolean; timing: string };
+
+export type VitalReply = { reading?: Reading; kind: "bp" | "glucose" | "lipid"; text: string; /** 27/10: thẻ kiến thức để đưa mẹo & kiêng khi chỉ số lệch */ cards?: string[] };
 
 // 15/10 (ảnh Kir gửi: "Mỡ máu 9.0 là cao k?" → Lomi đáp lạc "Ý “9 0” anh hỏi…"): chỉ số MỠ MÁU.
 //  • NHS — Cholesterol levels, rà soát 13/03/2026 (mức cho người lớn khoẻ mạnh): cholesterol toàn phần < 5 mmol/L · non-HDL < 4 mmol/L ·
@@ -97,6 +102,37 @@ const SRC_BP = "📚 Nguồn: NHS (Anh) — High blood pressure, rà soát 19/07
 const SRC_GLU = "📚 Nguồn: NIDDK (NIH, Hoa Kỳ) — Diabetes Tests & Diagnosis, rà soát 07/2022 · NHS (Anh) — Low blood sugar, rà soát 03/08/2023. Lomi đối chiếu ngày 15/10/2026. Đây là kiến thức tham khảo chung, không thay chẩn đoán của bác sĩ.";
 const RED = "Nếu đang kèm đau ngực, khó thở, yếu hoặc tê nửa người, méo miệng, nói khó, lơ mơ thì gọi **115** ngay.";
 
+// Strip metadata before looking for a measurement. Keep decimal separators and units intact.
+function measurements(raw: string) {
+  const clean = raw.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d")
+    .replace(/\b\d{1,2}[/-]\d{1,2}[/-]\d{4}\b|\b\d{1,2}:\d{2}\b/gu, " ")
+    .replace(/(?:lan|thu|ngay|tuyp|type)\s*\d+\b/gu, " ")
+    .replace(/\d+(?:[.,]\d+)?\s*(?:tuoi|gio|tieng|phut|ngay|thang|nam|tuan|kg|h\d*)(?!\p{L})/gu, " ");
+  return Array.from(clean.matchAll(/(?<![\p{L}\d])(\d+(?:[.,]\d+)?)\s*(%|(?:mmol|mol|mg|g|µmol)(?:\s*\/?\s*(?:dl|l|mol))?(?![a-z]))?/gu));
+}
+
+export function readingFollow(text: string, prev: Reading): VitalReply | null {
+  const raw = text.toLowerCase().trim().replace(/[.!?]+$/, "");
+  const n = normalizeVi(raw).trim();
+  if (prev.kind === "bp") {
+    if (/^(?:do )?(?:o|tai) (?:nha|benh vien|phong kham)$/.test(n))
+      return vitalAsk("huyết áp " + prev.pair + " " + raw);
+    if (/^(?:(?:vừa )?đo lại (?:còn |là )?)?\d{2,3}\s*\/\s*\d{2,3}(?: mmhg)?$/.test(raw))
+      return vitalAsk("huyết áp " + raw + (prev.home ? " ở nhà" : ""));
+    return null;
+  }
+  if (prev.needsUnit && !/(?:mmol|mg)/.test(raw)) return {
+    kind: "glucose", reading: prev, text: "Bạn xác nhận lại đơn vị mmol/L hay mg/dL trước nhé."
+  };
+  const unit = prev.unit === "mg" ? "mg/dL" : prev.unit ? "mmol/L" : "";
+  if (/^(?:do )?(?:(?:luc|khi) doi|nhin an|sau (?:khi )?an|an xong)(?: \d+ ?(?:gio|tieng|h|phut))?$/.test(n))
+    return vitalAsk("đường huyết " + prev.value + " " + unit + " " + raw);
+  const correction = raw.match(/^(?:đơn vị (?:là )?)?(mmol(?:\/l)?|mg\/dl)$/);
+  if (correction) return vitalAsk("đường huyết " + prev.value + " " + correction[1] + " " + prev.timing);
+  const repeat = raw.match(/^(?:vừa )?đo lại (?:còn |là )?(\d+(?:[.,]\d+)?)\s*(mmol\/l|mg\/dl)?$/);
+  return repeat ? vitalAsk("đường huyết " + repeat[1] + " " + (repeat[2] || unit)) : null;
+}
+
 /** Câu hỏi về NGƯỠNG / CON SỐ huyết áp, đường huyết → trả lời theo nguồn; không phải thì null. */
 export function vitalAsk(text: string): VitalReply | null {
   const raw = text.normalize("NFC").toLowerCase();
@@ -105,7 +141,10 @@ export function vitalAsk(text: string): VitalReply | null {
   // Mỡ máu xét trước: "mỡ máu cao có sao không" (không có số, không hỏi ngưỡng) thì lipidAsk trả null → để thẻ kiến thức trả lời.
   const lp = lipidAsk(raw, n);
   if (lp) return lp;
-  const bpNum = raw.match(/(\d{2,3})\s*(?:\/|trên|-)\s*(\d{2,3})/u);
+  const pairs = Array.from(raw.matchAll(/\b(\d{2,3})\s*(?:\/|trên|-)\s*(\d{2,3})(?!\d|[/-]\d)/gu));
+  const bpNum = pairs[0];
+  if (BP.test(n) && pairs.length > 1)
+    return { kind: "bp", text: "Bạn có nhiều số đo huyết áp. Gửi riêng từng lần đo kèm nơi đo để Lomi đối chiếu nhé. " + RED };
   if (BP.test(n) && (ASK.test(n) || !!bpNum)) {
     const out: string[] = [];
     if (bpNum) {
@@ -116,7 +155,7 @@ export function vitalAsk(text: string): VitalReply | null {
         const homeHigh = s >= 135 || d >= 85;
         const low = s < 90 || d < 60;
         const verdict = high
-          ? `**${s}/${d} mmHg** cao hơn ngưỡng **140/90** của NHS${home ? " (đo ở nhà thì ngưỡng còn thấp hơn: 135/85)" : ""} — tức là thuộc mức **huyết áp cao** nếu đo lại vẫn như vậy.`
+          ? `**${s}/${d} mmHg** đạt hoặc vượt ngưỡng **140/90** của NHS${home ? " (đo ở nhà thì ngưỡng còn thấp hơn: 135/85)" : ""} — tức là thuộc mức **huyết áp cao** nếu đo lại vẫn như vậy.`
           : home && homeHigh
             ? `**${s}/${d} mmHg** đo ở nhà là từ ngưỡng **135/85** trở lên — NHS xếp vào mức **cao** với số đo tại nhà.`
             : low
@@ -128,8 +167,9 @@ export function vitalAsk(text: string): VitalReply | null {
         out.push("**Một lần đo chưa đủ để kết luận** — bác sĩ thường cho đo lại (tự đo ở nhà nhiều ngày, tái khám, hoặc đeo máy đo 24 giờ) để xác nhận. Đang điều trị huyết áp thì mức mục tiêu do bác sĩ đặt riêng cho bạn.");
         if (high || low) out.push(RED);
         out.push(s > 180 || d > 110 ? `${SRC_BP} · NHS Devon — Hypertension, cập nhật 22/09/2026 (ngưỡng 180/110).` : SRC_BP);
-        return { kind: "bp", text: out.join("\n\n"), cards: high || (home && homeHigh) ? ["tang-huyet-ap"] : low ? ["huyet-ap-thap"] : undefined };
+        return { kind: "bp", reading: { kind: "bp", pair: s + "/" + d, home }, text: out.join("\n\n"), cards: high || (home && homeHigh) ? ["tang-huyet-ap"] : low ? ["huyet-ap-thap"] : undefined };
       }
+      return { kind: "bp", text: "Bạn kiểm tra lại số đo " + s + "/" + d + " mmHg nhé. Ghi số trên trước, số dưới sau. Nếu số đo vẫn bất thường, liên hệ cơ sở y tế ngay. " + RED };
     }
     out.push(
       "📏 Ngưỡng huyết áp theo NHS (Anh):\n• Đo tại cơ sở y tế: từ **140/90 mmHg** trở lên là **huyết áp cao**.\n• Tự đo ở nhà: từ **135/85 mmHg** trở lên là cao.\n• Dưới **90/60 mmHg** là **huyết áp thấp** — không phải lúc nào cũng gây triệu chứng; có triệu chứng (chóng mặt, ngất) thì mới có thể cần điều trị.",
@@ -142,32 +182,43 @@ export function vitalAsk(text: string): VitalReply | null {
   // (câu chỉ nêu con số — "đường huyết 3.5", "đường huyết sau ăn 250 mg" — cũng là hỏi số đó)
   if (GLU.test(n) && (ASK.test(n) || /\d/.test(raw.replace(/h?ba1c|a1c/giu, "")))) {
     const a1c = VN(/\b(a1c|hba1c)\b/).test(n);
-    // con số đứng SAU chữ đường huyết / A1C ("bé 2 tuổi đường huyết 5" → 5, không phải 2)
-    const kw = raw.match(/(đường huyết|đường máu|đường|glucose|hba1c|a1c)/u);
-    const at = kw ? (kw.index ?? 0) + kw[0].length : 0; // bỏ qua chính chữ "a1c" (có số 1)
-    const num = raw.slice(at).match(/(\d{1,3}(?:[.,]\d)?)\s*(%|mmol|mg)?/u) ?? raw.match(/(\d{1,3}(?:[.,]\d)?)\s*(%|mmol|mg)?/u);
+    const results = measurements(raw);
+    if (!results.length && !ASK.test(n) && !FAST.test(n) && !AFTER.test(n)) return null;
+    if (results.length > 1 || (!results.length && !ASK.test(n)))
+      return { kind: "glucose", text: "Bạn gửi riêng một kết quả đường huyết kèm đơn vị và thời điểm đo nhé. Nếu lơ mơ hoặc bất tỉnh, gọi **115** ngay." };
+    const num = results[0];
     const v = num ? Number(num[1].replace(",", ".")) : NaN;
+    const suffix = num?.[2]?.replace(/\s/g, "");
+    const unit = /^mg(?:\/?dl)?$/.test(suffix) ? "mg" : /^mmol(?:\/?l)?$/.test(suffix) ? "mmol" : undefined;
+    const after = AFTER.test(n) && !/khong (?:phai )?sau (?:khi )?an/.test(n);
+    const fast = !after && FAST.test(n) && !/khong (?:phai )?(?:do )?(?:luc doi|khi doi|nhin an)|nhin an [0-7] ?(?:gio|tieng|h)\b/.test(n);
+    const reading: Reading | undefined = !a1c && v > 0
+      ? { kind: "glucose", value: v, unit, timing: fast ? "lúc đói" : after ? "sau ăn" : "" } : undefined;
+    if (num && (a1c ? (suffix && suffix !== "%") || v < 3 || v > 20 : !reading || (suffix && !unit) || (!unit && v >= 20 && v < 40)))
+      return { kind: "glucose", reading: reading && { ...reading, needsUnit: true }, text: a1c ? "Bạn kiểm tra lại kết quả HbA1c theo % nhé." :
+        "Bạn kiểm tra lại số đo và đơn vị **mmol/L** hay **mg/dL** ngay nhé. Nếu thấy mệt nhiều hoặc lơ mơ, gọi **115**." };
     const out: string[] = [];
     let gCard: string | undefined;
     const table = "📏 Ngưỡng theo NIDDK (cho người **không mang thai**):\n• Đường huyết **lúc đói** (nhịn ăn ít nhất 8 tiếng): ≤ 99 mg/dL (≈ 5,5 mmol/L) là bình thường · 100–125 mg/dL (≈ 5,6–6,9 mmol/L) là **tiền tiểu đường** · từ 126 mg/dL (≈ 7,0 mmol/L) là mức **tiểu đường**.\n• **A1C**: dưới 5,7% bình thường · 5,7–6,4% tiền tiểu đường · từ 6,5% là mức tiểu đường.\n• Đường huyết đo **bất kỳ lúc nào** từ 200 mg/dL (≈ 11,1 mmol/L) **kèm triệu chứng** cũng là mức tiểu đường.\n• Dưới **4 mmol/L** (≈ 72 mg/dL) thường là **hạ đường huyết** (NHS).";
     if (!isNaN(v) && v > 0) {
       if (a1c && v >= 3 && v <= 20) {
         const cls = v >= 6.5 ? "ở mức **tiểu đường** (≥ 6,5%)" : v >= 5.7 ? "ở mức **tiền tiểu đường** (5,7–6,4%)" : "trong mức **bình thường** (< 5,7%)";
-        out.push(`🩺 A1C **${fmt(v)}%** ${cls} theo ngưỡng của NIDDK.`);
+        out.push(`🩺 A1C **${String(v).replace(".", ",")}%** ${cls} theo ngưỡng của NIDDK.`);
         gCard = v >= 6.5 ? "tieu-duong-type-2" : v >= 5.7 ? "tien-tieu-duong" : undefined;
       } else if (!a1c) {
-        const mg = num?.[2] === "mg" || v >= 40;
+        const mg = unit === "mg" || (!unit && v >= 40);
         const mmol = mg ? v / 18 : v;
         const mgv = mg ? v : v * 18;
-        const show = mg ? `**${fmt(v)} mg/dL** (≈ ${fmt(mmol)} mmol/L)` : `**${fmt(v)} mmol/L** (≈ ${Math.round(mgv)} mg/dL)`;
-        gCard = mmol < 4 ? "ha-duong-huyet" : FAST.test(n) && mgv >= 126 ? "tieu-duong-type-2" : FAST.test(n) && mgv >= 100 ? "tien-tieu-duong" : mgv >= 200 ? "tieu-duong-type-2" : undefined;
+        const elevated = mg ? v >= 100 : v >= 5.6;
+        const show = mg ? `**${String(v).replace(".", ",")} mg/dL** (≈ ${fmt(mmol)} mmol/L)` : `**${String(v).replace(".", ",")} mmol/L** (≈ ${Math.round(mgv)} mg/dL)`;
+        gCard = mmol < 4 ? "ha-duong-huyet" : fast && mgv >= 126 ? "tieu-duong-type-2" : fast && elevated ? "tien-tieu-duong" : mgv >= 200 ? "tieu-duong-type-2" : undefined;
         // 27/10 — đường huyết rất cao: dấu hiệu phải đi cấp cứu (NHS — High blood sugar, rà soát 17/03/2026)
         if (mgv >= 200) out.push("🚨 Đường huyết cao như vậy mà kèm **buồn nôn / nôn, đau bụng, thở nhanh, tim đập nhanh, lơ mơ / buồn ngủ li bì, hơi thở có mùi trái cây, lú lẫn** hoặc thử thấy **ceton cao** → gọi **115** / đi cấp cứu ngay, đừng tự lái xe (NHS — High blood sugar, rà soát 17/03/2026).");
         if (mmol < 4) out.push(`⚠️ ${show} là dưới 4 mmol/L — NHS xếp vào mức **hạ đường huyết**. Đang run, vã mồ hôi, lả hay lú lẫn thì xử trí ngay (ăn / uống thứ có đường tác dụng nhanh nếu còn tỉnh và nuốt được); lơ mơ, không tỉnh thì **không cho ăn uống**, gọi **115**.`);
-        else if (FAST.test(n)) {
-          const cls = mgv >= 126 ? "từ ngưỡng **tiểu đường** (≥ 126 mg/dL ≈ 7,0 mmol/L) trở lên" : mgv >= 100 ? "ở mức **tiền tiểu đường** (100–125 mg/dL ≈ 5,6–6,9 mmol/L)" : "trong mức **bình thường** (≤ 99 mg/dL)";
+        else if (fast) {
+          const cls = mgv >= 126 ? "từ ngưỡng **tiểu đường** (≥ 126 mg/dL ≈ 7,0 mmol/L) trở lên" : elevated ? "ở mức **tiền tiểu đường** (100–125 mg/dL ≈ 5,6–6,9 mmol/L)" : "trong mức **bình thường** (≤ 99 mg/dL)";
           out.push(`🩺 Đường huyết **lúc đói** ${show} ${cls} theo ngưỡng của NIDDK.`);
-        } else if (AFTER.test(n)) {
+        } else if (after) {
           out.push(
             mgv >= 200
               ? `🩺 Đo **sau ăn / bất kỳ lúc nào** ${show} là từ 200 mg/dL trở lên — nếu kèm triệu chứng (khát nhiều, tiểu nhiều, sụt cân…) thì NIDDK xếp vào mức **tiểu đường**; cần bác sĩ xét nghiệm để xác nhận.`
@@ -175,14 +226,16 @@ export function vitalAsk(text: string): VitalReply | null {
           );
         } else
           out.push(
-            `🩺 Với ${show} thì còn tuỳ **đo lúc nào**: nếu đo **lúc đói** (nhịn ăn ít nhất 8 tiếng) thì ${mgv >= 126 ? "đã tới ngưỡng **tiểu đường** (≥ 126 mg/dL ≈ 7,0 mmol/L)" : mgv >= 100 ? "ở mức **tiền tiểu đường**" : "trong mức **bình thường**"}; còn đo **sau ăn** thì không so với ngưỡng lúc đói được. Bạn đo lúc đói hay sau ăn?`,
+            `🩺 Với ${show} thì còn tuỳ **đo lúc nào**: nếu đo **lúc đói** (nhịn ăn ít nhất 8 tiếng) thì ${mgv >= 126 ? "đã tới ngưỡng **tiểu đường** (≥ 126 mg/dL ≈ 7,0 mmol/L)" : elevated ? "ở mức **tiền tiểu đường**" : "trong mức **bình thường**"}; còn đo **sau ăn** thì không so với ngưỡng lúc đói được. Bạn đo lúc đói hay sau ăn?`,
           );
       }
     }
-    out.push(table);
+    if (!num) out.push(table);
+    else if (reading && !unit) out.push("Lomi tạm suy ra đơn vị từ số đo. Bạn kiểm tra lại trên máy và gửi đơn vị nếu khác nhé.");
+    if (num) out.push("Các ngưỡng trên dành cho người không mang thai.");
     out.push("**Một lần đo chưa đủ để kết luận** — thường bác sĩ sẽ làm xét nghiệm thứ hai để xác nhận; máy đo ở nhà cũng có sai số. Đã được chẩn đoán tiểu đường thì mức mục tiêu do bác sĩ đặt riêng cho bạn.");
     out.push(SRC_GLU);
-    return { kind: "glucose", text: out.join("\n\n"), cards: gCard ? [gCard] : undefined };
+    return { kind: "glucose", reading, text: out.join("\n\n"), cards: gCard ? [gCard] : undefined };
   }
   return null;
 }

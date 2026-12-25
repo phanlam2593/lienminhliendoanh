@@ -351,3 +351,9 @@ Kiểm tra 1.503 thẻ với 11 dạng câu trả lời mỗi thẻ. Trong 12 ch
 - Khi chưa rõ nhiệt độ thuộc về bé nào, `pendingTemp` giữ số đo trong lúc hỏi lại. `childTemp` giữ nhiệt độ đã gắn với bé để xử lý câu bổ sung tuổi. Phân biệt “2 tháng tuổi” với “2 tháng nay”, hỏi lại khi chỉ có “2 tháng”.
 - Mốc khám khẩn theo thẻ `sot-o-tre-em` gồm dưới 3 tháng từ 38°C, 3–6 tháng từ 39°C hoặc sốt từ 5 ngày. Câu có thêm nhiều triệu chứng vẫn qua các luật phân tích và cảnh báo chung.
 - `lomiChildFever.test.tsx` kiểm tra hội thoại nhiều lượt, chọn đúng bé, nhiệt độ sát ngưỡng, số có dấu phẩy và đơn vị dễ nhầm.
+
+### Đọc số đo trong hội thoại sức khỏe
+
+- `lomiVitals.ts` tách tuổi, thời lượng, giờ đo và số thứ tự trước khi đọc đường huyết. Ví dụ “sau ăn 2 giờ là 8,2 mmol/L” dùng 8,2. Đơn vị ghi rõ được ưu tiên. Với số trần, Lomi nêu giả định hoặc hỏi lại nếu từ 20 đến dưới 40. Nhiều kết quả trong một câu cần tách từng lần đo.
+- `AiAssistant.tsx` lưu `reading` trên câu trả lời. `readingFollow` chỉ đọc lượt trợ lý ngay trước và chỉ nhận các mẫu ngắn về thời điểm, nơi đo, đơn vị hoặc đo lại. Sau huyết áp, “125/80” là số đo. Sau đường huyết, “lúc đói” bổ sung thời điểm. Đo lại đường huyết không kế thừa thời điểm cũ.
+- Kiểm thử qua hội thoại và hàm luật tại `src/test/lomiReadings.test.tsx`. Đây là đối chiếu ngưỡng tham khảo. Chưa phân tích xu hướng chuỗi số đo hay áp dụng ngưỡng riêng trong thai kỳ.
