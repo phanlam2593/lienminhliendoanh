@@ -375,3 +375,9 @@ Kiểm tra 1.503 thẻ với 11 dạng câu trả lời mỗi thẻ. Trong 12 ch
 - `lomiPainSpelling.ts` đối chiếu các cụm từ trong một câu ngắn, giữ dấu đã gõ và giới hạn phủ định theo vế. Nếu có từ ngoài danh sách, bước này bỏ qua câu. Các luồng an toàn hiện có vẫn chạy.
 - `painAlarmFromShorthand` chỉ đưa ra cảnh báo khi luật ở `lomiPainSite.ts` xác định tình huống khẩn. Ví dụ sau “đau cổ chân”, “k di dc” được hiểu là “không đi được”. Câu không dấu thông thường vẫn được hỏi lại.
 - Sau khi vừa hỏi lại dấu, chỉ xét một vị trí đơn lẻ của lượt ngay trước. Lời khuyên có điều kiện, không lưu vị trí suy đoán. Kiểm thử tại `src/test/lomiBarePain.test.tsx`.
+
+### Chi tiết triệu chứng trong câu tiếng Việt có dấu
+
+- `lomiLocalSymptoms.ts` nhận vị trí và dấu hiệu đang có. `lomiLocalDetail.ts` xử lý phần bổ sung cùng câu hoặc ở lượt sau cho đau đầu, chảy máu nướu, bong da tay và chân. Câu ngắn như “bôi gì được” sau tróc da tay cần đi theo ngữ cảnh da tay trước khi tra thẻ chung.
+- Phân biệt “không chải răng vẫn chảy” với chảy máu khi vệ sinh răng. Với đau đầu, giữ bên đau, tách thời lượng từng cơn khỏi thời điểm bắt đầu và chỉ nhắc triệu chứng đi kèm được xác nhận. Nếu có dấu hiệu nguy hiểm, ưu tiên cảnh báo.
+- Kiểm thử bằng `src/test/lomiDetailsVi.test.tsx`, gồm câu hỏi thật qua khung chat, phủ định, thay đổi người bệnh và các cặp câu liền hoặc tách lượt. Những mô tả dài với nhiều bệnh đồng thời chưa được phân tích đầy đủ.

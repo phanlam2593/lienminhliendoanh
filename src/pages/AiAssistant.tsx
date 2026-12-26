@@ -2731,6 +2731,14 @@ export function AiChat({
         topicHit("health");
         return localReply(q, { role: "assistant", local: true, routed: "health-multiple", ...multiple });
       }
+      if (lastMsg0?.role === "assistant" && (lastMsg0.localSymptom || lastMsg0.med?.id === "dau-dau")) {
+        const extra = localSymptomReply(typed, lastMsg0);
+        if (extra && "focused" in extra && (extra.urgent || (!danger0 && !bodyAlarm(q, lastMsg0.sx ?? [])))) {
+          topicHit("health");
+          return localReply(q, { role: "assistant", local: true, routed: "health-detail", content: extra.content,
+            health: { label: extra.label }, sx: extra.sx, localSymptom: extra.localSymptom });
+        }
+      }
       // Đọc trọn “đau lòng bàn chân”, “mắt cá chân” trước nhánh tâm sự và từ đơn.
       const previousPain = lastMsg0?.role === "assistant" ? lastMsg0 : undefined;
       const limb = painSiteReply(previousPain?.painSite ? correctedSide(typed) : typed, previousPain);

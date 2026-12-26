@@ -1,3 +1,4 @@
+import { localDetail } from "./lomiLocalDetail";
 import { switchesPatient } from "./lomiSymptomContext";
 import type { HealthQuestion } from "./lomiHealthAnswers";
 // Dùng câu gốc để giữ dấu ở các cặp bong/bỏng, đầu/đau, môi/mới.
@@ -9,11 +10,11 @@ type Site = FaceSite | "head" | "hand" | "foot" | "gum" | "mouth" | "lip";
 export type LocalSymptom = { site: Site; side?: string; sudden?: boolean; severe?: boolean };
 type Previous = { patient?: string; localSymptom?: LocalSymptom; sx?: string[]; med?: { id: string } };
 
-const head = /(?:^| )(?:đau|nhức)(?: nhói| âm ỉ)? (?:ở )?(?:một bên |một |nửa |nửa bên )?đầu|(?:^|\s)(?:đầu|thái dương) (?:bên )?(trái|phải) (?:bị |hay )?(đau|nhức)|(?:đau|nhức)(?: ở)? (?:vùng )?thái dương/u;
+const head = /(?:^| )đầu (?:em|mình|tôi|anh) (?:bị |hay )?(?:nhức|đau)|(?:^| )nhói (?:ở )?(?:vùng )?thái dương|(?:^| )(?:đau|nhức)(?: nhói| âm ỉ)? (?:ở )?(?:một bên |một |nửa |nửa bên )?đầu|(?:^|\s)(?:đầu|thái dương) (?:bên )?(trái|phải) (?:bị |hay )?(đau|nhức)|(?:đau|nhức)(?: ở)? (?:vùng )?thái dương/u;
 const gum = /\b(?:chay|ri|tua) mau (?:o |tu )?(?:chan rang|loi|nuou)|\b(?:loi|nuou|chan rang|danh rang|chai rang|xia rang)\b(?: \w+){0,5} (?:chay|ri|tua) mau\b|\bchay mau (?:luc|moi khi|khi|sau khi) (?:chai|danh|xia) rang\b/;
 const peeling = /(?:^|\s)(?:bong|tróc|lột|nứt nẻ|nứt da|khô nứt)(?=\s|$)/u;
 const headacheDanger = /\b(?:yeu (?:mot ben|tay|chan|nua nguoi)|te (?:mat|tay|chan|nua nguoi)|meo mieng|noi kho|kho noi|noi diu|noi ngong|co giat|lu lan|bat tinh|mat thi luc|khong nhin thay|cung (?:co|gay)|dau nhu set danh|te nhat (?:tu truoc|doi)|du doi nhat|chan thuong dau|dap dau)\b/;
-const sudden = /\b(dot ngot|bat ngo|bat thinh linh|tuc thi|nhu set danh)\b/;
+const sudden = /\b(dot ngot|dot nhien|bat ngo|bat thinh linh|tuc thi|nhu set danh)\b/;
 const severe = /\b(du doi|kinh khung|khung khiep|khong chiu noi|nhu bua bo|nhu muon no tung|rat dau|dau rat nhieu)\b/;
 const fever = /(?:^| )(?:sốt|sxh)(?= |$)/;
 const oralBleedDanger = /\b(khong cam|khong ngung|khong dung lai|mau chay nhieu|chay mau (?:rat )?nhieu|choang vang|ngat)\b/;
@@ -52,7 +53,7 @@ export function localSymptomReply(input: string, prev?: Previous) {
   // Chỉ bỏ dấu hiệu bị phủ định trực tiếp. Giữ nguyên "không nhìn thấy",
   // "không chịu nổi" và dấu hiệu khẳng định ở vế sau.
   const n = normalizeVi(text).replace(
-    /\b(?:khong|chua|ko) (?:he |bi |co |kem |thay )*(?:yeu (?:mot ben|tay|chan|nua nguoi)|te (?:mat|tay|chan|nua nguoi)|meo mieng|noi kho|kho noi|co giat|lu lan|cung (?:co|gay)|du doi|dot ngot|bat ngo|buon non|so anh sang|nhin mo|mo mat|mat mo|nhin khong ro|nghe kem|chong mat quay cuong|kho nuot|nuot kho|mat thi luc|chop sang|thay quang sang)\b/g, " ",
+    /\b(?:khong|chua|ko) (?:he |bi |co |kem |thay )*(?:yeu (?:mot ben|tay|chan|nua nguoi)|te (?:mat|tay|chan|nua nguoi)|meo mieng|noi kho|kho noi|co giat|lu lan|cung (?:co|gay)|du doi|dot ngot|dot nhien|bat ngo|buon non|so anh sang|nhin mo|mo mat|mat mo|nhin khong ro|nghe kem|chong mat quay cuong|kho nuot|nuot kho|mat thi luc|chop sang|thay quang sang)\b/g, " ",
   ).trim();
   const newPerson = switchesPatient(original, prev?.patient);
   const old = newPerson ? undefined : prev?.localSymptom;
@@ -90,13 +91,33 @@ export function localSymptomReply(input: string, prev?: Previous) {
   if ((bleeding && (hadFever || fever.test(text))) || (!newPerson && old?.site === "gum" && fever.test(text)) || (hadFever && face.includes("nose")))
     return urgent("⚠️ **Đi cấp cứu ngay** khi sốt kèm chảy máu nướu hoặc chảy máu mũi. Đây có thể là dấu hiệu cảnh báo sốt xuất huyết, kể cả khi sốt đang giảm. Không tự dùng aspirin hay ibuprofen. Nếu lả đi, khó thở hoặc chảy máu nhiều, gọi 115.");
   if (/(?:^| )(bé|trẻ|chó|mèo|mang bầu|có thai|sau sinh|sau ngã|bị bỏng|bỏng hóa chất)(?= |$)/.test(text)) return;
+  // Chi tiết có thể đi cùng vị trí trong một câu hoặc ở lượt tiếp theo.
+  const raw = original.replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+  const explicit = raw.match(/^(?:(?:em|tôi|mình|anh|bị|hay|đang) )*(đau đầu|nhức đầu|đau nửa đầu|chảy máu chân răng|chảy máu nướu|tróc da tay|bong da tay|bong tróc da tay|tróc da chân|bong da chân)(?: bên (trái|phải))? (.+)$/);
+  const current: LocalSymptom | undefined = explicit ? {
+    site: explicit[1].includes("đầu") ? "head" : explicit[1].includes("máu") ? "gum" : explicit[1].includes("tay") ? "hand" : "foot",
+    side: explicit[2],
+  } : old ?? (!newPerson && prev?.med?.id === "dau-dau" ? { site: "head" } : undefined);
+  if (current && (current.site === "gum" || current.site === "hand" || current.site === "foot" || current.site === "head")) {
+    const tail = explicit?.[3] ?? raw;
+    const extra = localDetail(current.site, tail, explicit ? dropNegated(tail) : text, current.side);
+    if (extra) {
+      const [sx, , label] = detail[current.site];
+      return { ...extra, focused: true, urgent: !!extra.urgent, label, sx: sx ? [sx] : [], localSymptom: current };
+    }
+  }
   const denies = /(?:^| )(?:không|chưa) (?:bị |có )?(?:đau|nhìn mờ|mờ mắt|nghe kém|chóng mặt|sợ ánh sáng)/.test(original);
   if ((!n && !(followFace && denies)) || /\b(?:vitamin|thieu chat|thuoc|lieu dung|co bau|mang thai|tre em|em be|be nha|so sinh|hoa chat ban|bong nuoc soi|sau tai nan|tarot|dich sang)\b/.test(n)) return;
   if (/(?:^| )(?:ăn|uống|ngậm|súc|kiêng|chữa bằng|mẹo|thiếu chất)(?: |$)/.test(text) && /(?:nhiệt miệng|loét miệng|lở miệng)/.test(text)) return;
   const location = side ?? (sideOnly ? text.match(/(?:^| )(trái|phải)(?= |$)/)?.[1] : undefined);
-  const nausea = /\b(buon non|so anh sang|so tieng dong|nhay cam anh sang)\b/.test(n);
-  const onsetReply = ongoingHead && /^(?:(?:dau|rat|bi|khoi phat|bat dau) )*(?:dot ngot|bat ngo|tu tu|du doi|rat dau)(?: lam| a| thoi)?$/.test(n);
-  const afterHead = ongoingHead && ((sideOnly && !!location) || (nausea && n.split(" ").length <= 7) || onsetReply);
+  const features = [
+    [/\bbuon non\b/, "buồn nôn"], [/\b(?:so|nhay cam voi|nhay cam) anh sang\b/, "nhạy với ánh sáng"],
+    [/\bso tieng dong\b/, "nhạy với tiếng động"], [/\b(?:theo nhip mach|theo nhip tim|giat tung con)\b/, "đau theo nhịp mạch"],
+  ] as const;
+  const activeFeatures = n.replace(/\b(?:khong|chua) (?:dau )?theo nhip (?:mach|tim)\b/g, "");
+  const reportedFeatures = features.filter(([pattern]) => pattern.test(activeFeatures)).map(([, feature]) => feature).join(", ");
+  const onsetReply = ongoingHead && /^(?:(?:dau|rat|bi|khoi phat|bat dau) )*(?:dot ngot|dot nhien|bat ngo|tu tu|du doi|rat dau)(?: lam| a| thoi)?$/.test(n);
+  const afterHead = ongoingHead && ((sideOnly && !!location) || (reportedFeatures && n.split(" ").length <= 7) || onsetReply);
   const correction = hadHead && /^(?:khong phai |khong )?(?:ben )?(?:trai|phai) (?:ma |la |ma la )?ben (?:phai|trai)$/.test(normalizeVi(input));
   const unilateral = headache && (side || /\b(nua dau|mot ben dau|thai duong)\b/.test(n));
   const mouth = /(?:^| )(nhiệt miệng|loét miệng|lở miệng|loét trong miệng|loét ở lưỡi)(?= |$)/.test(text);
@@ -152,17 +173,23 @@ export function localSymptomReply(input: string, prev?: Previous) {
     const label = which ? "bên " + which : /thai duong/.test(n) ? "vùng thái dương" : afterHead && !old?.side ? "" : "một bên";
     if (onsetReply && (onset || intense)) return answer("Đau đầu mới xuất hiện đột ngột hoặc đau nhiều cần được đánh giá ngay. Nếu cơn đau dữ dội đạt đỉnh trong vài giây đến vài phút, hoặc có yếu tay chân, nói khó, gọi 115 ngay. Đau có lên mức nặng nhất ngay từ đầu không?", "headPeak");
     if (onsetReply) return answer("Cơn đau tăng từ từ vẫn cần khám nếu khác thường hoặc ngày càng nặng. Bạn có buồn nôn, sợ ánh sáng hay đau theo nhịp mạch không?", "headFeatures");
-    if (nausea) return answer(`Đau đầu ${label} kèm buồn nôn hoặc nhạy với ánh sáng, tiếng động có thể gặp trong **migraine**. Hãy nghỉ ở chỗ tối, yên tĩnh và uống nước. Khám sớm nếu cơn mới xuất hiện, kéo dài hoặc tái diễn. Nếu đau đột ngột dữ dội, yếu liệt hay nói khó, gọi 115 ngay.`);
+    if (reportedFeatures) return answer(`Đau đầu ${label} kèm ${reportedFeatures} có thể gặp trong **migraine**. Hãy nghỉ ở chỗ tối, yên tĩnh và uống nước. Khám sớm nếu cơn mới xuất hiện, kéo dài hoặc tái diễn. Nếu đau đột ngột dữ dội, yếu liệt hay nói khó, gọi 115 ngay.`);
     if ((afterHead || correction) && old?.side) return answer(`Đau đầu **${label}** cũng có thể gặp trong migraine. Chỉ đổi bên đau chưa đủ để phân biệt nguyên nhân. Nếu kiểu đau thay đổi rõ so với trước, hãy đi khám sớm. Cơn đau có theo nhịp mạch hay kèm buồn nôn không?`, "headFeatures");
     return answer(`**Đau đầu ${label}** có thể gặp trong đau nửa đầu (migraine), nhất là khi đau theo nhịp mạch, buồn nôn hoặc sợ ánh sáng. Vị trí trái hay phải chưa đủ để xác định bệnh.\n\nNếu đau nhẹ, thử nghỉ ở nơi yên tĩnh, uống đủ nước và tránh bỏ bữa. Khám sớm nếu đau tăng, tái diễn hoặc khác thường. **Gọi 115 ngay** nếu đau đột ngột dữ dội, yếu một bên, nói khó hoặc mất thị lực.\n\nCơn đau bắt đầu từ khi nào, đột ngột hay từ từ?`);
   }
-  if (site === "gum" && brushing && n.includes("tu chay"))
+  if (site === "gum" && (n.includes("tu chay") || /tự nhiên (?:bị )?(?:chảy|rỉ) máu/.test(text)))
     return answer("Nếu nướu tự chảy máu cả khi không đánh răng, hãy đi khám sớm, nhất là khi dễ bầm tím hoặc chảy máu ở nơi khác. Nếu máu ra nhiều, không cầm được hoặc choáng, đi cấp cứu ngay.");
-  if (site === "gum") return answer(brushing
-    ? "Dù chỉ chảy máu khi đánh răng, bạn vẫn nên khám nha sĩ để kiểm tra viêm nướu. Chải nhẹ bằng bàn chải mềm và làm sạch kẽ răng mỗi ngày."
+  if (site === "gum") return answer(brushing || /(?:đánh|chải) răng/.test(text)
+    ? "Nếu chảy máu chân răng khi chải răng, bạn nên khám nha sĩ để kiểm tra viêm nướu. Chải nhẹ bằng bàn chải mềm và làm sạch kẽ răng mỗi ngày."
     : "**Chảy máu chân răng** thường liên quan đến viêm nướu do mảng bám. Bạn nên đặt lịch khám nha sĩ. Vẫn chải nhẹ bằng kem có fluoride hai lần mỗi ngày và vệ sinh kẽ răng.\n\nNếu nướu rất đau, sưng nhiều hoặc răng lung lay, cần khám nha sĩ gấp. Nếu máu chảy nhiều không cầm được, đi cấp cứu ngay.\n\nMáu chỉ chảy khi đánh răng hay tự chảy cả lúc nghỉ?", brushing ? undefined : "gumTrigger");
-  if (site === "hand" && handDetail && !skin)
-    return answer("Ngứa hoặc mụn nước ở tay có thể gặp trong viêm da. Tránh gãi hay chọc vỡ mụn nước. Nếu rỉ dịch, có mủ, đau tăng hoặc đỏ lan, đi khám trong ngày. Nếu tái phát, nên khám da liễu.");
+  if (site === "hand" && (handDetail || skin && /(?:ngứa|mụn nước|nứt rát|rỉ dịch|chảy mủ)/.test(text))) {
+    if (/rỉ dịch|chảy mủ/.test(text))
+      return answer("Da tay bong tróc kèm rỉ dịch hoặc mủ cần được khám trong ngày để kiểm tra nhiễm trùng. Tránh gãi hoặc nặn.");
+    const care = text.includes("mụn nước")
+      ? "Mụn nước ở tay có thể gặp trong viêm da. Tránh chọc vỡ mụn nước."
+      : "Bong da tay kèm " + (text.includes("ngứa") ? "ngứa" : "nứt rát") + " có thể gặp trong viêm da. Tránh gãi, dưỡng ẩm sau khi rửa tay.";
+    return answer(care + " Nếu rỉ dịch, có mủ, đau tăng hoặc đỏ lan, đi khám trong ngày. Nếu tái phát, nên khám da liễu.");
+  }
   if (site === "hand") return answer(irritant
     ? "Nước rửa chén và xà phòng có thể kích ứng da tay. Thử đeo găng khi rửa, tháo ra nếu đọng mồ hôi, lau khô nhẹ và dưỡng ẩm sau đó."
     : "**Bong tróc da tay** có thể do da khô hoặc viêm da tiếp xúc, nhất là khi hay rửa tay, rửa chén hoặc dùng chất tẩy.\n\nTránh chất nghi gây kích ứng, dùng sản phẩm rửa dịu nhẹ, thoa kem dưỡng ẩm sau khi rửa và đeo găng khi làm việc ướt. Nếu kéo dài hoặc hay tái phát, nên khám da liễu. Khám sớm nếu đau tăng, đỏ lan hoặc rỉ dịch.\n\nBạn có ngứa, nứt rát hay nổi mụn nước không?", irritant ? undefined : "handFeatures");
