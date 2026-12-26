@@ -393,3 +393,9 @@ Kiểm tra 1.503 thẻ với 11 dạng câu trả lời mỗi thẻ. Trong 12 ch
 - Với đau bụng, `bodyRegion` có thể mới biết một trục. Câu “bên trái” rồi “dưới rốn” và thứ tự ngược lại cùng chỉ bụng dưới bên trái. Khi sửa bên, giữ độ cao đã biết, trừ khi người dùng nêu lại một cơn đau khác hoặc đổi người bệnh. `bodyPrompt` gắn câu trả lời “có/không” với câu hỏi ngay trước, tránh suy ra một triệu chứng cụ thể từ câu hỏi có nhiều lựa chọn.
 - `inspectSpread` trong `tarot.ts` dùng vị trí đã chọn trên trải gốc khi người dùng sửa thứ tự lá, hỏi lá liền kề hay so sánh. Nếu chưa chọn đúng một lá hoặc vượt giới hạn, hỏi lại thay vì rút bài. Đổi chủ đề giữ mốc thời gian và dạng trải. Đính chính “tháng tới” thành “tháng sau” không đổi bài.
 - `src/test/lomiCorrectionsVi.test.tsx` kiểm tra câu ngắn, chuyển người bệnh, đổi trục, so sánh và di chuyển giữa các vị trí trước và sau khi rút bổ sung. Chưa tự suy ra vị trí nếu chỉ nói “không phải” hoặc tham chiếu mơ hồ.
+
+### Trả lời câu hỏi làm rõ ngay trước đó
+
+- `tarotPrompt` chỉ nằm trên tin nhắn hỏi lại. Số thứ tự ngắn được giải theo trải gốc khi Lomi vừa hỏi chọn lá. Khi hỏi phạm vi, “cả trải” dùng lại kết luận. Chỉ xác nhận rút thêm mới đi qua `moreTarot`. Không kéo trạng thái chờ sang lượt mới.
+- `painSite.asked` đánh dấu câu hỏi về tê ngón tay sau đau cổ tay. Các câu mô tả vị trí ở bàn chân, quanh móng, đau khi vận động hoặc khi nghỉ được xét theo vị trí đau trước. Với đau bụng, “ở giữa” giữ thông tin trên hoặc dưới rốn. Phân biệt thời gian mỗi cơn với số lần và các con số khác.
+- `src/test/lomiPromptFollow.test.tsx` kiểm tra qua chat và trực tiếp hàm luật, gồm cả trường hợp đổi chủ đề, từ chối rút thêm và chọn vị trí sau lá bổ sung.

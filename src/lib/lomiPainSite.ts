@@ -20,7 +20,7 @@ const locations = {
   toe: { word: /(?:đầu |đầu các |khớp )?ngón chân(?: cái| út)?/, label: "ngón chân", sx: "" },
 } as const;
 type Site = keyof typeof locations;
-export type PainSite = { site: Site; side?: string; where?: string };
+export type PainSite = { site: Site; side?: string; where?: string; asked?: boolean };
 type Previous = { patient?: string; painSite?: PainSite; med?: { id: string } };
 const cardSites: Record<string, Site> = { "dau-goi": "knee", "dau-lung": "back", "dau-vai-gay": "neck" };
 const pain = "(?:đau|nhức|mỏi|đau nhức|đau mỏi|đau nhói|nhức mỏi|đau âm ỉ)";
@@ -98,6 +98,44 @@ function limbSigns(site: Site, text: string, current: boolean) {
   return { chest, local: local.join(" và ") };
 }
 
+// Câu trả lời về vận động, vị trí nhỏ hơn và dấu hiệu kèm theo.
+// Chỉ nhận “có/không” khi chính lượt trước đã hỏi một dấu hiệu.
+function painDetail(site: Site, name: string, raw: string, asked: boolean) {
+  const t = raw.replace(/^(?:em |mình |anh |tôi |dạ |vâng |giờ |bị |thấy |đau |chỉ |ở )+/, "").replace(/(?: ạ| thôi| nhé| rồi)+$/, "");
+  const yes = asked && /^(?:có|có bị|đúng rồi|có ạ)$/.test(t);
+  const no = asked && /^(?:không|không có|không bị)$/.test(t);
+  const pain = "Đau **" + name + "**";
+  if (site === "wrist") {
+    if (yes) return pain + " kèm tê ngón tay có thể liên quan đến chèn ép thần kinh. Giữ cổ tay ở tư thế thẳng, tránh gập lâu và khám sớm nếu tê kéo dài hoặc cầm nắm yếu.";
+    if (no || /^(?:không|chưa) (?:bị )?tê(?: tay| ngón tay| ngón nào)?$/.test(t))
+      return pain + " dù không tê ngón vẫn có thể do quá tải. Tạm giảm các động tác lặp lại và tránh nắm chặt. " + warnings.wrist;
+  }
+  if (site === "sole") {
+    if (/^(?:phần |vùng |chỗ )?(?:giữa lòng bàn chân|vòm chân|vòm bàn chân|gan giữa bàn chân)$/.test(t))
+      return pain + " ở vòm chân có thể liên quan đến tải trọng khi đi đứng. Hãy thử giày nâng đỡ vòm chân, giảm đứng lâu và tránh đi chân trần trên nền cứng. " + footWarning;
+    if (/^(?:gần |sát |ngay |dưới )?gót(?: chân)?$/.test(t))
+      return pain + " gần gót. " + care.heel + " " + footWarning;
+    if (/^(?:ngay )?(?:dưới |sát )?(?:các |gốc các |gốc )?ngón(?: chân)?$/.test(t))
+      return pain + " dưới gốc ngón chân có thể tăng khi phần trước bàn chân chịu nhiều lực. Chọn giày rộng mũi có đệm và tạm giảm chạy nhảy. " + footWarning;
+  }
+  if (site === "ankle" && /^(?:không (?:bị )?(?:trẹo|lật)(?: chân)? nhưng )?(?:có |bị |hơi )*sưng(?: ở| quanh| ngay)?(?: mắt cá(?: chân)?| cổ chân)?$/.test(t))
+    return pain + " kèm sưng quanh cổ chân. Hạn chế chịu lực và kê cao chân khi nghỉ. Nếu không rõ nguyên nhân, sưng đột ngột, sưng nóng đỏ hoặc không bước được, cần khám gấp trong ngày. Nếu kèm khó thở hoặc đau ngực, gọi 115.";
+  if (site === "shoulder" || site === "arm" || site === "calf") {
+    if (/^(?:cả |ngay cả |vẫn )?(?:khi |lúc )?(?:nghỉ|nghỉ ngơi|nằm nghỉ|không vận động|không cử động)(?: cũng đau| vẫn đau)?$/.test(t))
+      return pain + " cả lúc nghỉ cần được khám sớm, nhất là nếu mới xuất hiện hoặc tăng dần. " + warnings[site];
+    if (site !== "calf" && /^(?:mỗi khi |khi |lúc )?(?:giơ tay|nâng tay|đưa tay|cử động|vận động)(?: lên| cao| lên cao| qua đầu)?$/.test(t))
+      return pain + " khi cử động có thể liên quan đến cơ, gân hoặc khớp. Tạm giảm động tác gây đau, không cố nâng vật nặng và cử động nhẹ trong tầm dễ chịu. " + warnings[site];
+  }
+  if (site === "finger" || site === "toe") {
+    if (/^(?:ngay |phần )?đầu ngón(?: tay| chân)?$/.test(t))
+      return pain + " ở đầu ngón. Kiểm tra xem có vết xước, móng đâm vào da hoặc dấu va đập không. " + warnings[site];
+    if (/^(?:ngay |phần |tại )?(?:khớp|khớp ngón|khớp ngón tay|khớp ngón chân)$/.test(t))
+      return pain + " tại khớp. Tạm giảm tải, không tự bẻ hoặc nắn khớp. " + warnings[site];
+    if (/^(?:có |bị )?(?:sưng đỏ|sưng nóng|đỏ lan|có mủ|chảy mủ)$/.test(t))
+      return pain + " kèm " + t.replace(/^(?:có |bị )/, "") + " cần được khám sớm, nhất là khi đau tăng hoặc khó cử động. Không tự chích nặn. Nếu có mủ, đỏ lan hoặc sốt, hãy đi khám trong ngày.";
+  }
+}
+
 export function painSiteReply(input: string, prev?: Previous) {
   if (switchesPatient(input, prev?.patient)) prev = undefined;
   const raw = input.normalize("NFC").toLowerCase()
@@ -120,9 +158,9 @@ export function painSiteReply(input: string, prev?: Previous) {
   const where = !current && prev?.painSite?.where ? prev.painSite.where : precise && !["gối", "khớp gối"].includes(precise) ? precise : site === "back" && text.includes("lưng dưới") ? "lưng dưới"
     : (site === "finger" || site === "toe") && text.includes("đầu ngón") ? "đầu " + label : label;
   const name = where + (side === "hai bên" ? " hai bên" : side ? " bên " + side : "");
-  const answer = (body: string, urgent = false, painSide = side) => ({
+  const answer = (body: string, urgent = false, painSide = side, asked = false) => ({
     content: body + (sources[site] ? "\n\n📚 Nguồn: NHS – " + sources[site] : ""),
-    urgent, label, sx: sx ? [sx] : [], painSite: { site, side: painSide, where }, localSymptom: undefined,
+    urgent, label, sx: sx ? [sx] : [], painSite: { site, side: painSide, where, asked }, localSymptom: undefined,
   });
 
   // Các dấu hiệu này có thể chỉ xuất hiện sau khi đã hỏi về đau lưng.
@@ -166,10 +204,14 @@ export function painSiteReply(input: string, prev?: Previous) {
   if (/(?:^| )(?:thuốc|dán cao|ngâm|châm cứu|bấm huyệt|thiếu|vitamin|omega|sau sinh|ngã|tai nạn|té|gãy|đau bụng|đau ngực|khó thở|sốt|tiểu buốt|tiểu ra máu|đau đầu bên|là gì|có lây|ở đâu gần|hôm trước đã khỏi)(?: |$)/.test(text)) return;
   if (matches.length > 1 && !(site === "neck" && matches[1].site === "shoulder")) return;
   if (/(?:^| )(?:năm ngoái|đã khỏi|khỏi rồi|hồi nhỏ|hết đau|từng bị|tập gym có nên)(?: |$)/.test(text)) return;
+  if (!current && prev?.painSite) {
+    const detail = painDetail(site, name, raw.replace(/[^\p{L}\p{N}]+/gu, " ").trim(), !!prev.painSite.asked);
+    if (detail) return { ...answer(detail), answered: true };
+  }
   if (site === "wrist" && /(?:tê|châm chích|kim châm)/.test(active) && /(?:ngón|bàn tay|ban đêm|về đêm)/.test(text))
     return answer("Đau cổ tay kèm tê các ngón, nhất là về đêm, có thể liên quan đến chèn ép thần kinh. Tránh gập cổ tay lâu, nên khám sớm nếu tê tăng hoặc yếu tay.\n\n📚 Nguồn: NHS – Carpal tunnel syndrome");
   if ((site === "finger" || site === "toe") && /(?:quanh móng|có mủ|sưng đỏ|đỏ lan)/.test(text))
-    return answer(`Với đau ${label} kèm bất thường quanh móng, tránh tự chích hoặc nặn. Nếu sưng đỏ, có mủ hoặc đau tăng, hãy khám trong ngày.`);
+    return answer(`Với đau ${name} kèm bất thường quanh móng, tránh tự chích hoặc nặn. Nếu sưng đỏ, có mủ hoặc đau tăng, hãy khám trong ngày.`);
   if (site === "back" && /đau lan (?:xuống |ra )?(?:mông|chân)|tê (?:một |bên )?chân/.test(active))
     return answer("Đau lưng lan xuống chân có thể liên quan đến kích thích dây thần kinh. Hãy khám sớm để kiểm tra cảm giác và sức cơ. " + warnings.back);
   if (!current) {
@@ -193,7 +235,7 @@ export function painSiteReply(input: string, prev?: Previous) {
   if (!side && /(?:^| )(?:đau (?:thắt )?lưng(?: dưới)?|(?:đau|nhức) (?:đầu |khớp )?gối|(?:đầu )?gối (?:bị |hay |cứ |lại )?đau|đau vai gáy|mỏi cổ vai gáy)$/.test(text)) return;
   if (/(?:nên ăn|kiêng|nguyên nhân|vì sao|bài tập|cách chữa)/.test(text)) return;
   if (site === "finger" && where.startsWith("đầu ")) return answer(`**Đau ${name}**. Có vết xước, sưng đỏ quanh móng hay vừa bị va đập không? ${warnings.finger}`);
-  return answer(`**Đau ${name}**. ${care[site]}\n\n${warnings[site]}`);
+  return answer(`**Đau ${name}**. ${care[site]}\n\n${warnings[site]}`, false, side, site === "wrist");
 }
 
 // Chỉ vượt qua bước hỏi lại dấu nếu luật hiện có xác nhận cần xử trí gấp.

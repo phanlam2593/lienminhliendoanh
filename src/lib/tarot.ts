@@ -3205,6 +3205,38 @@ function readingIndex(label: string, size: number) {
   const number = label.replace(/^(?:thu|so) /, "");
   return (ordinals[number] ?? Number(number)) - 1;
 }
+export type SpreadPrompt = "position" | "connect" | "scope" | "extra";
+
+// Trạng thái nằm trên lượt hỏi, không lưu vào trải bài lâu dài.
+function spreadPrompt(r: TarotReading, tarotPrompt: SpreadPrompt, content: string) {
+  const base = r.original ?? r;
+  const choices = base.cards.map((_, i) => "Lá thứ " + (i + 1));
+  const quick = tarotPrompt === "extra" ? ["Có, rút thêm", "Không cần"]
+    : tarotPrompt === "scope" ? ["Cả trải", ...choices.slice(0, 3)] : choices.slice(0, 5);
+  return { content, tarotRef: r, tarotPrompt, quick };
+}
+
+export function answerSpreadPrompt(r: TarotReading, prompt: SpreadPrompt, input: string) {
+  const t = input.normalize("NFC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim()
+    .replace(/^(?:dạ |vâng |mình chọn |em chọn |cho mình |xem )+/, "").replace(/(?: ạ| nhé| nha| đi| thôi)$/, "");
+  if (prompt === "extra") {
+    if (/^(?:có|được|đồng ý|có rút thêm|rút thêm|có rút thêm một lá)$/.test(t)) return "draw";
+    if (/^(?:không|không cần|khỏi|không rút thêm)$/.test(t))
+      return { content: "Mình giữ nguyên trải vừa rồi nhé.", tarotRef: r, quick: ["Tóm lại là sao?"] };
+    return;
+  }
+  if (prompt === "scope" && /^(?:cả trải|cả bài|tất cả|toàn bộ|hết|trải gốc)$/.test(t))
+    return { content: readingRecap(r), tarotRef: { ...r, focusedIndices: [] }, quick: tarotFollowUps(r) };
+  const label = t.match(/^(?:lá |vị trí )?(?:(?:số|thứ) )?(\d{1,2}|một|nhất|hai|ba|bốn|tư|năm|sáu|bảy|tám|chín|mười|đầu tiên|đầu|cuối cùng|cuối)$/)?.[1];
+  if (!label) return;
+  const base = r.original ?? r;
+  const i = readingIndex(normalizeVi(label), base.cards.length);
+  const content = readingCardAt(base, i);
+  if (!content) return spreadPrompt(r, prompt, "Trải gốc có " + base.cards.length + " lá. Bạn chọn lại số thứ tự nhé.");
+  const link = prompt === "connect" ? "\n\n" + readingConclusion(base) : "";
+  return { content: content + link, tarotRef: { ...r, focusedIndices: [i] }, quick: ["Nếu ngược thì sao?", "Tóm lại là sao?"] };
+}
+
 function inspectSpread(r: TarotReading, n: string) {
   const base = r.original ?? r;
   const count = base.cards.length;
@@ -3213,14 +3245,22 @@ function inspectSpread(r: TarotReading, n: string) {
     content: soberText(base, content), tarotRef: { ...r, focusedIndices: indices },
     quick: ["Nếu ngược thì sao?", "Tóm lại là sao?"],
   });
-  const bounds = () => reply("Trải gốc có " + count + " lá. Bạn muốn xem vị trí nào từ 1 đến " + count + "?");
+  const bounds = () => spreadPrompt(r, "position", "Trải gốc có " + count + " lá. Bạn muốn xem vị trí nào từ 1 đến " + count + "?");
   const show = (i: number) => {
     const detail = readingCardAt(base, i);
     return detail ? reply(detail, [i]) : bounds();
   };
+  if (count % 2 === 0 && /^la (?:o )?giua(?: noi gi| co y nghia gi| nghia la gi)?$/.test(n)) {
+    const mid = count / 2;
+    const prompt = spreadPrompt(r, "position", "Trải này có " + count + " lá. Bạn muốn hỏi lá thứ " + mid + " hay lá thứ " + (mid + 1) + "?");
+    return { ...prompt, quick: ["Lá thứ " + mid, "Lá thứ " + (mid + 1)] };
+  }
+  const requested = n.match(/^la (?:bai )?(?:so |thu )?(\d+|nhat|mot|hai|ba|tu|bon|nam|sau|bay|tam|chin|muoi)(?: noi gi| co y nghia gi| nghia la gi)?$/);
+  if (requested && !base.cards[readingIndex(requested[1], count)])
+    return spreadPrompt(r, "position", "Trải gốc chỉ có " + count + " lá. Bạn chọn lại số thứ tự nhé.");
   const relative = n.match(/^(?:con |xem |giai thich )?la (ke tiep|tiep theo|ke sau|sau do|truoc do|phia truoc|lien truoc)(?: thi sao| noi gi| co y nghia gi)?$/);
   if (relative) {
-    if (selected.length !== 1) return reply("Bạn muốn xem lá liền kề với lá thứ mấy trong trải gốc?");
+    if (selected.length !== 1) return spreadPrompt(r, "position", "Chưa rõ lá liền kề bạn muốn xem. Bạn cho mình số thứ tự của lá cần giải nhé.");
     return show(selected[0] + (relative[1].includes("truoc") ? -1 : 1));
   }
   const correction = n.match(/^(?:a |minh |em |toi )*(?:y (?:minh|em|anh|toi) la|nham|noi nham|hoi nham|phai la|khong phai la .+? ma la) (?:la )?((?:thu |so )?(?:\d+|nhat|mot|hai|ba|tu|bon|nam|sau|bay|tam|chin|muoi)|dau(?: tien)?|cuoi(?: cung)?)(?: co| moi dung)?$/);
@@ -3244,7 +3284,7 @@ function inspectSpread(r: TarotReading, n: string) {
   if (relate && (["cau hoi", "cau hoi goc", "cau hoi cua minh"].includes(relate[1]) ||
       normalizeVi(base.question ?? "").includes(relate[1]))) {
     const i = count === 1 ? 0 : selected.length === 1 ? selected[0] : -1;
-    if (!base.cards[i]) return reply("Bạn muốn liên hệ lá thứ mấy với câu hỏi gốc?");
+    if (!base.cards[i]) return spreadPrompt(r, "connect", "Bạn muốn liên hệ lá thứ mấy với câu hỏi gốc?");
     return reply(line(i) + "\n\n" + readingConclusion(base), [i]);
   }
   const compare = n.match(/^(so sanh |doi chieu )?la (.+?) (?:voi|va|cung) (?:la )?(.+?)( co mau thuan khong| co trai nguoc nhau khong| khac nhau the nao| co gi khac nhau)?$/);
@@ -3284,7 +3324,7 @@ export function readingDiscussion(r: TarotReading, text: string) {
   const generalSummary = /^(?:tong ket|tom tat|tong hop|chot)(?: lai)?(?: ca bai| ca trai| noi dung| ket qua| thong diep chinh)?$/.test(n);
   const extra = /^(?:vay )?la (?:rut them|bo sung|them)(?: nay)? (?:co )?(?:lam )?(?:thay doi|doi) (?:ket luan|ket qua)(?: ban dau| cu)?(?: khong)?$/.test(n);
   if (extra) {
-    if (!r.original) return reply("Trải này chưa có lá bổ sung. Bạn có muốn rút thêm một lá để làm rõ câu hỏi ban đầu không?");
+    if (!r.original) return spreadPrompt(r, "extra", "Trải này chưa có lá bổ sung. Bạn có muốn rút thêm một lá để làm rõ câu hỏi ban đầu không?");
     return reply("Lá bổ sung giúp soi rõ một khía cạnh, kết luận của trải gốc vẫn được giữ nguyên.\n\n" + readingRecap(r));
   }
   if (summary || link || generalSummary) {
@@ -3292,7 +3332,7 @@ export function readingDiscussion(r: TarotReading, text: string) {
     const number = summary?.[1] ?? (link ? n.match(/^(?:ca )?(ba|3|5|10) /)?.[1] : undefined);
     const asked = number ? nums[number] ?? Number(number) : undefined;
     if (asked && asked !== count && !(r.original && asked === count + 1))
-      return reply("Trải gốc có " + count + " lá. Bạn muốn tóm tắt cả trải hay chỉ xem một số lá trong đó?");
+      return spreadPrompt(r, "scope", "Trải gốc có " + count + " lá. Bạn muốn tóm tắt cả trải hay chỉ xem một số lá trong đó?");
     const recap = readingRecap(r);
     if (count === 1 || base.sober || ["health", "lottery"].includes(sceneOfReading(base))) return reply(recap);
     const guide = guideFor(base);

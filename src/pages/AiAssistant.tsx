@@ -155,6 +155,8 @@ import {
   tarotFollowUps,
   tarotTimeFollowUp,
   readingDiscussion,
+  answerSpreadPrompt,
+  type SpreadPrompt,
   choiceFollowUp,
   needsChoicePair,
   TAROT_CANCEL,
@@ -322,6 +324,7 @@ type Msg = {
   stuck?: StuckKind; // 09/10: loại "bí" của lượt này — tự ghi vào nhật ký lomi_stuck_log (lib/lomiStuckLog)
   talk?: number; // Lomi đang "nghe kể" (số lượt liên tục) — tin kế tiếp là kể tiếp, không phải câu độc lập (lib/lomiConvo)
   tarotCard?: boolean; // (13/11) Lomi vừa giải nghĩa một lá có nêu tên (lib/lomiRescue.tarotCardAsk)
+  tarotPrompt?: SpreadPrompt;
   tarotRef?: TarotReading; // trải bài đang được nói tới (không vẽ lại lá) — để hỏi nối sau một câu giải thích vẫn đúng trải đó
   // 11/10: trải bài rút cách đây 1–3 lượt, giữa chừng đã nói sang chuyện khác ("nhưng người ấy không nhắn 2 tuần rồi") — câu sau nhắc rõ
   // "lá / bài / rút thêm" thì vẫn là hỏi về đúng trải bài đó (n = số lượt đã trôi qua).
@@ -2753,7 +2756,7 @@ export function AiChat({
       // Đọc trọn “đau lòng bàn chân”, “mắt cá chân” trước nhánh tâm sự và từ đơn.
       const previousPain = lastMsg0?.role === "assistant" ? lastMsg0 : undefined;
       const limb = painSiteReply(previousPain?.painSite ? correctedSide(typed) : typed, previousPain);
-      if (limb && specificLimb(limb.painSite.site) &&
+      if (limb && (specificLimb(limb.painSite.site) || "answered" in limb) &&
           (limb.urgent || (!danger0 && !bodyAlarm(q, []) && !dangerOf(typed)))) {
         topicHit("health");
         return localReply(q, { role: "assistant", local: true, routed: "health-detail", content: limb.content,
@@ -2771,6 +2774,11 @@ export function AiChat({
       if (redirected && !bodyAlarm(q, []) && !kitchenOrBizNow(raw)) {
         const fact = healthFactFirst(raw);
         if (fact) return localReply(q, { role: "assistant", content: fact, local: true, health: {} });
+      }
+      if (lastMsg0?.tarotPrompt && lastMsg0.tarotRef) {
+        const response = answerSpreadPrompt(lastMsg0.tarotRef, lastMsg0.tarotPrompt, typed);
+        if (response === "draw") return moreTarot(lastMsg0.tarotRef, q);
+        if (response) return localReply(q, { role:"assistant", local:true, routed:"frame-tarot-answer", ...response });
       }
       // Dừng hẳn mạch Tarot trước khi các lớp hỏi tiếp tìm lại trải cũ.
       if ((lastMsg0?.tarot || lastMsg0?.tarotRef || lastMsg0?.tarotBack || lastMsg0?.tarotAwait || lastMsg0?.tarotTopics) &&

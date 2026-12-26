@@ -60,6 +60,17 @@ export function bodyDetail(input: string, prev?: Previous, prior = "") {
     .replace(/(?: ạ| thôi| thì bị| là bị| là sao| có sao không| phải làm sao)+$/, "");
   if (prev?.bodyRegion && prev.bodyRegion !== "dizzy") {
     const site = prev.bodyRegion;
+    if (prev.bodyPrompt === "side" && /^(?:ở |ngay |chính )*(?:giữa|giữa bụng|giữa rốn)$/.test(t)) {
+      if (site === "above") return answer(site, "Đau ở giữa bụng trên rốn là vùng thượng vị. Nếu đau kèm tức ngực, khó thở hoặc vã mồ hôi, gọi 115 ngay. Đau có liên quan đến bữa ăn không? " + abdominalAlarm, false, "meal");
+      if (site === "below") return answer(site, "Đau giữa bụng dưới rốn cần xem xét cả đường ruột, tiết niệu và cơ quan sinh sản. Bạn có táo bón, tiêu chảy hay tiểu buốt không? Nếu có khả năng mang thai hoặc đau tăng, cần khám gấp. " + abdominalAlarm, false, "bowel");
+      return answer(site, "Bạn đau ngay quanh rốn, ở giữa phía trên hay phía dưới rốn? " + abdominalAlarm, false, "level");
+    }
+    const duration = t.match(/^(?:(?:đau|kéo dài|mỗi cơn|mỗi lần|khoảng|tầm|chừng|gần|hơn|đã) )*((?:vài|một|hai|ba|\d+) (?:phút|tiếng|giờ|ngày))(?: rồi| nay| thì hết)?$/);
+    if (duration) {
+      const each = /mỗi cơn|mỗi lần/.test(t);
+      return answer(site, "Bạn mô tả " + labels[site] + (each ? ", mỗi cơn khoảng " : " khoảng ") + duration[1] +
+        ". Thời gian đau chưa đủ để kết luận nguyên nhân. Nếu đau kéo dài, tăng dần hoặc tái diễn, nên đi khám sớm. " + abdominalAlarm);
+    }
     const yes = /^(?:có|đúng|đúng rồi|có bị|có nhé)$/.test(t);
     const no = /^(?:không|không có|không bị|không có gì cả)$/.test(t);
     if (prev.bodyPrompt === "meal" && yes) return afterMeal(site);
@@ -76,7 +87,7 @@ export function bodyDetail(input: string, prev?: Previous, prior = "") {
       return answer(site, "🚨 Với " + labels[site] + " kèm " + sign + ", hãy **gọi 115 hoặc đến cấp cứu ngay**. Đừng tự lái xe.", true);
     if (/^(?:đau tăng dần|đau hơn|nặng hơn|sốt|sốt cao|nôn nhiều|vàng mắt|vàng da)$/.test(sign))
       return answer(site, "Với " + labels[site] + " kèm " + sign + ", bạn cần được khám gấp trong ngày. " + abdominalAlarm, true);
-    if (/^(?:đau |chỉ |cứ |hay )*(?:sau ăn|sau khi ăn|ăn xong)(?: đồ dầu mỡ| đồ chiên| đồ béo)?$/.test(t)) return afterMeal(site);
+    if (/^(?:có |đau |chỉ |cứ |hay )*(?:sau ăn|sau khi ăn|ăn xong)(?: đồ dầu mỡ| đồ chiên| đồ béo)?$/.test(t)) return afterMeal(site);
     if (/^(?:đau |quặn |đau quặn )?(?:từng cơn|từng đợt|liên tục|không ngớt)$/.test(sign)) {
       const persist = /liên tục|không ngớt/.test(sign);
       const tip = persist ? "liên tục, bạn cần được khám sớm, đặc biệt nếu đau tăng." : "từng cơn, hãy ghi lại khoảng cách giữa các cơn và thời gian mỗi cơn.";
@@ -84,8 +95,8 @@ export function bodyDetail(input: string, prev?: Previous, prior = "") {
     }
     if (/^(?:buồn nôn|nôn|ói)$/.test(sign))
       return answer(site, "Bạn bị " + labels[site] + " kèm " + sign + ". Nếu đau kéo dài, tăng dần hoặc không giữ được nước, hãy đi khám ngay. " + abdominalAlarm);
-    if (site === "lowerLeft" && /^(?:táo bón|khó đi ngoài|tiêu chảy|tiểu buốt)$/.test(sign))
-      return answer(site, "Đau bụng dưới bên trái kèm " + sign + " cần lưu ý " +
+    if ((site === "lowerLeft" || site === "below") && /^(?:táo bón|khó đi ngoài|tiêu chảy|tiểu buốt)$/.test(sign))
+      return answer(site, "Bạn bị " + labels[site] + " kèm " + sign + " cần lưu ý " +
         (sign === "tiểu buốt" ? "đường tiết niệu. Bạn nên đi khám để kiểm tra nước tiểu." : "đường tiêu hóa. Nếu đau kéo dài, sốt hoặc có máu trong phân, hãy đi khám ngay.") + " " + abdominalAlarm);
   }
   const context = prev?.health ? (prev.health.label ?? "") + " " + prior.toLowerCase() : "";
@@ -98,6 +109,9 @@ export function bodyDetail(input: string, prev?: Previous, prior = "") {
     if (/^(?:mắt )?(?:tối sầm|tối sầm mắt|hoa mắt|choáng khi đứng lên)(?: lại)?$/.test(sensation) ||
         /^(?:ngồi|nằm) xuống (?:thì |là )?(?:đỡ|hết)$/.test(sign))
       return answer("dizzy", "Chóng mặt " + (sensation.includes("xuống") ? "và đỡ khi nghỉ" : "kèm " + sensation) + " có thể là cảm giác sắp ngất. Hãy nằm xuống nếu an toàn, tránh đứng dậy đột ngột và đi khám nếu tái diễn. Nếu ngất, đau ngực hoặc khó thở, gọi 115 ngay.");
+    const timed = sign.match(/^(?:(?:kéo dài|mỗi lần|mỗi cơn|khoảng|chừng|tầm) )*((?:vài|một|hai|ba|\d+) (?:giây|phút|tiếng|giờ)) (?:khi|lúc|mỗi khi) (quay đầu|xoay đầu|trở mình|đổi tư thế|nằm xuống)$/);
+    if (timed)
+      return answer("dizzy", "Chóng mặt khoảng " + timed[1] + " khi " + timed[2] + " có thể liên quan đến hệ thăng bằng ở tai trong. Ngồi yên khi lên cơn, tránh lái xe và nên khám nếu tái diễn. " + balanceAlarm);
     if (/^(?:kéo dài |mỗi lần |mỗi cơn |khoảng |chừng |tầm )*(?:vài|mấy|một|hai|ba|\d+) (?:giây|phút|tiếng|giờ)(?: rồi| thì hết)?$/.test(sign))
       return answer("dizzy", "Bạn mô tả cơn chóng mặt " + sign + ". Thời lượng chưa đủ để kết luận nguyên nhân. Hãy ghi lại tư thế lúc khởi phát và đi khám nếu cơn tái diễn hoặc không đỡ. " + balanceAlarm);
     if (/^(?:từ (?:nằm|ngồi) )?(?:đứng lên|đứng dậy|ngồi dậy|đứng bật dậy)(?: nhanh| đột ngột| từ từ)?$/.test(sign))
