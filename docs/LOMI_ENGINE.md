@@ -399,3 +399,9 @@ Kiểm tra 1.503 thẻ với 11 dạng câu trả lời mỗi thẻ. Trong 12 ch
 - `tarotPrompt` chỉ nằm trên tin nhắn hỏi lại. Số thứ tự ngắn được giải theo trải gốc khi Lomi vừa hỏi chọn lá. Khi hỏi phạm vi, “cả trải” dùng lại kết luận. Chỉ xác nhận rút thêm mới đi qua `moreTarot`. Không kéo trạng thái chờ sang lượt mới.
 - `painSite.asked` đánh dấu câu hỏi về tê ngón tay sau đau cổ tay. Các câu mô tả vị trí ở bàn chân, quanh móng, đau khi vận động hoặc khi nghỉ được xét theo vị trí đau trước. Với đau bụng, “ở giữa” giữ thông tin trên hoặc dưới rốn. Phân biệt thời gian mỗi cơn với số lần và các con số khác.
 - `src/test/lomiPromptFollow.test.tsx` kiểm tra qua chat và trực tiếp hàm luật, gồm cả trường hợp đổi chủ đề, từ chối rút thêm và chọn vị trí sau lá bổ sung.
+
+### Nhiều thông tin trong một lượt hỏi
+
+- `lomiBodyDetail.ts` tìm cụm vị trí bụng dài nhất rồi xử lý phần còn lại như câu trả lời tiếp theo về thời lượng, bữa ăn, kiểu đau hoặc dấu hiệu đi kèm. Chỉ nhận nhóm dấu hiệu khi hiểu hết các vế. Phủ định đơn lẻ ở lượt sau vẫn do luồng cập nhật triệu chứng xử lý. Khi đau quanh rốn chuyển xuống bên phải, thông tin về thời lượng ở lượt sau không làm giảm mức khẩn.
+- `tarotTopics.ts` lưu mốc riêng theo tên chủ đề đã chuẩn hóa. Mốc duy nhất đầu hoặc cuối danh sách áp dụng chung. Khi chọn một mục, mốc ghi trong câu chọn được ưu tiên cho riêng mục đó. “Tiếp” lấy mục chưa xem đầu tiên. Hai mốc khác nhau cho cùng một chủ đề không được gộp thành một mục.
+- Các ca đối chiếu một lượt với nhiều lượt và kiểm tra qua giao diện hội thoại nằm trong `src/test/lomiCombined.test.tsx`.

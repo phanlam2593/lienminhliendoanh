@@ -181,7 +181,7 @@ import {
   TAROT_DECK_SIZE,
   type TarotReading,
 } from "@/lib/tarot";
-import { chooseTarotTopic, correctTarotTopic, correctedPeriod, readingPeriod, tarotTopicList, type TarotTopics } from "@/lib/tarotTopics";
+import { chooseTarotTopic, correctTarotTopic, correctedPeriod, readingPeriod, tarotTopicList, topicCaption, type TarotTopics } from "@/lib/tarotTopics";
 import { TarotCards } from "@/components/LomiTarot";
 import { storeReply } from "@/lib/lomiStore";
 import { emergencyKnowledge, emergencyReply, emKindIn } from "@/lib/lomiEmergency";
@@ -1027,7 +1027,7 @@ export function AiChat({
     if (!question) r.cards = [dailyDraw(user.id)];
     const tarotTopics = !reflect && remaining?.names.length ? remaining : undefined;
     if (tarotTopics) r.remainingTopics = tarotTopics;
-    const moreTopics = tarotTopics?.names.map(name => "Xem tiếp " + name) ?? [];
+    const moreTopics = tarotTopics?.names.map(name => "Xem tiếp " + topicCaption(tarotTopics, name)) ?? [];
     push([
       { role: "user", content: asked, local: true },
       // Gợi ý bói tiếp theo đúng bối cảnh (vd tìm việc → "hợp ngành gì", "thu nhập có ổn không").
@@ -2805,16 +2805,16 @@ export function AiChat({
       const list = tarotTopicList(typed, !!lastMsg0?.tarotAwait, shapeText);
       if (list && !lastMsg0?.tarotPiles && !tarotHealthGate(typed)) {
         return localReply(q, { role: "assistant", local: true, routed: "frame-tarot-topics",
-          tarotTopics: list, quick: list.names,
-          content: `Mình sẽ xem riêng từng chủ đề để các lá không bị lẫn ý. Bạn muốn bắt đầu với phần nào?\n${list.names.map((name, i) => (i + 1) + ". " + name).join("\n")}` });
+          tarotTopics: list, quick: list.names.map(name => topicCaption(list, name)),
+          content: `Mình sẽ xem riêng từng chủ đề để các lá không bị lẫn ý. Bạn muốn bắt đầu với phần nào?\n${list.names.map((name, i) => (i + 1) + ". " + topicCaption(list, name)).join("\n")}` });
       }
       if (pending) {
         const pick = chooseTarotTopic(typed, pending);
         if (pick) return doTarot(pick.question, q, pending.shape, undefined, pick.remaining);
         if (lastMsg0?.tarotTopics && /^(?:ca hai|tat ca|ca ba|xem het|xem ca hai|[0-9]+)$/.test(modeText))
           return localReply(q, { role: "assistant", local: true, routed: "frame-tarot-topics",
-            tarotTopics: pending, quick: pending.names,
-            content: "Mình sẽ xem lần lượt. Bạn chọn phần đầu tiên nhé. " + pending.names.join(" · ") });
+            tarotTopics: pending, quick: pending.names.map(name => topicCaption(pending, name)),
+            content: "Mình sẽ xem lần lượt. Bạn chọn phần đầu tiên nhé. " + pending.names.map(name => topicCaption(pending, name)).join(" · ") });
       }
       if (previous || pending) {
         const correction = correctTarotTopic(typed);
@@ -2825,10 +2825,13 @@ export function AiChat({
           if (revised && previous) {
             if (revised === base?.question)
               return localReply(q, {role:"assistant", local:true, routed:"frame-tarot-period", tarotRef:previous,
-                content:"Đúng rồi, trải vừa rồi đã dùng mốc đó.\n\n" + readingRecap(previous)});
-            return doTarot(revised, q, layout);
+                tarotTopics:pending, content:"Đúng rồi, trải vừa rồi đã dùng mốc đó.\n\n" + readingRecap(previous)});
+            return doTarot(revised, q, layout, undefined, pending);
           }
-          return doTarot(`${correction} của mình ${pending?.period ?? readingPeriod(base?.question ?? "") ?? "thời gian tới"} thế nào?`, q, pending?.shape ?? layout);
+          const selected = pending && correction && chooseTarotTopic(correction, pending);
+          if (selected) return doTarot(selected.question, q, pending?.shape ?? layout, undefined, selected.remaining);
+          const when = readingPeriod(base?.question ?? "") ?? pending?.period ?? "thời gian tới";
+          return doTarot(`${correction} của mình ${when} thế nào?`, q, pending?.shape ?? layout, undefined, pending);
         }
       }
       // Gõ tên kiểu trải cũng giữ số lá như khi bấm nút.

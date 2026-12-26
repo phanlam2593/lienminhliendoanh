@@ -53,58 +53,92 @@ function afterMeal(site: Region) {
   return answer(site, "Bạn mô tả " + labels[site] + " sau ăn. " + tip + " " + abdominalAlarm);
 }
 
+// Tách dấu hiệu theo vế, giữ nguyên những cụm có thể làm thay đổi
+// mức khẩn. Nếu không nhận diện trọn câu thì nhường luồng tổng quát.
+function associatedSigns(site: Region, text: string, explicitSite: boolean) {
+  const parts = text.replace(/^(?:vừa |và |kèm |có |thêm )+/, "").split(/ (?:vừa|và|nhưng|kèm|cùng với) /);
+  const positive: string[] = [];
+  for (const part of parts) {
+    const denied = /^(?:không|chưa) /.test(part);
+    const sign = part.replace(/^(?:không |chưa |bị |có |thấy |còn )+/, "");
+    if (!/^(?:đau hơn|nặng hơn|đau không chịu nổi|đi ngoài phân đen|khó đi ngoài|ói|sốt|sốt cao|nôn|nôn nhiều|buồn nôn|vàng da|vàng mắt|đau tăng dần|đau dữ dội|bụng cứng|nôn ra máu|ngất|tiểu buốt|táo bón|tiêu chảy)$/.test(sign)) return;
+    if (!denied && !positive.includes(sign)) positive.push(sign);
+  }
+  // Phủ định đứng riêng thuộc luồng cập nhật triệu chứng của hội thoại.
+  if (!positive.length && !explicitSite) return;
+  const report = "Bạn bị " + labels[site] + (positive.length ? " kèm " + positive.join(", ") : "") + ". ";
+  if (site === "lowerRight")
+    return answer(site, "🚨 " + report + "Hãy đến cấp cứu ngay để loại trừ viêm ruột thừa. Nếu đau dữ dội hoặc choáng, gọi 115.", true);
+  if (!positive.length)
+    return answer(site, report + "Dù không có dấu hiệu vừa nêu, vẫn chưa thể xác định nguyên nhân. Nếu đau kéo dài hoặc tăng dần, hãy đi khám sớm. " + abdominalAlarm);
+  if (positive.some(x => /^(?:đau dữ dội|đau không chịu nổi|đi ngoài phân đen|bụng cứng|nôn ra máu|ngất)$/.test(x)))
+    return answer(site, "🚨 " + report + "Hãy gọi 115 hoặc đến cấp cứu ngay. Đừng tự lái xe.", true);
+  if (positive.some(x => /^(?:sốt|vàng|nôn nhiều|đau hơn|nặng hơn|đau tăng)/.test(x))) {
+    const urgent = site === "upperRight" && positive.some(x => x.startsWith("sốt")) && positive.some(x => x.startsWith("vàng"));
+    return answer(site, report + (urgent ? "Đến cấp cứu ngay vì cần loại trừ nhiễm trùng đường mật." : "Bạn cần được khám gấp trong ngày.") + " " + abdominalAlarm, true);
+  }
+  if (positive.includes("tiểu buốt"))
+    return answer(site, report + "Hãy khám trong ngày để kiểm tra đường tiết niệu. Nếu sốt cao, rét run, đau hông lưng hoặc nôn, cần khám gấp. " + abdominalAlarm, true);
+  const digestive = positive.some(x => /táo bón|khó đi ngoài|tiêu chảy/.test(x));
+  return answer(site, report + (digestive ? "Cần lưu ý đường tiêu hóa. Nếu có máu trong phân, hãy khám ngay. " : "") +
+    "Nếu đau kéo dài, tăng dần hoặc không giữ được nước, hãy đi khám ngay. " + abdominalAlarm);
+}
+
+function abdominalFollow(site: Region, t: string, prompt?: Prompt, explicitSite = false) {
+  if (site === "around" && /^(?:rồi |giờ )?(?:chuyển|lan|dồn|dịch) (?:xuống |sang )?(?:bụng dưới |phía dưới )?(?:bên )?phải$/.test(t))
+    return answer("lowerRight", "⚠️ Đau quanh rốn rồi chuyển sang bên phải có thể là dấu hiệu viêm ruột thừa. **Đi khám ngay** tại cơ sở cấp cứu, kể cả khi chưa sốt. Nếu đau dữ dội hoặc choáng, gọi 115.", true);
+  if (prompt === "side" && /^(?:ở |ngay |chính )*(?:giữa|giữa bụng|giữa rốn)$/.test(t)) {
+    if (site === "above") return answer(site, "Đau ở giữa bụng trên rốn là vùng thượng vị. Nếu đau kèm tức ngực, khó thở hoặc vã mồ hôi, gọi 115 ngay. Đau có liên quan đến bữa ăn không? " + abdominalAlarm, false, "meal");
+    if (site === "below") return answer(site, "Đau giữa bụng dưới rốn cần xem xét cả đường ruột, tiết niệu và cơ quan sinh sản. Bạn có táo bón, tiêu chảy hay tiểu buốt không? Nếu có khả năng mang thai hoặc đau tăng, cần khám gấp. " + abdominalAlarm, false, "bowel");
+    return answer(site, "Bạn đau ngay quanh rốn, ở giữa phía trên hay phía dưới rốn? " + abdominalAlarm, false, "level");
+  }
+  const duration = t.match(/^(?:(?:đau|kéo dài|mỗi cơn|mỗi lần|khoảng|tầm|chừng|gần|hơn|đã) )*((?:vài|một|hai|ba|\d+) (?:phút|tiếng|giờ|ngày))(?: rồi| nay| thì hết)?$/);
+  if (duration) {
+    const each = /mỗi cơn|mỗi lần/.test(t);
+    return answer(site, "Bạn mô tả " + labels[site] + (each ? ", mỗi cơn khoảng " : " khoảng ") + duration[1] +
+      ". Thời gian đau chưa đủ để kết luận nguyên nhân. Nếu đau kéo dài, tăng dần hoặc tái diễn, nên đi khám sớm. " + abdominalAlarm);
+  }
+  const yes = /^(?:có|đúng|đúng rồi|có bị|có nhé)$/.test(t);
+  const no = /^(?:không|không có|không bị|không có gì cả)$/.test(t);
+  if (prompt === "meal" && yes) return afterMeal(site);
+  if (prompt === "meal" && no)
+    return answer(site, "Vậy chưa thấy " + labels[site] + " liên quan đến bữa ăn. Nếu đau kéo dài hoặc tăng dần, hãy đi khám. " + abdominalAlarm);
+  if (prompt === "bowel" && yes)
+    return answer(site, "Bạn đang bị táo bón, tiêu chảy hay tiểu buốt? Mỗi dấu hiệu cần được xem xét riêng. " + abdominalAlarm);
+  if (prompt === "bowel" && no)
+    return answer(site, "Dù chưa thấy các dấu hiệu vừa hỏi, vẫn chưa rõ nguyên nhân " + labels[site] + ". Nếu đau tăng, sốt hay có khả năng mang thai, hãy khám gấp. " + abdominalAlarm);
+  const combined = associatedSigns(site, t, explicitSite);
+  if (combined) return combined;
+  const sign = t.replace(/^(?:kèm |thêm |có |còn |thấy |bị )+/, "");
+  if (/^(?:có |đau |chỉ |cứ |hay )*(?:sau ăn|sau khi ăn|ăn xong)(?: đồ dầu mỡ| đồ chiên| đồ béo)?$/.test(t)) return afterMeal(site);
+  if (/^(?:đau |quặn |đau quặn )?(?:từng cơn|từng đợt|liên tục|không ngớt)$/.test(sign)) {
+    const persist = /liên tục|không ngớt/.test(sign);
+    const tip = persist ? "liên tục, bạn cần được khám sớm, đặc biệt nếu đau tăng." : "từng cơn, hãy ghi lại khoảng cách giữa các cơn và thời gian mỗi cơn.";
+    return answer(site, "Với tình trạng " + labels[site] + " " + tip + (site === "around" ? " Nếu đau chuyển xuống bụng dưới bên phải, cần khám ngay để loại trừ viêm ruột thừa." : "") + " " + abdominalAlarm);
+  }
+}
+
 export function bodyDetail(input: string, prev?: Previous, prior = "") {
   const raw = input.normalize("NFC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
   if (switchesPatient(raw, prev?.patient)) { prev = undefined; prior = ""; }
   const t = raw.replace(/^(?:(?:dạ|em|tôi|mình|anh|giờ|bây giờ|đang|cứ|hay|bị|chỉ|thấy|thường) )+/, "")
     .replace(/(?: ạ| thôi| thì bị| là bị| là sao| có sao không| phải làm sao)+$/, "");
   if (prev?.bodyRegion && prev.bodyRegion !== "dizzy") {
-    const site = prev.bodyRegion;
-    if (prev.bodyPrompt === "side" && /^(?:ở |ngay |chính )*(?:giữa|giữa bụng|giữa rốn)$/.test(t)) {
-      if (site === "above") return answer(site, "Đau ở giữa bụng trên rốn là vùng thượng vị. Nếu đau kèm tức ngực, khó thở hoặc vã mồ hôi, gọi 115 ngay. Đau có liên quan đến bữa ăn không? " + abdominalAlarm, false, "meal");
-      if (site === "below") return answer(site, "Đau giữa bụng dưới rốn cần xem xét cả đường ruột, tiết niệu và cơ quan sinh sản. Bạn có táo bón, tiêu chảy hay tiểu buốt không? Nếu có khả năng mang thai hoặc đau tăng, cần khám gấp. " + abdominalAlarm, false, "bowel");
-      return answer(site, "Bạn đau ngay quanh rốn, ở giữa phía trên hay phía dưới rốn? " + abdominalAlarm, false, "level");
-    }
-    const duration = t.match(/^(?:(?:đau|kéo dài|mỗi cơn|mỗi lần|khoảng|tầm|chừng|gần|hơn|đã) )*((?:vài|một|hai|ba|\d+) (?:phút|tiếng|giờ|ngày))(?: rồi| nay| thì hết)?$/);
-    if (duration) {
-      const each = /mỗi cơn|mỗi lần/.test(t);
-      return answer(site, "Bạn mô tả " + labels[site] + (each ? ", mỗi cơn khoảng " : " khoảng ") + duration[1] +
-        ". Thời gian đau chưa đủ để kết luận nguyên nhân. Nếu đau kéo dài, tăng dần hoặc tái diễn, nên đi khám sớm. " + abdominalAlarm);
-    }
-    const yes = /^(?:có|đúng|đúng rồi|có bị|có nhé)$/.test(t);
-    const no = /^(?:không|không có|không bị|không có gì cả)$/.test(t);
-    if (prev.bodyPrompt === "meal" && yes) return afterMeal(site);
-    if (prev.bodyPrompt === "meal" && no)
-      return answer(site, "Vậy chưa thấy " + labels[site] + " liên quan đến bữa ăn. Nếu đau kéo dài hoặc tăng dần, hãy đi khám. " + abdominalAlarm);
-    if (prev.bodyPrompt === "bowel" && yes)
-      return answer(site, "Bạn đang bị táo bón, tiêu chảy hay tiểu buốt? Mỗi dấu hiệu cần được xem xét riêng. " + abdominalAlarm);
-    if (prev.bodyPrompt === "bowel" && no)
-      return answer(site, "Dù chưa thấy các dấu hiệu vừa hỏi, vẫn chưa rõ nguyên nhân " + labels[site] + ". Nếu đau tăng, sốt hay có khả năng mang thai, hãy khám gấp. " + abdominalAlarm);
-    const sign = t.replace(/^không (?:bị |có )?(?:sốt|nôn|tiêu chảy) nhưng /, "").replace(/^(?:kèm |thêm |có |còn |thấy |bị )+/, "");
-    if (site === "lowerRight" && /^(?:đau tăng dần|đau hơn|sốt|buồn nôn|nôn|nôn nhiều)$/.test(sign))
-      return answer(site, "🚨 Đau bụng dưới bên phải kèm " + sign + " cần đi cấp cứu ngay để loại trừ viêm ruột thừa. Nếu đau dữ dội hoặc choáng, gọi 115.", true);
-    if (/^(?:đau dữ dội|đau không chịu nổi|bụng cứng|ngất|nôn ra máu|đi ngoài phân đen)$/.test(sign))
-      return answer(site, "🚨 Với " + labels[site] + " kèm " + sign + ", hãy **gọi 115 hoặc đến cấp cứu ngay**. Đừng tự lái xe.", true);
-    if (/^(?:đau tăng dần|đau hơn|nặng hơn|sốt|sốt cao|nôn nhiều|vàng mắt|vàng da)$/.test(sign))
-      return answer(site, "Với " + labels[site] + " kèm " + sign + ", bạn cần được khám gấp trong ngày. " + abdominalAlarm, true);
-    if (/^(?:có |đau |chỉ |cứ |hay )*(?:sau ăn|sau khi ăn|ăn xong)(?: đồ dầu mỡ| đồ chiên| đồ béo)?$/.test(t)) return afterMeal(site);
-    if (/^(?:đau |quặn |đau quặn )?(?:từng cơn|từng đợt|liên tục|không ngớt)$/.test(sign)) {
-      const persist = /liên tục|không ngớt/.test(sign);
-      const tip = persist ? "liên tục, bạn cần được khám sớm, đặc biệt nếu đau tăng." : "từng cơn, hãy ghi lại khoảng cách giữa các cơn và thời gian mỗi cơn.";
-      return answer(site, "Với tình trạng " + labels[site] + " " + tip + (site === "around" ? " Nếu đau chuyển xuống bụng dưới bên phải, cần khám ngay để loại trừ viêm ruột thừa." : "") + " " + abdominalAlarm);
-    }
-    if (/^(?:buồn nôn|nôn|ói)$/.test(sign))
-      return answer(site, "Bạn bị " + labels[site] + " kèm " + sign + ". Nếu đau kéo dài, tăng dần hoặc không giữ được nước, hãy đi khám ngay. " + abdominalAlarm);
-    if ((site === "lowerLeft" || site === "below") && /^(?:táo bón|khó đi ngoài|tiêu chảy|tiểu buốt)$/.test(sign))
-      return answer(site, "Bạn bị " + labels[site] + " kèm " + sign + " cần lưu ý " +
-        (sign === "tiểu buốt" ? "đường tiết niệu. Bạn nên đi khám để kiểm tra nước tiểu." : "đường tiêu hóa. Nếu đau kéo dài, sốt hoặc có máu trong phân, hãy đi khám ngay.") + " " + abdominalAlarm);
+    const detail = abdominalFollow(prev.bodyRegion, t, prev.bodyPrompt);
+    if (detail && prev.bodyRegion === "lowerRight" && !detail.urgent)
+      return answer("lowerRight", "Đau bụng dưới bên phải cần đi khám ngay để loại trừ viêm ruột thừa, kể cả khi cơn đau ngắt quãng. Nếu đau dữ dội hoặc choáng, gọi 115.", true);
+    if (detail) return detail;
   }
   const context = prev?.health ? (prev.health.label ?? "") + " " + prior.toLowerCase() : "";
   const dizzy = dizzyStart.test(t);
   const belly = stomachStart.test(t) || /^đau (?:ở )?quanh rốn$/.test(t);
   const last = prev?.bodyRegion;
   if (dizzy || (!belly && (last === "dizzy" || prev?.med?.id === "chong-mat" || prev?.sx?.includes("dizzy") || /chóng mặt/.test(context)))) {
-    const sign = t.replace(dizzyStart, "").replace(/^(?:khi |lúc |mỗi khi |cứ |bị |kèm |có |vừa |thấy |rất |đột nhiên )+/, "");
+    let sign = t.replace(dizzyStart, "").replace(/^(?:khi |lúc |mỗi khi |cứ |bị |kèm |có |vừa |thấy |rất |đột nhiên )+/, "");
+    const reversed = sign.match(/^(quay đầu|xoay đầu|trở mình|đổi tư thế|nằm xuống) ((?:khoảng |tầm |chừng |kéo dài )*(?:vài|một|hai|ba|\d+) (?:giây|phút|tiếng|giờ))$/);
+    if (reversed) sign = reversed[2] + " khi " + reversed[1];
+    if (/^(?:đứng lên|đứng dậy|ngồi dậy) (?:kèm|và|thì) (?:tối sầm mắt|hoa mắt)$/.test(sign))
+      return answer("dizzy", "Chóng mặt, hoa mắt hoặc tối sầm mắt khi đứng dậy có thể liên quan đến tụt huyết áp tư thế. Ngồi hoặc nằm xuống ngay để tránh ngã. Nếu tái diễn, hãy đi khám. Nếu ngất, đau ngực hoặc khó thở, gọi 115.");
     const sensation = sign.replace(/^không phải (?:xoay tròn|phòng quay|quay cuồng) mà (?:là )?/, "");
     if (/^(?:mắt )?(?:tối sầm|tối sầm mắt|hoa mắt|choáng khi đứng lên)(?: lại)?$/.test(sensation) ||
         /^(?:ngồi|nằm) xuống (?:thì |là )?(?:đỡ|hết)$/.test(sign))
@@ -130,8 +164,17 @@ export function bodyDetail(input: string, prev?: Previous, prior = "") {
   }
   if (!belly && (!prev || !(last && last !== "dizzy" || prev.sx?.includes("bellyache") || prev.med?.id === "dau-bung" || /đau bụng/.test(context)))) return;
   const place = t.replace(stomachStart, "").replace(/^(?:đau |âm ỉ |ở |vùng |ngay )+/, "");
-  if (last === "around" && /^(?:chuyển|lan|dồn|dịch) (?:xuống |sang )?(?:bụng dưới |phía dưới )?(?:bên )?phải$/.test(place))
-    return answer(last, "⚠️ Đau quanh rốn rồi chuyển sang bên phải có thể là dấu hiệu viêm ruột thừa. **Đi khám ngay** tại cơ sở cấp cứu, kể cả khi chưa sốt. Nếu đau dữ dội hoặc choáng, gọi 115.", true);
+  // Vị trí có thể nằm cùng câu với câu trả lời cho bước hỏi tiếp.
+  // Tìm cụm vị trí dài nhất trước để không cắt “trên bên phải” thành “trên”.
+  const words = place.split(" ");
+  for (let end = Math.min(words.length - 1, 6); end > 0; end--) {
+    const site = abdomenPosition(words.slice(0, end).join(" "), belly ? undefined : last);
+    if (!site) continue;
+    const tail = words.slice(end).join(" ").replace(/^(?:và |kèm |rồi )/, "");
+    const result = abdominalFollow(site, tail, undefined, true);
+    if (result && (site !== "lowerRight" || result.urgent)) return result;
+    break;
+  }
   if (/^(?:sau khi ăn|sau ăn|ăn xong)$/.test(place))
     return answer("unknown", "Đau bụng sau ăn có thể do nhiều nguyên nhân. Bạn đau ở đâu so với rốn, trên hay dưới, bên trái hay bên phải? " + abdominalAlarm, false, "side");
   const region = abdomenPosition(place, belly ? undefined : last);

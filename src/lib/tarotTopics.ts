@@ -8,7 +8,7 @@ const topics = [
   { name: "Kinh doanh", aliases: ["kinh doanh", "buôn bán", "làm ăn"] },
 ];
 
-export type TarotTopics = { names: string[]; period: string; shape: string };
+export type TarotTopics = { names: string[]; period: string; periods?: Record<string, string>; shape: string };
 
 function clean(text: string) {
   return text.normalize("NFC").toLowerCase().trim().replace(/\s+/g, " ").replace(/[.?!…]+$/u, "").trim();
@@ -27,27 +27,55 @@ export function tarotTopicList(text: string, waiting: boolean, shape: string): T
     .replace(/^(?:(?:giúp|cho|giùm|hộ|mình|em|anh|chị|tôi|xem|về|cả|chuyện|tarot|(?:1|3|5|10|một|ba|năm|mười) lá) )+/u, "")
     .replace(/ (?:nhé|nha|ạ|đi|với)$/u, "")
     .replace(/ (?:sẽ )?(?:như thế nào|thế nào|ra sao|có gì đáng chú ý)$/u, "");
-  const when = body.match(period)?.[1];
-  const parts = body.replace(period, "").trim().replace(/ của (?:mình|tôi|em|anh|chị)$/u, "")
-    .split(/\s*(?:,|&|;)\s*| (?:và|với|cùng|cũng như) /u)
-    .map(s => topic(s.replace(/^và /, "")));
-  if (parts.some(name => !name)) return;
-  const names = Array.from(new Set(parts.filter((name): name is string => !!name)));
+  const parts = body.split(/\s*(?:,|&|;)\s*| (?:và|với|cùng|cũng như|rồi đến|sau đó là) /u);
+  if (parts.length < 2) return;
+  const entries = parts.map(part => {
+    const when = part.match(period)?.[1];
+    const label = part.replace(period, "").trim().replace(/^(?:và |còn |về )+/, "")
+      .replace(/ của (?:mình|tôi|em|anh|chị)$/u, "");
+    return { name: topic(label), when };
+  });
+  const dated = entries.filter(e => e.when);
+  // Một mốc đứng đầu hoặc cuối cả danh sách áp dụng chung. Nếu mỗi
+  // phần có mốc riêng, lưu theo tên để việc chọn khác thứ tự vẫn đúng.
+  const common = dated.length === 1 && (body.startsWith(dated[0].when + " ") || dated[0] === entries[entries.length - 1])
+    ? dated[0].when : undefined;
+  const names: string[] = [];
+  const periods: Record<string, string> = {};
+  const fallback = common ?? "thời gian tới";
+  for (const {name, when} of entries) {
+    if (!name) return;
+    if (names.includes(name)) {
+      if ((periods[name] ?? fallback) !== (when ?? fallback)) return;
+      continue;
+    }
+    names.push(name);
+    if (when && !common) periods[name] = when;
+  }
   if (names.length < 2) return;
-  return { names, period: when ?? "thời gian tới", shape };
+  return { names, period: fallback, ...(Object.keys(periods).length ? { periods } : {}), shape };
+}
+
+export function topicCaption(list: TarotTopics, name: string) {
+  const when = list.periods?.[name];
+  return when ? name + " " + when : name;
 }
 
 export function chooseTarotTopic(text: string, pending: TarotTopics) {
-  const input = clean(text)
+  const raw = clean(text).replace(/ (?:nhé|nha|ạ)$/u, "");
+  const override = raw.match(period)?.[1];
+  const input = raw.replace(period, "").trim().replace(/tiếp theo$/, "tiếp")
     .replace(/^(?:(?:vậy|thế|cho|mình|em|anh|chị|tôi|chọn|xem|tiếp|còn(?! lại)|về|phần|chủ đề) )+/u, "")
-    .replace(/ (?:nhé|nha|ạ)$/u, "").replace(/ (?:trước|thì sao|tiếp theo|tiếp)$/u, "");
+    .replace(/ (?:trước|thì sao|tiếp theo|tiếp)$/u, "");
   const ordinal = ["nhất", "hai", "ba", "tư", "năm"];
   const rank = input.match(/^(?:thứ |số )?(\d+|nhất|hai|ba|tư|năm)$/u)?.[1];
   const name = rank ? pending.names[/^\d+$/.test(rank) ? Number(rank) - 1 : ordinal.indexOf(rank)]
-    : pending.names.length === 1 && /^(?:còn lại|tiếp)$/u.test(input) ? pending.names[0] : topic(input);
+    : input === "tiếp" || input === "tiếp theo" || (pending.names.length === 1 && input === "còn lại")
+      ? pending.names[0] : topic(input);
   if (!name || !pending.names.includes(name)) return;
+  const when = override ?? pending.periods?.[name] ?? pending.period;
   return {
-    question: `${name} của mình ${pending.period} thế nào?`,
+    question: name + " của mình " + when + " thế nào?",
     remaining: { ...pending, names: pending.names.filter(n => n !== name) },
   };
 }
