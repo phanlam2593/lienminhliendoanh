@@ -2820,18 +2820,19 @@ export function AiChat({
         const correction = correctTarotTopic(typed);
         const base = previous?.original ?? previous;
         const revised = base?.question && !base.sober && correctedPeriod(typed, base.question);
-        if (correction || revised) {
-          const layout = base && { one: "1 lá", five: "5 lá", celtic: "10 lá", ppf: "quá khứ hiện tại tương lai", sca: "3 lá" }[base.spread];
-          if (revised && previous) {
-            if (revised === base?.question)
-              return localReply(q, {role:"assistant", local:true, routed:"frame-tarot-period", tarotRef:previous,
-                tarotTopics:pending, content:"Đúng rồi, trải vừa rồi đã dùng mốc đó.\n\n" + readingRecap(previous)});
-            return doTarot(revised, q, layout, undefined, pending);
-          }
-          const selected = pending && correction && chooseTarotTopic(correction, pending);
+        const layout = base && { one: "1 lá", five: "5 lá", celtic: "10 lá", ppf: "quá khứ hiện tại tương lai", sca: "3 lá" }[base.spread];
+        if (revised && previous) {
+          if (revised === base?.question)
+            return localReply(q, {role:"assistant", local:true, routed:"frame-tarot-period", tarotRef:previous,
+              tarotTopics:pending, content:"Đúng rồi, trải vừa rồi đã dùng mốc đó.\n\n" + readingRecap(previous)});
+          return doTarot(revised, q, layout, undefined, pending);
+        }
+        if (correction) {
+          const selection = [correction.name, correction.when].filter(Boolean).join(" ");
+          const selected = pending && chooseTarotTopic(selection, pending);
           if (selected) return doTarot(selected.question, q, pending?.shape ?? layout, undefined, selected.remaining);
-          const when = readingPeriod(base?.question ?? "") ?? pending?.period ?? "thời gian tới";
-          return doTarot(`${correction} của mình ${when} thế nào?`, q, pending?.shape ?? layout, undefined, pending);
+          const when = correction.when ?? readingPeriod(base?.question ?? "") ?? pending?.period ?? "thời gian tới";
+          return doTarot(`${correction.name} của mình ${when} thế nào?`, q, pending?.shape ?? layout, undefined, pending);
         }
       }
       // Gõ tên kiểu trải cũng giữ số lá như khi bấm nút.

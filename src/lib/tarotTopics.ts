@@ -84,12 +84,21 @@ export function readingPeriod(question: string) {
   return clean(question).match(period)?.[1];
 }
 
+// Phân tích hai vế độc lập để mốc của chủ đề bị bác bỏ không
+// ghi đè mốc của chủ đề người dùng thực sự muốn xem.
+function datedTopic(part: string) {
+  const when = part.match(period)?.[1];
+  const name = topic(part.replace(period, "").trim().replace(/^về /, ""));
+  return name ? { name, when } : undefined;
+}
+
 export function correctTarotTopic(text: string) {
-  const instead = clean(text).match(/^(?:(?:mình|em|anh|tôi) )?(?:muốn |xin )?(?:xem|hỏi|coi|bói)(?: về)? (.+?) thay vì (.+?)(?: nhé| nha| ạ)?$/u);
-  if (instead && topic(instead[2])) return topic(instead[1]);
-  const match = clean(text).match(/^(?:ý (?:mình|em|anh|tôi) là |không phải (.+?)(?:,? mà là |, (?:mình|em|anh|tôi) hỏi (?:về )?))(.+?)(?: nhé| nha| ạ)?$/u);
-  if (!match || (match[1] && !topic(match[1]))) return;
-  return topic(match[2]);
+  const input = clean(text).replace(/ (?:nhé|nha|ạ|mới đúng|cơ)$/u, "");
+  const instead = input.match(/^(?:(?:mình|em|anh|tôi) )?(?:muốn |xin )?(?:xem|hỏi|coi|bói)(?: về)? (.+?) thay vì (.+?)$/u);
+  if (instead) return datedTopic(instead[2]) && datedTopic(instead[1]);
+  const match = input.match(/^(?:ý (?:mình|em|anh|tôi) là |không phải (.+?)(?:,? mà (?:là )?|, (?:mình|em|anh|tôi) hỏi (?:về )?))(.+)$/u);
+  if (!match || (match[1] && !datedTopic(match[1]))) return;
+  return datedTopic(match[2]);
 }
 
 // Chỉ sửa mốc trong câu hỏi đã có. “Tháng tới” và “tháng sau” cùng

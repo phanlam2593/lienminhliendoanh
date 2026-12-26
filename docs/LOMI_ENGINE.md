@@ -405,3 +405,8 @@ Kiểm tra 1.503 thẻ với 11 dạng câu trả lời mỗi thẻ. Trong 12 ch
 - `lomiBodyDetail.ts` tìm cụm vị trí bụng dài nhất rồi xử lý phần còn lại như câu trả lời tiếp theo về thời lượng, bữa ăn, kiểu đau hoặc dấu hiệu đi kèm. Chỉ nhận nhóm dấu hiệu khi hiểu hết các vế. Phủ định đơn lẻ ở lượt sau vẫn do luồng cập nhật triệu chứng xử lý. Khi đau quanh rốn chuyển xuống bên phải, thông tin về thời lượng ở lượt sau không làm giảm mức khẩn.
 - `tarotTopics.ts` lưu mốc riêng theo tên chủ đề đã chuẩn hóa. Mốc duy nhất đầu hoặc cuối danh sách áp dụng chung. Khi chọn một mục, mốc ghi trong câu chọn được ưu tiên cho riêng mục đó. “Tiếp” lấy mục chưa xem đầu tiên. Hai mốc khác nhau cho cùng một chủ đề không được gộp thành một mục.
 - Các ca đối chiếu một lượt với nhiều lượt và kiểm tra qua giao diện hội thoại nằm trong `src/test/lomiCombined.test.tsx`.
+
+### Phạm vi đính chính
+
+- Với đau bụng, “không chỉ A mà còn B” giữ cả hai dấu hiệu, “không phải A mà là B” giữ B. “Không A hay B” phủ định cả hai. Khi chỉ có “A hay B”, bộ xử lý chi tiết không tự kết luận người dùng có cả hai dấu hiệu.
+- Khi sửa chủ đề Tarot, tách tên và thời gian ở từng vế. Mốc ghi trong vế mới được ưu tiên hơn mốc của mục đang chờ. Giữ số lá và những mục chưa xem. Các ca kiểm thử nằm trong `src/test/lomiClauseCorrections.test.tsx`.

@@ -56,11 +56,20 @@ function afterMeal(site: Region) {
 // Tách dấu hiệu theo vế, giữ nguyên những cụm có thể làm thay đổi
 // mức khẩn. Nếu không nhận diện trọn câu thì nhường luồng tổng quát.
 function associatedSigns(site: Region, text: string, explicitSite: boolean) {
-  const parts = text.replace(/^(?:vừa |và |kèm |có |thêm )+/, "").split(/ (?:vừa|và|nhưng|kèm|cùng với) /);
+  // “Không chỉ A mà còn B” xác nhận cả hai. “Không phải A mà là B”
+  // chỉ xác nhận B. Giữ liên từ để phân biệt “không A hay B” với “A hay B”.
+  const clauses = text.replace(/^không chỉ (.+?) mà còn /, "$1 và ")
+    .replace(/^(?:vừa |và |kèm |có |thêm )+/, "")
+    .split(/ (vừa|và|nhưng|kèm|cùng với|mà là|mà|hay|hoặc) /);
   const positive: string[] = [];
-  for (const part of parts) {
-    const denied = /^(?:không|chưa) /.test(part);
-    const sign = part.replace(/^(?:không |chưa |bị |có |thấy |còn )+/, "");
+  let denied = false;
+  for (let i = 0; i < clauses.length; i += 2) {
+    const alternative = clauses[i - 1] === "hay" || clauses[i - 1] === "hoặc";
+    if (alternative && !denied) return;
+    const part = clauses[i].replace(/^(?:chỉ |lại |cũng |kèm )+/, "");
+    if (part.startsWith("không chỉ ")) return;
+    denied = alternative || /^(?:không|chưa) /.test(part);
+    const sign = part.replace(/^(?:không phải |không |chưa |bị |có |thấy |còn |là |chỉ )+/, "");
     if (!/^(?:đau hơn|nặng hơn|đau không chịu nổi|đi ngoài phân đen|khó đi ngoài|ói|sốt|sốt cao|nôn|nôn nhiều|buồn nôn|vàng da|vàng mắt|đau tăng dần|đau dữ dội|bụng cứng|nôn ra máu|ngất|tiểu buốt|táo bón|tiêu chảy)$/.test(sign)) return;
     if (!denied && !positive.includes(sign)) positive.push(sign);
   }
