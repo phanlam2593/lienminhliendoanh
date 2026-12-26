@@ -369,3 +369,9 @@ Kiểm tra 1.503 thẻ với 11 dạng câu trả lời mỗi thẻ. Trong 12 ch
 - Trong `lomiPainSite.ts`, `limbSigns` xét từng vế sau khi bỏ phủ định. “Không sưng nhưng khó thở” vẫn giữ khó thở. “Đau bắp chân trái, sưng bên phải” giữ bên đau ban đầu và hỏi lại vị trí sưng.
 - Trong `lomiUrgent.ts`, `calfAlarm` loại các cụm đau hoặc sưng gắn với bộ phận khác trước khi xét cảnh báo huyết khối. Cần giữ dấu ở bước này để phân biệt “mà” với “má” và “mới” với “môi”.
 - `src/test/lomiLimbContext.test.tsx` kiểm tra cả hai đường xử lý và hội thoại qua giao diện. Các câu thiếu dấu, đảo trật tự nhiều vế hoặc không nói rõ vị trí vẫn có thể gây nhầm lẫn.
+
+### Cảnh báo khi người dùng gõ không dấu hoặc viết tắt
+
+- `lomiPainSpelling.ts` đối chiếu các cụm từ trong một câu ngắn, giữ dấu đã gõ và giới hạn phủ định theo vế. Nếu có từ ngoài danh sách, bước này bỏ qua câu. Các luồng an toàn hiện có vẫn chạy.
+- `painAlarmFromShorthand` chỉ đưa ra cảnh báo khi luật ở `lomiPainSite.ts` xác định tình huống khẩn. Ví dụ sau “đau cổ chân”, “k di dc” được hiểu là “không đi được”. Câu không dấu thông thường vẫn được hỏi lại.
+- Sau khi vừa hỏi lại dấu, chỉ xét một vị trí đơn lẻ của lượt ngay trước. Lời khuyên có điều kiện, không lưu vị trí suy đoán. Kiểm thử tại `src/test/lomiBarePain.test.tsx`.

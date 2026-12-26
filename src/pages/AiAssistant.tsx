@@ -6,7 +6,7 @@ import { nasalDetail } from "@/lib/lomiNasal";
 import { activeSigns, coughDetail } from "@/lib/lomiCoughContext";
 import { urinaryReply } from "@/lib/lomiUrinary";
 import { digestiveReply } from "@/lib/lomiDigestive";
-import { painSiteReply, specificLimb, type PainSite } from "@/lib/lomiPainSite";
+import { painAlarmFromShorthand, painSiteReply, specificLimb, type PainSite } from "@/lib/lomiPainSite";
 import { localSymptomReply, type LocalSymptom } from "@/lib/lomiLocalSymptoms";
 import { list3Reply } from "@/lib/lomiList3";
 import { causeReply, compareReply, dangerReply, diagnoseReply, diffReply, doseReply, medPlaceReply, multiAspectReply, parseCause } from "@/lib/lomiCause";
@@ -2522,6 +2522,15 @@ export function AiChat({
     riskRef.current = riskScan({ q: en ? expandTeen(raw) : senseCanon(expandTeen(raw)), raw, lang, en, forceAi });
     // Dùng dấu người dùng đã nhập để kiểm tra trước khi mở rộng từ viết tắt.
     const typedAccented = !en && accentedText(typed);
+    const priorPain = msgs[msgs.length - 1];
+    const pendingPain = priorPain?.routed === "accent-ask" ? msgs[msgs.length - 2] : undefined;
+    const painAlarm = !forceAi && !en && painAlarmFromShorthand(typed, priorPain?.role === "assistant" ? priorPain : undefined,
+      pendingPain?.role === "user" ? pendingPain.raw ?? pendingPain.content : "");
+    if (painAlarm && !crisisReply(raw, lang) && !crisisCheckIn(raw) && !harmOf(raw, null)) {
+      topicHit("health");
+      return localReply(raw, {role: "assistant", local: true, routed: "health-detail", content: painAlarm.content,
+        health: { label: painAlarm.label }, sx: painAlarm.sx, painSite: painAlarm.painSite });
+    }
     const optionLetters = msgs[msgs.length - 1]?.routed === "frame-tarot-choice" && /^[A-Z]\s+hay\s+[A-Z][?.!]*$/.test(typed);
     if (optionLetters) raw = typed;
     // 06/12 (Kir: "a k muốn hiểu sai câu mà vẫn trả lời tự tin"): câu gõ KHÔNG DẤU (từ 3 chữ) — Lomi không đoán nghĩa nữa mà nhờ gõ lại

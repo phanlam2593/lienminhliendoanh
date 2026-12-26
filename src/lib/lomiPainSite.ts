@@ -1,3 +1,4 @@
+import { painSpelling } from "./lomiPainSpelling";
 import { switchesPatient } from "./lomiSymptomContext";
 import { dropNegated } from "./viMatch";
 
@@ -193,4 +194,22 @@ export function painSiteReply(input: string, prev?: Previous) {
   if (/(?:nên ăn|kiêng|nguyên nhân|vì sao|bài tập|cách chữa)/.test(text)) return;
   if (site === "finger" && where.startsWith("đầu ")) return answer(`**Đau ${name}**. Có vết xước, sưng đỏ quanh móng hay vừa bị va đập không? ${warnings.finger}`);
   return answer(`**Đau ${name}**. ${care[site]}\n\n${warnings[site]}`);
+}
+
+// Chỉ vượt qua bước hỏi lại dấu nếu luật hiện có xác nhận cần xử trí gấp.
+export function painAlarmFromShorthand(input: string, prev?: Previous, pending = "") {
+  if (!pending && !prev?.painSite && !prev?.med?.id && !/(?:^| )(?:dau|đau) /i.test(input)) return;
+  const expanded = painSpelling(input);
+  if (!expanded || (!pending && expanded === input.toLowerCase().trim().replace(/[.!?,]+$/, ""))) return;
+  const reply = painSiteReply(expanded, prev);
+  if (reply?.urgent) return reply;
+  // Sau yêu cầu thêm dấu, chỉ dùng một cụm vị trí đơn lẻ ở lượt trước.
+  // Không ghi vị trí chưa xác nhận vào trạng thái người bệnh.
+  if (!pending || reply) return;
+  const prior = painSpelling(pending);
+  if (!prior || !/^đau (?:bắp chân|cổ chân|gót chân|cánh tay|lưng|thắt lưng|đầu gối|gối)(?: (?:bên )?(?:trái|phải))?$/.test(prior)) return;
+  const combined = painSiteReply(prior + " " + expanded);
+  if (!combined?.urgent) return;
+  return { ...combined, painSite: undefined, sx: [],
+    content: "Nếu ý bạn là **" + prior + "** và hiện có dấu hiệu vừa kể, hãy lưu ý ngay.\n\n" + combined.content };
 }

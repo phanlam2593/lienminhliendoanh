@@ -1,3 +1,4 @@
+import { painSpelling } from "./lomiPainSpelling";
 // ─────────────────────────────────────────────────────────────────────────────
 // TÌNH HUỐNG KHẨN CẤP (15/10, audit sức khoẻ) — chạy trên máy, không gọi AI.
 //
@@ -138,7 +139,7 @@ const sign = "(?:sưng|phù|đau|nhức|nóng đỏ)";
 const elsewhere = new RegExp("(?:^| )(?:" + sign + " (?:ở |vùng )?" + unrelated +
   "|" + unrelated + " (?:bên trái |bên phải )?(?:bị )?" + sign + ")(?= |$)", "gu");
 function calfAlarm(text: string) {
-  const active = dropNegated(text.toLowerCase()).replace(/[^\p{L}\p{N}]+/gu, " ");
+  const active = dropNegated(painSpelling(text) ?? text.toLowerCase()).replace(/[^\p{L}\p{N}]+/gu, " ");
   const n = " " + normalizeVi(active.replace(/mắt cá chân/g, "cổ chân").replace(elsewhere, " ")) + " ";
   if (!CALF.test(n)) return false;
   const pain = CALF_PAIN.test(n);
