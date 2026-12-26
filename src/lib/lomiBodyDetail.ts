@@ -127,11 +127,46 @@ function abdominalFollow(site: Region, t: string, prompt?: Prompt, explicitSite 
   }
 }
 
+// “Không đi vững” là một dấu hiệu dương tính. Xét cả cụm trước
+// khi xử lý phủ định để không bỏ sót dấu hiệu thần kinh.
+const neuroSign = /^(?:nhìn đôi|đi không vững|không đi vững|không đứng vững|nói khó|khó nói|nói đớ|nói ngọng|méo miệng|lệch mặt|yếu nửa người|yếu một bên người|yếu (?:tay|chân) (?:trái|phải))$/;
+const earSign = /^(?:ù tai|tai (?:trái|phải) (?:bị )?ù|nghe kém|giảm thính lực|mất thính lực)(?: (?:tai )?(?:bên )?(?:trái|phải))?$/;
+
+function dizzySigns(text: string) {
+  const positive = new Set<string>();
+  const list = text.replace(/^không chỉ (.+?) mà còn /, "$1 và ");
+  for (const clause of list.split(/ (?:và|nhưng|kèm|vừa|mà|cùng với) /)) {
+    const part = clause.replace(/^(?:có |bị |lại |thấy |đột nhiên |đột ngột |còn |là )+/, "");
+    const denied = !neuroSign.test(part) && /^(?:không|chưa) /.test(part);
+    const sign = denied ? part.replace(/^(?:không|chưa) (?:phải |bị |có |thấy )*/, "") : part;
+    if (!neuroSign.test(sign) && !earSign.test(sign) &&
+        !/^(?:buồn nôn|nôn|đau đầu|hoa mắt|tối sầm mắt|quay đầu|đứng dậy|đứng lên|phòng quay|xoay tròn)$/.test(sign)) return;
+    if (!denied) positive.add(sign);
+  }
+  const signs = [...positive];
+  const report = "Chóng mặt kèm " + signs.join(", ");
+  if (signs.some(s => neuroSign.test(s)))
+    return answer("dizzy", "🚨 " + report + " có thể là dấu hiệu đột quỵ. **Gọi 115 ngay**, ghi lại giờ bắt đầu và đừng tự lái xe.", true);
+  if (signs.some(s => earSign.test(s))) {
+    const loss = signs.some(s => /nghe kém|thính lực/.test(s));
+    return answer("dizzy", report + " có thể liên quan đến tai trong. " +
+      (loss ? "Nếu sức nghe giảm đột ngột, đến cơ sở cấp cứu ngay." : "Nên khám tai mũi họng sớm. Nếu đột ngột nghe kém, cần đi cấp cứu ngay.") + " " + balanceAlarm, loss);
+  }
+}
+
+function bodyPhrase(raw: string) {
+  return raw.replace(/^(?:(?:dạ|em|tôi|mình|anh|giờ|bây giờ|đang|cứ|hay|bị|chỉ|thấy|thường) )+/, "")
+    .replace(/(?: ạ| thôi| thì bị| là bị| là sao| có sao không| phải làm sao)+$/, "");
+}
+
+function dizzyPhrase(t: string) {
+  return t.replace(dizzyStart, "").replace(/^(?:và |khi |lúc |mỗi khi |cứ |bị |kèm |có |vừa |thấy |rất |đột nhiên )+/, "");
+}
+
 export function bodyDetail(input: string, prev?: Previous, prior = "") {
   const raw = input.normalize("NFC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
   if (switchesPatient(raw, prev?.patient)) { prev = undefined; prior = ""; }
-  const t = raw.replace(/^(?:(?:dạ|em|tôi|mình|anh|giờ|bây giờ|đang|cứ|hay|bị|chỉ|thấy|thường) )+/, "")
-    .replace(/(?: ạ| thôi| thì bị| là bị| là sao| có sao không| phải làm sao)+$/, "");
+  const t = bodyPhrase(raw);
   if (prev?.bodyRegion && prev.bodyRegion !== "dizzy") {
     const detail = abdominalFollow(prev.bodyRegion, t, prev.bodyPrompt);
     if (detail && prev.bodyRegion === "lowerRight" && !detail.urgent)
@@ -143,7 +178,7 @@ export function bodyDetail(input: string, prev?: Previous, prior = "") {
   const belly = stomachStart.test(t) || /^đau (?:ở )?quanh rốn$/.test(t);
   const last = prev?.bodyRegion;
   if (dizzy || (!belly && (last === "dizzy" || prev?.med?.id === "chong-mat" || prev?.sx?.includes("dizzy") || /chóng mặt/.test(context)))) {
-    let sign = t.replace(dizzyStart, "").replace(/^(?:khi |lúc |mỗi khi |cứ |bị |kèm |có |vừa |thấy |rất |đột nhiên )+/, "");
+    let sign = dizzyPhrase(t);
     const reversed = sign.match(/^(quay đầu|xoay đầu|trở mình|đổi tư thế|nằm xuống) ((?:khoảng |tầm |chừng |kéo dài )*(?:vài|một|hai|ba|\d+) (?:giây|phút|tiếng|giờ))$/);
     if (reversed) sign = reversed[2] + " khi " + reversed[1];
     if (/^(?:đứng lên|đứng dậy|ngồi dậy) (?:kèm|và|thì) (?:tối sầm mắt|hoa mắt)$/.test(sign))
@@ -163,13 +198,15 @@ export function bodyDetail(input: string, prev?: Previous, prior = "") {
       return answer("dizzy", "Chóng mặt khi đổi tư thế cần phân biệt cảm giác xoay tròn khi quay đầu với choáng lúc đứng lên. Bạn thấy phòng quay hay tối sầm mắt? Hãy ngồi xuống khi lên cơn và tránh lái xe. " + balanceAlarm);
     if (/^(?:cảm giác |như |mọi thứ |xung quanh |phòng |nhà cửa |đang |cứ )*(?:xoay tròn|xoay vòng|quay cuồng|quay tròn|quay)(?: quanh mình)?$/.test(sign))
       return answer("dizzy", "Cảm giác mọi thứ xoay tròn có thể gặp khi hệ thăng bằng ở tai trong bị ảnh hưởng. Ngồi yên hoặc nằm xuống, tránh lái xe. Cơn kéo dài bao lâu, có khởi phát khi quay đầu không? Nếu mới xuất hiện hoặc tái diễn, nên đi khám. " + balanceAlarm);
-    if (/^(?:ù tai|tai (?:trái|phải) (?:bị )?ù|nghe kém|giảm thính lực|mất thính lực)(?: (?:tai )?(?:bên )?(?:trái|phải))?$/.test(sign)) {
-      const loss = /nghe kém|thính lực/.test(sign);
-      return answer("dizzy", "Chóng mặt kèm " + sign + " có thể liên quan đến tai trong. " +
-        (loss ? "Nếu sức nghe giảm đột ngột, đến cơ sở cấp cứu ngay." : "Nên khám tai mũi họng sớm. Nếu đột ngột nghe kém, cần đi cấp cứu ngay.") + " " + balanceAlarm, loss);
+    const detail = dizzySigns(sign);
+    if (detail) return detail;
+    if (/[,;]/.test(input)) {
+      const list = input.normalize("NFC").toLowerCase()
+        .replace(/[,;]+\s*(?!(?:và|nhưng|kèm|mà) )(?=\p{L})/gu, " và ")
+        .replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+      const grouped = dizzySigns(dizzyPhrase(bodyPhrase(list)));
+      if (grouped) return grouped;
     }
-    if (/^(?:nhìn đôi|đi không vững|không đi vững|nói khó|méo miệng|yếu nửa người|yếu một bên người)$/.test(sign))
-      return answer("dizzy", "🚨 Chóng mặt kèm " + sign + " có thể là dấu hiệu đột quỵ. **Gọi 115 ngay**, ghi lại giờ bắt đầu và đừng tự lái xe.", true);
   }
   if (!belly && (!prev || !(last && last !== "dizzy" || prev.sx?.includes("bellyache") || prev.med?.id === "dau-bung" || /đau bụng/.test(context)))) return;
   const place = t.replace(stomachStart, "").replace(/^(?:đau |âm ỉ |ở |vùng |ngay )+/, "");

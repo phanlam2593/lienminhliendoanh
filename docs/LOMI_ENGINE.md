@@ -410,3 +410,9 @@ Kiểm tra 1.503 thẻ với 11 dạng câu trả lời mỗi thẻ. Trong 12 ch
 
 - Với đau bụng, “không chỉ A mà còn B” giữ cả hai dấu hiệu, “không phải A mà là B” giữ B. “Không A hay B” phủ định cả hai. Khi chỉ có “A hay B”, bộ xử lý chi tiết không tự kết luận người dùng có cả hai dấu hiệu.
 - Khi sửa chủ đề Tarot, tách tên và thời gian ở từng vế. Mốc ghi trong vế mới được ưu tiên hơn mốc của mục đang chờ. Giữ số lá và những mục chưa xem. Các ca kiểm thử nằm trong `src/test/lomiClauseCorrections.test.tsx`.
+
+### Nhiều dấu hiệu chóng mặt và nhiều mốc Tarot
+
+- Khi người dùng mô tả chóng mặt, kiểm tra trọn nhóm dấu hiệu trước khi trả lời về tai. “Không đi vững” là một dấu hiệu cần lưu ý. “Không nhìn đôi” là phủ định. Khi có dấu hiệu thần kinh đã nhận diện, ưu tiên hướng dẫn cấp cứu.
+- Danh sách Tarot có thể lược tên chủ đề ở mốc sau như “công việc tháng này và tháng sau”. Với chủ đề lặp, khóa của mỗi mục gồm tên và mốc. Nếu chỉ nêu tên mà còn nhiều mốc, Lomi hỏi lại. Các cách nói tương đương như “tuần sau” và “tuần tới” chỉ tạo một mục.
+- Kiểm thử qua hàm xử lý và hội thoại trong `src/test/lomiMultipleDetails.test.tsx`.

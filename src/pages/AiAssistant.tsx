@@ -181,7 +181,7 @@ import {
   TAROT_DECK_SIZE,
   type TarotReading,
 } from "@/lib/tarot";
-import { chooseTarotTopic, correctTarotTopic, correctedPeriod, readingPeriod, tarotTopicList, topicCaption, type TarotTopics } from "@/lib/tarotTopics";
+import { ambiguousTarotTopic, chooseTarotTopic, correctTarotTopic, correctedPeriod, readingPeriod, tarotTopicList, topicCaption, type TarotTopics } from "@/lib/tarotTopics";
 import { TarotCards } from "@/components/LomiTarot";
 import { storeReply } from "@/lib/lomiStore";
 import { emergencyKnowledge, emergencyReply, emKindIn } from "@/lib/lomiEmergency";
@@ -2811,6 +2811,12 @@ export function AiChat({
       if (pending) {
         const pick = chooseTarotTopic(typed, pending);
         if (pick) return doTarot(pick.question, q, pending.shape, undefined, pick.remaining);
+        if (ambiguousTarotTopic(typed, pending)) {
+          const choices = pending.names.map(name => topicCaption(pending, name));
+          return localReply(q, { role: "assistant", local: true, routed: "frame-tarot-topics",
+            tarotTopics: pending, quick: choices,
+            content: "Có nhiều phần phù hợp. Bạn muốn xem phần nào trước? " + choices.join(" · ") });
+        }
         if (lastMsg0?.tarotTopics && /^(?:ca hai|tat ca|ca ba|xem het|xem ca hai|[0-9]+)$/.test(modeText))
           return localReply(q, { role: "assistant", local: true, routed: "frame-tarot-topics",
             tarotTopics: pending, quick: pending.names.map(name => topicCaption(pending, name)),

@@ -35,6 +35,11 @@ export function tarotTopicList(text: string, waiting: boolean, shape: string): T
       .replace(/ của (?:mình|tôi|em|anh|chị)$/u, "");
     return { name: topic(label), when };
   });
+  // “Công việc tháng này và tháng sau” lược tên ở vế sau.
+  for (let i = 1; i < entries.length; i++) {
+    if (parts[i] === entries[i].when && entries[i - 1].when)
+      entries[i].name = entries[i - 1].name;
+  }
   const dated = entries.filter(e => e.when);
   // Một mốc đứng đầu hoặc cuối cả danh sách áp dụng chung. Nếu mỗi
   // phần có mốc riêng, lưu theo tên để việc chọn khác thứ tự vẫn đúng.
@@ -43,14 +48,24 @@ export function tarotTopicList(text: string, waiting: boolean, shape: string): T
   const names: string[] = [];
   const periods: Record<string, string> = {};
   const fallback = common ?? "thời gian tới";
-  for (const {name, when} of entries) {
+  const byName = new Map<string, Set<string>>();
+  for (const { name, when } of entries) {
     if (!name) return;
-    if (names.includes(name)) {
-      if ((periods[name] ?? fallback) !== (when ?? fallback)) return;
-      continue;
-    }
-    names.push(name);
-    if (when && !common) periods[name] = when;
+    const dates = byName.get(name) ?? new Set<string>();
+    dates.add((when ?? fallback).replace(/ tới$/, " sau"));
+    byName.set(name, dates);
+  }
+  const seen = new Set<string>();
+  for (const { name, when } of entries) {
+    if (!name) return;
+    const distinct = byName.get(name)!.size > 1;
+    if (distinct && !when) return;
+    const key = distinct ? name + " " + when : name;
+    const id = key.replace(/ tới$/, " sau");
+    if (seen.has(id)) continue;
+    seen.add(id);
+    names.push(key);
+    if (when && !common && !distinct) periods[key] = when;
   }
   if (names.length < 2) return;
   return { names, period: fallback, ...(Object.keys(periods).length ? { periods } : {}), shape };
@@ -61,7 +76,7 @@ export function topicCaption(list: TarotTopics, name: string) {
   return when ? name + " " + when : name;
 }
 
-export function chooseTarotTopic(text: string, pending: TarotTopics) {
+function resolveTarotTopic(text: string, pending: TarotTopics) {
   const raw = clean(text).replace(/ (?:nhé|nha|ạ)$/u, "");
   const override = raw.match(period)?.[1];
   const input = raw.replace(period, "").trim().replace(/tiếp theo$/, "tiếp")
@@ -69,15 +84,33 @@ export function chooseTarotTopic(text: string, pending: TarotTopics) {
     .replace(/ (?:trước|thì sao|tiếp theo|tiếp)$/u, "");
   const ordinal = ["nhất", "hai", "ba", "tư", "năm"];
   const rank = input.match(/^(?:thứ |số )?(\d+|nhất|hai|ba|tư|năm)$/u)?.[1];
-  const name = rank ? pending.names[/^\d+$/.test(rank) ? Number(rank) - 1 : ordinal.indexOf(rank)]
-    : input === "tiếp" || input === "tiếp theo" || (pending.names.length === 1 && input === "còn lại")
-      ? pending.names[0] : topic(input);
-  if (!name || !pending.names.includes(name)) return;
-  const when = override ?? pending.periods?.[name] ?? pending.period;
+  const next = input === "tiếp" || (pending.names.length === 1 && input === "còn lại");
+  const requested = topic(input);
+  const options = pending.names.map(key => {
+    const item = datedTopic(clean(key));
+    return { key, name: item?.name, when: item?.when ?? pending.periods?.[key] ?? pending.period };
+  });
+  const matches = options.filter(item => requested ? item.name === requested : !input && override);
+  const dated = override && matches.filter(item => item.when.replace(/ tới$/, " sau") === override.replace(/ tới$/, " sau"));
+  const choice = rank ? options[/^\d+$/.test(rank) ? Number(rank) - 1 : ordinal.indexOf(rank)]
+    : next ? options[0] : dated && dated.length === 1 ? dated[0]
+    : requested && matches.length === 1 ? matches[0] : undefined;
+  if (!choice?.name) return matches.length > 1 ? "ambiguous" : undefined;
+  const name = choice.name;
+  const when = override ?? choice.when;
   return {
     question: name + " của mình " + when + " thế nào?",
-    remaining: { ...pending, names: pending.names.filter(n => n !== name) },
+    remaining: { ...pending, names: pending.names.filter(n => n !== choice.key) },
   };
+}
+
+export function chooseTarotTopic(text: string, pending: TarotTopics) {
+  const result = resolveTarotTopic(text, pending);
+  return result === "ambiguous" ? undefined : result;
+}
+
+export function ambiguousTarotTopic(text: string, pending: TarotTopics) {
+  return resolveTarotTopic(text, pending) === "ambiguous";
 }
 
 export function readingPeriod(question: string) {
