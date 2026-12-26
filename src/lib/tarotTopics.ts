@@ -52,8 +52,28 @@ export function chooseTarotTopic(text: string, pending: TarotTopics) {
   };
 }
 
+export function readingPeriod(question: string) {
+  return clean(question).match(period)?.[1];
+}
+
 export function correctTarotTopic(text: string) {
+  const instead = clean(text).match(/^(?:(?:mình|em|anh|tôi) )?(?:muốn |xin )?(?:xem|hỏi|coi|bói)(?: về)? (.+?) thay vì (.+?)(?: nhé| nha| ạ)?$/u);
+  if (instead && topic(instead[2])) return topic(instead[1]);
   const match = clean(text).match(/^(?:ý (?:mình|em|anh|tôi) là |không phải (.+?)(?:,? mà là |, (?:mình|em|anh|tôi) hỏi (?:về )?))(.+?)(?: nhé| nha| ạ)?$/u);
   if (!match || (match[1] && !topic(match[1]))) return;
   return topic(match[2]);
+}
+
+// Chỉ sửa mốc trong câu hỏi đã có. “Tháng tới” và “tháng sau” cùng
+// một khoảng thời gian, không cần rút trải khác khi người dùng xác nhận.
+export function correctedPeriod(text: string, question: string) {
+  const old = readingPeriod(question);
+  if (!old) return;
+  const target = clean(text).match(/^(?:ý (?:mình|tôi|em|anh) là |(?:mình |em |tôi )?(?:ghi |nói )?nhầm,? |không phải (?:tuần|tháng|năm) (?:này|sau|tới) mà là )((?:tuần|tháng|năm) (?:này|tới|sau))(?: chứ không phải (?:tuần|tháng|năm) (?:này|sau|tới)| cơ| mới đúng)?$/u)?.[1];
+  if (!target) return;
+  if (old.replace("tới", "sau") === target.replace("tới", "sau")) return question;
+  const source = question.normalize("NFC");
+  const index = source.toLowerCase().indexOf(old);
+  if (index < 0) return;
+  return source.slice(0, index) + target + source.slice(index + old.length);
 }

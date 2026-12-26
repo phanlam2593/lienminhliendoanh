@@ -179,7 +179,7 @@ import {
   TAROT_DECK_SIZE,
   type TarotReading,
 } from "@/lib/tarot";
-import { chooseTarotTopic, correctTarotTopic, tarotTopicList, type TarotTopics } from "@/lib/tarotTopics";
+import { chooseTarotTopic, correctTarotTopic, correctedPeriod, readingPeriod, tarotTopicList, type TarotTopics } from "@/lib/tarotTopics";
 import { TarotCards } from "@/components/LomiTarot";
 import { storeReply } from "@/lib/lomiStore";
 import { emergencyKnowledge, emergencyReply, emKindIn } from "@/lib/lomiEmergency";
@@ -291,6 +291,7 @@ type Msg = {
   avoidIds?: string[]; // quán đã gợi ý cho món này (không lặp khi bấm "Quán khác")
   dish?: string; // vừa tìm quán cho món này (bấm "Quán khác" để tìm tiếp)
   story?: string; // câu người dùng kể mở đầu câu chuyện đang tâm sự (để Lomi nhắc lại, không lạc mạch)
+  bodyPrompt?: NonNullable<ReturnType<typeof bodyDetail>>["bodyPrompt"];
   bodyRegion?: NonNullable<ReturnType<typeof bodyDetail>>["bodyRegion"];
   localSymptom?: LocalSymptom;
   painSite?: PainSite;
@@ -2809,10 +2810,17 @@ export function AiChat({
       }
       if (previous || pending) {
         const correction = correctTarotTopic(typed);
-        if (correction) {
-          const base = previous?.original ?? previous;
+        const base = previous?.original ?? previous;
+        const revised = base?.question && !base.sober && correctedPeriod(typed, base.question);
+        if (correction || revised) {
           const layout = base && { one: "1 lá", five: "5 lá", celtic: "10 lá", ppf: "quá khứ hiện tại tương lai", sca: "3 lá" }[base.spread];
-          return doTarot(`${correction} của mình ${pending?.period ?? "thời gian tới"} thế nào?`, q, pending?.shape ?? layout);
+          if (revised && previous) {
+            if (revised === base?.question)
+              return localReply(q, {role:"assistant", local:true, routed:"frame-tarot-period", tarotRef:previous,
+                content:"Đúng rồi, trải vừa rồi đã dùng mốc đó.\n\n" + readingRecap(previous)});
+            return doTarot(revised, q, layout);
+          }
+          return doTarot(`${correction} của mình ${pending?.period ?? readingPeriod(base?.question ?? "") ?? "thời gian tới"} thế nào?`, q, pending?.shape ?? layout);
         }
       }
       // Gõ tên kiểu trải cũng giữ số lá như khi bấm nút.
