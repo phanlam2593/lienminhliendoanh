@@ -3193,3 +3193,82 @@ function readingCardAtRaw(r: TarotReading, i: number): string | null {
       : guide ? guides[guide].prompts[r.cards.length === 1 ? 2 : i][cardLean(d) < 0 ? 1 : 0] : `${q ? `Đặt vào câu hỏi “${q}”: ` : ""}${sc > 0 ? "ở vị trí này lá bài là một tín hiệu thuận." : sc < 0 ? "ở vị trí này lá bài là lời nhắc cẩn thận, chưa phải lúc vội." : "ở vị trí này lá bài để ngỏ — còn tuỳ bước tiếp theo của bạn."}`,
   ].join("\n\n");
 }
+
+// Hỏi tiếp trải vừa xem. Chỉ tham chiếu lá đã có, kể cả sau khi rút bổ sung.
+export function readingDiscussion(r: TarotReading, text: string) {
+  const base = r.original ?? r;
+  const n = normalizeVi(text).replace(/^(?:(?:vay|the|roi|ban|lomi|cho minh hoi) )+/, "")
+    .replace(/(?: giup (?:minh|em|anh|toi)| cho (?:minh|em|anh|toi)| nhe| voi| a| di)+$/, "");
+  const cards = base.cards;
+  const count = cards.length;
+  if (!count) return;
+  const reply = (content: string, focusedIndices: number[] = []) => ({
+    content: soberText(base, content), tarotRef: { ...r, focusedIndices }, quick: tarotFollowUps(base),
+  });
+  const summary = n.match(/^(?:tom tat|tom lai|tong ket|tong hop|lien ket|ghep|ket noi|chot lai)(?: lai)?(?: y nghia)?(?: cua)?(?: ca| tat ca)?(?: (mot|hai|ba|nam|muoi|\d+))? (?:cac la|nhung la|la bai|la|trai bai|bai nay)(?: nay| vua roi| voi nhau| noi gi| giup)?$/);
+  const link = /^(?:cac|nhung|ca ba|ca 3|ba|3|5|10) la(?: bai)?(?: nay| vua roi)? (?:lien quan|lien ket|ket noi|bo tro|lien he)(?: gi)? (?:den |voi |cho )?nhau(?: ra sao| the nao| nhu the nao)?$/.test(n);
+  const generalSummary = /^(?:tong ket|tom tat|tong hop|chot)(?: lai)?(?: ca bai| ca trai| noi dung| ket qua| thong diep chinh)?$/.test(n);
+  const extra = /^(?:vay )?la (?:rut them|bo sung|them)(?: nay)? (?:co )?(?:lam )?(?:thay doi|doi) (?:ket luan|ket qua)(?: ban dau| cu)?(?: khong)?$/.test(n);
+  if (extra) {
+    if (!r.original) return reply("Trải này chưa có lá bổ sung. Bạn có muốn rút thêm một lá để làm rõ câu hỏi ban đầu không?");
+    return reply("Lá bổ sung giúp soi rõ một khía cạnh, kết luận của trải gốc vẫn được giữ nguyên.\n\n" + readingRecap(r));
+  }
+  if (summary || link || generalSummary) {
+    const nums: Record<string, number> = {mot:1, hai:2, ba:3, nam:5, muoi:10};
+    const number = summary?.[1] ?? (link ? n.match(/^(?:ca )?(ba|3|5|10) /)?.[1] : undefined);
+    const asked = number ? nums[number] ?? Number(number) : undefined;
+    if (asked && asked !== count && !(r.original && asked === count + 1))
+      return reply("Trải gốc có " + count + " lá. Bạn muốn tóm tắt cả trải hay chỉ xem một số lá trong đó?");
+    const recap = readingRecap(r);
+    if (count === 1 || base.sober || ["health", "lottery"].includes(sceneOfReading(base))) return reply(recap);
+    const guide = guideFor(base);
+    if (guide && count === 3 && base.spread === "sca" && base.kind !== "timing" &&
+        !(guide === "contact" && contactDecision(base) === "stop"))
+      return reply(guidedStory(base, guide) + "\n\n" + recap);
+    const reason = readingReason(base);
+    if (recap.includes(reason)) return reply(recap);
+    // Khi phần giải thích chỉ nêu một lá, bổ sung đủ ba vị trí theo đúng thứ tự.
+    if (count === 3 && (link || cards.some(d => !reason.includes(tarotCard(d.id).name.vi)))) {
+      const links = cards.map((d, i) => {
+        const label = base.pos?.[i]?.vi ?? "Lá thứ " + (i + 1);
+        return "**" + label + "** · " + tarotCard(d.id).name.vi + (d.rev ? " (ngược)" : "") + " gợi " + readingKeyword(base, d) + ".";
+      });
+      return reply(links.join("\n") + "\n\n" + recap);
+    }
+    return reply(reason + "\n\n" + recap);
+  }
+  const scene = sceneOfReading(base);
+  if (base.sober || scene === "health" || scene === "lottery") return;
+  const groups = readingGroups(base);
+  if (/^(?:trong (?:trai )?bai nay )?(?:la|la bai) nao (?:la )?(?:quan trong nhat|chu dao|then chot|dang chu y nhat|anh huong nhat)(?: trong (?:trai )?bai nay)?$/.test(n)) {
+    if (base.kind === "choice") return reply(readingReason(base));
+    const key = guideFor(base);
+    const focus = base.kind === "timing" ? timingIndex(base)
+      : isPractical(key) ? cards.indexOf(decisionCards(base).find(d => cardLean(d) < 0) ?? cards[count - 1])
+      : groups.lastIndexOf("action");
+    const i = focus < 0 || focus >= count ? count - 1 : focus;
+    const title = base.pos?.[i]?.vi;
+    const subject = base.question ? "Với câu hỏi “" + base.question + "”, " : "";
+    const lead = subject + "Lomi sẽ chú ý **lá thứ " + (i + 1) + " — " + tarotCard(cards[i].id).name.vi + "**" +
+      (title ? " ở vị trí “" + title + "”" : "") + ". Lá này gợi " + readingKeyword(base, cards[i]) + ".";
+    const why = count === 1 ? "" : base.kind === "timing"
+      ? " Đây là vị trí dùng để đọc mốc thời gian tượng trưng."
+      : isPractical(key) && cardLean(cards[i]) < 0
+        ? " Đây là điểm vướng cần xem xét trước khi quyết định."
+        : groups[i] === "action" ? " Vị trí này tập trung vào điều bạn có thể chủ động làm."
+        : " Nên đọc lá này cùng các vị trí còn lại để hiểu kết luận.";
+    return reply(lead + why + "\n\n" + readingConclusion(base), [i]);
+  }
+  if (/^(?:tom lai|chot lai|sau cung|noi ngan gon|cuoi cung) (?:thi )?(?:minh|em|anh|toi|ta) (?:nen|can|phai) lam gi(?: bay gio| tiep theo| truoc tien)?$/.test(n))
+    return reply((base.question ? "Về “" + base.question + "”\n\n" : "") + readingNextStep(base));
+  if (base.intent === "quit" && base.spread === "sca" && count === 3) {
+    const path = n.match(/^(?:con |neu |neu nhu )*(?:(?:minh|em|anh|toi) )?(?:chon )?(o lai|nghi viec|ra di|chuyen viec|doi viec)(?: thi sao| se the nao| co on khong)$/);
+    if (path) {
+      const i = path[1] === "o lai" ? 0 : 1;
+      const card = readingCardAt(base, i);
+      if (card) return reply(card + "\n\n" + readingNextStep(base), [i]);
+    }
+  }
+  if (base.topic === "love" && base.kind !== "choice" && /^(?:(?:minh|em|anh|toi) )?(?:co )?nen (?:chu dong )?(?:nhan tin|lien lac)(?: lai)?(?: cho ho| cho nguoi ay| truoc)?(?: hay khong| khong)?$/.test(n))
+    return reply("Về việc chủ động liên lạc, " + lcFirst(contactStep(base)) + "\n\nHãy dựa vào phản hồi thực tế và tôn trọng lựa chọn của họ.");
+}

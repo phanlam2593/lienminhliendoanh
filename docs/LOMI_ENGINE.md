@@ -381,3 +381,9 @@ Kiểm tra 1.503 thẻ với 11 dạng câu trả lời mỗi thẻ. Trong 12 ch
 - `lomiLocalSymptoms.ts` nhận vị trí và dấu hiệu đang có. `lomiLocalDetail.ts` xử lý phần bổ sung cùng câu hoặc ở lượt sau cho đau đầu, chảy máu nướu, bong da tay và chân. Câu ngắn như “bôi gì được” sau tróc da tay cần đi theo ngữ cảnh da tay trước khi tra thẻ chung.
 - Phân biệt “không chải răng vẫn chảy” với chảy máu khi vệ sinh răng. Với đau đầu, giữ bên đau, tách thời lượng từng cơn khỏi thời điểm bắt đầu và chỉ nhắc triệu chứng đi kèm được xác nhận. Nếu có dấu hiệu nguy hiểm, ưu tiên cảnh báo.
 - Kiểm thử bằng `src/test/lomiDetailsVi.test.tsx`, gồm câu hỏi thật qua khung chat, phủ định, thay đổi người bệnh và các cặp câu liền hoặc tách lượt. Những mô tả dài với nhiều bệnh đồng thời chưa được phân tích đầy đủ.
+
+### Đổi chủ đề, đau bụng, chóng mặt và hỏi lại trải bài
+
+- `lomiBodyDetail.ts` đọc vị trí theo trục trên/dưới và trái/phải. `bodyRegion` chỉ theo lượt trợ lý liền trước. Chỉ nói đau quanh rốn chuyển sang phải khi người dùng đã kể diễn tiến đó. Cùng với `lomiSymptoms.ts`, phân biệt vùng trên bên phải với vùng dưới bên phải. Với chóng mặt, phân biệt lúc đứng dậy, xoay đầu, cảm giác xoay tròn và dấu hiệu về tai hoặc thần kinh. Không chẩn đoán từ một dấu hiệu.
+- `readingDiscussion` trong `tarot.ts` chỉ xử lý câu hỏi nối tiếp khi có trải đang được tham chiếu. Lấy đúng vị trí, thứ tự, chiều lá và kết luận từ trải gốc. Dùng lại phần giải thích theo chủ đề hoặc đối chiếu các vị trí. Lá bổ sung được nhắc riêng. Khi số lá yêu cầu khác số lá thực tế, hỏi lại phạm vi. Hỏi về ở lại hoặc nghỉ việc sau trải so sánh ba lá dùng lại hai vị trí đầu.
+- `src/test/lomiScope.test.tsx` kiểm tra các lượt chat chuyển chủ đề, cảnh báo y khoa và liên kết giữa các lá, phần tóm tắt, câu hỏi gốc và lá bổ sung. Chưa bao phủ mọi diễn đạt dài, nhiều người hoặc nhiều lựa chọn trong một câu.

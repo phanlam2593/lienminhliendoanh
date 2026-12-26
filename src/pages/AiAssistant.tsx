@@ -1,3 +1,4 @@
+import { bodyDetail } from "@/lib/lomiBodyDetail";
 import { childFeverTurn, childTemperature } from "@/lib/lomiChildFever";
 import { multiPatientReply, childFollowUp, correctedPatient, selectPatient, type PatientPart } from "@/lib/lomiMultiPatient";
 import { namesOtherSite, patientRole, newPatientTurn } from "@/lib/lomiSymptomContext";
@@ -153,6 +154,7 @@ import {
   questionTopic,
   tarotFollowUps,
   tarotTimeFollowUp,
+  readingDiscussion,
   choiceFollowUp,
   needsChoicePair,
   TAROT_CANCEL,
@@ -289,6 +291,7 @@ type Msg = {
   avoidIds?: string[]; // quán đã gợi ý cho món này (không lặp khi bấm "Quán khác")
   dish?: string; // vừa tìm quán cho món này (bấm "Quán khác" để tìm tiếp)
   story?: string; // câu người dùng kể mở đầu câu chuyện đang tâm sự (để Lomi nhắc lại, không lạc mạch)
+  bodyRegion?: NonNullable<ReturnType<typeof bodyDetail>>["bodyRegion"];
   localSymptom?: LocalSymptom;
   painSite?: PainSite;
   urinary?: boolean;
@@ -1703,9 +1706,10 @@ export function AiChat({
     const respiratory = coughDetail(raw, lastA0);
     if (respiratory && (respiratory.content.startsWith("🚨") || (!urgentOf(raw) && !bodyAlarm(q, lastA0?.sx ?? []))))
       return { role: "assistant", local: true, content: respiratory.content, sx: respiratory.sx, health: { label: respiratory.label }, med: respiratory.med };
-    // (3a) Đau bụng chuyển sang bên phải (kèm / không kèm sốt) → đi khám ngay.
-    if (VN(/\b(bên phải|phía phải|hố chậu phải|bụng phải|dưới phải)\b/).test(nr) && VN(/\bđau bụng|đau quanh rốn|quanh rốn\b/).test(` ${normalizeVi(`${recentU} ${tname} ${raw}`)} `))
-      return { role: "assistant", content: "⚠️ Đau bụng bắt đầu quanh rốn rồi **chuyển xuống bên phải** (nhất là phía dưới bên phải), nhất là khi kèm sốt, buồn nôn / nôn, đau tăng khi đi lại hay ho — có thể là **viêm ruột thừa**, cần **đi khám ngay** hôm nay, đừng chờ xem có tự hết không.\n• Đừng tự uống thuốc giảm đau cho đỡ (dễ che triệu chứng), đừng chườm nóng bụng\n• 🚨 Đau dữ dội lan khắp bụng, bụng cứng, sốt cao, lừ đừ → gọi **115** hoặc tới cấp cứu ngay\n\nBạn đi khám được ngay không?", local: true, health: hCtx ?? { label: tname } };
+    // Chỉ nối vị trí với đau bụng ở lượt gần nhất, không suy ra đã đau quanh rốn.
+    if (/^(?:(?:giờ|đau|ở|bụng|vùng|chuyển|xuống|sang|phía|dưới|bên|hố chậu) )*phải(?: phía dưới| dưới| dưới rốn)?$/.test(raw.toLowerCase().replace(/[^\p{L}]+/gu, " ").trim()) &&
+        (lastA0?.sx?.includes("bellyache") || /đau bụng|đau quanh rốn/.test(tname)))
+      return { role: "assistant", content: "⚠️ Đau bụng bên phải, nhất là ở phía dưới hoặc đau tăng dần, có thể là dấu hiệu viêm ruột thừa. Hãy đi khám ngay hôm nay. Nếu đau dữ dội, bụng cứng, sốt cao hoặc lừ đừ, gọi 115.", local: true, health: hCtx ?? { label: tname } };
     // (3b) Kể thêm chi tiết: tuổi, cân nặng, ai là người bệnh.
     const det = parseDetail(raw);
     if (det) {
@@ -2731,6 +2735,12 @@ export function AiChat({
         topicHit("health");
         return localReply(q, { role: "assistant", local: true, routed: "health-multiple", ...multiple });
       }
+      const body = bodyDetail(typed, lastMsg0?.role === "assistant" ? lastMsg0 : undefined,
+        previousQuestion?.role === "user" ? previousQuestion.raw ?? previousQuestion.content : "");
+      if (body && (body.urgent || (!danger0 && !bodyAlarm(q, [])))) {
+        topicHit("health");
+        return localReply(q, {role:"assistant", local:true, routed:"health-detail", ...body});
+      }
       if (lastMsg0?.role === "assistant" && (lastMsg0.localSymptom || lastMsg0.med?.id === "dau-dau")) {
         const extra = localSymptomReply(typed, lastMsg0);
         if (extra && "focused" in extra && (extra.urgent || (!danger0 && !bodyAlarm(q, lastMsg0.sx ?? [])))) {
@@ -2772,6 +2782,8 @@ export function AiChat({
       }
       const modeText = normalizeVi(raw);
       const previous = lastMsg0?.tarot ?? lastMsg0?.tarotRef;
+      const discussion = previous && readingDiscussion(previous, typed);
+      if (discussion) return localReply(q, {role:"assistant", local:true, routed:"frame-tarot-discussion", ...discussion});
       const option = previous && choiceFollowUp(previous, typed);
       if (option) return localReply(q, { role: "assistant", local: true, routed: "frame-tarot-option", ...option });
       const timeReply = previous && tarotTimeFollowUp(previous, typed);
