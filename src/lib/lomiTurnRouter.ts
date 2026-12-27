@@ -12,7 +12,7 @@ type Action =
   | { kind: "faq"; faq: Faq; choices?: string[] }
   | { kind: "menu"; entries: Faq[] }
   | { kind: "clarify"; choices: string[] }
-  | { kind: "support"; mode: "advice" | "listen"; theme: string }
+  | { kind: "support"; evidence: string; mode: "advice" | "listen"; theme: string }
   | { kind: "other-support"; person: string }
   | { kind: "listen" | "phatic" | "greet" | "legacy" };
 
@@ -33,7 +33,7 @@ function nearestQuestion(turn: ViTurn) {
       return matchFaq(main.text) ?? best.f;
   }
   if (!["food","biz"].includes(ct.label)) return;
-  const docs = main === whole || turn.switched || turn.repair || turn.negation.rejected ? [main] : [main, whole];
+  const docs = main === whole || turn.switched || turn.question || turn.repair || turn.negation.rejected ? [main] : [main, whole];
   for (const d of docs) {
     if (!d.sig.app() || numFactHit(d.text) ||
         VN(/\b(rồi|với lại|xong) (chỉ|cho|giúp|hỏi|tìm|nói)\b/).test(" " + d.bare + " ")) continue;
@@ -57,7 +57,7 @@ export function nominateTurn(turn: ViTurn, busy: boolean, opening = !turn.previo
   }
   const open = !busy || previous?.layer === "faq";
   if (open) {
-    const entries = matchFaqList(turn.repair ? main.text : doc.text);
+    const entries = matchFaqList(turn.repair || turn.question ? main.text : doc.text);
     if (entries) offer("faq", "multiple", .99, {kind:"menu", entries}, doc.text);
     const specific = specificFaq(main.text);
     if (specific) offer("faq", "specific", .98, {kind:"faq", faq:specific});
@@ -66,7 +66,7 @@ export function nominateTurn(turn: ViTurn, busy: boolean, opening = !turn.previo
     const nearest = nearestQuestion(turn);
     if (nearest) offer("faq","nearest",.96,{kind:"faq",faq:nearest});
   }
-  const exact = exactFaq(main.text) ?? (!turn.repair && !turn.switched ? exactFaq(turn.original) : undefined);
+  const exact = exactFaq(main.text) ?? (!turn.repair && !turn.question && !turn.switched ? exactFaq(turn.original) : undefined);
   if (exact)
     offer("faq", "exact", 1, {kind:"faq", faq:exact});
 
@@ -94,7 +94,7 @@ export function nominateTurn(turn: ViTurn, busy: boolean, opening = !turn.previo
       const changed = theme && emotion.theme && theme !== emotion.theme && !["sad","tired","lonely","anxiety","overthink"].includes(emotion.theme);
       if (request && theme && !changed && !theme.startsWith("ev:") &&
           (request.mode === "listen" || (previous.listening && request.mode === "advice"))) {
-        offer("heart", "support-mode", .97, {kind:"support", mode:request.mode, theme}, request.evidence);
+        offer("heart", "support-mode", .97, {kind:"support", mode:request.mode, theme, evidence:request.mixed ? request.evidence : turn.main.text}, request.evidence);
       } else if (emotion.mode === "listen" && request?.mode !== "advice")
         offer("heart", "listen", .94, {kind:"listen"});
     }

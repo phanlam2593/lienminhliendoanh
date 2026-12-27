@@ -1,3 +1,4 @@
+import { speechClauses, type Speech } from "./viSpeaker";
 // Nhu cầu hỗ trợ thuộc về người nói trong từng vế. Không gán lời
 // trích dẫn, mong muốn của người thân hay chuyện cũ cho người đang chat.
 export type SupportRequest = {
@@ -5,24 +6,20 @@ export type SupportRequest = {
   evidence: string;
   person?: string;
   explicit: boolean;
+  speaker: Speech["speaker"];
+  mixed?: boolean;
 };
 
-const roles = /(?:^| )((?:bạn thân|bạn gái|bạn trai|người yêu|đồng nghiệp|em gái|em trai|anh trai|chị gái|chồng|vợ|mẹ|bố|ba|chị|anh|em|bạn|con)(?: của)? (?:mình|tôi|tớ|tui|em|anh|chị)|em gái|em trai|anh trai|chị gái|bạn thân|người yêu|đồng nghiệp)(?= |$)/u;
 const modes = /(?:^| )(lắng nghe|nghe|tâm sự|trút bầu tâm sự|chia sẻ|kể|an ủi|động viên|vỗ về|lời khuyên|khuyên|góp ý|tư vấn|gợi ý|giải pháp|hướng giải quyết|cách giải quyết|nên làm gì)(?= |$)/gu;
 const desire = /(?:^| )(?:muốn|cần|xin|nhờ|hãy|đừng|giúp|cứ|mong|chỉ|thôi|nên)(?= |$)/u;
 const deny = /(?:^| )(?:đừng|không|chưa|khỏi|chẳng)(?! chỉ(?: |$))(?= |$)/u;
 const old = /(?:^| )(?:trước đây|lúc trước|trước kia|hồi đó|hồi trước|lúc nãy|ban đầu|đã từng)(?= |$)/u;
 const otherTask = /(?:^| )(?:nghe (?:nhạc|máy|điện thoại|podcast|tên)|chia sẻ (?:vị trí|bài|ảnh|video|mã|liên kết)|kể (?:chuyện cười|truyện)|tư vấn (?:thuốc|luật)|gợi ý (?:quán|món)|nhắn tin|đăng bài)(?= |$)/u;
 
-function inClause(part: string): SupportRequest | undefined {
+function inClause({text:part, speaker, person}: Speech): SupportRequest | undefined {
   if (old.test(part) || otherTask.test(part)) return;
   const hits = [...part.matchAll(modes)];
   if (!hits.length) return;
-  const owner = part.match(roles);
-  const first = hits[0].index!;
-  const recipient = owner && (owner.index! < first || /(?:^| )là $/.test(part.slice(0,owner.index! + 1)))
-    ? owner[1].replace(/(?: của)? (?:mình|tôi|tớ|tui|em|anh|chị)$/, "") : undefined;
-  if (owner && !recipient) return;
   const last = hits[hits.length - 1];
   const word = last[1];
   const mode = /an ủi|động viên|vỗ về/.test(word) ? "comfort"
@@ -37,21 +34,23 @@ function inClause(part: string): SupportRequest | undefined {
   if (!desire.test(part) && !negative) return;
   if (negative && mode !== "advice") return;
   // Từ chối được khuyên không có nghĩa người nói muốn nghe giải pháp.
-  return { mode: negative ? "listen" : mode, explicit: !negative, evidence:part, person:recipient };
+  return { mode: negative ? "listen" : mode, explicit: !negative, evidence:part, person, speaker };
 }
 
-export function supportRequest(text: string): SupportRequest | undefined {
-  const clean = text.normalize("NFC").toLowerCase().replace(/[“"][^”"]*[”"]/gu, " ");
-  if (!clean || clean.length > 600 || otherTask.test(clean.replace(/[^\p{L}]+/gu, " "))) return;
+export function supportRequest(text: string, clauses = speechClauses(text)): SupportRequest | undefined {
+  if (!text || text.length > 600) return;
   let current: SupportRequest | undefined;
-  const clauses = clean.split(/[,;.!?…]+|\s+(?:nhưng|còn bây giờ|giờ thì|mà là|tuy nhiên)\s+/u);
   for (const clause of clauses) {
-    const part = clause.replace(/\s+/g," ").trim();
-    const request = inClause(part);
+    if (clause.speaker !== "other" && otherTask.test(clause.text)) return;
+    const request = inClause(clause);
     if (!request) continue;
-    // Một vế chỉ loại trừ lời khuyên không phủ định yêu cầu an ủi.
-    if (!request.explicit && current?.explicit && current.mode !== "advice") continue;
+    // Ưu tiên nhu cầu trực tiếp của người đang chat bất kể thứ tự kể.
+    if (current?.speaker === "self" && request.speaker === "other") continue;
+    if (current?.speaker === "other" && request.speaker === "unknown") continue;
+    if (current?.speaker === request.speaker && !request.explicit &&
+        current.explicit && current.mode !== "advice") continue;
     current = request;
   }
+  if (current?.speaker === "self" && clauses.some(c => c.speaker === "other")) current.mixed = true;
   return current;
 }

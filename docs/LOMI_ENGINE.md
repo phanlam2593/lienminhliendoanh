@@ -496,3 +496,29 @@ unlink src/test/tmp/supportbench.test.tsx
 | Không bật lắng nghe cho người dùng khi nói về người khác | 4/12 | 12/12 |
 
 Bốn chủ đề dùng chung 13 cách hỏi. Phép đo kiểm tra trạng thái sau một lượt, không chấm chất lượng lời khuyên hay tính đúng đắn của cách xưng hô. Test hội thoại thật trong `lomiSupportMode.test.tsx` kiểm tra thêm nội dung, chuyển chế độ qua nhiều lượt, chuyển sang FAQ và ưu tiên an toàn. Bộ độc lập ở trên giữ nguyên cả trước và sau mốc này (94/135 đúng lớp sau hiệu chỉnh, 7/135 sai trả thẳng, 5/7 hỏi lại và 29/31 câu nối). Bộ danh sách vẫn đạt 55/60.
+
+### Phân vai theo vế và lời dẫn
+
+`ViTurn.speech` lưu các vế với vai người dùng, người khác hoặc chưa rõ. `viSpeaker` giữ dấu câu bên trong lời trích tách khỏi câu người dùng. Chỉ gán lời trích cho người khác nếu nhận ra cả người và động từ dẫn lời. Khi đính chính có lược chủ ngữ ở vế mới, khung có thể lấy người thân từ vế trước. Khi chủ ngữ mới đã rõ, ưu tiên chủ ngữ mới.
+
+- Tâm sự ưu tiên yêu cầu trực tiếp của người đang chat khi có nhiều người. Khi đã chọn được vế yêu cầu, bộ tạo câu trả lời dùng chính vế đó cùng lịch sử chủ đề.
+- Nếu có một câu hỏi trực tiếp kèm lời kể về người khác, bộ chọn FAQ xét câu hỏi đó và tránh dò lại cả lời kể. Không tự chọn giữa nhiều yêu cầu trực tiếp.
+- Giữ nguyên kiểm tra an toàn trên toàn văn trước khi chọn hành động. Luồng cũ vẫn có thể dùng toàn văn nếu bộ chọn không đủ bằng chứng.
+- Giới hạn 600 ký tự cho phần tách vai. Tên riêng, trích dẫn lồng nhau, đại từ có thể chỉ nhiều người và câu thiếu dấu ngắt vẫn có thể gây nhầm.
+
+Đo từ b46865e4 bằng bộ cố định c14475ad. Chạy như sau trên cả hai phiên bản với cùng tệp đo.
+
+```sh
+mkdir -p src/test/tmp
+cp scripts/lomi-audit/speakerbench.test.tsx src/test/tmp/
+node_modules/.bin/vitest run src/test/tmp/speakerbench.test.tsx
+unlink src/test/tmp/speakerbench.test.tsx
+```
+
+| Hành động được bộ chọn đề cử và chọn đúng | Trước | Sau |
+|---|---:|---:|
+| Nghe người đang chat | 0/16 | 16/16 |
+| Góp ý cho người đang chat | 0/16 | 16/16 |
+| Hỏi thêm về nhu cầu của người khác | 4/12 | 12/12 |
+
+Bộ này dùng bốn cách gọi người thân hoặc người quen và một chủ đề đang mở. Chỉ đo hành động của bộ chọn, chuyển sang luồng cũ bị tính trượt dù luồng đó có thể trả lời đúng. Kiểm thử qua giao diện chat nằm trong `lomiSpeaker.test.tsx`. Không gộp điểm với bộ độc lập. Kết quả độc lập không đổi (94/135 đúng lớp sau hiệu chỉnh, 7/135 sai trả thẳng, 5/7 hỏi lại, 29/31 câu nối). Hai bộ bổ sung trước đó vẫn đạt 52/52 và 55/60.

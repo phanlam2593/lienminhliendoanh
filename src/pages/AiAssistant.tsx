@@ -2950,7 +2950,7 @@ export function AiChat({
         }
         case "support": {
           const recent = msgs.filter(m => m.role === "assistant").slice(-4).reverse().map(m => m.content);
-          const h = supportReply(action.mode, raw, action.theme, recent, la?.story);
+          const h = supportReply(action.mode, action.evidence, action.theme, recent, la?.story);
           if (h) return localReply(q, {...heartMsg(h, (la?.heartDepth ?? 0) + 1, la), routed:"turn-" + action.mode});
           break;
         }

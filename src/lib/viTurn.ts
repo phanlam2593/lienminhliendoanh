@@ -1,3 +1,4 @@
+import { directQuestion, speechClauses } from "./viSpeaker";
 import { supportRequest } from "./viSupport";
 import { resolveReference } from "./viReference";
 import { parseVi, type Frame } from "./lomiParse";
@@ -23,7 +24,12 @@ function repairOf(text: string) {
   const contrast = n.split(/\s+(?:chứ không phải|thay vì)\s+/iu);
   if (contrast.length === 2) return { accepted: contrast[0], rejected: contrast[1] };
   const denied = /(?:^|[,; ]+)(?:không|chẳng|đâu) phải\s+(.+?)[,; ]+mà(?: là)?\s+(.+)/iu.exec(n);
-  if (denied) return { accepted: denied[2], rejected: denied[1] };
+  if (denied) {
+    const lead = speechClauses(n.slice(0,denied.index).trim());
+    const owner = lead.at(-1);
+    return { accepted: denied[2], rejected: denied[1],
+      owner: owner?.speaker === "other" && n.toLowerCase().startsWith(owner.text) ? owner : undefined };
+  }
   const correction = /^(?:à[, ]+)?(?:ý (?:tôi|mình|anh|em|chị|tớ|tui) là|(?:mình |em |tôi )?(?:nói|ghi|chọn) nhầm)[,;: ]+(.+)/iu.exec(n);
   if (correction) return { accepted: correction[1] };
 }
@@ -36,9 +42,23 @@ export function understandTurn(original: string, text: string, grammar: Frame, p
   const whole = original === text ? doc : readVi(original);
   const repair = repairOf(text);
   const focus = focusOf(text);
-  const active = repair?.accepted ?? focus?.text ?? text;
+  const accepted = repair?.accepted ?? doc.text;
+  const speech = speechClauses(accepted);
+  // “Mẹ tôi không phải muốn X mà muốn Y” lược chủ ngữ ở vế Y.
+  // Chủ ngữ mới nêu tường minh luôn thắng chủ ngữ thừa kế.
+  if (repair?.owner && speech[0]?.speaker === "unknown" &&
+      /^(?:chỉ |rất )?(?:muốn|cần|mong|xin|nhờ) /u.test(speech[0].text)) {
+    speech[0] = {...repair.owner, text:speech[0].text};
+  }
+  const question = directQuestion(speech);
+  const support = question ? supportRequest(question) : supportRequest(accepted, speech);
+  // Chỉ thu hẹp khi có bằng chứng đổi người. Câu đơn vẫn giữ dữ kiện
+  // và các tín hiệu thuộc lĩnh vực khác trong nguyên văn.
+  const scopedRequest = support?.mixed &&
+    !doc.sig.app() && !doc.sig.med() && !doc.sig.tarot() && !doc.sig.search() &&
+    !doc.sig.biz() && !doc.sig.cook() && !doc.sig.bodyPart();
+  const active = question ?? (scopedRequest ? support.evidence : repair?.accepted ?? focus?.text ?? text);
   const main = active === text ? doc : readVi(active);
-  const support = supportRequest(repair?.accepted ?? doc.text);
   const scoped = main === doc ? grammar : parseVi(main.text);
   const selected = previous?.selected;
   const reference = resolveReference(active, previous?.choices?.length ?? 0,
@@ -47,7 +67,7 @@ export function understandTurn(original: string, text: string, grammar: Frame, p
   const subject = scoped.subjectText ?? (scoped.subject === "none" ? previous?.subject : scoped.subject);
   return {
     original, whole, doc, main, grammar, previous, switched, repair, reference, focus,
-    support, subject, subjectKind: scoped.subject, object: scoped.pred?.obj, intent: scoped.act,
+    speech, question, support, subject, subjectKind: scoped.subject, object: scoped.pred?.obj, intent: scoped.act,
     negation: { word: scoped.negWord, denied: scoped.neg, rejected: repair?.rejected ?? focus?.negated },
     facts: { time: scoped.time, predicate: scoped.pred, concepts: main.concepts },
     get item() {
