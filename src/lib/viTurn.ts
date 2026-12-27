@@ -1,0 +1,66 @@
+import { resolveReference } from "./viReference";
+import { parseVi, type Frame } from "./lomiParse";
+import type { Layer } from "./lomiRouter";
+import { readVi, routeVi, type Route } from "./viCore";
+import { focusOf } from "./viAnalyze";
+
+export type TurnContext = {
+  layer: Layer;
+  item?: string;
+  choices?: string[];
+  selected?: number;
+  listening?: boolean;
+  subject?: string;
+  risk?: boolean;
+};
+
+function repairOf(text: string) {
+  const n = text.normalize("NFC").trim();
+  const fronted = /^thay vì\s+([^,;]+)[,;]\s*(.+)/iu.exec(n);
+  if (fronted) return { accepted: fronted[2], rejected: fronted[1] };
+  const contrast = n.split(/\s+(?:chứ không phải|thay vì)\s+/iu);
+  if (contrast.length === 2) return { accepted: contrast[0], rejected: contrast[1] };
+  const denied = /(?:^|[,; ]+)(?:không|chẳng|đâu) phải\s+(.+?)[,; ]+mà(?: là)?\s+(.+)/iu.exec(n);
+  if (denied) return { accepted: denied[2], rejected: denied[1] };
+  const correction = /^(?:à[, ]+)?(?:ý (?:tôi|mình|anh|em|chị|tớ|tui) là|(?:mình |em |tôi )?(?:nói|ghi|chọn) nhầm)[,;: ]+(.+)/iu.exec(n);
+  if (correction) return { accepted: correction[1] };
+}
+
+// ViDoc được lưu theo chữ. Ngữ cảnh và cách hiểu chỉ sống trong một lượt,
+// không được ghi vào cache dùng chung giữa người dùng hoặc các cuộc trò chuyện.
+export function understandTurn(original: string, text: string, grammar: Frame, prior?: TurnContext, switched = false) {
+  const previous = switched ? undefined : prior;
+  const doc = readVi(text);
+  const whole = original === text ? doc : readVi(original);
+  const repair = repairOf(text);
+  const focus = focusOf(text);
+  const active = repair?.accepted ?? focus?.text ?? text;
+  const main = active === text ? doc : readVi(active);
+  const scoped = main === doc ? grammar : parseVi(main.text);
+  const selected = previous?.selected;
+  const reference = resolveReference(active, previous?.choices?.length ?? 0,
+    selected !== undefined && selected >= 0 ? selected : undefined);
+  let scores: Route | undefined;
+  const subject = scoped.subjectText ?? (scoped.subject === "none" ? previous?.subject : scoped.subject);
+  return {
+    original, whole, doc, main, grammar, previous, switched, repair, reference, focus,
+    subject, subjectKind: scoped.subject, object: scoped.pred?.obj, intent: scoped.act,
+    negation: { word: scoped.negWord, denied: scoped.neg, rejected: repair?.rejected ?? focus?.negated },
+    facts: { time: scoped.time, predicate: scoped.pred, concepts: main.concepts },
+    get item() {
+      if (typeof reference === "number") return previous?.choices?.[reference];
+      if (reference === "ask") return;
+      return main.sig.faq() ?? (scoped.pred?.obj || (scoped.act === "fragment" ? previous?.item : undefined));
+    },
+    get emotion() {
+      return { feeling: main.sig.feeling() && !main.sig.notDistress(), ironic: main.sig.ironic(),
+        theme: main.sig.heart(),
+        // Phủ định lời khuyên là một yêu cầu về cách trò chuyện.
+        mode: !repair && focus?.why === "neg" && doc.sig.support() === "listen"
+          ? "listen" : main.sig.support() };
+    },
+    get social() { return main.sig.social(); },
+    get route() { return scores ??= routeVi(main); },
+  };
+}
+export type ViTurn = ReturnType<typeof understandTurn>;

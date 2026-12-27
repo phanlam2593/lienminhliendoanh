@@ -428,3 +428,48 @@ Kiểm tra 1.503 thẻ với 11 dạng câu trả lời mỗi thẻ. Trong 12 ch
 - `readingDiscussion` xác định yêu cầu tóm tắt ngắn, liên hệ với câu hỏi ban đầu hoặc tổng hợp các lá. Với trải 5 và 10 lá, khi người dùng muốn xem toàn bộ, liệt kê các vị trí theo thứ tự rồi liên hệ với hướng hành động hoặc mốc thời gian và dùng lại kết luận gốc.
 - `inspectSpread` xử lý so sánh hai lá, đính chính và khoảng liên tiếp. Các chỉ số dựa trên trải gốc kể cả sau khi rút bổ sung. Nếu khoảng vượt số lá hoặc đảo thứ tự, yêu cầu chọn lại vị trí.
 - `lomiTarotSynthesis.test.tsx` đối chiếu lá, thứ tự, kết luận, phạm vi và chuyển chủ đề. Kiểu dữ liệu Tarot trong bộ chạy hội thoại dùng chung `TarotReading` với ứng dụng.
+
+## Mốc khung hiểu chung và chọn ý định theo lượt
+
+### Đường đi của một lượt tiếng Việt
+
+Sau kiểm tra đầu vào và các bước bảo vệ khẩn cấp, `send()` kết hợp phân tích ngữ pháp của `parseVi`, chủ thể từ `withAbout` và trạng thái của tin trả lời ngay trước đó thành `ViTurn` trong `src/lib/viTurn.ts`. Không ghi bản phân tích đầy đủ vào lịch sử. Các trường cần dùng gồm
+
+- `whole` giữ câu gõ, `doc` là câu đã chuẩn hóa, `main` là vế được xác nhận sau khi xét đính chính và trọng tâm. `doc.canon` cung cấp câu chuẩn cho các luồng sau. Các tín hiệu của `ViDoc` được tính khi cần, kể cả phân loại cục bộ, thái độ và tín hiệu trò chuyện.
+- `subject`, `subjectKind`, `object`, `intent`, `negation`, `emotion` và `facts` mô tả ngôi, đối tượng, hành vi lời nói, vế bị bác, nhu cầu lắng nghe, vị ngữ, thời gian và khái niệm. Không coi từ “chỉ” là đại từ “chị” khi xác định người sở hữu.
+- `previous`, `item`, `reference`, `repair`, `switched` chỉ có giá trị trong lượt. Không lưu chúng theo khóa câu chữ của `readVi`. Khi đổi chủ đề, bỏ tham chiếu cũ. Kiểm tra nguy hiểm vẫn đọc câu gốc.
+- `viReference.ts` xử lý từ chỉ mục, vị trí tương đối và thứ tự theo danh sách thực sự hiển thị. Khi không đủ dữ kiện hoặc số vượt danh sách, giữ các lựa chọn và hỏi lại. FAQ và danh sách chủ đề Tarot dùng cùng bộ giải tham chiếu. Các số trong câu còn dữ kiện khác không tự động thành lựa chọn.
+
+### Cách chuyển thêm một luồng
+
+`nominateTurn` tạo các `Candidate` có bằng chứng, điểm và dữ liệu để sinh câu đáp. `selectIntent` xếp hạng trước khi thực thi, dùng lại `arbitrate`. Khi hai mảng sát điểm, bộ điều phối có thể yêu cầu làm rõ hoặc nhường luồng chuyên môn. Điểm là trọng số luật, không phải xác suất đã hiệu chuẩn. Tránh thay đổi trạng thái khi đang đề cử. Chỉ ứng viên được chọn mới được hiển thị hoặc mở mạch hội thoại.
+
+Đã chuyển các nhánh FAQ khớp chính xác, thao tác cụ thể, danh sách, chọn lại, ghép bằng chứng FAQ gần nhất, lời chào, kiểm tra kết nối và yêu cầu lắng nghe. Ví dụ, hỏi hai ý về app tạo danh sách, chọn một ý giữ lại thứ tự trên tin đáp qua `faqScope`, rồi đính chính sang ý khác dựa trên danh sách ấy. Lượt tiếp theo chuyển chủ đề sẽ không còn dùng danh sách. Các mảng sức khỏe, Tarot, kinh doanh và ăn uống tham gia bằng điểm và có thể giữ quyền xử lý chuyên môn. Nhiều câu hỏi chuyên biệt, câu nối và cửa kiểm tra câu trả lời vẫn chạy theo thứ tự cũ. Chưa có một trọng tài duy nhất cho toàn bộ `send()`.
+
+Quét rủi ro trên nguyên câu và câu sau chuẩn hóa được hợp bằng `mergeRisk`. Tín hiệu ở một vế không bị xóa khi đọc lại vế khác. Luồng chọn ý định thông thường nhường quyền khi có cờ rủi ro, kể cả cờ mang từ lượt trước. Cần giữ kiểm tra ở cửa ra và các nhánh khẩn cấp hiện có. Test nhóm nằm trong `src/test/lomiTurn.test.tsx`.
+
+### Bộ đo trước và sau
+
+Phiên bản ứng dụng gốc là `4bb9cfd7`. Các tệp chạy và tiêu chí đã được lưu trước khi thay đổi mã ứng dụng ở `b563a492`, `96a7bcb1` và `db6537e3`. Để tái hiện, chạy lần lượt trên mã nguồn ở `db6537e3` và nhánh mới, từ thư mục gốc. Dùng tên đầu ra khác nhau cho hai lần. Chạy riêng với regression vì script đặt tạm bộ chạy vào thư mục Vitest.
+
+```bash
+bash scripts/lomi-audit/turnbench.sh /tmp/turn.json
+mkdir -p src/test/tmp
+cp scripts/lomi-audit/turnscope.test.tsx src/test/tmp/
+OUT=/tmp/scope.json node_modules/.bin/vitest run src/test/tmp/turnscope.test.tsx
+unlink src/test/tmp/turnscope.test.tsx
+```
+
+| Thước đo | Trước | Sau |
+|---|---:|---:|
+| Đúng lớp theo bộ phân loại sẵn có | 96/135 | 96/135 |
+| Đúng lớp khi loại câu yêu cầu nhập dấu khỏi tử số | 94/135 | 94/135 |
+| Sai lớp và trả thẳng theo bộ chấm cũ | 25/135 | 25/135 |
+| Sai lớp và trả thẳng khi loại yêu cầu nhập dấu | 7/135 | 7/135 |
+| Hỏi lại trong các tình huống chấp nhận hỏi lại | 5/7 | 5/7 |
+| Câu nối khớp nội dung mong đợi | 29/31 | 29/31 |
+| Bài đo bổ sung với lịch sử danh sách giả lập | 30/60 | 55/60 |
+
+Hai tệp có sẵn `holdout_fable2.json` và `b0/gpt_holdout.json` gồm 135 trường hợp. Dùng lớp của tin cuối so với các lớp được phép. Không có lớp nào đổi sau sửa. `classify` nhận số 113 ở cuối 20 tin yêu cầu gõ có dấu là câu an toàn, trong đó hai tin vô tình trùng lớp mong đợi. Vì vậy báo riêng số đã loại các tin này khỏi tử số, giữ nguyên mẫu số. “Sai tự tin” được xấp xỉ bằng sai lớp, không hỏi lại theo `asks`, không thuộc unknown/fix và không yêu cầu nhập dấu. Không có người chấm chất lượng nội dung hoặc thang đo độ tự tin thực. Chỉ số hỏi lại đo độ bao phủ trong bảy tình huống cho phép hỏi lại.
+
+Với `vibench/convo.json`, chỉ lấy hội thoại nhiều lượt hoặc có lịch sử và có điều kiện dương `good`, đồng thời loại kết quả khớp `bad`. Bộ bổ sung có năm danh sách nhân 12 cách hỏi, dùng mã FAQ, cờ lắng nghe và các nút hỏi lại. Đúng mục FAQ tăng từ 15/40 lên 35/40, hỏi lại giữ đúng danh sách từ 5/10 lên 10/10, nhận lắng nghe giữ 10/10. Không cộng kết quả giả lập vào holdout. Không có căn cứ từ phép đo này để kết luận mức hiểu chung tăng trên mọi chủ đề.

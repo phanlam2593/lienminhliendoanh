@@ -33,7 +33,9 @@ const OTHER_RE = VN(new RegExp(`\\b(?:(?:${OWNED}) (?:của )?)?(${KIN}) (?:củ
 
 /** Chủ ngữ / chủ sở hữu ở ĐẦU câu là người khác ("tiệm của chị tôi vừa khai trương", "quán bạn em đông khách"). null = không thấy. */
 export function otherOwner(raw: string): string | null {
-  const n = n0(raw);
+  // “chỉ” là trạng từ, không phải đại từ sở hữu “chị”. Giữ ranh giới
+  // từ khi che nó để không ghép người thân ở hai phía thành một cụm.
+  const n = n0(raw.normalize("NFC").replace(/(?<!\p{L})chỉ(?!\p{L})/giu, "riêng"));
   const m = OTHER_RE.exec(n);
   if (!m) return null;
   // phải nằm ở phần đầu câu (chủ ngữ), không phải bổ ngữ cuối câu ("mình đi ăn với bạn tôi")

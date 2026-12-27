@@ -1,3 +1,4 @@
+import { resolveReference } from "./viReference";
 // ─────────────────────────────────────────────────────────────────────────────
 // THƯ VIỆN HỎI – ĐÁP VỀ APP CỦA LOMI (viết lại 30/09 theo ý Kir: "Lomi trả lời được hết câu hỏi về app,
 // không phụ thuộc Lovable") — chạy 100% trên máy, không gọi AI, không tốn credit.
@@ -998,11 +999,10 @@ export function matchFaqPair(input: string): [Faq, Faq] | null {
 export function faqChoice(input: string, choices: string[]): Faq | "ask" | null {
   const n = normalizeVi(input);
   if (/^(?:vay |the )?(?:lam sao|lam the nao|lam nhu nao|lam kieu gi|o dau|can gi)(?: vay| a| nhi)?$/.test(n)) return "ask";
-  const pick = n.match(/^(?:con )?(?:y|phan|cau|muc) (?:thu |so )?(dau tien|dau|nhat|mot|hai|ba|tu|bon|nam|sau|cuoi|cuoi cung|\d+)(?: nha| a| nhe)?$/);
-  if (!pick) return null;
-  const ordinals: Record<string, number> = { "dau tien": 1, dau: 1, nhat: 1, mot: 1, hai: 2, ba: 3, tu: 4, bon: 4, nam: 5, sau: choices.length === 2 ? 2 : 0, cuoi: choices.length, "cuoi cung": choices.length };
-  const index = (ordinals[pick[1]] ?? Number(pick[1])) - 1;
-  return choices[index] ? exactFaq(choices[index]) ?? "ask" : "ask";
+  const index = resolveReference(input, choices.length);
+  if (index === undefined) return null;
+  if (index === "ask") return "ask";
+  return exactFaq(choices[index]) ?? "ask";
 }
 
 // Xét ý hiện tại trước khi dùng lời đáp cũ ở cả hai đường nối mạch.

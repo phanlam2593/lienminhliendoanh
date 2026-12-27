@@ -1964,3 +1964,12 @@ export function heartAdviceHint(themeId: string | undefined, text: string): stri
   if (!asksAdvice(n)) return null;
   return t.hint?.find(([re]) => re.test(` ${n} `))?.[1] ?? t.adviceHint?.find(([re]) => re.test(` ${n} `))?.[1] ?? null;
 }
+
+// Cùng cách đọc lời nhờ với heartStart và heartContinue. Phủ định
+// lời khuyên cũng là bằng chứng người nói muốn được lắng nghe.
+export function supportMode(text: string) {
+  const n = normStrict(text, HEART);
+  if (LISTEN_RE.test(" " + n + " ")) return "listen";
+  if (comfortAsk(text)) return "comfort";
+  if (asksAdvice(n)) return "advice";
+}

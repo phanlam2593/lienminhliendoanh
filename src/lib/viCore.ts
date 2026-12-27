@@ -13,10 +13,10 @@
 import { normalizeVi, matchFaq } from "@/lib/lomiFaq";
 import { VN } from "@/lib/viMatch";
 import { senseCanon } from "@/lib/lomiSense";
-import { expandTeen, crisisReply } from "@/lib/lomiChat";
+import { expandTeen, crisisReply, phaticAsk } from "@/lib/lomiChat";
 import { conceptsIn, conceptsAsserted, unslang, type Concept } from "@/lib/viLexicon";
 import {
-  appIntent, bizAct, bodyComplaint, escapeWish, feelingStory, ironic, otherOwner, reportOther,
+  appIntent, bizAct, bodyComplaint, notDistress, notPlaceSeek, escapeWish, feelingStory, ironic, otherOwner, reportOther,
   selfEndFrame, stalkedNow, violenceNow, workerAt,
 } from "@/lib/viAnalyze";
 import { findMedTopicId } from "@/lib/lomiMed";
@@ -27,7 +27,7 @@ import { detectTarot } from "@/lib/tarot";
 import { classTop, type ClassLabel } from "@/lib/lomiClassify";
 const CLASS_DOMAIN: Partial<Record<ClassLabel, Domain>> = { health: "health", heart: "heart", food: "food", biz: "biz", faq: "app", tarot: "tarot" };
 import { looksLikeBizQuestion, ownerBizAsk } from "@/lib/bizAdvisor";
-import { heartThemeOf } from "@/lib/lomiHeart";
+import { heartThemeOf, supportMode } from "@/lib/lomiHeart";
 import { vitalAsk } from "@/lib/lomiVitals";
 import { harmOf } from "@/lib/lomiSafety";
 
@@ -169,6 +169,11 @@ function makeSig(text0: string, canon: string) {
     worker: memo(() => workerAt(text)),
     app: memo(() => appIntent(text)),
     feeling: memo(() => feelingStory(text)),
+    notDistress: memo(() => notDistress(text)),
+    notPlace: memo(() => notPlaceSeek(text)),
+    support: memo(() => supportMode(text)),
+    social: memo(() => phaticAsk(text)),
+    classification: memo(() => classTop(text0)),
     escape: memo(() => escapeWish(text)),
     ironic: memo(() => ironic(text)),
     other: memo(() => otherOwner(text) || reportOther(text)),
@@ -259,7 +264,7 @@ export function routeVi(doc: ViDoc): Route {
     if (s.biz) add("biz", -3, "chuyện của người khác");
   }
   // bộ phân loại học từ dữ liệu (lib/lomiClassify) — một nguồn bằng chứng, tối đa +3; KHÔNG góp cho "an toàn" (an toàn chỉ do luật)
-  const ct = classTop(doc.text);
+  const ct = g.classification();
   if (ct && ct.p >= 0.55) {
     const d = CLASS_DOMAIN[ct.label];
     if (d) add(d, Math.min(3, Math.round(6 * (ct.p - 0.4) * 10) / 10), `bộ phân loại ${ct.label} ${(ct.p * 100).toFixed(0)}%`);
