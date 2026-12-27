@@ -32,3 +32,45 @@ export function resolveReference(text: string, size: number, selected?: number) 
   const [index] = found;
   return found.size === 1 && index >= 0 && index < size ? index : "ask";
 }
+
+// Lựa chọn nhiều mục trong một danh sách có thứ tự. Không suy diễn
+// nếu một toán hạng chứa dữ kiện ngoài ngữ pháp tham chiếu.
+export function resolveSelection(text: string, size: number, selected?: number, prior?: number[]): number[] | "ask" | undefined {
+  if (size < 2 || text.length > 240) return;
+  const n = text.normalize("NFC").toLowerCase().trim().replace(/[.!?…]+$/u,"").replace(/\s+/gu," ");
+  // “Còn lại” lấy phần bù của lần chọn gần nhất trong đúng danh sách.
+  const universe = Array.from({length:size},(_,i)=>i);
+  const rest = /^(?:(?:cho|giúp|xin|mình|tôi|em|anh|chị|tớ|tui|muốn|chọn|xem|hỏi|lấy|giải thích|còn) )*(?:những |các )?(?:mục|phần|ý|câu|lựa chọn) (?:còn lại|khác)(?: thì sao| nữa)?(?: nhé| ạ| đi| nha)?$/u;
+  if (rest.test(n)) {
+    const last = prior ?? (selected === undefined ? [] : [selected]);
+    if (!last.length || !last.every(i=>universe.includes(i))) return "ask";
+    const remaining = universe.filter(i=>!last.includes(i));
+    return remaining.length ? remaining : "ask";
+  }
+  const all = /^(?:(?:cho|giúp|xin|mình|tôi|em|anh|chị|tớ|tui|muốn|chọn|xem|hỏi|lấy|giải thích) )*(?:tất cả|toàn bộ|cả (hai|ba|bốn|năm|\d+))(?: (?:các )?(?:mục|phần|ý|câu|lựa chọn))?(?: (?:nhé|ạ|đi|nha))?$/u;
+  const [include, exclude, extra] = n.split(/,? (?:ngoại trừ|trừ|bỏ qua) /u);
+  if (extra !== undefined) return;
+  const every = all.exec(include);
+  if (!every && !/(?:^| )(?:mục|phần|ý|câu|thứ|số)(?= |$)/u.test(include)) return;
+  const read = (phrase:string) => {
+    const parts = phrase.split(/(?:, *| +)(?:(?:và|với|cùng|rồi(?: đến)?|hoặc|hay) +)|, */u);
+    const indexes = new Set<number>();
+    let unclear = /(?:^| )(?:hoặc|hay)(?= |$)/u.test(phrase);
+    for (const part of parts) {
+      const bare = /^(?:\d+|một|hai|ba|bốn|tư|năm|sáu|bảy|tám|chín|mười|đầu|cuối)(?: (?:ạ|nhé|nha))?$/u.test(part);
+      const ref = resolveReference(bare ? "mục "+part : part, size, selected);
+      if (ref === undefined) return;
+      if (ref === "ask") unclear = true;
+      else indexes.add(ref);
+    }
+    return unclear ? "ask" as const : [...indexes];
+  };
+  if (!every && exclude === undefined && !/(?:,| (?:và|với|cùng|rồi|hoặc|hay) )/u.test(include)) return;
+  const wanted = every ? universe : read(include);
+  const omitted = exclude === undefined ? [] : read(exclude);
+  if (!wanted || !omitted) return;
+  if (every?.[1] && (ranks[every[1]] ?? Number(every[1])) !== size) return "ask";
+  if (wanted === "ask" || omitted === "ask") return "ask";
+  const result = wanted.filter(i=>!omitted.includes(i));
+  return result.length ? result : "ask";
+}

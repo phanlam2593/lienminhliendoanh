@@ -10,7 +10,7 @@ import type { ViTurn } from "./viTurn";
 // Chỉ tạo dữ liệu. Không sinh lời đáp, ghi lịch sử hay rút bài trong lúc đề cử.
 type Action =
   | { kind: "faq"; faq: Faq; choices?: string[] }
-  | { kind: "menu"; entries: Faq[] }
+  | { kind: "menu"; entries: Faq[]; choices?: string[]; indexes?: number[] }
   | { kind: "clarify"; choices: string[] }
   | { kind: "support"; evidence: string; mode: "advice" | "listen"; theme: string }
   | { kind: "other-support"; person: string }
@@ -50,7 +50,17 @@ export function nominateTurn(turn: ViTurn, busy: boolean, opening = !turn.previo
 
   const menu = previous?.choices;
   if (previous?.layer === "faq" && menu?.length) {
-    const option = typeof reference === "number" ? exactFaq(turn.item!)
+    const subset = turn.selection;
+    if (Array.isArray(subset)) {
+      const entries = subset.map(i=>exactFaq(menu[i]));
+      if (entries.every((f): f is Faq => !!f)) {
+        const payload: Action = entries.length === 1
+          ? {kind:"faq", faq:entries[0], choices:menu}
+          : {kind:"menu", entries, choices:menu, indexes:subset};
+        offer("faq", "select-options", 1, payload);
+      } else offer("askback", "unresolved-options", .99, {kind:"clarify", choices:menu});
+    }
+    const option = Array.isArray(subset) ? null : typeof reference === "number" ? exactFaq(turn.item!)
       : reference === "ask" ? "ask" : previous?.selected === undefined ? faqChoice(main.text, menu) : null;
     if (option === "ask") offer("askback", "clarify-option", .99, {kind:"clarify", choices:menu});
     else if (option) offer("faq", "select-option", 1, {kind:"faq", faq:option, choices:menu});

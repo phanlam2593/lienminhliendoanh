@@ -308,6 +308,7 @@ type Msg = {
   mood?: string[]; // cảm giác đã kể (cộng dồn) — lib/lomiSymptoms
   heartDepth?: number; // số lượt đã tâm sự (để đổi cách đáp, nhắc gặp chuyên gia khi cần)
   faqScope?: string[];
+  faqSelected?: number[];
   faqId?: string; // Lomi vừa trả lời câu hỏi thường gặp này — câu hỏi nối ("còn … thì sao") hiểu theo ngữ cảnh đó
   raw?: string; // tin người dùng: câu gõ NGUYÊN VĂN (trước khi chuẩn hoá) — dùng khi báo cáo / Dạy Lomi
   // Câu Lomi vừa bí — CÂU NGUYÊN VĂN người dùng gõ (08/10). Có cờ này thì hiện nút 💡 Dạy Lomi.
@@ -2704,7 +2705,7 @@ export function AiChat({
     const turn = fr && understandTurn(typed, raw, fr, priorTurn && {
       layer: faqChoices ? "faq" : pendingTopics ? "tarot" : layerOf(priorTurn),
       item: priorTurn.faqId ?? priorTurn.heart ?? priorTurn.health?.label ?? lastReading?.question,
-      choices, selected: priorTurn.faqId ? choices?.findIndex(x => exactFaq(x)?.id === priorTurn.faqId) : undefined,
+      choices, selectedItems: priorTurn.faqSelected, selected: priorTurn.faqId ? choices?.findIndex(x => exactFaq(x)?.id === priorTurn.faqId) : undefined,
       subject: priorTurn.about?.text, heartTheme: priorTurn.heart, listening: priorTurn.heartListen, risk: !!priorTurn.risk,
     }, !!topicMessage);
     let q = turn?.doc.canon ?? (en ? expandTeen(raw) : senseCanon(expandTeen(raw)));
@@ -2936,12 +2937,13 @@ export function AiChat({
         case "faq": return answerFaq(action.faq, q, action.choices);
         case "clarify": return localReply(q, {
           role: "assistant", local: true, routed: "faq-pair", quick: action.choices,
+          faqSelected: priorTurn?.faqSelected ?? (turn?.previous?.selected !== undefined ? [turn.previous.selected] : undefined),
           content: "Bạn muốn hỏi kỹ hơn về ý nào? Chọn một câu bên dưới nhé.",
         });
         case "menu": return localReply(q, {
           role: "assistant", local: true, routed: "faq-pair",
-          content: action.entries.map((f, i) => '**' + (i + 1) + '. ' + f.q.vi + '**\n' + f.a.vi).join("\n\n"),
-          quick: action.entries.map(f => f.q.vi),
+          content: action.entries.map((f, i) => '**' + ((action.indexes?.[i] ?? i) + 1) + '. ' + f.q.vi + '**\n' + f.a.vi).join("\n\n"),
+          quick: action.choices ?? action.entries.map(f => f.q.vi), faqSelected: action.indexes,
         });
         case "other-support": {
           const person = action.person;

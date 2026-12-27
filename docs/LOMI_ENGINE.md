@@ -522,3 +522,25 @@ unlink src/test/tmp/speakerbench.test.tsx
 | Hỏi thêm về nhu cầu của người khác | 4/12 | 12/12 |
 
 Bộ này dùng bốn cách gọi người thân hoặc người quen và một chủ đề đang mở. Chỉ đo hành động của bộ chọn, chuyển sang luồng cũ bị tính trượt dù luồng đó có thể trả lời đúng. Kiểm thử qua giao diện chat nằm trong `lomiSpeaker.test.tsx`. Không gộp điểm với bộ độc lập. Kết quả độc lập không đổi (94/135 đúng lớp sau hiệu chỉnh, 7/135 sai trả thẳng, 5/7 hỏi lại, 29/31 câu nối). Hai bộ bổ sung trước đó vẫn đạt 52/52 và 55/60.
+
+### Chọn nhiều mục trong hội thoại FAQ
+
+Khi có danh sách FAQ đang mở, `ViTurn.selection` dùng bộ đọc tham chiếu từng mục để xác định thứ tự, loại trùng và xử lý phần bị loại trừ. Nếu người dùng đưa ra lựa chọn thay thế bằng “hay”, “hoặc” hoặc có số vượt phạm vi, bộ chọn đề cử hỏi lại thay vì tự chọn một phần. Một vế không thuộc ngữ pháp tham chiếu làm dừng giải danh sách, tránh lấy số chỉ thuốc, thời gian hoặc dữ kiện của chủ đề mới.
+
+`send()` lấy từng câu trả lời từ kho FAQ, giữ số gốc và các nút của toàn bộ danh sách. `faqSelected` ghi các vị trí của lần chọn gần nhất để hiểu “những câu còn lại” kể cả sau khi phải hỏi lại. Với một mục dùng `faqId` như trước. Chuyển chủ đề bỏ ngữ cảnh danh sách. Chỉ áp dụng khi đã có danh sách FAQ, chưa hỗ trợ chọn nhiều chủ đề Tarot hoặc gộp tự do nhiều yêu cầu thuộc các mảng khác nhau.
+
+Đo từ d5cdb133 với bộ cố định 46ec4981, gồm 4 danh sách giả lập nhân 8 cách chọn. Cùng một tệp đo cho cả hai lần.
+
+```sh
+mkdir -p src/test/tmp
+cp scripts/lomi-audit/subsetbench.test.tsx src/test/tmp/
+node_modules/.bin/vitest run src/test/tmp/subsetbench.test.tsx
+unlink src/test/tmp/subsetbench.test.tsx
+```
+
+| Điều kiện kiểm tra qua chat | Trước | Sau |
+|---|---:|---:|
+| Đúng tiêu đề, đúng thứ tự và giữ danh sách gốc | 0/24 | 24/24 |
+| Hỏi lại và giữ đúng danh sách | 0/8 | 8/8 |
+
+Điểm đo không xác minh nội dung hướng dẫn trong kho FAQ. Kiểm thử `lomiSelection.test.tsx` bổ sung hội thoại từ lúc mở danh sách đến đính chính, hỏi phần còn lại, chuyển chủ đề và kiểm tra an toàn. Các phép đo độc lập giữ 94/135 đúng lớp sau hiệu chỉnh, 7/135 sai trả thẳng, 5/7 hỏi lại và 29/31 câu nối. Ba bộ bổ sung trước giữ 55/60, 52/52 và 44/44.

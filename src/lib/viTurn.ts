@@ -1,6 +1,6 @@
 import { directQuestion, speechClauses } from "./viSpeaker";
 import { supportRequest } from "./viSupport";
-import { resolveReference } from "./viReference";
+import { resolveReference, resolveSelection } from "./viReference";
 import { parseVi, type Frame } from "./lomiParse";
 import type { Layer } from "./lomiRouter";
 import { readVi, routeVi, type Route } from "./viCore";
@@ -11,6 +11,7 @@ export type TurnContext = {
   item?: string;
   choices?: string[];
   selected?: number;
+  selectedItems?: number[];
   listening?: boolean;
   heartTheme?: string;
   subject?: string;
@@ -61,16 +62,19 @@ export function understandTurn(original: string, text: string, grammar: Frame, p
   const main = active === text ? doc : readVi(active);
   const scoped = main === doc ? grammar : parseVi(main.text);
   const selected = previous?.selected;
-  const reference = resolveReference(active, previous?.choices?.length ?? 0,
-    selected !== undefined && selected >= 0 ? selected : undefined);
+  const cursor = selected !== undefined && selected >= 0 ? selected : undefined;
+  const size = previous?.choices?.length ?? 0;
+  const selection = previous?.layer === "faq" ? resolveSelection(active, size, cursor, previous.selectedItems) : undefined;
+  const reference = selection === "ask" ? "ask" as const : selection ? undefined : resolveReference(active, size, cursor);
   let scores: Route | undefined;
   const subject = scoped.subjectText ?? (scoped.subject === "none" ? previous?.subject : scoped.subject);
   return {
-    original, whole, doc, main, grammar, previous, switched, repair, reference, focus,
+    original, whole, doc, main, grammar, previous, switched, repair, selection, reference, focus,
     speech, question, support, subject, subjectKind: scoped.subject, object: scoped.pred?.obj, intent: scoped.act,
     negation: { word: scoped.negWord, denied: scoped.neg, rejected: repair?.rejected ?? focus?.negated },
     facts: { time: scoped.time, predicate: scoped.pred, concepts: main.concepts },
     get item() {
+      if (Array.isArray(selection)) return selection.length === 1 ? previous?.choices?.[selection[0]] : undefined;
       if (typeof reference === "number") return previous?.choices?.[reference];
       if (reference === "ask") return;
       return main.sig.faq() ?? (scoped.pred?.obj || (scoped.act === "fragment" ? previous?.item : undefined));
