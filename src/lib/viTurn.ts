@@ -1,3 +1,4 @@
+import { supportRequest } from "./viSupport";
 import { resolveReference } from "./viReference";
 import { parseVi, type Frame } from "./lomiParse";
 import type { Layer } from "./lomiRouter";
@@ -10,6 +11,7 @@ export type TurnContext = {
   choices?: string[];
   selected?: number;
   listening?: boolean;
+  heartTheme?: string;
   subject?: string;
   risk?: boolean;
 };
@@ -36,6 +38,7 @@ export function understandTurn(original: string, text: string, grammar: Frame, p
   const focus = focusOf(text);
   const active = repair?.accepted ?? focus?.text ?? text;
   const main = active === text ? doc : readVi(active);
+  const support = supportRequest(repair?.accepted ?? doc.text);
   const scoped = main === doc ? grammar : parseVi(main.text);
   const selected = previous?.selected;
   const reference = resolveReference(active, previous?.choices?.length ?? 0,
@@ -44,7 +47,7 @@ export function understandTurn(original: string, text: string, grammar: Frame, p
   const subject = scoped.subjectText ?? (scoped.subject === "none" ? previous?.subject : scoped.subject);
   return {
     original, whole, doc, main, grammar, previous, switched, repair, reference, focus,
-    subject, subjectKind: scoped.subject, object: scoped.pred?.obj, intent: scoped.act,
+    support, subject, subjectKind: scoped.subject, object: scoped.pred?.obj, intent: scoped.act,
     negation: { word: scoped.negWord, denied: scoped.neg, rejected: repair?.rejected ?? focus?.negated },
     facts: { time: scoped.time, predicate: scoped.pred, concepts: main.concepts },
     get item() {

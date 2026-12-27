@@ -473,3 +473,26 @@ unlink src/test/tmp/turnscope.test.tsx
 Hai tệp có sẵn `holdout_fable2.json` và `b0/gpt_holdout.json` gồm 135 trường hợp. Dùng lớp của tin cuối so với các lớp được phép. Không có lớp nào đổi sau sửa. `classify` nhận số 113 ở cuối 20 tin yêu cầu gõ có dấu là câu an toàn, trong đó hai tin vô tình trùng lớp mong đợi. Vì vậy báo riêng số đã loại các tin này khỏi tử số, giữ nguyên mẫu số. “Sai tự tin” được xấp xỉ bằng sai lớp, không hỏi lại theo `asks`, không thuộc unknown/fix và không yêu cầu nhập dấu. Không có người chấm chất lượng nội dung hoặc thang đo độ tự tin thực. Chỉ số hỏi lại đo độ bao phủ trong bảy tình huống cho phép hỏi lại.
 
 Với `vibench/convo.json`, chỉ lấy hội thoại nhiều lượt hoặc có lịch sử và có điều kiện dương `good`, đồng thời loại kết quả khớp `bad`. Bộ bổ sung có năm danh sách nhân 12 cách hỏi, dùng mã FAQ, cờ lắng nghe và các nút hỏi lại. Đúng mục FAQ tăng từ 15/40 lên 35/40, hỏi lại giữ đúng danh sách từ 5/10 lên 10/10, nhận lắng nghe giữ 10/10. Không cộng kết quả giả lập vào holdout. Không có căn cứ từ phép đo này để kết luận mức hiểu chung tăng trên mọi chủ đề.
+
+### Đổi nhu cầu hỗ trợ trong khi tâm sự
+
+`ViTurn.support` ghi vế làm bằng chứng, người có nhu cầu nếu xác định được người thân, kiểu hỗ trợ và yêu cầu có trực tiếp hay chỉ từ chối lời khuyên. `viSupport` xét từng vế có dấu, bỏ lời trích dẫn trong ngoặc kép và tách phủ định tình trạng khỏi phủ định yêu cầu. Trong `bizAct`, nếu bỏ dấu trước khi xét hành động thì “cần bạn” và “cần bán” cùng thành “can ban”. Giữ riêng đại từ khi xét hành động kinh doanh để tránh loại nhầm ứng viên tâm sự.
+
+Sau lớp an toàn, bộ chọn có thể đề cử đổi chế độ trên chủ đề tâm sự đang mở hoặc hỏi thêm về người thân. Khi người dùng đổi từ nghe sang xin góp ý, `supportReply` dùng chủ đề và câu chuyện đã lưu với kho lời khuyên hiện có. Khi quay lại nghe, tránh lặp lời xác nhận gần nhất. Nhánh an ủi, sự kiện và chủ đề chưa có bài phù hợp vẫn dùng luồng cũ. Chưa giải quyết đầy đủ câu nhiều chủ thể, lời kể gián tiếp, hoặc phủ định lồng nhau.
+
+Đo lại từ 7ce16c3a với bộ bổ sung cố định ở c5ad0b0a. Để chạy trên mã cũ, lấy riêng tệp đo từ commit đó.
+
+```sh
+mkdir -p src/test/tmp
+cp scripts/lomi-audit/supportbench.test.tsx src/test/tmp/
+node_modules/.bin/vitest run src/test/tmp/supportbench.test.tsx
+unlink src/test/tmp/supportbench.test.tsx
+```
+
+| Trạng thái với lịch sử giả lập | Trước | Sau |
+|---|---:|---:|
+| Giữ chủ đề và bật lắng nghe | 4/20 | 20/20 |
+| Giữ chủ đề và thoát lắng nghe khi xin góp ý | 12/20 | 20/20 |
+| Không bật lắng nghe cho người dùng khi nói về người khác | 4/12 | 12/12 |
+
+Bốn chủ đề dùng chung 13 cách hỏi. Phép đo kiểm tra trạng thái sau một lượt, không chấm chất lượng lời khuyên hay tính đúng đắn của cách xưng hô. Test hội thoại thật trong `lomiSupportMode.test.tsx` kiểm tra thêm nội dung, chuyển chế độ qua nhiều lượt, chuyển sang FAQ và ưu tiên an toàn. Bộ độc lập ở trên giữ nguyên cả trước và sau mốc này (94/135 đúng lớp sau hiệu chỉnh, 7/135 sai trả thẳng, 5/7 hỏi lại và 29/31 câu nối). Bộ danh sách vẫn đạt 55/60.

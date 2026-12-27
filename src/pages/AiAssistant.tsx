@@ -86,7 +86,7 @@ import { toast } from "sonner";
 import { GATE_ASK_BACK, deicticAsk, deicticLong, vagueRequest, gate, tarotRuleInfo, topicOpener, understand } from "@/lib/lomiUnderstand";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { isAffirm, isDecline } from "@/lib/lomiChat";
-import { heartTheme, PRIORITY_THEMES, GENERIC, comfortAsk, heartAdviceHint, heartContinue, leaveHeart, heartHintMatches, heartFollow, heartOpen, heartStart as heartStart0, heartThemeOf as heartThemeOf0, selfDxAsk, type HeartCtx, type HeartReply } from "@/lib/lomiHeart";
+import { supportReply, heartTheme, PRIORITY_THEMES, GENERIC, comfortAsk, heartAdviceHint, heartContinue, leaveHeart, heartHintMatches, heartFollow, heartOpen, heartStart as heartStart0, heartThemeOf as heartThemeOf0, selfDxAsk, type HeartCtx, type HeartReply } from "@/lib/lomiHeart";
 import { eventById, eventOf } from "@/lib/lomiTalk";
 import { HEART, normStrict } from "@/lib/lomiAccent";
 import { storyOpen, storyOpenSymptom, storyTurn, subjectFix, type Thread } from "@/lib/lomiStory";
@@ -2705,7 +2705,7 @@ export function AiChat({
       layer: faqChoices ? "faq" : pendingTopics ? "tarot" : layerOf(priorTurn),
       item: priorTurn.faqId ?? priorTurn.heart ?? priorTurn.health?.label ?? lastReading?.question,
       choices, selected: priorTurn.faqId ? choices?.findIndex(x => exactFaq(x)?.id === priorTurn.faqId) : undefined,
-      subject: priorTurn.about?.text, listening: priorTurn.heartListen, risk: !!priorTurn.risk,
+      subject: priorTurn.about?.text, heartTheme: priorTurn.heart, listening: priorTurn.heartListen, risk: !!priorTurn.risk,
     }, !!topicMessage);
     let q = turn?.doc.canon ?? (en ? expandTeen(raw) : senseCanon(expandTeen(raw)));
     // 11/11 (kiểm toán Lovable, P0-8): "Em đang bầu ba tháng mà thèm trà sữa, uống có ảnh hưởng thai không ạ?" — hai vế là MỘT câu hỏi
@@ -2943,6 +2943,17 @@ export function AiChat({
           content: action.entries.map((f, i) => '**' + (i + 1) + '. ' + f.q.vi + '**\n' + f.a.vi).join("\n\n"),
           quick: action.entries.map(f => f.q.vi),
         });
+        case "other-support": {
+          const person = action.person;
+          return localReply(q, {role:"assistant", local:true, routed:"turn-other-support", heart:"open",
+            content: "Bạn đang nói về " + person + " của bạn. Bạn muốn kể thêm chuyện của người ấy hay muốn cùng nghĩ cách lắng nghe họ?"});
+        }
+        case "support": {
+          const recent = msgs.filter(m => m.role === "assistant").slice(-4).reverse().map(m => m.content);
+          const h = supportReply(action.mode, raw, action.theme, recent, la?.story);
+          if (h) return localReply(q, {...heartMsg(h, (la?.heartDepth ?? 0) + 1, la), routed:"turn-" + action.mode});
+          break;
+        }
         case "listen": {
           const h = la?.heart ? heartContinue(raw, la.heart, !!la.heartListen, la.heartDepth ?? 1, la.content, la.story)
             : heartStartB(raw, false);

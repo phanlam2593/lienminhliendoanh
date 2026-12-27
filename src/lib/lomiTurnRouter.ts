@@ -12,6 +12,8 @@ type Action =
   | { kind: "faq"; faq: Faq; choices?: string[] }
   | { kind: "menu"; entries: Faq[] }
   | { kind: "clarify"; choices: string[] }
+  | { kind: "support"; mode: "advice" | "listen"; theme: string }
+  | { kind: "other-support"; person: string }
   | { kind: "listen" | "phatic" | "greet" | "legacy" };
 
 // Đồng thuận giữa bộ so khớp FAQ và bằng chứng về thao tác trong app.
@@ -82,8 +84,20 @@ export function nominateTurn(turn: ViTurn, busy: boolean, opening = !turn.previo
   if (open || previous?.layer === "heart") {
     const emotion = turn.emotion;
     const other = turn.subjectKind === "third" || turn.subjectKind === "pet" || main.sig.other();
-    if (emotion.mode === "listen" && !other && !main.sig.app() && !main.sig.biz())
-      offer("heart", "listen", .94, {kind:"listen"});
+    const request = turn.support;
+    const theme = previous?.heartTheme;
+    const personal = !main.sig.app() && !main.sig.biz() && !main.sig.med() &&
+      !main.sig.bodyPart() && !main.sig.search() && !main.sig.tarot() && !main.sig.cook();
+    if (personal && request?.person && request.mode === "listen" && request.explicit) {
+      offer("heart", "other-listener", .97, {kind:"other-support",person:request.person}, request.evidence);
+    } else if (personal && !other && !request?.person) {
+      const changed = theme && emotion.theme && theme !== emotion.theme && !["sad","tired","lonely","anxiety","overthink"].includes(emotion.theme);
+      if (request && theme && !changed && !theme.startsWith("ev:") &&
+          (request.mode === "listen" || (previous.listening && request.mode === "advice"))) {
+        offer("heart", "support-mode", .97, {kind:"support", mode:request.mode, theme}, request.evidence);
+      } else if (emotion.mode === "listen" && request?.mode !== "advice")
+        offer("heart", "listen", .94, {kind:"listen"});
+    }
     if (turn.intent === "greet" && !turn.grammar.multi && !turn.object && !busy && !top &&
         !turn.negation.denied && !emotion.mode && !previous?.listening)
       offer("chat", "greet", .82, {kind:"greet"});

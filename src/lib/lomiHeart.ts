@@ -1973,3 +1973,21 @@ export function supportMode(text: string) {
   if (comfortAsk(text)) return "comfort";
   if (asksAdvice(n)) return "advice";
 }
+
+// Chỉ gọi sau khi bộ chọn đã xác nhận người dùng đổi cách muốn được hỗ trợ.
+// Giữ chủ đề và dữ kiện cũ, không đưa lại các lời khuyên đã dùng gần đây.
+export function supportReply(mode: "advice" | "listen", text: string,
+  theme: string, recent: string[], story?: string): HeartReply | undefined {
+  const said = (line: string) => recent.some(previous => previous.includes(line.slice(0,40)));
+  if (mode === "listen") {
+    const n = normStrict(text, HEART);
+    const lines = [
+      "Lomi nghe đây. Bạn cứ kể theo cách của mình, mình sẽ không vội đưa lời khuyên.",
+      "Ừ, mình ở đây nghe bạn. Cứ từ từ, bạn muốn kể từ đâu cũng được.",
+    ];
+    return {theme, listen:true, quick:[], text:listenText(n) ?? lines.find(line => !said(line)) ?? pick("lonly", LISTEN)};
+  }
+  const topic = byId(theme);
+  if (!topic) return;
+  return themeReply(topic, normStrict([story,text].filter(Boolean).join(". "), HEART), true, undefined, said);
+}

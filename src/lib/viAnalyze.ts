@@ -62,7 +62,12 @@ export function employerAt(raw: string): boolean {
 export function bizAct(raw: string): boolean {
   const n = n0(raw);
   if (EMPLOYER_RE.test(n) && VN(new RegExp(`\\b(quán|tiệm|shop|cửa hàng|nhà hàng|homestay|xưởng|ca tối|ca sáng|ca chiều)\\b`)).test(n)) return true;
-  if (!BIZ_RE.test(n) && !BIZ_OPS.test(n)) return false;
+  // Sau khi bỏ dấu, đại từ “bạn” và động từ “bán” đều thành ban.
+  // Giữ vai trò đại từ khi xét hành động, vẫn để BIZ_OPS nhận diện người góp vốn.
+  const action = /bạn/iu.test(raw.normalize("NFC"))
+    ? n0(raw.normalize("NFC").replace(/(?<!\p{L})bạn(?!\p{L})/giu, "cậu"))
+    : n;
+  if (!BIZ_RE.test(action) && !BIZ_OPS.test(n)) return false;
   // (05/12 tối: "tự MỞ Google Maps", "mở app", "mở link" — mở một ứng dụng / trang, không phải mở quán)
   if (VN(/\b(mở|bật|tự mở) (google maps|google map|app|ứng dụng|link|đường link|trang web|bản đồ|zalo|facebook|messenger)\b/).test(n) && !VN(/\b(mở (quán|tiệm|shop|cửa hàng|nhà hàng)|kinh doanh|buôn bán|khách hàng|doanh thu)\b/).test(n)) return false;
   // "có người GIẢ LÀM chủ quán nhắn tin xin tiền" — chuyện bị lừa, không phải người nói làm ăn
