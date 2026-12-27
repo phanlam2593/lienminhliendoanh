@@ -1,3 +1,4 @@
+import type { TarotReading } from "@/lib/tarot";
 // Bộ chạy HỘI THOẠI THẬT cho test (08/10): dựng đúng khung chat <AiChat/>, gõ từng tin như người dùng,
 // rồi đọc lại lịch sử (kèm cờ ngữ cảnh trên từng tin Lomi). Nhờ vậy test chuỗi nhiều lượt chạy qua
 // CHÍNH AiAssistant.send() — không phải bản mô phỏng thứ tự xử lý — nên sửa routing ở đâu test thấy ở đó.
@@ -69,8 +70,8 @@ export type Turn = {
   dishAsk?: { drink: boolean; shown: string[] };
   search?: { mode: string; kind?: { noun?: string } };
   searchAsk?: boolean; // 25/11: Lomi hỏi khu vực (chưa biết nơi, chưa có vị trí)
-  tarot?: { question?: string; cards: unknown[]; spread?: string; kind?: string };
-  tarotRef?: { question?: string; cards: unknown[] };
+  tarot?: TarotReading;
+  tarotRef?: TarotReading;
   tarotBack?: { r: { question?: string; cards: unknown[] }; n: number };
   tarotAwait?: boolean;
   harm?: { kind: string; victim: string; actor?: string; whom?: string; setting?: string };

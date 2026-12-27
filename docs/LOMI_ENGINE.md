@@ -416,3 +416,15 @@ Kiểm tra 1.503 thẻ với 11 dạng câu trả lời mỗi thẻ. Trong 12 ch
 - Khi người dùng mô tả chóng mặt, kiểm tra trọn nhóm dấu hiệu trước khi trả lời về tai. “Không đi vững” là một dấu hiệu cần lưu ý. “Không nhìn đôi” là phủ định. Khi có dấu hiệu thần kinh đã nhận diện, ưu tiên hướng dẫn cấp cứu.
 - Danh sách Tarot có thể lược tên chủ đề ở mốc sau như “công việc tháng này và tháng sau”. Với chủ đề lặp, khóa của mỗi mục gồm tên và mốc. Nếu chỉ nêu tên mà còn nhiều mốc, Lomi hỏi lại. Các cách nói tương đương như “tuần sau” và “tuần tới” chỉ tạo một mục.
 - Kiểm thử qua hàm xử lý và hội thoại trong `src/test/lomiMultipleDetails.test.tsx`.
+
+### Đau đầu, bong da và chảy máu nướu trong hội thoại
+
+- `lomiLocalSymptoms.ts` kiểm tra cảnh báo trước khi chọn lời chăm sóc. Giữ dấu ở “cứng cổ” để tránh báo động nhầm khi người dùng viết “cũng có”. Cùng một chi tiết có thể đi sau tên triệu chứng, sau vị trí cụ thể hoặc ở tin tiếp theo. Đổi người bệnh thì không dùng lại vị trí của người trước.
+- `lomiLocalDetail.ts` phân biệt không chải răng với không chảy máu dựa trên cả câu. Với đau đầu, giữ bên đau khi bổ sung thời lượng và dấu hiệu. Với da, kiểm tra nhóm dấu hiệu tại vị trí được nêu trước khi hướng dẫn dưỡng ẩm.
+- `lomiLocalContext.test.tsx` kiểm tra cách diễn đạt, phủ định, cảnh báo, vị trí và hội thoại nhiều lượt.
+
+### Hỏi lại một phần hoặc toàn bộ trải Tarot
+
+- `readingDiscussion` xác định yêu cầu tóm tắt ngắn, liên hệ với câu hỏi ban đầu hoặc tổng hợp các lá. Với trải 5 và 10 lá, khi người dùng muốn xem toàn bộ, liệt kê các vị trí theo thứ tự rồi liên hệ với hướng hành động hoặc mốc thời gian và dùng lại kết luận gốc.
+- `inspectSpread` xử lý so sánh hai lá, đính chính và khoảng liên tiếp. Các chỉ số dựa trên trải gốc kể cả sau khi rút bổ sung. Nếu khoảng vượt số lá hoặc đảo thứ tự, yêu cầu chọn lại vị trí.
+- `lomiTarotSynthesis.test.tsx` đối chiếu lá, thứ tự, kết luận, phạm vi và chuyển chủ đề. Kiểu dữ liệu Tarot trong bộ chạy hội thoại dùng chung `TarotReading` với ứng dụng.
