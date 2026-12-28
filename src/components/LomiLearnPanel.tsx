@@ -15,6 +15,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { learnKey } from "@/lib/lomiLearn";
 import { cn } from "@/lib/utils";
+import { LomiQualityDashboard } from "@/components/LomiQualityDashboard";
+import { useQueryClient } from "@tanstack/react-query";
 
 const db = supabase as any;
 
@@ -23,7 +25,7 @@ type Unanswered = { key: string; sample: string; ask_count: number; last_at: str
 type Taught = { id: string; key: string; question: string; answer: string; active: boolean; hits: number; updated_at: string };
 type Stuck = { id: string; created_at: string; source: string; kind: string; question: string; reply: string; context: { r: "u" | "a"; t: string }[]; status: string; note?: string | null };
 type ClaudeAns = { key: string; question: string; answer: string | null; scope: "ok" | "out"; hits: number; created_at: string; last_hit_at: string | null };
-type View = "feedback" | "unanswered" | "stuck" | "taught" | "claude";
+type View = "overview" | "feedback" | "unanswered" | "stuck" | "taught" | "claude";
 type TeachSrc = { feedbackId?: string; unansweredKey?: string; taughtId?: string; claudeKey?: string };
 
 const REASON: Record<string, string> = {
@@ -50,7 +52,8 @@ const STUCK_KIND: Record<string, string> = {
 const fmt = (s: string) => new Date(s).toLocaleString("vi-VN", { hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit" });
 
 export function LomiLearnPanel() {
-  const [view, setView] = useState<View>("feedback");
+  const [view, setView] = useState<View>("overview");
+  const queryClient = useQueryClient();
   const [fb, setFb] = useState<Feedback[] | null>(null);
   const [un, setUn] = useState<Unanswered[] | null>(null);
   const [tg, setTg] = useState<Taught[] | null>(null);
@@ -105,27 +108,32 @@ export function LomiLearnPanel() {
     const { error } = await db.from("lomi_stuck_log").update({ status }).eq("id", id);
     if (error) return void toast.error(error.message);
     setSt((p) => p?.filter((x) => x.id !== id) ?? p);
+    void queryClient.invalidateQueries({ queryKey: ["lomi-quality"] });
   };
 
   const dismiss = async (id: string) => {
     const { error } = await db.from("lomi_feedback").update({ status: "dismissed" }).eq("id", id);
     if (error) return void toast.error(error.message);
     setFb((p) => p?.filter((x) => x.id !== id) ?? p);
+    void queryClient.invalidateQueries({ queryKey: ["lomi-quality"] });
   };
   const delUn = async (key: string) => {
     const { error } = await db.from("lomi_unanswered").delete().eq("key", key);
     if (error) return void toast.error(error.message);
     setUn((p) => p?.filter((x) => x.key !== key) ?? p);
+    void queryClient.invalidateQueries({ queryKey: ["lomi-quality"] });
   };
   const toggleTg = async (t: Taught) => {
     const { error } = await db.from("lomi_taught").update({ active: !t.active, updated_at: new Date().toISOString() }).eq("id", t.id);
     if (error) return void toast.error(error.message);
     setTg((p) => p?.map((x) => (x.id === t.id ? { ...x, active: !t.active } : x)) ?? p);
+    void queryClient.invalidateQueries({ queryKey: ["lomi-quality"] });
   };
   const delTg = async (t: Taught) => {
     const { error } = await db.from("lomi_taught").delete().eq("id", t.id);
     if (error) return void toast.error(error.message);
     setTg((p) => p?.filter((x) => x.id !== t.id) ?? p);
+    void queryClient.invalidateQueries({ queryKey: ["lomi-quality"] });
   };
 
   const save = async () => {
@@ -156,6 +164,7 @@ export function LomiLearnPanel() {
     if (keys.length) await db.from("lomi_unanswered").delete().in("key", keys);
     setSaving(false);
     setTeach(null);
+    void queryClient.invalidateQueries({ queryKey: ["lomi-quality"] });
     toast.success("Đã dạy Lomi 🎓 Lomi sẽ trả lời câu này cho mọi người");
     void loadFb();
     void loadUn();
@@ -164,6 +173,7 @@ export function LomiLearnPanel() {
   };
 
   const tabs: [View, string, number | undefined][] = [
+    ["overview", "📊 Chất lượng", undefined],
     ["feedback", "💡 Người dùng gửi", showDone ? undefined : fb?.length],
     ["unanswered", "🤔 Lomi bí", un?.length],
     ["stuck", "🧪 Hội thoại bí", stDone ? undefined : st?.length],
@@ -191,6 +201,8 @@ export function LomiLearnPanel() {
           </button>
         ))}
       </div>
+
+      {view === "overview" && <LomiQualityDashboard onTeach={(row) => setTeach({ q: row.question, a: row.source === "taught" ? row.answer : "", src: row.source === "feedback" ? { feedbackId: row.id } : row.source === "unanswered" ? { unansweredKey: row.id } : row.source === "taught" ? { taughtId: row.id } : {} })} />}
 
       {view === "feedback" && (
         <div className="space-y-2">
