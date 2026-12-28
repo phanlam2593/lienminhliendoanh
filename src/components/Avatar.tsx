@@ -50,6 +50,8 @@ export function Avatar({ path, name, size = 40, onClick, className, ringClassNam
   const inner = showImg ? (
     <img
       src={url}
+      loading="lazy"
+      decoding="async"
       alt={name || "avatar"}
       className="w-full h-full object-cover pointer-events-none"
       onError={() => setErr(true)}

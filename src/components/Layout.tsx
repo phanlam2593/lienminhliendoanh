@@ -30,7 +30,7 @@ import { WelcomeOverlay } from "./WelcomeOverlay";
 import { WelcomeOnboarding } from "./WelcomeOnboarding";
 import { AchievementOverlay } from "./AchievementOverlay";
 import { PullToRefresh } from "./PullToRefresh";
-import { AiBubble, openLomi } from "@/pages/AiAssistant";
+import { AiBubble, openLomi } from "@/components/LomiEntry";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/lib/auth";
 import { useLanguage } from "@/lib/i18n";
@@ -819,7 +819,7 @@ function InstallBanner() {
   const [canPromptNative, setCanPromptNative] = useState(false);
 
   useEffect(() => {
-    initInstallPrompt((canPrompt) => {
+    return initInstallPrompt((canPrompt) => {
       setCanPromptNative(canPrompt);
       setShow(true);
     });

@@ -1,5 +1,5 @@
 // build-test-marker: kiểm tra chấm cập nhật đỏ/xanh
-import { useEffect, useRef } from "react";
+import { lazy, Suspense, useEffect, useRef } from "react";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { queryClient } from "@/lib/queryClient";
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
@@ -17,30 +17,37 @@ import { useOnlineStatus } from "@/hooks/useOnlineStatus";
 import { useLanguage } from "@/lib/i18n";
 import { Layout } from "@/components/Layout";
 import Home from "./pages/Home";
-import Businesses from "./pages/Businesses";
-import BusinessDetail from "./pages/BusinessDetail";
-import Offers from "./pages/Offers";
-import Profile from "./pages/Profile";
-import UserProfile from "./pages/UserProfile";
-import Login from "./pages/Login";
-import Register from "./pages/Register";
-import ForgotPassword from "./pages/ForgotPassword";
-import Admin from "./pages/Admin";
-import Notifications from "./pages/Notifications";
-import Community from "./pages/Community";
-import Guide from "./pages/Guide";
-import MyReports from "./pages/MyReports";
-import Questline from "./pages/Questline";
-import Quet from "./pages/Quet";
-import Terms from "./pages/Terms";
-import PrivacyPolicy from "./pages/PrivacyPolicy";
-import CookieThirdParty from "./pages/CookieThirdParty";
-import { MessagesInbox, MessagesThread } from "./pages/Messages";
-import GroupChat from "./pages/GroupChat";
-import Rides from "./pages/Rides";
-import AiAssistant from "./pages/AiAssistant";
-import CallHistory from "./pages/CallHistory";
-import NotFound from "./pages/NotFound";
+
+const Businesses = lazy(() => import("./pages/Businesses"));
+const BusinessDetail = lazy(() => import("./pages/BusinessDetail"));
+const Offers = lazy(() => import("./pages/Offers"));
+const Profile = lazy(() => import("./pages/Profile"));
+const UserProfile = lazy(() => import("./pages/UserProfile"));
+const Login = lazy(() => import("./pages/Login"));
+const Register = lazy(() => import("./pages/Register"));
+const ForgotPassword = lazy(() => import("./pages/ForgotPassword"));
+const Admin = lazy(() => import("./pages/Admin"));
+const Notifications = lazy(() => import("./pages/Notifications"));
+const Community = lazy(() => import("./pages/Community"));
+const Guide = lazy(() => import("./pages/Guide"));
+const MyReports = lazy(() => import("./pages/MyReports"));
+const Questline = lazy(() => import("./pages/Questline"));
+const Quet = lazy(() => import("./pages/Quet"));
+const Terms = lazy(() => import("./pages/Terms"));
+const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
+const CookieThirdParty = lazy(() => import("./pages/CookieThirdParty"));
+const GroupChat = lazy(() => import("./pages/GroupChat"));
+const Rides = lazy(() => import("./pages/Rides"));
+const AiAssistant = lazy(() => import("./pages/AiAssistant"));
+const CallHistory = lazy(() => import("./pages/CallHistory"));
+const NotFound = lazy(() => import("./pages/NotFound"));
+const MessagesInbox = lazy(() => import("./pages/Messages").then(m => ({ default: m.MessagesInbox })));
+const MessagesThread = lazy(() => import("./pages/Messages").then(m => ({ default: m.MessagesThread })));
+
+function PageLoading() {
+  const { t } = useLanguage();
+  return <div role="status" className="min-h-[40vh] grid place-items-center text-sm text-muted-foreground" aria-live="polite">{t("common.loading")}</div>;
+}
 
 const OFFLINE_TOAST_ID = "app-offline-toast";
 
@@ -90,6 +97,7 @@ const App = () => (
               <BrowserRouter>
                 <CallProvider>
                   <ScrollToTop />
+                  <Suspense fallback={<PageLoading />}>
                   <Routes>
                     <Route path="/auth/login" element={<Login />} />
                     <Route path="/auth/register" element={<Register />} />
@@ -121,6 +129,7 @@ const App = () => (
                     </Route>
                     <Route path="*" element={<NotFound />} />
                   </Routes>
+                  </Suspense>
                   <UpdatePrompt />
                 </CallProvider>
               </BrowserRouter>

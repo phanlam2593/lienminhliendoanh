@@ -42,7 +42,7 @@ import {
   Users,
 } from "lucide-react";
 import { CreateGroupDialog, GroupListSection } from "./GroupChat";
-import { AiAssistantRow } from "./AiAssistant";
+import { AiAssistantRow } from "@/components/LomiEntry";
 import { useOnlineUsers } from "@/lib/onlineUsers";
 import { linkifyContent, ChatLinkPreview } from "@/lib/linkPreview";
 import { useCall } from "@/lib/call";

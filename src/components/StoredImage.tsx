@@ -10,13 +10,14 @@ interface Props extends React.ImgHTMLAttributes<HTMLImageElement> {
 
 const MAX_AUTO_RETRIES = 2;
 
-export function StoredImage({ path, className, fallbackClassName, alt = "", ...rest }: Props) {
+export function StoredImage({ path, className, fallbackClassName, alt = "", loading = "lazy", decoding = "async", ...rest }: Props) {
   const [url, setUrl] = useState<string>("");
   const [err, setErr] = useState(false);
   const [retryKey, setRetryKey] = useState(0);
 
   useEffect(() => {
     let cancel = false;
+    let retryTimer: ReturnType<typeof setTimeout> | undefined;
     setErr(false);
     setUrl("");
     if (!path) return;
@@ -40,7 +41,7 @@ export function StoredImage({ path, className, fallbackClassName, alt = "", ...r
         return;
       }
       if (attemptsLeft > 0) {
-        setTimeout(() => {
+        retryTimer = setTimeout(() => {
           if (!cancel) void tryLoad(attemptsLeft - 1);
         }, 1200);
       } else {
@@ -50,6 +51,7 @@ export function StoredImage({ path, className, fallbackClassName, alt = "", ...r
     void tryLoad(MAX_AUTO_RETRIES);
     return () => {
       cancel = true;
+      clearTimeout(retryTimer);
     };
   }, [path, retryKey]);
 
@@ -85,5 +87,5 @@ export function StoredImage({ path, className, fallbackClassName, alt = "", ...r
     return <div className={cn("min-w-[64px] min-h-[64px] bg-muted animate-pulse", className)} />;
   }
 
-  return <img src={url} alt={alt} className={className} onError={() => setErr(true)} {...rest} />;
+  return <img src={url} alt={alt} loading={loading} decoding={decoding} className={className} onError={() => setErr(true)} {...rest} />;
 }

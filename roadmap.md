@@ -1,6 +1,7 @@
 # Công việc hiện tại
-- [x] Xác nhận nền b171d43b, đọc Tarot và chụp ảnh trước sửa.
-- [x] Nâng cấp không gian Tarot, chọn mở bài, lật tuần tự và xem lớn, giữ kết quả engine.
-- [x] Trình bày lời giải có sẵn, giữ cuộn chat và hỏi tiếp.
-- [x] Kiểm tra các kích thước, sáng/tối, giảm chuyển động, lỗi ảnh, lịch sử và thao tác liên tục.
-- [x] Chạy test liên quan, TypeScript/production build, ảnh sau và commit; không publish.
+- [x] Xác nhận b2dcb270, đọc luồng tải và đo web vitals thật (mẫu ít).
+- [x] Đo bundle và cold/warm start production trước tối ưu.
+- [x] Tách lối mở Lomi nhẹ, tải trang khi cần, giữ engine và offline.
+- [x] Tối ưu ảnh/cleanup có bằng chứng, kiểm tra request và cache.
+- [x] Đo sau tối ưu; kiểm tra điều hướng, Lomi/Tarot, offline/cập nhật và hồi quy.
+- [x] Lưu báo cáo số liệu, TypeScript/build, commit; không publish.

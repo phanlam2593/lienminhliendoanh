@@ -36,6 +36,7 @@ export default defineConfig(({ mode }) => ({
         // khiến navigation bị phục vụ cache-first từ snapshot HTML lúc build và không bao
         // giờ thấy bản mới. Để HTML luôn đi qua NetworkFirst bên dưới, và offline rơi về
         // /offline.html (đã có trong includeAssets nên vẫn được precache).
+        navigateFallback: null,
         globPatterns: ["**/*.{js,css,ico,png,svg,webp,woff2}"],
         // 60 sticker (~17MB) KHÔNG precache lúc cài SW (tốn data 4G lần đầu mở app) —
         // vẫn được cache khi dùng qua runtimeCaching "lmld-images" bên dưới.
@@ -46,8 +47,13 @@ export default defineConfig(({ mode }) => ({
         skipWaiting: true,
         runtimeCaching: [
           {
-            urlPattern: ({ url, sameOrigin }) => sameOrigin && /\.(?:js|css|woff2?)$/.test(url.pathname),
-            handler: "StaleWhileRevalidate",
+            urlPattern: ({ request, url, sameOrigin }) => sameOrigin && request.mode === "navigate" && !url.pathname.startsWith("/~oauth"),
+            handler: "NetworkFirst",
+            options: { cacheName: "lmld-pages", networkTimeoutSeconds: 3, cacheableResponse: { statuses: [200] } },
+          },
+          {
+            urlPattern: ({ url, sameOrigin }) => sameOrigin && /^\/assets\/.+-[a-zA-Z0-9_-]+\.(?:js|css|woff2?)$/.test(url.pathname),
+            handler: "CacheFirst",
             options: {
               cacheName: "lmld-static",
               expiration: { maxEntries: 120, maxAgeSeconds: 60 * 60 * 24 * 30 },

@@ -73,7 +73,7 @@ import {
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { timeAgo } from "@/lib/time";
 import { LoadingState } from "@/components/LoadingState";
-import { openLomi } from "@/pages/AiAssistant";
+import { openLomi } from "@/components/LomiEntry";
 type View = "menu" | "personal" | "business" | "settings";
 
 export default function Profile() {

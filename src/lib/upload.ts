@@ -100,6 +100,7 @@ export async function uploadAudio(file: File | Blob, folder = "voice", ownerId?:
 }
 
 const cache = new Map<string, string>();
+const pending = new Map<string, Promise<string>>();
 
 // Ảnh mặc định nằm trong bucket "uploads". Nếu path có tiền tố "<bucket>/" của một bucket
 // khác đã được khai báo ở đây (vd "avatars/..." dùng cho avatar tài khoản test) thì ký URL
@@ -116,8 +117,14 @@ export async function getSignedUrl(path: string): Promise<string> {
     bucket = prefix;
     key = path.slice(prefix.length + 1);
   }
-  const { data, error } = await supabase.storage.from(bucket).createSignedUrl(key, 60 * 60 * 24 * 7);
-  if (error || !data) return "";
-  cache.set(path, data.signedUrl);
-  return data.signedUrl;
+  if (pending.has(path)) return pending.get(path)!;
+  const request = (async () => {
+    const { data, error } = await supabase.storage.from(bucket).createSignedUrl(key, 60 * 60 * 24 * 7);
+    if (error || !data) return "";
+    cache.set(path, data.signedUrl);
+    return data.signedUrl;
+  })();
+  pending.set(path, request);
+  try { return await request; }
+  finally { pending.delete(path); }
 }

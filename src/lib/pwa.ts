@@ -11,10 +11,13 @@ const SW_URL = "/sw.js";
 const VAPID_PUBLIC_KEY = "BHFzPpiSJBKk1OYCSIoxgwsjbBuGUsftLmhFcmvcAyl4EBtYK7DKp2QdLBuMS-4I8Z0-oqxYB66nPWs01hzZnIs";
 const PUSH_ASK_KEY = "lmld:push-asked";
 
-function isPreviewHost(hostname: string): boolean {
-  if (hostname.startsWith("id-preview--") || hostname.startsWith("preview--")) return true;
+export function isPreviewHost(hostname: string): boolean {
+  const host = hostname.toLowerCase();
+  const platformDomain = /\.(?:lovable\.app|gpt-eng\.com|gptengineer\.run)$/.test(host);
+  const label = host.split(".")[0];
+  if (platformDomain && (/^(?:id-preview|preview)(?:-[a-z0-9]+)?--.+$/.test(label) || /^project--.+-dev$/.test(label))) return true;
   const previewSuffixes = ["lovableproject.com", "lovableproject-dev.com", "beta.lovable.dev"];
-  return previewSuffixes.some((s) => hostname === s || hostname.endsWith("." + s));
+  return previewSuffixes.some(s => host === s || host.endsWith("." + s));
 }
 
 async function unregisterMatching() {
@@ -250,8 +253,10 @@ function shouldShowInstallBanner(): boolean {
 export function initInstallPrompt(onShow: (canPromptNative: boolean) => void) {
   if (typeof window === "undefined") return;
 
+  let disposed = false;
   const guardedShow = async (canPrompt: boolean) => {
     await whenWelcomeDone();
+    if (disposed) return;
     if (!shouldShowInstallBanner()) return;
     onShow(canPrompt);
   };
@@ -260,17 +265,24 @@ export function initInstallPrompt(onShow: (canPromptNative: boolean) => void) {
   // dùng từng bấm "Để sau") — để nút "Cài app" trong trang Cài đặt vẫn dùng được về sau.
   // (sự kiện đã bắt sớm ở trên — đây chỉ hiện banner)
   if (deferredInstallPrompt) void guardedShow(true);
-  window.addEventListener("beforeinstallprompt", () => void guardedShow(true));
+  const onPrompt = () => void guardedShow(true);
+  window.addEventListener("beforeinstallprompt", onPrompt);
 
-  window.addEventListener("appinstalled", () => {
+  const onInstalled = () => {
     deferredInstallPrompt = null;
     window.dispatchEvent(new Event("lmld:install-available"));
-  });
+  };
+  window.addEventListener("appinstalled", onInstalled);
 
   // iOS doesn't fire beforeinstallprompt — show banner anyway after a short delay
-  if (isIOSDevice() && !isStandalone()) {
-    setTimeout(() => void guardedShow(false), 2000);
-  }
+  const timer = isIOSDevice() && !isStandalone()
+    ? setTimeout(() => void guardedShow(false), 2000) : undefined;
+  return () => {
+    disposed = true;
+    clearTimeout(timer);
+    window.removeEventListener("beforeinstallprompt", onPrompt);
+    window.removeEventListener("appinstalled", onInstalled);
+  };
 }
 
 export async function triggerInstall(): Promise<boolean> {
