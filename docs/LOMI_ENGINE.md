@@ -582,4 +582,6 @@ ViTurn chưa thành khung thống nhất cho toàn bộ câu trả lời; nhiề
 
 ### Kiểm tra trình duyệt trong mốc
 
-Chat tám lượt ở 1280×1800 và 390×844: đổi người, xin góp ý, quay lại nghe, sửa nhu cầu theo thời gian, chuyển sang FAQ, nguy hiểm trong lời dẫn và reload giữ lịch sử. Đạt sau khi sửa điều kiện đề cử góp ý. Đối chứng: nghe nhạc/chia sẻ vị trí không bật lắng nghe; câu đau đầu vẫn giữ bên trái; câu hỏi ngày trong Tarot giữ nguyên lá và ngày rút, không tạo lượt mới. Tất cả dùng phiên/dữ liệu giả lập, chặn HTTP ngoài và WebSocket; không ghi thử nghiệm vào production, không có lỗi runtime hay lượt gọi AI trong các ca đã thử. Đây không phải kiểm tra điện thoại thật hay rà soát mọi luồng của ứng dụng.
+Chat mười lượt ở 1280×1800 và 390×844: đổi người, xin góp ý, quay lại nghe, sửa nhu cầu theo thời gian, chuyển sang FAQ, nguy hiểm trong lời dẫn và reload giữ lịch sử. Đạt sau khi sửa điều kiện đề cử góp ý. Đối chứng: nghe nhạc/chia sẻ vị trí không bật lắng nghe; câu đau đầu vẫn giữ bên trái; câu hỏi ngày trong Tarot giữ nguyên lá và ngày rút, không tạo lượt mới. Tất cả dùng phiên/dữ liệu giả lập, chặn HTTP ngoài và WebSocket; không ghi thử nghiệm vào production, không có lỗi runtime hay lượt gọi AI trong các ca đã thử. Đây không phải kiểm tra điện thoại thật hay rà soát mọi luồng của ứng dụng.
+
+Trong mẫu kiểm tra lời kể về mẹ có nguy cơ tự hại, cảnh báo vẫn dùng ngôi “bạn”. Mốc này giữ cảnh báo và số hỗ trợ, không sửa lớp an toàn; tiêu chí số hỗ trợ không chứng nhận xưng hô đúng hay chất lượng xử lý khủng hoảng đầy đủ.
