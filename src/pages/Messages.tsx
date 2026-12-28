@@ -917,6 +917,13 @@ export function MessagesInbox() {
 const MSG_PAGE_SIZE = 50;
 
 export function MessagesThread() {
+  const { id } = useParams();
+  const { user } = useAuth();
+  // Không mang ảnh chờ gửi, người nhận hoặc trạng thái chặn sang cuộc trò chuyện kế.
+  return <ThreadContent key={JSON.stringify([user?.id, id])} />;
+}
+
+function ThreadContent() {
   const { id = "" } = useParams();
   const { user, isApproved, isAdmin, loading: authLoading } = useAuth();
   const { t, lang } = useLanguage();
@@ -927,7 +934,7 @@ export function MessagesThread() {
   const partnerOnline = onlineUsers.has(id);
 
   const handleCall = () => {
-    if (!partner || partner.id === user?.id) return;
+    if (!partner || partner.id !== id || partner.id === user?.id || iBlockedThem !== false) return;
     if (!partnerOnline) {
       toast(t("call.offline"));
       return;
@@ -935,7 +942,7 @@ export function MessagesThread() {
     startCall({ id: partner.id, full_name: partner.full_name, avatar_url: partner.avatar_url });
   };
   const handleVideoCall = () => {
-    if (!partner || partner.id === user?.id) return;
+    if (!partner || partner.id !== id || partner.id === user?.id || iBlockedThem !== false) return;
     if (!partnerOnline) {
       toast(t("call.offline"));
       return;
@@ -958,6 +965,9 @@ export function MessagesThread() {
   const [uploading, setUploading] = useState(false);
   const voice = useVoiceRecorder(() => toast.error(t("chat.micDenied")));
   const [pendingImage, setPendingImage] = useState<{ file: File; previewUrl: string } | null>(null);
+  useEffect(() => {
+    if (pendingImage) return () => URL.revokeObjectURL(pendingImage.previewUrl);
+  }, [pendingImage]);
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
   msgIdsRef.current = msgs.map((m) => m.id);
   const [partnerIsAdmin, setPartnerIsAdmin] = useState(false);
@@ -967,7 +977,7 @@ export function MessagesThread() {
   const [reactions, setReactions] = useState<Record<string, Record<string, string[]>>>({});
   const [reactionPickerFor, setReactionPickerFor] = useState<string | null>(null);
   const [replyingTo, setReplyingTo] = useState<Message | null>(null);
-  const [iBlockedThem, setIBlockedThem] = useState(false);
+  const [iBlockedThem, setIBlockedThem] = useState<boolean | null>(null);
   const [blockMenuOpen, setBlockMenuOpen] = useState(false);
   const [confirmBlockOpen, setConfirmBlockOpen] = useState(false);
   // Kết nối Quẹt với người này (nếu có) → mục "Huỷ kết nối" trong menu ⋯ (26/09).
@@ -1177,7 +1187,7 @@ export function MessagesThread() {
       .eq("blocker_id", user.id)
       .eq("blocked_id", id)
       .maybeSingle()
-      .then(({ data }) => setIBlockedThem(!!data));
+      .then(({ data, error }) => setIBlockedThem(error ? null : !!data));
     supabase
       .from("message_mutes")
       .select("id")
@@ -1356,7 +1366,6 @@ export function MessagesThread() {
     return <div className="p-8 text-center text-sm text-muted-foreground">{t("community.needApproval")}</div>;
 
   const cancelPendingImage = () => {
-    if (pendingImage) URL.revokeObjectURL(pendingImage.previewUrl);
     setPendingImage(null);
   };
 
@@ -1442,7 +1451,6 @@ export function MessagesThread() {
         if (data) setMsgs((prev) => (prev.some((m) => m.id === data.id) ? prev : [...prev, data as Message]));
         setReplyingTo(null);
         setTimeout(() => scrollToBottom(true), 50);
-        URL.revokeObjectURL(pendingImage.previewUrl);
         setPendingImage(null);
       } catch (e: any) {
         toast.error(e?.code === "42501" ? t("chat.cannotSendTo") : e.message || t("chat.sendImageFail"));
@@ -1655,7 +1663,7 @@ export function MessagesThread() {
           <div className="font-semibold text-sm truncate hover:text-primary">{partner?.full_name || "…"}</div>
           {partner && <MemberLevelBadge points={(partner as any).points ?? 0} isAdmin={partnerIsAdmin} />}
         </button>
-        {partner && partner.id !== user.id && (
+        {partner && partner.id === id && partner.id !== user.id && iBlockedThem === false && (
           <>
             <button
               onClick={handleCall}
@@ -1988,18 +1996,9 @@ export function MessagesThread() {
                           </div>
                           <div className="text-[11px] text-muted-foreground">{sub}</div>
                         </div>
-                        {partner && (
+                        {partner && partner.id === id && iBlockedThem === false && (
                           <button
-                            onClick={() =>
-                              startCall(
-                                {
-                                  id: partner.id,
-                                  full_name: partner.full_name,
-                                  avatar_url: partner.avatar_url,
-                                },
-                                { video: isVideo },
-                              )
-                            }
+                            onClick={isVideo ? handleVideoCall : handleCall}
                             className="ml-1 text-xs font-semibold text-primary shrink-0"
                           >
                             {t("call.inline.callBack")}

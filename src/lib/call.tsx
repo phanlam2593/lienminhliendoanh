@@ -1,3 +1,4 @@
+import { changeCamera, mediaErrorKey } from "./callMedia";
 import { createContext, useContext, useEffect, useRef, useState, ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
@@ -147,6 +148,9 @@ export function CallProvider({ children }: { children: ReactNode }) {
   const nav = useNavigate();
   const [state, setState] = useState<CallState>({ status: "idle" });
   const [muted, setMuted] = useState(false);
+  const switching = useRef<MediaStream | null>(null);
+  const [changingCamera, setChangingCamera] = useState(false);
+  const mediaGeneration = useRef(0);
   const [cameraOff, setCameraOff] = useState(false);
   const [speakerOn, setSpeakerOn] = useState(false);
   const [mainView, setMainView] = useState<"remote" | "local">("remote");
@@ -190,6 +194,9 @@ export function CallProvider({ children }: { children: ReactNode }) {
   };
 
   const cleanupCall = () => {
+    mediaGeneration.current++;
+    switching.current = null;
+    setChangingCamera(false);
     clearRingTimeout();
     ringtone.stop();
     if (durationTimerRef.current) {
@@ -362,15 +369,19 @@ export function CallProvider({ children }: { children: ReactNode }) {
   // nếu bị từ chối/lỗi thì HUỶ CUỘC GỌI LUÔN, không âm thầm lùi về gọi thoại (để
   // người dùng biết rõ vì sao và có thể thử lại đúng ý mình).
   const getMedia = async (video: boolean): Promise<MediaStream | null> => {
+    const generation = mediaGeneration.current;
     try {
       const stream = await navigator.mediaDevices.getUserMedia({
         audio: true,
         video: video ? { facingMode: facingModeRef.current } : false,
       });
-      localStreamRef.current = stream;
+      if (generation !== mediaGeneration.current) {
+        stream.getTracks().forEach(tr => tr.stop());
+        return null;
+      }
       return stream;
-    } catch {
-      toast.error(video ? t("call.cameraDenied") : t("call.micDenied"));
+    } catch (error) {
+      if (generation === mediaGeneration.current) toast.error(t(mediaErrorKey(error, video)));
       return null;
     }
   };
@@ -399,6 +410,7 @@ export function CallProvider({ children }: { children: ReactNode }) {
         return;
       }
 
+      localStreamRef.current = stream;
       amICallerRef.current = !isAnswering;
       stateRef.current = { status: "calling", callId, peer, video: isVideo };
       setState({ status: "calling", callId, peer, video: isVideo });
@@ -492,6 +504,7 @@ export function CallProvider({ children }: { children: ReactNode }) {
       return;
     }
 
+    localStreamRef.current = stream;
     const iceServers = await getIceServers();
     if (!alive()) {
       stream.getTracks().forEach((tr) => tr.stop());
@@ -582,44 +595,40 @@ export function CallProvider({ children }: { children: ReactNode }) {
 
   const toggleCamera = () => {
     const stream = localStreamRef.current;
-    if (!stream) return;
-    const next = !cameraOff;
-    stream.getVideoTracks().forEach((tr) => (tr.enabled = !next));
-    setCameraOff(next);
+    if (!stream || switching.current) return;
+    const track = stream.getVideoTracks()[0];
+    if (!track || track.readyState === "ended") return void switchCamera();
+    track.enabled = !track.enabled;
+    setCameraOff(!track.enabled);
   };
 
-  // Đổi camera trước/sau: xin lại getUserMedia với facingMode ngược lại rồi
-  // replaceTrack ngay trên sender hiện có — tránh phải tái đàm phán SDP (renegotiation)
-  // giữa chừng cuộc gọi, vốn có thể làm rớt kết nối đang chạy.
   const switchCamera = async () => {
     const stream = localStreamRef.current;
     const pc = pcRef.current;
-    const oldTrack = stream?.getVideoTracks()[0];
-    if (!stream || !pc || !oldTrack) return;
-    const nextFacingMode = facingModeRef.current === "user" ? "environment" : "user";
-    // Dừng camera CŨ trước khi xin camera MỚI — đa số máy (đặc biệt Android) chỉ cho 1
-    // MediaStream giữ camera cùng lúc; xin stream mới khi cái cũ còn "sống" sẽ lỗi
-    // (NotReadableError/OverconstrainedError), bị hứng nhầm vào catch chung và hiện
-    // sai thành "cần quyền camera" dù quyền đã cấp từ trước (case Kir báo r27).
-    oldTrack.stop();
-    stream.removeTrack(oldTrack);
+    if (!stream || !pc || switching.current) return;
+    const current = () => localStreamRef.current === stream && pcRef.current === pc;
+    switching.current = stream;
+    setChangingCamera(true);
     try {
-      const newStream = await navigator.mediaDevices.getUserMedia({
-        audio: false,
-        video: { facingMode: nextFacingMode },
-      });
-      const newTrack = newStream.getVideoTracks()[0];
-      if (!newTrack) return;
-      facingModeRef.current = nextFacingMode;
-      const sender = pc.getSenders().find((s) => s.track?.kind === "video");
-      if (sender) await sender.replaceTrack(newTrack);
-      stream.addTrack(newTrack);
+      const result = await changeCamera(stream, pc, facingModeRef.current, current);
+      if (!result || !current()) return;
+      facingModeRef.current = result.facing;
+      setCameraOff(!stream.getVideoTracks()[0].enabled);
+      if (!result.switched) toast.error(t("call.cameraUnavailable"));
       if (localVideoRef.current) {
         localVideoRef.current.srcObject = stream;
         void localVideoRef.current.play().catch(() => {});
       }
-    } catch {
-      toast.error(t("call.cameraDenied"));
+    } catch (error) {
+      if (current()) {
+        setCameraOff(!stream.getVideoTracks().some(tr => tr.enabled && tr.readyState === "live"));
+        toast.error(t(mediaErrorKey(error,true)));
+      }
+    } finally {
+      if (switching.current === stream) {
+        switching.current = null;
+        setChangingCamera(false);
+      }
     }
   };
 
@@ -870,6 +879,7 @@ export function CallProvider({ children }: { children: ReactNode }) {
     // Đóng tab / thoát hẳn app giữa cuộc gọi → báo bên kia kết thúc ngay (trước đây họ phải chờ
     // ~30 giây tới khi kết nối tự rớt) và ghi nhật ký.
     const onPageHide = () => {
+      mediaGeneration.current++;
       if (stateRef.current.status !== "idle") endCall(true, "hangup");
     };
     window.addEventListener("pagehide", onPageHide);
@@ -952,7 +962,11 @@ export function CallProvider({ children }: { children: ReactNode }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [canReceiveCalls, user?.id]);
 
-  useEffect(() => () => cleanupCall(), []);
+  useEffect(() => () => {
+    cleanupCall();
+    setState({ status: "idle" });
+    blockedIdsRef.current.clear();
+  }, [user?.id]);
 
   // Gắn lại stream vào thẻ <video> mỗi khi state đổi — đảm bảo chắc chắn dù thẻ
   // <video> chỉ được mount SAU khi stream đã có sẵn (thứ tự mount/ontrack không cố
@@ -1085,6 +1099,7 @@ export function CallProvider({ children }: { children: ReactNode }) {
               )}
               {isVideoMode && (
                 <button
+                  disabled={changingCamera}
                   onClick={toggleCamera}
                   className={`w-14 h-14 rounded-full grid place-items-center shadow active:scale-95 ${
                     cameraOff ? "bg-accent text-foreground" : "bg-white/20 text-white backdrop-blur"
@@ -1103,6 +1118,7 @@ export function CallProvider({ children }: { children: ReactNode }) {
               </button>
               {isVideoMode && (
                 <button
+                  disabled={changingCamera || cameraOff}
                   onClick={switchCamera}
                   className="w-14 h-14 rounded-full grid place-items-center shadow active:scale-95 bg-white/20 text-white backdrop-blur"
                   aria-label={t("call.switchCamera")}
