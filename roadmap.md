@@ -1,4 +1,7 @@
 # Công việc hiện tại
+- [ ] Đo baseline turnbench và bốn benchmark; cố định bộ 300 tình huống tổng hợp tách dev/holdout.
+- [ ] Hoàn thành mốc phân vai và nhu cầu hỗ trợ qua ViTurn đến lời đáp chat; giữ an toàn và không đổi UI.
+- [ ] Đo lại, regression toàn bộ, TypeScript/build và báo cáo bundle; không publish.
 - [x] Xác nhận 8f4951c6; lập bảng luồng dữ liệu Lomi (trên máy / gửi máy chủ / ai xem / cách xoá).
 - [x] Che email và dãy số dài trước khi câu chat rời máy; tách lựa chọn giao diện theo tài khoản; sửa lời mô tả riêng tư cho đúng hành vi.
 - [x] Test hồi quy, thử đổi tài khoản / làm mới / mất mạng / xoá lịch sử bằng tài khoản giả lập; build và offline trên bản mới.

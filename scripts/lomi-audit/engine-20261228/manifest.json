@@ -1,0 +1,10 @@
+{
+  "baseline": "cb3cb4a9",
+  "cases": 300,
+  "split": {
+    "dev.json": "5c2bb8b39be8c9241dc9d5ecfe1a0ced9d70f8d028ff8b52f29be3da8e0afaa8",
+    "holdout.json": "2f72e456850df2d1eceda15426c9b68cdf7c3ea13cccf84f11c19885996edf0a"
+  },
+  "scoring": "scoring.ts",
+  "note": "Synthetic internal holdout, not external independent evaluation. Frozen before engine changes."
+}
