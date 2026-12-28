@@ -2689,6 +2689,7 @@ export function AiChat({
       item: priorTurn.faqId ?? priorTurn.heart ?? priorTurn.health?.label ?? lastReading?.question,
       choices, selectedItems: priorTurn.faqSelected, selected: priorTurn.faqId ? choices?.findIndex(x => exactFaq(x)?.id === priorTurn.faqId) : undefined,
       subject: priorTurn.about?.text, heartTheme: priorTurn.heart, listening: priorTurn.heartListen, risk: !!priorTurn.risk,
+      specialized: !!(priorTurn.rel || priorTurn.thread || priorTurn.harm),
     }, !!topicMessage);
     let q = turn?.doc.canon ?? (en ? expandTeen(raw) : senseCanon(expandTeen(raw)));
     // 11/11 (kiểm toán Lovable, P0-8): "Em đang bầu ba tháng mà thèm trà sữa, uống có ảnh hưởng thai không ạ?" — hai vế là MỘT câu hỏi

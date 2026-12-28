@@ -14,6 +14,8 @@ export type TurnContext = {
   selectedItems?: number[];
   listening?: boolean;
   heartTheme?: string;
+  /** Có mạch quan hệ / câu chuyện chuyên biệt cần giữ dữ kiện riêng. */
+  specialized?: boolean;
   subject?: string;
   risk?: boolean;
 };

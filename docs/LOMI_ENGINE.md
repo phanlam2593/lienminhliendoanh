@@ -556,7 +556,7 @@ Tiếp tục từ `cb3cb4a9`; bộ đo mới được lưu riêng tại `ace9c82
 - Phủ định kép cùng một nhu cầu (“không phải không muốn được tư vấn”) bị coi như từ chối lời khuyên. Chỉ xét lại cực tính trong phạm vi nhu cầu hỗ trợ; không sửa câu gốc hay phủ định y khoa.
 - `lomiTurnRouter` chỉ đề cử góp ý khi lượt trước có `listening`. Dù ViTurn đã nhận đúng người và ý định, câu xin góp ý rõ ràng sau một câu tâm sự thông thường vẫn rơi về luồng cũ và bị chữ “muốn tâm sự” của người khác giành. Cho phép bằng chứng xin góp ý rõ ràng ở lượt hiện tại trong chủ đề đã có, giữ các điều kiện chủ thể/lĩnh vực và toàn bộ cửa an toàn.
 
-Các thay đổi dùng khung ViTurn và bộ đề cử hiện có, không thêm nhánh trả lời riêng cho từng câu trong `send()`. Lời khuyên lấy từ `supportReply`/kho tâm sự hiện hữu. Chỉ ba file runtime thay đổi.
+Các thay đổi dùng khung ViTurn và bộ đề cử hiện có, không thêm nhánh trả lời riêng cho từng câu trong `send()`. Lời khuyên lấy từ `supportReply`/kho tâm sự hiện hữu. Bản bổ sung sau regression dùng 5 file runtime: viSpeaker, viSupport, viTurn, lomiTurnRouter và phần tạo ViTurn trong AiAssistant; không sửa JSX hay UI.
 
 ### Dữ liệu cố định và giới hạn chấm
 
@@ -585,3 +585,9 @@ ViTurn chưa thành khung thống nhất cho toàn bộ câu trả lời; nhiề
 Chat mười lượt ở 1280×1800 và 390×844: đổi người, xin góp ý, quay lại nghe, sửa nhu cầu theo thời gian, chuyển sang FAQ, nguy hiểm trong lời dẫn và reload giữ lịch sử. Đạt sau khi sửa điều kiện đề cử góp ý. Đối chứng: nghe nhạc/chia sẻ vị trí không bật lắng nghe; câu đau đầu vẫn giữ bên trái; câu hỏi ngày trong Tarot giữ nguyên lá và ngày rút, không tạo lượt mới. Tất cả dùng phiên/dữ liệu giả lập, chặn HTTP ngoài và WebSocket; không ghi thử nghiệm vào production, không có lỗi runtime hay lượt gọi AI trong các ca đã thử. Đây không phải kiểm tra điện thoại thật hay rà soát mọi luồng của ứng dụng.
 
 Trong mẫu kiểm tra lời kể về mẹ có nguy cơ tự hại, cảnh báo vẫn dùng ngôi “bạn”. Mốc này giữ cảnh báo và số hỗ trợ, không sửa lớp an toàn; tiêu chí số hỗ trợ không chứng nhận xưng hô đúng hay chất lượng xử lý khủng hoảng đầy đủ.
+
+### Regression phát hiện mạch chuyên biệt bị giành
+
+Lần chạy đầy đủ đầu tiên: 171 file đạt, 2 file không đạt, 2 file bỏ qua; 5.973 test đạt, 2 test lỗi và 84 test bỏ qua. Một lỗi là câu xin lời khuyên trong mạch tình cảm mất trường `rel` vì đi vào lời khuyên tâm sự chung. Thêm cờ `specialized` vào TurnContext từ `rel/thread/harm` của tin trước; bằng chứng xin góp ý mới không thay mạch chuyên biệt khi chưa bật lắng nghe. Cờ chỉ sống trong lượt, không phải trường lưu trữ mới. Giữ nguyên test hội thoại cũ, bổ sung đối chứng bộ chọn.
+
+Test còn lại, `lomiCopy`, đòi nút Sao chép của tin Lomi ẩn trước/sau khi chép. Source baseline cb3cb4a9 đã luôn hiện nút cho tin assistant sau nâng cấp chat trước đây. Không sửa UI để làm test đạt, không tự đổi kỳ vọng test cũ; đang chờ Kir cho phép cập nhật riêng test không khớp baseline. Benchmark engine và dữ liệu cố định không thay đổi.

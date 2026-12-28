@@ -106,7 +106,7 @@ export function nominateTurn(turn: ViTurn, busy: boolean, opening = !turn.previo
       // lượt trước chưa bật chế độ nghe. Không để lời dẫn của người khác
       // giành quyền trả lời chỉ vì trạng thái cũ thiếu cờ listening.
       if (request && theme && !changed && !theme.startsWith("ev:") &&
-          (request.mode === "listen" || (request.mode === "advice" && (previous.listening || request.explicit)))) {
+          (request.mode === "listen" || (request.mode === "advice" && (previous.listening || (request.explicit && !previous.specialized))))) {
         offer("heart", "support-mode", .97, {kind:"support", mode:request.mode, theme, evidence:request.mixed ? request.evidence : turn.main.text}, request.evidence);
       } else if (emotion.mode === "listen" && request?.mode !== "advice")
         offer("heart", "listen", .94, {kind:"listen"});

@@ -53,6 +53,13 @@ it("lời xin góp ý rõ ràng không cần lượt trước phải ở chế �
   expect(decideTurn(turn, true, false)).toMatchObject({ kind: "support", mode: "advice", theme: "work" });
 });
 
+it("không thay mạch quan hệ chuyên biệt bằng lời khuyên chung", () => {
+  for (const q of ["Mình nên làm gì bây giờ?", "Mẹ tôi chỉ muốn tâm sự và tôi cần lời khuyên"]) {
+    const turn = understandTurn(q, q, parseVi(q), { ...previous, listening: false, specialized: true });
+    expect(decideTurn(turn, true, false)?.kind).not.toBe("support");
+  }
+});
+
 it("chuyện cũ không xóa yêu cầu hiện tại ở cùng vế", () => {
   const q = "Lúc trước tôi chỉ muốn kể giờ tôi cần bạn góp ý";
   expect(supportRequest(q)).toMatchObject({ mode: "advice", speaker: "self" });
