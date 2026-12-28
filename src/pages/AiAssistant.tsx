@@ -796,6 +796,11 @@ export function AiChat({
     if (looksEnglish(rawNow)) return null;
     // Giữ đúng câu người dùng chọn trong danh sách hướng dẫn.
     if (reply.faqId && (exactFaq(rawNow) ?? specificFaq(rawNow))?.id === reply.faqId) return null;
+    // Bộ chọn đã giải tham chiếu theo menu. Bộ phân loại câu đơn
+    // không có menu nên không thể đánh giá lại lựa chọn này.
+    const menu = prevA?.routed === "faq-pair" ? prevA.quick : prevA?.faqScope;
+    if (reply.faqId && menu && reply.faqScope === menu &&
+        menu.some(label => exactFaq(label)?.id === reply.faqId)) return null;
     if (reply.routed === "faq-pair") return null;
     const ctV = rawNow.trim().split(/\s+/).length <= 40 ? readVi(rawNow).sig.classification() : null;
     const curV = layerOf(reply as unknown as Record<string, unknown> & { content: string });

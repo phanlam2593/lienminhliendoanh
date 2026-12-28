@@ -81,6 +81,7 @@ export type Turn = {
   tarotCard?: boolean;
   biz?: unknown;
   faqId?: string;
+  faqScope?: string[];
   unk?: string;
   unkKey?: string;
   issue?: string;

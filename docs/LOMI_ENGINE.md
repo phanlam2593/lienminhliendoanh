@@ -602,3 +602,11 @@ ViSupport ghi nhận dấu hiệu người nhận (được khuyên, cần lời
 - Turnbench độc lập không đổi. Đúng lớp 96/135 (94/135 sau loại phản hồi yêu cầu gõ dấu khỏi tử số), sai trả thẳng 25/135 (7/135 sau loại yêu cầu gõ dấu), hỏi lại phù hợp 5/7, nhớ mạch 29/31. Sai trả thẳng là chỉ báo gần đúng, không đo độ tự tin thực tế.
 - Nút chép nhanh của Lomi giữ biểu tượng và tên truy cập thường trực, chạm tin để mở nhãn chữ. Cả hai bộ test sao chép cũ đạt, không đổi kỳ vọng.
 - Vitest --retry=1 đạt 5.988, bỏ qua 84. TypeScript và production build đạt, còn cảnh báo chunk trên 500 kB.
+
+### Sau 36c1e28e — lựa chọn FAQ theo người nói
+
+Khi đang xem FAQ, ViTurn có thể đọc lựa chọn từ vế của người dùng nếu mọi vế khác là lời của người khác. Giữ nguyên văn cho kiểm tra nguy hiểm. ViReference xử lý cụm thứ tự trước khi tách liên từ, để “cuối cùng” không bị cắt đôi. VetoOf giữ câu trả lời có mã FAQ thuộc đúng danh sách mà bộ chọn vừa sử dụng. Không dựa vào bộ phân loại câu đơn để phủ quyết tham chiếu đã giải được.
+
+- Turnscope 55/60 → 60/60 (FAQ 35/40 → 40/40). Năm lỗi cũ là cùng một cách nói trong năm danh sách. Test phát triển 3/10 → 10/10, bổ sung ca an toàn thành 11/11.
+- Không đổi điểm dev và holdout nội bộ (150/150 mỗi phần), support 52/52, speaker 44/44, subset 32/32. Turnbench giữ 96/135 đúng lớp, 25/135 sai trả thẳng (7/135 khi loại yêu cầu gõ dấu), 5/7 hỏi lại hợp lý và 29/31 nhớ ngữ cảnh.
+- Regression có --retry=1 đạt 5.999, bỏ qua 84. Build đạt với cảnh báo chunk lớn. Sau khi bổ sung kiểu faqScope cho harness, TypeScript và 11 test mới đạt. Chưa suy luận được chủ thể trong mọi câu lược ngôi.
