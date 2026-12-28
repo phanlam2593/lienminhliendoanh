@@ -8,6 +8,7 @@ export type SupportRequest = {
   explicit: boolean;
   speaker: Speech["speaker"];
   mixed?: boolean;
+  recipient?: boolean;
 };
 
 const modes = /(?:^| )(lắng nghe|nghe|tâm sự|trút bầu tâm sự|chia sẻ|kể|an ủi|động viên|vỗ về|lời khuyên|khuyên|góp ý|tư vấn|gợi ý|giải pháp|hướng giải quyết|cách giải quyết|nên làm gì)(?= |$)/gu;
@@ -37,7 +38,13 @@ function inClause({text:part, speaker, person}: Speech): SupportRequest | undefi
   if (!desire.test(part) && !negative) return;
   if (negative && mode !== "advice") return;
   // Từ chối được khuyên không có nghĩa người nói muốn nghe giải pháp.
-  return { mode: negative ? "listen" : mode, explicit: !negative, evidence:part, person, speaker };
+  // “Muốn khuyên” là người cho, “muốn được khuyên” là người nhận.
+  // Chỉ dùng bằng chứng rõ khi chuyển hướng khỏi mạch đang kể.
+  const recipient = !negative && (
+    /(?:^| )(?:được|muốn bạn|cần bạn|nhờ bạn|muốn lomi|cần lomi|nhờ lomi)$/u.test(before) ||
+    /^(?:lời khuyên|giải pháp|hướng giải quyết|cách giải quyết|nên làm gì)$/u.test(word)
+  );
+  return { recipient, mode: negative ? "listen" : mode, explicit: !negative, evidence:part, person, speaker };
 }
 
 export function supportRequest(text: string, clauses = speechClauses(text)): SupportRequest | undefined {

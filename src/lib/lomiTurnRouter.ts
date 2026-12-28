@@ -5,6 +5,7 @@ import { healthishAsk } from "./lomiTriage";
 import { VN } from "./viMatch";
 import { exactFaq, faqChoice, matchFaqList, specificFaq, faqNeedOk, matchFaq, numFactHit, type Faq } from "./lomiFaq";
 import { selectIntent, type Candidate, type Layer } from "./lomiRouter";
+import type { SupportRequest } from "./viSupport";
 import type { ViTurn } from "./viTurn";
 
 // Chỉ tạo dữ liệu. Không sinh lời đáp, ghi lịch sử hay rút bài trong lúc đề cử.
@@ -12,8 +13,8 @@ type Action =
   | { kind: "faq"; faq: Faq; choices?: string[] }
   | { kind: "menu"; entries: Faq[]; choices?: string[]; indexes?: number[] }
   | { kind: "clarify"; choices: string[] }
-  | { kind: "support"; evidence: string; mode: "advice" | "listen"; theme: string }
-  | { kind: "other-support"; person: string }
+  | { kind: "support"; evidence: string; mode: SupportRequest["mode"]; theme: string }
+  | { kind: "other-support"; person: string; mode: SupportRequest["mode"] }
   | { kind: "listen" | "phatic" | "greet" | "legacy" };
 
 // Đồng thuận giữa bộ so khớp FAQ và bằng chứng về thao tác trong app.
@@ -98,16 +99,18 @@ export function nominateTurn(turn: ViTurn, busy: boolean, opening = !turn.previo
     const theme = previous?.heartTheme;
     const personal = !main.sig.app() && !main.sig.biz() && !main.sig.med() &&
       !main.sig.bodyPart() && !main.sig.search() && !main.sig.tarot() && !main.sig.cook();
-    if (personal && request?.person && request.mode === "listen" && request.explicit) {
-      offer("heart", "other-listener", .97, {kind:"other-support",person:request.person}, request.evidence);
+    if (personal && request?.person && request.explicit && (request.mode === "listen" || request.recipient)) {
+      offer("heart", "other-" + request.mode, .97, {kind:"other-support",person:request.person, mode:request.mode}, request.evidence);
     } else if (personal && !other && !request?.person) {
       const changed = theme && emotion.theme && theme !== emotion.theme && !["sad","tired","lonely","anxiety","overthink"].includes(emotion.theme);
       // Lời xin góp ý rõ ràng là bằng chứng ở lượt này, kể cả khi
       // lượt trước chưa bật chế độ nghe. Không để lời dẫn của người khác
       // giành quyền trả lời chỉ vì trạng thái cũ thiếu cờ listening.
       if (request && theme && !changed && !theme.startsWith("ev:") &&
-          (request.mode === "listen" || (request.mode === "advice" && (previous.listening || (request.explicit && !previous.specialized))))) {
-        offer("heart", "support-mode", .97, {kind:"support", mode:request.mode, theme, evidence:request.mixed ? request.evidence : turn.main.text}, request.evidence);
+          (request.mode === "listen" ||
+           (request.mode === "comfort" && request.recipient && !previous.specialized) ||
+           (request.mode === "advice" && (previous.listening || (request.explicit && !previous.specialized))))) {
+        offer("heart", "support-mode", .97, {kind:"support", mode:request.mode, theme, evidence:request.mixed || request.mode === "comfort" ? request.evidence : turn.main.text}, request.evidence);
       } else if (emotion.mode === "listen" && request?.mode !== "advice")
         offer("heart", "listen", .94, {kind:"listen"});
     }

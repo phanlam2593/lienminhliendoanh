@@ -591,3 +591,14 @@ Trong mẫu kiểm tra lời kể về mẹ có nguy cơ tự hại, cảnh báo
 Lần chạy đầy đủ đầu tiên: 171 file đạt, 2 file không đạt, 2 file bỏ qua; 5.973 test đạt, 2 test lỗi và 84 test bỏ qua. Một lỗi là câu xin lời khuyên trong mạch tình cảm mất trường `rel` vì đi vào lời khuyên tâm sự chung. Thêm cờ `specialized` vào TurnContext từ `rel/thread/harm` của tin trước; bằng chứng xin góp ý mới không thay mạch chuyên biệt khi chưa bật lắng nghe. Cờ chỉ sống trong lượt, không phải trường lưu trữ mới. Giữ nguyên test hội thoại cũ, bổ sung đối chứng bộ chọn.
 
 Test còn lại, `lomiCopy`, đòi nút Sao chép của tin Lomi ẩn trước/sau khi chép. Source baseline cb3cb4a9 đã luôn hiện nút cho tin assistant sau nâng cấp chat trước đây. Không sửa UI để làm test đạt, không tự đổi kỳ vọng test cũ; đang chờ Kir cho phép cập nhật riêng test không khớp baseline. Benchmark engine và dữ liệu cố định không thay đổi.
+
+### Tiếp nối 2f02af1d — người nhận hỗ trợ
+
+ViSupport ghi nhận dấu hiệu người nhận (được khuyên, cần lời khuyên…) trong vế đang xét. Bộ chọn dùng dấu hiệu này để phân biệt người xin an ủi và người đang giúp người thân. Trong mạch tâm sự thông thường, lời xin được an ủi đi qua supportReply đến comfortReply, giữ chủ đề và chế độ nghe. Nếu người thân cần góp ý hay an ủi, hỏi lại theo người và nhu cầu, không lấy chuyện cũ của người dùng làm lời khuyên. Chưa giải quyết mọi trường hợp lược chủ ngữ, tên riêng hoặc nhiều người nhận. Giữ các cổng an toàn trên nguyên văn.
+
+Đối chứng trước → sau, giữ nguyên dữ liệu và tiêu chí chấm:
+- 11 ca mới đầu tiên 4/11 → 11/11. Thêm một hội thoại kiểm tra đổi người thân sau sửa, tổng 12/12. Đây là kiểm thử phát triển.
+- Nội bộ dev 150/150 → 150/150, holdout 150/150 → 150/150. Turnscope giữ 55/60 (FAQ 35/40), support 52/52, speaker 44/44, subset 32/32.
+- Turnbench độc lập không đổi. Đúng lớp 96/135 (94/135 sau loại phản hồi yêu cầu gõ dấu khỏi tử số), sai trả thẳng 25/135 (7/135 sau loại yêu cầu gõ dấu), hỏi lại phù hợp 5/7, nhớ mạch 29/31. Sai trả thẳng là chỉ báo gần đúng, không đo độ tự tin thực tế.
+- Nút chép nhanh của Lomi giữ biểu tượng và tên truy cập thường trực, chạm tin để mở nhãn chữ. Cả hai bộ test sao chép cũ đạt, không đổi kỳ vọng.
+- Vitest --retry=1 đạt 5.988, bỏ qua 84. TypeScript và production build đạt, còn cảnh báo chunk trên 500 kB.

@@ -1976,9 +1976,10 @@ export function supportMode(text: string) {
 
 // Chỉ gọi sau khi bộ chọn đã xác nhận người dùng đổi cách muốn được hỗ trợ.
 // Giữ chủ đề và dữ kiện cũ, không đưa lại các lời khuyên đã dùng gần đây.
-export function supportReply(mode: "advice" | "listen", text: string,
+export function supportReply(mode: import("./viSupport").SupportRequest["mode"], text: string,
   theme: string, recent: string[], story?: string): HeartReply | undefined {
   const said = (line: string) => recent.some(previous => previous.includes(line.slice(0,40)));
+  if (mode === "comfort") return comfortReply(text, theme, true, [], said, story);
   if (mode === "listen") {
     const n = normStrict(text, HEART);
     const lines = [

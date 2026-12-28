@@ -2930,8 +2930,9 @@ export function AiChat({
         });
         case "other-support": {
           const person = action.person;
+          const need = action.mode === "comfort" ? "an ủi" : action.mode === "advice" ? "góp ý cho" : "lắng nghe";
           return localReply(q, {role:"assistant", local:true, routed:"turn-other-support", heart:"open",
-            content: "Bạn đang nói về " + person + " của bạn. Bạn muốn kể thêm chuyện của người ấy hay muốn cùng nghĩ cách lắng nghe họ?"});
+            content: "Bạn đang nói về " + person + " của bạn. Bạn muốn kể thêm chuyện của người ấy hay muốn cùng nghĩ cách " + need + " họ?"});
         }
         case "support": {
           const recent = msgs.filter(m => m.role === "assistant").slice(-4).reverse().map(m => m.content);
@@ -6170,13 +6171,15 @@ export function AiChat({
               <div className={cn("mt-1 flex flex-wrap items-center gap-1", m.role === "user" ? "justify-end" : "justify-start")}>
               {(copyIdx === i || m.role === "assistant") && (
                 <button
+                  aria-label={en ? "Copy" : "Sao chép"}
+                  title={en ? "Copy" : "Sao chép"}
                   onClick={() => {
                     void copyText(plainText(m.role === "user" ? (m.raw ?? m.content) : m.content));
                     setCopyIdx(null);
                   }}
-                  className="min-h-9 flex items-center gap-1.5 rounded-lg px-2 text-xs text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="min-h-11 min-w-11 flex justify-center items-center gap-1.5 rounded-lg px-2 text-xs text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
-                  <Copy className="w-3.5 h-3.5" /> {en ? "Copy" : "Sao chép"}
+                  <Copy className="w-3.5 h-3.5" /> {copyIdx === i && (en ? "Copy" : "Sao chép")}
                 </button>
               )}
               {m.role === "assistant" && (
