@@ -16,7 +16,9 @@ import { CRISIS_SIG, appFollow, searchRefine, crisisFollow, detailReply, drugSta
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useGoBack } from "@/lib/navigation";
-import { ArrowLeft, BriefcaseBusiness, ChefHat, CircleHelp, Copy, MapPinned, MessageCircleHeart, RotateCcw, Send, Smartphone, Smile, Sparkles, Stethoscope, Volume2, VolumeX } from "lucide-react";
+import { ArrowDown, ArrowLeft, BriefcaseBusiness, ChefHat, CircleHelp, Copy, Flag, MapPinned, MessageCircleHeart, RotateCcw, Send, Smartphone, Smile, Sparkles, Stethoscope, Volume2, VolumeX } from "lucide-react";
+import { useLomiChatScroll } from "@/hooks/useLomiChatScroll";
+import { LomiReplyBody } from "@/components/LomiReplyBody";
 import { loadTopTopics, topicHit, type Topic } from "@/lib/lomiTopics";
 import { speak, hasNameLetter } from "@/lib/lomiAddress";
 import { supabase } from "@/integrations/supabase/client";
@@ -84,7 +86,7 @@ import { isKnownSyllable, loadViModel, typoCandidates } from "@/lib/lomiViRestor
 import { learnAnswer, learnKey, loadTaught, logUnanswered, lookupLearned, matchTaught, sendFeedback, taughtHit, type FeedbackReason } from "@/lib/lomiLearn";
 import { toast } from "sonner";
 import { GATE_ASK_BACK, deicticAsk, deicticLong, vagueRequest, gate, tarotRuleInfo, topicOpener, understand } from "@/lib/lomiUnderstand";
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { isAffirm, isDecline } from "@/lib/lomiChat";
 import { supportReply, heartTheme, PRIORITY_THEMES, GENERIC, comfortAsk, heartAdviceHint, heartContinue, leaveHeart, heartHintMatches, heartFollow, heartOpen, heartStart as heartStart0, heartThemeOf as heartThemeOf0, selfDxAsk, type HeartCtx, type HeartReply } from "@/lib/lomiHeart";
 import { eventById, eventOf } from "@/lib/lomiTalk";
@@ -369,7 +371,13 @@ async function copyText(text: string) {
     document.body.appendChild(ta);
     ta.select();
     try {
-      document.execCommand("copy");
+      if (!document.execCommand("copy")) {
+        toast.error("Chưa sao chép được. Bạn có thể chọn chữ để sao chép.");
+        return;
+      }
+    } catch {
+      toast.error("Chưa sao chép được. Bạn có thể chọn chữ để sao chép.");
+      return;
     } finally {
       ta.remove();
     }
@@ -495,12 +503,12 @@ export function openLomi(nav: (to: string) => void) {
 /** Chip trả lời nhanh dưới tin nhắn của Lomi — bấm = gửi đúng chữ đó như tự gõ. */
 function QuickReplies({ items, onPick }: { items: string[]; onPick: (v: string) => void }) {
   return (
-    <div className="flex flex-wrap gap-1.5 mt-1.5 max-w-[85%]">
+    <div className="flex flex-wrap gap-2 mt-2 max-w-full">
       {items.map((q) => (
         <button
           key={q}
           onClick={() => onPick(q)}
-          className="text-[12px] px-2.5 py-1 rounded-full border border-primary/40 text-primary bg-background active:scale-95 transition"
+          className="min-h-10 text-[13px] text-left px-3 py-2 rounded-2xl border border-primary/30 text-primary bg-background break-words [overflow-wrap:anywhere] hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring transition-colors"
         >
           {q}
         </button>
@@ -697,6 +705,7 @@ export function AiChat({
   const [fbReason, setFbReason] = useState<FeedbackReason>("unknown");
   const [fbNote, setFbNote] = useState("");
   const [fbBusy, setFbBusy] = useState(false);
+  const feedbackLockRef = useRef(false);
   const [input, setInput] = useState("");
   // 18/11 — chủ đề đang chọn (lib/lomiTab). Gắn vào biến dùng chung để luồng xử lý tin đọc được; nhớ lựa chọn trên máy.
   const [tab, setTabState] = useState<LomiTab | null>(() => loadLomiTab());
@@ -714,6 +723,7 @@ export function AiChat({
   const { lang } = useLanguage();
   const endRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
+  const chatScroll = useLomiChatScroll(history);
   // Tin người dùng gõ teen code ("nyc có quay lại khum") → Lomi hiểu bằng bản chữ chuẩn, nhưng khung chat
   // vẫn hiện đúng chữ họ gõ: push() đổi lại nội dung tin của người dùng từ bản chuẩn về bản gốc.
   const shownRef = useRef<{ from: string; to: string } | null>(null);
@@ -765,10 +775,6 @@ export function AiChat({
     el.style.overflowY = el.scrollHeight > 128 ? "auto" : "hidden";
     // 22/11: đổi chủ đề là đổi câu gợi ý (placeholder) — phải đo lại, không thì gợi ý 2 dòng bị khuất nửa dưới.
   }, [input, tab, lang]);
-
-  useEffect(() => {
-    endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
-  }, [history.length, busy]);
 
   // 20/10 (audit): hook phải gọi TRƯỚC lần return sớm — trước đây useRef nằm sau dòng này, đăng nhập / đăng xuất khi khung chat đang mở
   //   làm React báo "rendered more hooks than during the previous render" và khung chat sập.
@@ -6044,11 +6050,18 @@ export function AiChat({
     setErr(null);
   };
 
+  // Every local reply path shares the same composer behaviour; leave send() untouched.
+  const submitInput = () => {
+    if (!input.trim() || busy) return;
+    void send(input);
+    setInput("");
+  };
+
 
   return (
-    <div className={cn("relative flex flex-col", className)}>
+    <div className={cn("relative flex min-h-0 min-w-0 flex-col overflow-hidden", className)}>
       {/* 01/10 (theo ý Kir): góc trái mũi tên quay lại; góc phải làm mới · loa · "?". */}
-      <div className="flex items-center gap-2 px-3 py-2 border-b">
+      <div className="flex shrink-0 items-center gap-2 px-3 py-2 border-b bg-background">
         {(onClose ?? onBack) && (
           <button onClick={onClose ?? onBack} aria-label={t("common.back")} className="p-1 -ml-1">
             <ArrowLeft className="w-5 h-5" />
@@ -6123,7 +6136,14 @@ export function AiChat({
         </div>
       )}
 
-      <div className="flex-1 overflow-y-auto p-3 space-y-3" onClick={() => showTop && setShowTop(false)}>
+      <div className="relative flex min-h-0 flex-1 flex-col">
+      <div ref={chatScroll.scrollRef} role="region" aria-label={en ? "Conversation" : "Cuộc trò chuyện Lomi"}
+        tabIndex={0} onScroll={chatScroll.refresh} onWheel={chatScroll.markUserScroll}
+        onTouchMove={chatScroll.markUserScroll} onPointerDown={chatScroll.markUserScroll}
+        onKeyDown={(e) => { if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(e.key)) chatScroll.markUserScroll(); }}
+        className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 py-4 sm:px-4 [overflow-anchor:none] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+        onClick={() => showTop && setShowTop(false)}>
+      <div className={cn("space-y-5", history.length === 0 && "h-full")}>
         {/* Lời chào luôn nằm đầu khung chat (01/10, theo ý Kir) — bấm gợi ý thì trả lời nối tiếp bên dưới,
             không đổi màn hình. */}
         <div className={cn("text-center px-6 space-y-2", history.length === 0 ? "min-h-[70%] flex flex-col items-center justify-center" : "pt-4 pb-2")}>
@@ -6132,7 +6152,7 @@ export function AiChat({
         </div>
         {history.length === 0 ? null : (
           history.map((m, i) => (
-            <div key={i} className={cn("flex flex-col", m.role === "user" ? "items-end" : "items-start")}>
+            <div key={i} data-lomi-message={i} data-role={m.role} className={cn("flex min-w-0 flex-col", m.role === "user" ? "items-end" : "items-start")}>
               {m.role === "user" && parseStickerToken(m.content) ? (
                 <img src={stickerUrl(parseStickerToken(m.content)!)} alt="Sticker" className="w-24 h-auto" />
               ) : (
@@ -6147,34 +6167,45 @@ export function AiChat({
                   setCopyIdx((c) => (c === i ? null : i));
                 }}
                 className={cn(
-                  "max-w-[85%] rounded-2xl px-3 py-2 text-sm whitespace-pre-wrap break-words cursor-pointer",
-                  m.role === "user" ? "bg-primary text-primary-foreground rounded-br-md" : "bg-muted rounded-bl-md",
+                  m.tarot ? "max-w-[85%] rounded-2xl px-3 py-2 text-sm whitespace-pre-wrap break-words cursor-pointer" : "max-w-full rounded-2xl px-4 py-3 text-[15px] leading-7 whitespace-pre-wrap break-words [overflow-wrap:anywhere] cursor-text",
+                  m.role === "user" ? "max-w-[88%] bg-primary text-primary-foreground rounded-br-md" : m.tarot ? "bg-muted rounded-bl-md" : "bg-muted/65 rounded-bl-md",
+                  !m.tarot && m.risk?.age === 0 && m.risk.kind !== "checkin" && "border-2 border-destructive/60 bg-destructive/5",
                   copyIdx === i && "ring-2 ring-primary/40",
                 )}
               >
                 {m.role === "assistant" && m.tarot ? (
                   <TarotCards reading={m.tarot} lang={lang} animate={m.tarot.at > openedAt.current}
-                    onDone={() => endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" })}
+                    onDone={chatScroll.refresh}
                   >
                     <RichText text={m.content} />
                   </TarotCards>
                 ) : m.role === "assistant" ? (
-                  <RichText text={m.content} />
+                  <LomiReplyBody text={m.content} renderInline={(text) => <RichText text={text} />}
+                    safety={m.risk?.age === 0 && m.risk.kind !== "checkin"} en={en} />
                 ) : (
                   m.content
                 )}
               </div>
-              {copyIdx === i && (
+              <div className={cn("mt-1 flex flex-wrap items-center gap-1", m.role === "user" ? "justify-end" : "justify-start")}>
+              {(copyIdx === i || m.role === "assistant") && (
                 <button
                   onClick={() => {
                     void copyText(plainText(m.role === "user" ? (m.raw ?? m.content) : m.content));
                     setCopyIdx(null);
                   }}
-                  className={cn("mt-1 flex items-center gap-1 rounded-full border bg-card px-3 py-1 text-xs font-semibold text-primary shadow-sm animate-in fade-in zoom-in-95 duration-150", m.role === "user" ? "mr-1" : "ml-1")}
+                  className="min-h-9 flex items-center gap-1.5 rounded-lg px-2 text-xs text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   <Copy className="w-3.5 h-3.5" /> {en ? "Copy" : "Sao chép"}
                 </button>
               )}
+              {m.role === "assistant" && (
+                <button type="button" disabled={m.reported || fbBusy}
+                  onClick={() => { setFbReason("unknown"); setFbNote(""); setFbIdx(i); }}
+                  className="min-h-9 flex items-center gap-1.5 rounded-lg px-2 text-xs text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60">
+                  <Flag className="w-3.5 h-3.5" /> {m.reported ? (en ? "Feedback sent" : "Đã gửi phản hồi") : (en ? "Feedback" : "Góp ý")}
+                </button>
+              )}
+              </div>
               </>
               )}
               {m.places && <LomiPlaceCards places={m.places} />}
@@ -6234,8 +6265,18 @@ export function AiChat({
             </div>
           </div>
         )}
-        {err && <div className="text-center text-xs text-destructive px-4">{err}</div>}
+        {err && <div role="alert" className="text-center text-sm text-destructive px-4">{err}</div>}
         <div ref={endRef} />
+      </div>
+      </div>
+      {chatScroll.showLatest && (
+        <div className="flex shrink-0 justify-center border-t bg-background py-1">
+        <button type="button" onClick={chatScroll.jumpToLatest}
+          className="flex min-h-9 items-center gap-2 rounded-full px-4 py-2 text-xs font-medium text-foreground hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+          <ArrowDown className="h-4 w-4 text-primary" /> {en ? "Latest messages" : "Tin nhắn mới nhất"}
+        </button>
+        </div>
+      )}
       </div>
 
       {/* 27/11 tối: báo một lần khi Lomi bắt đầu nhờ AI (Điều khoản mục Lomi ghi chi tiết). Không nêu tên nhà cung cấp (Kir 22/11). */}
@@ -6258,7 +6299,8 @@ export function AiChat({
       <Dialog open={fbIdx !== null} onOpenChange={(o) => !o && !fbBusy && setFbIdx(null)}>
         <DialogContent className="max-w-sm">
           <DialogHeader>
-            <DialogTitle>💡 Dạy Lomi</DialogTitle>
+            <DialogTitle>Góp ý câu trả lời</DialogTitle>
+            <DialogDescription>Câu trả lời và góp ý được gửi tới ban quản trị qua hệ thống phản hồi hiện có.</DialogDescription>
           </DialogHeader>
           <p className="text-sm text-muted-foreground -mt-2">Câu này sẽ được gửi cho ban quản trị để dạy lại Lomi. Cảm ơn ấy nhiều nha 🍀</p>
           <div className="grid grid-cols-2 gap-2">
@@ -6283,6 +6325,7 @@ export function AiChat({
             ))}
           </div>
           <textarea
+            aria-label="Ghi chú phản hồi"
             value={fbNote}
             onChange={(e) => setFbNote(e.target.value.slice(0, 500))}
             placeholder="Ấy muốn Lomi trả lời thế nào? (không bắt buộc)"
@@ -6292,14 +6335,22 @@ export function AiChat({
           <button
             disabled={fbBusy}
             onClick={async () => {
-              if (fbIdx === null) return;
+              if (fbIdx === null || feedbackLockRef.current || history[fbIdx]?.reported) return;
               const m = history[fbIdx];
               const um = [...history.slice(0, fbIdx)].reverse().find((x) => x.role === "user");
               // Câu người dùng gõ NGUYÊN VĂN là nguồn gốc — không gửi câu đã chuẩn hoá.
               const askedQ = um?.raw ?? um?.content ?? "";
               setFbBusy(true);
-              const ok = await sendFeedback(askedQ, m?.content ?? "", fbReason, fbNote);
-              setFbBusy(false);
+              feedbackLockRef.current = true;
+              let ok = false;
+              try {
+                ok = await sendFeedback(askedQ, m?.content ?? "", fbReason, fbNote);
+              } catch {
+                // Keep the dialog and note for a retry; no new data is sent.
+              } finally {
+                feedbackLockRef.current = false;
+                setFbBusy(false);
+              }
               if (!ok) return void toast.error("Gửi chưa được, ấy thử lại sau nha 🥲");
               setMsgs((prev) => {
                 const next = prev.map((x, j) => (j === fbIdx ? { ...x, reported: true } : x));
@@ -6329,7 +6380,7 @@ export function AiChat({
         )}
         {/* 18/11 — chọn chủ đề (gợi ý mềm, chạm lại để bỏ chọn). 22/11 (Kir): làm lại cho hiện đại — biểu tượng thay emoji,
             nền nhạt, nút đang chọn tô gradient; mép phải mờ dần để thấy còn kéo ngang được. */}
-        <div className="relative border-t">
+        <div className="relative shrink-0 border-t bg-background">
           <div
             className="flex gap-2 overflow-x-auto px-3 pt-2.5 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [mask-image:linear-gradient(to_right,black_85%,transparent)]"
             role="tablist"
@@ -6346,13 +6397,13 @@ export function AiChat({
                   aria-selected={on}
                   onClick={() => setTab(on ? null : tb.id)}
                   className={cn(
-                    "shrink-0 inline-flex items-center gap-1.5 rounded-full pl-1 pr-3 py-1 text-[13px] font-medium whitespace-nowrap transition-all active:scale-95",
+                    "shrink-0 min-h-10 inline-flex items-center gap-1.5 rounded-full pl-1 pr-3 py-1 text-[13px] font-medium whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                     on
-                      ? "bg-gradient-brand text-white shadow-md shadow-primary/25"
+                      ? "bg-primary text-primary-foreground"
                       : "bg-muted/60 text-foreground/80 ring-1 ring-border/60 hover:bg-muted",
                   )}
                 >
-                  <span className={cn("grid place-items-center w-6 h-6 rounded-full", on ? "bg-white/20" : "bg-background text-primary")}>
+                  <span className={cn("grid place-items-center w-6 h-6 rounded-full", on ? "bg-primary-foreground/15" : "bg-background text-primary")}>
                     <Icon className="w-3.5 h-3.5" />
                   </span>
                   {tb.label}
@@ -6365,9 +6416,9 @@ export function AiChat({
         <form
           onSubmit={(e) => {
             e.preventDefault();
-            void send(input);
+            submitInput();
           }}
-          className="p-3 pt-2 flex items-end gap-2"
+          className="lomi-composer shrink-0 bg-background px-3 pt-2 flex items-end gap-2"
         >
           <button
             type="button"
@@ -6385,18 +6436,19 @@ export function AiChat({
           </button>
           <textarea
             ref={inputRef}
+            aria-label={en ? "Message to Lomi" : "Tin nhắn cho Lomi"}
             value={input}
             onChange={(e) => setInput(e.target.value.slice(0, 1000))}
             onFocus={() => setShowTop(false)}
             onKeyDown={(e) => {
-              if (e.key === "Enter" && !e.shiftKey) {
+              if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing && !window.matchMedia("(pointer: coarse)").matches) {
                 e.preventDefault();
-                void send(input);
+                submitInput();
               }
             }}
             rows={1}
             placeholder={(lang === "vi" && LOMI_TABS.find((x) => x.id === tab)?.placeholder) || t("ai.placeholder")}
-            className="flex-1 resize-none rounded-2xl border bg-background px-3 py-2 text-base max-h-32 focus:outline-none focus:ring-2 focus:ring-primary/40 disabled:opacity-50"
+            className="min-w-0 flex-1 resize-none rounded-2xl border bg-muted/40 px-3 py-2 text-base leading-6 max-h-32 focus:outline-none focus:ring-2 focus:ring-primary/40 disabled:opacity-50"
           />
           <button
             type="submit"

@@ -1,5 +1,6 @@
 # Công việc hiện tại
-- [x] Xác nhận commit merge 5687520e và kiểm tra preview trước thay đổi.
-- [x] Thêm dashboard chất lượng trong Lomi học hỏi, giữ chức năng cũ.
-- [x] Kiểm thử gom nhóm, thống kê, xuất an toàn, quyền truy cập và giao diện desktop/mobile.
-- [x] Kiểm tra TypeScript/build; không publish.
+- [x] Xác nhận nền ccadd45d, đọc source và chụp preview trước sửa.
+- [x] Nâng cấp trình bày, cuộn tin và ô nhập Lomi, giữ nguyên Tarot và engine.
+- [x] Khôi phục thao tác phản hồi và kiểm tra sao chép, chống gửi trùng trên giao diện.
+- [x] Kiểm tra 360/390/430px, tablet/desktop, sáng/tối, nhiều lượt và hồi quy liên quan.
+- [x] Chụp ảnh sau sửa, kiểm tra TypeScript, lưu commit; không publish.
