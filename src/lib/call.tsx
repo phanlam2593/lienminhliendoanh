@@ -1,4 +1,4 @@
-import { changeCamera, mediaErrorKey } from "./callMedia";
+import { actualFacing, changeCamera, mediaErrorKey, receiveTrack, restartMic } from "./callMedia";
 import { createContext, useContext, useEffect, useRef, useState, ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
@@ -17,21 +17,9 @@ const STUN_ONLY: RTCIceServer[] = [{ urls: ["stun:stun.l.google.com:19302", "stu
 // STUN (giống Giai đoạn 1 cũ) để cuộc gọi vẫn có cơ hội chạy thay vì treo cứng.
 async function getIceServers(): Promise<RTCIceServer[]> {
   try {
-    const { data: sessionData } = await supabase.auth.getSession();
-    const token = sessionData.session?.access_token;
-    if (!token) {
-      console.error("[call] Không có access token, dùng STUN-only (không lấy TURN)");
-      return STUN_ONLY;
-    }
-    const res = await fetch("https://ewquysvcjuqdkfieeuxd.supabase.co/functions/v1/get-turn-credentials", {
-      method: "POST",
-      headers: { Authorization: `Bearer ${token}` },
-    });
-    if (!res.ok) {
-      console.error("[call] get-turn-credentials lỗi, dùng STUN-only. status=", res.status);
-      return STUN_ONLY;
-    }
-    const data = await res.json();
+    // Use the same authenticated project as signaling, including in preview.
+    const { data, error } = await supabase.functions.invoke("get-turn-credentials");
+    if (error || !data) return STUN_ONLY;
     if (!Array.isArray(data.iceServers) || !data.iceServers.length) {
       console.error("[call] get-turn-credentials không có iceServers hợp lệ, dùng STUN-only:", data);
       return STUN_ONLY;
@@ -149,6 +137,9 @@ export function CallProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<CallState>({ status: "idle" });
   const [muted, setMuted] = useState(false);
   const switching = useRef<MediaStream | null>(null);
+  const micPending = useRef<MediaStream | null>(null);
+  const [changingMic, setChangingMic] = useState(false);
+  const [playBlocked, setPlayBlocked] = useState(false);
   const [changingCamera, setChangingCamera] = useState(false);
   const mediaGeneration = useRef(0);
   const [cameraOff, setCameraOff] = useState(false);
@@ -196,6 +187,9 @@ export function CallProvider({ children }: { children: ReactNode }) {
   const cleanupCall = () => {
     mediaGeneration.current++;
     switching.current = null;
+    micPending.current = null;
+    setChangingMic(false);
+    setPlayBlocked(false);
     setChangingCamera(false);
     clearRingTimeout();
     ringtone.stop();
@@ -334,6 +328,35 @@ export function CallProvider({ children }: { children: ReactNode }) {
     setState({ status: "idle" });
   };
 
+  const playRemote = () => {
+    const stream = remoteStreamRef.current;
+    const element = remoteVideoRef.current ?? remoteAudioRef.current;
+    if (!element || !stream) return;
+    if (element.srcObject !== stream) element.srcObject = stream;
+    void element.play().then(() => {
+      if (remoteStreamRef.current === stream) setPlayBlocked(false);
+    }).catch(() => {
+      if (remoteStreamRef.current === stream && element.paused) setPlayBlocked(true);
+    });
+  };
+
+  const watchInput = (stream: MediaStream, track: MediaStreamTrack) => {
+    const ended = () => {
+      if (localStreamRef.current !== stream || !stream.getTracks().includes(track)) return;
+      if (track.kind === "audio") setMuted(true);
+      else setCameraOff(true);
+    };
+    if (track.readyState === "ended") ended();
+    else track.addEventListener("ended", ended, {once:true});
+  };
+
+  const adoptInput = (stream: MediaStream) => {
+    localStreamRef.current = stream;
+    const camera = stream.getVideoTracks()[0];
+    if (camera) facingModeRef.current = actualFacing(camera, "user");
+    stream.getTracks().forEach(track => watchInput(stream, track));
+  };
+
   const setupPeerConnection = (peerId: string, callId: string, iceServers: RTCIceServer[], video: boolean) => {
     const pc = new RTCPeerConnection({ iceServers });
     pcRef.current = pc;
@@ -342,21 +365,15 @@ export function CallProvider({ children }: { children: ReactNode }) {
       if (e.candidate) sendSignal(peerId, "ice", { callId, candidate: e.candidate.toJSON() });
     };
 
-    pc.ontrack = (e) => {
-      remoteStreamRef.current = e.streams[0];
-      if (video) {
-        if (remoteVideoRef.current) {
-          remoteVideoRef.current.srcObject = e.streams[0];
-          void remoteVideoRef.current.play().catch(() => {});
-        }
-      } else if (remoteAudioRef.current) {
-        remoteAudioRef.current.srcObject = e.streams[0];
-        void remoteAudioRef.current.play().catch(() => {});
-      }
+    pc.ontrack = ({track}) => {
+      if (pcRef.current !== pc || (!video && track.kind !== "audio")) return;
+      const stream = remoteStreamRef.current ??= new MediaStream();
+      receiveTrack(stream, track);
+      if (!video || remoteVideoRef.current) playRemote();
     };
 
     pc.oniceconnectionstatechange = () => {
-      if (pc.iceConnectionState === "failed") {
+      if (pcRef.current === pc && pc.iceConnectionState === "failed") {
         toast.error(t("call.connectionFailed"));
         endCall(true, "failed");
       }
@@ -410,7 +427,7 @@ export function CallProvider({ children }: { children: ReactNode }) {
         return;
       }
 
-      localStreamRef.current = stream;
+      adoptInput(stream);
       amICallerRef.current = !isAnswering;
       stateRef.current = { status: "calling", callId, peer, video: isVideo };
       setState({ status: "calling", callId, peer, video: isVideo });
@@ -504,7 +521,7 @@ export function CallProvider({ children }: { children: ReactNode }) {
       return;
     }
 
-    localStreamRef.current = stream;
+    adoptInput(stream);
     const iceServers = await getIceServers();
     if (!alive()) {
       stream.getTracks().forEach((tr) => tr.stop());
@@ -585,24 +602,45 @@ export function CallProvider({ children }: { children: ReactNode }) {
     setState({ status: "idle" });
   };
 
-  const toggleMute = () => {
+  const toggleMute = async () => {
     const stream = localStreamRef.current;
-    if (!stream) return;
-    const next = !muted;
-    stream.getAudioTracks().forEach((tr) => (tr.enabled = !next));
-    setMuted(next);
+    const pc = pcRef.current;
+    if (!stream || !pc || micPending.current) return;
+    const track = stream.getAudioTracks()[0];
+    if (track && track.readyState !== "ended") {
+      track.enabled = !track.enabled;
+      setMuted(!track.enabled);
+      return;
+    }
+    const current = () => localStreamRef.current === stream && pcRef.current === pc;
+    micPending.current = stream;
+    setChangingMic(true);
+    try {
+      const mic = await restartMic(stream, pc, current);
+      if (mic && current()) {
+        setMuted(false);
+        watchInput(stream, mic);
+      }
+    } catch (error) {
+      if (current()) toast.error(t(mediaErrorKey(error, false)));
+    } finally {
+      if (micPending.current === stream) {
+        micPending.current = null;
+        setChangingMic(false);
+      }
+    }
   };
 
   const toggleCamera = () => {
     const stream = localStreamRef.current;
     if (!stream || switching.current) return;
     const track = stream.getVideoTracks()[0];
-    if (!track || track.readyState === "ended") return void switchCamera();
+    if (!track || track.readyState === "ended") return void switchCamera(true);
     track.enabled = !track.enabled;
     setCameraOff(!track.enabled);
   };
 
-  const switchCamera = async () => {
+  const switchCamera = async (restart = false) => {
     const stream = localStreamRef.current;
     const pc = pcRef.current;
     if (!stream || !pc || switching.current) return;
@@ -610,10 +648,11 @@ export function CallProvider({ children }: { children: ReactNode }) {
     switching.current = stream;
     setChangingCamera(true);
     try {
-      const result = await changeCamera(stream, pc, facingModeRef.current, current);
+      const result = await changeCamera(stream, pc, facingModeRef.current, current, restart);
       if (!result || !current()) return;
       facingModeRef.current = result.facing;
       setCameraOff(!stream.getVideoTracks()[0].enabled);
+      watchInput(stream, stream.getVideoTracks()[0]);
       if (!result.switched) toast.error(t("call.cameraUnavailable"));
       if (localVideoRef.current) {
         localVideoRef.current.srcObject = stream;
@@ -797,14 +836,25 @@ export function CallProvider({ children }: { children: ReactNode }) {
       if (s.status !== "calling" || s.callId !== callId || !pcRef.current) return;
       clearRingTimeout();
       ringtone.stop();
-      await pcRef.current.setRemoteDescription(sdp);
+      const pc = pcRef.current;
+      try {
+        await pc.setRemoteDescription(sdp);
+      } catch {
+        if (pcRef.current === pc) {
+          toast.error(t("call.connectionFailed"));
+          endCall(true, "failed");
+        }
+        return;
+      }
+      if (pcRef.current !== pc) return;
       for (const c of pendingIceRef.current) {
         try {
-          await pcRef.current.addIceCandidate(c);
+          await pc.addIceCandidate(c);
         } catch {
           /* ignore */
         }
       }
+      if (pcRef.current !== pc) return;
       pendingIceRef.current = [];
       const startedAt = Date.now();
       setState({ status: "connected", callId, peer: s.peer, startedAt, video: s.video });
@@ -976,10 +1026,7 @@ export function CallProvider({ children }: { children: ReactNode }) {
       localVideoRef.current.srcObject = localStreamRef.current;
       void localVideoRef.current.play().catch(() => {});
     }
-    if (remoteVideoRef.current && remoteStreamRef.current) {
-      remoteVideoRef.current.srcObject = remoteStreamRef.current;
-      void remoteVideoRef.current.play().catch(() => {});
-    }
+    if (remoteStreamRef.current) playRemote();
   }, [state]);
 
   const elapsed = state.status === "connected" ? Math.max(0, Math.floor((Date.now() - state.startedAt) / 1000)) : 0;
@@ -999,6 +1046,11 @@ export function CallProvider({ children }: { children: ReactNode }) {
             isVideoMode ? "bg-black overflow-hidden" : "bg-background/98 backdrop-blur-sm"
           }`}
         >
+          {playBlocked && (
+            <button onClick={playRemote} className="absolute top-1/3 z-20 rounded-full px-4 py-3 bg-primary text-primary-foreground">
+              {t("call.playRemote")}
+            </button>
+          )}
           {isVideoMode ? (
             <>
               <video
@@ -1026,7 +1078,7 @@ export function CallProvider({ children }: { children: ReactNode }) {
                       }`
                 }
               />
-              <div className="absolute top-6 left-0 right-0 text-center text-white z-10 px-6">
+              <div className="pointer-events-none absolute top-6 left-0 right-0 text-center text-white z-10 px-6">
                 <div className="text-lg font-bold drop-shadow">{state.peer.full_name || "…"}</div>
                 <div className="text-sm opacity-90 drop-shadow mt-1">
                   {state.status === "calling" && t("call.calling")}
@@ -1066,9 +1118,10 @@ export function CallProvider({ children }: { children: ReactNode }) {
               </button>
             </div>
           ) : (
-            <div className={`flex items-center gap-6 mt-4 ${isVideoMode ? "absolute bottom-10 z-10" : ""}`}>
+            <div className={`flex items-center gap-2 sm:gap-6 mt-4 ${isVideoMode ? "absolute bottom-10 z-10" : ""}`}>
               {state.status === "connected" && (
                 <button
+                  disabled={changingMic}
                   onClick={toggleMute}
                   className={`w-14 h-14 rounded-full grid place-items-center shadow active:scale-95 ${
                     muted
@@ -1118,8 +1171,8 @@ export function CallProvider({ children }: { children: ReactNode }) {
               </button>
               {isVideoMode && (
                 <button
-                  disabled={changingCamera || cameraOff}
-                  onClick={switchCamera}
+                  disabled={changingCamera || cameraOff || state.status !== "connected"}
+                  onClick={() => void switchCamera()}
                   className="w-14 h-14 rounded-full grid place-items-center shadow active:scale-95 bg-white/20 text-white backdrop-blur"
                   aria-label={t("call.switchCamera")}
                 >
