@@ -6125,6 +6125,12 @@ export function AiChat({
         <div className={cn("text-center px-6 space-y-2", history.length === 0 ? "min-h-[70%] flex flex-col items-center justify-center" : "pt-4 pb-2")}>
           <LomiMascot size={64} className="mx-auto" track />
           <p className="text-base font-bold leading-snug">{en ? t("ai.welcome") : greetLine}</p>
+          {history.length === 0 && (
+            <p className="max-w-xs text-xs leading-relaxed text-muted-foreground">
+              {t("ai.privacyNote")}{" "}
+              <Link to="/chinh-sach-bao-mat" className="underline underline-offset-2">{t("ai.privacyLink")}</Link>
+            </p>
+          )}
         </div>
         {history.length === 0 ? null : (
           history.map((m, i) => (
@@ -6274,7 +6280,7 @@ export function AiChat({
         <DialogContent className="max-w-sm">
           <DialogHeader>
             <DialogTitle>Góp ý câu trả lời</DialogTitle>
-            <DialogDescription>Câu trả lời và góp ý được gửi tới ban quản trị qua hệ thống phản hồi hiện có.</DialogDescription>
+            <DialogDescription>Khi bấm gửi, câu bạn hỏi, câu Lomi trả lời, lý do và ghi chú được gửi cho ban quản trị kèm tài khoản của bạn.</DialogDescription>
           </DialogHeader>
           <p className="text-sm text-muted-foreground -mt-2">Câu này sẽ được gửi cho ban quản trị để dạy lại Lomi. Cảm ơn ấy nhiều nha 🍀</p>
           <div className="grid grid-cols-2 gap-2">

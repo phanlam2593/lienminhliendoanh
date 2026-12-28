@@ -2,6 +2,7 @@ import { createContext, useContext, useEffect, useState, ReactNode } from "react
 import type { Session, User } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
 import type { Profile, AppRole } from "./types";
+import { syncAccountState } from "./accountState";
 
 interface AuthCtx {
   user: User | null;
@@ -56,6 +57,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const { data: sub } = supabase.auth.onAuthStateChange((_e, s) => {
+      syncAccountState(s?.user?.id ?? null);
       setSession(s);
       setUser(s?.user ?? null);
       if (s?.user) {
@@ -67,6 +69,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       }
     });
     supabase.auth.getSession().then(async ({ data: { session: s } }) => {
+      syncAccountState(s?.user?.id ?? null);
       setSession(s);
       setUser(s?.user ?? null);
       if (s?.user) {

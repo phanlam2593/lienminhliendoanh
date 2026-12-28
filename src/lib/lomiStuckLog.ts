@@ -6,6 +6,7 @@
 // Xem supabase/migrations/20261009130000_lomi_stuck_log.sql
 // ─────────────────────────────────────────────────────────────────────────────
 import { supabase } from "@/integrations/supabase/client";
+import { redactContact } from "@/lib/privacyRedact";
 
 /** Loại "bí" — để lọc khi xem lại. */
 export type StuckKind =
@@ -36,9 +37,9 @@ const db = supabase as unknown as { rpc: (fn: string, args: Record<string, unkno
 export function recordStuck(e: StuckEntry, admin: boolean) {
   const clean: StuckEntry = {
     kind: e.kind,
-    question: e.question.trim().slice(0, 500),
+    question: redactContact(e.question).trim().slice(0, 500),
     reply: e.reply.slice(0, 1500),
-    context: e.context.slice(-8).map((c) => ({ r: c.r, t: c.t.slice(0, 400) })),
+    context: e.context.slice(-8).map((c) => ({ r: c.r, t: (c.r === "u" ? redactContact(c.t) : c.t).slice(0, 400) })),
   };
   if (!clean.question) return;
   try {

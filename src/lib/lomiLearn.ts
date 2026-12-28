@@ -9,6 +9,7 @@
 import { supabase } from "@/integrations/supabase/client";
 import { normalizeVi } from "@/lib/lomiFaq";
 import { VR } from "@/lib/viMatch";
+import { redactContact } from "@/lib/privacyRedact";
 
 const db = supabase as unknown as {
   rpc: (fn: string, args: Record<string, unknown>) => Promise<{ data: unknown; error: unknown }>;
@@ -25,7 +26,8 @@ export function learnKey(text: string): string {
 
 /** Câu này đã được học chưa → trả id câu hỏi thường gặp (hoặc null). Lỗi mạng thì bỏ qua. */
 export async function lookupLearned(text: string): Promise<string | null> {
-  const key = learnKey(text);
+  // Khoá gửi lên máy chủ không mang số điện thoại / email người dùng lỡ gõ.
+  const key = learnKey(redactContact(text));
   if (key.length < 3) return null;
   try {
     const r = await Promise.race([
@@ -40,16 +42,16 @@ export async function lookupLearned(text: string): Promise<string | null> {
 
 /** raw = câu người dùng gõ NGUYÊN VĂN (lưu làm mẫu cho admin xem); keyText = câu đã chuẩn hoá để gộp câu trùng. */
 export function logUnanswered(raw: string, keyText: string = raw) {
-  const key = learnKey(keyText);
+  const key = learnKey(redactContact(keyText));
   if (key.length < 3) return;
-  void db.rpc("lomi_log_unanswered", { _key: key, _sample: raw.trim().slice(0, 300) }).then(
+  void db.rpc("lomi_log_unanswered", { _key: key, _sample: redactContact(raw).trim().slice(0, 300) }).then(
     () => undefined,
     () => undefined,
   );
 }
 
 export function learnAnswer(unknownText: string, faqId: string) {
-  const key = learnKey(unknownText);
+  const key = learnKey(redactContact(unknownText));
   if (key.length < 3 || !VR(/^[a-z0-9_-]{1,40}$/).test(faqId)) return;
   void db.rpc("lomi_learn", { _key: key, _faq_id: faqId }).then(
     () => undefined,
@@ -74,10 +76,10 @@ export async function sendFeedback(question: string, answer: string, reason: Fee
   if (!u.user) return false;
   const { error } = await sb.from("lomi_feedback").insert({
     user_id: u.user.id,
-    question: question.trim().slice(0, 500) || "(không có câu hỏi)",
+    question: redactContact(question).trim().slice(0, 500) || "(không có câu hỏi)",
     answer: answer.slice(0, 4000),
     reason,
-    note: note?.trim() ? note.trim().slice(0, 500) : null,
+    note: note?.trim() ? redactContact(note).trim().slice(0, 500) : null,
   });
   return !error;
 }
