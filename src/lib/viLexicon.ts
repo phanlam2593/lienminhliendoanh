@@ -154,7 +154,7 @@ export const DIALECT: [RegExp, string][] = [
   [R("^P(món|cái|làm|mần|bị|nói|hỏi|nấu|ăn|uống|mua|coi|chuyện) chiE$"), "$1$2 gì"],
   [R("^Pchi (rứa|vậy|zậy|nữa)E$"), "$1gì $2"],
   [R("^PrứaE$"), "$1vậy"],
-  [R("^P(làm|vì|tại) răngE$"), "$1$2 sao"],
+  [R("^P(vì|tại) răngE$"), "$1$2 sao"],
   // ("răng" = sao CHỈ ở đầu câu hoặc đi với "rứa" — "kem đánh răng không", "chảy máu chân răng không" là cái răng)
   [/^(\s*)răng (mà|rứa|vậy|không|hè)(?![\p{L}])/iu, "$1sao $2"],
   [R("^Prăng rứaE$"), "$1sao vậy"],
@@ -204,5 +204,8 @@ export function unslang(text: string): string {
   for (const [re, to] of IDIOM) s = s.replace(re, to);
   for (const [re, to] of SLANG) s = s.replace(re, to);
   for (const [re, to] of DIALECT) s = s.replace(re, to);
-  return s;
+  // "Làm răng" là câu hỏi địa phương hoặc việc nha khoa. Xét cả
+  // động từ phía trước lẫn phần theo sau, trước khi bỏ dấu.
+  return s.replace(/(^|[^\p{L}])làm răng(?=\s+(?:để|rứa|cho|mà|đây|chừ|bây giờ|thì|vậy|hè|hả|ri)(?!\p{L})|\s*[?!.…]*$)/giu,
+    (match, lead, offset, full) => /(?:^|\s)(?:đi|mới|vừa|đang|sau khi|nha sĩ|bác sĩ)\s*$/iu.test(full.slice(0, offset)) ? match : lead + "làm sao");
 }

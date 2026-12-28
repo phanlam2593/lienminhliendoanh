@@ -2,7 +2,7 @@
 // Mỗi test là một đoạn trò chuyện thật: gõ lần lượt từng tin, rồi kiểm tra Lomi có giữ được ngữ cảnh không
 // (đang nói món gì / người nào / trải bài nào, Lomi vừa hỏi gì). Câu chữ Lomi đáp có phần ngẫu nhiên nên test
 // bám vào CỜ NGỮ CẢNH trên tin trả lời (dish, heart, rel, tarot, unk…) và vài chữ khoá, không so nguyên câu.
-import { describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 import { chat, last } from "./lomiChatHarness";
 import { askedKind, convoOf, resolveTurn } from "@/lib/lomiConvo";
 import { explicitAddr } from "@/lib/lomiAddress";
@@ -12,6 +12,12 @@ import { expandTeen, isAppish } from "@/lib/lomiChat";
 import { healthFeeling, healthSubjectOf, healthTopicReply } from "@/lib/lomiHealthTopic";
 
 const T = 20000;
+
+// Nạp dữ liệu dùng chung trước khi tính thời gian của hội thoại đầu tiên.
+beforeAll(async () => {
+  await import("@/lib/lomiMedData");
+  await (await import("@/lib/lomiViRestore")).loadViModel();
+});
 
 describe("Ăn uống — giữ món đang nói", () => {
   it("đói → gợi ý món → 'pizza' → tìm quán pizza", async () => {

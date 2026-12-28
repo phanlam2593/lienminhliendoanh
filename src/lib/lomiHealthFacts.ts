@@ -13,7 +13,7 @@ import { VR, VN, dropNegated } from "@/lib/viMatch";
 // để "cf?", "đi cà phê không", "trà sữa ở đâu ngon" không bị đáp thành bài sức khoẻ (01/10 r3, test thật trên app).
 // src (15/10, audit sức khoẻ): nguồn đã đối chiếu cho đúng các ý trong câu trả lời; không có = kiến thức phổ thông CHƯA gắn nguồn
 //   (câu đáp ghi rõ điều đó). Các con số (lượng caffeine, giờ ngủ, lượng nước, phút vận động…) chỉ giữ khi khớp nguồn.
-type Fact = { id: string; re: RegExp; a: string; cue?: boolean; src?: string; checked?: string; first?: boolean; early?: boolean; minAge?: number; topic?: string };
+type Fact = { id: string; re: RegExp; a: string; cue?: boolean; src?: string; checked?: string; first?: boolean; symptomReport?: boolean; early?: boolean; minAge?: number; topic?: string };
 const HEALTH_CUE =
   VN(/\b(có sao|có hại|có tốt|tốt không|hại không|tác hại|lợi ích|ảnh hưởng|sức khoẻ|uống nhiều|nhiều quá|quá nhiều|mỗi ngày|bao nhiêu|mấy ly|mấy cốc|lúc nào|buổi tối|buổi sáng|khi đói|bụng đói|dạ dày|mất ngủ|khó ngủ|tim đập|huyết áp|mang thai|có bầu|cho con bú|trẻ em|béo|mập|tăng cân|giảm cân|đường|nghiện|cai|bỏ được|nóng trong|lợi tiểu|nên uống|có nên uống|uống được không)\b/);
 
@@ -71,6 +71,7 @@ const FACTS: Fact[] = [
   {
     // 21/10 (QA Q44): "ngủ đủ 8 tiếng mà sáng dậy vẫn mệt" — trước đây nhận bài "ngủ bao nhiêu tiếng là đủ" (không trả lời câu hỏi).
     id: "sleeptired",
+    symptomReport: true, // Mô tả triệu chứng cũng đủ rõ dù không có dấu hỏi.
     first: true,
     re: VN(/\b(ngủ (đủ|nhiều|đủ giấc|đủ \d+ tiếng|\d+ tiếng|8 tiếng|tám tiếng)( \S+){0,5} (mà|nhưng|vẫn|còn) (\S+ )?(mệt|buồn ngủ|uể oải|đuối|không tỉnh|lừ đừ)|dậy (vẫn|còn|mà vẫn) (mệt|uể oải|buồn ngủ|lừ đừ)|lúc nào cũng (mệt|buồn ngủ) dù ngủ đủ)\b/),
     a:
@@ -465,10 +466,9 @@ export function healthFact(text0: string): string | null {
   const text = dropNegated(text0);
   const n = ` ${normStrict(text, HEALTH)} `;
   const isQ = text.includes("?") || VN(/\b(có sao|có hại|có tốt|ăn gì|uống gì|nên|bao nhiêu|thế nào|làm sao|có nên|được không|không|là đủ|đủ chưa|bao lâu|mấy tiếng|mấy ly|có mập|có béo|tác dụng phụ)\b/).test(n);
-  if (!isQ) return null;
   // 21/10 (QA V2 Q16): "mở quán cà phê cần bao nhiêu vốn" là chuyện kinh doanh — tên đồ uống không phải câu hỏi sức khoẻ.
   const biz = VN(/\b(mở quán|mở tiệm|kinh doanh|bao nhiêu vốn|vốn bao nhiêu|cần vốn|bán cà phê|quán cà phê của)\b/).test(n);
-  const ok = (x: Fact) => x.re.test(n) && (!x.cue || (HEALTH_CUE.test(n) && !biz));
+  const ok = (x: Fact) => (isQ || x.symptomReport) && x.re.test(n) && (!x.cue || (HEALTH_CUE.test(n) && !biz));
   //   (mục "first" là câu hỏi cụ thể hơn — "tim đập nhanh sau 3 ly cà phê" — được ưu tiên trước mục chung "cà phê")
   const f = FACTS.find((x) => x.first && ok(x)) ?? FACTS.find(ok);
   if (!f) return null;

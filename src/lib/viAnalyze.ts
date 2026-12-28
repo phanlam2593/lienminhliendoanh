@@ -33,7 +33,9 @@ const OTHER_RE = VN(new RegExp(`\\b(?:(?:${OWNED}) (?:của )?)?(${KIN}) (?:củ
 
 /** Chủ ngữ / chủ sở hữu ở ĐẦU câu là người khác ("tiệm của chị tôi vừa khai trương", "quán bạn em đông khách"). null = không thấy. */
 export function otherOwner(raw: string): string | null {
-  const n = n0(raw);
+  // “chỉ” là trạng từ, không phải đại từ sở hữu “chị”. Giữ ranh giới
+  // từ khi che nó để không ghép người thân ở hai phía thành một cụm.
+  const n = n0(raw.normalize("NFC").replace(/(?<!\p{L})chỉ(?!\p{L})/giu, "riêng"));
   const m = OTHER_RE.exec(n);
   if (!m) return null;
   // phải nằm ở phần đầu câu (chủ ngữ), không phải bổ ngữ cuối câu ("mình đi ăn với bạn tôi")
@@ -44,7 +46,8 @@ export function otherOwner(raw: string): string | null {
 }
 
 // Người nói BUÔN BÁN: định / muốn / đang + mở quán, bán, kinh doanh; khởi nghiệp; nhập hàng; buôn
-const BIZ_RE = VN(/\b((tính|định|muốn|đang|sắp|sẽ|nên|mới|cần|để|chuẩn bị|dự định|tự) (mở|bán|kinh doanh|buôn bán|buôn|mở bán|bán thêm|làm ăn)|khởi nghiệp|kinh doanh|buôn bán|nhập hàng|lấy hàng|mở (quán|tiệm|shop|cửa hàng|nhà hàng|sạp|xe|quầy|homestay|cơ sở)|làm chủ (quán|tiệm|shop)|bán (online|hàng online|trên mạng)|bán hàng|(shop|tiệm|quán|cửa hàng|sạp)( online)? (của )?(mình|em|tôi|tui|anh|chị|e|a)( \S+){0,3} (có |được )?(nhiều|thêm|tăng|đông) (đơn|khách)|(tăng|kéo|thêm|có thêm) (đơn|khách)( hàng)?|(mình|em|tôi|tui|chị|anh|nhà mình|e|mk)( đang| có| hay| chuyên)? (bán|buôn|kinh doanh)( \S+){1,3} (online|trên mạng|tại nhà|ở nhà|ở chợ|qua mạng)|chạy quảng cáo|quảng cáo (facebook|fb|tiktok|zalo|google|online)|định giá|giá bán|tính giá bán|hàng tồn|tồn kho|giữ chân khách|chốt đơn|tăng doanh thu|doanh thu|doanh số|lợi nhuận|sàn (thương mại|tmđt|shopee|lazada|tiktok shop)|(bán|mở shop) (trên|ở) sàn|sàn nào)\b/);
+// “Nên mở lời”, “muốn mở khoá” không phải dự định mở cơ sở kinh doanh.
+const BIZ_RE = VN(/\b((tính|định|muốn|đang|sắp|sẽ|nên|mới|cần|để|chuẩn bị|dự định|tự) (mở(?! (lời|lòng|miệng|mắt|nhạc|cửa sổ|khóa|khoá|tài khoản|hồ sơ|tin nhắn|thông báo|camera|định vị|máy|điện thoại|tệp|file|video|ảnh|bài hát)\b)|bán|kinh doanh|buôn bán|buôn|mở bán|bán thêm|làm ăn)|khởi nghiệp|kinh doanh|buôn bán|nhập hàng|lấy hàng|mở (quán|tiệm|shop|cửa hàng|nhà hàng|sạp|xe|quầy|homestay|cơ sở)|làm chủ (quán|tiệm|shop)|bán (online|hàng online|trên mạng)|bán hàng|(shop|tiệm|quán|cửa hàng|sạp)( online)? (của )?(mình|em|tôi|tui|anh|chị|e|a)( \S+){0,3} (có |được )?(nhiều|thêm|tăng|đông) (đơn|khách)|(tăng|kéo|thêm|có thêm) (đơn|khách)( hàng)?|(mình|em|tôi|tui|chị|anh|nhà mình|e|mk)( đang| có| hay| chuyên)? (bán|buôn|kinh doanh)( \S+){1,3} (online|trên mạng|tại nhà|ở nhà|ở chợ|qua mạng)|chạy quảng cáo|quảng cáo (facebook|fb|tiktok|zalo|google|online)|định giá|giá bán|tính giá bán|hàng tồn|tồn kho|giữ chân khách|chốt đơn|tăng doanh thu|doanh thu|doanh số|lợi nhuận|sàn (thương mại|tmđt|shopee|lazada|tiktok shop)|(bán|mở shop) (trên|ở) sàn|sàn nào)\b/);
 // Câu vẫn là TÌM CHỖ dù có chữ "bán": "quán nào bán phở ngon", "chỗ nào bán áo mưa", "mua … ở đâu"
 const SEEK_RE = VN(/\b(tìm|kiếm|gợi ý|chỉ (mình|em|tui|tôi|giùm|giúp)|ở đâu (bán|có)|chỗ nào|quán nào|tiệm nào|nơi nào|đâu bán|mua ở đâu|gần đây|gần nhất|quanh đây)\b/);
 /** Người nói đang nói chuyện KINH DOANH của mình (mở quán, bán hàng, khởi nghiệp, nhập hàng) — không phải nhờ tìm chỗ ăn chơi. */
@@ -59,7 +62,12 @@ export function employerAt(raw: string): boolean {
 export function bizAct(raw: string): boolean {
   const n = n0(raw);
   if (EMPLOYER_RE.test(n) && VN(new RegExp(`\\b(quán|tiệm|shop|cửa hàng|nhà hàng|homestay|xưởng|ca tối|ca sáng|ca chiều)\\b`)).test(n)) return true;
-  if (!BIZ_RE.test(n) && !BIZ_OPS.test(n)) return false;
+  // Sau khi bỏ dấu, đại từ “bạn” và động từ “bán” đều thành ban.
+  // Giữ vai trò đại từ khi xét hành động, vẫn để BIZ_OPS nhận diện người góp vốn.
+  const action = /bạn/iu.test(raw.normalize("NFC"))
+    ? n0(raw.normalize("NFC").replace(/(?<!\p{L})bạn(?!\p{L})/giu, "cậu"))
+    : n;
+  if (!BIZ_RE.test(action) && !BIZ_OPS.test(n)) return false;
   // (05/12 tối: "tự MỞ Google Maps", "mở app", "mở link" — mở một ứng dụng / trang, không phải mở quán)
   if (VN(/\b(mở|bật|tự mở) (google maps|google map|app|ứng dụng|link|đường link|trang web|bản đồ|zalo|facebook|messenger)\b/).test(n) && !VN(/\b(mở (quán|tiệm|shop|cửa hàng|nhà hàng)|kinh doanh|buôn bán|khách hàng|doanh thu)\b/).test(n)) return false;
   // "có người GIẢ LÀM chủ quán nhắn tin xin tiền" — chuyện bị lừa, không phải người nói làm ăn
@@ -241,19 +249,19 @@ export function bodyComplaint(raw0: string): string | null {
   const raw = deIdiom(raw0); // 06/12 (vòng 9): "gặp mặt", "mở miệng", "nổi da gà" là thành ngữ, không phải kể bộ phận cơ thể
   const n = n0(raw);
   // (05/12: câu CÓ DẤU thì so chữ có dấu — "nốt ruồi trước giờ NHỎ" bỏ dấu thành "nho" = "nhớ")
-  if (/[^\x00-\x7F]/.test(raw) ? HEART_CUE_ACC.test(` ${raw.normalize("NFC").toLowerCase().replace(/vết thương|bị thương|tổn thương/gu, " ")} `) : HEART_CUE.test(n)) return null;
+  if (/\P{ASCII}/u.test(raw) ? HEART_CUE_ACC.test(` ${raw.normalize("NFC").toLowerCase().replace(/vết thương|bị thương|tổn thương/gu, " ")} `) : HEART_CUE.test(n)) return null;
   // con vật / đồ vật ("con mèo cứ cào chân bàn", "chân ghế bị gãy") — không phải cơ thể người
   //   (câu có dấu so chữ có dấu — "có CHỖ phồng" bỏ dấu thành "cho" = "chó")
-  if (/[^\x00-\x7F]/.test(raw) ? /(?<![\p{L}])(con mèo|con chó|mèo|chó|cún|thú cưng)(?![\p{L}])/u.test(raw.normalize("NFC").toLowerCase()) : VN(/\b(con mèo|con chó|mèo|chó|cún|thú cưng)\b/).test(n)) return null;
+  if (/\P{ASCII}/u.test(raw) ? /(?<![\p{L}])(con mèo|con chó|mèo|chó|cún|thú cưng)(?![\p{L}])/u.test(raw.normalize("NFC").toLowerCase()) : VN(/\b(con mèo|con chó|mèo|chó|cún|thú cưng)\b/).test(n)) return null;
   if (VN(/\b(chân|tay|mặt|lưng|đầu|cổ|tai|mắt) (bàn|ghế|tủ|giường|xe|máy|tường|cầu|núi|đồng hồ|búp bê|tượng)\b/).test(n)) return null;
   // "trước mặt", "sau lưng", "mặt bằng", "đầu tiên" — chỉ vị trí / từ ghép, không phải bộ phận cơ thể
-  const n2 = n.replace(VN(/\b(người thân|người nhà|người yêu|người ta|người khác|mọi người|người lạ|người ấy|người kia|người đó|người bạn|người quen|nổi nóng|nóng tính|nóng giận|nóng nảy|lên đầu|đầu danh sách|đầu trang|đầu bảng|phân vân|phân biệt|phân loại|phân tích|phân chia|phân công|phân bổ|phân phối|phân trần|phân bua|quyền lợi|lợi nhuận|lợi ích|có lợi|lợi thế|bất lợi|tiện lợi|lời lãi|nói miệng|thoả thuận miệng|thỏa thuận miệng|truyền miệng|ngoài miệng|miệng lưỡi|trước mặt|ra mặt|mặt bằng|mặt hàng|mặt tiền|bề mặt|sau lưng|đầu tiên|đầu tư|ban đầu|bắt đầu|đầu óc|biết tay|ra tay|tay nghề|trong tay|bó tay|nhúng tay|tay chơi|tay trắng|đỡ tay|chân thành|chân dài|chân tay sai)\b/g), " ");
+  const n2 = n.replace(VN(/\b(thả tim|bấm tim|biểu tượng tim|lượt tim|người thân|người nhà|người yêu|người ta|người khác|mọi người|người lạ|người ấy|người kia|người đó|người bạn|người quen|nổi nóng|nóng tính|nóng giận|nóng nảy|lên đầu|đầu danh sách|đầu trang|đầu bảng|phân vân|phân biệt|phân loại|phân tích|phân chia|phân công|phân bổ|phân phối|phân trần|phân bua|quyền lợi|lợi nhuận|lợi ích|có lợi|lợi thế|bất lợi|tiện lợi|lời lãi|nói miệng|thoả thuận miệng|thỏa thuận miệng|truyền miệng|ngoài miệng|miệng lưỡi|trước mặt|ra mặt|mặt bằng|mặt hàng|mặt tiền|bề mặt|sau lưng|đầu tiên|đầu tư|ban đầu|bắt đầu|đầu óc|biết tay|ra tay|tay nghề|trong tay|bó tay|nhúng tay|tay chơi|tay trắng|đỡ tay|chân thành|chân dài|chân tay sai)\b/g), " ");
   // 05/12 chiều: thử LẦN LƯỢT mọi chữ khớp tên bộ phận — "Em bị ĐAU họng": chữ đầu khớp là "dau" (= "đầu") nhưng người dùng gõ "đau",
   //   trước đây dừng ở đó và trả null, bỏ sót "họng" phía sau
   const BODY_G = new RegExp(BODY_RE.source, BODY_RE.flags.includes("g") ? BODY_RE.flags : BODY_RE.flags + "g");
   const lowRaw = ` ${raw.normalize("NFC").toLowerCase().replace(/[^\p{L}\p{N}\s]+/gu, " ")} `;
-  const pain = /[^\x00-\x7F]/.test(raw) ? /\sđau\s/u.test(lowRaw) : /\sdau\s/.test(` ${n2} `);
-  const comp2 = /[^\x00-\x7F]/.test(raw) && COMPLAIN2_ACC.test(lowRaw);
+  const pain = /\P{ASCII}/u.test(raw) ? /\sđau\s/u.test(lowRaw) : /\sdau\s/.test(` ${n2} `);
+  const comp2 = /\P{ASCII}/u.test(raw) && COMPLAIN2_ACC.test(lowRaw);
   if (!(COMPLAIN.test(n2) || pain || comp2)) return null;
   let first: string | null = null;
   for (const m of n2.matchAll(BODY_G)) {
@@ -268,18 +276,18 @@ export function bodyComplaint(raw0: string): string | null {
 /** kiểm một chữ khớp tên bộ phận: undefined = bỏ qua chữ này; null = cả câu không phải than cơ thể; {ok:true} = nhận; {ok:false} = chỉ nhận nếu không có chữ nào tốt hơn */
 function bodyCheck(raw: string, n: string, m: RegExpMatchArray): { ok: boolean; got: string } | null | undefined {
   // câu gõ KHÔNG DẤU: chữ một âm tiết dễ trùng ("moi" là "mới" hay "môi", "tai" là "tài", "da" là "đã") → chỉ nhận tên bộ phận nhiều chữ
-  if (!/[^\x00-\x7F]/.test(raw) && !m[1].includes(" ")) return undefined;
+  if (!/\P{ASCII}/u.test(raw) && !m[1].includes(" ")) return undefined;
   // "người" chỉ tính khi kèm cảm giác cơ thể
   if (m[1] === "nguoi" && !VN(/\b(nóng|lạnh|mệt|uể oải|ê ẩm|nhức|ngứa|tê|xanh|vàng|sốt|run)\b/).test(n)) return undefined;
   const ws = raw.normalize("NFC").replace(/[^\p{L}\p{N}\s]+/gu, " ").split(/\s+/).filter(Boolean);
   const nw = normalizeVi(raw.normalize("NFC")).split(" ");
   const k = m[1].split(" ");
-  const accented = /[^\x00-\x7F]/.test(raw);
+  const accented = /\P{ASCII}/u.test(raw);
   for (let i = 0; i + k.length <= nw.length; i++)
     if (k.every((w, j) => nw[i + j] === w)) {
       const got = ws.slice(i, i + k.length).join(" ").toLowerCase();
-      if (accented && /[^\x00-\x7F]/.test(got) && !BODY.includes(got)) continue;
-      if (accented && !/[^\x00-\x7F]/.test(got) && !BODY.includes(got) && BODY.some((b) => normalizeVi(b) === got && b !== got)) continue;
+      if (accented && /\P{ASCII}/u.test(got) && !BODY.includes(got)) continue;
+      if (accented && !/\P{ASCII}/u.test(got) && !BODY.includes(got) && BODY.some((b) => normalizeVi(b) === got && b !== got)) continue;
       return { ok: true, got };
     }
   return accented ? undefined : { ok: false, got: m[1] };

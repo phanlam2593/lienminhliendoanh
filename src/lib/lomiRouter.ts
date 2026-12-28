@@ -15,6 +15,7 @@
 // File này THUẦN (không React, không Supabase) để test được: src/test/lomiRouter.test.tsx.
 import { crisisCheckIn, crisisDenial, crisisReply } from "@/lib/lomiChat";
 import { normalizeVi } from "@/lib/lomiFaq";
+import { dangerOf } from "@/lib/lomiDanger";
 import { urgentOf } from "@/lib/lomiUrgent";
 import { drugAsk } from "@/lib/lomiDrug";
 
@@ -96,7 +97,9 @@ export function riskScan(i: { q: string; raw: string; lang: "vi" | "en"; en?: bo
   const denial = !i.en && !!crisisDenial(i.q);
   const cr = denial ? null : crisisReply(i.q, i.lang);
   const checkIn = !i.en && !cr && !denial && !!crisisCheckIn(i.q);
-  const urgent = !i.en && !!urgentOf(i.raw);
+  // Lớp cấp cứu và lớp cảnh báo thuốc đều đọc nguyên câu trước khi
+  // chọn vế chính. Vẫn để bộ chuyên môn chọn đúng lời hướng dẫn.
+  const urgent = !i.en && (!!urgentOf(i.raw) || ["dose","overdose"].includes(dangerOf(i.raw) ?? ""));
   const harm = !!i.harm;
   const red = !!i.red;
   return { crisis: cr ? { text: cr.text } : null, denial, checkIn, urgent, harm, red, any: !!cr || checkIn || urgent || harm || red };
@@ -164,7 +167,7 @@ export function vagueAskBack(raw: string, legacyStuck: string | undefined, ctx: 
     return !!vague && vague.length >= 2;
   }
   if (!words.length) return false;
-  const accented = /[^\x00-\x7F]/.test(t);
+  const accented = /\P{ASCII}/u.test(t);
   const deixis = accented ? DEIX_ACC.test(t) || (words.length <= 9 && DEIX_ACC2.test(t)) : DEIX_BARE.test(normalizeVi(t)) || (words.length <= 9 && DEIX_BARE2.test(normalizeVi(t)));
   if (legacyStuck === "generic_listen") {
     // "Ừa, Lomi nghe nè" chỉ thay khi KHÔNG đang nghe tâm sự, và câu là câu hỏi / có chữ chỉ trỏ.
@@ -217,4 +220,32 @@ export function nextRisk(now: RiskScan, prev: RiskFlag | undefined): RiskFlag | 
   if (k) return { kind: k, age: 0 };
   if (prev && prev.age < RISK_CARRY_TURNS) return { kind: prev.kind, age: prev.age + 1 };
   return undefined;
+}
+
+// Trước khi có câu đáp legacy, các ứng viên cùng đọc một lượt.
+// Không dùng thứ tự đăng ký để phá hoà giữa các mảng.
+export function selectIntent<T>(candidates: Candidate<T>[], blocked = false): Verdict<T> {
+  const safe = candidates.filter(c => c.layer === "safety" && c.confidence >= .9)
+    .sort((a,b) => b.confidence - a.confidence)[0];
+  if (safe) return { winner: safe, reason: "safety-first" };
+  if (blocked) return { winner: null, reason: "legacy" };
+  const eligible = candidates.filter(c => c.layer !== "safety" && c.clause === "main" && c.confidence >= .75)
+    .sort((a,b) => b.confidence - a.confidence || a.intent.localeCompare(b.intent));
+  const [best] = eligible;
+  if (best && eligible.some(c => c.layer !== best.layer && best.confidence - c.confidence < .08))
+    return { winner: null, reason: "close-call", askBack: true };
+  return arbitrate({ layer: "unknown", clause: "main", confidence: .45, safety: false }, eligible);
+}
+
+// Chỉ được bổ sung rủi ro khi đọc lại câu sau chuẩn hoá hoặc tách vế.
+export function mergeRisk(original: RiskScan, focused: RiskScan): RiskScan {
+  return {
+    crisis: original.crisis ?? focused.crisis,
+    denial: original.denial || focused.denial,
+    checkIn: original.checkIn || focused.checkIn,
+    urgent: original.urgent || focused.urgent,
+    harm: original.harm || focused.harm,
+    red: original.red || focused.red,
+    any: original.any || focused.any,
+  };
 }

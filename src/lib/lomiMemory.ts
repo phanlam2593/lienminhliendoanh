@@ -41,7 +41,7 @@ export function clearMem(uid: string) {
 
 const SIT_RE: [Sit, RegExp][] = [
   ["jobless", VN(/\b(thất nghiệp|mất việc|đang tìm việc|nghỉ việc rồi|bị đuổi việc|chưa có việc|không có việc|đang kiếm việc)\b/)],
-  ["working", VN(/\b(mới có việc|đã có việc|đang đi làm|mới đi làm|vừa có việc)\b/)],
+  ["working", VN(/\b(mới có việc|đã có việc|(đang|mới) đi làm(?! (răng|giấy|hồ sơ|thủ tục|căn cước|hộ chiếu|xét nghiệm|tóc|móng|đẹp|thẻ|lại|về)\b)|vừa có việc)\b/)],
   ["heartbroken", VN(/\b(thất tình|vừa chia tay|bị đá|bị bỏ rồi|chia tay rồi|bị người yêu bỏ|mới chia tay)\b/)],
   ["single", VN(/\b(độc thân|đang ế|fa|chưa có người yêu|không có người yêu)\b/)],
   ["inlove", VN(/\b(có người yêu rồi|đang yêu|mới có người yêu|đang hẹn hò)\b/)],

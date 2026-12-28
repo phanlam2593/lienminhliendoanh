@@ -51,7 +51,7 @@ const SYMPTOMS: Sym[] = [
   { id: "bleed", label: "chảy máu bất thường", re: VN(/\b(chảy máu cam|chảy máu chân răng|chấm đỏ trên da|xuất huyết dưới da|bầm tím dễ)\b/) },
   { id: "heavybleed", label: "chảy máu nhiều / không cầm được", re: VN(/\b(chảy máu (nhiều|không cầm|không ngừng|không dứt|xối xả|ồ ạt)|máu chảy (nhiều|không ngừng|không cầm|xối xả|ồ ạt)|mất (nhiều|rất nhiều) máu|máu phun)\b/), red: "chảy máu nhiều, không cầm được" },
   // Đầu, mắt, tai, mũi, họng
-  { id: "headache", label: "đau đầu", re: VN(/\b(đau đầu|nhức đầu|đau nửa đầu|đau vùng trán|đau vùng đỉnh|đau sau gáy|đau búa bổ)\b/) },
+  { id: "headache", label: "đau đầu", re: VN(/\b((?:đau|nhức) đầu(?! (?:gối|ngón|vai|ti|dương vật|mũi|vú)\b)|đau nửa đầu|đau vùng trán|đau vùng đỉnh|đau sau gáy|đau búa bổ)\b/) },
   { id: "suddenhead", label: "đau đầu dữ dội / đột ngột", re: VN(/\b(đau đầu (dữ dội|đột ngột|như búa bổ|nhất từ trước tới giờ))\b/), red: "đau đầu dữ dội / đột ngột" },
   { id: "eyepain", label: "đau hốc mắt", re: VN(/\b(đau hốc mắt|đau sau mắt|nhức hốc mắt)\b/) },
   { id: "light", label: "sợ ánh sáng / tiếng ồn", re: VN(/\b(sợ ánh sáng|chói mắt|sợ tiếng ồn|khó chịu với ánh sáng)\b/) },
@@ -68,36 +68,36 @@ const SYMPTOMS: Sym[] = [
   { id: "facepain", label: "đau nhức vùng mặt / trán", re: VN(/\b(đau nhức mặt|nhức vùng mặt|đau vùng má|đau nhức trán|nặng mặt|đau quanh mũi)\b/) },
   { id: "smell", label: "mất mùi / vị", re: VN(/\b(mất khứu giác|mất vị giác|không ngửi được mùi|không ngửi thấy mùi|ăn không có vị|mất mùi)\b/) },
   { id: "spray", label: "dùng thuốc xịt thông mũi lâu", re: VN(/\b(otilin|otrivin|naphazolin|xylometazolin|thuốc xịt mũi|xịt mũi (hoài|hàng ngày|mỗi ngày|lâu|thường xuyên)|không xịt không thở được)\b/) },
-  { id: "sorethroat", label: "đau họng", re: VN(/\b(đau họng(?! lưng| bên| phải| trái| một bên)|rát họng|viêm họng|nuốt đau|đau khi nuốt|ngứa họng|vướng họng)\b/) },
+  { id: "sorethroat", label: "đau họng", re: VN(/\b(đau họng(?! lưng| bên| phải| trái| một bên)|(?:rát|đau|ngứa) cổ họng|cổ họng (?:bị )?(?:đau|rát|ngứa)|rát họng|viêm họng|nuốt đau|đau khi nuốt|ngứa họng|vướng họng)\b/) },
   { id: "hoarse", label: "khàn tiếng", re: VN(/\b(khàn tiếng|mất tiếng|khàn giọng)\b/) },
   { id: "cough", label: "ho", re: VN(/\b((bị|đang|còn|hay|vẫn|lại|thêm|này|mấy nay|mất|chỉ|chỉ còn) ho|(a|anh|e|em|c|chị|mình|tôi|tui|bé) ho(?! (a|anh|e|em|c|chị|mình|tôi|tui|hàng|nội|ngoại|nhà|của|tên|ho|họ)\b)(?= |$)|ho (khan|có đờm|nhiều|hoài|dai|kéo dài|về đêm|liên tục|sặc sụa|không dứt|suốt|quá(?! đáng)|ghê|lắm|mãi|hoài)|ho (cả |hơn |gần |được )?(\d+|một|hai|ba|mấy|vài) (ngày|hôm|đêm|tuần|tháng)|ho từ (hôm|tuần|tháng|tối|sáng|đêm)|ho (thì (nên|uống|kiêng|làm)|nên (uống|làm|ăn|kiêng)|có sao không|có nguy hiểm))\b/) },
   // 18/10: "Ho kèm khó thở thì sao?" — cụm "ho kèm" phải đứng riêng (có khoảng trắng / đầu câu ở hai đầu) — viết lỏng hơn từng bắt nhầm "hoc ke toan".
   { id: "cough", label: "ho", re: VN(/(?:^| )ho (?:kèm|kèm theo|có kèm) /) },
   { id: "phlegm", label: "ho có đờm", re: VN(/\b(ho có đờm|khạc đờm|đờm vàng|đờm xanh|nhiều đờm|có đờm)\b/) },
   { id: "wheeze", label: "thở khò khè", re: VN(/\b(khò khè|thở rít|thở khè khè)\b/) },
-  { id: "bloodcough", label: "ho ra máu", re: VN(/\b(ho ra máu|khạc ra máu)\b/), red: "ho ra máu" },
+  { id: "bloodcough", label: "ho ra máu", re: VN(/\b(ho ra máu|khạc ra máu|(?:đờm|đàm) (?:có |lẫn |dính |toàn )(?:một |vài |tí |ít |chút |vệt |tia )*máu)\b/), red: "ho ra máu" },
   { id: "mouthulcer", label: "loét miệng", re: VN(/\b(loét miệng|nhiệt miệng|lở miệng|nhiệt lưỡi)\b/) },
   { id: "toothache", label: "đau răng / chảy máu chân răng", re: VN(/\b(đau răng|ê buốt răng|sưng lợi|sưng nướu|chảy máu nướu|sâu răng|răng ê)\b/) },
   // Tiêu hoá
   { id: "nausea", label: "buồn nôn / nôn", re: VN(/\b(buồn nôn|ói mửa|muốn ói|(và|kèm|kèm theo) (nôn|ói)|(bị|đang|hay|muốn) nôn|nôn (ra|mửa|nhiều|hoài|liên tục|ói)|ói ra)\b/) },
   { id: "vomitblood", label: "nôn ra máu", re: VN(/\b(nôn ra máu|ói ra máu)\b/), red: "nôn ra máu" },
-  { id: "epigastric", label: "đau vùng thượng vị (trên rốn)", re: VN(/\b(đau thượng vị|đau vùng thượng vị|đau trên rốn|đau bao tử|đau dạ dày|cuộn ruột|xót ruột|đau bụng lúc đói|đau bụng khi đói)\b/) },
+  { id: "epigastric", label: "đau vùng thượng vị (trên rốn)", re: VN(/\b(đau thượng vị|đau vùng thượng vị|đau trên rốn|(?:đau |nóng )?rát (?:bao tử|dạ dày)|đau bao tử|đau dạ dày|cuộn ruột|xót ruột|đau bụng lúc đói|đau bụng khi đói)\b/) },
   { id: "heartburn", label: "ợ chua / nóng rát ngực", re: VN(/\b(ợ chua|ợ nóng|ợ hơi|trào ngược|nóng rát (ngực|thượng vị|cổ họng)|đắng miệng|chua miệng)\b/) },
   { id: "bloat", label: "đầy bụng, khó tiêu", re: VN(/\b(đầy bụng|chướng bụng|khó tiêu|ăn không tiêu|bụng ành ạch|xì hơi nhiều)\b/) },
   { id: "bellyache", label: "đau bụng", re: VN(/\b(đau bụng|quặn bụng|đau quặn bụng|đau tức bụng)\b/) },
-  { id: "rightlow", label: "đau bụng dưới bên phải", re: VN(/\b((bên |phía bên )?phải,? (phía |ở )?dưới|dưới,? (bên |phía )?phải|đau bụng dưới bên phải|đau hố chậu phải|đau bụng phải|đau bụng (ở |phía )?bên phải|đau (phía |vùng )?bụng dưới phải|đau bên phải bụng|đau quanh rốn rồi lan xuống bên phải)\b/), red: "đau bụng dưới bên phải tăng dần (cần loại trừ ruột thừa)" },
+  { id: "rightlow", label: "đau bụng dưới bên phải", re: VN(/\b((?:bên )?phải (?:phía )?dưới bụng|dưới (?:bên )?phải (?:vùng )?bụng|bụng (?:bên |phía bên )?phải,? (?:phía |ở )?dưới|bụng (?:phía )?dưới,? (?:bên |phía )?phải|đau bụng dưới bên phải|đau (?:ở |vùng )?(?:hố chậu|hochaux) phải|đau bụng (?:ở bên |phía bên |bên )?phải(?! (?:ở |phía )?trên\b| dưới (?:bờ )?sườn)|đau (phía |vùng )?bụng dưới phải|đau bên phải bụng(?! trên\b)|đau quanh rốn rồi lan xuống bên phải)\b/), red: "đau bụng dưới bên phải (cần loại trừ viêm ruột thừa)" },
   { id: "diarrhea", label: "tiêu chảy", re: VN(/\b(tiêu chảy|đi ngoài nhiều|phân lỏng|đi cầu nhiều|đi toilet liên tục|đau bụng đi ngoài)\b/) },
   { id: "constip", label: "táo bón", re: VN(/\b(táo bón|khó đi ngoài|lâu không đi ngoài|phân cứng|đi cầu khó)\b/) },
-  { id: "bloodstool", label: "đi ngoài ra máu / phân đen", re: VN(/\b(đi ngoài ra máu|phân có máu|phân đen|đi cầu ra máu)\b/), red: "đi ngoài ra máu hoặc phân đen" },
-  { id: "analpain", label: "đau / sưng hậu môn", re: VN(/\b(đau hậu môn|sưng hậu môn|ngứa hậu môn|có cục ở hậu môn|bị trĩ|nội trĩ|ngoại trĩ)\b/) },
+  { id: "bloodstool", label: "đi ngoài ra máu / phân đen", re: VN(/\b((?:đi ngoài|đi cầu|đi tiêu|đại tiện) (?:có |ra |lẫn )máu|phân (?:có |lẫn |dính )máu|phân đen)\b/), red: "đi ngoài ra máu hoặc phân đen" },
+  { id: "analpain", label: "đau / sưng hậu môn", re: VN(/\b(đau hậu môn|rát hậu môn|sưng hậu môn|ngứa hậu môn|có cục ở hậu môn|bị trĩ|nội trĩ|ngoại trĩ)\b/) },
   { id: "noappetite", label: "chán ăn", re: VN(/\b(chán ăn|ăn không ngon|biếng ăn|không muốn ăn)\b/) },
   { id: "yellow", label: "vàng da / vàng mắt", re: VN(/^(?!.*\b(luộc|nướng|chiên|rán|quay|hấp|giòn|(gà|vịt|ngỗng|heo|cá) (\S+ )?da vàng)\b).*\b(vàng da|da vàng|vàng mắt|mắt (hơi |bị |có vẻ |thấy )?vàng|(lòng|tròng) trắng (của )?mắt( \S+){0,2} vàng|nước tiểu sẫm)\b/) }, // 04/12: "luộc gà da vàng giòn" là nấu ăn
   { id: "afterfood", label: "khó chịu sau khi ăn", re: VN(/\b(sau khi ăn|ăn xong|ăn đồ ăn lạ|ăn đồ sống|ăn hải sản|ăn quán|ăn đồ để lâu|ăn ốc|ăn gỏi|ăn tiết canh|ăn đồ để qua đêm|ăn vỉa hè|ăn đồ lạ|ăn nhầm)\b/) },
   { id: "skipmeal", label: "hay bỏ bữa", re: VN(/\b(bỏ bữa|bỏ ăn sáng|nhịn ăn sáng|không ăn sáng|ăn uống thất thường|ăn không đúng bữa)\b/) },
   // Tiết niệu, sinh dục
-  { id: "painpee", label: "tiểu buốt, tiểu rắt", re: VN(/\b(tiểu buốt|tiểu rát|tiểu gắt|tiểu đau|buốt khi tiểu|nóng rát khi tiểu|đi tiểu nhiều lần mà ít|tiểu không hết|tiểu không hết bãi|tiểu (xong|rồi) (mà )?vẫn (\S+ ){0,3}(còn nước tiểu|buồn tiểu|muốn tiểu|mắc tiểu)|còn cảm giác (\S+ ){0,2}(nước tiểu|buồn tiểu))\b/) },
-  { id: "peemuch", label: "tiểu nhiều", re: VN(/\b(tiểu nhiều|đi tiểu nhiều|tiểu đêm|hay đi tiểu|tiểu liên tục)\b/) },
-  { id: "bloodpee", label: "tiểu ra máu", re: VN(/\b(tiểu ra máu|nước tiểu đỏ|nước tiểu có máu)\b/) },
+  { id: "painpee", label: "tiểu buốt, tiểu rắt", re: VN(/\b(tiểu (?:bị |thấy )?(?:buốt|rát|gắt|rắt|đau)|(?:buốt|rát|đau) khi (?:đi )?tiểu|đi tiểu nhiều lần mà ít|tiểu không hết|tiểu không hết bãi|tiểu (xong|rồi) (mà )?vẫn (\S+ ){0,3}(còn nước tiểu|buồn tiểu|muốn tiểu|mắc tiểu)|còn cảm giác (\S+ ){0,2}(nước tiểu|buồn tiểu))\b/) },
+  { id: "peemuch", label: "tiểu nhiều", re: VN(/\b(tiểu nhiều|đi tiểu nhiều|tiểu đêm|hay đi tiểu|tiểu liên tục|đêm (?:đi )?tiểu (?:\d+|ba|bốn|năm) lần)\b/) },
+  { id: "bloodpee", label: "tiểu ra máu", re: VN(/\b(tiểu ra máu|nước tiểu (?:màu )?(?:đỏ|hồng|nâu sẫm)|nước tiểu (?:có|lẫn) máu)\b/) },
   { id: "flankpain", label: "đau lưng vùng hông / thắt lưng một bên", re: VN(/\b(đau (?:hông|hongx) lưng|đau (?:hông|hongx) (bên|phải|trái|một bên)|đau hongx|đau thận|đau vùng thận|đau quặn thận|đau lưng lan xuống bụng|đau một bên hông)\b/) },
   // Cơ xương khớp
   { id: "backpain", label: "đau lưng", re: VN(/\b(đau lưng|mỏi lưng|đau thắt lưng|đau cột sống|cứng lưng)\b/) },
@@ -830,6 +830,8 @@ function negatedSym(s: string, re: RegExp): boolean {
 }
 /** Triệu chứng trong câu, đã bỏ cụm chung bị cụm cụ thể bao hàm và triệu chứng bị phủ nhận. */
 function symptomsIn(n: string): { ids: string[]; implied: Set<string>; negated: Set<string> } {
+  // "Không tiểu ra máu" phủ định dấu hiệu, khác "không tiểu được".
+  n = n.replace(/\b(?:khong|chua|ko) (?:he |con )?(?:di )?(?:tieu|dai) (?:ra mau|buot|rat|nhieu)\b/g, " ");
   const pad = ` ${n} `;
   let ids = found(SYMPTOMS, n).map((s) => s.id);
   ids = Array.from(new Set(ids));
@@ -856,7 +858,7 @@ export type BodyResult = { text: string; sx: string[] };
 const CTX_SYM: [RegExp, string][] = [
   [VN(/\b(ngồi máy tính|ngồi lâu|ngồi nhiều|cúi điện thoại|văn phòng)\b/), "screen"],
   [VN(/\b(trên rốn|vùng thượng vị|lúc đói|khi đói)\b/), "epigastric"],
-  [VN(/\b(dưới bên phải|bụng dưới bên phải|hố chậu phải)\b/), "rightlow"],
+  [VN(/\b((bên |phía bên )?phải,? (phía |ở )?dưới|dưới,? (bên |phía )?phải|(?:hố chậu|hochaux) phải)\b/), "rightlow"],
   [VN(/\b(sau xương ức|nóng rát ngực|rát ngực)\b/), "heartburn"],
   [VN(/\b(khạc đờm|có đờm|đờm vàng|đờm xanh)\b/), "phlegm"],
   [VN(/\b(sợ ánh sáng|chói mắt)\b/), "light"],
@@ -1063,13 +1065,24 @@ export function analyzeBody(text: string, prev: string[] = [], inHealth = false,
   const notes: string[] = [];
   let detail = false;
   if (inHealth) {
-    for (const [re, id] of CTX_SYM) if (re.test(` ${n} `) && !now.includes(id)) (now.push(id), (detail = true));
+    for (const [re, id] of CTX_SYM) {
+      if (now.includes(id) || !re.test(` ${n} `)) continue;
+      // "Dưới bên phải" chỉ định vị bụng khi đang nói về bụng.
+      if (id === "rightlow" && (!BELLY.some(s => prev.includes(s) || now.includes(s))
+        || VN(/\b(lưng|gối|răng|hàm|mắt|tay|chân|vai|không phải|không đau)\b/).test(n))) continue;
+      now.push(id);
+      detail = true;
+    }
     const t = tempOf(n);
     if (t !== null) {
       detail = true;
-      if (t >= 39) now.push("highfever", "fever"), notes.push(`🌡️ ${String(t).replace(".", ",")} độ là **sốt cao** rồi nha.`);
-      else if (t >= 37.5) now.push("fever"), notes.push(`🌡️ ${String(t).replace(".", ",")} độ là đang **sốt**.`);
-      else notes.push(`🌡️ ${String(t).replace(".", ",")} độ thì chưa tính là sốt đâu, cứ theo dõi thêm nha.`);
+      if (t >= 39) {
+        now.push("highfever", "fever");
+        notes.push(`🌡️ ${String(t).replace(".", ",")} độ là **sốt cao** rồi nha.`);
+      } else if (t >= 37.5) {
+        now.push("fever");
+        notes.push(`🌡️ ${String(t).replace(".", ",")} độ là đang **sốt**.`);
+      } else notes.push(`🌡️ ${String(t).replace(".", ",")} độ thì chưa tính là sốt đâu, cứ theo dõi thêm nha.`);
     }
     const d = durOf(n);
     if (d) {

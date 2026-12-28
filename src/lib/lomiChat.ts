@@ -534,22 +534,22 @@ const RULES: Rule[] = [
     reply: () => ({ text: pick(["Hihi cảm ơn bạn nha, Lomi vui lắm 😊 Lomi vẫn đang học thêm mỗi ngày — có gì chưa ổn bạn cứ nói thẳng để Lomi sửa nha!", "Được khen là Lomi có động lực liền 🥰 Cảm ơn bạn! Cần gì cứ hỏi Lomi tiếp nha."]) }),
   },
   {
-    re: VN(/(không đồng ý|chưa đúng ý|sai rồi|chưa hay|máy móc|chung chung|vô dụng|dở quá|chẳng giúp được gì|không giúp được gì)\b.*\b(câu trả lời|trả lời|lomi|bạn)\b|\b(câu trả lời|trả lời) (vừa rồi |này )?(\S+ ){0,2}(máy móc|chưa đúng ý|chung chung|sai|không đúng|dở)\b/),
+    re: VN(/\b(không đồng ý|chưa đúng ý|sai rồi|chưa hay|máy móc|chung chung|vô dụng|dở quá|chẳng giúp được gì|không giúp được gì)\b.*\b(câu trả lời|trả lời|lomi|bạn)\b|\b(câu trả lời|trả lời) (vừa rồi |này )?(\S+ ){0,2}(máy móc|chưa đúng ý|chung chung|sai|không đúng|dở)\b/),
     max: 30,
     reply: () => ({ text: "Lomi xin lỗi vì câu vừa rồi chưa đúng ý bạn 🙏 Bạn nói Lomi biết chỗ nào chưa ổn — hiểu sai câu hỏi, thiếu thông tin, hay giọng nghe máy móc quá? Bạn gõ lại ý mình đang cần (càng cụ thể càng tốt), Lomi trả lời lại cho sát hơn nha." }),
   },
   {
-    re: VN(/(mới dùng|lần đầu (dùng|vào|xài)|mới tham gia|mới vào) (ilomi|app|lomi)?( \S+){0,4} (làm quen|chào|giới thiệu)|\bmong được làm quen\b|\brất vui được làm quen\b/),
+    re: VN(/\b(mới dùng|lần đầu (dùng|vào|xài)|mới tham gia|mới vào)( (ilomi|app|lomi))?( \S+){0,4} (làm quen|chào|giới thiệu)|\bmong được làm quen\b|\brất vui được làm quen\b/),
     max: 25,
     reply: () => ({ text: "Chào mừng bạn tới iLomi nha 🌱 Rất vui được làm quen! Lomi là trợ lý trong app — tâm sự, hỏi sức khoẻ, mẹo nấu ăn, tìm quán và ưu đãi quanh Đà Lạt, hỏi cách dùng app… cứ hỏi Lomi. Bạn muốn bắt đầu từ đâu nè?" }),
   },
   {
-    re: VN(/(hỏi (nhiều|liên tục|hoài|mãi)|hỏi nhiều câu)( \S+){0,4} (có )?(phiền|làm phiền|mệt|bực)\b|\b(lomi|bạn) (có )?(phiền|mệt) (không|hông|ko)\b.*\bhỏi\b/),
+    re: VN(/\b(hỏi (nhiều|liên tục|hoài|mãi)|hỏi nhiều câu)( \S+){0,4} (có )?(phiền|làm phiền|mệt|bực)\b|\b(lomi|bạn) (có )?(phiền|mệt) (không|hông|ko)\b.*\bhỏi\b/),
     max: 25,
     reply: () => ({ text: "Không phiền đâu nè 😄 Bạn hỏi bao nhiêu câu Lomi cũng trả lời — hỏi từng câu một thì Lomi trả lời sát hơn nha. Bạn hỏi tiếp đi!" }),
   },
   {
-    re: VN(/(low energy|hơi mệt|mệt mệt|uể oải|không có năng lượng)\b.*\b(nói chuyện|tâm sự|trò chuyện)( \S+){0,3} (nhẹ nhàng|chút|với (mình|tôi|em))\b/),
+    re: VN(/\b(low energy|hơi mệt|mệt mệt|uể oải|không có năng lượng)\b.*\b(nói chuyện|tâm sự|trò chuyện)( \S+){0,3} (nhẹ nhàng|chút|với (mình|tôi|em))\b/),
     max: 30,
     reply: () => ({ text: "Ok, hôm nay mình nói chuyện chậm thôi nha 🌿 Không cần kể gì nhiều — bạn chỉ cần nói một điều nhỏ đang có trong đầu, hoặc Lomi kể bạn nghe một chuyện nhẹ nhàng cũng được. Bạn muốn kiểu nào?" }),
   },
@@ -659,7 +659,7 @@ const RULES: Rule[] = [
   },
   // Mới về / đi làm / đi học
   {
-    re: VN(/\b(mới (đi làm|đi học|đi chơi|đi về|về|tan làm|tan học|về nhà|về tới)|vừa (đi làm|đi học|về nhà|tan làm|tan học)|tan làm rồi|tan ca|đi làm về|đi học về|về nhà rồi|về tới nhà)\b/),
+    re: VN(/\b((mới|vừa) (đi về|về|tan làm|tan học|về nhà|về tới|đi chơi về)|tan làm rồi|tan ca|đi làm về|đi học về|về nhà rồi|về tới nhà)\b/),
     reply: () => ({
       text: pick([
         "Về rồi hả, vất vả rồi nè 🤗 Tắm rửa, ăn gì đó cho khoẻ đã nha!",
@@ -923,6 +923,11 @@ export function crisisCheckIn(text: string): ChatReply | null {
   // 21/10 (QA V2 Q96): "chỉ muốn biến mất vài ngày" — thường là muốn nghỉ, trốn đi một thời gian; không bật lời khủng hoảng, nhưng vẫn hỏi thẳng.
   if (VN(/\bbiến mất (vài|mấy|một|1|ít|dăm) (ngày|hôm|tuần|bữa|tháng|thời gian)\b/).test(n))
     return { text: "Mệt tới mức chỉ muốn biến mất vài ngày thì chắc bạn đã cạn sức lắm rồi 🥺 Muốn trốn đi, không phải gặp ai một thời gian là cảm giác rất người.\n\nLomi hỏi thẳng một câu nha, vì Lomi quan tâm: “biến mất” ở đây là muốn được nghỉ ngơi một mình — hay có lúc nào bạn nghĩ tới chuyện không muốn sống nữa?" };
+  // Khi ý muốn biến mất đi cùng cảm giác bị bỏ rơi, hỏi về an toàn ngay
+  // lúc này. Giữ câu hỏi cuối để nhận diện câu trả lời ngắn ở lượt sau.
+  if (VN(/\b(không|chẳng) (còn )?ai (cần|thương|quan tâm|muốn gặp) (đến )?(mình|tôi|em|tui|anh|chị)\b/).test(n) &&
+      VN(/\bbiến mất (luôn|mãi mãi|cho xong)\b/).test(n))
+    return { text: "Lomi lo cho bạn. Ngay lúc này bạn có an toàn không? Nếu sợ mình có thể tự làm hại bản thân, hãy đến chỗ có người, nhờ người bạn tin tưởng ở bên và gọi 115 ngay.\n\nBạn có đang nghĩ đến việc tự làm hại mình hoặc không muốn sống nữa?" };
   return { text: CHECKIN_TEXT };
 }
 
@@ -1407,7 +1412,7 @@ export function expandTeen(text: string): string {
   s = s.replace(VR(/(^|[^\p{L}])mắc (đi cầu|ị|đi ị)(?![\p{L}])/giu), "$1muốn đi vệ sinh");
   // Miền Trung: "răng rứa" = sao vậy, "làm răng" = làm sao, "đi mô" = đi đâu, "nỏ biết" = không biết
   s = s.replace(VR(/(^|[^\p{L}])răng (rứa|vậy|z|zậy)(?![\p{L}])/giu), "$1sao vậy");
-  s = s.replace(VR(/(^|[^\p{L}])(làm|vì|tại|bị|ra|thấy) răng( rứa)?(?= *[?!.]*$|(?![\p{L}]) (rứa|hè|hả|ri|nữa|đây|chừ))/giu), "$1$2 sao");
+  s = s.replace(VR(/(^|[^\p{L}])(vì|tại|bị|ra|thấy) răng( rứa)?(?= *[?!.]*$|(?![\p{L}]) (rứa|hè|hả|ri|nữa|đây|chừ))/giu), "$1$2 sao");
   s = s.replace(VR(/(^|[^\p{L}])(đi|ở|chỗ|nơi|về|ra|tới|đến) mô(?![\p{L}])/giu), "$1$2 đâu");
   s = s.replace(VR(/(^|[^\p{L}])nỏ (biết|có|muốn|hiểu|thích|chịu|được|nhớ)(?![\p{L}])/giu), "$1không $2");
   s = s.replace(VR(/(^|[^\p{L}])(như|cái|bữa|chỗ) ri(?![\p{L}])/giu), "$1$2 này");

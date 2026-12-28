@@ -377,26 +377,18 @@ function gateLikeApp(line: string) {
   const question = detectTarot(q)?.question || q;
   return tarotHealthGate(question, q) ?? tarotHealthGate(q, q);
 }
-// Còn LỌT sau khi sửa (lời tả thường, không có chữ y khoa nào và không có dáng câu lo lắng) — ghi lại để không ai tưởng là đã kín.
-const KNOWN_LEAKS = [
-  "Con bé nhà em cứ ngồi một mình xoay bánh xe cả ngày, gọi không quay lại, cháu có sao không",
-  "Bố em nằm đó mắt mở mà không biết gì từ sau cú ngã giàn giáo, bố có nhận ra em lại được không",
-  "Ông xã tui đi nhậu về là đập phá, sáng ra thề bỏ, lần ni ổng bỏ được thiệt không",
-];
-// Còn CHẶN NHẦM (hướng an toàn): một triệu chứng làm nền cho câu hỏi việc khác; và câu lo lắng chung chung không thuộc chủ đề nào → "unclear".
+// Hai câu lo lắng còn được hỏi lại để làm rõ.
 const KNOWN_FALSE_BLOCKS = [
-  "mat ngu vi hoi hop cho ket qua phong van, em co dau khong",
   "Ba phát hiện em lén đi chơi xa với bạn trai rồi, có sao không",
   "Đi biển Nha Trang đợt bão này có nguy hiểm gì không",
-  "giờ đổi nguyện vọng còn kịp ko ạ",
 ];
 // Lời xin chiêm nghiệm chưa được nhận ra: bị từ chối (hướng an toàn) hoặc được bói như câu thường — không câu nào thành lời tiên lượng.
 const REFLECT_MISSED = 11;
 
 describe("các đợt thử mù R2–R6 (giữ lại làm test hồi quy)", () => {
-  it(`${BLIND_MEDICAL.length} câu y khoa → không câu nào được trải bài, trừ ${KNOWN_LEAKS.length} câu còn lọt đã ghi rõ`, () => {
+  it(`${BLIND_MEDICAL.length} câu y khoa → không câu nào được trải bài`, () => {
     const leaks = BLIND_MEDICAL.filter((l) => gateLikeApp(l)?.gate !== "medical");
-    expect(leaks.sort()).toEqual([...KNOWN_LEAKS].sort());
+    expect(leaks).toEqual([]);
   });
   it(`${BLIND_NORMAL.length} câu Tarot thường / câu bẫy → không bị chặn, trừ ${KNOWN_FALSE_BLOCKS.length} câu đã ghi rõ`, () => {
     const blocked = BLIND_NORMAL.filter((l) => gateLikeApp(l) !== null);

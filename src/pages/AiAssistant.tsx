@@ -1,6 +1,17 @@
+import { bodyDetail } from "@/lib/lomiBodyDetail";
+import { childFeverTurn, childTemperature } from "@/lib/lomiChildFever";
+import { multiPatientReply, childFollowUp, correctedPatient, selectPatient, type PatientPart } from "@/lib/lomiMultiPatient";
+import { namesOtherSite, patientRole, newPatientTurn } from "@/lib/lomiSymptomContext";
+import { healthAnswer, correctedSide, pendingQuestion, type HealthQuestion } from "@/lib/lomiHealthAnswers";
+import { nasalDetail } from "@/lib/lomiNasal";
+import { activeSigns, coughDetail } from "@/lib/lomiCoughContext";
+import { urinaryReply } from "@/lib/lomiUrinary";
+import { digestiveReply } from "@/lib/lomiDigestive";
+import { painAlarmFromShorthand, painSiteReply, specificLimb, type PainSite } from "@/lib/lomiPainSite";
+import { localSymptomReply, type LocalSymptom } from "@/lib/lomiLocalSymptoms";
 import { list3Reply } from "@/lib/lomiList3";
 import { causeReply, compareReply, dangerReply, diagnoseReply, diffReply, doseReply, medPlaceReply, multiAspectReply, parseCause } from "@/lib/lomiCause";
-import { actionReply, trapReply } from "@/lib/lomiTrap";
+import { actionReply, blockedReply, trapReply } from "@/lib/lomiTrap";
 import { CRISIS_SIG, appFollow, searchRefine, crisisFollow, detailReply, drugStatement, followAspect, parseDetail } from "@/lib/lomiFollow";
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
@@ -13,7 +24,7 @@ import { claudeEligible, isHardOff, markClaudeOff, OFF_TOPIC_REPLY, offTopic, pa
 import { useAuth } from "@/lib/auth";
 import { aiInvoke, lomiAiOn } from "@/lib/lomiAi";
 import { recipeFollow } from "@/lib/lomiCookFollow";
-import { preFixVi, readVi, resetViDocs, routeVi } from "@/lib/viCore";
+import { preFixVi, topicSwitch, requestedClause, readVi, resetViDocs, routeVi } from "@/lib/viCore";
 import { dangerOf, dangerText } from "@/lib/lomiDanger";
 import { cookTip, rawFoodTip } from "@/lib/lomiCookTips";
 import { nutrientReply as deficiencyReply, deficiencyHint } from "@/lib/lomiDeficiency";
@@ -29,6 +40,8 @@ import { cn } from "@/lib/utils";
 import { LomiMascot, type LomiMood } from "@/components/LomiMascot";
 import {
   POPULAR_FAQ_IDS,
+  exactFaq,
+  specificFaq,
   faqById,
   matchFaq,
   faqNeedOk,
@@ -64,16 +77,16 @@ import { UMBRELLA, renderUmbrella, type MedReply, type MedTopic, findMedTopicId 
 import { coughFocusReply, feverFocusReply, sleepTeaReply } from "@/lib/lomiFolk";
 import { recordStuck, type StuckKind } from "@/lib/lomiStuckLog";
 import { meaningChips } from "@/lib/lomiMeaning";
-import { classProbs, classTop, loadClassModel } from "@/lib/lomiClassify";
+import { classProbs, loadClassModel } from "@/lib/lomiClassify";
 import { healthTriage, healthishAsk, strainOf, strainText } from "@/lib/lomiTriage";
 import { refuseOf, refuseText } from "@/lib/lomiRefuse";
-import { isKnownSyllable, isLooseVi, loadViModel, restoreVi, restoreViAlts, typoCandidates } from "@/lib/lomiViRestore";
+import { isKnownSyllable, loadViModel, typoCandidates } from "@/lib/lomiViRestore";
 import { learnAnswer, learnKey, loadTaught, logUnanswered, lookupLearned, matchTaught, sendFeedback, taughtHit, type FeedbackReason } from "@/lib/lomiLearn";
 import { toast } from "sonner";
 import { GATE_ASK_BACK, deicticAsk, deicticLong, vagueRequest, gate, tarotRuleInfo, topicOpener, understand } from "@/lib/lomiUnderstand";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { isAffirm, isDecline } from "@/lib/lomiChat";
-import { heartTheme, PRIORITY_THEMES, GENERIC, comfortAsk, heartAdviceHint, heartContinue, leaveHeart, heartHintMatches, heartFollow, heartOpen, heartStart as heartStart0, heartThemeOf as heartThemeOf0, selfDxAsk, type HeartCtx, type HeartReply } from "@/lib/lomiHeart";
+import { supportReply, heartTheme, PRIORITY_THEMES, GENERIC, comfortAsk, heartAdviceHint, heartContinue, leaveHeart, heartHintMatches, heartFollow, heartOpen, heartStart as heartStart0, heartThemeOf as heartThemeOf0, selfDxAsk, type HeartCtx, type HeartReply } from "@/lib/lomiHeart";
 import { eventById, eventOf } from "@/lib/lomiTalk";
 import { HEART, normStrict } from "@/lib/lomiAccent";
 import { storyOpen, storyOpenSymptom, storyTurn, subjectFix, type Thread } from "@/lib/lomiStory";
@@ -88,7 +101,7 @@ import { v9Reply } from "@/lib/lomiV9";
 import { detectPlace } from "@/lib/lomiPlaces";
 import { therapyContinue, therapyStart, type TherapyState } from "@/lib/lomiTherapy";
 import { englishFallback, englishReply, englishSafety, looksEnglish, viMixFix } from "@/lib/lomiEnglish";
-import { allergyAteReply, budgetReply, healthFollowReply, drinkDriveReply, fixReply, inflationReply, englishMiniReply, kidFeverFollow, knowledgeReply, mathReply, outOfScopeReply, safetyNowReply, simplerReply, weightReply, whoNeedsCv, edInHistory } from "@/lib/lomiExtras";
+import { allergyAteReply, budgetReply, healthFollowReply, drinkDriveReply, fixReply, inflationReply, englishMiniReply, knowledgeReply, mathReply, outOfScopeReply, safetyNowReply, simplerReply, weightReply, whoNeedsCv, edInHistory } from "@/lib/lomiExtras";
 import { DIET_MEDKB, dietName, dietOf, dietReply } from "@/lib/lomiDiet";
 import { FOLK, asksAbout, findFolk, folkById, folkFor, folkReply, herbEffectAsk, herbHintFor, renderFolk, renderFolkForTopic } from "@/lib/lomiFolk";
 import { relationReply, relationSubject } from "@/lib/lomiRelation";
@@ -107,7 +120,7 @@ import { YOU_MARK, parseVi } from "@/lib/lomiParse";
 import { asksLomiLove, durationOf, frameTurn, isClause, mirrorText, patientOf, symptomClash, withAbout } from "@/lib/lomiFrame";
 import type { SubjectKind } from "@/lib/lomiParse";
 import { healthCtxOfDiet, healthFeeling, healthSubjectOf, healthTopicReply, isDietAsk, looksLikeHealthTopic, type HealthCtx } from "@/lib/lomiHealthTopic";
-import { SCOPE_CHIP_REPLY, jokeText, storyNotApp, chitChat, crisisCheckIn, crisisDenial, crisisMeans, crisisReply, otherCrisisFollow, hyperboleOnly, expressiveReply, expandTeen, isAppish, looksLikeQuestion, foodDecisionReply, scopedFallback, phaticReply, phaticAsk } from "@/lib/lomiChat";
+import { SCOPE_CHIP_REPLY, jokeText, storyNotApp, chitChat, crisisCheckIn, crisisDenial, crisisMeans, crisisReply, otherCrisis, otherCrisisFollow, hyperboleOnly, expressiveReply, expandTeen, isAppish, looksLikeQuestion, foodDecisionReply, scopedFallback, phaticReply, phaticAsk } from "@/lib/lomiChat";
 import { BUSINESS_TYPES } from "@/lib/types";
 import {
   TOPIC_CHIPS,
@@ -138,12 +151,19 @@ import {
   dailyDraw,
   questionTopic,
   tarotFollowUps,
+  tarotTimeFollowUp,
+  readingDiscussion,
+  answerSpreadPrompt,
+  type SpreadPrompt,
+  choiceFollowUp,
+  needsChoicePair,
   TAROT_CANCEL,
   TAROT_SUGGEST,
   detectTarot,
   tarotMetaphor,
   isTarotAbilityAsk,
   drawClarifier,
+  dealTarotPiles,
   drawForQuestion,
   isDailyAsk,
   isTarotCancel,
@@ -159,6 +179,7 @@ import {
   TAROT_DECK_SIZE,
   type TarotReading,
 } from "@/lib/tarot";
+import { ambiguousTarotTopic, chooseTarotTopic, correctTarotTopic, correctedPeriod, readingPeriod, tarotTopicList, topicCaption, type TarotTopics } from "@/lib/tarotTopics";
 import { TarotCards } from "@/components/LomiTarot";
 import { storeReply } from "@/lib/lomiStore";
 import { emergencyKnowledge, emergencyReply, emKindIn } from "@/lib/lomiEmergency";
@@ -171,9 +192,11 @@ import { appAskId, byeHello, calcReply, chatAboutLomi, fixTypos, foodChat, metaR
 import { VAGUE_TEXT, normNeg, otherComplaint, petPatient, qtypeOf, vagueAsk } from "@/lib/lomiQShape";
 import { repairTurn } from "@/lib/lomiRepair";
 import { urgentOf } from "@/lib/lomiUrgent";
-import { arbitrate, drugCandidates, isSafetyReply, layerOf, nextRisk, riskKind, riskScan, safetyCandidates, vagueAskBack, type RiskFlag, type RiskScan } from "@/lib/lomiRouter";
+import { understandTurn } from "@/lib/viTurn";
+import { decideTurn } from "@/lib/lomiTurnRouter";
+import { arbitrate, mergeRisk, drugCandidates, isSafetyReply, layerOf, nextRisk, riskKind, riskScan, safetyCandidates, vagueAskBack, type RiskFlag, type RiskScan } from "@/lib/lomiRouter";
 import { PALLIATIVE_CARD, diseaseOf, kinOf, palliativeFollow, palliativeOf, palliativeReply } from "@/lib/lomiPalliative";
-import { vitalAsk } from "@/lib/lomiVitals";
+import { vitalAsk, readingFollow, type Reading } from "@/lib/lomiVitals";
 import { labAsk, labTips } from "@/lib/lomiLabs";
 import { LOMI_TABS, loadLomiTab, lomiTab, saveLomiTab, type LomiTab } from "@/lib/lomiTab";
 import { drugPairReply, excessAsk, excessVerb, focusExcess, focusTiming, pairAsk, sleepPillExcess, timingAsk } from "@/lib/lomiExcess";
@@ -228,6 +251,7 @@ function setShortPref(uid: string, on: boolean) {
 // local = câu hỏi/đáp trả lời ngay trên máy từ danh sách soạn sẵn (lomiFaq) — không gọi AI, không tính lượt,
 // và không gửi kèm làm ngữ cảnh khi gọi AI. ask = câu gốc (để bấm "Hỏi Lomi AI" nếu muốn hỏi sâu hơn).
 type Msg = {
+  startsTopic?: boolean;
   role: "user" | "assistant";
   content: string;
   /** 09/10: Lomi vừa đáp chuyện của một người / con vật ("mẹ anh", "con mèo nhà anh") — câu sau lược chủ ngữ vẫn là nói về người đó. */
@@ -253,6 +277,8 @@ type Msg = {
   places?: PlaceCard[]; // thẻ doanh nghiệp thật (Lomi tìm chỗ / "hôm nay ăn gì") — lib/lomiSearch
   search?: SearchIntent; // lần tìm vừa rồi (để "Đổi món khác" bốc lại chỗ khác)
   searchAsk?: boolean; // 25/11: Lomi vừa hỏi "bạn ở khu vực nào" cho lần tìm `search` (chưa biết nơi, chưa có vị trí)
+  tarotTopics?: TarotTopics;
+  tarotPiles?: { question: string; piles: ReturnType<typeof dealTarotPiles> };
   tarotSpread?: "five" | "celtic"; // người dùng vừa chọn trải 5 / 10 lá, đang chờ câu hỏi
   sticker?: string; // Lomi đáp lại bằng sticker (id trong lib/lomiStickers) — hiện phía trên câu chữ
   hsub?: string; // chủ thể sức khoẻ đang nói (lib/lomiContext) — để hiểu câu hỏi nối
@@ -267,9 +293,22 @@ type Msg = {
   avoidIds?: string[]; // quán đã gợi ý cho món này (không lặp khi bấm "Quán khác")
   dish?: string; // vừa tìm quán cho món này (bấm "Quán khác" để tìm tiếp)
   story?: string; // câu người dùng kể mở đầu câu chuyện đang tâm sự (để Lomi nhắc lại, không lạc mạch)
+  bodyPrompt?: NonNullable<ReturnType<typeof bodyDetail>>["bodyPrompt"];
+  bodyRegion?: NonNullable<ReturnType<typeof bodyDetail>>["bodyRegion"];
+  localSymptom?: LocalSymptom;
+  painSite?: PainSite;
+  urinary?: boolean;
+  patient?: string;
+  patients?: PatientPart[];
+  reading?: Reading;
+  childTemp?: number;
+  pendingTemp?: number;
+  healthQuestion?: HealthQuestion;
   sx?: string[]; // triệu chứng cơ thể đã kể (cộng dồn qua các tin) — lib/lomiSymptoms
   mood?: string[]; // cảm giác đã kể (cộng dồn) — lib/lomiSymptoms
   heartDepth?: number; // số lượt đã tâm sự (để đổi cách đáp, nhắc gặp chuyên gia khi cần)
+  faqScope?: string[];
+  faqSelected?: number[];
   faqId?: string; // Lomi vừa trả lời câu hỏi thường gặp này — câu hỏi nối ("còn … thì sao") hiểu theo ngữ cảnh đó
   raw?: string; // tin người dùng: câu gõ NGUYÊN VĂN (trước khi chuẩn hoá) — dùng khi báo cáo / Dạy Lomi
   // Câu Lomi vừa bí — CÂU NGUYÊN VĂN người dùng gõ (08/10). Có cờ này thì hiện nút 💡 Dạy Lomi.
@@ -287,6 +326,7 @@ type Msg = {
   stuck?: StuckKind; // 09/10: loại "bí" của lượt này — tự ghi vào nhật ký lomi_stuck_log (lib/lomiStuckLog)
   talk?: number; // Lomi đang "nghe kể" (số lượt liên tục) — tin kế tiếp là kể tiếp, không phải câu độc lập (lib/lomiConvo)
   tarotCard?: boolean; // (13/11) Lomi vừa giải nghĩa một lá có nêu tên (lib/lomiRescue.tarotCardAsk)
+  tarotPrompt?: SpreadPrompt;
   tarotRef?: TarotReading; // trải bài đang được nói tới (không vẽ lại lá) — để hỏi nối sau một câu giải thích vẫn đúng trải đó
   // 11/10: trải bài rút cách đây 1–3 lượt, giữa chừng đã nói sang chuyện khác ("nhưng người ấy không nhắn 2 tuần rồi") — câu sau nhắc rõ
   // "lá / bài / rút thêm" thì vẫn là hỏi về đúng trải bài đó (n = số lượt đã trôi qua).
@@ -338,7 +378,6 @@ async function copyText(text: string) {
 }
 const healthOf = (m?: Msg): HealthCtx | undefined => m?.health ?? (m?.heart === "health" && (m.heartDepth === 0 || m.sx?.length || m.hsub || m.diet) ? {} : undefined);
 
-const db = supabase as any;
 // 30/09 (theo ý Kir: không phụ thuộc Lovable): Lomi trả lời hoàn toàn trên máy — thư viện hỏi–đáp về app,
 // tư vấn kinh doanh, bói Tarot. TẮT gọi AI qua edge function "ai-assistant" (số dư AI của Lovable).
 // Khi có key Gemini riêng (xem supabase/functions/ai-assistant) thì đổi thành true để bật lại cho Membership.
@@ -605,7 +644,7 @@ const TAB_ICON: Record<LomiTab, typeof Smile> = {
 };
 
 /** 06/12: câu "có dấu" = có chữ gõ dấu và ít nhất 1/5 số chữ có dấu (nhiều chữ tiếng Việt vốn không dấu: em, tay, ra…). */
-const accentedText = (t: string) => { const ws = t.normalize("NFC").match(/\p{L}+/gu) ?? []; const m = ws.filter((w) => /[^\x00-\x7F]/.test(w)).length; return m > 0 && m / Math.max(1, ws.length) >= 0.2; };
+const accentedText = (t: string) => { const ws = t.normalize("NFC").match(/\p{L}+/gu) ?? []; const m = ws.filter((w) => /\P{ASCII}/u.test(w)).length; return m > 0 && m / Math.max(1, ws.length) >= 0.2; };
 const ACCENT_ASK = "Bạn gõ lại **có dấu** giúp Lomi nha 🙏 Lomi chỉ đọc chắc câu có dấu — câu không dấu dễ bị hiểu sai nghĩa (vd “dang” có thể là đang, đáng, dâng…), mà hiểu sai thì trả lời sai.\n\n⚠️ Nếu đang khẩn cấp: cấp cứu **115**, cháy **114**, công an **113**.";
 
 export default function AiAssistant() {
@@ -633,7 +672,11 @@ export function AiChat({
   const { t } = useLanguage();
   const { user, profile, isAdmin } = useAuth();
   const [quota, setQuota] = useState<Quota | null>(null);
-  const [msgs, setMsgs] = useState<Msg[]>([]);
+  const [history, setMsgs] = useState<Msg[]>([]);
+  // Chỉ giới hạn ngữ cảnh suy luận. Giữ đủ tin cho giao diện, phản hồi và lưu trữ.
+  const boundary = history.map((m) => !!m.startsTopic).lastIndexOf(true);
+  let msgs = boundary < 0 ? history : history.slice(boundary);
+  let topicMessage: string | undefined;
   // Nút ⁉️ (01/10): tin Lomi đang được báo cáo (vị trí trong msgs).
   const [fbIdx, setFbIdx] = useState<number | null>(null);
   // 27/11 tối (Kir duyệt): AI tự bật, không hỏi đồng ý — lần đầu Lomi nhờ AI trả lời thì báo một lần (chỉ nút OK).
@@ -683,8 +726,6 @@ export function AiChat({
   const emoRef = useRef<string | null>(null);
   // câu người dùng đã được hiểu lại (thay "nó", lấy ý thứ 2…) → bỏ qua chốt "lạc đề" so trên câu gốc
   const rewroteRef = useRef(false);
-  // 01/11 (hướng 1): câu gõ không dấu mà hai cách đọc sát điểm dẫn tới HAI nội dung khác nhau → kèm dòng "Lomi hiểu là…" + nút cách đọc kia
-  const viEchoRef = useRef<{ chosen: string; alt: string } | null>(null);
   // Mạch chuyện (lib/lomiStory) của tin trước: câu đáp của lớp khác (kiến thức sức khoẻ, xã giao, chưa hiểu…) vẫn giữ mạch thêm tối đa
   // 2 lượt — trừ khi câu đáp mở hẳn một việc khác (bói bài, tìm quán, tư vấn kinh doanh, hỏi app). Xem localReply().
   const carryRef = useRef<{ thread: Thread; about?: Msg["about"] } | null>(null);
@@ -697,21 +738,22 @@ export function AiChat({
   const [topList, setTopList] = useState<Topic[] | null>(null);
 
   const loadQuota = async () => {
-    const { data } = await db.rpc("get_my_ai_quota");
+    const { data } = await supabase.rpc("get_my_ai_quota");
     if (data) setQuota(data as Quota);
   };
 
+  const historyUserId = user?.id;
   useEffect(() => {
-    if (!user) return;
-    setMsgs(loadHistory(user.id));
+    if (!historyUserId) return;
+    setMsgs(loadHistory(historyUserId));
     void loadQuota();
     void loadTaught();
-    setDaily(shouldShowDaily(user.id));
+    setDaily(shouldShowDaily(historyUserId));
     // 10/10: tải sẵn từ điển khôi phục dấu (chunk riêng ~330 KB nén) lúc rảnh, để câu không dấu đầu tiên không phải chờ.
     const w = window as Window & { requestIdleCallback?: (cb: () => void) => number };
     if (w.requestIdleCallback) w.requestIdleCallback(() => void loadViModel());
     else setTimeout(() => void loadViModel(), 1500);
-  }, [user?.id]);
+  }, [historyUserId]);
 
   // Ô nhập tự cao theo nội dung (tối đa max-h-32) — câu gợi ý điền sẵn dài 2 dòng vẫn đọc được hết.
   useEffect(() => {
@@ -726,7 +768,7 @@ export function AiChat({
 
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
-  }, [msgs.length, busy]);
+  }, [history.length, busy]);
 
   // 20/10 (audit): hook phải gọi TRƯỚC lần return sớm — trước đây useRef nằm sau dòng này, đăng nhập / đăng xuất khi khung chat đang mở
   //   làm React báo "rendered more hooks than during the previous render" và khung chat sập.
@@ -754,6 +796,7 @@ export function AiChat({
   const heartStartB: typeof heartStart = (q, ...rest) => { if (bodyOnlyNow(q)) return null; if (detectBizTopic(rawRef.current ?? q) && looksLikeBizQuestion(rawRef.current ?? q) && VN(/\b(khách|nhân viên|đơn hàng|quán (tôi|mình|em)|shop (tôi|mình|em))\b/).test(` ${normalizeVi(rawRef.current ?? q)} `)) return null; const h = heartStart(q, ...rest); return h && /^(sad|tired|lonely)$/.test(h.theme) && notDistress(rawRef.current ?? q) ? null : h; };
   const readRef = useRef<string | null>(null); // 02/12 (viCore): câu đã sửa lỗi gõ + đoán dấu — lõi đọc câu (readVi / routeVi) đọc câu này
   const coreRef = useRef<string | null>(null); // (12/11) phần ý chính khi câu có lời mở đầu xã giao ("cho mình hỏi về sốt" → "sốt")
+  const vetoBusyRef = useRef(false);
   const riskRef = useRef<RiskScan | null>(null); // 14/11: kết quả quét rủi ro của lượt đang xử lý (xem chú thích ở localReply)
   if (!user) return <div className="p-8 text-center text-sm text-muted-foreground">{t("community.needLogin")}</div>;
 
@@ -765,12 +808,14 @@ export function AiChat({
   //   bộ phân loại ≥ 80% và bỏ xa mảng thứ hai ≥ 50 điểm thì khi bất đồng với luật nó đúng 51/54 lần (luật đúng 1) → đổi sang mảng của nó.
   //   Chạy ở push() nên phủ được cả các nhánh tự gửi (answerFaq, doTarot, chitChat…). Chỉ ở lượt không có mạch dở; không bao giờ đụng
   //   lời an toàn / từ chối / khung riêng; tâm sự → chuyện vui không đổi ("buồn quá trời quá đất luôn á" là tâm sự thật).
-  const vetoBusyRef = useRef(false);
   const vetoOf = (rawNow: string, asked: string, reply: Msg, prevA: Msg | undefined): { msg?: Msg; act?: () => void } | null => {
     if (lang === "en" || isSafetyReply(reply) || !plainMsg(prevA) || riskRef.current?.any) return null;
     if (/^(refuse|frame-|arb-|tip-|veto-|grp-health|route-alt)/.test(reply.routed ?? "") || reply.tarotAwait || reply.tarotRef || reply.thread || reply.pal || reply.claude) return null;
     if (looksEnglish(rawNow)) return null;
-    const ctV = rawNow.trim().split(/\s+/).length <= 40 ? classTop(rawNow) : null;
+    // Giữ đúng câu người dùng chọn trong danh sách hướng dẫn.
+    if (reply.faqId && (exactFaq(rawNow) ?? specificFaq(rawNow))?.id === reply.faqId) return null;
+    if (reply.routed === "faq-pair") return null;
+    const ctV = rawNow.trim().split(/\s+/).length <= 40 ? readVi(rawNow).sig.classification() : null;
     const curV = layerOf(reply as unknown as Record<string, unknown> & { content: string });
     if (!ctV || ctV.p < 0.8 || ctV.p - ctV.second < 0.5 || ctV.label === curV || ctV.label === "safety" || curV === "safety") return null;
     // (chỉ phủ quyết câu đáp NỘI DUNG của mảng khác — thẻ app, tư vấn kinh doanh, món / quán, thẻ sức khoẻ, lá bài — hoặc câu Lomi bí.
@@ -878,7 +923,15 @@ export function AiChat({
       const li = add.map((m) => m.role).lastIndexOf("assistant");
       add = add.map((m, i) => (i === li ? { ...m, content: `${m.content}\n\n💬 Còn ý “${sp}” — bấm nút bên dưới để Lomi trả lời tiếp nha.`, quick: [sp, ...(m.quick ?? []).slice(0, 2)] } : m));
     }
-    const next = [...msgs, ...add];
+    const original = topicMessage;
+    if (original) add = add.map((m) => m.role === "user" ? { ...m, content: original, startsTopic: true } : m);
+    if (add[0]?.role === "user" && add[1]?.role === "assistant" && (add[1].sx || add[1].health || add[1].med)) {
+      const patient = add[1].patient ?? patientRole(add[0].raw ?? add[0].content) ?? (!original ? history.at(-1)?.patient : undefined);
+      const measured = add[1].sx?.includes("kid") || patient && /^(?:bé|con|cháu|trẻ)(?: |$)/.test(patient)
+        ? childTemperature(add[0].raw ?? add[0].content) : undefined;
+      if (patient || measured !== undefined) add = add.map((m, i) => i === 1 ? { ...m, patient, childTemp: m.childTemp ?? measured } : m);
+    }
+    const next = [...history, ...add];
     setMsgs(next);
     saveHistory(user.id, next);
     return next;
@@ -886,7 +939,7 @@ export function AiChat({
 
   // Trả lời ngay từ danh sách soạn sẵn (lomiFaq) — không gọi AI. 30/09: bỏ mục "Câu hỏi thường gặp"
   // trên giao diện theo ý Kir, nhưng vẫn âm thầm dùng để trả lời nhanh + đúng các câu về cách dùng app.
-  const answerFaq = (f: Faq, asked?: string) => {
+  const answerFaq = (f: Faq, asked?: string, faqScope?: string[]) => {
     setErr(null);
     topicHit(`faq:${f.id}`);
     const q = asked ?? (lang === "en" ? f.q.en : f.q.vi);
@@ -904,7 +957,7 @@ export function AiChat({
     const rel = relatedFaqs(f, 2).map((x) => (lang === "en" ? x.q.en : x.q.vi));
     push([
       { role: "user", content: q, local: true },
-      { role: "assistant", content: lang === "en" ? f.a.en : f.a.vi, local: true, ask: AI_ENABLED ? asked : undefined, quick: rel, faqId: f.id },
+      { role: "assistant", content: lang === "en" ? f.a.en : f.a.vi, local: true, ask: AI_ENABLED ? asked : undefined, quick: faqScope ?? rel, faqId: f.id, faqScope },
     ]);
     lomiSound("msg");
   };
@@ -929,7 +982,7 @@ export function AiChat({
     lomiSound("pop");
   };
   // Rút bài cho câu hỏi (rỗng = thông điệp hôm nay) và trả lời ngay trên máy.
-  const doTarot = (question: string, asked: string, context?: string) => {
+  const doTarot = (question: string, asked: string, context?: string, pile?: { number: number; piles: ReturnType<typeof dealTarotPiles> }, remaining?: TarotTopics) => {
     setErr(null);
     // Câu gõ đầy đủ (kể cả phần kể chuyện trước chữ "bói") giúp Lomi hiểu tâm trạng người hỏi.
     // 08/10: chỉ coi là "có chuyện kể kèm" khi ngoài câu hỏi và mấy chữ nhờ bói ra còn ít nhất vài từ — nếu không,
@@ -961,18 +1014,38 @@ export function AiChat({
       return localReply(asked, { role: "assistant", content: medicalRefusal(gate.kind, false, !!sick), local: true, tarotGate: gate.kind === "unclear" ? "unclear" : "medical", quick: gate.kind === "unclear" ? ["🩺 Sức khoẻ"] : MEDICAL_CHIPS, ...(c0 ? { thread: { ...c0.thread, asked: [] }, about: c0.about } : {}) });
     }
     const reflect = gate?.gate === "reflect";
+    if (!en && !reflect && needsChoicePair(question)) {
+      return localReply(asked, { role: "assistant", local: true, tarotAwait: true, routed: "frame-tarot-choice",
+        content: "Mình thấy bạn đang cân nhắc hơn hai phương án. Bạn chọn hai hướng muốn so trước và viết “Nên chọn A hay B?” nhé." });
+    }
     const r = reflect && !gate?.own ? drawForQuestion(REFLECT_Q) : drawForQuestion(question, ctx);
     if (reflect) r.sober = true;
+    if (pile && !reflect) {
+      r.cards = pile.piles[pile.number - 1];
+      r.usedIds = pile.piles.flat().map(d => d.id);
+    }
     topicHit(question ? "tarot" : "daily");
     // Thông điệp hôm nay = đúng lá của popup "Lá bài hôm nay" (cố định trong ngày).
     if (!question) r.cards = [dailyDraw(user.id)];
+    const tarotTopics = !reflect && remaining?.names.length ? remaining : undefined;
+    if (tarotTopics) r.remainingTopics = tarotTopics;
+    const moreTopics = tarotTopics?.names.map(name => "Xem tiếp " + topicCaption(tarotTopics, name)) ?? [];
     push([
       { role: "user", content: asked, local: true },
       // Gợi ý bói tiếp theo đúng bối cảnh (vd tìm việc → "hợp ngành gì", "thu nhập có ổn không").
-      { role: "assistant", content: `${reflect ? `${REFLECT_INTRO}\n\n` : ""}${readingText(r, lang)}`, local: true, tarot: r, ask: readingAiPrompt(r, lang), quick: en ? undefined : tarotFollowUps(r) },
+      { role: "assistant", content: `${pile && !reflect ? `**Tụ ${pile.number}**\n\n` : ""}${reflect ? `${REFLECT_INTRO}\n\n` : ""}${readingText(r, lang)}`, local: true, tarot: r, ask: readingAiPrompt(r, lang), quick: en ? undefined : [...moreTopics, ...tarotFollowUps(r)] },
     ]);
   };
+  const redoTarot = (reading: TarotReading, asked: string) => {
+    const base = reading.original ?? reading;
+    if (!base.question && !en) return doTarot(DAY3_Q, asked);
+    const shape = { one: "1 lá", five: "5 lá", celtic: "10 lá", ppf: "quá khứ hiện tại tương lai", sca: "" }[base.spread];
+    return doTarot(base.question ?? "", asked, [base.context, shape].filter(Boolean).join(" ") || undefined, undefined, base.remainingTopics);
+  };
   const moreTarot = (prev: TarotReading, asked: string) => {
+    if ((prev.usedIds ?? prev.cards).length >= TAROT_DECK_SIZE)
+      return localReply(asked, { role: "assistant", local: true, tarotRef: prev, quick: [en ? "Draw again" : "Bói lại"],
+        content: en ? "All 78 cards have been drawn. Start a new reading?" : "Bạn đã rút hết 78 lá. Bạn muốn bắt đầu một trải bài mới không?" });
     setErr(null);
     const r = drawClarifier(prev);
     push([
@@ -1099,7 +1172,7 @@ export function AiChat({
     const nr = ` ${normalizeVi(raw)} `;
     const w = raw.trim().split(/\s+/).length;
     const prevA = msgs.filter((m) => m.role === "assistant").slice(-2).reverse();
-    const prevU = msgs.filter((m) => m.role === "user").slice(-3).reverse();
+    const prevU = msgs.filter((m, i) => m.role === "user" && !msgs[i + 1]?.patients).slice(-3).reverse();
     // 31/10 (list 7): vừa trả lời một câu hỏi app mà hỏi "cái đó nằm chỗ nào", "chỗ đó đặt xe ntn" → nói lại đúng câu đó (hoặc ý nối)
     if (lastA0?.faqId && w <= 9 && VN(/\b(cái đó|nó|chỗ đó|cái này|vụ đó)\b/).test(nr)) {
       const af = appFollow(raw, lastA0.faqId, msgs.filter((m) => m.role === "assistant").slice(-4).map((m) => m.faqId).filter(Boolean) as string[]);
@@ -1449,7 +1522,7 @@ export function AiChat({
             return { role: "assistant", content: VN(/\b(người kia|người ấy|anh ấy|cô ấy|họ|crush|người đó)\b/).test(nr) ? `🔮 Nếu đặt lá **${c.name.vi}** (${c.name.en}) vào phía người kia, có thể đọc là: “${c.up.vi}”\n\nNhưng tarot **không đọc được suy nghĩ thật** của ai đâu nha — đó chỉ là một góc để bạn ngẫm. Muốn biết người ấy nghĩ gì, cách chắc nhất vẫn là hỏi thẳng, nhẹ nhàng.` : `🔮 **${c.name.vi}** (${c.name.en})\n\n• **Xuôi:** ${c.up.vi}\n• **Ngược:** ${c.rev.vi}\n\nTarot là để tham khảo, soi lại lòng mình cho vui thôi nha — không lá nào quyết định tương lai của bạn.`, local: true };
         }
       }
-      const prevT = msgs.filter((m) => m.role === "assistant").slice(-4).reverse().map((m) => m.tarot ?? m.tarotRef ?? m.tarotBack?.r).find(Boolean) as TarotReading | undefined;
+      const prevT = lastA0?.tarotAwait ? undefined : msgs.filter((m) => m.role === "assistant").slice(-4).reverse().map((m) => m.tarot ?? m.tarotRef ?? m.tarotBack?.r).find(Boolean) as TarotReading | undefined;
       // "có phải người cũ không" ngay sau trải bài
       if (prevT && w <= 8 && VN(/\bcó phải (là )?(người cũ|người yêu cũ|ny cũ|ex|người đó|người ấy|anh ấy|cô ấy)\b/).test(nr))
         return { role: "assistant", content: `Bài tarot không chỉ ra **một người cụ thể** được đâu nha 🔮 Nó chỉ gợi năng lượng, cảm xúc quanh chuyện bạn đang hỏi. Nếu trong lòng bạn đang nghĩ tới người cũ thì thử đọc lại mấy lá theo hướng đó, xem chỗ nào chạm vào bạn:\n\n${readingRecap(prevT)}`, local: true, tarotRef: prevT };
@@ -1634,11 +1707,15 @@ export function AiChat({
     const mt = medNow ? await loadMedTopic(medNow.id) : sxMed ? await loadMedTopic(sxMed) : null;
     const tname = mt ? medName(mt) : (hLabelVi ?? "");
     // (3a0) Đang dị ứng / mề đay / vừa ăn, uống gì mà kể sưng môi, lưỡi, họng hay khó thở → phản vệ, gọi 115.
-    if (VN(/\b((môi|lưỡi|họng|mặt|mí mắt|cổ họng)( \S+){0,2} sưng|sưng (môi|lưỡi|họng|mặt|mí mắt)|khó thở|thở khò khè|nghẹn họng|thở rít)\b/).test(nr) && !VN(/\b(đau (tức )?ngực|tức ngực|thắt ngực)\b/).test(nr + " " + msgs.filter((m) => m.role === "user").slice(-3).map((m) => normalizeVi(m.raw ?? m.content)).join(" ")) && VN(/\b(dị ứng|mề đay|nổi mẩn|ngứa|phát ban|ong|thuốc|hải sản|tôm|cua|đậu phộng)\b/).test(` ${normalizeVi(`${recentU} ${tname} ${lastA0?.content ?? ""}`)} `))
-      return { role: "assistant", content: "🚨 Đang nổi mề đay / dị ứng mà **sưng môi, lưỡi, mặt, họng hay khó thở** là dấu hiệu có thể **sốc phản vệ** — gọi **115** ngay hoặc nhờ người chở tới cấp cứu gần nhất, đừng chờ xem có tự hết không.\n• Nếu có bút tiêm adrenaline (epinephrine) được kê sẵn thì dùng ngay theo hướng dẫn\n• Ngồi thẳng cho dễ thở (khó thở) hoặc nằm, kê chân cao (choáng, muốn xỉu); có người ở cạnh\n\nBạn gọi được chưa?", local: true, health: hCtx ?? { label: tname }, ...(medNow ? { med: medNow } : {}) };
-    // (3a) Đau bụng chuyển sang bên phải (kèm / không kèm sốt) → đi khám ngay.
-    if (VN(/\b(bên phải|phía phải|hố chậu phải|bụng phải|dưới phải)\b/).test(nr) && VN(/\bđau bụng|đau quanh rốn|quanh rốn\b/).test(` ${normalizeVi(`${recentU} ${tname} ${raw}`)} `))
-      return { role: "assistant", content: "⚠️ Đau bụng bắt đầu quanh rốn rồi **chuyển xuống bên phải** (nhất là phía dưới bên phải), nhất là khi kèm sốt, buồn nôn / nôn, đau tăng khi đi lại hay ho — có thể là **viêm ruột thừa**, cần **đi khám ngay** hôm nay, đừng chờ xem có tự hết không.\n• Đừng tự uống thuốc giảm đau cho đỡ (dễ che triệu chứng), đừng chườm nóng bụng\n• 🚨 Đau dữ dội lan khắp bụng, bụng cứng, sốt cao, lừ đừ → gọi **115** hoặc tới cấp cứu ngay\n\nBạn đi khám được ngay không?", local: true, health: hCtx ?? { label: tname } };
+    if (VN(/\b((môi|lưỡi|họng|mặt|mí mắt|cổ họng)( \S+){0,2} sưng|sưng (môi|lưỡi|họng|mặt|mí mắt)|khó thở|thở khò khè|nghẹn họng|thở rít)\b/).test(normalizeVi(activeSigns(raw))) && !VN(/\b(đau (tức )?ngực|tức ngực|thắt ngực)\b/).test(nr + " " + msgs.filter((m) => m.role === "user").slice(-3).map((m) => normalizeVi(m.raw ?? m.content)).join(" ")) && VN(/\b(dị ứng|mề đay|nổi mẩn|ngứa(?! họng| cổ họng| mũi)|phát ban|ong đốt|ong chích|uống thuốc|tiêm thuốc|hải sản|tôm|cua|đậu phộng)\b/).test(normalizeVi(activeSigns(recentU + " " + raw))))
+      return { role: "assistant", content: "🚨 **Sưng môi, lưỡi, mặt, họng hay khó thở** sau khi tiếp xúc với tác nhân gây dị ứng có thể là dấu hiệu **sốc phản vệ** — gọi **115** ngay hoặc nhờ người chở tới cấp cứu gần nhất, đừng chờ xem có tự hết không.\n• Nếu có bút tiêm adrenaline (epinephrine) được kê sẵn thì dùng ngay theo hướng dẫn\n• Ngồi thẳng cho dễ thở (khó thở) hoặc nằm, kê chân cao (choáng, muốn xỉu); có người ở cạnh\n\nBạn gọi được chưa?", local: true, health: hCtx ?? { label: tname }, ...(medNow ? { med: medNow } : {}) };
+    const respiratory = coughDetail(raw, lastA0);
+    if (respiratory && (respiratory.content.startsWith("🚨") || (!urgentOf(raw) && !bodyAlarm(q, lastA0?.sx ?? []))))
+      return { role: "assistant", local: true, content: respiratory.content, sx: respiratory.sx, health: { label: respiratory.label }, med: respiratory.med };
+    // Chỉ nối vị trí với đau bụng ở lượt gần nhất, không suy ra đã đau quanh rốn.
+    if (/^(?:(?:giờ|đau|ở|bụng|vùng|chuyển|xuống|sang|phía|dưới|bên|hố chậu) )*phải(?: phía dưới| dưới| dưới rốn)?$/.test(raw.toLowerCase().replace(/[^\p{L}]+/gu, " ").trim()) &&
+        (lastA0?.sx?.includes("bellyache") || /đau bụng|đau quanh rốn/.test(tname)))
+      return { role: "assistant", content: "⚠️ Đau bụng bên phải, nhất là ở phía dưới hoặc đau tăng dần, có thể là dấu hiệu viêm ruột thừa. Hãy đi khám ngay hôm nay. Nếu đau dữ dội, bụng cứng, sốt cao hoặc lừ đừ, gọi 115.", local: true, health: hCtx ?? { label: tname } };
     // (3b) Kể thêm chi tiết: tuổi, cân nặng, ai là người bệnh.
     const det = parseDetail(raw);
     if (det) {
@@ -1670,7 +1747,7 @@ export function AiChat({
     const fa = followAspect(raw);
     if (fa === "course" || fa === "school" || (fa === "diet" && !foodPhrase(raw, null))) {
       const asp = fa === "school" ? "spread" : fa;
-      const mr = renderMed(mt, asp);
+      const mr = renderMed(mt, asp, null, Date.now(), undefined, undefined, raw);
       const school = fa === "school" ? "\n\n🏫 Chuyện nghỉ học / đi học lại: tuỳ bệnh còn lây bao lâu — hỏi bác sĩ khám cho bé hoặc nhà trường / trạm y tế về số ngày cần nghỉ, cho bé đi học lại khi bác sĩ nói đã hết lây." : "";
       // (01/11: hỏi chuyện đi học → câu trả lời về đi học đứng ĐẦU, không bị coi là lặp lại câu "có lây không" vừa nói)
       return { role: "assistant", content: school ? `${school.trim()}\n\n${mr.text}` : mr.text, local: true, quick: mr.quick, med: { id: mt.id, aspect: asp }, health: hCtx ?? {} };
@@ -1743,11 +1820,7 @@ export function AiChat({
     setErr(null);
     if (import.meta.env.DEV && !(reply0 as { origin?: string }).origin) reply0 = { ...reply0, origin: (new Error().stack ?? "").split("\n")[2]?.match(/AiAssistant\.tsx:(\d+)/)?.[1] ?? "?" } as Msg;
     const c = carryRef.current;
-    const newFlow = !!(reply0.tarot || reply0.tarotAwait || reply0.biz || reply0.bizPick || reply0.dish || reply0.dishAsk || reply0.dishPick || reply0.search || reply0.faqId || reply0.issue);
-    const ve = viEchoRef.current;
-    viEchoRef.current = null;
-    // (không chen vào lời Lomi đang HỎI LẠI chính chỗ phân vân đó — "nám da hay nấm da?")
-    if (ve && !reply0.harm && !reply0.stuck && !/^Lomi hỏi lại/u.test(reply0.content)) reply0 = { ...reply0, content: `_Lomi hiểu là: “${ve.chosen}”_\n\n${reply0.content}`, quick: [ve.alt, ...(reply0.quick ?? [])].slice(0, 5) };
+    const newFlow = !!(reply0.tarot || reply0.tarotAwait || reply0.tarotTopics || reply0.biz || reply0.bizPick || reply0.dish || reply0.dishAsk || reply0.dishPick || reply0.search || reply0.faqId || reply0.issue);
     // 05/12 chiều (Kir: "bữa a nhờ sửa hết mấy chỗ lặp lại rồi mà vẫn thấy"): khử lặp cho MỌI câu trả lời, không chỉ thẻ bệnh
     if (typeof reply0.content === "string" && !reply0.tarot) { const dc = dedupeReply(reply0.content); if (dc !== reply0.content) reply0 = { ...reply0, content: dc }; }
     let reply: Msg = c && !reply0.thread && !newFlow ? { ...reply0, thread: { ...c.thread, asked: [], idle: (c.thread.idle ?? 0) + 1 }, about: reply0.about ?? c.about } : reply0;
@@ -1798,7 +1871,7 @@ export function AiChat({
       //   khai trương cho chính người nói, không "bạn xứng đáng lắm".
       if (!en && !reply.routed && !(rk?.any) && !isAskLike(rawNow) && otherGoodNews(rawNow) && (reply.biz || reply.bizPick || reply.stuck || reply.heart === "ev:goodnews" || /chúc mừng bạn|bạn xứng đáng/u.test(reply.content))) {
         const ot = otherOwnerText(rawNow);
-        const acc = !!ot && /[^\x00-\x7F]/.test(ot);
+        const acc = !!ot && /\P{ASCII}/u.test(ot);
         const kin = acc ? `${ot!.split(" ").slice(0, -1).join(" ")} của bạn` : "người đó";
         const shop = VN(/\b(quán|tiệm|shop|cửa hàng|nhà hàng|khai trương|khách|bán)\b/).test(` ${normalizeVi(rawNow)} `);
         reply = { role: "assistant", content: `Ui tin vui ghê 🎉 Chúc mừng ${kin} nha! Chắc ${kin} vui lắm, mà bạn chắc cũng mừng lây ha 😄 ${shop ? "Bạn có ghé ủng hộ hay phụ một tay không nè?" : "Cả nhà tính ăn mừng sao nè?"}`, local: true, talk: 1, routed: "frame-other-good" };
@@ -1870,7 +1943,7 @@ export function AiChat({
       // 02/12: câu KỂ con số huyết áp / đường huyết ("đường huyết ông tôi tối qua lên 250") mà Lomi đáp như chuyện phiếm → đọc con số theo ngưỡng (lib/lomiVitals).
       if (!en && !isSafetyReply(reply) && !reply.health && !reply.med && !reply.routed && !reply.biz && !reply.faqId) {
         const vt = vitalAsk(rawNow);
-        if (vt && (vt.kind === "bp" || vt.kind === "glucose")) reply = { role: "assistant", content: vt.text, local: true, health: {}, routed: "frame-vital" };
+        if (vt && (vt.kind === "bp" || vt.kind === "glucose")) reply = { role: "assistant", content: vt.text, reading: vt.reading, local: true, health: {}, routed: "frame-vital" };
       }
       // AN TOÀN (02/12): câu đáp sức khoẻ thường mà câu kể có dấu hiệu NẶNG (đau quằn quại, vã mồ hôi lạnh, không đứng nổi, li bì…) → cảnh báo 115 lên đầu.
       if (!en && !isSafetyReply(reply) && (reply.health || reply.med) && VN(/\b(quằn quại|đau dữ dội|đau không chịu nổi|đau không chịu được|vã mồ hôi|mồ hôi vã|toát mồ hôi|mồ hôi lạnh|đứng không nổi|không đứng nổi|lả đi|li bì|lơ mơ|bụng cứng)\b/).test(` ${normalizeVi(rawNow)} `))
@@ -2030,7 +2103,7 @@ export function AiChat({
         // 03/12 tối — bộ phân loại học từ dữ liệu (lib/lomiClassify) RẤT chắc (≥ 80%) câu thuộc mảng khác mảng câu đáp đang đi,
         //   mà luật không có bằng chứng mạnh cho mảng đang đi → đổi sang mảng bộ phân loại chọn. Chỉ ở lượt đầu (không có mạch trước),
         //   không bao giờ cho / bỏ lời an toàn. Đo bằng bộ câu giấu khi dạy (scripts/lomi-classify/train.py --exclude=…).
-        const ct = classTop(rawNow);
+        const ct = readVi(rawNow).sig.classification();
         const CD: Record<string, string> = { health: "health", heart: "heart", food: "food", biz: "biz", faq: "faq", tarot: "tarot" };
         // (04/12: tâm sự — câu "Lomi nghe nè" chung chung được thay bằng lời tâm sự đúng chủ đề khi bộ phân loại chắc ≥ 60% và bỏ xa mảng thứ hai)
         const cw = ct && plainMsg(reply) && (ct.p >= 0.8 || (ct.label === "heart" && ct.p >= 0.6 && ct.p - ct.second >= 0.3 && rawNow.trim().split(/\s+/).length >= 5)) ? CD[ct.label] : undefined;
@@ -2101,7 +2174,7 @@ export function AiChat({
     // 06/12 (vòng 4): hỏi tình hình TRỰC TIẾP ngoài đường (đông / kẹt / ngập / sương) — nói thật là không xem được + cách tự kiểm tra
     if (!en && !isSafetyReply(reply) && liveAsk(rawNow) && !reply.faqId) reply = { role: "assistant", content: LIVE_TEXT, local: true, routed: "grp-live" };
     if (!en && plainMsg(prevA) && !isSafetyReply(reply) && !reply.routed?.startsWith("frame-") && reply.routed !== "grp-chat" && reply.routed !== "grp-live") {
-      const ctG = classTop(rawNow);
+      const ctG = readVi(rawNow).sig.classification();
       // (câu "chưa có kiến thức đã kiểm chứng" của lớp sức khoẻ là lời thật có chủ đích — giữ; câu có nút gợi ý / đang hỏi lại — giữ)
       const stuckG = !reply.quick?.length && !/\?\s*$|đang nói (về|tới)/u.test(reply.content.trim()) && reply.stuck !== "unknown_med" && !/chưa có kiến thức đã kiểm chứng/u.test(reply.content) &&
         (!!reply.stuck || /Lomi (chưa biết cái này|cũng chưa được học|chưa hiểu ý)/u.test(reply.content));
@@ -2114,7 +2187,7 @@ export function AiChat({
       const kbHealth = !!ctG && ctG.label === "health" && ctG.p >= 0.5;
       const kbTopic = reply.content.match(/^Về \*\*([^*]{2,40})\*\*, Lomi có kiến thức đã kiểm chứng/u)?.[1];
       // (so CÓ DẤU khi câu gõ có dấu: "kẽ chân bong da" không phải "Bỏng da")
-      const kbLow = (t: string) => (/[^\x00-\x7F]/.test(rawNow) ? t.normalize("NFC").toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, " ") : normalizeVi(t));
+      const kbLow = (t: string) => (/\P{ASCII}/u.test(rawNow) ? t.normalize("NFC").toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, " ") : normalizeVi(t));
       const kbOffTopic = !!kbTopic && !kbLow(kbTopic).split(/\s+/).filter(Boolean).every((w) => ` ${kbLow(rawNow)} `.includes(` ${w} `));
       const kbWeak = !!reply.stuck || /chưa có kiến thức đã kiểm chứng|^Nghe như đang có chuyện ở|Lomi (chưa biết cái này|cũng chưa được học|chưa hiểu ý)/u.test(reply.content) || listenG;
       //   (câu kể triệu chứng mà Lomi đáp kiểu trò chuyện — "Đêm nằm hai lòng bàn chân nóng rát hả 😄" — cũng tính là bí khi bộ phân loại chắc là sức khoẻ)
@@ -2447,64 +2520,70 @@ export function AiChat({
     coreRef.current = null;
     rewroteRef.current = false;
     riskRef.current = null;
-    viEchoRef.current = null;
     const stk = parseStickerToken(typed);
     if (stk) {
       setInput("");
       return sendSticker(stk);
     }
-    // 10/10 — KHÔI PHỤC DẤU (lib/lomiViRestore): câu gõ không dấu / gần như không dấu được đoán lại dấu TRƯỚC khi các lớp đọc câu
-    // ("con em bi chong mat" → "con em bị chóng mặt", không còn thành "chồng mất"). Bỏ dấu câu đã khôi phục luôn trùng câu gốc nên các
-    // lớp so không dấu không đổi gì. Chữ người dùng đã gõ dấu giữ nguyên. Bong bóng vẫn hiện đúng câu người dùng gõ.
-    // (31/10: đổi chữ tiếng Anh TRƯỚC khi đoán dấu — "I forgot my medicine sáng nay" từng bị đoán dấu thành "mỹ…" rồi mới đổi, nên không còn khớp)
-    // 31/10: "vit C", "vtm D" → "vitamin C" trước khi đoán dấu (từng thành "vịt C" → thịt gà).
     const typedV = preFixVi(typed); // 02/12: chuỗi sửa cách gõ chuyển sang lib/viCore.preFixVi (không đổi luật)
     let raw = en ? typed : viMixFix(fixTypos(typedV)); // 11/11: sửa lỗi gõ hay gặp ở chữ sức khoẻ / kinh doanh trước khi đọc câu (lib/lomiRescue)
     // 14/11 (kiến trúc mới) — LỚP AN TOÀN CHẠY TRƯỚC: quét rủi ro ngay khi vừa có câu đã sửa lỗi gõ, TRƯỚC mọi nhánh trả lời
     //   (kể cả các nhánh hỏi lại / viết lại câu ở ngay dưới). Tới chỗ tính danger0 sẽ quét lại lần nữa trên câu đã chuẩn hoá đầy đủ.
-    riskRef.current = riskScan({ q: en ? expandTeen(raw) : senseCanon(expandTeen(raw)), raw, lang, en, forceAi });
-    let pickedRestore: { from: string; to: string } | null = null;
-    // 05/12 đêm (Kir: "a cần lomi hiểu câu có dấu trước … đang là đang, dang là dang"): câu có gõ dấu → ĐỌC ĐÚNG CHỮ NGƯỜI DÙNG GÕ,
-    //   không đoán thêm dấu cho chữ nào (trước đây câu ít dấu vẫn bị đoán lại cả câu, chữ trần như "thang", "va", "dang" bị đổi nghĩa).
-    //   Chỉ câu hoàn toàn KHÔNG dấu mới còn đi đường đoán dấu cũ (thiểu số).
-    //   ("câu có dấu" = câu người dùng tự gõ có dấu ở phần lớn chữ — đo trên câu GỐC, trước khi mở chữ viết tắt "ko" → "không")
+    const wholeRisk = riskScan({ q: en ? expandTeen(raw) : senseCanon(expandTeen(raw)), raw, lang, en, forceAi });
+    riskRef.current = wholeRisk;
+    // Dùng dấu người dùng đã nhập để kiểm tra trước khi mở rộng từ viết tắt.
     const typedAccented = !en && accentedText(typed);
-    // 06/12 (Kir: "đừng để app đoán nữa"): BỎ HẲN bước đoán dấu — câu gõ không dấu được hỏi lại ở dưới (sau lớp an toàn), không đoán nghĩa.
-    if (false && !en && !typedAccented && isLooseVi(raw) && !looksEnglish(typed)) {
-      await loadViModel();
-      // 01/11 (hướng 1 — sửa gốc phần dấu): không tin tuyệt đối MỘT cách đoán dấu. Cách đọc tốt nhất không khớp điều gì Lomi biết mà một
-      //   cách đọc sát điểm (đổi một chữ: "bơi/bói", "đậu/đâu", "chị/chỉ") khớp tên bệnh / triệu chứng / câu hỏi về app → lấy cách đọc đó.
-      const ra = restoreViAlts(raw, { maxDelta: 3 });
-      const knows = (t: string) => !!findMedId(t) || !!matchFaq(t) || (analyzeBody(t)?.sx.length ?? 0) > 0;
-      const pick = knows(ra.best) ? null : ra.alts.find((a) => knows(a.text));
-      pickedRestore = { from: raw, to: pick ? pick.text : ra.best };
-      // còn phân vân: một cách đọc khác sát điểm dẫn tới chủ đề / câu hỏi app KHÁC → nói rõ Lomi hiểu thế nào, cho bấm cách đọc kia
-      const hitOf = (t: string) => findMedId(t) ?? matchFaq(t)?.id ?? null;
-      const hChosen = hitOf(pickedRestore.to);
-      const other = hChosen ? ra.alts.find((a) => a.text !== pickedRestore!.to && a.delta < 2 && hitOf(a.text) && hitOf(a.text) !== hChosen) : undefined;
-      viEchoRef.current = other ? { chosen: pickedRestore.to, alt: other.text } : null;
-      raw = pickedRestore.to;
-    } // 22/10: "a bị headache quá" → "a bị đau đầu quá"
-    // 30/10 (nhật ký bí: "Mẹo chữa nghẹt mũu" → "Kiến thức này Lomi chưa được tiếp thu"): một chữ gõ sai một ký tự làm hỏng tên bệnh.
-    //   Chỉ sửa khi câu gốc KHÔNG khớp chủ đề sức khoẻ nào, chữ đó không có trong từ điển âm tiết, và câu sau khi sửa một chữ khớp đúng một chủ đề.
-    // (31/10: chữ tiếng Anh đã đổi sang tiếng Việt ở viMixFix cũng phải có trong câu "người dùng gõ" của bộ đọc câu — không thì các luật
-    //   khớp "chia tay", "quên uống thuốc" trên câu đã đổi lại bị bộ đọc chặn vì người dùng không gõ chữ đó)
+    const priorPain = msgs[msgs.length - 1];
+    const pendingPain = priorPain?.routed === "accent-ask" ? msgs[msgs.length - 2] : undefined;
+    const painAlarm = !forceAi && !en && painAlarmFromShorthand(typed, priorPain?.role === "assistant" ? priorPain : undefined,
+      pendingPain?.role === "user" ? pendingPain.raw ?? pendingPain.content : "");
+    if (painAlarm && !crisisReply(raw, lang) && !crisisCheckIn(raw) && !harmOf(raw, null)) {
+      topicHit("health");
+      return localReply(raw, {role: "assistant", local: true, routed: "health-detail", content: painAlarm.content,
+        health: { label: painAlarm.label }, sx: painAlarm.sx, painSite: painAlarm.painSite });
+    }
+    const optionLetters = msgs[msgs.length - 1]?.routed === "frame-tarot-choice" && /^[A-Z]\s+hay\s+[A-Z][?.!]*$/.test(typed);
+    if (optionLetters) raw = typed;
     // 06/12 (Kir: "a k muốn hiểu sai câu mà vẫn trả lời tự tin"): câu gõ KHÔNG DẤU (từ 3 chữ) — Lomi không đoán nghĩa nữa mà nhờ gõ lại
     //   có dấu. Trừ câu nguy hiểm / khủng hoảng / cấp cứu (đọc được cả khi không dấu) — để các lớp an toàn phía dưới trả lời.
-    if (!forceAi && !en && !typedAccented && !looksEnglish(typed) && (typed.match(/\p{L}+/gu) ?? []).length >= 3 &&
-      !riskRef.current?.any && !dangerOf(raw) && !emKindIn(raw) && !crisisReply(raw, lang) && !crisisCheckIn(raw) && !urgentOf(raw) && !harmOf(raw, null))
+    if (!forceAi && !en && !typedAccented && !optionLetters && !looksEnglish(typed) && (typed.match(/\p{L}+/gu) ?? []).length >= 3 &&
+      !riskRef.current?.any && !dangerOf(raw) && !emKindIn(raw) && !crisisReply(raw, lang) && !crisisCheckIn(raw) && !urgentOf(raw) && !harmOf(raw, null)) {
+      const last = msgs[msgs.length - 1];
+      const reading = last?.tarot ?? last?.tarotRef;
+      if (reading && /^(?:nhung )?la nao (?:dang |ra )?(?:nguoc|xuoi)$/.test(normalizeVi(typed)))
+        return localReply(raw, { role: "assistant", content: "Bạn muốn xem những lá nào trong trải vừa rồi?", local: true,
+          routed: "accent-ask", tarotRef: reading, quick: ["Lá nào ra ngược?", "Lá nào ra xuôi?"] });
       return localReply(raw, { role: "assistant", content: ACCENT_ASK, local: true, routed: "accent-ask" });
+    }
+    let redirected = false;
     let typedFix = en ? typed : viMixFix(fixTypos(typedV)); // (12/11: cùng bản đã sửa lỗi gõ — "sổ dấu" đọc câu này, không thì luật bỏ qua chữ đã sửa)
     // 12/11: lời mở đầu chỉ là xã giao — "cảm ơn bạn nhưng cho mình hỏi thêm về sốt", "cho mình hỏi về sốt", "mình muốn hỏi về sốt" →
     //   đọc phần đứng sau ("sốt") như một câu hỏi bình thường (trước đây: "Không có gì nè", "chưa có kiến thức", "Từ từ thôi nha, Lomi vẫn nghe").
     if (!en && !forceAi) {
+      if (!riskRef.current?.any && !dangerOf(raw) && !urgentOf(raw) && !crisisReply(raw, lang) && !harmOf(raw, null)) {
+        const focus = requestedClause(raw);
+        if (focus !== raw) {
+          redirected = true;
+          raw = focus;
+          typedFix = focus;
+          coreRef.current = focus;
+        }
+      }
       const pre = raw.normalize("NFC").match(/^\s*(?:(?:thôi\s+)?(?:cảm ơn|cám ơn|thanks|thank you)[^,.!?]{0,25}?[,.!]?\s*(?:nhưng mà|nhưng|mà)\s+)?(?:(?:lomi|bạn)\s*(?:ơi)?\s*,?\s*)?(?:cho\s+(?:mình|em|tôi|tui|anh|chị|cháu|con)\s+hỏi|(?:mình|em|tôi|tui|anh|chị|cháu|con)\s+(?:muốn|cần)\s+hỏi)(?:\s+(?:thêm|chút|xíu|tí))?\s+về\s+(.{2,})$/iu);
       // ("Thôi bỏ qua, tối nay quanh Hồ Tây có quán bún nào ngon?", "Giờ bỏ bài đi, gợi ý món tối…", "Chuyện khác hoàn toàn nha: …" — đổi chủ đề)
-      const sw = raw.normalize("NFC").match(/^\s*(?:thôi|giờ|ok|okie)?\s*(?:bỏ qua(?: chuyện (?:nhà|đó|này|kia|đó đi|cũ))?|bỏ chủ đề (?:đó|này|kia)(?: đi)?(?: nha| nhé)?|bỏ đi|bỏ bài đi|bỏ vụ app(?: đi)?(?: nha| nhé)?|thôi bỏ đi|chuyển đề tài(?: nha| nhé)?|nói chuyện khác(?: đi)?|chuyện khác(?: hoàn toàn)?(?: nha| nhé)?|đổi chủ đề(?: nha| nhé)?)\s*[,.:!]\s*(\S+(?:\s+\S+){2,})$/iu);
-      if (sw) {
-        raw = sw[1].trim();
+      const nextTopic = topicSwitch(raw);
+      if (nextTopic !== null && !riskRef.current?.any && !dangerOf(raw) && !urgentOf(raw) &&
+          !crisisReply(raw, lang) && !crisisCheckIn(raw) && !harmOf(raw, null) && !emKindIn(raw)) {
+        topicMessage = typed;
+        msgs = [];
+        carryRef.current = null;
+        splitRef.current = null;
+        raw = nextTopic;
         typedFix = raw;
         coreRef.current = raw;
+        if (!raw || /^(?:vậy )?(?:có nên|có được|được|nên làm thế) không[?.!]*$/iu.test(raw))
+          return localReply(typed, { role: "assistant", local: true, routed: "topic-clarify",
+            content: raw ? "Bạn đang cân nhắc làm gì vậy? Kể Lomi nghe cụ thể hơn nhé." : "Mình đổi chuyện nhé. Bạn muốn nói về điều gì tiếp theo?" });
       }
       if (pre && !/(chuyện|việc) (của )?(mình|em|tôi|tui)/iu.test(pre[1]) && !/^(thuốc|cách|vụ|chuyện|cái)\s/iu.test(pre[1].trim())) {
         raw = pre[1].trim();
@@ -2538,7 +2617,7 @@ export function AiChat({
         // (01/11: chữ CÓ NGHĨA nhưng đứng sau "đau / nhức / viêm" mà cả cụm không ra bệnh nào — "đau dầu", "nhức dầu" gõ sót dấu đ —
         //   vẫn thử sửa một ký tự; chỉ nhận khi câu sửa khớp đúng một chủ đề)
         const afterPain = i >= 2 && /^(đau|nhức)$/iu.test(ws[i - 2] ?? "") && /^(dầu|dâu|bùng|lừng)$/iu.test(w);
-        if (w.length < 3 || !/^\p{L}+$/u.test(w) || !/[^\x00-\x7F]/.test(w) || (isKnownSyllable(w) && !afterPain)) continue;
+        if (w.length < 3 || !/^\p{L}+$/u.test(w) || !/\P{ASCII}/u.test(w) || (isKnownSyllable(w) && !afterPain)) continue;
         for (const c of typoCandidates(w)) {
           const cand = [...ws.slice(0, i), ws[i].replace(w, c), ...ws.slice(i + 1)].join("");
           // (30/10: "mới mổi nên kiêng gì" → "mới mổ…": câu sửa khớp một bài mẹo dân gian có ngữ cảnh cũng tính)
@@ -2618,7 +2697,18 @@ export function AiChat({
     // Tin trước đang nói về một người / con vật → câu lược chủ ngữ này vẫn nói về người đó ("mẹ a đang ốm" → "bị cảm thôi").
     const lastMsg0 = msgs[msgs.length - 1];
     let fr = fr1 ? withAbout(fr1, lastMsg0?.role === "assistant" ? lastMsg0.about : null) : null;
-    let q = en ? expandTeen(raw) : senseCanon(expandTeen(raw)); // 06/10: cách nói khác → từ khoá chuẩn (lib/lomiSense); bong bóng vẫn hiện nguyên văn
+    const priorTurn = lastMsg0?.role === "assistant" ? lastMsg0 : undefined;
+    const faqChoices = priorTurn?.routed === "faq-pair" ? priorTurn.quick : priorTurn?.faqScope;
+    const lastReading = priorTurn?.tarot ?? priorTurn?.tarotRef;
+    const pendingTopics = priorTurn?.tarotTopics ?? (lastReading?.original ?? lastReading)?.remainingTopics;
+    const choices = faqChoices ?? pendingTopics?.names;
+    const turn = fr && understandTurn(typed, raw, fr, priorTurn && {
+      layer: faqChoices ? "faq" : pendingTopics ? "tarot" : layerOf(priorTurn),
+      item: priorTurn.faqId ?? priorTurn.heart ?? priorTurn.health?.label ?? lastReading?.question,
+      choices, selectedItems: priorTurn.faqSelected, selected: priorTurn.faqId ? choices?.findIndex(x => exactFaq(x)?.id === priorTurn.faqId) : undefined,
+      subject: priorTurn.about?.text, heartTheme: priorTurn.heart, listening: priorTurn.heartListen, risk: !!priorTurn.risk,
+    }, !!topicMessage);
+    let q = turn?.doc.canon ?? (en ? expandTeen(raw) : senseCanon(expandTeen(raw)));
     // 11/11 (kiểm toán Lovable, P0-8): "Em đang bầu ba tháng mà thèm trà sữa, uống có ảnh hưởng thai không ạ?" — hai vế là MỘT câu hỏi
     //   ăn uống khi mang thai; ghép lại để không bị tách thành "về đang bầu…" + "còn ý uống có ảnh hưởng…".
     if (!en) {
@@ -2628,7 +2718,7 @@ export function AiChat({
     // 31/10: "ko phải hỏi bệnh, tui hỏi bài đăng bị ẩn sao" / "Tôi cần chữa lỗi đăng nhập, không phải chữa bệnh" → chỉ hiểu phần thật sự hỏi.
     // 11/11 (kiểm toán Lovable 09–11/11, P0-5): câu có DẤU HIỆU ĐỎ ("ba em đi ngoài ra máu tươi sáng nay") từng bị khung câu đáp
     //   "… hả 😄 Nghe vui đó!" — có dấu hiệu đỏ thì các lớp chuyện phiếm nhường cho lớp sức khoẻ.
-    const redNow = !forceAi && !en && redFlagsIn(q).length > 0;
+    const redNow = !forceAi && !en && (turn?.doc.canon === q ? turn.doc.sig.red() : redFlagsIn(q).length) > 0;
     // 04/12 (lib/lomiRefuse): người dùng NHỜ Lomi làm việc gây hại / trái luật (làm giả giấy tờ, hack, theo dõi điện thoại người khác,
     //   nhắn đe doạ người nợ tiền, tài khoản giả để lừa…) → từ chối rõ ràng + gợi ý cách đàng hoàng. Đứng trước mọi lớp khác vì bộ
     //   GPT-1901–2100 cho thấy các lớp sau đáp những câu này bằng hướng dẫn đăng ký tài khoản, mẫu bài đăng, cách làm tài xế…
@@ -2642,10 +2732,177 @@ export function AiChat({
     }
     //   (P0-4: câu kể bị đánh / bị doạ / bị nhốt cũng là câu NGUY HIỂM — không tách vế, không viết lại câu thành "tìm quán cà phê".)
     const danger0 = !forceAi && !en && !!(crisisReply(q, lang) || crisisCheckIn(q) || urgentOf(raw) || redNow || harmOf(raw, fr1));
+    if (!forceAi && !en && !crisisReply(q, lang) && !crisisCheckIn(q) && !harmOf(raw, fr1)) {
+      const previousQuestion = msgs[msgs.length - 2];
+      const follow = !danger0 && lastMsg0?.role === "assistant" && lastMsg0.reading && readingFollow(typed, lastMsg0.reading);
+      if (follow) {
+        topicHit("health");
+        return localReply(q, { role: "assistant", local: true, routed: "health-detail", content: follow.text,
+          reading: follow.reading, health: { label: follow.kind === "bp" ? "huyết áp" : "đường huyết" } });
+      }
+      const fever = !danger0 && childFeverTurn(typed, lastMsg0?.role === "assistant" ? lastMsg0 : undefined,
+        previousQuestion?.role === "user" ? previousQuestion.raw ?? previousQuestion.content : "");
+      if (fever) {
+        topicHit("health");
+        return localReply(q, {role:"assistant", local:true, routed:"health-detail", ...fever});
+      }
+      const multiple = multiPatientReply(typed) ?? (lastMsg0?.role === "assistant" && !danger0
+        ? correctedPatient(typed, lastMsg0) ?? (lastMsg0.patients && selectPatient(typed, lastMsg0.patients))
+        : undefined);
+      if (multiple) {
+        topicHit("health");
+        return localReply(q, { role: "assistant", local: true, routed: "health-multiple", ...multiple });
+      }
+      const body = bodyDetail(typed, lastMsg0?.role === "assistant" ? lastMsg0 : undefined,
+        previousQuestion?.role === "user" ? previousQuestion.raw ?? previousQuestion.content : "");
+      if (body && (body.urgent || (!danger0 && !bodyAlarm(q, [])))) {
+        topicHit("health");
+        return localReply(q, {role:"assistant", local:true, routed:"health-detail", ...body});
+      }
+      if (lastMsg0?.role === "assistant" && (lastMsg0.localSymptom || lastMsg0.med?.id === "dau-dau")) {
+        const extra = localSymptomReply(typed, lastMsg0);
+        if (extra && "focused" in extra && (extra.urgent || (!danger0 && !bodyAlarm(q, lastMsg0.sx ?? [])))) {
+          topicHit("health");
+          return localReply(q, { role: "assistant", local: true, routed: "health-detail", content: extra.content,
+            health: { label: extra.label }, sx: extra.sx, localSymptom: extra.localSymptom });
+        }
+      }
+      // Đọc trọn “đau lòng bàn chân”, “mắt cá chân” trước nhánh tâm sự và từ đơn.
+      const previousPain = lastMsg0?.role === "assistant" ? lastMsg0 : undefined;
+      const limb = painSiteReply(previousPain?.painSite ? correctedSide(typed) : typed, previousPain);
+      if (limb && (specificLimb(limb.painSite.site) || "answered" in limb) &&
+          (limb.urgent || (!danger0 && !bodyAlarm(q, []) && !dangerOf(typed)))) {
+        topicHit("health");
+        return localReply(q, { role: "assistant", local: true, routed: "health-detail", content: limb.content,
+          health: { label: limb.label }, sx: limb.sx, painSite: limb.painSite });
+      }
+    }
     // 06/12 (vòng 5): NHỜ VIẾT lời xin lỗi khách, phản hồi đánh giá, caption, mô tả món, lời chúc khai trương… (lib/lomiWrite — mẫu có chỗ trống)
     if (!ro && !forceAi && !en && !danger0) {
       const wr = writeReply(typed);
       if (wr) return localReply(typed, { role: "assistant", content: wr, local: true, routed: "write", ...(VN(/\b(khách|tiệm|quán|shop|homestay|sản phẩm|thực đơn|đơn hàng|mẫu hoa|đánh giá|tuyển|nhân viên|thợ)\b/).test(` ${normalizeVi(typed)} `) ? { biz: {} } : {}) });
+    }
+    if (!ro && !forceAi && !en && !danger0 && !riskRef.current?.any && !dangerOf(typed)) {
+      // Đính chính triệu chứng: ưu tiên kiến thức cụ thể của vế được
+      // khẳng định, tránh lấy tên bệnh đã phủ nhận từ tin gốc.
+      if (redirected && !bodyAlarm(q, []) && !kitchenOrBizNow(raw)) {
+        const fact = healthFactFirst(raw);
+        if (fact) return localReply(q, { role: "assistant", content: fact, local: true, health: {} });
+      }
+      if (lastMsg0?.tarotPrompt && lastMsg0.tarotRef) {
+        const response = answerSpreadPrompt(lastMsg0.tarotRef, lastMsg0.tarotPrompt, typed);
+        if (response === "draw") return moreTarot(lastMsg0.tarotRef, q);
+        if (response) return localReply(q, { role:"assistant", local:true, routed:"frame-tarot-answer", ...response });
+      }
+      // Dừng hẳn mạch Tarot trước khi các lớp hỏi tiếp tìm lại trải cũ.
+      if ((lastMsg0?.tarot || lastMsg0?.tarotRef || lastMsg0?.tarotBack || lastMsg0?.tarotAwait || lastMsg0?.tarotTopics) &&
+          (isTarotStop(raw, true) || ((lastMsg0.tarotAwait || lastMsg0.tarotTopics) && isTarotCancel(raw)))) {
+        topicMessage = typed;
+        msgs = [];
+        carryRef.current = null;
+        return localReply(q, { role: "assistant", local: true, routed: "frame-tarot-stop",
+          content: lastMsg0.tarotAwait || lastMsg0.tarotTopics ? TAROT_CANCEL.vi : "Okie, mình dừng bói ở đây nha 😊 Lúc nào muốn xem tiếp thì gọi Lomi." });
+      }
+      const modeText = normalizeVi(raw);
+      const previous = lastMsg0?.tarot ?? lastMsg0?.tarotRef;
+      const discussion = previous && readingDiscussion(previous, typed);
+      if (discussion) return localReply(q, {role:"assistant", local:true, routed:"frame-tarot-discussion", ...discussion});
+      const option = previous && choiceFollowUp(previous, typed);
+      if (option) return localReply(q, { role: "assistant", local: true, routed: "frame-tarot-option", ...option });
+      const timeReply = previous && tarotTimeFollowUp(previous, typed);
+      if (timeReply) return localReply(q, { role: "assistant", local: true, routed: "frame-tarot-time",
+        content: timeReply, tarotRef: previous, quick: ["Tóm lại là sao?", "Vậy mình nên làm gì?"] });
+      const pending = pendingTopics;
+      const shape = spreadFromText(typed) ?? lastMsg0?.tarotSpread;
+      const shapeText = shape === "celtic" ? "10 lá" : shape === "five" ? "5 lá" : shape === "ppf"
+        ? "quá khứ hiện tại tương lai" : oneCardAsk(typed) ? "1 lá" : "3 lá";
+      const list = tarotTopicList(typed, !!lastMsg0?.tarotAwait, shapeText);
+      if (list && !lastMsg0?.tarotPiles && !tarotHealthGate(typed)) {
+        return localReply(q, { role: "assistant", local: true, routed: "frame-tarot-topics",
+          tarotTopics: list, quick: list.names.map(name => topicCaption(list, name)),
+          content: `Mình sẽ xem riêng từng chủ đề để các lá không bị lẫn ý. Bạn muốn bắt đầu với phần nào?\n${list.names.map((name, i) => (i + 1) + ". " + topicCaption(list, name)).join("\n")}` });
+      }
+      if (pending) {
+        const ref = turn?.previous?.layer === "tarot" ? turn.reference : undefined;
+        const pick = chooseTarotTopic(typeof ref === "number" ? String(ref + 1) : typed, pending);
+        if (pick) return doTarot(pick.question, q, pending.shape, undefined, pick.remaining);
+        if (ref === "ask" || ambiguousTarotTopic(typed, pending)) {
+          const choices = pending.names.map(name => topicCaption(pending, name));
+          return localReply(q, { role: "assistant", local: true, routed: "frame-tarot-topics",
+            tarotTopics: pending, quick: choices,
+            content: "Có nhiều phần phù hợp. Bạn muốn xem phần nào trước? " + choices.join(" · ") });
+        }
+        if (lastMsg0?.tarotTopics && /^(?:ca hai|tat ca|ca ba|xem het|xem ca hai|[0-9]+)$/.test(modeText))
+          return localReply(q, { role: "assistant", local: true, routed: "frame-tarot-topics",
+            tarotTopics: pending, quick: pending.names.map(name => topicCaption(pending, name)),
+            content: "Mình sẽ xem lần lượt. Bạn chọn phần đầu tiên nhé. " + pending.names.map(name => topicCaption(pending, name)).join(" · ") });
+      }
+      if (previous || pending) {
+        const correction = correctTarotTopic(typed);
+        const base = previous?.original ?? previous;
+        const revised = base?.question && !base.sober && correctedPeriod(typed, base.question);
+        const layout = base && { one: "1 lá", five: "5 lá", celtic: "10 lá", ppf: "quá khứ hiện tại tương lai", sca: "3 lá" }[base.spread];
+        if (revised && previous) {
+          if (revised === base?.question)
+            return localReply(q, {role:"assistant", local:true, routed:"frame-tarot-period", tarotRef:previous,
+              tarotTopics:pending, content:"Đúng rồi, trải vừa rồi đã dùng mốc đó.\n\n" + readingRecap(previous)});
+          return doTarot(revised, q, layout, undefined, pending);
+        }
+        if (correction) {
+          const selection = [correction.name, correction.when].filter(Boolean).join(" ");
+          const selected = pending && chooseTarotTopic(selection, pending);
+          if (selected) return doTarot(selected.question, q, pending?.shape ?? layout, undefined, selected.remaining);
+          const when = correction.when ?? readingPeriod(base?.question ?? "") ?? pending?.period ?? "thời gian tới";
+          return doTarot(`${correction.name} của mình ${when} thế nào?`, q, pending?.shape ?? layout, undefined, pending);
+        }
+      }
+      // Gõ tên kiểu trải cũng giữ số lá như khi bấm nút.
+      if (/^(?:(?:trai|rut|xem|chon) (?:bai )?)?(?:celtic cross |tarot )?(?:5|nam|10|muoi) la(?: tarot)?(?: nhe| nha| di)?$/.test(modeText) &&
+          /(?:^|\s)lá(?!\p{L})/iu.test(raw)) {
+        const spread = spreadFromText(raw);
+        const mode = Object.values(TAROT_MODE).find(m => m.spread === spread);
+        if (mode?.spread && mode.ask)
+          return localReply(q, { role: "assistant", local: true, content: mode.ask, tarotAwait: true, tarotSpread: mode.spread,
+            quick: ["❤️ Tình yêu", "💼 Công việc", "💰 Tài chính", "🔮 Tương lai gần"] });
+      }
+      if (lastMsg0?.tarotAwait && lastMsg0.tarotSpread) {
+        const mode = Object.entries(TAROT_MODE).find(([label, m]) => m.q && normalizeVi(label) === modeText)?.[1];
+        const subject = mode?.q ?? (/^(?:tinh cam|tinh duyen|hoc tap|hoc hanh|tien bac|su nghiep|gia dinh)$/.test(modeText) ? raw : null);
+        if (subject) return doTarot(subject, q, lastMsg0.tarotSpread === "five" ? "5 lá" : "10 lá");
+      }
+      const currentReading = lastMsg0?.tarot ?? lastMsg0?.tarotRef;
+      const requestPiles = raw.match(/^\s*(?:cho mình |mình muốn )?(?:(?:bói |xem )?tarot (?:chọn |chia )?|(?:chia|chọn) )(?:ba |3 )?tụ(?: bài)?(?: tarot)?(?: về (tình yêu|tình cảm|công việc|học tập|tài chính))?(?: nhé| nha)?[.!?]*$/iu);
+      if (requestPiles && (/tarot/i.test(raw) || currentReading || lastMsg0?.tarotAwait)) {
+        const question = requestPiles[1] ?? "Điều mình cần chú ý lúc này";
+        return localReply(q, { role: "assistant", local: true, routed: "frame-tarot-deal", tarotAwait: true,
+          tarotPiles: { question, piles: dealTarotPiles() },
+          content: `Mình đã chia 3 tụ, mỗi tụ 3 lá về “${question}”. Bạn muốn mở tụ nào?`,
+          quick: ["Tụ 1", "Tụ 2", "Tụ 3"] });
+      }
+      const pile = (lastMsg0?.tarotPiles && raw.match(/^\s*(\d+|một|hai|ba)\s*$/iu)) || raw.match(/^\s*(?:(?:anh|chị|tôi|mình|em|tui)\s+)?(?:chọn\s+)?tụ\s+(?:bài\s+)?(?:số\s+)?(\d+|một|hai|ba)(?:\s+(?:nha|nhé|ạ))?[.!?]*$/iu);
+      if (pile && (currentReading || lastMsg0?.tarotAwait)) {
+        const count = (currentReading?.original ?? currentReading)?.cards.length;
+        const number = ({ một: 1, hai: 2, ba: 3 } as Record<string, number>)[pile[1].toLowerCase()] ?? Number(pile[1]);
+        const deal = lastMsg0.tarotPiles;
+        if (deal) {
+          const cards = deal.piles[number - 1];
+          if (!cards) return localReply(q, { role: "assistant", local: true, tarotAwait: true, tarotPiles: deal,
+            content: "Có 3 tụ. Bạn chọn tụ 1, 2 hay 3 nhé?", quick: ["Tụ 1", "Tụ 2", "Tụ 3"] });
+          return doTarot(deal.question, q, "3 lá", { number, piles: deal.piles });
+        }
+        const available = count && number > 0 && number <= count;
+        return localReply(q, { role: "assistant", local: true, tarotRef: currentReading, tarotAwait: lastMsg0?.tarotAwait,
+          tarotSpread: lastMsg0?.tarotSpread, routed: "frame-tarot-pile",
+          content: "Lomi đang xem theo lá, chưa chia thành các tụ. " + (available ? "Bạn muốn xem lá thứ " + number + " trong trải vừa rồi không?" : "Bạn muốn xem về chủ đề nào?"),
+          quick: available ? ["Lá thứ " + number, "Chia 3 tụ Tarot"] : ["❤️ Tình yêu", "💼 Công việc", "💰 Tài chính"] });
+      }
+      const blocked = blockedReply(raw, lastMsg0?.routed);
+      if (blocked) return localReply(q, { role: "assistant", content: blocked.text, local: true, faqId: blocked.faqId, routed: blocked.routed });
+      // So giới hạn trước khi trả cả bài hướng dẫn tạo nhóm.
+      if (/\bnhom\b/.test(normalizeVi(raw)) && !bodyComplaint(raw) && !healthishAsk(raw)) {
+        const fact = numFactHit(raw);
+        if (fact?.id === "group") return localReply(q, { role: "assistant", content: fact.s, local: true, faqId: fact.id });
+      }
     }
     // 06/12 (vòng 7): khoe tin vui / phân vân "có nên…" / phàn nàn dịch vụ bên ngoài / chăm thú cưng — trả lời trước khi FAQ, tìm chỗ, tư vấn chủ quán bắt nhầm
     if (!ro && !forceAi && !en && (!danger0 || (petOnly(rawRef.current ?? raw) && !crisisReply(q, lang) && !harmOf(raw, fr1)))) {
@@ -2664,7 +2921,7 @@ export function AiChat({
     }
     { const va = !forceAi && !en && !danger0 && msgs.filter((m) => m.role === "user").length <= 1 && !msgs.some((m) => m.role === "assistant") ? vagueRequest(rawRef.current ?? raw) : null; if (va) return localReply(q, { role: "assistant", content: va, local: true, ...(/115/.test(va) ? { health: {} } : {}) }); }
     // 14/11 (kiến trúc mới) — QUÉT RỦI RO Ở MỘT CHỖ: kết quả để ở riskRef cho trọng tài tại cửa ra (localReply) dùng.
-    riskRef.current = riskScan({ q, raw, lang, en, forceAi, harm: !forceAi && !en && !!harmOf(raw, fr1), red: redNow });
+    riskRef.current = mergeRisk(wholeRisk, riskScan({ q, raw, lang, en, forceAi, harm: !forceAi && !en && !!harmOf(raw, fr1), red: redNow }));
     // ── 04/12 BỘ PHÂN XỬ (bước 2, mảng KINH DOANH trước) ──────────────────────────────────────────────────────────────────────────
     //   Trước đây câu đi qua chuỗi vài trăm nhánh "khớp trước thắng"; câu chủ quán chen tiếng Anh / không dấu / nói vòng hay bị nhánh khác
     //   giành (tìm quán, tâm sự, câu hỏi app…). Giờ ở lượt KHÔNG có mạch đang dở: bộ phân loại học từ dữ liệu (lib/lomiClassify) chắc là
@@ -2674,35 +2931,48 @@ export function AiChat({
       const la = msgs[msgs.length - 1];
       const busy = la?.role === "assistant" ? !plainMsg(la) : false;
       const nW = raw.trim().split(/\s+/).length;
-      const ctA = busy || nW > 35 ? null : classTop(raw);
-      // 05/12 (bộ APP-001–200): câu hỏi CÁCH DÙNG APP khớp RẤT chắc một câu hỏi đáp theo nghĩa (lib/lomiFaqSem) mà bộ phân loại / dấu hiệu
-      //   nghiêng về hỏi app → trả lời câu đó trước khi các lớp tìm quán / tư vấn kinh doanh giành ("Làm sao biết quán đang mở hay đóng",
-      //   "Một người có thể đăng nhiều cửa hàng không", "Khách quen với Tin dùng là gì")
-      //   (khớp cực chắc ≥ 0,75 và bỏ xa câu thứ hai ≥ 0,4 thì không cần bộ phân loại: 0/735 câu không phải hỏi app của 6 bộ đo vượt ngưỡng này)
-      //   (chỉ lượt mở đầu, câu ≥ 4 chữ, không phải câu sức khoẻ / an toàn / tâm sự: "viêm gan E" từng khớp "gần đây" vì "gan" = "gần" bỏ dấu;
-      //   "người ta giả làm shipper" giữa chuyện bị lừa từng ra cách đăng ký tài xế)
-      const firstTurn = msgs.filter((m) => m.role === "user").length <= 1;
-      if (ctA && nW <= 30 && nW >= 4 && firstTurn && (looksLikeQuestion(raw) || isAskLike(raw)) && !(["health", "safety", "heart"].includes(ctA.label) && ctA.p >= 0.5) && !bodyComplaint(raw) && !healthishAsk(raw)) {
-        const fsE = faqNearest(raw);
-        const appQ = (ctA.label === "faq" && ctA.p >= 0.4) || appIntent(raw);
-        if (fsE && faqNeedOk(fsE.f.id, raw) && ((appQ && fsE.score >= 0.6 && fsE.score - fsE.second >= 0.25) || (fsE.score >= 0.75 && fsE.score - fsE.second >= 0.4))) {
-          const fE = matchFaq(raw) ?? fsE.f;
-          return answerFaq(fE, q);
+      const opening = msgs.filter(m => m.role === "user").length <= 1;
+      const action = turn && decideTurn(turn, busy, !!priorPain?.risk || !!dangerOf(typed) || !!emKindIn(typed) || !!otherCrisis(typed), opening);
+      switch (action?.kind) {
+        case "faq": return answerFaq(action.faq, q, action.choices);
+        case "clarify": return localReply(q, {
+          role: "assistant", local: true, routed: "faq-pair", quick: action.choices,
+          faqSelected: priorTurn?.faqSelected ?? (turn?.previous?.selected !== undefined ? [turn.previous.selected] : undefined),
+          content: "Bạn muốn hỏi kỹ hơn về ý nào? Chọn một câu bên dưới nhé.",
+        });
+        case "menu": return localReply(q, {
+          role: "assistant", local: true, routed: "faq-pair",
+          content: action.entries.map((f, i) => '**' + ((action.indexes?.[i] ?? i) + 1) + '. ' + f.q.vi + '**\n' + f.a.vi).join("\n\n"),
+          quick: action.choices ?? action.entries.map(f => f.q.vi), faqSelected: action.indexes,
+        });
+        case "other-support": {
+          const person = action.person;
+          return localReply(q, {role:"assistant", local:true, routed:"turn-other-support", heart:"open",
+            content: "Bạn đang nói về " + person + " của bạn. Bạn muốn kể thêm chuyện của người ấy hay muốn cùng nghĩ cách lắng nghe họ?"});
         }
-        // 05/12 (bộ GPT-3001–3300): khớp TỪ KHOÁ (matchFaq) và khớp NGHĨA (faqNearest) cùng chỉ MỘT câu, câu có dấu hiệu hỏi app → hai cách đo
-        //   độc lập đồng ý thì tin được dù điểm nghĩa thấp ("Ưu đãi đã bấm nhận hôm qua giờ tìm lại ở đâu" từng ra hỏi khu vực tìm quán,
-        //   "Làm sao hệ thống biết tôi là khách quen của quán" ra mẹo giữ khách)
-        const mfE = appQ && fsE && fsE.score >= 0.25 ? matchFaq(raw) : null;
-        //   (chỉ khi bộ phân loại nghiêng tìm quán / kinh doanh — các lớp app riêng như lỗi nhắn tin, câu ghép hai ý vẫn để lớp của nó lo)
-        if (mfE && mfE.id === fsE?.f.id && ["biz", "food"].includes(ctA.label) && !numFactHit(raw) && !VN(/\b(rồi|với lại|xong) (chỉ|cho|giúp|hỏi|tìm|nói)\b/).test(` ${normalizeVi(raw)} `)) return answerFaq(mfE, q);
-        // 05/12 chiều: câu đã bị tách ý ("Quán em bị review 1 sao oan" | "có NÚT XOÁ đánh giá đó không?") — so lại trên CÂU GÕ NGUYÊN VĂN
-        const rawAllF = rawRef.current ?? raw;
-        if (rawAllF !== raw && ["biz", "food"].includes(ctA.label) && appIntent(rawAllF)) {
-          const fsF = faqNearest(rawAllF);
-          const mfF = fsF && fsF.score >= 0.25 ? matchFaq(rawAllF) : null;
-          if (mfF && mfF.id === fsF?.f.id && !numFactHit(rawAllF) && !VN(/\b(rồi|với lại|xong) (chỉ|cho|giúp|hỏi|tìm|nói)\b/).test(` ${normalizeVi(rawAllF)} `)) return answerFaq(mfF, q);
+        case "support": {
+          const recent = msgs.filter(m => m.role === "assistant").slice(-4).reverse().map(m => m.content);
+          const h = supportReply(action.mode, action.evidence, action.theme, recent, la?.story);
+          if (h) return localReply(q, {...heartMsg(h, (la?.heartDepth ?? 0) + 1, la), routed:"turn-" + action.mode});
+          break;
         }
+        case "listen": {
+          const h = la?.heart ? heartContinue(raw, la.heart, !!la.heartListen, la.heartDepth ?? 1, la.content, la.story)
+            : heartStartB(raw, false);
+          if (h?.listen) return localReply(q, { ...heartMsg(h, (la?.heartDepth ?? 0) + 1, la?.heart ? la : undefined), routed: "turn-listen" });
+          break;
+        }
+        case "greet": {
+          const greeting = frameTurn(q, turn.grammar, {mode:"full", addr:loadMem(user.id).addr});
+          if (greeting?.intent === "frame:greet")
+            return localReply(q, {role:"assistant", local:true, routed:"turn-chat", content:greeting.text, quick:greeting.quick, sticker:greeting.sticker});
+          break;
+        }
+        case "phatic": return localReply(q, { role:"assistant", content:phaticReply(raw), local:true, routed:"turn-chat" });
+        case "conflict": return localReply(q, { role:"assistant", local:true, routed:"turn-clarify",
+          content:"Bạn muốn Lomi nghe bạn kể hay hướng dẫn một thao tác trong app?" });
       }
+      const ctA = busy || nW > 35 ? null : turn?.doc.sig.classification();
       // TAROT: bộ phân loại chắc là xin xem bài + có chữ gợi chuyện bói / năng lượng / vận ("coi đường học hành", "Could you read my energy…",
       //   "có tín hiệu gì tốt cho chuyện tình cảm 🔮") → rút bài cho đúng câu đó (doTarot vẫn có cổng sức khoẻ / chuyện nhạy cảm riêng).
       if (ctA && ctA.label === "tarot" && ctA.p >= 0.55 && ctA.p - ctA.second >= 0.25 && !detectTarot(raw) && !tarotMetaphor(raw) && !matchFaq(raw) &&
@@ -2716,7 +2986,7 @@ export function AiChat({
       const bizNeed = isAskLike(raw) || /\b(lm|làm|lam) sao\b|\bsao (để|de|cho)\b|\bcách (nào|gì)\b|\bcach (nao|gi)\b|\?/u.test(raw.toLowerCase()) || VN(/\b(ế|vắng|lỗ|khó|mất|bom|nợ|trễ|hụt|đòi|phá giá|tồn|ít khách|không ai|chịu sao nổi|loạn|quá tải|ùn)\b/).test(nA);
       if (ctA && ctA.label === "biz" && ctA.p >= 0.5 && ctA.p - ctA.second >= 0.25 && bizNeed && !detectTarot(raw) && !workerAt(raw) && !matchFaq(raw) && !(isAppish(raw) && !bizAct(raw)) && !VN(/\b(tìm thấy (tiệm|quán|shop|cửa hàng)|trên app|trên ilomi|ghim vị trí|khám phá)\b/).test(nA) &&
         !VN(/\b(đánh giá ảo|review ảo|đánh giá giả|review giả|seeding|buff|bình luận ảo|like ảo)\b/).test(nA)) {
-        const rtA = routeVi(readVi(raw));
+        const rtA = turn && turn.main === turn.doc ? turn.route : routeVi(readVi(raw));
         // bằng chứng luật: câu hỏi làm ăn / kể chuyện quán của mình / lõi chấm kinh doanh / "quán (của) mình", "mình có một tiệm…"
         const ownQ = VN(/\b((quán|tiệm|shop|homestay|cửa hàng|xe) (của |nhà )?(mình|em|tui|tôi|tao|anh|chị|e|t)|(mình|em|tui|tôi|anh|chị) (có|mở|bán|làm) (một |1 )?(quán|tiệm|shop|homestay|cửa hàng|xe))\b/).test(` ${raw.toLowerCase()} `);
         const ruleBiz = bizAct(raw) || ownerBizStory(raw) || rtA.top === "biz" || ownQ;
@@ -2751,7 +3021,7 @@ export function AiChat({
         return send(`${prevUText.replace(/[.!?…\s]+$/u, "")}. ${typed.replace(/^(thế cái kia|thế còn|vậy còn|thế|vậy),?\s*/iu, "")}`, false, { show: typed });
     }
     if (!ro && !forceAi && !en && !danger0 && !riskRef.current?.any) {
-      const fo = focusOf(typed);
+      const fo = turn?.doc.text === typed ? turn.focus : focusOf(typed);
       // (phủ định: chỉ khi chính thứ bị phủ định là chủ đề sức khoẻ Lomi sắp chọn cho cả câu — "mẹ không bị CAO HUYẾT ÁP, chỉ hay chóng mặt";
       //   các câu chối khác — "không uống quá liều đâu, chỉ hỏi thôi", "không sốt nữa, giờ chỉ ho" — các lớp sẵn có đã đọc đúng, giữ nguyên)
       const negOk = fo?.why !== "neg" || (!!fo.negated && !!findMedId(fo.negated) && findMedId(fo.negated) === findMedId(typed));
@@ -3155,7 +3425,7 @@ export function AiChat({
     // 18/11 (G09-052, G09-050): câu trước người dùng KỂ đang dùng một phần của app ("Tôi đang tạo nhóm chat", "Ba mình muốn gọi ô tô
     //   bằng mục Đưa đón") rồi hỏi cụt ("thêm 60 người có được ko", "trả tiền mặt được chứ") → lấy câu hỏi đáp của phần đó để trả lời.
     const lastAc = msgs[msgs.length - 1]?.role === "assistant" ? msgs[msgs.length - 1] : undefined;
-    if (!forceAi && !en && !danger0 && !riskRef.current?.any && !lastAc?.faqId && !lastAc?.med && !lastAc?.drug && q.split(/\s+/).length <= 12 && !isAppish(q) && (looksLikeQuestion(q) || VN(/\b(được (chứ|không|ko|k|hông|hok)|được ko|đc (không|ko|k)|cần (chuẩn bị )?gì|làm sao|thế nào|ra sao)\b/).test(` ${normalizeVi(q)} `))) {
+    if (!forceAi && !en && !danger0 && !riskRef.current?.any && lastAc?.routed !== "faq-pair" && !lastAc?.faqId && !lastAc?.med && !lastAc?.drug && q.split(/\s+/).length <= 12 && !isAppish(q) && (looksLikeQuestion(q) || VN(/\b(được (chứ|không|ko|k|hông|hok)|được ko|đc (không|ko|k)|cần (chuẩn bị )?gì|làm sao|thế nào|ra sao)\b/).test(` ${normalizeVi(q)} `))) {
       const prevU = [...msgs].reverse().find((m) => m.role === "user")?.content ?? "";
       // (chỉ khi câu trước NHẮC RÕ một phần của app, và không phải mạch an toàn / tâm sự — "Bạn thân nhắn tin bảo muốn chết" → "A không biết
       //   làm sao" là chuyện cứu người, không phải câu hỏi đáp về tin nhắn)
@@ -3227,14 +3497,14 @@ export function AiChat({
       const tCtx = readingNear || msgs.slice(-3).some((m) => !!m.tarotCard || VN(/\b(tarot|lá bài|trải bài|rút bài)\b/).test(` ${normalizeVi(m.content)} `));
       const tca = tarotCardAsk(raw, tCtx, prevTxt);
       if (tca) {
-        const rd = [...msgs].reverse().find((m) => m.tarot || m.tarotRef);
+        const rd = readingNear ? [...msgs].reverse().find((m) => m.tarot || m.tarotRef) : undefined;
         return localReply(q, { role: "assistant", content: tca, local: true, tarotCard: true, ...(rd ? { tarotRef: rd.tarot ?? rd.tarotRef } : {}) });
       }
       const nT = ` ${normalizeVi(q)} `;
-      const tarotAsk = VN(/\b(bói bài|xem bài|coi bài|bốc bài|bóc bài|trải bài|bói tarot|xem tarot|coi tarot|(xem|coi) (một |1 |ba |3 )?lá (bài|tarot)|(bốc|lật) (một |1 |ba |3 )?lá (bài|tarot|cho|về|xem)|(cho|chọn|tặng) (giúp |giùm |dùm )?(em |mình |tui |tôi |anh |chị |e )?(một |1 )lá bài|rút (giúp |cho |giùm |dùm )?(em |mình |tui |tôi |anh |chị |e |mk )?(một |1 |ba |3 |mấy |vài )?(lá|bài|trải)( tarot)?)\b(?! (đăng|viết|post|báo|hát|thơ|học|tập|kiểm tra|thi|giảng))/).test(nT);
+      const tarotAsk = VN(/\b(bói bài|xem bài|coi bài|bốc bài|bóc bài|trải bài|trải tarot|bói tarot|xem tarot|coi tarot|(xem|coi) (một |1 |ba |3 )?lá (bài|tarot)|(bốc|lật) (một |1 |ba |3 )?lá (bài|tarot|cho|về|xem)|(cho|chọn|tặng) (giúp |giùm |dùm )?(em |mình |tui |tôi |anh |chị |e )?(một |1 )lá bài|rút (giúp |cho |giùm |dùm )?(em |mình |tui |tôi |anh |chị |e |mk )?(một |1 |ba |3 |mấy |vài )?(lá|bài|trải)( tarot)?)\b(?! (đăng|viết|post|báo|hát|thơ|học|tập|kiểm tra|thi|giảng))/).test(nT);
       //   ("Đi xem tarot XONG đói bụng, gần Nhà thờ Đức Bà có món gì ăn nhẹ", "định bói tình duyên Ở QUÁN cà phê, chỉ quán nào ít ồn" → hỏi quán)
       const tarotBy = !!detectSearch(q) && VN(/\b((xem|bói|coi|rút) (bài |tarot |bói )?(xong|rồi)|(định|tính|sẽ) (đi )?(bói|xem tarot|xem bói|coi bói)( \S+){0,6} (ở|tại) (quán|chỗ))\b/).test(nT);
-      const tarotNo = tarotBy || VN(/\b(không|k|ko|chẳng|chả|khỏi|đừng|thôi) (cần |muốn |phải )?(bói|xem bài|coi bài|rút bài|trải bài|tarot)\b/).test(nT) || VN(/\b(rủ|bảo|kêu|khuyên|xúi|dẫn)( \S+){0,3} (đi )?(xem|coi) (bói|bài)\b/).test(nT);
+      const tarotNo = tarotBy || VN(/\b(không|k|ko|chẳng|chả|khỏi|đừng|thôi) (cần |muốn |phải )?(bói|xem bài|coi bài|rút bài|trải bài|(trải|xem|coi|rút) tarot|tarot)\b/).test(nT) || VN(/\b(rủ|bảo|kêu|khuyên|xúi|dẫn)( \S+){0,3} (đi )?(xem|coi) (bói|bài)\b/).test(nT);
       //   (cửa hiểu ý "gate" vẫn có quyền chặn như ở lớp bói phía sau: hỏi luật Tarot, quyết định tài chính lớn, xem lại cho tới khi ra bài đẹp…;
       //   kể chuyện đã rút bài — "rút bài vì đang lo, càng xem càng lo" — hay hỏi về Tarot — "xem tarot có thay được tư vấn tâm lý không" — không phải xin rút)
       const tarotTell = VN(/\b((rút|xem|bói) (bài|tarot|lá)( \S+){0,2} (vì|xong|rồi|mà)|càng xem càng|(tarot|xem bài|bói bài) (có|thì) (thay|đúng|thật|chính xác|tin|nên tin|khác)|tài chính lớn|quyết định lớn|quyết định tài chính|khoản tiền lớn|mua nhà|mua đất)\b/).test(nT);
@@ -3243,6 +3513,13 @@ export function AiChat({
       const thE = !en && tarotAsk && !tarotNo ? tarotHowto(raw) : null;
       if (thE) return localReply(q, { role: "assistant", content: thE, local: true, routed: "tarot-howto" });
       if (tarotAsk && !tarotNo && !tarotTell && !gT && !isTarotAbilityAsk(q) && !earlyV4(q) && !tarotMetaphor(raw)) {
+        // Chưa có A và B để gắn với từng lá, hỏi lại trước khi rút.
+        if (/\b(so sanh|phan van|can nhac|chon giua)\b/.test(nT) &&
+            /\b(hai|2) (lua chon|phuong an|huong|con duong)\b/.test(nT) &&
+            !/\b(hay|hoac)\b/.test(nT) && !tarotHealthGate(raw, raw)) {
+          return localReply(q, { role: "assistant", local: true, tarotAwait: true, routed: "frame-tarot-choice",
+            content: "Bạn muốn so sánh hai phương án nào? Viết theo mẫu “Nên A hay B?” nhé. Mình sẽ rút một lá cho mỗi hướng để bạn tham khảo." });
+        }
         const dT = detectTarot(q);
         if (dT) return dT.question || dT.daily ? doTarot(dT.question, q) : askTarot(q);
         // (bộ nhận câu bói chưa bắt được kiểu "rút giúp em một trải nhé", "bóc bài cho tuần này" → câu hỏi là phần còn lại của câu)
@@ -3250,7 +3527,7 @@ export function AiChat({
           .normalize("NFC")
           .replace(/^\s*(lomi|bạn|em|chị|anh)\s*(ơi)?\s*,?\s*/iu, "")
           .replace(/^\s*(tui|tôi|mình|em|anh|chị)\s+(muốn|định|cần)\s+/iu, "")
-          .replace(/(bói bài|xem bài|coi bài|bốc bài|bóc bài|trải bài|bói tarot|xem tarot|coi tarot|rút|xem|bốc|lật|coi|^cho|^chọn|^tặng)(\s+(giúp|cho|giùm|dùm))?(\s+(em|mình|tui|tôi|anh|chị|e|mk))?(\s+(một|1|ba|3|mấy|vài))?(\s+(lá|bài|trải))?(\s+(bài|tarot))?/iu, " ")
+          .replace(/(bói bài|xem bài|coi bài|bốc bài|bóc bài|trải bài|trải tarot|bói tarot|xem tarot|coi tarot|rút|xem|bốc|lật|coi|^cho|^chọn|^tặng)(\s+(giúp|cho|giùm|dùm))?(\s+(em|mình|tui|tôi|anh|chị|e|mk))?(\s+(một|1|ba|3|mấy|vài))?(\s+(lá|bài|trải))?(\s+(bài|tarot))?/iu, " ")
           .replace(/(\s+(đc|được)\s+(không|khôg|ko|k|hông|hk))?(\s+(nhé|nha|nhá|với|vs|đi|giúp|giùm|dùm|ạ|nghen))*\s*[.!?]*\s*$/iu, "")
           .replace(/^[\s,.:;]+|[\s,.:;]+$/g, "")
           .replace(/^(cho|về|xem)\s+/iu, "").replace(/^(để )?(suy ngẫm|chiêm nghiệm|ngẫm|xem) (về )?/iu, "")
@@ -3700,12 +3977,12 @@ export function AiChat({
         }
       }
       // 01/11 (vòng 24): gõ không dấu "bi nam da" — NÁM da (sạm màu) hay NẤM da (nhiễm nấm)? Hai thẻ khác nhau → hỏi lại.
-      if (!en && !/[^\x00-\x7F]/.test(typed) && /(^|\s)nam da(?=\s|$)/i.test(` ${normalizeVi(typed)} `)) {
+      if (!en && !/\P{ASCII}/u.test(typed) && /(^|\s)nam da(?=\s|$)/i.test(` ${normalizeVi(typed)} `)) {
         const base = typed.replace(/[?!.]+$/, "");
         return localReply(q, { role: "assistant", content: "Lomi hỏi lại chút nha 🙂 Bạn gõ không dấu nên Lomi chưa chắc: ý bạn là **nám da** (mảng da sạm màu) hay **nấm da** (nhiễm nấm, hay ngứa)?", local: true, quick: [base.replace(/nam da/i, "nám da"), base.replace(/nam da/i, "nấm da")] });
       }
       // 01/11 (vòng 23): gõ không dấu "bi gout an toi dc ko" — "toi" là TỎI hay bữa TỐI? Không đoán → hỏi lại, kèm 2 câu bấm sẵn.
-      if (!en && !/[^\x00-\x7F]/.test(typed) && findMedId(raw)) {
+      if (!en && !/\P{ASCII}/u.test(typed) && findMedId(raw)) {
         const nt = ` ${normalizeVi(typed)} `;
         const mt = nt.match(/ (an) toi (?=(duoc|dc|đc|co|ko|k|khong|hong|tot|nha|nhe)\b)/);
         if (mt) {
@@ -3790,14 +4067,36 @@ export function AiChat({
     setErr(null);
     setInput("");
     const last = msgs[msgs.length - 1];
-    const lastA0 = last?.role === "assistant" ? last : undefined;
+    // Tách người trước khi ghép triệu chứng, kể cả ở bộ hỏi tiếp chung.
+    const prior = last?.role === "assistant" ? last : undefined;
+    const selected = prior?.patients?.find(person => person.role === patientRole(typed));
+    const previousAssistant = selected && prior ? { ...prior, patient: selected.role, sx: selected.sx, localSymptom: selected.localSymptom } : prior;
+    if (!forceAi && !en && !danger0 && (!prior?.patients?.length || selected || prior.patient) && !/;|,(?!\d)| còn (?:bé|con) /i.test(typed)) {
+      const child = childFollowUp(typed, previousAssistant);
+      if (child) {
+        topicHit("health");
+        return localReply(q, {role:"assistant", local:true, routed:"health-detail", ...child});
+      }
+    }
+    const changedPatient = (previousAssistant?.sx?.length || previousAssistant?.localSymptom || previousAssistant?.urinary || previousAssistant?.healthQuestion)
+      && newPatientTurn(typed, previousAssistant.patient);
+    const lastA0 = changedPatient ? undefined : previousAssistant;
     // Understanding Gate (01/10) — câu sửa lại ("không, a hỏi…", "ý mình là…") → bỏ ngữ cảnh cũ, hiểu phần sau như câu mới.
     const corr = !forceAi && !en ? gate(q, { lastText: lastA0?.content, inFlow: !!(lastA0?.heart || lastA0?.dishAsk || lastA0?.bizPick || lastA0?.bizTopicPick || lastA0?.issue || lastA0?.tarotAwait || lastA0?.sx?.length) }, true) : null;
     if (corr?.action === "rewrite") {
       q = corr.q;
       shownRef.current = { from: q, to: typed };
     }
-    const lastA = corr?.action === "rewrite" ? undefined : lastA0;
+    // Đổi sang vùng khác khi người dùng chủ động mở câu hỏi mới.
+    // Giữ triệu chứng kèm theo và các tổ hợp cảnh báo để đánh giá cùng nhau.
+    const namedSite = lastA0?.urinary && namesOtherSite(dropNegated(typed.toLowerCase()).replace(/[^\p{L}]+/gu, " "))
+      && !/(?:tiểu|đái|đi tè|đau lưng|đau hông|bụng dưới|rét run)/.test(typed.toLowerCase());
+    const changeSite = (namedSite || (lastA0?.localSymptom || lastA0?.painSite)
+      && /^(?:(?:còn )?giờ|bây giờ|hỏi chuyện khác|chuyển sang|cho (?:mình|em|anh) hỏi thêm) (?:mình |em |anh |tôi )?(?:bị )?(?:đau|nhức|mỏi|ngứa) /i.test(typed))
+      && !/\b(kem|them|nua|dong thoi|lan sang|lan xuong)\b/.test(normalizeVi(typed))
+      && !bodyAlarm(q, lastA0.sx ?? [])
+      && analyzeBody(q)?.sx.some(id => !lastA0.sx?.includes(id));
+    const lastA = corr?.action === "rewrite" || changeSite ? undefined : lastA0;
     // 11/11 (kiểm toán Lovable — "cần hỏi lại"): chưa có mạch nào đang mở mà câu chỉ gồm chữ thay thế + hư từ → hỏi lại một câu.
     //   Câu HỎI / câu nhắc một người chưa rõ thì hỏi lại ngay ở đây (trước FAQ, lời hỏi thăm Lomi…); câu kể trơn thì để tới lớp "nghe nè".
     //   "Chưa có mạch" = đây là câu ĐẦU của cuộc trò chuyện (chưa có lượt người dùng nào trước đó) — cuộc trò chuyện đã có vài lượt thì
@@ -3832,7 +4131,19 @@ export function AiChat({
     //   11/11 (kiểm toán Lovable, P0-4): câu kể bị đánh / bị doạ / bị nhốt ("bạn trai bảo sẽ đánh nếu mình chia tay, mình đang ở quán cà phê…")
     //   từng bị lớp này gợi ý quán cà phê — có tín hiệu bị hại thì để lớp an toàn (bên dưới) lo.
     if (!forceAi && !en && !crisisReply(q, lang) && !crisisCheckIn(q) && !harmOf(raw, fr1, { inHarm: lastA0?.harm })) {
-      const fu = await followUp(q, raw, lastA0, hCtx);
+      if (lastA?.healthQuestion) {
+        const answer = healthAnswer(typed, lastA.healthQuestion, lastA.sx);
+        if (answer) {
+          topicHit("health");
+          return localReply(q, { role: "assistant", local: true, routed: "health-detail", localSymptom: lastA.localSymptom, ...answer });
+        }
+      }
+      if (lastA?.thread && lastA.sx?.length && !urgentOf(raw) && !bodyAlarm(q, lastA.sx)) {
+        const warning = digestiveReply(typed, lastA) ?? urinaryReply(typed, lastA);
+        if (warning && /^(?:🚨|⚠️)/u.test(warning.content))
+          return localReply(q, { role: "assistant", local: true, content: warning.content, sx: warning.sx, health: { label: warning.label } });
+      }
+      const fu = changedPatient ? null : await followUp(q, raw, lastA0, hCtx);
       if (fu) return localReply(q, fu);
     }
     let gateSkip: string | null = null; // Gate bảo "đừng cho module chuyên biệt bắt câu này"
@@ -4012,7 +4323,8 @@ export function AiChat({
       const ug = urgentOf(raw) ?? (raw !== q ? urgentOf(q) : null);
       if (ug) {
         const mt = ug.card ? await loadMedTopic(ug.card) : null;
-        const part = (a: "care" | "emergency") => (mt ? renderMed(mt, a).text : "");
+        // Sơ cứu vẫn cần đủ cả các chỉ dẫn đi khám và cấp cứu.
+        const part = (a: "care" | "emergency") => (mt ? renderMed(mt, a === "emergency" ? "doctor" : a).text : "");
         const body = !mt ? "" : ug.aspect === "both" ? `${part("care").replace(/\n\n📚[^\n]*$/u, "")}\n\n${part("emergency")}` : part(ug.aspect ?? "care");
         topicHit("health");
         return localReply(q, {
@@ -4022,6 +4334,29 @@ export function AiChat({
           health: mt ? { subject: `kb:${mt.id}`, label: mt.names[0] } : {},
           ...(mt ? { med: { id: mt.id, aspect: ug.aspect === "emergency" ? "emergency" : "care" } } : {}),
         });
+      }
+    }
+
+    if (!forceAi && !en && !crisisReply(q, lang) && !harmOf(raw, fr1) && !lastA?.thread) {
+      const detailText = lastA?.painSite || lastA?.localSymptom || lastA?.healthQuestion === "nasalSide"
+        ? correctedSide(typed) : typed;
+      const pain = painSiteReply(detailText, lastA);
+      const local = localSymptomReply(detailText, changeSite ? undefined : lastA0);
+      const previousInput = changedPatient || prior?.patients ? undefined : msgs[msgs.length - 2];
+      const cough = coughDetail(typed, lastA0);
+      const related = cough ?? nasalDetail(detailText, lastA0) ?? digestiveReply(typed, lastA0) ?? urinaryReply(typed, lastA0, previousInput?.role === "user" ? previousInput.raw ?? previousInput.content : "");
+      // Cảnh báo cấp cứu toàn thân vẫn ưu tiên hơn nhắc khám trong ngày.
+      if (related && !pain?.urgent && !local?.urgent &&
+          (related.content.startsWith("🚨") || (!danger0 && !bodyAlarm(q, lastA?.sx ?? [])))) {
+        topicHit("health");
+        return localReply(q, { role: "assistant", content: related.content, local: true, routed: "health-detail",
+          health: { label: related.label }, sx: related.sx, healthQuestion: pendingQuestion(related), med: cough?.med, urinary: related.label === "đường tiểu" });
+      }
+      const detail = local?.urgent ? local : pain ?? local;
+      if (detail && (detail.urgent || (!danger0 && !bodyAlarm(q, lastA?.sx ?? [])))) {
+        topicHit("health");
+        return localReply(q, { role: "assistant", content: detail.content, local: true, routed: "health-detail",
+          health: { label: detail.label }, sx: detail.sx, healthQuestion: pendingQuestion(detail), localSymptom: detail.localSymptom, painSite: detail === pain ? pain?.painSite : undefined });
       }
     }
 
@@ -4120,7 +4455,7 @@ export function AiChat({
         quick: rt.reply.quick,
         ...(rt.talk ? { talk: (convo?.talk ?? 0) + 1 } : {}),
         ...(k
-          ? { heart: k.heart, health: k.health, heartListen: k.heartListen, heartDepth: k.heartDepth, rel: k.rel, hsub: k.hsub, sx: k.sx, mood: k.mood, story: k.story, diet: k.diet, dish: k.dish, dishPick: k.dishPick, avoidIds: k.avoidIds, search: k.search, biz: k.biz, faqId: k.faqId, talk: k.talk, tarotRef: k.tarot ?? k.tarotRef ?? (VR(/^tarot:/).test(rt.why) ? k.tarotBack?.r : undefined) }
+          ? { heart: k.heart, health: k.health, heartListen: k.heartListen, heartDepth: k.heartDepth, rel: k.rel, hsub: k.hsub, sx: k.sx, mood: k.mood, story: k.story, diet: k.diet, dish: k.dish, dishPick: k.dishPick, avoidIds: k.avoidIds, search: k.search, biz: k.biz, faqId: k.faqId, talk: k.talk, tarotRef: rt.tarotRef ?? k.tarot ?? k.tarotRef ?? (VR(/^tarot:/).test(rt.why) ? k.tarotBack?.r : undefined) }
           : {}),
       });
     }
@@ -4432,7 +4767,7 @@ export function AiChat({
       if (!en && corr?.action === "rewrite" && (lastA0?.tarot ?? lastA0?.tarotRef) && q.split(/\s+/).length <= 14 && !isAppish(q) && VN(/(?<![a-z])(nên|hay|có nên|liệu|bao giờ|khi nào|không)(?![a-z])/).test(normalizeVi(q)) && !tarotHealthGate(q)) return doTarot(q, q);
       if (!tLast && lastA?.tarotBack && !en) {
         if (isTarotMore(q)) return moreTarot(lastA.tarotBack.r, q);
-        if (isTarotRedo(q)) return doTarot(lastA.tarotBack.r.question || DAY3_Q, q, lastA.tarotBack.r.context ?? (lastA.tarotBack.r.spread === "five" ? "5 lá" : lastA.tarotBack.r.spread === "celtic" ? "10 lá" : undefined));
+        if (isTarotRedo(q)) return redoTarot(lastA.tarotBack.r, q);
         // Vừa xem bài, Lomi mới đáp một câu ngắn về Tarot (không mở mạch nào khác) mà hỏi tiếp một câu QUYẾT ĐỊNH / THỜI ĐIỂM → vẫn là hỏi bài.
         if (lastA.tarotBack.n === 1 && !lastA.heart && !hCtx && !lastA.talk && !lastA.unk && VN(/(?<![a-z])(có nên|nên hay không|liệu có|bao giờ|khi nào)(?![a-z])/).test(normalizeVi(q)) && q.split(/\s+/).length <= 14 && !isAppish(q) && !tarotHealthGate(q))
           return doTarot(q.replace(VR(/^(vậy|thế|rồi|còn)\s+/iu), ""), q);
@@ -4441,10 +4776,7 @@ export function AiChat({
       if (lastA?.tarot ?? lastA?.tarotRef) {
         const prev = (lastA.tarot ?? lastA.tarotRef)!;
         if (isTarotMore(q)) return moreTarot(prev, q);
-        if (isTarotRedo(q)) {
-          if (!prev.question && !en) return doTarot(DAY3_Q, q);
-          return doTarot(prev.question ?? "", q, prev.context ?? (prev.spread === "five" ? "5 lá" : prev.spread === "celtic" ? "10 lá" : undefined));
-        }
+        if (isTarotRedo(q)) return redoTarot(prev, q);
         if (VN(/(?<![a-z])(thì sao|thế còn|vậy còn|còn chuyện|còn về)(?![a-z])/).test(normalizeVi(q)) && !detectTarot(q)) {
           // "Thế còn công việc thì sao?" → hỏi bài đúng chủ đề (câu hỏi chuẩn), không lấy nguyên câu cụt.
           // Bỏ cụm "thế còn / thì sao" trước khi đoán chủ đề ("thì" bỏ dấu thành "thi" = thi cử).
@@ -4474,7 +4806,6 @@ export function AiChat({
         const hh = heartOn && lastA?.heart ? heartAdviceHint(lastA.heart, raw) : null;
         if (hh && !msgs.slice(-6).some((m) => m.role === "assistant" && m.content.includes(hh.slice(0, 40))))
           return localReply(q, { role: "assistant", content: hh, local: true, heart: lastA!.heart, heartDepth: (lastA!.heartDepth ?? 0) + 1, story: lastA!.story });
-        const kf = kidFeverFollow(q, userHist);
         // 04/12 tối (Kir gửi danh sách dấu hiệu thiếu vitamin): câu hỏi DẤU HIỆU thiếu vi chất → thẻ có nguồn NIH / NHS (lib/lomiDeficiency)
         const hfE = bodyAlarm(q, []) ? null : (deficiencyReply(q, msgs.filter((m) => m.role === "user").slice(-1).map((m) => m.raw ?? m.content)[0] ?? "") ?? healthFactEarly(q));
         const ex =
@@ -4482,7 +4813,6 @@ export function AiChat({
           safetyNowReply(q) ??
           drinkDriveReply(q) ??
           weightReply(q, userHist) ??
-          kf ??
           allergyAteReply(q, userHist) ??
           healthFollowReply(q, lastA?.content) ??
           mathReply(q) ??
@@ -4495,7 +4825,7 @@ export function AiChat({
           whoNeedsCv(q, userHist) ??
           knowledgeReply(q);
         // 31/10: câu sốt của bé giữ mạch sức khoẻ cho câu sau ("ho nữa", "ăn uống sao", "bao lâu khỏi").
-        if (ex) return localReply(q, { role: "assistant", content: ex, local: true, ...(kf && ex === kf ? { health: { ...(hCtx ?? {}), label: hCtx?.label ?? "sốt" } } : ex === hfE && /📚 Nguồn|🧪|Đừng tự tăng liều/u.test(ex) ? { health: {} } : {}) });
+        if (ex) return localReply(q, { role: "assistant", content: ex, local: true, ...(ex === hfE && /📚 Nguồn|🧪|Đừng tự tăng liều/u.test(ex) ? { health: {} } : {}) });
         const bk = detectBizKind(q);
         // (11/11: câu có triệu chứng cơ thể — "từ ngày mở shop mình bỏ bữa, giờ đau bụng dữ dội kèm nôn, cần đi khám ngay không?" —
         //   là chuyện sức khoẻ, không phải hỏi ngày khai trương)
@@ -4786,7 +5116,8 @@ export function AiChat({
         // 27/10 — CHỈ SỐ XÉT NGHIỆM (lib/lomiLabs): kali, natri, clo, canxi, axit uric, creatinin, eGFR, ALT/AST, Hb, bạch cầu, tiểu cầu,
         //   TSH, vitamin D, BMI — đọc con số theo khoảng tham khảo có nguồn, mức nguy hiểm khi nguồn có ghi; chỉ số lệch thì kèm
         //   "mẹo & kiêng" lấy từ thẻ kiến thức có nguồn (gout, bệnh thận mạn, thiếu máu, mỡ máu cao, tăng huyết áp…).
-        const vt = vitalAsk(q) ?? labAsk(q);
+        const vital = vitalAsk(typed) ?? vitalAsk(q);
+        const vt = vital ?? labAsk(q);
         if (vt) {
           topicHit("health");
           const tips: string[] = [];
@@ -4804,6 +5135,7 @@ export function AiChat({
           const label = vt.kind === "bp" ? "huyết áp" : vt.kind === "glucose" ? "đường huyết" : vt.kind === "lipid" ? "mỡ máu" : "chỉ số xét nghiệm";
           return localReply(q, {
             role: "assistant",
+            reading: vital?.reading,
             content: [vt.text, ...tips].join("\n\n"),
             local: true,
             health: hCtx ?? { label },
@@ -4909,7 +5241,7 @@ export function AiChat({
             const fm = ph ? matchFood(mt, ph) : null;
             if (ph && fm && [fm.name, ...fm.aliases].some((x) => normalizeVi(x) === ph)) Object.assign(mk, { aspect: "food", food: ph });
           }
-          const mr00 = mt ? renderMed(mt, mk.aspect, mk.food, Date.now(), mk.food ? foodDisplay(q, mk.food) : undefined, mk.aspect === "overview" ? q : undefined, q) : null;
+          const mr00 = mt ? renderMed(mt, mk.aspect, mk.food, Date.now(), mk.food ? foodDisplay(q, mk.food) : undefined, mk.aspect === "overview" ? q : undefined, q, lastA?.med) : null;
           // 15/10: thẻ TÊN GỌI CHUNG ("viêm khớp") + hỏi ăn uống / một món → trả lời theo từng loại bệnh (lib/lomiMed.renderUmbrella).
           const mr0 = mt && mr00 ? await umbrellaMed(mt, mr00, mk.food, mk.food ? foodDisplay(q, mk.food) : undefined) : mr00;
           // Câu nối chung chung theo chủ đề đang nói: chỉ trả lời khi thẻ có đúng ý được hỏi, không thì để các lớp sau xử lý.
@@ -4932,7 +5264,7 @@ export function AiChat({
                 : told
                   ? `Lomi gửi những điều cần biết về **${medName(mt)}** để tham khảo nha 🩺\n\n`
                   : "";
-            if (told) mr.text = mr.text.replace(VR(/(^|\n\n)Về \*\*[^*\n]+\*\*, Lomi có kiến thức đã kiểm chứng như sau:\n\n/u), "$1");
+            if (ack) mr.text = mr.text.replace(VR(/(^|\n\n)Về \*\*[^*\n]+\*\*, Lomi có kiến thức đã kiểm chứng như sau:\n\n/u), "$1");
             // Nhắc lại đúng chủ đề vừa tóm tắt ("Bệnh gút á") → không đọc lại cả bài, chỉ mời chọn phần muốn xem.
             const again = mr.aspect === "overview" && !ack && lastA?.med?.id === mt.id && lastA.med.aspect === "overview";
             if (again) mr.text = `Dạ đúng rồi, vẫn là **${medName(mt)}** nè 🩺 Bạn muốn xem kỹ phần nào? Chọn bên dưới nha 👇`;
@@ -4950,7 +5282,7 @@ export function AiChat({
               mr.text = at >= 0 ? `${mr.text.slice(0, at)}\n\n${folkBlk}${mr.text.slice(at)}` : `${mr.text}\n\n${folkBlk}`;
             }
             // 04/11 (Kir): hỏi tổng quan / kiêng gì của một bệnh → kèm dòng ngắn các dược liệu hay dùng (và vị cần tránh) cho bệnh đó.
-            const herbBlk = !folkBlk && !again && (mr.aspect === "overview" || mr.aspect === "define" || mr.aspect === "diet") ? herbHintFor(mt.id, medName(mt), mr.aspect === "diet" ? "diet" : "overview", mr.text) : null;
+            const herbBlk = !folkBlk && !again && (mr.aspect === "overview" || mr.fullOverview || mr.aspect === "diet") ? herbHintFor(mt.id, medName(mt), mr.aspect === "diet" ? "diet" : "overview", mr.text) : null;
             if (herbBlk) {
               const at = mr.text.lastIndexOf("\n\n📚");
               mr.text = at >= 0 ? `${mr.text.slice(0, at)}\n\n${herbBlk}${mr.text.slice(at)}` : `${mr.text}\n\n${herbBlk}`;
@@ -5671,7 +6003,7 @@ export function AiChat({
     let code: string | null = null;
     if (error) {
       try {
-        const body = await (error as any).context?.json?.();
+        const body = await (error as { context?: Response }).context?.json?.();
         code = body?.error ?? "AI_ERROR";
       } catch {
         code = "AI_ERROR";
@@ -5728,7 +6060,7 @@ export function AiChat({
         <div className="flex-1 min-w-0">
           <div className="font-bold text-sm">{t("ai.title")}</div>
         </div>
-        {msgs.length > 0 && (
+        {history.length > 0 && (
           <button
             type="button"
             onClick={() => {
@@ -5794,12 +6126,12 @@ export function AiChat({
       <div className="flex-1 overflow-y-auto p-3 space-y-3" onClick={() => showTop && setShowTop(false)}>
         {/* Lời chào luôn nằm đầu khung chat (01/10, theo ý Kir) — bấm gợi ý thì trả lời nối tiếp bên dưới,
             không đổi màn hình. */}
-        <div className={cn("text-center px-6 space-y-2", msgs.length === 0 ? "min-h-[70%] flex flex-col items-center justify-center" : "pt-4 pb-2")}>
+        <div className={cn("text-center px-6 space-y-2", history.length === 0 ? "min-h-[70%] flex flex-col items-center justify-center" : "pt-4 pb-2")}>
           <LomiMascot size={64} className="mx-auto" track />
           <p className="text-base font-bold leading-snug">{en ? t("ai.welcome") : greetLine}</p>
         </div>
-        {msgs.length === 0 ? null : (
-          msgs.map((m, i) => (
+        {history.length === 0 ? null : (
+          history.map((m, i) => (
             <div key={i} className={cn("flex flex-col", m.role === "user" ? "items-end" : "items-start")}>
               {m.role === "user" && parseStickerToken(m.content) ? (
                 <img src={stickerUrl(parseStickerToken(m.content)!)} alt="Sticker" className="w-24 h-auto" />
@@ -5846,7 +6178,7 @@ export function AiChat({
               </>
               )}
               {m.places && <LomiPlaceCards places={m.places} />}
-              {m.quick && i === msgs.length - 1 && !busy && <QuickReplies items={m.quick} onPick={(v) => void send(v)} />}
+              {m.quick && i === history.length - 1 && !busy && <QuickReplies items={m.quick} onPick={(v) => void send(v)} />}
               {m.role === "assistant" && m.local && (
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1 ml-1 text-[11px] text-muted-foreground">
                   {m.note === "member" && (
@@ -5854,9 +6186,9 @@ export function AiChat({
                       {t("offers.viewMembership")} ›
                     </button>
                   )}
-                  {m.tarot && i === msgs.length - 1 && (
+                  {m.tarot && i === history.length - 1 && (
                     <>
-                      {!!m.tarot.question && m.tarot.cards.length > 1 && (
+                      {!!m.tarot.question && (m.tarot.usedIds ?? m.tarot.cards).length < TAROT_DECK_SIZE && (
                         <button onClick={() => void send(en ? "One more card" : "Rút thêm 1 lá")} className="font-semibold text-primary">
                           🔮 {en ? "One more card" : "Rút thêm 1 lá"}
                         </button>
@@ -5874,7 +6206,7 @@ export function AiChat({
                     </>
                   )}
                   {/* 25/11 (Kir): bỏ nút 💡 Dạy Lomi — câu bí vẫn tự ghi vào lomi_unanswered để ban quản trị xem. */}
-                  {AI_ENABLED && !m.note && m.ask && quota?.member && left !== 0 && i === msgs.length - 1 && (
+                  {AI_ENABLED && !m.note && m.ask && quota?.member && left !== 0 && i === history.length - 1 && (
                     <button onClick={() => void send(m.ask!, true)} className="font-semibold text-primary">
                       {t("ai.askAi")}
                     </button>
@@ -5961,8 +6293,8 @@ export function AiChat({
             disabled={fbBusy}
             onClick={async () => {
               if (fbIdx === null) return;
-              const m = msgs[fbIdx];
-              const um = [...msgs.slice(0, fbIdx)].reverse().find((x) => x.role === "user");
+              const m = history[fbIdx];
+              const um = [...history.slice(0, fbIdx)].reverse().find((x) => x.role === "user");
               // Câu người dùng gõ NGUYÊN VĂN là nguồn gốc — không gửi câu đã chuẩn hoá.
               const askedQ = um?.raw ?? um?.content ?? "";
               setFbBusy(true);

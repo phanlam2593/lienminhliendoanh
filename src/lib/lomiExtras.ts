@@ -169,30 +169,6 @@ export function weightReply(q: string, history: string[]): string | null {
   return null;
 }
 
-/** Đã nói bé bao nhiêu tháng ở câu trước rồi nói nhiệt độ ("38 độ rưỡi") → trả lời theo tuổi của bé (NHS: <3 tháng từ 38°C, 3–6 tháng từ 39°C thì đi khám). */
-export function kidFeverFollow(q: string, history: string[]): string | null {
-  const n = normalizeVi(q);
-  const tm = n.match(/\b(3[5-9]|4[0-2])(?:\s*(?:do|độ|c|oc))?(?:\s*(ruoi|rưỡi|[,.]\s*(\d)))?\b/u);
-  if (!tm || !VN(/\b(độ|do|sốt|rưỡi|ruoi)\b/).test(` ${n} `) || n.split(" ").length > 8) return null;
-  const t = Number(tm[1]) + (tm[2] && /ru/u.test(tm[2]) ? 0.5 : tm[3] ? Number(tm[3]) / 10 : 0);
-  let months: number | null = null;
-  for (const h of history.slice(-4)) {
-    const hn = ` ${normalizeVi(h)} `;
-    const m = hn.match(VN(/\b(\d+)\s*(tháng|tuần|tuổi)\b/));
-    if (m && /(^|[^\p{L}])(bé|be|con|cháu|chau|trẻ|tre)(?![\p{L}])/iu.test(`${history.join(" ")} ${hn}`)) months = m[2].startsWith("tu") && !/tuần/u.test(m[0]) ? (m[2] === "tuoi" || m[2] === "tuổi" ? Number(m[1]) * 12 : Number(m[1]) / 4) : Number(m[1]);
-  }
-  if (months === null) return null;
-  const temp = `${String(t).replace(".", ",")}°C`;
-  if (t < 38) return `${temp} thì chưa tính là sốt nha. Cứ theo dõi bé, mặc thoáng, cho bú / uống đủ; bé li bì, bỏ bú, khó thở thì đưa đi khám.`;
-  const urgent = (months < 3 && t >= 38) || (months < 6 && t >= 39);
-  return (
-    (urgent
-      ? `⚠️ Bé ${months < 1 ? "dưới 1 tháng" : `${Math.round(months)} tháng`} mà sốt ${temp} thì cần **đưa đi khám ngay** (NHS khuyên: dưới 3 tháng từ 38°C, 3–6 tháng từ 39°C).`
-      : `Bé ${Math.round(months)} tháng sốt ${temp} thì thường **theo dõi ở nhà được**, nếu bé vẫn tỉnh, chịu bú / ăn.`) +
-    "\n\n• Cho bú / uống thêm nước, mặc thoáng, không ủ ấm, không chườm lạnh\n• Thuốc hạ sốt cho bé phải theo **cân nặng** và đúng loại dành cho trẻ — hỏi dược sĩ / bác sĩ, không dùng thuốc người lớn\n• Đi khám ngay hoặc gọi **115** nếu bé: li bì, khó đánh thức, bỏ bú, thở nhanh / khó thở, co giật, tím tái, nổi ban không mất khi ấn, thóp phồng, sốt trên 5 ngày, hoặc bạn thấy lo"
-  );
-}
-
 /** Đã nói dị ứng một món rồi kể "lỡ ăn rồi". */
 export function allergyAteReply(q: string, history: string[]): string | null {
   const allergic = history.slice(-3).some((h) => has(VN(/\bdị ứng\b/), h));

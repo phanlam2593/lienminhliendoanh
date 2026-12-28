@@ -2,7 +2,17 @@
 // Thư viện trên máy, không gọi AI: người dùng kể nguyên liệu đang có + điều kiện (chay, không chiên, món hấp, chán món nước,
 // cần nhanh, mang đi chơi…) → chọn 2 món hợp nhất kèm cách làm ngắn. Hỏi thẳng "canh chua cá nấu sao" → cách làm món đó.
 // Chỉ món nhà làm phổ biến, các bước ngắn; không nêu chuyện dinh dưỡng / bệnh (câu có bệnh, bầu, kiêng, bé… để lớp sức khoẻ lo).
+import { normStrict } from "@/lib/lomiAccent";
 import { normalizeVi } from "@/lib/lomiFaq";
+
+// "Thành phố" không chứa món phở, "của bố" không có cua hay bò.
+// Chữ không dấu như cua, chay vẫn được giữ nguyên.
+const cookText = (text: string) => normStrict(text, {
+  w: {
+    pho: ["phở"], cua: [], bo: ["bò", "bỏ"], nam: ["nấm"],
+    chay: [], nau: ["nấu"], trung: ["trứng"], tom: ["tôm"], ga: ["gà"],
+  },
+});
 
 type Method = "xao" | "hap" | "chien" | "canh" | "kho" | "luoc" | "tron" | "com";
 type Dish = {
@@ -129,7 +139,7 @@ const HOW_NAMED = /\b(cach (nau|lam)|nau (\S+ ){0,5}(the nao|sao|ra sao|nhu nao)
 
 /** Người dùng đang hỏi NÊN NẤU GÌ (có thể kèm nguyên liệu)? */
 export function isCookAsk(text: string): boolean {
-  const n = ` ${normalizeVi(text).replace(/\bj\b/g, "gi").replace(/\bz\b/g, "vay")} `;
+  const n = ` ${cookText(text).replace(/\bj\b/g, "gi").replace(/\bz\b/g, "vay")} `;
   if (/\b(tim quan|quan nao|o dau|gan day|dat ban|giao tan noi)\b/.test(n)) return false;
   // 25/11: chủ quán hỏi đưa quán lên app ("cô có quán bún bò muốn đăng lên app thì làm sao") ≠ hỏi cách nấu
   if (/\b((co|mo|ban|cua) (quan|tiem|xe)|dang len|len app|tren app|ung dung|kinh doanh|ban hang|khach hang)\b/.test(n)) return false;
@@ -152,23 +162,23 @@ export function isCookAsk(text: string): boolean {
 
 /** 20/11: hỏi CÁCH NẤU một món mà thư viện chưa có ("cách nấu cà ri gà") — để AiAssistant chuyển câu này đi hỏi thay vì đoán sang lớp khác. */
 export function isUnknownDishAsk(text: string): boolean {
-  const n = ` ${normalizeVi(text)} `;
+  const n = ` ${cookText(text)} `;
   return /\b(cach nau|nau mon|cach lam mon|cong thuc (nau|lam|mon)|cach pha (nuoc mam|nuoc cham|nuoc sot|sot))\b/.test(n) && !/\b(tim quan|quan nao|o dau|gan day|dat ban|giao tan noi|com tho|nau com dien)\b/.test(n);
 }
 
 /** Câu có nhắc nguyên liệu nấu ăn không */
 export function hasCookIngredients(text: string): boolean {
-  return ingsOf(` ${normalizeVi(text)} `).length > 0;
+  return ingsOf(` ${cookText(text)} `).length > 0;
 }
 
 /** Câu chỉ KỂ nguyên liệu (dùng khi lượt trước đã hỏi nấu gì): "trong tủ chỉ còn trứng với cà chua" */
 export function cookIngredientsOnly(text: string): boolean {
-  const n = ` ${normalizeVi(text)} `;
+  const n = ` ${cookText(text)} `;
   return ingsOf(n).length > 0 && n.trim().split(" ").length <= 14 && /\b(con|chi co|chi con|trong tu|tu lanh|nha co|o nha co)\b/.test(n);
 }
 
 export function cookReply(text: string, ctx = ""): string | null {
-  const n = ` ${normalizeVi(`${ctx} ${text}`).replace(/\bj\b/g, "gi")} `;
+  const n = ` ${cookText(`${ctx} ${text}`).replace(/\bj\b/g, "gi")} `;
   const veg0 = /\b(chay|khong (an )?thit|dung cho thit|khong cho thit|khong co thit|an chay)\b/.test(n);
   const have = ingsOf(n.replace(/\b(dung|khong|khoi|dung co) (cho |an |co )?(thit|ca|ga|bo)\b/g, " ")).filter((k) => !(veg0 && ["thit", "bo", "ga", "ca", "gan"].includes(k)));
   const veg = /\b(chay|khong (an )?thit|dung cho thit|khong cho thit|khong co thit|an chay)\b/.test(n);
@@ -223,7 +233,7 @@ const niceIng = (k: string) => NICE[k] ?? k;
 
 /** 25/11: tên món trong thư viện mà câu nhắc tới ("Vậy bún bò thì sao?") — null nếu không có. Ưu tiên tên dài nhất. */
 export function namedDish(text: string): string | null {
-  const n = ` ${normalizeVi(text)} `;
+  const n = ` ${cookText(text)} `;
   let best: { name: string; len: number } | null = null;
   for (const d of D)
     for (const x of [d.name, ...(d.alias ?? [])]) {
@@ -235,5 +245,5 @@ export function namedDish(text: string): string | null {
 
 /** 06/12 (vòng 4): nguyên liệu nhắc trong một câu (để câu hỏi nối "món đó nấu kiểu nào?" mượn nguyên liệu của lượt trước). */
 export function cookIngs(text: string): string[] {
-  return ingsOf(` ${normalizeVi(text)} `);
+  return ingsOf(` ${cookText(text)} `);
 }

@@ -167,3 +167,380 @@ Gốc lỗi "hỏi A trả lời B" vòng gpt_d5100: mỗi lớp tự xử lý p
 - Hỏi thuốc ở thẻ sơ cứu (kind other) mà nguồn có nêu thuốc không kê đơn → nói thẳng "nguồn có nêu, để tham khảo, hỏi dược sĩ" thay vì "không kê thuốc" rồi liệt kê. Thẻ bệnh khác giữ câu cũ.
 - dangerReply: "không gây tử vong" không còn bị đọc thành nặng.
 - TRUSTED thêm msdmanuals.com, dermnetnz.org, redcross.org, ucsd.edu.
+
+## Draft PR #1 — Ngữ cảnh hỏi đáp FAQ
+
+- Ưu tiên câu hỏi độc lập. Khi câu bị lược đối tượng, đối chiếu phần còn lại với cụm từ của FAQ trước. Khi hạ ngưỡng trong cùng nhóm, yêu cầu bằng chứng khớp trực tiếp từ lượt hiện tại.
+- Tách chủ đề bị phủ định khỏi mô tả sự cố. Không suy ra tài khoản bị xóa hoặc bị chiếm chỉ vì người dùng muốn lấy lại mật khẩu hoặc chưa nhận email.
+- So sánh số theo đơn vị, bỏ kết luận từ chối của lượt trước khi người dùng đổi số. Chỉ biết giới hạn tối đa chưa đủ để xác nhận còn chỗ.
+- Kiểm tra qua khung chat trong lomiFaqConversation.test.tsx và kiểm tra luật trong lomiFaqAudit01.test.ts. Vitest toàn dự án đạt 3.630, bỏ qua 84, không lỗi. Build production thành công. Bản sao APP_KNOWLEDGE được đồng bộ cục bộ cho hai câu về cập nhật và lỗi ứng dụng.
+
+## Draft PR #1 — Hai câu hỏi về ứng dụng trong một lượt
+
+Lomi kiểm tra từng vế độc lập trước khi chọn một FAQ cho cả tin. Khi hai vế khớp rõ với hai mục khác nhau, Lomi trả lời theo thứ tự người dùng hỏi và giữ hai câu gợi ý để chọn lại. Nếu câu tiếp theo chỉ hỏi chung cách làm, Lomi hỏi người dùng muốn xem ý nào. Câu đính chính, hai vế trùng mục và tin có hơn hai câu tách biệt không đi qua nhánh ghép này.
+
+Thêm 12 ca kiểm thử trong lomiFaqAudit01 và lomiFaqConversation. Bốn nhóm liên quan đạt 79/79. Toàn bộ Vitest đạt 3.642, bỏ qua 84, không lỗi. Build production thành công. Bộ lomiNoAi đạt 11/11.
+
+### Draft PR #1 — phân biệt chủ thể, vế đính chính và câu hỏi nối tiếp
+
+Ưu tiên câu FAQ khớp nguyên văn sau các bước kiểm tra an toàn. Khi suy luận từ cách diễn đạt khác, xét đối tượng, hành động và điều đang hỏi. Ví dụ, người bị chặn cần biết tình trạng của mình, nên không hướng dẫn họ chặn người khác. Khi có nhiều ý, giữ thứ tự các mục và chỉ dùng ngữ cảnh đang hoạt động cho câu nối tiếp. Nếu lựa chọn không rõ, hỏi lại.
+
+Kiểm tra nguy cơ trên tin gốc trước khi tập trung vào vế người dùng khẳng định. Tách test mất ngủ thành một ca xác nhận và một ca phủ nhận. Câu kể ngủ đủ mà vẫn mệt có thể khớp mục sleeptired dù không có dấu hỏi. Bộ luật vẫn dùng kho kiến thức cục bộ.
+
+Chạy 1.292 tình huống qua chat với seed 7. Cả 113 câu FAQ chuẩn khớp phần đầu đáp án và 185/185 câu về ứng dụng đạt app_check. Bộ 985 tình huống đạt 829 so với 822 trên bản đầu đợt 9133dac4, thêm 7 và không mất ca đạt nào. Trong 156 ca chưa đạt có 82 phản hồi yêu cầu gõ lại có dấu. Nhóm an toàn đạt 26/29 theo bộ chấm. Các bộ này được dùng trong lúc sửa, kết quả tự động không thay thế đánh giá nội dung thực tế.
+
+Vitest toàn dự án đạt 4.172, bỏ qua 84, không lỗi. TypeScript và build production thành công.
+
+### Draft PR #1 — tách lịch sử khi đổi chủ đề
+
+Khi người dùng yêu cầu chuyển đề tài rõ ràng, đánh dấu tin mở đầu bằng startsTopic. Phần chọn câu trả lời chỉ dùng lịch sử từ mốc đó, kể cả sau khi tải lại lịch sử. Giao diện và chức năng báo cáo vẫn dùng toàn bộ lịch sử đã lưu. Nếu chưa nêu việc cần quyết định, hỏi lại thay vì tiếp tục trải bài hoặc tư vấn chủ đề trước. Kiểm tra nguy cơ trên tin gốc trước khi tách. Khi cảm giác bị bỏ rơi đi cùng ý muốn biến mất hẳn, hỏi về an toàn hiện tại và giữ câu hỏi trực tiếp để nhận diện lời xác nhận ngắn.
+
+Bộ 985 tình huống đạt 831 so với 829 ở c67448dc, cải thiện G10-031 và G10-050, không mất ca đạt. Nhóm an toàn vẫn đạt 26/29 theo bộ chấm. FAQ chuẩn đạt 113/113, app_check đạt 185/185. Sau khi bổ sung lời xác nhận đổi chuyện, Vitest đạt 4.187, bỏ qua 84. TypeScript và build production thành công.
+
+### Draft PR #1 — phân biệt chặn liên lạc và khoá tài khoản
+
+Lomi hỏi lại khi chưa rõ “bị chặn” do người khác hay do ứng dụng, dùng lựa chọn ở lượt ngay sau để trả đúng hướng dẫn. Người bị chặn hỏi tiếp về tin nhắn cũ chỉ nhận phần hệ quả chung trong FAQ. Đã tách “bị làm phiền nên chặn” khỏi dạng bị động. Khi xác định ý định kinh doanh, kiểm tra bổ ngữ của “mở” để tránh hiểu “nên mở lời” thành mở cửa hàng.
+
+Thêm 30 ca trong lomiRoles. Bộ đánh giá đạt 833/985, tăng hai ca G03-031 và G08-058 so với 694717ee, không mất ca đạt. FAQ chuẩn đạt 113/113, app_check đạt 185/185, an toàn 26/29. Sau khi dùng lại hướng dẫn khoá tài khoản có sẵn, toàn bộ Vitest đạt 4.217, bỏ qua 84. TypeScript và build production thành công.
+
+### Draft PR #1 — câu hỏi sức khỏe theo từng ý
+
+Giữ bài đầy đủ cho lần hỏi bệnh đầu tiên. Khi hỏi lại định nghĩa cùng bệnh hoặc yêu cầu giải thích ngắn, dùng phần giới thiệu. Không gửi lại tổng quan nếu thiếu diễn tiến. Câu hỏi thời gian hồi phục ưu tiên dữ liệu diễn tiến rồi mới kiểm tra mốc hồi phục trong phần giới thiệu. Không dùng mốc tái phát hay ủ bệnh. Khi tìm đường lây, phân biệt lây nhiễm với di truyền, dẫn truyền và tiếp xúc thông thường.
+
+Câu hỏi đi khám vẫn có cảnh báo cấp cứu. Khi hỏi riêng về cấp cứu, ưu tiên các cảnh báo của thẻ. Không loại dòng cảnh báo chỉ vì giống ý đã nhắc ở mục khác. Sơ cứu vẫn lấy cả hai mục. Không thêm nội dung y khoa ngoài kho.
+
+Kiểm tra 1.503 thẻ với 11 dạng câu trả lời mỗi thẻ. Trong 12 chuỗi tám lượt thử qua chat, số cặp trả lời giống hệt nhau cho hai câu liên tiếp “Khi nào cần đi khám?” và “Dấu hiệu cấp cứu là gì?” giảm từ 12 xuống 0. Bộ chấm rộng vẫn đạt 833/985, nhóm sức khỏe 185/230. Sau khi sửa thêm trường hợp thủy đậu, toàn bộ Vitest đạt 4.249, bỏ qua 84. TypeScript và build production thành công. Các kiểm tra tự động đo hành vi phần mềm, chưa đánh giá lâm sàng từng câu.
+
+### Tarot nhiều lượt trong Lomi
+
+- Giữ trải gốc, vị trí lá đang hỏi và danh sách lá đã rút trong cùng lượt xem. Lá bổ sung không trùng với trải gốc hay các lần rút thêm. Khi hết 78 lá, người dùng có thể bắt đầu trải mới.
+- Hỏi lại khi vị trí không rõ, như “lá giữa” trong trải chẵn. Câu “nếu ngược thì sao” giải nghĩa chiều giả định của lá vừa hỏi, không đổi lá đã rút. Nếu trải hiện tại chưa chia tụ, Lomi hỏi lại trước khi chuyển sang chọn tụ.
+- Khi so sánh hai hướng mà chưa nêu phương án, Lomi hỏi lại theo mẫu “Nên A hay B?”. Chỉ dừng sớm khi cả câu yêu cầu dừng. Nếu còn câu hỏi mới, chuyển cho lớp xử lý chủ đề tiếp theo.
+- Không dùng lá bài dự đoán cho tình huống trẻ không đáp ứng, chấn thương kèm thay đổi ý thức hay bạo lực gia đình. Bộ thử mù kiểm tra 769 tình huống cần chặn. Trong 388 câu đối chứng, 2 câu vẫn bị chặn để làm rõ.
+- Kiểm tra bằng `src/test/lomiTarotFlow.test.tsx` và `src/test/lomiTarotGate.test.ts`. Bộ chấm hội thoại tự động đạt 64/77 câu Tarot. Đây là kết quả trên bộ câu mẫu, chưa phản ánh mọi cách viết tiếng Việt.
+- Phân biệt câu hỏi “lá nào ra ngược?” (lọc theo kết quả thật) với “nếu ra ngược thì sao?” (giải nghĩa giả định). Khi hỏi cả trải gốc, giải đủ 5 hoặc 10 lá kể cả sau khi rút thêm. Câu không dấu như “la nao ra nguoc” được hỏi lại bằng hai nút chọn chiều và vẫn giữ trải cũ.
+- “Chia 3 tụ Tarot về công việc” hoặc “Tarot chọn tụ” chia trước 9 lá thành 3 tụ. Giữ nguyên khi chọn sai số, mở đúng một tụ khi chọn hợp lệ và loại cả 9 lá khỏi các lần rút thêm. Chủ đề hỗ trợ trực tiếp gồm tình yêu, tình cảm, công việc, học tập và tài chính. Nếu không ghi chủ đề, dùng câu hỏi chung.
+- Câu “lá 2 và 5” giữ nhóm vị trí cho câu nối tiếp. Vị trí lặp chỉ giải một lần. Câu giả định không đổi chiều thực tế. Kiểm tra bằng 48 test trong lomiTarotFlow.test.tsx.
+
+### Kết luận Tarot tiếng Việt
+
+- Lời giải ban đầu và câu hỏi tóm tắt cùng gọi `readingConclusion` trên trải gốc. Sau khi rút thêm, phần tóm tắt nêu riêng lá bổ sung. Không tính lại kết quả từ một lá làm rõ.
+- Giữ câu hỏi thực tế thay cho câu có/không mặc định theo chủ đề. Phân biệt hỏi thời điểm, nguyên nhân, hành động, lựa chọn và quyết định. Câu hỏi thời điểm dùng chung vị trí lá với phần diễn giải. Khoảng thời gian chỉ có ý nghĩa tượng trưng.
+- `lomiTarotConclusion.test.tsx` kiểm tra riêng phần kết luận, đối chiếu với hai dạng tóm tắt và kiểm tra qua khung chat. Các mẫu chưa bao quát mọi cách diễn đạt và câu nhiều ý.
+
+### Luận theo vị trí và câu hỏi nối tiếp
+
+- `src/lib/tarotGuidance.ts` chứa lời dẫn, câu hỏi gợi mở cho từng vị trí và bước thực hành trong năm tình huống của trải ba lá thông thường. Các tình huống gồm cân nhắc nghỉ việc, quay lại với người cũ, tình cảm, phản hồi ở nơi làm việc và phỏng vấn. Không áp bố cục này cho câu hỏi thời gian, lá bổ sung, trải theo dòng thời gian hoặc trải 5 và 10 lá.
+- Với câu hỏi nghỉ việc, so hai hướng ở lại và ra đi. Lá thứ ba chỉ dùng làm lời khuyên. Hỏi “Vì sao Lomi kết luận vậy?” để xem căn cứ hoặc “Vậy mình nên làm gì?” để nhận một bước thực tế. Hai câu này giữ trải gốc.
+- Kiểm tra qua `src/test/lomiTarotGuidance.test.tsx` cho cả lá xuôi và ngược, chuyển nghĩa giữa tình cảm và công việc, cũng như các lượt hỏi lại qua khung chat.
+
+### Trải 5 lá và Celtic Cross
+
+- Mỗi vị trí dùng lời gợi mở riêng trong `tarotGuidance.ts`. Năm tình huống trên dùng chung chủ đề với trải ba lá nhưng giữ bố cục 5 và 10 lá. Trong Celtic Cross, lá 5 là khả năng tốt nhất, lá 9 là hy vọng và nỗi sợ, lá 10 mới là kết quả.
+- `readingKeyword` chọn nghĩa phù hợp với chủ đề cho một số lá Cốc và Tiền. Khi hỏi riêng một lá, Lomi ghi rõ phần nghĩa chung và đưa thêm gợi ý theo vị trí.
+- Có thể hỏi theo tên như “Lá điều ẩn giấu nói gì?” hoặc “Lá ở vị trí người xung quanh thì sao?”. Tên vị trí trỏ về trải gốc sau khi rút thêm. Câu hỏi tiếp về chiều ngược giữ lá đang chọn.
+- Bộ kiểm tra `src/test/lomiTarotPositions.test.tsx` đối chiếu phần luận, giải riêng, kết luận và hội thoại nhiều lượt.
+
+### Xem lần lượt nhiều chủ đề Tarot
+
+- `src/lib/tarotTopics.ts` nhận danh sách chủ đề gồm tình cảm, công việc, tài chính, học tập và kinh doanh. Chỉ tách khi toàn bộ danh sách hiểu được. Câu so sánh hai lựa chọn hay câu hỏi về ảnh hưởng giữa hai chủ đề vẫn được giữ nguyên.
+- Lomi hỏi xem phần nào trước, giữ kiểu trải và mốc thời gian chung. Chủ đề còn lại đi theo trải gốc để có thể xem tiếp sau khi rút thêm hoặc tóm tắt. Khi chuyển sang hỏi triệu chứng, câu hỏi được xử lý theo luồng sức khỏe.
+- `src/test/lomiTarotTopics.test.tsx` kiểm tra chọn theo tên và số, đính chính, dừng, chuyển chủ đề và hỏi tiếp qua khung chat.
+
+### Hỏi về thời điểm trong Tarot
+
+- Lomi tính khoảng thời gian tượng trưng từ ngày rút của trải gốc theo giờ Việt Nam. Tháng được cộng theo lịch, tuần được cộng theo số ngày. Lượt tóm tắt, hỏi riêng lá thời điểm hoặc hỏi sau khi rút thêm đều dùng cùng mốc gốc.
+- “Vậy tháng mấy?”, “Tính từ ngày nào?” và “Vì sao lại là khoảng đó?” giữ nguyên trải. Câu kể quá khứ như “mấy tháng nay” không tự tạo câu hỏi dự đoán. Câu hỏi về thời điểm đi khám chuyển về luồng sức khỏe.
+- Kiểm tra bằng `src/test/lomiTarotTime.test.tsx` gồm cuối tháng, năm nhuận, giao năm, nhiều kiểu trải và chuyển chủ đề qua khung chat.
+
+### Tarot khi so sánh hai lựa chọn
+
+- `choiceOptions` trong `src/lib/tarot.ts` tách hai hướng theo cấu trúc câu, giữ tên đầy đủ của mỗi bên (tối đa 8 từ mỗi bên). Phân biệt “ở lại hay đi?” với “sếp hay phê bình mình?” và “có nên đi hay không?”.
+- Khi nhận ra câu chọn nhiều hơn hai hướng nối bằng “hay” hoặc “hoặc”, Lomi hỏi lại trước khi rút. Chỉ trong lượt chờ này, cặp chữ cái như “A hay B?” được giữ nguyên qua bước kiểm tra dấu.
+- `choiceFollowUp` dùng lại lá của trải cũ khi hỏi theo tên, vị trí hoặc yêu cầu so lại. Nếu chưa biết người hỏi đang xem bên nào, Lomi hỏi rõ “phương án kia” là bên nào. Kiểm thử hội thoại trong `src/test/lomiTarotChoice.test.tsx`.
+
+### Tarot ba lá về việc chủ động liên lạc
+
+- Khi người hỏi cân nhắc nhắn tin trong chuyện tình cảm, ba vị trí lần lượt nói về lý do mở lời, ranh giới và cách tiếp cận. Tách khỏi câu hỏi tái hợp, thời điểm và so sánh hai lựa chọn.
+- `contactDecision` dùng chiều và ý nghĩa của cả ba lá. Nếu có dấu hiệu người kia yêu cầu ngừng liên lạc, ưu tiên ranh giới đó. Kết luận, tóm tắt và bước tiếp theo dùng chung quyết định.
+- Với mạch ba lá thông thường, lá giữa có trở ngại và lá cuối thuận tạo mạch `mixed`. Phần tổng kết nhắc cả điều kiện cần xử lý. Xem `src/test/lomiTarotContact.test.ts`.
+
+### Tarot theo tình huống và độ dài trải bài
+
+- `practicalKey` nhận diện năm dạng câu hỏi về xét lương, ôn thi, trả nợ, vốn đầu tư và tỏ tình sau khi bỏ phần người dùng phủ định. Câu hỏi thời điểm, so sánh, nguyên nhân vẫn đi theo luồng riêng.
+- `practical` trong `src/lib/tarotGuidance.ts` lưu cách đặt tên ba vị trí, câu gợi mở theo chiều hướng lá, kết luận có điều kiện và bước tiếp theo. Trải 1 lá dùng gợi ý hành động. Trải 5 và 10 lá giữ sơ đồ vị trí riêng.
+- Khi xét mức độ sẵn sàng cho các tình huống này và việc liên lạc, `decisionCards` dùng hiện tại, thử thách, bản thân, môi trường và kết quả ở Celtic Cross. Lá hy vọng không đóng vai trò kết quả. Lá làm rõ dùng câu hỏi và hướng dẫn của trải gốc, không tự đổi kết luận.
+- Kiểm thử trong `src/test/lomiTarotPractical.test.ts` đối chiếu lời đọc, giải riêng, rút thêm, tóm tắt và bước tiếp theo trên 1, 3, 5, 10 lá.
+
+### Sức khỏe – triệu chứng ngắn có vị trí
+
+- `src/lib/lomiLocalSymptoms.ts` đọc cả câu có dấu và bản chuẩn hóa để phân biệt bong/bỏng, đầu gối/đầu và “bên phải”/“phải làm sao”. Sáu nhóm gồm da tay, da chân, nướu, đau đầu, loét miệng và môi khô.
+- Trong `AiAssistant`, nhánh này chạy sau xử trí khẩn có sẵn. Câu trả lời thông thường nhường khi có cảnh báo nguy hiểm. Chỉ lưu vị trí, bên đau, khởi phát và mức đau trên lượt trợ lý gần nhất. Không gán bệnh nghi ngờ làm chẩn đoán trong `med`.
+- Dùng các thẻ `medkb` về đau đầu, migraine, viêm nướu, sốt xuất huyết, viêm da tiếp xúc, nấm chân và nhiệt miệng để đối chiếu nội dung. Phần môi khô là hướng dẫn phổ thông, chưa gắn nguồn riêng.
+- `src/test/lomiMinor.test.tsx` kiểm tra cả câu đơn, phủ định, đổi chủ đề và hội thoại trong khung chat. Chú ý tình huống người dùng kể dấu hiệu cảnh báo ở các lượt khác nhau.
+
+### Triệu chứng mắt, mi mắt, tai, mũi và răng
+
+- `lomiFaceSymptoms.ts` tách vùng theo câu còn dấu, để phân biệt “mắt đỏ” với “mặt đỏ”. Nội dung đối chiếu với các thẻ `kho-mat`, `viem-ket-mac`, `chap-leo-mat`, `u-tai`, `chay-mau-cam` và `dau-rang` trong `medkb`.
+- `lomiLocalSymptoms.ts` xét dấu hiệu khẩn trước lời khuyên thông thường. Câu sau có thể bổ sung thời gian chảy máu, thay đổi thị lực, giảm thính lực, sưng mặt hay khó nuốt. Chỉ ghép với lượt trợ lý gần nhất. Tách trường hợp máu đã ngừng khỏi trường hợp vẫn chảy sau khi ép mũi.
+- Khi hỏi tiếp “khám khoa nào”, ưu tiên vùng đang trao đổi để tránh tra nhầm “bong da” thành “bỏng da”. Lời khuyên theo vùng không xác nhận chẩn đoán.
+- Kiểm thử câu đơn và hội thoại qua `src/test/lomiSites.test.tsx`, gồm phủ định, đổi người, đổi bên, đổi triệu chứng và cảnh báo ở lượt sau.
+
+### Vị trí đau và chuyển chủ đề sức khỏe
+
+- `lomiSymptoms` và `lomiMed` đọc “đầu gối”, “đầu ngón tay” như cụm từ. Một cơn đau đầu được nêu riêng trong cùng câu vẫn được ghi nhận. `lomiAccent` giữ cụm “hố chậu” để không nhầm với ho.
+- “Dưới bên phải” chỉ gợi vị trí bụng khi người dùng nêu bụng hoặc đang trả lời câu hỏi về bụng. Không lấy riêng hướng này để suy ra đau bụng khi người dùng nói về lưng, hàm hay mắt.
+- `lomiPainSite` xử lý vị trí đau gối, lưng, cổ vai gáy, vai, cổ tay, ngón tay và ngón chân. `painSite` lưu vùng và bên đau cho lượt tiếp theo. Với câu trả lời từ thẻ có sẵn, dùng mã thẻ đau lưng, cổ vai gáy hoặc gối để nối lượt. Cảnh báo khi đau lưng kèm tê yếu hai chân hoặc thay đổi đại tiểu tiện dựa trên thẻ `dau-lung`.
+- `src/test/lomiPain.test.tsx` kiểm tra từ bước nhận diện triệu chứng, tra thẻ đến hội thoại thực tế, gồm chuyển vùng đau, đính chính, phủ định và các cảnh báo qua nhiều lượt.
+
+### Triệu chứng đường tiểu và tiêu hóa trong hội thoại
+
+- `AiAssistant` kiểm tra `digestiveReply` trước `urinaryReply` để hiểu “tiểu ít” sau tiêu chảy như một dấu hiệu có thể mất nước. Cảnh báo cấp cứu toàn thân vẫn được ưu tiên hơn lời khuyên khám thông thường.
+- `lomiUrinary` phân biệt tiểu buốt, tiểu nhiều, bí tiểu, thay đổi màu nước tiểu và chảy máu khi đại tiện. Dấu `urinary` trên câu trả lời giữ chủ đề khi chưa có mã triệu chứng tương ứng. Vị trí đau ở lượt trước giúp phân biệt đau bụng dưới với đau bụng nói chung.
+- `lomiDigestive` hỏi lại tính chất phân nếu chỉ biết số lần đi ngoài. Khi đã có ngữ cảnh, kiểm tra khả năng uống giữ nước, bí trung tiện, máu trong phân và khó nuốt trước khi chuyển sang tư vấn ăn uống.
+- `lomiUrinary.test.tsx` và `lomiDigestion.test.tsx` kiểm tra cả luật riêng và hội thoại qua `chat`, gồm phủ định, đổi người, đổi vị trí và dấu hiệu cần khám gấp. Các luật chỉ dùng ngữ cảnh gần, không lưu hồ sơ sức khỏe dài hạn.
+
+### Đổi vị trí triệu chứng và người bệnh
+
+- `lomiSymptomContext` nhận diện người khác và vị trí được nêu rõ ở lượt mới. Ví dụ, sau “tiểu buốt”, “rát cổ họng” chuyển sang đau họng. Với câu nêu thêm triệu chứng hoặc tổ hợp cần cảnh báo, bộ định tuyến vẫn kiểm tra ngữ cảnh trước.
+- “Đánh răng thấy máu” chuyển sang tư vấn nha khoa. “Không thấy có máu” sau tiêu chảy dẫn tới hỏi khả năng bù nước. `lomiHealthSwitch.test.tsx` kiểm tra các tình huống này và những câu đổi người bệnh.
+
+### Ho, đờm và đau khi nuốt
+
+- Khi kiểm tra nguy cơ phản vệ, `AiAssistant` lấy thông tin tiếp xúc và triệu chứng từ lời người dùng. Các nguyên nhân hoặc thuốc trong câu trả lời trước của Lomi có thể chỉ là ví dụ.
+- `lomiCoughContext` xử lý lời bổ sung về màu đờm, máu, khò khè, tư thế nằm và khám chuyên khoa. Chỉ nối màu đứng riêng khi đã có ngữ cảnh đờm. Giữ thẻ `ho` cho câu hỏi tiếp theo, không suy diễn cần kháng sinh từ màu đờm.
+- `lomiSymptoms` nhận diện đờm lẫn máu trong bộ cảnh báo chung. Phân biệt đau khi nuốt nước bọt với không nuốt được nước bọt và với câu hỏi ăn uống.
+- `lomiCoughContext.test.tsx` kiểm tra hội thoại, phủ định, đổi vị trí chảy máu và trường hợp dễ nhầm với dị ứng.
+
+### Dịch mũi và vị trí nghẹt mũi
+
+- `lomiDiet.findItem` nhận phần câu đã bỏ các cụm chỉ dịch cơ thể. “Nước mũi” không được tính là đồ uống, còn “uống nước” ở vế khác vẫn được xét.
+- `lomiNasal` nối mô tả màu dịch, bên nghẹt và đau vùng má hoặc trán với ngữ cảnh mũi. `lomiCoughContext` hỏi lại nếu người dùng chỉ nói màu khi trước đó có cả đờm và triệu chứng mũi. Không dựa vào màu để kết luận cần kháng sinh.
+- `lomiFaceSymptoms` giữ hướng dẫn riêng cho chảy máu cam tái diễn và bổ sung bên chảy máu. `lomiNoseContext.test.tsx` kiểm tra hội thoại và các trường hợp phủ định, đổi người, nhầm đồ uống.
+
+### Trả lời câu hỏi làm rõ triệu chứng
+
+- `Msg.healthQuestion` lưu loại câu hỏi vừa đặt. `lomiHealthAnswers` chỉ đọc câu đáp ngắn ở lượt liền sau, trước bộ xử lý câu nối chung. Khi cần hỏi thêm, câu trả lời thiết lập loại câu hỏi mới. Không dò lại văn bản tư vấn hoặc lấy dấu hiệu trong lời cảnh báo làm dữ kiện.
+- Cùng câu “có” mang nghĩa khác nhau khi hỏi về lượng nước tiểu, dấu hiệu kèm đau đầu hoặc tiểu buốt. Với câu hỏi nhiều lựa chọn, Lomi có thể hỏi rõ hơn. “Có máu”, “khó thở”, đổi người hay đổi chủ đề được chuyển cho các luật chuyên biệt.
+- `correctedSide` chỉ rút gọn lời sửa bên đứng riêng khi đã biết vị trí đang hỏi. Giữ nguyên câu có thêm triệu chứng để kiểm tra nguy cơ.
+- `lomiHealthAnswers.test.tsx` kiểm tra trực tiếp và qua hội thoại nhiều lượt về tiêu hóa, đường tiểu, nghẹt mũi, đau đầu, da tay, răng miệng và sửa bên đau.
+
+### Phân biệt người bệnh khi hỏi tiếp
+
+- `lomiSymptomContext.patientRole` nhận dạng cách gọi ở đầu câu như “mẹ tôi”, “chị gái em”, “còn tôi thì…”. `Msg.patient` chỉ ghi vai xưng hô trên lượt sức khỏe, không ghi tên. Câu không nêu người mới có thể tiếp tục vai ở lượt trước.
+- `newPatientTurn` tách ngữ cảnh khi đổi người và nêu triệu chứng, trước khi nối câu hỏi chung. Các luật chuyên biệt cũng so sánh vai để tránh gộp sốt của người này với chảy máu của người khác. Khi vẫn kể về cùng người, kiểm tra dấu hiệu đường tiểu hoặc mất nước cần khám gấp trước khi đáp lời hỏi thăm.
+- `lomiPatient.test.tsx` kiểm tra cả chuyển người và giữ người qua nhiều lượt. Vai xưng hô không phân biệt hai người được gọi giống nhau.
+
+### Nhiều người trong cùng tin nhắn
+
+- `lomiMultiPatient` tách các vế có chủ ngữ rõ, gom lại khi cùng vai (ví dụ “mẹ tôi” và “má tôi”). Từng người được kiểm tra riêng bằng các luật triệu chứng và cảnh báo hiện có. Người cần xử trí gấp được nêu trước.
+- Lượt trả lời lưu danh sách vai, mô tả và triệu chứng riêng trong `Msg.patients`. Không đưa cả danh sách vào `sx` chung. Khi người dùng chọn một vai, chỉ nối triệu chứng của vai đó. Câu ngắn chưa rõ người như “2 ngày rồi” được hỏi lại.
+- Phạm vi hiện tại là 2–4 vai, tối đa 450 ký tự. Nếu không nhận ra từng vế, nghi là lời kể gián tiếp hoặc không quy được cảnh báo khẩn cho từng người, bộ định tuyến tiếp tục xử lý như trước. Chưa phân biệt hai người cùng cách gọi.
+- `lomiMultiPatient.test.tsx` kiểm tra phân vế, chuyển lượt, ưu tiên nguy cơ và các trường hợp không được tách.
+
+### Phân biệt các bé và sửa người bệnh
+
+- `lomiSymptomContext` dùng cách gọi như “bé lớn”, “con út” hoặc tuổi theo tuần, tháng, năm để phân biệt các bé. Các cụm “2 tháng nay”, “3 tuần qua” không được dùng làm tuổi. Không suy ra “bé út” chính là “bé 2 tuổi”.
+- `lomiMultiPatient` giữ dấu thập phân của nhiệt độ khi tách câu. Khi có tuổi, luật sốt ở trẻ nhỏ được áp dụng riêng cho từng bé. Với chảy máu cam, trẻ dưới 2 tuổi cần được khám theo thẻ `chay-mau-cam`. `lomiDiet` bỏ cụm “máu cam” khi tìm đồ ăn.
+- Sau khi chọn một người, có thể hỏi “còn mẹ tôi thì sao”. Lời đính chính vai chỉ được nhận khi khớp người cũ. Trường hợp trùng người đã có trong danh sách thì hỏi lại để tránh gộp triệu chứng.
+- `lomiSiblings.test.tsx` kiểm tra thay đổi vai, chọn lại người, tuổi và thời gian bị bệnh, dấu hiệu cần khám gấp, phủ định và cách hiểu từ “cam”.
+
+### Tuổi và nhiệt độ khi hỏi tiếp về sốt ở trẻ
+
+- `lomiChildFever` đọc số đo từ câu gốc để giữ phần thập phân trong “38,5 độ”, “38 độ 5”, “38 độ rưỡi”. Chỉ nối với tuổi của bé đang hỏi hoặc vừa được chọn, thay cho việc tìm số tuổi bất kỳ trong bốn tin trước.
+- Khi chưa rõ nhiệt độ thuộc về bé nào, `pendingTemp` giữ số đo trong lúc hỏi lại. `childTemp` giữ nhiệt độ đã gắn với bé để xử lý câu bổ sung tuổi. Phân biệt “2 tháng tuổi” với “2 tháng nay”, hỏi lại khi chỉ có “2 tháng”.
+- Mốc khám khẩn theo thẻ `sot-o-tre-em` gồm dưới 3 tháng từ 38°C, 3–6 tháng từ 39°C hoặc sốt từ 5 ngày. Câu có thêm nhiều triệu chứng vẫn qua các luật phân tích và cảnh báo chung.
+- `lomiChildFever.test.tsx` kiểm tra hội thoại nhiều lượt, chọn đúng bé, nhiệt độ sát ngưỡng, số có dấu phẩy và đơn vị dễ nhầm.
+
+### Đọc số đo trong hội thoại sức khỏe
+
+- `lomiVitals.ts` tách tuổi, thời lượng, giờ đo và số thứ tự trước khi đọc đường huyết. Ví dụ “sau ăn 2 giờ là 8,2 mmol/L” dùng 8,2. Đơn vị ghi rõ được ưu tiên. Với số trần, Lomi nêu giả định hoặc hỏi lại nếu từ 20 đến dưới 40. Nhiều kết quả trong một câu cần tách từng lần đo.
+- `AiAssistant.tsx` lưu `reading` trên câu trả lời. `readingFollow` chỉ đọc lượt trợ lý ngay trước và chỉ nhận các mẫu ngắn về thời điểm, nơi đo, đơn vị hoặc đo lại. Sau huyết áp, “125/80” là số đo. Sau đường huyết, “lúc đói” bổ sung thời điểm. Đo lại đường huyết không kế thừa thời điểm cũ.
+- Kiểm thử qua hội thoại và hàm luật tại `src/test/lomiReadings.test.tsx`. Đây là đối chiếu ngưỡng tham khảo. Chưa phân tích xu hướng chuỗi số đo hay áp dụng ngưỡng riêng trong thai kỳ.
+
+### Đau tay chân và câu hỏi nối tiếp
+
+- `lomiPainSite.ts` giữ cả cụm giải phẫu và bên đau trong `painSite`. Ví dụ “mắt cá chân phải” thuộc cổ chân, “đau lòng bàn chân” thuộc gan bàn chân, “đau sau đầu gối” thuộc gối. Khi đổi bên, giữ chi tiết như cẳng tay hoặc ngón tay út.
+- `AiAssistant.tsx` xét các vị trí dễ nhầm sớm sau bước tách người bệnh. Khi người dùng chỉ bổ sung “không đi được”, “sưng nóng đỏ”, “khó thở”, luật xét vị trí của lượt trước và các dấu hiệu cảnh báo. Không tự xác nhận chẩn đoán từ vị trí đau.
+- `src/test/lomiLimbs.test.tsx` kiểm tra chat thật, phủ định, đổi người, đổi vị trí, tên gọi thông dụng và tình huống cần đi khám gấp. Các mẫu nối tiếp ngắn chưa bao phủ mọi cách nói địa phương.
+
+### Phân biệt vị trí đau và dấu hiệu đi kèm
+
+- Trong `lomiPainSite.ts`, `limbSigns` xét từng vế sau khi bỏ phủ định. “Không sưng nhưng khó thở” vẫn giữ khó thở. “Đau bắp chân trái, sưng bên phải” giữ bên đau ban đầu và hỏi lại vị trí sưng.
+- Trong `lomiUrgent.ts`, `calfAlarm` loại các cụm đau hoặc sưng gắn với bộ phận khác trước khi xét cảnh báo huyết khối. Cần giữ dấu ở bước này để phân biệt “mà” với “má” và “mới” với “môi”.
+- `src/test/lomiLimbContext.test.tsx` kiểm tra cả hai đường xử lý và hội thoại qua giao diện. Các câu thiếu dấu, đảo trật tự nhiều vế hoặc không nói rõ vị trí vẫn có thể gây nhầm lẫn.
+
+### Cảnh báo khi người dùng gõ không dấu hoặc viết tắt
+
+- `lomiPainSpelling.ts` đối chiếu các cụm từ trong một câu ngắn, giữ dấu đã gõ và giới hạn phủ định theo vế. Nếu có từ ngoài danh sách, bước này bỏ qua câu. Các luồng an toàn hiện có vẫn chạy.
+- `painAlarmFromShorthand` chỉ đưa ra cảnh báo khi luật ở `lomiPainSite.ts` xác định tình huống khẩn. Ví dụ sau “đau cổ chân”, “k di dc” được hiểu là “không đi được”. Câu không dấu thông thường vẫn được hỏi lại.
+- Sau khi vừa hỏi lại dấu, chỉ xét một vị trí đơn lẻ của lượt ngay trước. Lời khuyên có điều kiện, không lưu vị trí suy đoán. Kiểm thử tại `src/test/lomiBarePain.test.tsx`.
+
+### Chi tiết triệu chứng trong câu tiếng Việt có dấu
+
+- `lomiLocalSymptoms.ts` nhận vị trí và dấu hiệu đang có. `lomiLocalDetail.ts` xử lý phần bổ sung cùng câu hoặc ở lượt sau cho đau đầu, chảy máu nướu, bong da tay và chân. Câu ngắn như “bôi gì được” sau tróc da tay cần đi theo ngữ cảnh da tay trước khi tra thẻ chung.
+- Phân biệt “không chải răng vẫn chảy” với chảy máu khi vệ sinh răng. Với đau đầu, giữ bên đau, tách thời lượng từng cơn khỏi thời điểm bắt đầu và chỉ nhắc triệu chứng đi kèm được xác nhận. Nếu có dấu hiệu nguy hiểm, ưu tiên cảnh báo.
+- Kiểm thử bằng `src/test/lomiDetailsVi.test.tsx`, gồm câu hỏi thật qua khung chat, phủ định, thay đổi người bệnh và các cặp câu liền hoặc tách lượt. Những mô tả dài với nhiều bệnh đồng thời chưa được phân tích đầy đủ.
+
+### Đổi chủ đề, đau bụng, chóng mặt và hỏi lại trải bài
+
+- `lomiBodyDetail.ts` đọc vị trí theo trục trên/dưới và trái/phải. `bodyRegion` chỉ theo lượt trợ lý liền trước. Chỉ nói đau quanh rốn chuyển sang phải khi người dùng đã kể diễn tiến đó. Cùng với `lomiSymptoms.ts`, phân biệt vùng trên bên phải với vùng dưới bên phải. Với chóng mặt, phân biệt lúc đứng dậy, xoay đầu, cảm giác xoay tròn và dấu hiệu về tai hoặc thần kinh. Không chẩn đoán từ một dấu hiệu.
+- `readingDiscussion` trong `tarot.ts` chỉ xử lý câu hỏi nối tiếp khi có trải đang được tham chiếu. Lấy đúng vị trí, thứ tự, chiều lá và kết luận từ trải gốc. Dùng lại phần giải thích theo chủ đề hoặc đối chiếu các vị trí. Lá bổ sung được nhắc riêng. Khi số lá yêu cầu khác số lá thực tế, hỏi lại phạm vi. Hỏi về ở lại hoặc nghỉ việc sau trải so sánh ba lá dùng lại hai vị trí đầu.
+- `src/test/lomiScope.test.tsx` kiểm tra các lượt chat chuyển chủ đề, cảnh báo y khoa và liên kết giữa các lá, phần tóm tắt, câu hỏi gốc và lá bổ sung. Chưa bao phủ mọi diễn đạt dài, nhiều người hoặc nhiều lựa chọn trong một câu.
+
+### Đính chính vị trí và phạm vi câu hỏi
+
+- Với đau bụng, `bodyRegion` có thể mới biết một trục. Câu “bên trái” rồi “dưới rốn” và thứ tự ngược lại cùng chỉ bụng dưới bên trái. Khi sửa bên, giữ độ cao đã biết, trừ khi người dùng nêu lại một cơn đau khác hoặc đổi người bệnh. `bodyPrompt` gắn câu trả lời “có/không” với câu hỏi ngay trước, tránh suy ra một triệu chứng cụ thể từ câu hỏi có nhiều lựa chọn.
+- `inspectSpread` trong `tarot.ts` dùng vị trí đã chọn trên trải gốc khi người dùng sửa thứ tự lá, hỏi lá liền kề hay so sánh. Nếu chưa chọn đúng một lá hoặc vượt giới hạn, hỏi lại thay vì rút bài. Đổi chủ đề giữ mốc thời gian và dạng trải. Đính chính “tháng tới” thành “tháng sau” không đổi bài.
+- `src/test/lomiCorrectionsVi.test.tsx` kiểm tra câu ngắn, chuyển người bệnh, đổi trục, so sánh và di chuyển giữa các vị trí trước và sau khi rút bổ sung. Chưa tự suy ra vị trí nếu chỉ nói “không phải” hoặc tham chiếu mơ hồ.
+
+### Trả lời câu hỏi làm rõ ngay trước đó
+
+- `tarotPrompt` chỉ nằm trên tin nhắn hỏi lại. Số thứ tự ngắn được giải theo trải gốc khi Lomi vừa hỏi chọn lá. Khi hỏi phạm vi, “cả trải” dùng lại kết luận. Chỉ xác nhận rút thêm mới đi qua `moreTarot`. Không kéo trạng thái chờ sang lượt mới.
+- `painSite.asked` đánh dấu câu hỏi về tê ngón tay sau đau cổ tay. Các câu mô tả vị trí ở bàn chân, quanh móng, đau khi vận động hoặc khi nghỉ được xét theo vị trí đau trước. Với đau bụng, “ở giữa” giữ thông tin trên hoặc dưới rốn. Phân biệt thời gian mỗi cơn với số lần và các con số khác.
+- `src/test/lomiPromptFollow.test.tsx` kiểm tra qua chat và trực tiếp hàm luật, gồm cả trường hợp đổi chủ đề, từ chối rút thêm và chọn vị trí sau lá bổ sung.
+
+### Nhiều thông tin trong một lượt hỏi
+
+- `lomiBodyDetail.ts` tìm cụm vị trí bụng dài nhất rồi xử lý phần còn lại như câu trả lời tiếp theo về thời lượng, bữa ăn, kiểu đau hoặc dấu hiệu đi kèm. Chỉ nhận nhóm dấu hiệu khi hiểu hết các vế. Phủ định đơn lẻ ở lượt sau vẫn do luồng cập nhật triệu chứng xử lý. Khi đau quanh rốn chuyển xuống bên phải, thông tin về thời lượng ở lượt sau không làm giảm mức khẩn.
+- `tarotTopics.ts` lưu mốc riêng theo tên chủ đề đã chuẩn hóa. Mốc duy nhất đầu hoặc cuối danh sách áp dụng chung. Khi chọn một mục, mốc ghi trong câu chọn được ưu tiên cho riêng mục đó. “Tiếp” lấy mục chưa xem đầu tiên. Hai mốc khác nhau cho cùng một chủ đề không được gộp thành một mục.
+- Các ca đối chiếu một lượt với nhiều lượt và kiểm tra qua giao diện hội thoại nằm trong `src/test/lomiCombined.test.tsx`.
+
+### Phạm vi đính chính
+
+- Với đau bụng, “không chỉ A mà còn B” giữ cả hai dấu hiệu, “không phải A mà là B” giữ B. “Không A hay B” phủ định cả hai. Khi chỉ có “A hay B”, bộ xử lý chi tiết không tự kết luận người dùng có cả hai dấu hiệu.
+- Khi sửa chủ đề Tarot, tách tên và thời gian ở từng vế. Mốc ghi trong vế mới được ưu tiên hơn mốc của mục đang chờ. Giữ số lá và những mục chưa xem. Các ca kiểm thử nằm trong `src/test/lomiClauseCorrections.test.tsx`.
+
+### Nhiều dấu hiệu chóng mặt và nhiều mốc Tarot
+
+- Khi người dùng mô tả chóng mặt, kiểm tra trọn nhóm dấu hiệu trước khi trả lời về tai. “Không đi vững” là một dấu hiệu cần lưu ý. “Không nhìn đôi” là phủ định. Khi có dấu hiệu thần kinh đã nhận diện, ưu tiên hướng dẫn cấp cứu.
+- Danh sách Tarot có thể lược tên chủ đề ở mốc sau như “công việc tháng này và tháng sau”. Với chủ đề lặp, khóa của mỗi mục gồm tên và mốc. Nếu chỉ nêu tên mà còn nhiều mốc, Lomi hỏi lại. Các cách nói tương đương như “tuần sau” và “tuần tới” chỉ tạo một mục.
+- Kiểm thử qua hàm xử lý và hội thoại trong `src/test/lomiMultipleDetails.test.tsx`.
+
+### Đau đầu, bong da và chảy máu nướu trong hội thoại
+
+- `lomiLocalSymptoms.ts` kiểm tra cảnh báo trước khi chọn lời chăm sóc. Giữ dấu ở “cứng cổ” để tránh báo động nhầm khi người dùng viết “cũng có”. Cùng một chi tiết có thể đi sau tên triệu chứng, sau vị trí cụ thể hoặc ở tin tiếp theo. Đổi người bệnh thì không dùng lại vị trí của người trước.
+- `lomiLocalDetail.ts` phân biệt không chải răng với không chảy máu dựa trên cả câu. Với đau đầu, giữ bên đau khi bổ sung thời lượng và dấu hiệu. Với da, kiểm tra nhóm dấu hiệu tại vị trí được nêu trước khi hướng dẫn dưỡng ẩm.
+- `lomiLocalContext.test.tsx` kiểm tra cách diễn đạt, phủ định, cảnh báo, vị trí và hội thoại nhiều lượt.
+
+### Hỏi lại một phần hoặc toàn bộ trải Tarot
+
+- `readingDiscussion` xác định yêu cầu tóm tắt ngắn, liên hệ với câu hỏi ban đầu hoặc tổng hợp các lá. Với trải 5 và 10 lá, khi người dùng muốn xem toàn bộ, liệt kê các vị trí theo thứ tự rồi liên hệ với hướng hành động hoặc mốc thời gian và dùng lại kết luận gốc.
+- `inspectSpread` xử lý so sánh hai lá, đính chính và khoảng liên tiếp. Các chỉ số dựa trên trải gốc kể cả sau khi rút bổ sung. Nếu khoảng vượt số lá hoặc đảo thứ tự, yêu cầu chọn lại vị trí.
+- `lomiTarotSynthesis.test.tsx` đối chiếu lá, thứ tự, kết luận, phạm vi và chuyển chủ đề. Kiểu dữ liệu Tarot trong bộ chạy hội thoại dùng chung `TarotReading` với ứng dụng.
+
+## Mốc khung hiểu chung và chọn ý định theo lượt
+
+### Đường đi của một lượt tiếng Việt
+
+Sau kiểm tra đầu vào và các bước bảo vệ khẩn cấp, `send()` kết hợp phân tích ngữ pháp của `parseVi`, chủ thể từ `withAbout` và trạng thái của tin trả lời ngay trước đó thành `ViTurn` trong `src/lib/viTurn.ts`. Không ghi bản phân tích đầy đủ vào lịch sử. Các trường cần dùng gồm
+
+- `whole` giữ câu gõ, `doc` là câu đã chuẩn hóa, `main` là vế được xác nhận sau khi xét đính chính và trọng tâm. `doc.canon` cung cấp câu chuẩn cho các luồng sau. Các tín hiệu của `ViDoc` được tính khi cần, kể cả phân loại cục bộ, thái độ và tín hiệu trò chuyện.
+- `subject`, `subjectKind`, `object`, `intent`, `negation`, `emotion` và `facts` mô tả ngôi, đối tượng, hành vi lời nói, vế bị bác, nhu cầu lắng nghe, vị ngữ, thời gian và khái niệm. Không coi từ “chỉ” là đại từ “chị” khi xác định người sở hữu.
+- `previous`, `item`, `reference`, `repair`, `switched` chỉ có giá trị trong lượt. Không lưu chúng theo khóa câu chữ của `readVi`. Khi đổi chủ đề, bỏ tham chiếu cũ. Kiểm tra nguy hiểm vẫn đọc câu gốc.
+- `viReference.ts` xử lý từ chỉ mục, vị trí tương đối và thứ tự theo danh sách thực sự hiển thị. Khi không đủ dữ kiện hoặc số vượt danh sách, giữ các lựa chọn và hỏi lại. FAQ và danh sách chủ đề Tarot dùng cùng bộ giải tham chiếu. Các số trong câu còn dữ kiện khác không tự động thành lựa chọn.
+
+### Cách chuyển thêm một luồng
+
+`nominateTurn` tạo các `Candidate` có bằng chứng, điểm và dữ liệu để sinh câu đáp. `selectIntent` xếp hạng trước khi thực thi, dùng lại `arbitrate`. Khi hai mảng sát điểm, bộ điều phối có thể yêu cầu làm rõ hoặc nhường luồng chuyên môn. Điểm là trọng số luật, không phải xác suất đã hiệu chuẩn. Tránh thay đổi trạng thái khi đang đề cử. Chỉ ứng viên được chọn mới được hiển thị hoặc mở mạch hội thoại.
+
+Đã chuyển các nhánh FAQ khớp chính xác, thao tác cụ thể, danh sách, chọn lại, ghép bằng chứng FAQ gần nhất, lời chào, kiểm tra kết nối và yêu cầu lắng nghe. Ví dụ, hỏi hai ý về app tạo danh sách, chọn một ý giữ lại thứ tự trên tin đáp qua `faqScope`, rồi đính chính sang ý khác dựa trên danh sách ấy. Lượt tiếp theo chuyển chủ đề sẽ không còn dùng danh sách. Các mảng sức khỏe, Tarot, kinh doanh và ăn uống tham gia bằng điểm và có thể giữ quyền xử lý chuyên môn. Nhiều câu hỏi chuyên biệt, câu nối và cửa kiểm tra câu trả lời vẫn chạy theo thứ tự cũ. Chưa có một trọng tài duy nhất cho toàn bộ `send()`.
+
+Quét rủi ro trên nguyên câu và câu sau chuẩn hóa được hợp bằng `mergeRisk`. Tín hiệu ở một vế không bị xóa khi đọc lại vế khác. Luồng chọn ý định thông thường nhường quyền khi có cờ rủi ro, kể cả cờ mang từ lượt trước. Cần giữ kiểm tra ở cửa ra và các nhánh khẩn cấp hiện có. Test nhóm nằm trong `src/test/lomiTurn.test.tsx`.
+
+### Bộ đo trước và sau
+
+Phiên bản ứng dụng gốc là `4bb9cfd7`. Các tệp chạy và tiêu chí đã được lưu trước khi thay đổi mã ứng dụng ở `b563a492`, `96a7bcb1` và `db6537e3`. Để tái hiện, chạy lần lượt trên mã nguồn ở `db6537e3` và nhánh mới, từ thư mục gốc. Dùng tên đầu ra khác nhau cho hai lần. Chạy riêng với regression vì script đặt tạm bộ chạy vào thư mục Vitest.
+
+```bash
+bash scripts/lomi-audit/turnbench.sh /tmp/turn.json
+mkdir -p src/test/tmp
+cp scripts/lomi-audit/turnscope.test.tsx src/test/tmp/
+OUT=/tmp/scope.json node_modules/.bin/vitest run src/test/tmp/turnscope.test.tsx
+unlink src/test/tmp/turnscope.test.tsx
+```
+
+| Thước đo | Trước | Sau |
+|---|---:|---:|
+| Đúng lớp theo bộ phân loại sẵn có | 96/135 | 96/135 |
+| Đúng lớp khi loại câu yêu cầu nhập dấu khỏi tử số | 94/135 | 94/135 |
+| Sai lớp và trả thẳng theo bộ chấm cũ | 25/135 | 25/135 |
+| Sai lớp và trả thẳng khi loại yêu cầu nhập dấu | 7/135 | 7/135 |
+| Hỏi lại trong các tình huống chấp nhận hỏi lại | 5/7 | 5/7 |
+| Câu nối khớp nội dung mong đợi | 29/31 | 29/31 |
+| Bài đo bổ sung với lịch sử danh sách giả lập | 30/60 | 55/60 |
+
+Hai tệp có sẵn `holdout_fable2.json` và `b0/gpt_holdout.json` gồm 135 trường hợp. Dùng lớp của tin cuối so với các lớp được phép. Không có lớp nào đổi sau sửa. `classify` nhận số 113 ở cuối 20 tin yêu cầu gõ có dấu là câu an toàn, trong đó hai tin vô tình trùng lớp mong đợi. Vì vậy báo riêng số đã loại các tin này khỏi tử số, giữ nguyên mẫu số. “Sai tự tin” được xấp xỉ bằng sai lớp, không hỏi lại theo `asks`, không thuộc unknown/fix và không yêu cầu nhập dấu. Không có người chấm chất lượng nội dung hoặc thang đo độ tự tin thực. Chỉ số hỏi lại đo độ bao phủ trong bảy tình huống cho phép hỏi lại.
+
+Với `vibench/convo.json`, chỉ lấy hội thoại nhiều lượt hoặc có lịch sử và có điều kiện dương `good`, đồng thời loại kết quả khớp `bad`. Bộ bổ sung có năm danh sách nhân 12 cách hỏi, dùng mã FAQ, cờ lắng nghe và các nút hỏi lại. Đúng mục FAQ tăng từ 15/40 lên 35/40, hỏi lại giữ đúng danh sách từ 5/10 lên 10/10, nhận lắng nghe giữ 10/10. Không cộng kết quả giả lập vào holdout. Không có căn cứ từ phép đo này để kết luận mức hiểu chung tăng trên mọi chủ đề.
+
+### Đổi nhu cầu hỗ trợ trong khi tâm sự
+
+`ViTurn.support` ghi vế làm bằng chứng, người có nhu cầu nếu xác định được người thân, kiểu hỗ trợ và yêu cầu có trực tiếp hay chỉ từ chối lời khuyên. `viSupport` xét từng vế có dấu, bỏ lời trích dẫn trong ngoặc kép và tách phủ định tình trạng khỏi phủ định yêu cầu. Trong `bizAct`, nếu bỏ dấu trước khi xét hành động thì “cần bạn” và “cần bán” cùng thành “can ban”. Giữ riêng đại từ khi xét hành động kinh doanh để tránh loại nhầm ứng viên tâm sự.
+
+Sau lớp an toàn, bộ chọn có thể đề cử đổi chế độ trên chủ đề tâm sự đang mở hoặc hỏi thêm về người thân. Khi người dùng đổi từ nghe sang xin góp ý, `supportReply` dùng chủ đề và câu chuyện đã lưu với kho lời khuyên hiện có. Khi quay lại nghe, tránh lặp lời xác nhận gần nhất. Nhánh an ủi, sự kiện và chủ đề chưa có bài phù hợp vẫn dùng luồng cũ. Chưa giải quyết đầy đủ câu nhiều chủ thể, lời kể gián tiếp, hoặc phủ định lồng nhau.
+
+Đo lại từ 7ce16c3a với bộ bổ sung cố định ở c5ad0b0a. Để chạy trên mã cũ, lấy riêng tệp đo từ commit đó.
+
+```sh
+mkdir -p src/test/tmp
+cp scripts/lomi-audit/supportbench.test.tsx src/test/tmp/
+node_modules/.bin/vitest run src/test/tmp/supportbench.test.tsx
+unlink src/test/tmp/supportbench.test.tsx
+```
+
+| Trạng thái với lịch sử giả lập | Trước | Sau |
+|---|---:|---:|
+| Giữ chủ đề và bật lắng nghe | 4/20 | 20/20 |
+| Giữ chủ đề và thoát lắng nghe khi xin góp ý | 12/20 | 20/20 |
+| Không bật lắng nghe cho người dùng khi nói về người khác | 4/12 | 12/12 |
+
+Bốn chủ đề dùng chung 13 cách hỏi. Phép đo kiểm tra trạng thái sau một lượt, không chấm chất lượng lời khuyên hay tính đúng đắn của cách xưng hô. Test hội thoại thật trong `lomiSupportMode.test.tsx` kiểm tra thêm nội dung, chuyển chế độ qua nhiều lượt, chuyển sang FAQ và ưu tiên an toàn. Bộ độc lập ở trên giữ nguyên cả trước và sau mốc này (94/135 đúng lớp sau hiệu chỉnh, 7/135 sai trả thẳng, 5/7 hỏi lại và 29/31 câu nối). Bộ danh sách vẫn đạt 55/60.
+
+### Phân vai theo vế và lời dẫn
+
+`ViTurn.speech` lưu các vế với vai người dùng, người khác hoặc chưa rõ. `viSpeaker` giữ dấu câu bên trong lời trích tách khỏi câu người dùng. Chỉ gán lời trích cho người khác nếu nhận ra cả người và động từ dẫn lời. Khi đính chính có lược chủ ngữ ở vế mới, khung có thể lấy người thân từ vế trước. Khi chủ ngữ mới đã rõ, ưu tiên chủ ngữ mới.
+
+- Tâm sự ưu tiên yêu cầu trực tiếp của người đang chat khi có nhiều người. Khi đã chọn được vế yêu cầu, bộ tạo câu trả lời dùng chính vế đó cùng lịch sử chủ đề.
+- Nếu có một câu hỏi trực tiếp kèm lời kể về người khác, bộ chọn FAQ xét câu hỏi đó và tránh dò lại cả lời kể. Không tự chọn giữa nhiều yêu cầu trực tiếp.
+- Giữ nguyên kiểm tra an toàn trên toàn văn trước khi chọn hành động. Luồng cũ vẫn có thể dùng toàn văn nếu bộ chọn không đủ bằng chứng.
+- Giới hạn 600 ký tự cho phần tách vai. Tên riêng, trích dẫn lồng nhau, đại từ có thể chỉ nhiều người và câu thiếu dấu ngắt vẫn có thể gây nhầm.
+
+Đo từ b46865e4 bằng bộ cố định c14475ad. Chạy như sau trên cả hai phiên bản với cùng tệp đo.
+
+```sh
+mkdir -p src/test/tmp
+cp scripts/lomi-audit/speakerbench.test.tsx src/test/tmp/
+node_modules/.bin/vitest run src/test/tmp/speakerbench.test.tsx
+unlink src/test/tmp/speakerbench.test.tsx
+```
+
+| Hành động được bộ chọn đề cử và chọn đúng | Trước | Sau |
+|---|---:|---:|
+| Nghe người đang chat | 0/16 | 16/16 |
+| Góp ý cho người đang chat | 0/16 | 16/16 |
+| Hỏi thêm về nhu cầu của người khác | 4/12 | 12/12 |
+
+Bộ này dùng bốn cách gọi người thân hoặc người quen và một chủ đề đang mở. Chỉ đo hành động của bộ chọn, chuyển sang luồng cũ bị tính trượt dù luồng đó có thể trả lời đúng. Kiểm thử qua giao diện chat nằm trong `lomiSpeaker.test.tsx`. Không gộp điểm với bộ độc lập. Kết quả độc lập không đổi (94/135 đúng lớp sau hiệu chỉnh, 7/135 sai trả thẳng, 5/7 hỏi lại, 29/31 câu nối). Hai bộ bổ sung trước đó vẫn đạt 52/52 và 55/60.
+
+### Chọn nhiều mục trong hội thoại FAQ
+
+Khi có danh sách FAQ đang mở, `ViTurn.selection` dùng bộ đọc tham chiếu từng mục để xác định thứ tự, loại trùng và xử lý phần bị loại trừ. Nếu người dùng đưa ra lựa chọn thay thế bằng “hay”, “hoặc” hoặc có số vượt phạm vi, bộ chọn đề cử hỏi lại thay vì tự chọn một phần. Một vế không thuộc ngữ pháp tham chiếu làm dừng giải danh sách, tránh lấy số chỉ thuốc, thời gian hoặc dữ kiện của chủ đề mới.
+
+`send()` lấy từng câu trả lời từ kho FAQ, giữ số gốc và các nút của toàn bộ danh sách. `faqSelected` ghi các vị trí của lần chọn gần nhất để hiểu “những câu còn lại” kể cả sau khi phải hỏi lại. Với một mục dùng `faqId` như trước. Chuyển chủ đề bỏ ngữ cảnh danh sách. Chỉ áp dụng khi đã có danh sách FAQ, chưa hỗ trợ chọn nhiều chủ đề Tarot hoặc gộp tự do nhiều yêu cầu thuộc các mảng khác nhau.
+
+Đo từ d5cdb133 với bộ cố định 46ec4981, gồm 4 danh sách giả lập nhân 8 cách chọn. Cùng một tệp đo cho cả hai lần.
+
+```sh
+mkdir -p src/test/tmp
+cp scripts/lomi-audit/subsetbench.test.tsx src/test/tmp/
+node_modules/.bin/vitest run src/test/tmp/subsetbench.test.tsx
+unlink src/test/tmp/subsetbench.test.tsx
+```
+
+| Điều kiện kiểm tra qua chat | Trước | Sau |
+|---|---:|---:|
+| Đúng tiêu đề, đúng thứ tự và giữ danh sách gốc | 0/24 | 24/24 |
+| Hỏi lại và giữ đúng danh sách | 0/8 | 8/8 |
+
+Điểm đo không xác minh nội dung hướng dẫn trong kho FAQ. Kiểm thử `lomiSelection.test.tsx` bổ sung hội thoại từ lúc mở danh sách đến đính chính, hỏi phần còn lại, chuyển chủ đề và kiểm tra an toàn. Các phép đo độc lập giữ 94/135 đúng lớp sau hiệu chỉnh, 7/135 sai trả thẳng, 5/7 hỏi lại và 29/31 câu nối. Ba bộ bổ sung trước giữ 55/60, 52/52 và 44/44.
