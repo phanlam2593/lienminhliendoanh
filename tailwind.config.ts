@@ -14,6 +14,12 @@ export default {
     },
     extend: {
       colors: {
+        tarot: {
+          surface: "hsl(var(--tarot-surface))",
+          ink: "hsl(var(--tarot-ink))",
+          night: "hsl(var(--tarot-night))",
+          gold: "hsl(var(--tarot-gold))",
+        },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",

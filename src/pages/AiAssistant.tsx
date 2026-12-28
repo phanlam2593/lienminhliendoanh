@@ -6167,18 +6167,16 @@ export function AiChat({
                   setCopyIdx((c) => (c === i ? null : i));
                 }}
                 className={cn(
-                  m.tarot ? "max-w-[85%] rounded-2xl px-3 py-2 text-sm whitespace-pre-wrap break-words cursor-pointer" : "max-w-full rounded-2xl px-4 py-3 text-[15px] leading-7 whitespace-pre-wrap break-words [overflow-wrap:anywhere] cursor-text",
-                  m.role === "user" ? "max-w-[88%] bg-primary text-primary-foreground rounded-br-md" : m.tarot ? "bg-muted rounded-bl-md" : "bg-muted/65 rounded-bl-md",
+                  m.tarot ? "w-full max-w-[640px] rounded-2xl text-sm break-words [overflow-wrap:anywhere] cursor-text" : "max-w-full rounded-2xl px-4 py-3 text-[15px] leading-7 whitespace-pre-wrap break-words [overflow-wrap:anywhere] cursor-text",
+                  m.role === "user" ? "max-w-[88%] bg-primary text-primary-foreground rounded-br-md" : m.tarot ? "rounded-bl-md" : "bg-muted/65 rounded-bl-md",
                   !m.tarot && m.risk?.age === 0 && m.risk.kind !== "checkin" && "border-2 border-destructive/60 bg-destructive/5",
                   copyIdx === i && "ring-2 ring-primary/40",
                 )}
               >
                 {m.role === "assistant" && m.tarot ? (
-                  <TarotCards reading={m.tarot} lang={lang} animate={m.tarot.at > openedAt.current}
-                    onDone={chatScroll.refresh}
-                  >
-                    <RichText text={m.content} />
-                  </TarotCards>
+                  <TarotCards key={m.tarot.at} reading={m.tarot} lang={lang} animate={m.tarot.at > openedAt.current}
+                    onDone={chatScroll.refresh} content={m.content} renderInline={(text) => <RichText text={text} />}
+                  />
                 ) : m.role === "assistant" ? (
                   <LomiReplyBody text={m.content} renderInline={(text) => <RichText text={text} />}
                     safety={m.risk?.age === 0 && m.risk.kind !== "checkin"} en={en} />
