@@ -102,8 +102,11 @@ export function nominateTurn(turn: ViTurn, busy: boolean, opening = !turn.previo
       offer("heart", "other-listener", .97, {kind:"other-support",person:request.person}, request.evidence);
     } else if (personal && !other && !request?.person) {
       const changed = theme && emotion.theme && theme !== emotion.theme && !["sad","tired","lonely","anxiety","overthink"].includes(emotion.theme);
+      // Lời xin góp ý rõ ràng là bằng chứng ở lượt này, kể cả khi
+      // lượt trước chưa bật chế độ nghe. Không để lời dẫn của người khác
+      // giành quyền trả lời chỉ vì trạng thái cũ thiếu cờ listening.
       if (request && theme && !changed && !theme.startsWith("ev:") &&
-          (request.mode === "listen" || (previous.listening && request.mode === "advice"))) {
+          (request.mode === "listen" || (request.mode === "advice" && (previous.listening || request.explicit)))) {
         offer("heart", "support-mode", .97, {kind:"support", mode:request.mode, theme, evidence:request.mixed ? request.evidence : turn.main.text}, request.evidence);
       } else if (emotion.mode === "listen" && request?.mode !== "advice")
         offer("heart", "listen", .94, {kind:"listen"});

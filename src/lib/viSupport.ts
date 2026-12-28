@@ -28,7 +28,10 @@ function inClause({text:part, speaker, person}: Speech): SupportRequest | undefi
   // “Không ngủ được nên muốn xin lời khuyên” phủ định tình trạng,
   // còn “chưa muốn nghe lời khuyên” phủ định chính yêu cầu.
   const scope = before.split(/ (?:nên|vì thế|do đó|rồi|và|giờ|chỉ muốn) /u).at(-1)!;
-  const negative = deny.test(scope);
+  // Phủ định kép cùng một yêu cầu không phải từ chối yêu cầu đó.
+  // Không xóa phủ định triệu chứng, người khác hay phần sau yêu cầu.
+  const polarity = scope.replace(/(?:^| )(?:(?:không|chẳng) phải (?:là )?(?:không|chẳng) )/gu, " ");
+  const negative = deny.test(polarity);
   if (word === "nghe" && /(?:muốn|cần|xin) nghe(?: |$)/u.test(part)) return;
   if (mode === "listen" && /(?:muốn|cần|xin) (?:bạn|lomi) (?:kể|chia sẻ)(?: |$)/u.test(part)) return;
   if (!desire.test(part) && !negative) return;
@@ -44,6 +47,10 @@ export function supportRequest(text: string, clauses = speechClauses(text)): Sup
     if (clause.speaker !== "other" && otherTask.test(clause.text)) return;
     const request = inClause(clause);
     if (!request) continue;
+    // Sau một yêu cầu có chủ ngữ “tôi”, vế tiếp “đừng khuyên” vẫn
+    // là nhu cầu của tôi, không trở thành một tiếng nói vô chủ rồi
+    // bị lời người khác ở phía sau thay thế. Không kế thừa từ người khác.
+    if (current?.speaker === "self" && request.speaker === "unknown") request.speaker = "self";
     // Ưu tiên nhu cầu trực tiếp của người đang chat bất kể thứ tự kể.
     if (current?.speaker === "self" && request.speaker === "other") continue;
     if (current?.speaker === "other" && request.speaker === "unknown") continue;

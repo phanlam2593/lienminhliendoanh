@@ -5,6 +5,11 @@ export type Speech = { text: string; speaker: "self" | "other" | "unknown"; pers
 const roles = /(?:^| )((?:bạn thân|bạn gái|bạn trai|người yêu|đồng nghiệp|em gái|em trai|anh trai|chị gái|chồng|vợ|mẹ|bố|ba|chị|anh|em|bạn|con)(?: của)? (?:mình|tôi|tớ|tui|em|anh|chị)|em gái|em trai|anh trai|chị gái|bạn thân|người yêu|đồng nghiệp)(?= |$)/u;
 const self = /^(?:thì |riêng |bản thân |còn |giờ |bây giờ )*(?:tôi|mình|tớ|tui|em|anh|chị)(?= |$)/u;
 const report = /(?:^| )(?:nói|bảo|nhắn|viết|kể|tâm sự|chia sẻ)(?: với \S+)?(?: rằng| là)?[: ]*$/u;
+// Liên từ chỉ mở vế mới khi phía sau có chủ ngữ rõ ràng. Không tách
+// “muốn kể và chia sẻ”, hay liên từ nằm trong lời trích đã được che.
+const subjectLead = "(?:(?:riêng|bản thân) )?(?:tôi|mình|tớ|tui|em|anh|chị|" +
+  "(?:bạn thân|bạn gái|bạn trai|người yêu|đồng nghiệp|em gái|em trai|anh trai|chị gái|chồng|vợ|mẹ|bố|ba|con)(?: của)? (?:mình|tôi|tớ|tui|em|anh|chị))(?= |$)";
+const speakerBoundary = new RegExp("\\s+(?:và|còn(?: riêng| bản thân| bên kia)?|trong khi(?: đó)?|giờ|bây giờ)\\s+(?=" + subjectLead + ")", "u");
 
 export function speechClauses(raw: string): Speech[] {
   if (raw.length > 600) return [];
@@ -15,7 +20,8 @@ export function speechClauses(raw: string): Speech[] {
     quotes.push(quote.slice(1,-1));
     return " \u0000 ";
   });
-  const parts = masked.split(/[,;.!?…]+|\s+(?:nhưng|còn bây giờ|giờ thì|mà là|tuy nhiên|mặc dù|dù|còn(?= (?:tôi|mình|tớ|tui|riêng|anh|chị|em|mẹ|bố|ba|bạn|đồng nghiệp|người yêu) ))\s+/u);
+  const parts = masked.split(/[,;.!?…]+|\s+(?:nhưng|còn bây giờ|giờ thì|mà là|tuy nhiên|mặc dù|dù|còn(?= (?:tôi|mình|tớ|tui|riêng|anh|chị|em|mẹ|bố|ba|bạn|đồng nghiệp|người yêu) ))\s+/u)
+    .flatMap(part => part.split(speakerBoundary));
   const out: Speech[] = [];
   for (const part of parts) {
     const pieces = part.split("\u0000");

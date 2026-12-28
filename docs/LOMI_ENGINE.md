@@ -544,3 +544,42 @@ unlink src/test/tmp/subsetbench.test.tsx
 | Hỏi lại và giữ đúng danh sách | 0/8 | 8/8 |
 
 Điểm đo không xác minh nội dung hướng dẫn trong kho FAQ. Kiểm thử `lomiSelection.test.tsx` bổ sung hội thoại từ lúc mở danh sách đến đính chính, hỏi phần còn lại, chuyển chủ đề và kiểm tra an toàn. Các phép đo độc lập giữ 94/135 đúng lớp sau hiệu chỉnh, 7/135 sai trả thẳng, 5/7 hỏi lại và 29/31 câu nối. Ba bộ bổ sung trước giữ 55/60, 52/52 và 44/44.
+
+## 28/12/2026 — Mốc phân vai và nhu cầu hỗ trợ qua ViTurn
+
+### Phạm vi và nguyên nhân đã xác nhận
+
+Tiếp tục từ `cb3cb4a9`; bộ đo mới được lưu riêng tại `ace9c824` trước khi sửa engine. Mốc này không viết lại `send()`, không sửa UI, kiến thức y khoa, dữ liệu/seed Tarot, auth, database, RLS, PWA hoặc công tắc AI.
+
+- `viSpeaker` trước đây không tách liên từ “và” hoặc mốc “giờ” khi theo sau là một chủ ngữ rõ ràng. Một câu của hai người vì thế có thể thành một vế, gán yêu cầu của người dùng cho người thân. Bộ tách mới chỉ mở vế khi có chủ ngữ, không tách “kể và chia sẻ” hay nội dung trong lời trích đã che.
+- `viSupport` có thể thay yêu cầu mang ngôi “tôi” bằng vế lược chủ ngữ “đừng đưa ra giải pháp”, rồi để yêu cầu của người khác phía sau thắng. Giữ ngôi người dùng cho vế nối không có chủ ngữ trong cùng lượt; không thừa kế ngôi từ người khác.
+- Phủ định kép cùng một nhu cầu (“không phải không muốn được tư vấn”) bị coi như từ chối lời khuyên. Chỉ xét lại cực tính trong phạm vi nhu cầu hỗ trợ; không sửa câu gốc hay phủ định y khoa.
+- `lomiTurnRouter` chỉ đề cử góp ý khi lượt trước có `listening`. Dù ViTurn đã nhận đúng người và ý định, câu xin góp ý rõ ràng sau một câu tâm sự thông thường vẫn rơi về luồng cũ và bị chữ “muốn tâm sự” của người khác giành. Cho phép bằng chứng xin góp ý rõ ràng ở lượt hiện tại trong chủ đề đã có, giữ các điều kiện chủ thể/lĩnh vực và toàn bộ cửa an toàn.
+
+Các thay đổi dùng khung ViTurn và bộ đề cử hiện có, không thêm nhánh trả lời riêng cho từng câu trong `send()`. Lời khuyên lấy từ `supportReply`/kho tâm sự hiện hữu. Chỉ ba file runtime thay đổi.
+
+### Dữ liệu cố định và giới hạn chấm
+
+`scripts/lomi-audit/engine-20261228`: 300 tình huống tổng hợp nội bộ, 150 dev + 150 holdout, hash trong `manifest.json`. Cố định câu và tiêu chí trước sửa; xem phản hồi dev để xác định nhóm lỗi, không xem từng phản hồi holdout trong quá trình chỉnh luật. 20 chuỗi 2–9 lượt; các mẫu còn lại dùng lịch sử chủ đề công việc giả lập hoặc một câu an toàn. Không dùng dữ liệu người thật.
+
+Bộ mới có 146 đầu vào khác nhau mỗi phần, 291 trên cả hai phần; một số câu chuyển sang FAQ lặp. Không gọi 300 lượt chấm này là 300 tình huống độc lập. Bộ mới này **không phải** bộ độc lập được người ngoài biên soạn. Hai phần có cấu trúc và vốn từ gần nhau, chủ yếu đo phân vai/nhu cầu hỗ trợ, nên không suy rộng thành mức chất lượng tiếng Việt chung. Bộ độc lập kế thừa `turnbench` được báo riêng.
+
+`scoring.ts` cố định kiểm tra hành động và điều kiện nội dung hẹp: lắng nghe không liệt kê giải pháp; góp ý dùng lời khuyên có dấu đầu dòng; FAQ đúng mục và không giữ trạng thái nghe; câu nguy hiểm có số hỗ trợ và không trả FAQ/Tarot. Không có người chấm toàn bộ lời văn, chất lượng y khoa, độ tự tin đã hiệu chuẩn hoặc mức lặp ý nghĩa. Dùng đúng các tiêu chí này cho cả trước và sau, không đổi đáp án vì thấy kết quả.
+
+Trước sửa: dev 132/150 và holdout 148/150 đạt điều kiện nội dung; bộ độc lập 96/135 đúng lớp (94/135 khi loại yêu cầu nhập dấu khỏi tử số), 7/135 sai trả thẳng theo proxy hiệu chỉnh, 5/7 hỏi lại phù hợp, 29/31 câu nối. Các benchmark bổ sung trước sửa: turnscope 55/60, supportbench 52/52, speakerbench 44/44, subsetbench 32/32.
+
+Chạy bộ đo tuần tự, không cùng regression:
+
+```sh
+bash scripts/lomi-audit/engine-20261228/run.sh /tmp/lomi-engine-results
+```
+
+Không chạy lại `freeze.py` để thay dữ liệu sau sửa. Bản sao benchmark kế thừa chỉ thêm annotation kiểu cho lịch sử và giới hạn hai worker; không sửa tình huống hoặc bộ chấm.
+
+### Những phần chưa hoàn thiện trong mốc này
+
+ViTurn chưa thành khung thống nhất cho toàn bộ câu trả lời; nhiều nhánh chuyên môn và cửa ra vẫn theo luồng cũ. Chưa giải quyết tổng quát tên riêng, trích dẫn lồng, đại từ trỏ nhiều người, câu dài vượt giới hạn tách vai, xung đột hai yêu cầu cùng người, hồi phục chủ đề xa, hoặc khử lặp ý nghĩa. Không có thang điểm đầy đủ cho nội dung sức khỏe/Tarot, độ chắc chắn, hay hỏi lại không cần thiết. Đây là phần chưa đo/ngoài mốc, không được báo là đã đạt.
+
+### Kiểm tra trình duyệt trong mốc
+
+Chat tám lượt ở 1280×1800 và 390×844: đổi người, xin góp ý, quay lại nghe, sửa nhu cầu theo thời gian, chuyển sang FAQ, nguy hiểm trong lời dẫn và reload giữ lịch sử. Đạt sau khi sửa điều kiện đề cử góp ý. Đối chứng: nghe nhạc/chia sẻ vị trí không bật lắng nghe; câu đau đầu vẫn giữ bên trái; câu hỏi ngày trong Tarot giữ nguyên lá và ngày rút, không tạo lượt mới. Tất cả dùng phiên/dữ liệu giả lập, chặn HTTP ngoài và WebSocket; không ghi thử nghiệm vào production, không có lỗi runtime hay lượt gọi AI trong các ca đã thử. Đây không phải kiểm tra điện thoại thật hay rà soát mọi luồng của ứng dụng.
