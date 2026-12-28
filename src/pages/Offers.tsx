@@ -4,6 +4,7 @@ import { Tag, Lock } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import type { Offer } from "@/lib/types";
 import { useLanguage } from "@/lib/i18n";
+import { RequestErrorState } from "@/components/LoadingState";
 import { useAuth } from "@/lib/auth";
 
 interface OfferWithBiz extends Offer {
@@ -16,6 +17,7 @@ export default function Offers() {
   const { t } = useLanguage();
   const { profile, isAdmin } = useAuth();
   const canView = isAdmin || !!(profile as any)?.is_member;
+  const [loadError, setLoadError] = useState<(() => void) | null>(null);
   const [list, setList] = useState<OfferWithBiz[]>([]);
   const [page, setPage] = useState(0);
   const [total, setTotal] = useState(0);
@@ -25,14 +27,22 @@ export default function Offers() {
 
   const load = async (pageNum: number, append: boolean) => {
     setLoadingMore(true);
+    setLoadError(null);
     const from = pageNum * PAGE_SIZE;
     const to = from + PAGE_SIZE - 1;
-    const { data, count } = await supabase
+    const { data, count, error } = await supabase
       .from("offers")
       .select("*, business:businesses(id, name, cover_url)", { count: "exact" })
       .eq("status", "active")
       .order("created_at", { ascending: false })
       .range(from, to);
+    if (error) {
+      setLoadError(() => () => { void load(pageNum, append); });
+      setLoadingMore(false);
+      setLoading(false);
+      return;
+    }
+    setPage(pageNum);
     setTotal(count ?? 0);
     const newRows = (data ?? []) as OfferWithBiz[];
     setList((prev) => (append ? [...prev, ...newRows] : newRows));
@@ -47,7 +57,6 @@ export default function Offers() {
 
   const loadMore = () => {
     const next = page + 1;
-    setPage(next);
     void load(next, true);
   };
 
@@ -57,13 +66,14 @@ export default function Offers() {
         {t("biz.offers")}
         {total > 0 ? ` (${total})` : ""}
       </h1>
+      {loadError && <RequestErrorState onRetry={loadError} />}
       {loading ? (
         <div className="space-y-3">
           {Array.from({ length: 5 }).map((_, i) => (
             <OfferSkeleton key={i} />
           ))}
         </div>
-      ) : list.length === 0 ? (
+      ) : loadError && list.length === 0 ? null : list.length === 0 ? (
         <div className="text-center py-12 space-y-3">
           <Tag className="w-10 h-10 mx-auto opacity-30" />
           <p className="text-sm text-muted-foreground">{t("offers.empty")}</p>

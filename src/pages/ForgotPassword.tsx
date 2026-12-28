@@ -101,6 +101,8 @@ export default function ForgotPassword() {
             <input
               value={email}
               onChange={(e) => setEmail(e.target.value)}
+              aria-label={t("fp.emailPlaceholder")}
+              autoComplete="email"
               placeholder={t("fp.emailPlaceholder")}
               type="email"
               required
@@ -110,12 +112,15 @@ export default function ForgotPassword() {
             <input
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
+              aria-label={t("fp.phonePlaceholder")}
+              autoComplete="tel"
+              inputMode="tel"
               placeholder={t("fp.phonePlaceholder")}
               required
               disabled={locked}
               className="w-full px-4 py-3 rounded-xl border bg-card"
             />
-            {error && <p className="text-sm text-destructive">{error}</p>}
+            {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
             {locked && (
               <p className="text-sm text-destructive">{t("fp.lockedMins", { n: lockMinsLeft })}</p>
             )}

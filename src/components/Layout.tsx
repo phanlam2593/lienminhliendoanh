@@ -184,6 +184,7 @@ export function Layout() {
                 <>
                   <Link
                     to="/tin-nhan"
+                    aria-label={t("common.message")}
                     className="relative w-9 h-9 grid place-items-center rounded-full hover:bg-accent"
                   >
                     <MessageCircle className="w-5 h-5" />

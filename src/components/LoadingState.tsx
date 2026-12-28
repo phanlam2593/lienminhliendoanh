@@ -1,4 +1,4 @@
-import { ArrowLeft, SearchX } from "lucide-react";
+import { ArrowLeft, SearchX, RotateCw } from "lucide-react";
 import { useLanguage } from "@/lib/i18n";
 import { useGoBack } from "@/lib/navigation";
 import { cn } from "@/lib/utils";
@@ -41,6 +41,18 @@ export function NotFoundState({ fallback = "/", message }: { fallback?: string; 
         className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border text-sm font-semibold hover:bg-accent"
       >
         <ArrowLeft className="w-4 h-4" /> {t("common.back")}
+      </button>
+    </div>
+  );
+}
+
+export function RequestErrorState({ onRetry }: { onRetry: () => void }) {
+  const { t } = useLanguage();
+  return (
+    <div role="alert" className="rounded-xl border p-4 text-center space-y-3">
+      <p className="text-sm text-muted-foreground">{t("common.genericError")}</p>
+      <button type="button" onClick={onRetry} className="min-h-11 inline-flex items-center justify-center gap-2 px-4 rounded-lg border text-sm font-semibold hover:bg-accent">
+        <RotateCw className="w-4 h-4" /> {t("common.retry")}
       </button>
     </div>
   );

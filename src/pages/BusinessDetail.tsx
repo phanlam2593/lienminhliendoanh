@@ -43,7 +43,7 @@ import { ProfileQuickView } from "@/components/ProfileQuickView";
 import { FollowListDialog } from "@/components/FollowListDialog";
 import { BusinessGallery } from "@/components/BusinessGallery";
 import { useLanguage } from "@/lib/i18n";
-import { LoadingState, NotFoundState } from "@/components/LoadingState";
+import { LoadingState, NotFoundState, RequestErrorState } from "@/components/LoadingState";
 
 interface ReviewMeta extends Review {
   profile?: { full_name: string; avatar_url: string | null } | null;
@@ -94,6 +94,7 @@ export default function BusinessDetail() {
 
   // loaded: đã tải xong lần đầu cho DN này → phân biệt "đang tải" với "không tìm thấy".
   const [loaded, setLoaded] = useState(false);
+  const [loadError, setLoadError] = useState(false);
   useEffect(() => {
     setLoaded(false);
     setB(null);
@@ -109,7 +110,8 @@ export default function BusinessDetail() {
   }, [offers, searchParams]);
 
   const load = async () => {
-    const [{ data: bd }, { data: of }, { data: stats }] = await Promise.all([
+    setLoadError(false);
+    const [{ data: bd, error: businessError }, { data: of }, { data: stats }] = await Promise.all([
       supabase.from("businesses").select("*").eq("id", id).maybeSingle(),
       supabase
         .from("offers")
@@ -119,6 +121,10 @@ export default function BusinessDetail() {
         .order("created_at", { ascending: false }),
       supabase.from("business_card_stats").select("rating, review_count").eq("business_id", id).maybeSingle(),
     ]);
+    if (businessError) {
+      setLoadError(true);
+      return;
+    }
     setB(bd as Business | null);
     setOffers((of ?? []) as Offer[]);
     setAvgRating(Number((stats as any)?.rating ?? 0));
@@ -308,6 +314,10 @@ export default function BusinessDetail() {
     nav(`/tin-nhan/${b.owner_id}`);
   };
 
+  if (loadError) return <div className="p-4"><RequestErrorState onRetry={() => {
+    setLoaded(false);
+    void load().finally(() => setLoaded(true));
+  }} /></div>;
   if (!b) return loaded ? <NotFoundState fallback="/kham-pha" /> : <LoadingState full />;
 
   const isOwner = !!user && user.id === b.owner_id;

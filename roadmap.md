@@ -1,7 +1,6 @@
 # Công việc hiện tại
-- [x] Xác nhận b2dcb270, đọc luồng tải và đo web vitals thật (mẫu ít).
-- [x] Đo bundle và cold/warm start production trước tối ưu.
-- [x] Tách lối mở Lomi nhẹ, tải trang khi cần, giữ engine và offline.
-- [x] Tối ưu ảnh/cleanup có bằng chứng, kiểm tra request và cache.
-- [x] Đo sau tối ưu; kiểm tra điều hướng, Lomi/Tarot, offline/cập nhật và hồi quy.
-- [x] Lưu báo cáo số liệu, TypeScript/build, commit; không publish.
+- [ ] Đọc danh sách màn hình và kiểm tra preview bằng dữ liệu giả, chặn mọi ghi thật.
+- [ ] Kiểm tra 320/360/375/390/430/768/1280px, sáng/tối và các luồng chính.
+- [ ] Sửa lỗi có bằng chứng tại phần hiển thị dùng chung và kiểm tra lại.
+- [ ] Kiểm tra lỗi mạng, dữ liệu trống, điều hướng, Lomi/Tarot và hồi quy.
+- [ ] Chạy test liên quan, TypeScript/build, đo bundle và lưu báo cáo/ảnh/commit; không publish.

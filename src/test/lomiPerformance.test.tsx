@@ -1,5 +1,5 @@
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { MemoryRouter } from "react-router-dom";
+import { MemoryRouter, useLocation } from "react-router-dom";
 import { AiBubble, AiAssistantRow, openLomi } from "@/components/LomiEntry";
 import { getSignedUrl } from "@/lib/upload";
 import { initInstallPrompt, isPreviewHost } from "@/lib/pwa";
@@ -68,4 +68,11 @@ it("defers and asynchronously decodes stored images without changing originals",
   view.rerender(<StoredImage path="/original.webp" alt="Original" loading="eager" />);
   expect(image).toHaveAttribute("loading", "eager");
   fireEvent.error(image); expect(screen.getByRole("button")).toBeInTheDocument();
+});
+
+it("opens Lomi for keyboard and assistive activation without a pointer gesture", () => {
+  const Location = () => <output>{useLocation().pathname}</output>;
+  render(<MemoryRouter><AiBubble /><Location /></MemoryRouter>);
+  fireEvent.click(screen.getByRole("button", { name: "ai.title" }), { detail: 0 });
+  expect(screen.getByText("/tro-ly-ai")).toBeVisible();
 });

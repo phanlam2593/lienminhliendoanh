@@ -1236,7 +1236,7 @@ export default function Community() {
           </div>
         )}
         {showGifs && <GifPicker onSelect={sendGif} />}
-        <div className="flex gap-2 p-2 border-t bg-card items-center">
+        <div className="flex flex-wrap gap-2 p-2 border-t bg-card items-center">
           <input
             ref={fileRef}
             type="file"
@@ -1261,12 +1261,12 @@ export default function Community() {
             }}
           />
           {!voice.recording && !text.trim() && (
-            <>
+            <div className="flex items-center gap-1 shrink-0 max-[399px]:w-full">
               <button
                 onClick={() => fileRef.current?.click()}
                 disabled={uploading}
                 aria-label={t("chat.pickImage")}
-                className="w-9 h-9 rounded-full hover:bg-accent grid place-items-center text-muted-foreground shrink-0"
+                className="w-11 h-11 rounded-full hover:bg-accent grid place-items-center text-muted-foreground shrink-0"
               >
                 <ImageIcon className="w-5 h-5" />
               </button>
@@ -1274,14 +1274,14 @@ export default function Community() {
                 onClick={() => cameraRef.current?.click()}
                 disabled={uploading}
                 aria-label={t("chat.takePhoto")}
-                className="w-9 h-9 rounded-full hover:bg-accent grid place-items-center text-muted-foreground shrink-0"
+                className="w-11 h-11 rounded-full hover:bg-accent grid place-items-center text-muted-foreground shrink-0"
               >
                 <CameraIcon className="w-5 h-5" />
               </button>
               <button
                 onClick={() => setShowGifs((v) => !v)}
                 aria-label="GIF"
-                className={`w-9 h-9 rounded-full hover:bg-accent grid place-items-center shrink-0 ${showGifs ? "bg-accent" : "text-muted-foreground"}`}
+                className={`w-11 h-11 rounded-full hover:bg-accent grid place-items-center shrink-0 ${showGifs ? "bg-accent" : "text-muted-foreground"}`}
               >
                 <Smile className="w-5 h-5" />
               </button>
@@ -1289,11 +1289,11 @@ export default function Community() {
                 onClick={startVoice}
                 disabled={uploading || !!pendingImage}
                 aria-label={t("chat.recordVoice")}
-                className="w-9 h-9 rounded-full hover:bg-accent grid place-items-center text-muted-foreground shrink-0 disabled:opacity-60"
+                className="w-11 h-11 rounded-full hover:bg-accent grid place-items-center text-muted-foreground shrink-0 disabled:opacity-60"
               >
                 <Mic className="w-5 h-5" />
               </button>
-            </>
+            </div>
           )}
           {voice.recording ? (
             <div className="flex-1 min-w-0 flex items-center gap-2 px-3 py-2 rounded-full border bg-background">
@@ -1336,6 +1336,7 @@ export default function Community() {
                 </div>
               )}
               <input
+                aria-label={t("community.inputPlaceholder")}
                 ref={textInputRef}
                 value={text}
                 onChange={(e) => handleTextChange(e.target.value, e.target.selectionStart ?? e.target.value.length)}
@@ -1345,7 +1346,7 @@ export default function Community() {
                 }}
                 disabled={!!pendingImage}
                 placeholder={pendingImage ? t("community.tapSendPlaceholder") : t("community.inputPlaceholder")}
-                className="w-full px-3 py-2 rounded-full border bg-background text-base disabled:opacity-60"
+                className="w-full min-h-11 px-3 py-2 rounded-full border bg-background text-base disabled:opacity-60"
               />
             </div>
           )}
@@ -1353,7 +1354,7 @@ export default function Community() {
             onClick={voice.recording ? sendVoice : send}
             disabled={uploading}
             aria-label={t("common.send")}
-            className="w-10 h-10 rounded-full bg-gradient-brand text-primary-foreground grid place-items-center shrink-0 disabled:opacity-60"
+            className="w-11 h-11 rounded-full bg-gradient-brand text-primary-foreground grid place-items-center shrink-0 disabled:opacity-60"
           >
             <Send className="w-4 h-4" />
           </button>

@@ -22,7 +22,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
-import { LoadingState, NotFoundState } from "@/components/LoadingState";
+import { LoadingState, NotFoundState, RequestErrorState } from "@/components/LoadingState";
 
 interface PubProfile {
   id: string;
@@ -53,6 +53,8 @@ export default function UserProfile() {
   const { t } = useLanguage();
   const [p, setP] = useState<PubProfile | null>(null);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
+  const [retryProfile, setRetryProfile] = useState(0);
   const [following, setFollowing] = useState(false);
   const [followsMe, setFollowsMe] = useState(false);
   const [followers, setFollowers] = useState(0);
@@ -84,8 +86,9 @@ export default function UserProfile() {
   useEffect(() => {
     if (!id) return;
     setLoading(true);
+    setLoadError(false);
     (async () => {
-      const [{ data: prof }, { count }, { count: gc }, { data: rel }, { data: blockRow }, { data: relBack }] =
+      const [{ data: prof, error: profileError }, { count }, { count: gc }, { data: rel }, { data: blockRow }, { data: relBack }] =
         await Promise.all([
           supabase.rpc("get_public_profile", { _id: id }).maybeSingle(),
           supabase.from("follows").select("*", { count: "exact", head: true }).eq("followee_user_id", id),
@@ -100,6 +103,11 @@ export default function UserProfile() {
             ? supabase.from("follows").select("id").eq("follower_id", id).eq("followee_user_id", user.id).maybeSingle()
             : Promise.resolve({ data: null } as any),
         ]);
+      if (profileError) {
+        setLoadError(true);
+        setLoading(false);
+        return;
+      }
       if (!prof) {
         toast.message(t("common.contentGone"));
         nav("/");
@@ -113,7 +121,7 @@ export default function UserProfile() {
       setIBlockedThem(!!blockRow);
       setLoading(false);
     })();
-  }, [id, user?.id, nav]);
+  }, [id, user?.id, nav, retryProfile]);
 
   useEffect(() => {
     if (!id) return;
@@ -175,6 +183,7 @@ export default function UserProfile() {
     toast.success(t("block.unblocked"));
   };
 
+  if (loadError) return <div className="p-4"><RequestErrorState onRetry={() => setRetryProfile((n) => n + 1)} /></div>;
   if (loading) return <LoadingState full />;
   // Không tìm thấy (tài khoản đã xoá / chặn nhau) — trước đây kẹt "Đang tải…" mãi mãi.
   if (!p) return <NotFoundState fallback="/" />;

@@ -64,6 +64,7 @@ export default function Login() {
           <input
             value={username}
             onChange={(e) => setU(e.target.value)}
+            aria-label={t("login.usernamePlaceholder")}
             placeholder={t("login.usernamePlaceholder")}
             autoCapitalize="none"
             autoComplete="username"
@@ -74,12 +75,14 @@ export default function Login() {
             type="password"
             value={password}
             onChange={(e) => setP(e.target.value)}
+            aria-label={t("login.passwordPlaceholder")}
+            autoComplete="current-password"
             placeholder={t("login.passwordPlaceholder")}
             required
             minLength={6}
             className="w-full px-4 py-3 rounded-xl border bg-card"
           />
-          {err && <p className="text-sm text-destructive">{err}</p>}
+          {err && <p role="alert" className="text-sm text-destructive">{err}</p>}
         </div>
         <button
           disabled={loading}

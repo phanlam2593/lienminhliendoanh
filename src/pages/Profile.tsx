@@ -374,18 +374,21 @@ export default function Profile() {
           <input
             value={fullName}
             onChange={(e) => setFN(e.target.value)}
+            aria-label={t("profile.fullName")}
             placeholder={t("profile.fullName")}
             className="w-full px-3 py-2 rounded-lg border bg-background text-sm"
           />
           <input
             value={email}
             onChange={(e) => setE(e.target.value)}
+            aria-label={t("profile.email")}
             placeholder={t("profile.email")}
             className="w-full px-3 py-2 rounded-lg border bg-background text-sm"
           />
           <input
             value={phone}
             onChange={(e) => setPh(e.target.value)}
+            aria-label={t("profile.phone")}
             placeholder={t("profile.phone")}
             className="w-full px-3 py-2 rounded-lg border bg-background text-sm"
           />

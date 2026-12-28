@@ -304,6 +304,10 @@ export function AiBubble() {
       <button
         type="button"
         aria-label={t("ai.title")}
+        onClick={(event) => {
+          // Keyboard and assistive clicks do not have a pointer-up gesture.
+          if (event.detail === 0) openLomi(nav);
+        }}
         onPointerDown={onDown}
         onPointerMove={onMove}
         onPointerUp={onUp}

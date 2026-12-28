@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { Search, MapPin } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import type { BusinessType } from "@/lib/types";
@@ -6,6 +7,7 @@ import { BUSINESS_TYPES } from "@/lib/types";
 import { BusinessCard, BusinessCardData } from "@/components/BusinessCard";
 import { cn } from "@/lib/utils";
 import { useLanguage } from "@/lib/i18n";
+import { RequestErrorState, LoadingState } from "@/components/LoadingState";
 import { BusinessMapView } from "@/components/BusinessMapView";
 import { List, Map as MapIcon } from "lucide-react";
 
@@ -60,6 +62,15 @@ function mapRow(b: any): BusinessCardData {
 
 export default function Businesses() {
   const { t } = useLanguage();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const setFilterParam = (key: string, value: string, defaultValue: string) => {
+    setSearchParams((previous) => {
+      const next = new URLSearchParams(previous);
+      if (value === defaultValue) next.delete(key);
+      else next.set(key, value);
+      return next;
+    }, { replace: true });
+  };
   const [items, setItems] = useState<(BusinessCardData & { distanceKm?: number })[]>([]);
   const [total, setTotal] = useState(0);
   const [page, setPage] = useState(0);
@@ -67,11 +78,20 @@ export default function Businesses() {
   const [loading, setLoading] = useState(true);
   const [loadingMore, setLoadingMore] = useState(false);
 
-  const [q, setQ] = useState("");
-  const [debouncedQ, setDebouncedQ] = useState("");
-  const [filterKey, setFilterKey] = useState<BusinessType | "all" | "online">("all");
+  const [retryGeo, setRetryGeo] = useState(0);
+  const [loadError, setLoadError] = useState<(() => void) | null>(null);
+
+  const q = searchParams.get("q") ?? "";
+  const setQ = (value: string) => setFilterParam("q", value, "");
+  const [debouncedQ, setDebouncedQ] = useState(q.trim());
+  const requestedType = searchParams.get("type") ?? "all";
+  const filterKey: BusinessType | "all" | "online" =
+    requestedType === "online" || BUSINESS_TYPES.includes(requestedType as BusinessType)
+      ? requestedType as BusinessType | "online" : "all";
+  const setFilterKey = (value: BusinessType | "all" | "online") => setFilterParam("type", value, "all");
   const [sort, setSort] = useState<SortKey>("newest");
-  const [area, setArea] = useState<string>("all");
+  const area = searchParams.get("area") ?? "all";
+  const setArea = (value: string) => setFilterParam("area", value, "all");
   const [areaCounts, setAreaCounts] = useState<[string, number][]>([]);
   const [viewMode, setViewMode] = useState<"list" | "map">("list");
   const [locStatus, setLocStatus] = useState<LocStatus>("idle");
@@ -102,6 +122,7 @@ export default function Businesses() {
 
   const loadPage = async (pageNum: number, append: boolean) => {
     setLoadingMore(true);
+    setLoadError(null);
     const from = pageNum * PAGE_SIZE;
     const to = from + PAGE_SIZE - 1;
     let query = supabase.from("businesses_explore_view").select("*", { count: "exact" });
@@ -113,7 +134,14 @@ export default function Businesses() {
       query = query.order("total_claims", { ascending: false }).order("id", { ascending: true });
     else query = query.order("created_at", { ascending: false }).order("id", { ascending: true });
     query = query.range(from, to);
-    const { data, count } = await query;
+    const { data, count, error } = await query;
+    if (error) {
+      setLoadError(() => () => { void loadPage(pageNum, append); });
+      setLoading(false);
+      setLoadingMore(false);
+      return;
+    }
+    setPage(pageNum);
     const mapped = ((data ?? []) as any[]).map(mapRow);
     setTotal(count ?? 0);
     setItems((prev) => (append ? [...prev, ...mapped] : mapped));
@@ -138,7 +166,8 @@ export default function Businesses() {
         .not("longitude", "is", null)
         .range(from, from + CHUNK - 1);
       query = applyFilters(query);
-      const { data } = await query;
+      const { data, error } = await query;
+      if (error) throw error;
       const chunk = (data ?? []) as any[];
       rows = rows.concat(chunk);
       if (chunk.length < CHUNK) break;
@@ -158,15 +187,20 @@ export default function Businesses() {
   useEffect(() => {
     if (viewMode !== "map") return;
     setLoading(true);
+    setLoadError(null);
     void loadGeoAll().then((rows) => {
       setMapItems(rows);
       setLoading(false);
+    }).catch(() => {
+      setLoadError(() => () => setRetryGeo((n) => n + 1));
+      setLoading(false);
     });
-  }, [viewMode, filterKey, debouncedQ]);
+  }, [viewMode, filterKey, debouncedQ, retryGeo]);
 
   useEffect(() => {
     if (sort !== "nearest" || !myPos) return;
     setLoading(true);
+    setLoadError(null);
     void loadGeoAll().then((rows) => {
       const withDist = rows
         .map((b) => ({ ...b, distanceKm: haversineKm(myPos.lat, myPos.lng, b.latitude!, b.longitude!) }))
@@ -176,12 +210,14 @@ export default function Businesses() {
       setTotal(withDist.length);
       setHasMore(false);
       setLoading(false);
+    }).catch(() => {
+      setLoadError(() => () => setRetryGeo((n) => n + 1));
+      setLoading(false);
     });
-  }, [sort, myPos, radius, filterKey, debouncedQ]);
+  }, [sort, myPos, radius, filterKey, debouncedQ, retryGeo]);
 
   const loadMore = () => {
     const next = page + 1;
-    setPage(next);
     void loadPage(next, true);
   };
 
@@ -236,6 +272,7 @@ export default function Businesses() {
         <input
           value={q}
           onChange={(e) => setQ(e.target.value)}
+          aria-label={t("explore.searchPlaceholder")}
           placeholder={t("explore.searchPlaceholder")}
           className="w-full pl-9 pr-4 py-3 rounded-xl border bg-card"
         />
@@ -258,6 +295,7 @@ export default function Businesses() {
         <div className="flex items-center gap-2 flex-wrap">
           <label className="text-xs font-semibold text-muted-foreground">{t("explore.area")}</label>
           <select
+            aria-label={t("explore.area")}
             value={area}
             onChange={(e) => setArea(e.target.value)}
             className="px-3 py-1.5 rounded-lg border bg-card text-xs font-medium"
@@ -318,16 +356,18 @@ export default function Businesses() {
         </div>
       )}
 
-      {sort === "nearest" && locStatus === "denied" && (
+      {locStatus === "denied" && (
         <p className="text-xs text-amber-600 bg-amber-50 dark:bg-amber-950/30 rounded-lg p-2">
           {t("explore.locationDenied")}
         </p>
       )}
-      {sort === "nearest" && locStatus === "unsupported" && (
+      {locStatus === "unsupported" && (
         <p className="text-xs text-muted-foreground bg-muted rounded-lg p-2">{t("explore.locationUnsupported")}</p>
       )}
 
+      {loadError && <RequestErrorState onRetry={loadError} />}
       {viewMode === "map" ? (
+        loading ? <LoadingState /> : loadError ? null :
         <BusinessMapView businesses={mapItems} />
       ) : loading ? (
         <div className="grid gap-4">
@@ -335,7 +375,7 @@ export default function Businesses() {
             <BusinessCardSkeleton key={i} />
           ))}
         </div>
-      ) : filtered.length === 0 ? (
+      ) : loadError && filtered.length === 0 ? null : filtered.length === 0 ? (
         <p className="text-sm text-center py-12 text-muted-foreground">
           {sort === "nearest" ? t("explore.noResultsRadius", { r: radius }) : t("explore.noResults")}
         </p>
