@@ -293,10 +293,19 @@ export function routeVi(doc: ViDoc): Route {
   return { top, score: s, why, margin };
 }
 
+// Chỉ nhận lời mở đầu độc lập. “Đổi chủ đề nhóm chat” vẫn là câu hỏi về app.
+const switchLead = /^(?:(?:lomi(?: ơi)?|bạn ơi)[, ]+)?(?:(?:thôi|giờ|bây giờ|ok|okie)[, ]+)?/iu;
+const switchSpeaker = /^(?:cho )?(?:anh|chị|em|mình|tôi|tớ|tui|cháu|con|a|e) (?:(?:muốn|xin|cần) )?(?!bỏ )/iu;
+const subjectChange = /^(?:(?:đổi|chuyển)(?: sang)? (?:đề tài|chủ đề)(?: khác)?|(?:hỏi|nói|sang|chuyển sang|đổi sang) (?:chuyện|việc|vấn đề|chủ đề|đề tài|câu(?: hỏi)?) khác|chuyện khác(?: hoàn toàn)?|bỏ qua(?: chuyện (?:nhà|đó|này|kia|cũ))?|bỏ (?:chuyện|chủ đề|vụ) (?:đó|này|kia|cũ|app)|bỏ đi|bỏ bài đi)(?: đi)?(?: nha| nhé| ạ)?$/iu;
+
 /** null nếu chưa yêu cầu đổi đề tài, chuỗi rỗng nếu chưa nêu đề tài mới. */
 export function topicSwitch(text: string): string | null {
-  const m = text.normalize("NFC").trim().match(/^(?:(?:thôi|giờ|ok|okie)[, ]+)?(?:bỏ qua(?: chuyện (?:nhà|đó|này|kia|cũ))?|bỏ (?:chuyện|chủ đề|vụ) (?:đó|này|kia|cũ|app)|bỏ đi|bỏ bài đi|chuyển (?:đề tài|chủ đề)|(?:nói )?chuyện khác(?: hoàn toàn)?|đổi (?:chủ đề|đề tài))(?: đi)?(?: nha| nhé| ạ)?(?:\s*[,.:!;…]+\s*([\s\S]*))?$/iu);
+  const body = text.normalize("NFC").trim().replace(switchLead, "");
+  const sep = body.search(/[,.:!;…\n]/u);
+  const lead = (sep < 0 ? body : body.slice(0, sep)).trim().replace(switchSpeaker, "");
+  if (!subjectChange.test(lead)) return null;
+  const question = sep < 0 ? "" : body.slice(sep).replace(/^[,.:!;…\s]+/u,"");
   // Một nút “Bỏ qua” đơn lẻ có thể chỉ bỏ qua bước hiện tại.
-  if (!m || /^bỏ qua[.!]*$/iu.test(m[0])) return null;
-  return (m[1] ?? "").trim();
+  if (!question && /^bỏ qua$/iu.test(lead)) return null;
+  return question;
 }

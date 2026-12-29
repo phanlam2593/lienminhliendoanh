@@ -657,3 +657,9 @@ Trên nền 76909c0c, nhóm 25 gợi ý × 2 ngữ cảnh từ 42/50 lên 50/50 
 `requestedClause` nhận hai thứ tự vế, giữ nguyên lời báo sự cố và câu có nhiều ý chưa rõ. Tín hiệu bệnh dùng bản chuẩn hoá của vế được chọn. Kiểm tra an toàn vẫn đọc toàn câu.
 
 Trên 16 cặp lượt tự soạn trong lomiContrast, tách vế đúng tăng từ 2 lên 16, trả lời đúng mảng và không lẫn chủ đề bị từ chối tăng từ 10 lên 16. Đây là kiểm thử hồi quy, không phải ước lượng trên người dùng thật. Toàn dự án có 463 ca lỗi trong 4 tệp khi chạy song song, bắt đầu bằng timeout. Chạy lại 4 tệp tuần tự với timeout 120 giây và retry 2 đạt 806, bỏ qua 9. Tổng hợp không đếm trùng đạt 6.143, bỏ qua 84. TypeScript và build đạt.
+
+### Đổi chủ đề và đổi người trong hội thoại
+
+`topicSwitch` tách lời gọi, người xưng và yêu cầu chuyển chủ đề trước dấu phân cách. `send` giữ nguyên tin hiển thị và dùng phần nội dung mới để xác định người bệnh. `patientRole` xử lý thêm các cụm chuyển người và thời gian. Không dùng lời đổi chủ đề để bỏ qua kiểm tra an toàn.
+
+Trong lomiBoundary.test.tsx, 6/6 lượt hỏi mơ hồ sau Tarot được hỏi lại (trước 0/6). 30/30 lượt qua 5 mảng trả lời đúng theo tiêu chí kiểm thử và ghi ranh giới ngữ cảnh (trước 0/30 ghi ranh giới, nhiều câu vẫn trả lời đúng). Đổi người từ mẹ sang bản thân đạt 6/6 thay vì 1/6. Đây là số liệu hồi quy tự soạn, không phải thống kê người dùng. Toàn bộ 6.220 đạt, bỏ qua 84 với retry 2, timeout mặc định 120 giây. TypeScript và build đạt.
