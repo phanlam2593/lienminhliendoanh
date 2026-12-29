@@ -1,8 +1,8 @@
 # Công việc hiện tại
 - [x] Đo baseline turnbench và bốn benchmark; cố định 300 lượt chấm nội bộ (291 đầu vào khác nhau), tách dev/holdout.
 - [x] Mốc phân vai → ViTurn → chọn lời đáp: 184 test nhóm đạt, dev 150/150, chat 10 lượt ở 390/1280px đạt; không đổi UI.
-- [ ] Xác nhận bản sửa giữ mạch tình cảm sau regression; hoàn tất đo final, production build, offline, báo cáo và commit.
-- [ ] Chờ Kir quyết định riêng test Sao chép cũ không khớp UI baseline; không tự đổi kỳ vọng hoặc UI. Không publish.
+- [ ] Hoàn tất kiểm tra trên source mới 4886f603 (PR #3): regression không retry, các bộ đo cố định, build, offline và báo cáo trước/sau.
+- [x] Kir chọn giữ nguyên test Sao chép; không đổi kỳ vọng. Source PR #3 đã sửa thao tác chép, đang kiểm tra lại cùng toàn bộ regression. Không publish.
 - [x] Xác nhận 8f4951c6; lập bảng luồng dữ liệu Lomi (trên máy / gửi máy chủ / ai xem / cách xoá).
 - [x] Che email và dãy số dài trước khi câu chat rời máy; tách lựa chọn giao diện theo tài khoản; sửa lời mô tả riêng tư cho đúng hành vi.
 - [x] Test hồi quy, thử đổi tài khoản / làm mới / mất mạng / xoá lịch sử bằng tài khoản giả lập; build và offline trên bản mới.

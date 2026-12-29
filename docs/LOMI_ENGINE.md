@@ -630,3 +630,9 @@ Kết quả trên nhánh trước → sau, không sửa bộ chấm:
 Danh mục câu hỏi tiếp theo lấy từ SCENE_NEXT và INTENTS. Khi chọn hoặc gõ lại một nhãn có trong danh mục, Lomi dùng hành động draw với nguyên câu hỏi sau tiền tố, giữ mốc thời gian và vẫn đi qua kiểm tra an toàn. Các câu ngoài danh mục tiếp tục qua luồng hiểu thông thường. Nhãn hồ sơ cũ được nối với câu hỏi giấy tờ chuyến đi để tránh nhập nhằng với hồ sơ y khoa.
 
 Trên 29c71b43, bấm câu 3–6 tháng trả lời hỏi lại thay vì trải bài. Sau sửa đã kiểm tra cả bấm và gõ sau FAQ giá xe, cùng 44 nhãn khác nhau ở hai ngữ cảnh trong React/jsdom. Regression đạt 6.018 test, 84 bỏ qua, TypeScript và build đạt. Kết quả này chưa xác nhận trên production.
+
+### Kiểm tra source sau đồng bộ PR #3
+
+Ngày 29/12, source đã đồng bộ đến `4886f603` (merge PR #3), gồm các phần tiếp nối ở trên. Không tự merge hay viết lại các thay đổi GitHub. Các kết quả của tác vụ cũ không được dùng để khẳng định bản HEAD mới đã đạt: đang chạy lại toàn bộ regression **không retry**, bộ đo cố định và production build trên source này. Đối chứng trình duyệt chat mười lượt ở 390/1280px đã đạt, không lỗi runtime hay gọi AI trong các ca giả lập.
+
+Kir xác nhận giữ nguyên test Sao chép. Test không được đổi kỳ vọng; source GitHub đã thay thao tác chép nhanh để giữ nút truy cập và nhãn khi chạm. Kết quả hai test Sao chép trong đợt kiểm tra nhóm trước đã đạt; trạng thái đầy đủ của HEAD mới phải lấy từ lượt regression mới.
