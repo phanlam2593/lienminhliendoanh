@@ -636,3 +636,12 @@ Trên 29c71b43, bấm câu 3–6 tháng trả lời hỏi lại thay vì trải 
 Ngày 29/12, source đã đồng bộ đến `4886f603` (merge PR #3), gồm các phần tiếp nối ở trên. Không tự merge hay viết lại các thay đổi GitHub. Các kết quả của tác vụ cũ không được dùng để khẳng định bản HEAD mới đã đạt: đang chạy lại toàn bộ regression **không retry**, bộ đo cố định và production build trên source này. Đối chứng trình duyệt chat mười lượt ở 390/1280px đã đạt, không lỗi runtime hay gọi AI trong các ca giả lập.
 
 Kir xác nhận giữ nguyên test Sao chép. Test không được đổi kỳ vọng; source GitHub đã thay thao tác chép nhanh để giữ nút truy cập và nhãn khi chạm. Kết quả hai test Sao chép trong đợt kiểm tra nhóm trước đã đạt; trạng thái đầy đủ của HEAD mới phải lấy từ lượt regression mới.
+
+
+### Chốt kiểm tra PR #3 — 29/12/2026
+
+Source `4886f603`: regression không retry đạt **6.018 test, 0 lỗi, 84 bỏ qua**; 176 file đạt, 2 file bỏ qua. `lomiCopy` đạt 2/2, giữ nguyên kỳ vọng theo Kir. Dev và holdout nội bộ đạt 150/150 mỗi phần; turnscope 60/60, support 52/52, speaker 44/44, subset 32/32. Turnbench độc lập vẫn 96/135 đúng lớp, 25/135 sai trả thẳng (7/135 sau loại yêu cầu nhập dấu), 5/7 hỏi lại hợp lý, 29/31 nhớ mạch: không có cải thiện điểm độc lập.
+
+TypeScript/build đạt; còn cảnh báo chunk lớn. Offline chạy trên đúng gói build cuối đạt: trả lời và chọn góp ý đúng người, refresh giữ lịch sử, trang lazy đã cache, kết nối lại giữ dữ liệu; 98 mục precache/16.125.893 byte, không lỗi runtime/AI trong ca giả lập. JS chính giữ 958.230 byte; tổng JS 14.836.070 → 14.846.029 byte (+0,067%).
+
+Báo cáo đầy đủ trong Files: ilomi-lomi-engine-20261229.md, có bảng trước/sau và giới hạn từng phép đo. Bộ nội bộ là 300 lượt chấm/291 đầu vào khác nhau, không phải bộ độc lập bên ngoài. Chưa đo đầy đủ đúng nội dung y khoa/Tarot, độ tự tin, hỏi lại thừa và khử lặp; chưa thử điện thoại thật. Không publish, deploy, thay database/RLS/auth hoặc bật AI.
