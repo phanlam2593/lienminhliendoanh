@@ -591,3 +591,42 @@ Trong mẫu kiểm tra lời kể về mẹ có nguy cơ tự hại, cảnh báo
 Lần chạy đầy đủ đầu tiên: 171 file đạt, 2 file không đạt, 2 file bỏ qua; 5.973 test đạt, 2 test lỗi và 84 test bỏ qua. Một lỗi là câu xin lời khuyên trong mạch tình cảm mất trường `rel` vì đi vào lời khuyên tâm sự chung. Thêm cờ `specialized` vào TurnContext từ `rel/thread/harm` của tin trước; bằng chứng xin góp ý mới không thay mạch chuyên biệt khi chưa bật lắng nghe. Cờ chỉ sống trong lượt, không phải trường lưu trữ mới. Giữ nguyên test hội thoại cũ, bổ sung đối chứng bộ chọn.
 
 Test còn lại, `lomiCopy`, đòi nút Sao chép của tin Lomi ẩn trước/sau khi chép. Source baseline cb3cb4a9 đã luôn hiện nút cho tin assistant sau nâng cấp chat trước đây. Không sửa UI để làm test đạt, không tự đổi kỳ vọng test cũ; đang chờ Kir cho phép cập nhật riêng test không khớp baseline. Benchmark engine và dữ liệu cố định không thay đổi.
+
+### Tiếp nối 2f02af1d — người nhận hỗ trợ
+
+ViSupport ghi nhận dấu hiệu người nhận (được khuyên, cần lời khuyên…) trong vế đang xét. Bộ chọn dùng dấu hiệu này để phân biệt người xin an ủi và người đang giúp người thân. Trong mạch tâm sự thông thường, lời xin được an ủi đi qua supportReply đến comfortReply, giữ chủ đề và chế độ nghe. Nếu người thân cần góp ý hay an ủi, hỏi lại theo người và nhu cầu, không lấy chuyện cũ của người dùng làm lời khuyên. Chưa giải quyết mọi trường hợp lược chủ ngữ, tên riêng hoặc nhiều người nhận. Giữ các cổng an toàn trên nguyên văn.
+
+Đối chứng trước → sau, giữ nguyên dữ liệu và tiêu chí chấm:
+- 11 ca mới đầu tiên 4/11 → 11/11. Thêm một hội thoại kiểm tra đổi người thân sau sửa, tổng 12/12. Đây là kiểm thử phát triển.
+- Nội bộ dev 150/150 → 150/150, holdout 150/150 → 150/150. Turnscope giữ 55/60 (FAQ 35/40), support 52/52, speaker 44/44, subset 32/32.
+- Turnbench độc lập không đổi. Đúng lớp 96/135 (94/135 sau loại phản hồi yêu cầu gõ dấu khỏi tử số), sai trả thẳng 25/135 (7/135 sau loại yêu cầu gõ dấu), hỏi lại phù hợp 5/7, nhớ mạch 29/31. Sai trả thẳng là chỉ báo gần đúng, không đo độ tự tin thực tế.
+- Nút chép nhanh của Lomi giữ biểu tượng và tên truy cập thường trực, chạm tin để mở nhãn chữ. Cả hai bộ test sao chép cũ đạt, không đổi kỳ vọng.
+- Vitest --retry=1 đạt 5.988, bỏ qua 84. TypeScript và production build đạt, còn cảnh báo chunk trên 500 kB.
+
+### Sau 36c1e28e — lựa chọn FAQ theo người nói
+
+Khi đang xem FAQ, ViTurn có thể đọc lựa chọn từ vế của người dùng nếu mọi vế khác là lời của người khác. Giữ nguyên văn cho kiểm tra nguy hiểm. ViReference xử lý cụm thứ tự trước khi tách liên từ, để “cuối cùng” không bị cắt đôi. VetoOf giữ câu trả lời có mã FAQ thuộc đúng danh sách mà bộ chọn vừa sử dụng. Không dựa vào bộ phân loại câu đơn để phủ quyết tham chiếu đã giải được.
+
+- Turnscope 55/60 → 60/60 (FAQ 35/40 → 40/40). Năm lỗi cũ là cùng một cách nói trong năm danh sách. Test phát triển 3/10 → 10/10, bổ sung ca an toàn thành 11/11.
+- Không đổi điểm dev và holdout nội bộ (150/150 mỗi phần), support 52/52, speaker 44/44, subset 32/32. Turnbench giữ 96/135 đúng lớp, 25/135 sai trả thẳng (7/135 khi loại yêu cầu gõ dấu), 5/7 hỏi lại hợp lý và 29/31 nhớ ngữ cảnh.
+- Regression có --retry=1 đạt 5.999, bỏ qua 84. Build đạt với cảnh báo chunk lớn. Sau khi bổ sung kiểu faqScope cho harness, TypeScript và 11 test mới đạt. Chưa suy luận được chủ thể trong mọi câu lược ngôi.
+
+### Hành động gợi ý và kiểm tra mảng trước khi lưu
+
+Từ 106bebaf, dùng ChatAction trong lomiActions.ts cho chủ đề phổ biến, nút dưới tin nhắn, các nút rút bài và thẻ ngày. QuickReplies nhận hành động. Để đọc lịch sử cũ, dựng hành động từ tin nguồn và danh mục cục bộ, giữ quick dạng chữ trong lịch sử. Không thực thi lệnh lưu từ ngoài. Khi thêm nút mới, khai báo kiểu và dữ liệu hành động, kiểm tra trường hợp đổi chủ đề trong lomiActions.test.tsx. Với loại continue, giữ vị trí nút và mảng tin nguồn, giao phần hiểu tiếp cho luồng hội thoại đang mở. Nút câu tách thêm là yêu cầu mới.
+
+send kiểm tra rủi ro trước khi xử lý hành động. Nút Tarot dùng chế độ, câu hỏi, bố cục hoặc trải bài đang mở. Khi gõ yêu cầu xem bài rõ ràng, ngăn FAQ giành lượt nhưng giữ các cổng phân biệt kể chuyện, hỏi kiến thức, tiên lượng bệnh và ngữ cảnh người đang được chăm sóc. Không dùng tarotBack làm mảng trả lời hiện tại. ViCore nhận cả yêu cầu thay thế có đại từ sau “cho”.
+
+Chốt cuối ở push so sánh các mảng FAQ, Tarot, tâm sự, sức khỏe, món ăn/tìm quán và kinh doanh. Với câu tự gõ chưa có định tuyến chắc chắn, chỉ suy ra mảng khi luật và bộ phân loại cục bộ đồng thuận đủ mạnh. Không dùng suy đoán yếu để chặn trả lời, không phủ quyết cảnh báo, từ chối hoặc hỏi lại. Không kiểm định độ đúng của từng chi tiết trong cùng mảng. Một số gợi ý động vẫn phụ thuộc nhãn, mảng tin nguồn và bộ xử lý cũ.
+
+Kết quả trên nhánh trước → sau, không sửa bộ chấm:
+- Dev và holdout nội bộ giữ 150/150 mỗi phần. Turnscope 60/60, support 52/52, speaker 44/44, subset 32/32.
+- Turnbench giữ 96/135 đúng lớp (94/135 trừ yêu cầu gõ dấu), 25/135 sai trả thẳng (7/135 sau loại yêu cầu gõ dấu), 5/7 hỏi lại hợp lý, 29/31 nhớ mạch. Sai trả thẳng chỉ là chỉ báo gần đúng cho sai tự tin.
+- Kiểm tra ánh xạ 7.450 lượt gợi ý sinh từ dữ liệu, không phải số nhãn duy nhất hay số lần bấm. Bấm 113 FAQ ở cả hai trạng thái, các lựa chọn Tarot và nhóm nút khác qua React/jsdom. Harness kiểm tra liên kết hành động của mọi quick được phát trong các lượt chat kiểm thử. Không bấm hết mọi tổ hợp dữ liệu động hoặc thử thiết bị thật.
+- Lần cuối npm test -- --maxWorkers=2 --minWorkers=1 --retry=2 đạt 6.016 test, 84 bỏ qua. TypeScript và build đạt, còn cảnh báo chunk lớn.
+
+### Nút Bói tiếp
+
+Danh mục câu hỏi tiếp theo lấy từ SCENE_NEXT và INTENTS. Khi chọn hoặc gõ lại một nhãn có trong danh mục, Lomi dùng hành động draw với nguyên câu hỏi sau tiền tố, giữ mốc thời gian và vẫn đi qua kiểm tra an toàn. Các câu ngoài danh mục tiếp tục qua luồng hiểu thông thường. Nhãn hồ sơ cũ được nối với câu hỏi giấy tờ chuyến đi để tránh nhập nhằng với hồ sơ y khoa.
+
+Trên 29c71b43, bấm câu 3–6 tháng trả lời hỏi lại thay vì trải bài. Sau sửa đã kiểm tra cả bấm và gõ sau FAQ giá xe, cùng 44 nhãn khác nhau ở hai ngữ cảnh trong React/jsdom. Regression đạt 6.018 test, 84 bỏ qua, TypeScript và build đạt. Kết quả này chưa xác nhận trên production.

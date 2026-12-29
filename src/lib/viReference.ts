@@ -37,7 +37,10 @@ export function resolveReference(text: string, size: number, selected?: number) 
 // nếu một toán hạng chứa dữ kiện ngoài ngữ pháp tham chiếu.
 export function resolveSelection(text: string, size: number, selected?: number, prior?: number[]): number[] | "ask" | undefined {
   if (size < 2 || text.length > 240) return;
-  const n = text.normalize("NFC").toLowerCase().trim().replace(/[.!?…]+$/u,"").replace(/\s+/gu," ");
+  // Giữ cụm thứ tự nguyên nghĩa trước khi tách liên từ “cùng”.
+  const n = text.normalize("NFC").toLowerCase().trim().replace(/[.!?…]+$/u,"").replace(/\s+/gu," ")
+    .replace(/(^| )cuối cùng(?= |,|$)/gu, "$1cuối")
+    .replace(/(^| )đầu tiên(?= |,|$)/gu, "$1đầu");
   // “Còn lại” lấy phần bù của lần chọn gần nhất trong đúng danh sách.
   const universe = Array.from({length:size},(_,i)=>i);
   const rest = /^(?:(?:cho|giúp|xin|mình|tôi|em|anh|chị|tớ|tui|muốn|chọn|xem|hỏi|lấy|giải thích|còn) )*(?:những |các )?(?:mục|phần|ý|câu|lựa chọn) (?:còn lại|khác)(?: thì sao| nữa)?(?: nhé| ạ| đi| nha)?$/u;
@@ -51,7 +54,7 @@ export function resolveSelection(text: string, size: number, selected?: number, 
   const [include, exclude, extra] = n.split(/,? (?:ngoại trừ|trừ|bỏ qua) /u);
   if (extra !== undefined) return;
   const every = all.exec(include);
-  if (!every && !/(?:^| )(?:mục|phần|ý|câu|thứ|số)(?= |$)/u.test(include)) return;
+  if (!every && !/(?:^| )(?:mục|phần|ý|câu|thứ|số|cái|lựa chọn|phương án)(?= |$)/u.test(include)) return;
   const read = (phrase:string) => {
     const parts = phrase.split(/(?:, *| +)(?:(?:và|với|cùng|rồi(?: đến)?|hoặc|hay) +)|, */u);
     const indexes = new Set<number>();

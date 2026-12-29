@@ -139,7 +139,7 @@ export function requestedClause(text: string): string {
   if (/^(?:(?:mình|tôi|em|anh|chị|tui) )?(?:nào có|đâu có) (?:bị )?[^?]+$/iu.test(first) &&
       /^(?:mình|tôi|em|anh|chị|tui|chỉ|mà|nhưng)\s/iu.test(rest)) return rest;
   if (!/^(?:(?:mình|tôi|em|anh|chị|tui|a|e)\s+)?(?:đừng|thôi khỏi|khỏi|(?:không|ko|k|chẳng)(?: cần| muốn)?)\s+(?:chỉ|hướng dẫn|hỏi|bàn|nói|tìm|xem|bói|nhắc|tư vấn)(?!\p{L})/iu.test(first)) return text;
-  return /^(?:mà |nhưng )?(?:(?:mình|tôi|em|anh|chị|tui|a|e) )?(?:chỉ )?(?:cần|muốn|hỏi|tìm|nhờ|giúp|cho hỏi|hãy)\s/iu.test(rest) ? rest : text;
+  return /^(?:mà |nhưng )?(?:(?:mình|tôi|em|anh|chị|tui|a|e) )?(?:chỉ )?(?:cần|muốn|hỏi|tìm|nhờ|giúp|cho (?:(?:mình|tôi|em|anh|chị|tớ|tui|a|e) )?hỏi|hãy)\s/iu.test(rest) ? rest : text;
 }
 
 export function mainClause(text: string): string {

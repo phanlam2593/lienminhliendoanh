@@ -19,6 +19,7 @@ import { useGoBack } from "@/lib/navigation";
 import { ArrowDown, ArrowLeft, BriefcaseBusiness, ChefHat, CircleHelp, Copy, Flag, MapPinned, MessageCircleHeart, RotateCcw, Send, Smartphone, Smile, Sparkles, Stethoscope, Volume2, VolumeX } from "lucide-react";
 import { useLomiChatScroll } from "@/hooks/useLomiChatScroll";
 import { LomiReplyBody } from "@/components/LomiReplyBody";
+import { nextReadingAction, agreedIntent, conflicts, DAY3_ASK, quickAction, replyDomain, topicAction, type ChatAction } from "@/lib/lomiActions";
 import { loadTopTopics, topicHit, type Topic } from "@/lib/lomiTopics";
 import { speak, hasNameLetter } from "@/lib/lomiAddress";
 import { supabase } from "@/integrations/supabase/client";
@@ -75,7 +76,7 @@ import {
   situationContext,
 } from "@/lib/lomiMemory";
 import { DISHES, detectDish, detectSearch, runDishSearch, runSearch, suggestDishes, type DishWant, type PlaceCard, type SearchIntent } from "@/lib/lomiSearch";
-import { UMBRELLA, renderUmbrella, type MedReply, type MedTopic, findMedTopicId as findMedId, foodDisplay, foodFollowPhrase, foodPhrase, foodSyn, foodRetryPhrase, foodReverseAsk, matchFood, hasQuestion, isSelfStatement, loadAllMedTopics, loadMedTopic, nameAsTyped, parseMedAsk as parseMedAsk0, aspectOf as medAspectOf, childCardOf, symptomViewId, renderFoodAcross, renderMed, withGroupNote, withRedFlags, displayName as medName, medKindOf, trimRepeatedNotes, medNameOfId } from "@/lib/lomiMed";
+import { medOptions, UMBRELLA, renderUmbrella, type MedReply, type MedTopic, findMedTopicId as findMedId, foodDisplay, foodFollowPhrase, foodPhrase, foodSyn, foodRetryPhrase, foodReverseAsk, matchFood, hasQuestion, isSelfStatement, loadAllMedTopics, loadMedTopic, nameAsTyped, parseMedAsk as parseMedAsk0, aspectOf as medAspectOf, childCardOf, symptomViewId, renderFoodAcross, renderMed, withGroupNote, withRedFlags, displayName as medName, medKindOf, trimRepeatedNotes, medNameOfId } from "@/lib/lomiMed";
 import { coughFocusReply, feverFocusReply, sleepTeaReply } from "@/lib/lomiFolk";
 import { recordStuck, type StuckKind } from "@/lib/lomiStuckLog";
 import { meaningChips } from "@/lib/lomiMeaning";
@@ -253,6 +254,7 @@ function setShortPref(uid: string, on: boolean) {
 // local = câu hỏi/đáp trả lời ngay trên máy từ danh sách soạn sẵn (lomiFaq) — không gọi AI, không tính lượt,
 // và không gửi kèm làm ngữ cảnh khi gọi AI. ask = câu gốc (để bấm "Hỏi Lomi AI" nếu muốn hỏi sâu hơn).
 type Msg = {
+  splitQuestion?: string;
   startsTopic?: boolean;
   role: "user" | "assistant";
   content: string;
@@ -392,7 +394,7 @@ const healthOf = (m?: Msg): HealthCtx | undefined => m?.health ?? (m?.heart === 
 const AI_ENABLED = false;
 // Trải 3 lá theo buổi cho hôm nay (nút dưới lá bài hôm nay).
 const DAY3_Q = "Hôm nay của mình sẽ thế nào?";
-const DAY3_ASK = "Bói 3 lá: hôm nay của mình sẽ thế nào?";
+
 // Hỏi nối sau khi bói ("thế còn công việc thì sao") → câu hỏi chuẩn theo chủ đề.
 const FOLLOW_TOPIC_Q: Record<string, string> = {
   love: "Tình cảm của mình thời gian tới thế nào?",
@@ -493,16 +495,17 @@ function RichText({ text }: { text: string }) {
 }
 
 /** Chip trả lời nhanh dưới tin nhắn của Lomi — bấm = gửi đúng chữ đó như tự gõ. */
-function QuickReplies({ items, onPick }: { items: string[]; onPick: (v: string) => void }) {
+function QuickReplies({ items, onPick }: { items: ChatAction[]; onPick: (v: ChatAction) => void }) {
   return (
     <div className="flex flex-wrap gap-2 mt-2 max-w-full">
-      {items.map((q) => (
+      {items.map((q, index) => (
         <button
-          key={q}
+          key={index}
+          data-quick={index} data-intent={q.intent} data-action={q.kind}
           onClick={() => onPick(q)}
           className="min-h-10 text-[13px] text-left px-3 py-2 rounded-2xl border border-primary/30 text-primary bg-background break-words [overflow-wrap:anywhere] hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring transition-colors"
         >
-          {q}
+          {q.label}
         </button>
       ))}
     </div>
@@ -661,6 +664,10 @@ export function AiChat({
   const boundary = history.map((m) => !!m.startsTopic).lastIndexOf(true);
   let msgs = boundary < 0 ? history : history.slice(boundary);
   let topicMessage: string | undefined;
+  // Same lifetime as msgs: this render's dispatch, never the next conversation.
+  let expected: ChatAction["intent"] = "unknown";
+  let inferred: ChatAction["intent"] = "unknown";
+  let reserveReading = false;
   // Nút ⁉️ (01/10): tin Lomi đang được báo cáo (vị trí trong msgs).
   const [fbIdx, setFbIdx] = useState<number | null>(null);
   // 27/11 tối (Kir duyệt): AI tự bật, không hỏi đồng ý — lần đầu Lomi nhờ AI trả lời thì báo một lần (chỉ nút OK).
@@ -796,6 +803,11 @@ export function AiChat({
     if (looksEnglish(rawNow)) return null;
     // Giữ đúng câu người dùng chọn trong danh sách hướng dẫn.
     if (reply.faqId && (exactFaq(rawNow) ?? specificFaq(rawNow))?.id === reply.faqId) return null;
+    // Bộ chọn đã giải tham chiếu theo menu. Bộ phân loại câu đơn
+    // không có menu nên không thể đánh giá lại lựa chọn này.
+    const menu = prevA?.routed === "faq-pair" ? prevA.quick : prevA?.faqScope;
+    if (reply.faqId && menu && reply.faqScope === menu &&
+        menu.some(label => exactFaq(label)?.id === reply.faqId)) return null;
     if (reply.routed === "faq-pair") return null;
     const ctV = rawNow.trim().split(/\s+/).length <= 40 ? readVi(rawNow).sig.classification() : null;
     const curV = layerOf(reply as unknown as Record<string, unknown> & { content: string });
@@ -854,7 +866,7 @@ export function AiChat({
 
   const push = (add: Msg[]) => {
     // 04/12 tối: phủ quyết mảng (vetoOf ở trên) — một lượt hỏi đáp [câu người dùng, câu Lomi] của lượt đang xử lý
-    if (!vetoBusyRef.current && add.length === 2 && add[0].role === "user" && add[1].role === "assistant" && rawRef.current && !routeAltRef.current?.alt) {
+    if (expected === "unknown" && !reserveReading && !vetoBusyRef.current && add.length === 2 && add[0].role === "user" && add[1].role === "assistant" && rawRef.current && !routeAltRef.current?.alt) {
       const prevV = [...msgs].reverse().find((m) => m.role === "assistant");
       const lastV = msgs[msgs.length - 1];
       const vt = lastV && lastV.role === "assistant" && lastV !== prevV ? null : vetoOf(rawRef.current, add[0].content, add[1], prevV);
@@ -899,11 +911,23 @@ export function AiChat({
       const fi = add.findIndex((m) => m.role === "assistant");
       add = add.map((m, i) => (i === fi && !/^(🚨|⚠️)/u.test(m.content) ? { ...m, content: `${em}\n\n${m.content}` } : m));
     }
+    // Last check after veto/rewrites. Never suppress a warning, refusal or urgent reply.
+    const target = reserveReading && add.some(m=>m.faqId || m.routed==="faq-pair")
+      ? "tarot" : expected === "unknown" ? inferred : expected;
+    if (target !== "unknown" && !riskRef.current?.any && !em && add.some(m => m.role === "user")) {
+      add = add.map(m => {
+        if (m.role !== "assistant" || isSafetyReply(m) || m.risk || m.routed?.startsWith("refuse") ||
+            (expected==="unknown" && (m.thread || m.about || m.pal || m.tarotGate || m.patient)) ||
+            !conflicts(target,replyDomain(m))) return m;
+        return {role:"assistant",local:true,routed:"intent-clarify",
+          content:en ? "Could you clarify what you want to ask?" : "Lomi chưa chắc hiểu đúng ý. Bạn nói rõ hơn điều muốn hỏi nhé?"};
+      });
+    }
     const sp = splitRef.current;
     if (sp && add.some((m) => m.role === "assistant")) {
       splitRef.current = null;
       const li = add.map((m) => m.role).lastIndexOf("assistant");
-      add = add.map((m, i) => (i === li ? { ...m, content: `${m.content}\n\n💬 Còn ý “${sp}” — bấm nút bên dưới để Lomi trả lời tiếp nha.`, quick: [sp, ...(m.quick ?? []).slice(0, 2)] } : m));
+      add = add.map((m, i) => (i === li ? { ...m, content: `${m.content}\n\n💬 Còn ý “${sp}” — bấm nút bên dưới để Lomi trả lời tiếp nha.`, splitQuestion: sp, quick: [sp, ...(m.quick ?? []).slice(0, 2)] } : m));
     }
     const original = topicMessage;
     if (original) add = add.map((m) => m.role === "user" ? { ...m, content: original, startsTopic: true } : m);
@@ -983,7 +1007,8 @@ export function AiChat({
     //   • đang nói dở chuyện một người ốm (mạch chăm người ốm còn đó, hoặc Lomi vừa từ chối một câu hỏi y khoa) thì câu hỏi chung chung
     //     về "sắp tới" cũng là hỏi bệnh → không trải bài; câu khác ("nên làm gì cho mẹ vui") bói được, mở bài bằng giọng trầm.
     const lastM = msgs[msgs.length - 1];
-    const sick = carryRef.current?.thread?.kind === "care" || (lastM?.role === "assistant" && lastM.tarotGate === "medical");
+    const sick = carryRef.current?.thread?.kind === "care" || (lastM?.role === "assistant" &&
+      (lastM.tarotGate === "medical" || (expected === "tarot" && lastM.thread?.kind === "care")));
     // (12/11: "Đừng bói sức khỏe, rút bài giúp mình xem công việc tháng tới thôi" — vế sức khoẻ đã bị gạt đi, câu hỏi thật là công việc)
     const NEG_MED = /(?:^|[\s,;.])(?:đừng|không|ko|khỏi|thôi|chẳng)\s+(?:cần\s+)?(?:bói|xem|coi|hỏi)(?:\s+về)?\s+(?:sức\s+kh(?:oẻ|ỏe|oe)|bệnh(?:\s+tật)?)[^,.;]*[,.;]?/giu;
     const negMed = new RegExp(NEG_MED.source, "iu").test(asked);
@@ -2429,16 +2454,10 @@ export function AiChat({
     lomiSound("pop");
   };
   // Bấm gợi ý / chủ đề hot → hiện như tin nhắn của mình trong cùng khung chat rồi Lomi trả lời bên dưới.
-  const pickSuggest = (key: string, label: string, prompt?: string) => {
+  const pickSuggest = (action: ChatAction) => {
     setShowTop(false);
     setShowStickers(false);
-    if (key === "tarot") return askTarot(label);
-    if (key === "heart") return askHeart(label);
-    if (key === "biz") return askBiz(label);
-    if (key === "app") return void send("📱 Hỏi về app");
-    if (key === "food") return void send("🍜 Hôm nay ăn gì?");
-    if (key === "health") return void send("🩺 Sức khoẻ");
-    return void send(prompt ?? label);
+    void send(action);
   };
   const openTop = () => {
     setShowTop((v) => !v);
@@ -2489,12 +2508,29 @@ export function AiChat({
     return localReply(asked, { role: "assistant", content: res.text, local: true, places: res.places, quick: res.quick, dish: d.id, avoidIds, ...(place ? { dishPlace: place } : {}) });
   };
 
-  const send = async (text: string, forceAi0 = false, ro?: { show: string; kind?: RouteKind; alt?: string }) => {
+  const chooseBusiness = (q:string,ctx:BizCtx,tp?:BizTopic | null) => {
+    if (tp) return bizReply(q, ctx, tp);
+    const n = nounFor(ctx.type, ctx.noun);
+    return localReply(q, {
+      role: "assistant",
+      content: `${n.charAt(0).toUpperCase() + n.slice(1)} hả, hay quá! Bạn muốn Lomi gợi ý về chuyện gì nè? Chọn bên dưới, hoặc kể tự nhiên kiểu “buổi sáng vắng khách quá” cũng được nha 😊`,
+      local: true,
+      biz: ctx,
+      bizTopicPick: true,
+      quick: TOPIC_CHIPS,
+    });
+  };
+
+  const send = async (input: string | ChatAction, forceAi0 = false, ro?: { show: string; kind?: RouteKind; alt?: string }) => {
+    const pickedAction = typeof input === "string" ? nextReadingAction(input.trim()) : input;
+    const text = typeof input === "string" ? input : input.text;
     // 02/12 (B0): công tắc AI tắt (lib/lomiAi) → không lượt nào được ép đi đường AI.
     const forceAi = forceAi0 && lomiAiOn();
     const typed = text.trim(); // câu NGUYÊN VĂN người dùng gõ — hiện trong bong bóng, gửi khi báo cáo / Dạy Lomi
     if (!typed || (busy && !ro)) return;
     // 28/11: lượt chạy lại sau khi AI viết lại câu (ro.show = câu người dùng thật sự gõ — bong bóng hiện câu đó, không hiện câu viết lại)
+    expected = inferred = "unknown";
+    reserveReading = false;
     routeShowRef.current = ro?.show ?? null;
     routeAltRef.current = ro ? { kind: ro.kind, alt: ro.alt } : null;
     rawRef.current = typed;
@@ -2528,7 +2564,7 @@ export function AiChat({
     if (optionLetters) raw = typed;
     // 06/12 (Kir: "a k muốn hiểu sai câu mà vẫn trả lời tự tin"): câu gõ KHÔNG DẤU (từ 3 chữ) — Lomi không đoán nghĩa nữa mà nhờ gõ lại
     //   có dấu. Trừ câu nguy hiểm / khủng hoảng / cấp cứu (đọc được cả khi không dấu) — để các lớp an toàn phía dưới trả lời.
-    if (!forceAi && !en && !typedAccented && !optionLetters && !looksEnglish(typed) && (typed.match(/\p{L}+/gu) ?? []).length >= 3 &&
+    if (!pickedAction && !forceAi && !en && !typedAccented && !optionLetters && !looksEnglish(typed) && (typed.match(/\p{L}+/gu) ?? []).length >= 3 &&
       !riskRef.current?.any && !dangerOf(raw) && !emKindIn(raw) && !crisisReply(raw, lang) && !crisisCheckIn(raw) && !urgentOf(raw) && !harmOf(raw, null)) {
       const last = msgs[msgs.length - 1];
       const reading = last?.tarot ?? last?.tarotRef;
@@ -2715,6 +2751,76 @@ export function AiChat({
     }
     //   (P0-4: câu kể bị đánh / bị doạ / bị nhốt cũng là câu NGUY HIỂM — không tách vế, không viết lại câu thành "tìm quán cà phê".)
     const danger0 = !forceAi && !en && !!(crisisReply(q, lang) || crisisCheckIn(q) || urgentOf(raw) || redNow || harmOf(raw, fr1));
+    const canDispatch = !ro && !forceAi && !danger0 && !wholeRisk.any && !priorPain?.risk &&
+      !dangerOf(typed) && !emKindIn(typed) && !otherCrisis(typed);
+    if (pickedAction && canDispatch) {
+      const source = history.at(-1);
+      const previous = source?.tarot ?? source?.tarotRef;
+      const layout = source?.tarotAwait && source.tarotSpread
+        ? source.tarotSpread === "five" ? "5 lá" : "10 lá" : undefined;
+      expected = pickedAction.intent;
+      switch (pickedAction.kind) {
+        case "open":
+          switch (pickedAction.intent) {
+            case "tarot": return askTarot(typed);
+            case "heart": return askHeart(typed);
+            case "biz": return askBiz(typed);
+            case "health": return localReply(typed,{role:"assistant",local:true,health:{},content:SCOPE_CHIP_REPLY["🩺 Sức khoẻ"]});
+            case "faq": return localReply(typed,{role:"assistant",local:true,routed:"scope-app",content:SCOPE_CHIP_REPLY["📱 Hỏi về app"]});
+          }
+          break;
+        case "answer": {
+          const entry = faqById(pickedAction.id);
+          const menu = source?.routed === "faq-pair" ? source.quick : source?.faqScope;
+          if (entry) return answerFaq(entry,typed,menu?.some(x=>exactFaq(x)?.id===entry.id) ? menu : undefined);
+          break;
+        }
+        case "suggest": return replyDishes(typed,pickedAction.drink,pickedAction.avoid);
+        case "dish": return replyDishShops(typed,pickedAction.id);
+        case "theme": {
+          const reply = heartTheme(pickedAction.theme,typed);
+          if (reply) return localReply(typed,heartMsg(reply,1));
+          break;
+        }
+        case "business": return chooseBusiness(typed,{type:pickedAction.business},source?.biz?.topic);
+        case "advise":
+          if (source?.biz?.type) return bizReply(typed,source.biz,pickedAction.topic);
+          break;
+        case "medical": {
+          if (source?.med?.id !== pickedAction.id) return;
+          const topic = await loadMedTopic(pickedAction.id);
+          const option = topic && medOptions(topic).find(o=>o.label===pickedAction.label);
+          if (topic && option) {
+            const reply = renderMed(topic,option.aspect,null,Date.now(),undefined,undefined,typed,source.med);
+            return localReply(typed,{role:"assistant",local:true,content:reply.text,quick:reply.quick,
+              med:{id:topic.id,aspect:reply.aspect},health:source.health ?? {},patient:source.patient});
+          }
+          break;
+        }
+        case "draw": return doTarot(pickedAction.question,typed,pickedAction.layout ?? (pickedAction.question ? layout : undefined));
+        case "mode": {
+          const mode = pickedAction.mode;
+          if (mode.q) return doTarot(mode.q,typed,layout);
+          if (mode.ask) return localReply(typed,{role:"assistant",local:true,tarotAwait:true,content:mode.ask,
+            tarotSpread:mode.spread ?? source?.tarotSpread, quick:mode.quick ?? ["❤️ Tình yêu","💼 Công việc","💰 Tài chính","🔮 Tương lai gần"]});
+          break;
+        }
+        case "more": if (previous) return moreTarot(previous,typed); break;
+        case "redo": if (previous) return redoTarot(previous,typed); break;
+        case "continue":
+          if (source?.quick?.[pickedAction.index] !== pickedAction.label) return;
+          if (pickedAction.intent === "tarot" && previous && !source.tarotPrompt) {
+            const result = readingDiscussion(previous,typed) ?? choiceFollowUp(previous,typed);
+            if (result) return localReply(typed,{role:"assistant",local:true,routed:"frame-tarot-discussion",...result});
+          }
+          if (pickedAction.intent === "health" && source.health) {
+            const health = healthTopicReply(typed,source.health,"aspect");
+            if (health) return localReply(typed,{role:"assistant",local:true,content:health.text,quick:health.quick,
+              health:health.health, patient:source.patient});
+          }
+          break;
+      }
+    }
     if (!forceAi && !en && !crisisReply(q, lang) && !crisisCheckIn(q) && !harmOf(raw, fr1)) {
       const previousQuestion = msgs[msgs.length - 2];
       const follow = !danger0 && lastMsg0?.role === "assistant" && lastMsg0.reading && readingFollow(typed, lastMsg0.reading);
@@ -2915,7 +3021,23 @@ export function AiChat({
       const busy = la?.role === "assistant" ? !plainMsg(la) : false;
       const nW = raw.trim().split(/\s+/).length;
       const opening = msgs.filter(m => m.role === "user").length <= 1;
-      const action = turn && decideTurn(turn, busy, !!priorPain?.risk || !!dangerOf(typed) || !!emKindIn(typed) || !!otherCrisis(typed), opening);
+      const readingRequest = canDispatch && !pickedAction && !redNow &&
+          /^(?:(?:lomi(?: ơi)?|bạn|em|anh|chị|mình|tôi|tớ|tui|muốn|nhờ|giúp|hãy|xin|cho|vui lòng)[ ,]+)*(?:bói|(?:xem|coi|trải|rút|bốc) (?:bài )?tarot)(?=[ ,:.!?]|$)/iu.test(raw) &&
+          !/(?:^| )(?:nhưng|xong|rồi|là gì|ở đâu|không muốn|đừng|thay vì|lại|tụ)(?= |[.,?!]|$)/iu.test(raw) &&
+          !isTarotStop(raw,true) && !isTarotAbilityAsk(raw) && !tarotRuleInfo(raw) && !tarotMetaphor(raw) && !!detectTarot(raw);
+      // Suppress only the competing FAQ. The reading still goes through the
+      // specialist gates for medical context, education, spreads and safety.
+      const candidate = turn && decideTurn(turn,busy,!canDispatch,opening);
+      const action = readingRequest && (candidate?.kind === "faq" || candidate?.kind === "menu") ? undefined : candidate;
+      if (readingRequest) reserveReading = true;
+      if (turn && !pickedAction && canDispatch && !reserveReading && (looksLikeQuestion(raw) || isAskLike(raw)) && !turn.main.sig.other() && !turn.negation.denied && !turn.repair &&
+          !turn.grammar.multi && turn.reference === undefined && !turn.selection && !turn.previous?.specialized) {
+        inferred = agreedIntent(routeVi(turn.main),turn.main.sig.classification());
+      }
+      if (expected === "unknown") {
+        if (action?.kind === "faq" || action?.kind === "menu") expected = "faq";
+        if (action?.kind === "support" || action?.kind === "other-support") expected = "heart";
+      }
       switch (action?.kind) {
         case "faq": return answerFaq(action.faq, q, action.choices);
         case "clarify": return localReply(q, {
@@ -2930,8 +3052,9 @@ export function AiChat({
         });
         case "other-support": {
           const person = action.person;
+          const need = action.mode === "comfort" ? "an ủi" : action.mode === "advice" ? "góp ý cho" : "lắng nghe";
           return localReply(q, {role:"assistant", local:true, routed:"turn-other-support", heart:"open",
-            content: "Bạn đang nói về " + person + " của bạn. Bạn muốn kể thêm chuyện của người ấy hay muốn cùng nghĩ cách lắng nghe họ?"});
+            content: "Bạn đang nói về " + person + " của bạn. Bạn muốn kể thêm chuyện của người ấy hay muốn cùng nghĩ cách " + need + " họ?"});
         }
         case "support": {
           const recent = msgs.filter(m => m.role === "assistant").slice(-4).reverse().map(m => m.content);
@@ -3467,7 +3590,7 @@ export function AiChat({
       const early = calcReply(raw, lastAs?.content) ?? chatAboutLomi(raw) ?? thanksGreet(raw) ?? outOfScope(raw) ?? (lastAs?.drug || lastAs?.med || lastAs?.health ? null : foodChat(raw, msgs.length));
       if (early) return localReply(q, { role: "assistant", content: early, local: true });
       //   câu hỏi cách dùng app nhắc rõ iLomi / một mục trong app → câu hỏi thường gặp tương ứng (lib/lomiRescue.appAskId)
-      const aid = appAskId(raw, matchFaq);
+      const aid = reserveReading ? undefined : appAskId(raw, matchFaq);
       const aff = aid ? faqById(aid) : undefined;
       if (aff) return answerFaq(aff, q);
       //   13/11 (bộ 1.000 câu, nhóm Tarot): XIN BÓI RÕ RÀNG ("bói bài xem mình có nên mở quán cà phê năm nay không", "rút giúp em một trải nhé",
@@ -4661,16 +4784,7 @@ export function AiChat({
         const own = key ? "" : bizAnswerNoun(q);
         const ctx: BizCtx = { type: key ?? kind.type ?? "other", noun: key ? undefined : (kind.type === "other" && own) || kind.noun || own || undefined };
         const tp = lastA?.biz?.topic ?? detectBizTopic(q);
-        if (tp) return bizReply(q, ctx, tp);
-        const n = nounFor(ctx.type, ctx.noun);
-        return localReply(q, {
-          role: "assistant",
-          content: `${n.charAt(0).toUpperCase() + n.slice(1)} hả, hay quá! Bạn muốn Lomi gợi ý về chuyện gì nè? Chọn bên dưới, hoặc kể tự nhiên kiểu “buổi sáng vắng khách quá” cũng được nha 😊`,
-          local: true,
-          biz: ctx,
-          bizTopicPick: true,
-          quick: TOPIC_CHIPS,
-        });
+        return chooseBusiness(q,ctx,tp);
       }
       // b) Đang trong cuộc tư vấn → hiểu tin này theo ngữ cảnh (chủ đề mới, "thêm ý khác", kể thêm chi tiết…).
       // 31/10 (list 5): đang tư vấn quán mà chuyển sang hỏi thuốc / bệnh / tìm quán → không kéo về ý tưởng kinh doanh.
@@ -6101,7 +6215,7 @@ export function AiChat({
               {topList.map((tp, i) => (
                 <button
                   key={tp.key}
-                  onClick={() => pickSuggest(tp.key.startsWith("faq:") ? "send" : tp.action === "send" ? tp.key : tp.action, tp.label, tp.prompt)}
+                  onClick={() => pickSuggest(topicAction(tp))}
                   className="flex items-center gap-2 text-left text-sm px-2 py-2 rounded-xl hover:bg-accent active:scale-[0.98] transition"
                 >
                   <span className="w-5 text-xs font-bold text-primary/70">{i + 1}</span>
@@ -6170,13 +6284,15 @@ export function AiChat({
               <div className={cn("mt-1 flex flex-wrap items-center gap-1", m.role === "user" ? "justify-end" : "justify-start")}>
               {(copyIdx === i || m.role === "assistant") && (
                 <button
+                  aria-label={en ? "Copy" : "Sao chép"}
+                  title={en ? "Copy" : "Sao chép"}
                   onClick={() => {
                     void copyText(plainText(m.role === "user" ? (m.raw ?? m.content) : m.content));
                     setCopyIdx(null);
                   }}
-                  className="min-h-9 flex items-center gap-1.5 rounded-lg px-2 text-xs text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="min-h-11 min-w-11 flex justify-center items-center gap-1.5 rounded-lg px-2 text-xs text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
-                  <Copy className="w-3.5 h-3.5" /> {en ? "Copy" : "Sao chép"}
+                  <Copy className="w-3.5 h-3.5" /> {copyIdx === i && (en ? "Copy" : "Sao chép")}
                 </button>
               )}
               {m.role === "assistant" && (
@@ -6190,7 +6306,7 @@ export function AiChat({
               </>
               )}
               {m.places && <LomiPlaceCards places={m.places} />}
-              {m.quick && i === history.length - 1 && !busy && <QuickReplies items={m.quick} onPick={(v) => void send(v)} />}
+              {m.quick && i === history.length - 1 && !busy && <QuickReplies items={m.quick.map((label,index)=>quickAction(m,label,index,m.bizPick ? BUSINESS_TYPES.find(k=>bizLabel(k)===label) : undefined))} onPick={pickSuggest} />}
               {m.role === "assistant" && m.local && (
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1 ml-1 text-[11px] text-muted-foreground">
                   {m.note === "member" && (
@@ -6201,17 +6317,17 @@ export function AiChat({
                   {m.tarot && i === history.length - 1 && (
                     <>
                       {!!m.tarot.question && (m.tarot.usedIds ?? m.tarot.cards).length < TAROT_DECK_SIZE && (
-                        <button onClick={() => void send(en ? "One more card" : "Rút thêm 1 lá")} className="font-semibold text-primary">
+                        <button onClick={() => pickSuggest({kind:"more",intent:"tarot",text:en ? "One more card" : "Rút thêm 1 lá",label:en ? "One more card" : "Rút thêm 1 lá"})} className="font-semibold text-primary">
                           🔮 {en ? "One more card" : "Rút thêm 1 lá"}
                         </button>
                       )}
                       {m.tarot.kind === "daily" && !en ? (
                         // Lá hôm nay cố định trong ngày → "bói lại" không có gì mới; mời trải 3 lá theo buổi.
-                        <button onClick={() => void send(DAY3_ASK)} className="font-semibold text-primary">
+                        <button onClick={() => pickSuggest({kind:"draw",intent:"tarot",layout:"3 lá",question:DAY3_Q,text:DAY3_ASK,label:DAY3_ASK})} className="font-semibold text-primary">
                           🔮 Bói 3 lá cho hôm nay
                         </button>
                       ) : (
-                        <button onClick={() => void send(en ? "Draw again" : "Bói lại")} className="font-semibold text-primary">
+                        <button onClick={() => pickSuggest({kind:"redo",intent:"tarot",text:en ? "Draw again" : "Bói lại",label:en ? "Draw again" : "Bói lại"})} className="font-semibold text-primary">
                           ↻ {en ? "Draw again" : "Bói lại"}
                         </button>
                       )}
@@ -6235,7 +6351,7 @@ export function AiChat({
             onClose={() => setDaily(false)}
             onDetail={() => {
               setDaily(false);
-              void send("Bói một lá cho hôm nay");
+              pickSuggest({kind:"draw",intent:"tarot",question:"",text:"Bói một lá cho hôm nay",label:"Bói một lá cho hôm nay"});
             }}
           />
         )}

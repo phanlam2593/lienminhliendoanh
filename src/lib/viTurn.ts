@@ -66,8 +66,15 @@ export function understandTurn(original: string, text: string, grammar: Frame, p
   const selected = previous?.selected;
   const cursor = selected !== undefined && selected >= 0 ? selected : undefined;
   const size = previous?.choices?.length ?? 0;
-  const selection = previous?.layer === "faq" ? resolveSelection(active, size, cursor, previous.selectedItems) : undefined;
-  const reference = selection === "ask" ? "ask" as const : selection ? undefined : resolveReference(active, size, cursor);
+  // Chỉ tách lựa chọn khi có đúng một vế của người dùng và
+  // các vế còn lại đều có chủ thể khác. Giữ nguyên văn cho cổng an toàn.
+  const own = speech.filter(c => c.speaker !== "other");
+  const choiceText = previous?.layer === "faq" && !question && !repair &&
+    speech.length > 1 && own.length === 1 && own[0].speaker === "self" &&
+    /(?:^| )(?:chọn|xem|lấy|hỏi)(?= |$)/u.test(own[0].text)
+    ? own[0].text : active;
+  const selection = previous?.layer === "faq" ? resolveSelection(choiceText, size, cursor, previous.selectedItems) : undefined;
+  const reference = selection === "ask" ? "ask" as const : selection ? undefined : resolveReference(choiceText, size, cursor);
   let scores: Route | undefined;
   const subject = scoped.subjectText ?? (scoped.subject === "none" ? previous?.subject : scoped.subject);
   return {
