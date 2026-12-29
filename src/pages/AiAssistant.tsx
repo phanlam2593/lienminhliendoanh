@@ -19,7 +19,7 @@ import { useGoBack } from "@/lib/navigation";
 import { ArrowDown, ArrowLeft, BriefcaseBusiness, ChefHat, CircleHelp, Copy, Flag, MapPinned, MessageCircleHeart, RotateCcw, Send, Smartphone, Smile, Sparkles, Stethoscope, Volume2, VolumeX } from "lucide-react";
 import { useLomiChatScroll } from "@/hooks/useLomiChatScroll";
 import { LomiReplyBody } from "@/components/LomiReplyBody";
-import { agreedIntent, conflicts, DAY3_ASK, quickAction, replyDomain, topicAction, type ChatAction } from "@/lib/lomiActions";
+import { nextReadingAction, agreedIntent, conflicts, DAY3_ASK, quickAction, replyDomain, topicAction, type ChatAction } from "@/lib/lomiActions";
 import { loadTopTopics, topicHit, type Topic } from "@/lib/lomiTopics";
 import { speak, hasNameLetter } from "@/lib/lomiAddress";
 import { supabase } from "@/integrations/supabase/client";
@@ -2522,7 +2522,7 @@ export function AiChat({
   };
 
   const send = async (input: string | ChatAction, forceAi0 = false, ro?: { show: string; kind?: RouteKind; alt?: string }) => {
-    const pickedAction = typeof input === "string" ? undefined : input;
+    const pickedAction = typeof input === "string" ? nextReadingAction(input.trim()) : input;
     const text = typeof input === "string" ? input : input.text;
     // 02/12 (B0): công tắc AI tắt (lib/lomiAi) → không lượt nào được ép đi đường AI.
     const forceAi = forceAi0 && lomiAiOn();

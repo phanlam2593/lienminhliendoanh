@@ -1581,7 +1581,7 @@ const SCENE_NEXT: Record<Scene, string[]> = {
   crush: ["Bói tiếp: người ấy nghĩ gì về mình", "Bói tiếp: mình có nên tỏ tình không", "Bói tiếp: khi nào hai đứa thân hơn"],
   love: ["Bói tiếp: người ấy nghĩ gì về mình", "Bói tiếp: mối quan hệ này có lâu dài không", "Bói tiếp: khi nào mình gặp đúng người"],
   money: ["Bói tiếp: có nên đầu tư lúc này không", "Bói tiếp: khi nào tài chính ổn định hơn", "Bói tiếp: nguồn thu mới sẽ đến từ đâu"],
-  travel: ["Bói tiếp: chuyến đi có suôn sẻ không", "Bói tiếp: cần chuẩn bị gì thêm cho hồ sơ", "Bói tiếp: cuộc sống ở nơi mới thế nào"],
+  travel: ["Bói tiếp: chuyến đi có suôn sẻ không", "Bói tiếp: mình nên chuẩn bị giấy tờ gì cho chuyến đi", "Bói tiếp: cuộc sống ở nơi mới thế nào"],
   study: ["Bói tiếp: kỳ thi sắp tới thế nào", "Bói tiếp: mình có hợp ngành đang học không", "Bói tiếp: có nên học thêm không"],
   health: ["Bói một lá cho hôm nay", "Bói tiếp: tinh thần mình dạo này thế nào"],
   fun: ["Bói một lá cho hôm nay", "Bói tiếp: cuối tuần này có gì vui không"],
@@ -2036,6 +2036,22 @@ const MYSTIC_CLOSE: Record<Domain, string[]> = {
   love: ["Trái tim biết đường của nó — bài chỉ cầm đèn soi giùm thôi 💞", "Thương mình trước, rồi người đúng sẽ thương bạn đúng cách 🌙"],
   general: ["Lá bài đã nói xong phần của nó, phần còn lại là của bạn đó ✨", "Mong những lá bài hôm nay giúp lòng bạn nhẹ đi một chút 🌿"],
 };
+
+// Only prompts shipped with this deck may use the direct redraw path.
+// Keep the original question (including date ranges) separate from the UI verb.
+export const NEXT_READING_LABELS = [...new Set([
+  ...Object.values(SCENE_NEXT).flat(),
+  ...INTENTS.flatMap(intent => intent.next ?? []),
+].filter(label => label.startsWith("Bói tiếp: ")))];
+const nextKey = (label:string) => label.normalize("NFC").toLowerCase()
+  .replace(/[–—]/gu,"-").replace(/[?.!]+$/u,"").replace(/\s+/gu," ").trim();
+const nextQuestions = new Map(NEXT_READING_LABELS.map(label =>
+  [nextKey(label), label.slice("Bói tiếp: ".length)] as const));
+// Compatibility for travel suggestions already stored in chat history.
+nextQuestions.set(nextKey("Bói tiếp: cần chuẩn bị gì thêm cho hồ sơ"), "mình nên chuẩn bị giấy tờ gì cho chuyến đi");
+export function nextReadingQuestion(label:string) {
+  return nextQuestions.get(nextKey(label));
+}
 
 export function tarotFollowUps(r: TarotReading): string[] {
   if (!r.question || r.cards.length < 2) return [];

@@ -624,3 +624,9 @@ Kết quả trên nhánh trước → sau, không sửa bộ chấm:
 - Turnbench giữ 96/135 đúng lớp (94/135 trừ yêu cầu gõ dấu), 25/135 sai trả thẳng (7/135 sau loại yêu cầu gõ dấu), 5/7 hỏi lại hợp lý, 29/31 nhớ mạch. Sai trả thẳng chỉ là chỉ báo gần đúng cho sai tự tin.
 - Kiểm tra ánh xạ 7.450 lượt gợi ý sinh từ dữ liệu, không phải số nhãn duy nhất hay số lần bấm. Bấm 113 FAQ ở cả hai trạng thái, các lựa chọn Tarot và nhóm nút khác qua React/jsdom. Harness kiểm tra liên kết hành động của mọi quick được phát trong các lượt chat kiểm thử. Không bấm hết mọi tổ hợp dữ liệu động hoặc thử thiết bị thật.
 - Lần cuối npm test -- --maxWorkers=2 --minWorkers=1 --retry=2 đạt 6.016 test, 84 bỏ qua. TypeScript và build đạt, còn cảnh báo chunk lớn.
+
+### Nút Bói tiếp
+
+Danh mục câu hỏi tiếp theo lấy từ SCENE_NEXT và INTENTS. Khi chọn hoặc gõ lại một nhãn có trong danh mục, Lomi dùng hành động draw với nguyên câu hỏi sau tiền tố, giữ mốc thời gian và vẫn đi qua kiểm tra an toàn. Các câu ngoài danh mục tiếp tục qua luồng hiểu thông thường. Nhãn hồ sơ cũ được nối với câu hỏi giấy tờ chuyến đi để tránh nhập nhằng với hồ sơ y khoa.
+
+Trên 29c71b43, bấm câu 3–6 tháng trả lời hỏi lại thay vì trải bài. Sau sửa đã kiểm tra cả bấm và gõ sau FAQ giá xe, cùng 44 nhãn khác nhau ở hai ngữ cảnh trong React/jsdom. Regression đạt 6.018 test, 84 bỏ qua, TypeScript và build đạt. Kết quả này chưa xác nhận trên production.

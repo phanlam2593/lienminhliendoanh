@@ -10,7 +10,7 @@ import {conflicts, quickAction, replyDomain, topicAction} from "@/lib/lomiAction
 import {TOPICS, topicOf} from "@/lib/lomiTopics";
 import {FAQS} from "@/lib/lomiFaq";
 import {SCOPE_CHIPS} from "@/lib/lomiChat";
-import {TAROT_MODE, TAROT_SUGGEST, tarotFollowUps, drawForQuestion} from "@/lib/tarot";
+import {NEXT_READING_LABELS,TAROT_MODE, TAROT_SUGGEST, tarotFollowUps, drawForQuestion} from "@/lib/tarot";
 import {loadAllMedTopics, renderMed} from "@/lib/lomiMed";
 import {DISHES} from "@/lib/lomiSearch";
 import {TOPIC_CHIPS} from "@/lib/bizAdvisor";
@@ -147,3 +147,26 @@ it.each(["anh","em","mình","tôi","chị","tớ"])("retains a new question afte
   expect(requestedClause("Đừng tư vấn chuyện công việc, "+ask)).toBe(ask);
   expect(requestedClause("Không ngủ được, "+ask)).toBe("Không ngủ được, "+ask);
 });
+
+const nextReading = "Bói tiếp: 3–6 tháng tới cuộc sống thay đổi thế nào";
+it("keeps the full period when tapping Bói tiếp after changing topics",async()=>{
+  const tarot=drawForQuestion("Tháng tới có chuyện gì đáng chú ý?");
+  const result=await click(nextReading,{tarot},true);
+  expect(result.tarot?.question,result.content.slice(0,120)).toBe(nextReading.split(": ")[1]);
+  expect(result.faqId).toBeUndefined();
+  const [,typed]=await chat(["Giá cuốc xe tính thế nào?",nextReading]);
+  expect(typed.tarot?.question,typed.content.slice(0,120)).toBe(result.tarot.question);
+},120000);
+
+it("opens every Bói tiếp prompt as a new reading across topic changes",async()=>{
+  expect(NEXT_READING_LABELS).toContain(nextReading);
+  const tarot=drawForQuestion("Công việc sắp tới thế nào?");
+  for(const label of NEXT_READING_LABELS) {
+    for(const switched of [false,true]) {
+      const result=await click(label,switched ? {faqId:"ridprice"} : {tarot},switched);
+      expect(result.tarot?.question,label+" "+result.content.slice(0,80)).toBe(label.slice("Bói tiếp: ".length));
+      expect(result.faqId).toBeUndefined();
+    }
+  }
+  console.log("Bói tiếp",NEXT_READING_LABELS.length);
+},600000);

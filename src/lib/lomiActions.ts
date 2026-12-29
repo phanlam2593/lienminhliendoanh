@@ -1,7 +1,7 @@
 import { exactFaq, faqById } from "./lomiFaq";
 import { Q_DAILY, SCOPE_CHIPS } from "./lomiChat";
 import { layerOf, type Layer } from "./lomiRouter";
-import { detectTarot, isTarotMore, isTarotRedo, TAROT_MODE, TAROT_SUGGEST } from "./tarot";
+import { nextReadingQuestion, detectTarot, isTarotMore, isTarotRedo, TAROT_MODE, TAROT_SUGGEST } from "./tarot";
 import { CHIP_THEME, HEART_CHIPS } from "./lomiHeart";
 import type { BusinessType } from "./types";
 import { DISHES } from "./lomiSearch";
@@ -53,8 +53,15 @@ export function replyDomain(m:Source): Layer {
 
 // Rebuild from the originating message, including histories saved before actions existed.
 // Never deserialize an executable command from local storage.
+export function nextReadingAction(label:string): ChatAction | undefined {
+  const question = nextReadingQuestion(label);
+  if (question) return {kind:"draw",intent:"tarot",label,text:label,question};
+}
+
 export function quickAction(m:Source, label:string, index:number, business?:BusinessType): ChatAction {
   const data = {label,text:label};
+  const next = nextReadingAction(label);
+  if (next) return next;
   if (m.splitQuestion === label) return {...data,kind:"prompt",intent:"unknown"};
   if (m.bizPick && business) return {...data,kind:"business",intent:"biz",business};
   if (HEART_CHIPS.includes(label)) return {...data,kind:"theme",intent:"heart",theme:CHIP_THEME[label]};
