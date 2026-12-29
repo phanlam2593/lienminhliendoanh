@@ -131,15 +131,32 @@ function memo<T>(f: () => T): () => T {
 const NEG_CLAUSE = /(^|[,;.!?]|\s)(?:chứ |mà |nhưng )?(?:không phải|chẳng phải|đâu phải|hổng phải|khong phai|chu khong phai)(?: là| la)?\s[^,;.!?]*/giu;
 // Chỉ bỏ lời từ chối chủ đề khi vế sau nêu yêu cầu thay thế rõ ràng.
 // Câu không nhận được mã, không ngủ được... vẫn là mô tả sự cố.
+const DECLINE = /^(?:(?:mình|tôi|em|anh|chị|tui|tớ|a|e)\s+)?(?:đừng|thôi khỏi|khỏi|(?:không|ko|k|chẳng)(?: cần| muốn)?)\s+(?:chỉ|hướng dẫn|hỏi|bàn|nói|tìm|xem|bói|nhắc|tư vấn)(?!\p{L})/iu;
+const REQUEST = /^(?:mà |nhưng )?(?:(?:mình|tôi|em|anh|chị|tui|tớ|a|e) )?(?:chỉ )?(?:cần|muốn|hỏi|tìm|nhờ|giúp|cho (?:(?:mình|tôi|em|anh|chị|tớ|tui|a|e) )?hỏi|hãy|bói|xem tarot|tư vấn|hướng dẫn)\s/iu;
+
+function declinedTask(part: string): boolean {
+  // “Không tìm được”, “không xem được” là báo lỗi. “Không chỉ …” có thể bổ sung ý.
+  return DECLINE.test(part) && !/(?:không|ko|k|chẳng) (?:chỉ|(?:tìm|xem|nói|hỏi) (?:thấy|được|ra))(?!\p{L})/iu.test(part);
+}
+
 export function requestedClause(text: string): string {
-  const parts = text.normalize("NFC").match(/^([^,;.!?]{3,120})[,;]\s*(.{5,})$/u);
-  if (!parts) return text;
-  const [, first, rest] = parts;
-  // "Nào có …, tôi chỉ …" khác với câu hỏi "lúc nào có …".
-  if (/^(?:(?:mình|tôi|em|anh|chị|tui) )?(?:nào có|đâu có) (?:bị )?[^?]+$/iu.test(first) &&
-      /^(?:mình|tôi|em|anh|chị|tui|chỉ|mà|nhưng)\s/iu.test(rest)) return rest;
-  if (!/^(?:(?:mình|tôi|em|anh|chị|tui|a|e)\s+)?(?:đừng|thôi khỏi|khỏi|(?:không|ko|k|chẳng)(?: cần| muốn)?)\s+(?:chỉ|hướng dẫn|hỏi|bàn|nói|tìm|xem|bói|nhắc|tư vấn)(?!\p{L})/iu.test(first)) return text;
-  return /^(?:mà |nhưng )?(?:(?:mình|tôi|em|anh|chị|tui|a|e) )?(?:chỉ )?(?:cần|muốn|hỏi|tìm|nhờ|giúp|cho (?:(?:mình|tôi|em|anh|chị|tớ|tui|a|e) )?hỏi|hãy)\s/iu.test(rest) ? rest : text;
+  const input = text.normalize("NFC").trim();
+  const parts = input.match(/^([^,;.!?]{3,120})[,;]\s*(.{5,})$/u);
+  if (parts) {
+    const [, first, rest] = parts;
+    // "Nào có …, tôi chỉ …" khác với câu hỏi "lúc nào có …".
+    if (/^(?:(?:mình|tôi|em|anh|chị|tui) )?(?:nào có|đâu có) (?:bị )?[^?]+$/iu.test(first) &&
+        /^(?:mình|tôi|em|anh|chị|tui|chỉ|mà|nhưng)\s/iu.test(rest)) return rest;
+  }
+  // Chỉ tách hai vế độc lập. Giữ nguyên câu nhiều ý để bộ chia câu xử lý.
+  const pair = input.split(/\s*[,;]\s*(?:(?:nhưng mà|nhưng|mà|chứ)\s+)?|\s+(?:nhưng mà|nhưng|mà|chứ)\s+/iu);
+  if (pair.length !== 2) return text;
+  const [left,right] = pair;
+  const isRequest = (part:string) => part.length >= 5 && REQUEST.test(part);
+  const isDecline = (part:string) => part.length <= 120 && !/[.!?].+\p{L}/u.test(part) && declinedTask(part);
+  if (isDecline(left) && isRequest(right)) return right;
+  if (isRequest(left) && isDecline(right)) return left;
+  return text;
 }
 
 export function mainClause(text: string): string {
@@ -152,7 +169,7 @@ function makeSig(text0: string, canon: string) {
   const text = mainClause(text0);
   const canonM = text === text0 ? canon : senseCanon(expandTeen(text));
   return {
-    med: memo(() => findMedTopicId(text) ?? findMedTopicId(canon) ?? null),
+    med: memo(() => findMedTopicId(text) ?? findMedTopicId(canonM) ?? null),
     faq: memo(() => matchFaq(text)?.id ?? null),
     body: memo(() => analyzeBody(text)?.sx.length ?? 0),
     red: memo(() => redFlagsIn(canon).length),

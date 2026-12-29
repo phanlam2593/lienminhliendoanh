@@ -651,3 +651,9 @@ Báo cáo đầy đủ trong Files: ilomi-lomi-engine-20261229.md, có bảng tr
 Dùng nhãn chung trong `lomiQuickTargets.ts` khi tạo gợi ý chuyển mảng. `quickAction` dựng lại hành động từ nút và tin nguồn, kể cả lịch sử cũ. Sau kiểm tra an toàn, `send` dùng chủ đề tư vấn, mã món hoặc điều kiện tìm kiếm của hành động. Nút tìm gần đây kế thừa ưu đãi từ tin nguồn. Nút tìm món mới ưu tiên tên chính trong danh mục trước khi dò từ đồng nghĩa.
 
 Trên nền 76909c0c, nhóm 25 gợi ý × 2 ngữ cảnh từ 42/50 lên 50/50 (tính cả lỗi quá thời gian). Nhóm lomiActions đạt 101/101, gồm kiểm tra nhãn sinh từ danh mục và bấm qua hai lượt. Toàn dự án đạt 6.100, bỏ qua 84 (Vitest --retry=2), TypeScript và build đạt. Test dùng dữ liệu quán giả, không đo độ chính xác của kết quả địa điểm thực.
+
+### Từ chối một việc và yêu cầu việc khác
+
+`requestedClause` nhận hai thứ tự vế, giữ nguyên lời báo sự cố và câu có nhiều ý chưa rõ. Tín hiệu bệnh dùng bản chuẩn hoá của vế được chọn. Kiểm tra an toàn vẫn đọc toàn câu.
+
+Trên 16 cặp lượt tự soạn trong lomiContrast, tách vế đúng tăng từ 2 lên 16, trả lời đúng mảng và không lẫn chủ đề bị từ chối tăng từ 10 lên 16. Đây là kiểm thử hồi quy, không phải ước lượng trên người dùng thật. Toàn dự án có 463 ca lỗi trong 4 tệp khi chạy song song, bắt đầu bằng timeout. Chạy lại 4 tệp tuần tự với timeout 120 giây và retry 2 đạt 806, bỏ qua 9. Tổng hợp không đếm trùng đạt 6.143, bỏ qua 84. TypeScript và build đạt.
