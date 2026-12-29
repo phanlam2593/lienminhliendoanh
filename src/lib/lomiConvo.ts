@@ -1,3 +1,4 @@
+import { shortcuts } from "./lomiQuickTargets";
 // ─────────────────────────────────────────────────────────────────────────────
 // NGỮ CẢNH HỘI THOẠI CỦA LOMI (08/10) — chạy trên máy, không gọi AI.
 // Lomi hiểu từng câu đơn khá ổn; chỗ yếu là câu NỐI TIẾP. File này không thêm câu mẫu để hiểu thêm câu đơn,
@@ -163,8 +164,8 @@ export function convoOf(history: ConvoMsg[]): Convo {
     const e =
       t === "tarot" ? { label: "trải bài Tarot", resume: "Bói lại" }
       : t === "health" ? { label: "chuyện sức khoẻ", resume: "🩺 Sức khoẻ" }
-      : t === "heart" ? { label: "chuyện bạn đang tâm sự", resume: "Tâm sự với Lomi" }
-      : t === "biz" ? { label: "chuyện kinh doanh", resume: "Tư vấn kinh doanh" }
+      : t === "heart" ? { label: "chuyện bạn đang tâm sự", resume: shortcuts.talk }
+      : t === "biz" ? { label: "chuyện kinh doanh", resume: shortcuts.business }
       : t === "food" ? { label: md ? `quán ${dishLabel(md)}` : "chuyện ăn uống", resume: md ? `Tìm quán ${dishLabel(md)}` : "Hôm nay ăn gì? 🎲" }
       : m.faqId && faqById(m.faqId) ? { label: `câu “${faqById(m.faqId)!.q.vi.replace(/\?$/, "")}”`, resume: faqById(m.faqId)!.q.vi }
       : { label: "câu hỏi về app", resume: "Hướng dẫn dùng app" };

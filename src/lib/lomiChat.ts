@@ -1,3 +1,4 @@
+import { shortcuts } from "./lomiQuickTargets";
 // ─────────────────────────────────────────────────────────────────────────────
 // TRÒ CHUYỆN THƯỜNG NGÀY CỦA LOMI (30/09, theo ý Kir) — chạy trên máy, không gọi AI.
 // Chào hỏi theo giờ, hỏi thăm, cảm xúc (buồn, mệt, cô đơn, thất tình, lo, bực…), thời tiết, khen/nịnh,
@@ -255,7 +256,7 @@ const RULES: Rule[] = [
         "Đói bụng hả 🍜 Ăn liền cho có sức nha! Để Lomi gợi ý vài món cho bạn chọn nha?",
         "Đói thì phải ăn liền chứ! 🍲 Vào Khám phá (/kham-pha) chọn Gần đây, biết đâu có quán đang có ưu đãi đó 😉",
       ]),
-      quick: ["Hôm nay ăn gì? 🎲", "Tìm quán ăn gần mình"],
+      quick: ["Hôm nay ăn gì? 🎲", shortcuts.restaurantNear],
     }),
   },
   // Lomi ngủ chưa

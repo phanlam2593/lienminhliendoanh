@@ -4,16 +4,20 @@ import { layerOf, type Layer } from "./lomiRouter";
 import { nextReadingQuestion, detectTarot, isTarotMore, isTarotRedo, TAROT_MODE, TAROT_SUGGEST } from "./tarot";
 import { CHIP_THEME, HEART_CHIPS } from "./lomiHeart";
 import type { BusinessType } from "./types";
-import { DISHES } from "./lomiSearch";
+import { businessShortcuts, searchShortcuts, shortcuts } from "./lomiQuickTargets";
+import { DISHES, detectDish, detectSearch, type SearchIntent } from "./lomiSearch";
 import { topicFromChip, type BizTopic } from "./bizAdvisor";
 import type { Topic } from "./lomiTopics";
 
-type Source = { content: string; routed?: string; quick?: string[]; splitQuestion?: string } & Record<string, unknown>;
+type Source = { search?: SearchIntent; dish?:string; dishAsk?:{shown?:string[]}; content: string; routed?: string; quick?: string[]; splitQuestion?: string } & Record<string, unknown>;
 type Payload =
   | { intent:"faq"; kind:"answer"; id:string }
   | { intent:"heart"|"biz"|"health"|"faq"|"tarot"; kind:"open" }
   | { intent:"food"; kind:"suggest"; drink:boolean; avoid?:string[] }
-  | { intent:"food"; kind:"dish"; id:string }
+  | { intent:"food"; kind:"dish"; id:string; near?:boolean; more?:boolean }
+  | { intent:"food"; kind:"search"; search:SearchIntent; more?:boolean }
+  | { intent:"biz"; kind:"consult"; topic:BizTopic }
+  | { intent:"biz"; kind:"moreIdeas"|"changeBusiness" }
   | { intent:"health"; kind:"medical"; id:string }
   | { intent:"heart"; kind:"theme"; theme:string }
   | { intent:"biz"; kind:"business"; business:BusinessType }
@@ -70,8 +74,31 @@ export function quickAction(m:Source, label:string, index:number, business?:Busi
   if (label === SCOPE_CHIPS[2]) return {...data,kind:"open",intent:"health"};
   if (label === SCOPE_CHIPS[3]) return {...data,kind:"open",intent:"faq"};
   if (label === Q_DAILY) return {...data,kind:"draw",intent:"tarot",question:""};
-  if (label === "Tìm quán ăn gần mình") return {...data,kind:"prompt",intent:"food"};
-  if (label === "Hôm nay ăn gì? 🎲") return {...data,kind:"suggest",intent:"food",drink:false};
+  if (label === shortcuts.talk) return {...data,kind:"open",intent:"heart"};
+  if (label === shortcuts.business) return {...data,kind:"open",intent:"biz"};
+  const consult = businessShortcuts.get(label);
+  if (consult) return {...data,kind:"consult",intent:"biz",topic:consult};
+  if (m.biz && label === "Thêm ý khác") return {...data,kind:"moreIdeas",intent:"biz"};
+  if (m.biz && label === "Đổi loại hình") return {...data,kind:"changeBusiness",intent:"biz"};
+  if (label === shortcuts.meal || label === "Hôm nay ăn gì? 🎲" || label === shortcuts.drink)
+    return {...data,kind:"suggest",intent:"food",drink:label===shortcuts.drink};
+  if (m.search && label.startsWith("📍 Tìm "))
+    return {...data,kind:"search",intent:"food",search:{...m.search,near:true}};
+  if (m.search && (label==="Đổi chỗ khác" || label==="Đổi món khác"))
+    return {...data,kind:"search",intent:"food",search:m.search,more:true};
+  const shop = /^(?:🔎 )?Tìm quán (.+?)( gần đây)?$/u.exec(label);
+  if (shop && !searchShortcuts.has(label) && !exactFaq(label)) {
+    const dish = DISHES.find(d=>d.name.split(/[,(]/)[0].trim().toLowerCase()===shop[1].toLowerCase()) ?? detectDish(shop[1]);
+    if (dish) return {...data,kind:"dish",intent:"food",id:dish.id,near:!!shop[2]};
+  }
+  if (searchShortcuts.has(label)) {
+    const search = detectSearch(label);
+    if (search) return {...data,kind:"search",intent:"food",search};
+  }
+  if (m.dish && label==="🔁 Quán khác") return {...data,kind:"dish",intent:"food",id:m.dish,more:true};
+  if (label==="🎲 Đồ uống khác" || label==="🎲 Món khác")
+    return {...data,kind:"suggest",intent:"food",drink:label==="🎲 Đồ uống khác",
+      avoid:m.dishAsk?.shown ?? (m.dish ? [m.dish] : [])};
   const mode = Object.prototype.hasOwnProperty.call(TAROT_MODE,label) && TAROT_MODE[label];
   if (mode) return {...data,kind:"mode",intent:"tarot",mode};
   const intent = replyDomain(m);
@@ -90,10 +117,6 @@ export function quickAction(m:Source, label:string, index:number, business?:Busi
   if (m.dishAsk) {
     const dish = DISHES.find(d=>d.label===label);
     if (dish) return {...data,kind:"dish",intent:"food",id:dish.id};
-    if (label==="🎲 Đồ uống khác" || label==="🎲 Món khác") {
-      const {drink,shown} = m.dishAsk as {drink:boolean;shown:string[]};
-      return {...data,kind:"suggest",intent:"food",drink,avoid:shown};
-    }
   }
   const topic = m.biz ? topicFromChip(label) : undefined;
   if (topic) return {...data,kind:"advise",intent:"biz",topic};

@@ -1,3 +1,4 @@
+import {chat, renderChat} from "./lomiChatHarness";
 import {requestedClause} from "@/lib/viCore";
 import { HEART_CHIPS, CHIP_THEME } from "@/lib/lomiHeart";
 import { SIT_REPLY } from "@/lib/lomiMemory";
@@ -5,7 +6,6 @@ import { STICKER_REPLY } from "@/lib/lomiStickers";
 import { BUSINESS_TYPES, BUSINESS_TYPE_LABEL } from "@/lib/types";
 import {afterEach, beforeAll, expect, it} from "vitest";
 import {cleanup, fireEvent, waitFor} from "@testing-library/react";
-import {chat, renderChat} from "./lomiChatHarness";
 import {conflicts, quickAction, replyDomain, topicAction} from "@/lib/lomiActions";
 import {TOPICS, topicOf} from "@/lib/lomiTopics";
 import {FAQS} from "@/lib/lomiFaq";
@@ -170,3 +170,100 @@ it("opens every Bói tiếp prompt as a new reading across topic changes",async(
   }
   console.log("Bói tiếp",NEXT_READING_LABELS.length);
 },600000);
+
+const shortcuts: [string,string,Record<string,unknown>][] = [
+  ["Tư vấn ưu đãi cho chỗ mình","offer",{tarot:drawForQuestion("Chuyện làm ăn sắp tới ra sao?")}],
+  ["Làm sao hút khách lúc vắng?","slow",{}],
+  ["Làm sao giữ khách quen?","loyal",{}],
+  ["Làm sao hút khách cho quán?","newcust",{}],
+  ["Tư vấn kinh doanh","biz",{}],
+  ["Tâm sự với Lomi","heart",{}],
+  ["Hôm nay ăn gì?","meal",{search:{mode:"find",near:false,offer:false}}],
+  ["Hôm nay uống gì? 🎲","drink",{}],
+  ["Tìm quán cà phê có ưu đãi","cafe",{dishAsk:{drink:false,shown:[]}}],
+  ["Tìm spa có ưu đãi","spa",{search:{mode:"find",near:false,offer:false}}],
+  ["Tìm quán ăn gần mình","near",{}],
+  ["Tìm quán cà phê gần đây","near",{}],
+  ["Cuối tuần đi đâu chơi?","go",{}],
+  ["🎲 Món khác","meal",{dish:"pizza"}],
+  ["🎲 Đồ uống khác","drink",{dish:"cafe"}],
+  ["Thêm ý khác","loyal",{biz:{type:"food",topic:"loyal"}}],
+  ["Đổi loại hình","biz",{biz:{type:"food",topic:"loyal"}}],
+  ["Khi nào cần đi khám?","doctor",{med:{id:"gout"},health:{}}],
+];
+for(const switched of [false,true]) it.each(shortcuts)("destination after tap switched="+switched+" %s", async(label,want,source)=>{
+  const result=await click(label,source,switched);
+  const why = result.content.slice(0,90);
+  expect(result.faqId,why).toBeUndefined();
+  expect(result.routed,why).not.toBe("intent-clarify");
+  switch(want){
+    case "meal": case "drink": expect(result.dishAsk?.drink,why).toBe(want==="drink"); break;
+    case "near": expect(result.search?.near,why).toBe(true); break;
+    case "go": expect(result.search?.mode,why).toBe("go"); break;
+    case "spa": case "cafe":
+      expect(result.search?.offer,why).toBe(true);
+      expect(result.search?.kind?.noun,why).toMatch(want==="spa"?/spa/i:/cà phê/i);
+      break;
+    case "doctor": expect(result.med,why).toMatchObject({id:"gout",aspect:"doctor"}); break;
+    case "biz": expect(result.bizPick,why).toBeTruthy(); break;
+    case "heart": expect(result.heart,why).toBeTruthy(); break;
+    default: expect(result.biz?.topic,why).toBe(want);
+  }
+},90000);
+
+for (const switched of [false,true]) {
+  it.each(["Tóm lại là sao?", "Vậy mình nên làm gì?", "Vì sao Lomi kết luận vậy?", "Lá nào ra ngược?", "Lá nào ra xuôi?"])(
+    "reading discussion keeps the original cards switched="+switched+" %s",async label=>{
+      const tarot=drawForQuestion("Công việc tháng sau thay đổi thế nào?");
+      const r=await click(label,{tarot},switched);
+      expect(r.tarotRef?.cards,r.content.slice(0,90)).toEqual(tarot.cards);
+      expect(r.faqId).toBeUndefined();
+    },90000);
+  it.each(["Thế còn tình cảm thì sao?", "Thế còn công việc thì sao?"])(
+    "switches Tarot question switched="+switched+" %s",async label=>{
+      const tarot=drawForQuestion("Mình có nên đi du lịch không?");
+      const r=await click(label,{tarot},switched);
+      expect(r.tarot?.question,r.content.slice(0,90)).toMatch(label.includes("tình cảm")?/tình cảm|tình yêu/i:/công việc|sự nghiệp/i);
+    },90000);
+}
+
+it.each(["🔎 Tìm quán pizza","Tìm quán pizza gần đây"])("keeps the dish in dynamic shortcut %s",async label=>{
+  const r=await click(label,{talk:true},true);
+  expect(r.dish,r.content.slice(0,110)).toBe("pizza");
+  expect(r.faqId).toBeUndefined();
+},90000);
+
+it("carries the discount filter into the generated location button", async()=>{
+  const first=await click("Tìm quán cà phê có ưu đãi",{dishAsk:{drink:false,shown:[]}},true);
+  expect(first.searchAsk).toBe(true);
+  const next=first.quick.find((x:string)=>x.startsWith("📍"));
+  expect(next).toBeTruthy();
+  const r=await click(next,first,false);
+  expect(r.search).toMatchObject({near:true,offer:true,kind:{noun:"quán cà phê"}});
+  expect(r.faqId).toBeUndefined();
+},90000);
+it("continues from business referral to advice without another draw",async()=>{
+  const tarot=drawForQuestion("Quán mình nên làm gì?");
+  const first=await click("Tư vấn ưu đãi cho chỗ mình",{tarot},true);
+  expect(first.bizPick).toBe(true);
+  const r=await click(first.quick[0],first,false);
+  expect(r.biz?.topic,r.content.slice(0,110)).toBe("offer");
+  expect(r.tarot).toBeUndefined();
+  expect(r.faqId).toBeUndefined();
+},90000);
+
+it.each(DISHES)("maps generated search labels to the original dish $id", d=>{
+  const name=d.name.split(/[,(]/)[0].trim().toLowerCase();
+  for (const label of [`🔎 Tìm quán ${name}`,`Tìm quán ${name}`,`Tìm quán ${name} gần đây`]) {
+    const action=quickAction({content:"Chọn món",talk:true},label,0);
+    if (label==="Tìm quán cà phê gần đây")
+      expect(action).toMatchObject({kind:"search",search:{near:true,kind:{noun:"quán cà phê"}}});
+    else expect(action,label).toMatchObject({kind:"dish",id:d.id,near:label.endsWith("gần đây")});
+  }
+});
+
+it("opens a recipe from a dish suggestion after switching topics",async()=>{
+  const r=await click("🍳 Cách nấu cơm chiên",{talk:true},true);
+  expect(r.routed,r.content.slice(0,100)).toBe("cook");
+  expect(r.content).toMatch(/cơm chiên/i);
+},90000);

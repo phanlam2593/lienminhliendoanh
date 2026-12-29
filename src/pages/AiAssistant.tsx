@@ -2508,6 +2508,8 @@ export function AiChat({
     return localReply(asked, { role: "assistant", content: res.text, local: true, places: res.places, quick: res.quick, dish: d.id, avoidIds, ...(place ? { dishPlace: place } : {}) });
   };
 
+  const previousPlaces = (source?: Msg) =>
+    [...new Set([...(source?.avoidIds ?? []), ...(source?.places ?? []).map(place=>place.id)])];
   const chooseBusiness = (q:string,ctx:BizCtx,tp?:BizTopic | null) => {
     if (tp) return bizReply(q, ctx, tp);
     const n = nounFor(ctx.type, ctx.noun);
@@ -2776,7 +2778,25 @@ export function AiChat({
           break;
         }
         case "suggest": return replyDishes(typed,pickedAction.drink,pickedAction.avoid);
-        case "dish": return replyDishShops(typed,pickedAction.id);
+        case "dish": return replyDishShops(typed,pickedAction.id,pickedAction.more ? previousPlaces(source) : [], pickedAction.near ? {near:true} : undefined);
+        case "search": {
+          const avoidIds = pickedAction.more ? previousPlaces(source) : [];
+          setBusy(true);
+          try {
+            const res = await runSearch(pickedAction.search,avoidIds);
+            return localReply(typed,{role:"assistant",local:true,content:res.text,places:res.places,
+              quick:res.quick,search:pickedAction.search,searchAsk:res.askArea,avoidIds});
+          } finally {
+            setBusy(false);
+          }
+        }
+        case "consult": return askBiz(typed,pickedAction.topic);
+        case "changeBusiness":
+          forgetBiz(user.id);
+          return askBiz(typed,source?.biz?.topic,true);
+        case "moreIdeas":
+          if (source?.biz?.type) return bizReply(typed,source.biz,source.biz.topic ?? "offer",true);
+          return askBiz(typed,source?.biz?.topic);
         case "theme": {
           const reply = heartTheme(pickedAction.theme,typed);
           if (reply) return localReply(typed,heartMsg(reply,1));

@@ -1,3 +1,4 @@
+import { shortcuts } from "./lomiQuickTargets";
 // ─────────────────────────────────────────────────────────────────────────────
 // LOMI ĐÁP THEO KHUNG CÂU (09/10) — chạy trên máy, không gọi AI.
 //
@@ -399,7 +400,7 @@ function selfNeg(f: Frame, c: FrameCtx): FrameReply | null {
       return { intent: "frame:neg_need", text: `${No} ${p.head} thì cứ từ từ nha 😄 Khi nào ${p.head} thì nói Lomi, ${tail}` };
     }
     if (p.cls === "free") return { intent: "frame:neg_free", text: "Bận quá hả 😅 Vậy bạn cứ lo việc đi nha, khi nào rảnh ghé nói chuyện với Lomi nè!" };
-    if (p.cls === "busy") return { intent: "frame:neg_busy", text: "Không bận là dễ thở rồi ha 😄 Bạn muốn tám chuyện, bói một lá hay tìm quán ngồi chơi?", quick: ["Bói một lá cho hôm nay", "Tìm quán cà phê gần đây"] };
+    if (p.cls === "busy") return { intent: "frame:neg_busy", text: "Không bận là dễ thở rồi ha 😄 Bạn muốn tám chuyện, bói một lá hay tìm quán ngồi chơi?", quick: ["Bói một lá cho hôm nay", shortcuts.coffeeNear] };
     return null;
   }
   if (p.kind === "desire") {
@@ -430,7 +431,7 @@ function selfNeg(f: Frame, c: FrameCtx): FrameReply | null {
       return {
         intent: "frame:undecided",
         text: `${t ? `${t}chưa` : "Chưa"} biết ${p.obj.replace(VR(/\s*nữa$/u), "")} hả 😄 Để Lomi gợi ý vài chỗ đi chơi, hay bạn muốn tìm quán ngồi chill?`,
-        quick: ["Cuối tuần đi đâu chơi?", "Tìm quán cà phê gần đây"],
+        quick: [shortcuts.weekend, shortcuts.coffeeNear],
       };
     }
     if (!p.obj || VR(/^nữa$/).test(p.obj)) return { intent: "frame:unsure", text: "Chưa chắc cũng không sao nè 😊 Bạn cứ từ từ nghĩ, cần Lomi gợi ý gì thì nói nha." };
@@ -613,7 +614,7 @@ export function frameReply(f: Frame, c: FrameCtx): FrameReply | null {
   // "chủ nhật này a rảnh", "tối mai a bận" — rảnh / bận vào một lúc cụ thể (không có mốc thời gian thì lớp cũ đáp).
   if (p.kind === "state" && f.time?.explicit && f.time.label && (p.cls === "free" || p.cls === "busy"))
     return p.cls === "free"
-      ? { intent: "frame:free", talk: true, text: `${timeCap(f)} rảnh hả 😄 Bạn tính làm gì cho vui — đi chơi, cà phê hay ở nhà nghỉ ngơi?`, quick: ["Cuối tuần đi đâu chơi?", "Tìm quán cà phê gần đây"] }
+      ? { intent: "frame:free", talk: true, text: `${timeCap(f)} rảnh hả 😄 Bạn tính làm gì cho vui — đi chơi, cà phê hay ở nhà nghỉ ngơi?`, quick: [shortcuts.weekend, shortcuts.coffeeNear] }
       : { intent: "frame:busy", talk: true, text: `${timeCap(f)} bận hả 💪 Cố lên nha, xong việc nhớ nghỉ ngơi đó!` };
   // "a đang lo", "a hơi sợ" — nói ra một cảm xúc không vui mà thư viện tâm sự chưa có bài riêng → hỏi ĐÚNG chuyện đó (không hỏi
   // "chuyện này làm bạn thấy sao?") và mở mạch tâm sự để câu kể sau được nghe tiếp.

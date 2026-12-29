@@ -645,3 +645,9 @@ Source `4886f603`: regression không retry đạt **6.018 test, 0 lỗi, 84 bỏ
 TypeScript/build đạt; còn cảnh báo chunk lớn. Offline chạy trên đúng gói build cuối đạt: trả lời và chọn góp ý đúng người, refresh giữ lịch sử, trang lazy đã cache, kết nối lại giữ dữ liệu; 98 mục precache/16.125.893 byte, không lỗi runtime/AI trong ca giả lập. JS chính giữ 958.230 byte; tổng JS 14.836.070 → 14.846.029 byte (+0,067%).
 
 Báo cáo đầy đủ trong Files: ilomi-lomi-engine-20261229.md, có bảng trước/sau và giới hạn từng phép đo. Bộ nội bộ là 300 lượt chấm/291 đầu vào khác nhau, không phải bộ độc lập bên ngoài. Chưa đo đầy đủ đúng nội dung y khoa/Tarot, độ tự tin, hỏi lại thừa và khử lặp; chưa thử điện thoại thật. Không publish, deploy, thay database/RLS/auth hoặc bật AI.
+
+### Nút gợi ý chuyển mảng sau PR #3
+
+Dùng nhãn chung trong `lomiQuickTargets.ts` khi tạo gợi ý chuyển mảng. `quickAction` dựng lại hành động từ nút và tin nguồn, kể cả lịch sử cũ. Sau kiểm tra an toàn, `send` dùng chủ đề tư vấn, mã món hoặc điều kiện tìm kiếm của hành động. Nút tìm gần đây kế thừa ưu đãi từ tin nguồn. Nút tìm món mới ưu tiên tên chính trong danh mục trước khi dò từ đồng nghĩa.
+
+Trên nền 76909c0c, nhóm 25 gợi ý × 2 ngữ cảnh từ 42/50 lên 50/50 (tính cả lỗi quá thời gian). Nhóm lomiActions đạt 101/101, gồm kiểm tra nhãn sinh từ danh mục và bấm qua hai lượt. Toàn dự án đạt 6.100, bỏ qua 84 (Vitest --retry=2), TypeScript và build đạt. Test dùng dữ liệu quán giả, không đo độ chính xác của kết quả địa điểm thực.
