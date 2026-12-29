@@ -82,6 +82,8 @@ export function quickAction(m:Source, label:string, index:number, business?:Busi
   if (m.biz && label === "Đổi loại hình") return {...data,kind:"changeBusiness",intent:"biz"};
   if (label === shortcuts.meal || label === "Hôm nay ăn gì? 🎲" || label === shortcuts.drink)
     return {...data,kind:"suggest",intent:"food",drink:label===shortcuts.drink};
+  if (m.search?.mode === "find" && (label === shortcuts.offersOnly || label === shortcuts.clearOffer))
+    return {...data,kind:"search",intent:"food",search:{...m.search,offer:label === shortcuts.offersOnly}};
   if (m.search && label.startsWith("📍 Tìm "))
     return {...data,kind:"search",intent:"food",search:{...m.search,near:true}};
   if (m.search && (label==="Đổi chỗ khác" || label==="Đổi món khác"))

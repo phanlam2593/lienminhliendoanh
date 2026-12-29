@@ -53,6 +53,7 @@ import {
   numFactHit,
   normalizeVi,
   relatedFaqs,
+  suggestedFaqChoices,
   suggestFaqs,
   type Faq,
   smallTalk as smallTalkVi,
@@ -947,6 +948,16 @@ export function AiChat({
 
   // Trả lời ngay từ danh sách soạn sẵn (lomiFaq) — không gọi AI. 30/09: bỏ mục "Câu hỏi thường gặp"
   // trên giao diện theo ý Kir, nhưng vẫn âm thầm dùng để trả lời nhanh + đúng các câu về cách dùng app.
+  const faqSuggestions = (entry: Faq) => {
+    const seen: string[] = [];
+    for (let i = msgs.length - 1; i >= 0; --i) {
+      const message = msgs[i];
+      if (message.role !== "assistant") continue;
+      if (!message.faqId) break;
+      seen.push(message.faqId);
+    }
+    return relatedFaqs(entry, 2, seen).map(f => lang === "en" ? f.q.en : f.q.vi);
+  };
   const answerFaq = (f: Faq, asked?: string, faqScope?: string[]) => {
     setErr(null);
     topicHit(`faq:${f.id}`);
@@ -962,7 +973,7 @@ export function AiChat({
       return;
     }
     // Gợi ý 2 câu liên quan (cùng nhóm) để hỏi tiếp cho mượt.
-    const rel = relatedFaqs(f, 2).map((x) => (lang === "en" ? x.q.en : x.q.vi));
+    const rel = faqSuggestions(f);
     push([
       { role: "user", content: q, local: true },
       { role: "assistant", content: lang === "en" ? f.a.en : f.a.vi, local: true, ask: AI_ENABLED ? asked : undefined, quick: faqScope ?? rel, faqId: f.id, faqScope },
@@ -1807,7 +1818,7 @@ export function AiChat({
     } else if (want === "faq") {
       const fA = matchFaq(rawNow) ?? matchFaq(doc.text);
       const sugA = fA ? [] : suggestFaqs(rawNow, 3);
-      if (fA) nx = { role: "assistant", content: fA.a.vi, local: true, quick: relatedFaqs(fA, 2).map((x) => x.q.vi), faqId: fA.id };
+      if (fA) nx = { role: "assistant", content: fA.a.vi, local: true, quick: faqSuggestions(fA), faqId: fA.id };
       else if (sugA.length) nx = { role: "assistant", content: "Bạn đang hỏi phần nào của app nè? Chạm câu gần đúng nhất nha 👇", local: true, quick: sugA.map((f) => f.q.vi) };
     } else if (want === "biz") {
       if (!workerAt(rawNow)) nx = bizFor(rawNow);
@@ -1990,7 +2001,7 @@ export function AiChat({
       const isStuckR = ["fallback", "not_understood", "generic_listen", "suggest"].includes(String(reply.stuck ?? ""));
       if (!en && !reply.routed && !(rk?.any) && !reply.faqId && !isSafetyReply(reply) && (reply.biz || reply.bizPick || isSearchR || isStuckR) && appIntent(rawNow)) {
         const fA = matchFaq(rawNow);
-        if (fA) reply = { role: "assistant", content: fA.a.vi, local: true, quick: relatedFaqs(fA, 2).map((x) => x.q.vi), faqId: fA.id, routed: "frame-app" };
+        if (fA) reply = { role: "assistant", content: fA.a.vi, local: true, quick: faqSuggestions(fA), faqId: fA.id, routed: "frame-app" };
         else {
           const sugA = suggestFaqs(rawNow, 3);
           if (sugA.length) reply = { role: "assistant", content: "Bạn đang hỏi phần nào của app nè? Chạm câu gần đúng nhất nha 👇", local: true, quick: sugA.map((f) => f.q.vi), routed: "frame-app" };
@@ -2161,7 +2172,7 @@ export function AiChat({
       if (!/^grp-/.test(String(reply.routed ?? "")) && (reply.biz || reply.health || reply.places?.length || reply.stuck) && !reply.med && !reply.drug &&
         VN(/\b(thao tác|bắt đầu từ đâu|đăng ký ở đâu|tìm ở đâu|vào đâu|làm cách nào|bấm (vào )?đâu|ở mục nào|trong app|trên ilomi|trong ilomi)\b/).test(` ${normalizeVi(rawNow)} `)) {
         const fq = matchFaq(rawNow);
-        if (fq) reply = { role: "assistant", content: fq.a.vi, local: true, faqId: fq.id, quick: relatedFaqs(fq, 2).map((x) => x.q.vi) };
+        if (fq) reply = { role: "assistant", content: fq.a.vi, local: true, faqId: fq.id, quick: faqSuggestions(fq) };
       }
       // (cha mẹ hỏi cách giúp con / sắp xếp chi tiêu: thay cả lời tâm sự chung — lời đó viết cho chính người nói, không phải cho đứa con)
       else if (offTrack && !reply.tarot && !reply.tarotRef) { const pa = parentAdvice(rawNow) ?? budgetAdvice(rawNow); if (pa) reply = { role: "assistant", content: pa, local: true, routed: "grp-parent" }; }
@@ -2211,7 +2222,7 @@ export function AiChat({
       const fsN = !kbA && !isSafetyReply(reply) && !reply.faqId && (looksLikeQuestion(rawNow) || isAskLike(rawNow)) && ((ctG && ctG.label === "faq" && ctG.p >= 0.5) || appIntent(rawNow)) ? faqNearest(rawNow) : null;
       const fsA = fsN && fsN.score >= 0.5 && fsN.score - fsN.second >= 0.15 && faqNeedOk(fsN.f.id, rawNow) ? fsN.f : null;
       if (kbA) reply = { role: "assistant", content: kbA, local: true, routed: "grp-kb", health: {} };
-      else if (fsA) reply = { role: "assistant", content: fsA.a.vi, local: true, quick: relatedFaqs(fsA, 2).map((x) => x.q.vi), faqId: fsA.id, routed: "grp-faqsem" };
+      else if (fsA) reply = { role: "assistant", content: fsA.a.vi, local: true, quick: faqSuggestions(fsA), faqId: fsA.id, routed: "grp-faqsem" };
       else
       // 04/12 tối (BAO_CAO §23): gọi Lomi / thử xem có đó không ("alo có online không", "kiểm tra mic một hai ba") → có mặt + chào
       if ((stuckG || listenG || /chưa chắc hiểu đúng ý|chưa rõ bạn đang nói|chưa hiểu ý|chưa được học|chưa biết cái này/u.test(reply.content) || !!reply.sense) && phaticAsk(rawNow))
@@ -2720,7 +2731,9 @@ export function AiChat({
     const lastMsg0 = msgs[msgs.length - 1];
     let fr = fr1 ? withAbout(fr1, lastMsg0?.role === "assistant" ? lastMsg0.about : null) : null;
     const priorTurn = lastMsg0?.role === "assistant" ? lastMsg0 : undefined;
-    const faqChoices = priorTurn?.routed === "faq-pair" ? priorTurn.quick : priorTurn?.faqScope;
+    const explicitMenu = priorTurn?.routed === "faq-pair" ? priorTurn.quick : priorTurn?.faqScope;
+    const faqChoices = explicitMenu ??
+      (priorTurn?.faqId ? suggestedFaqChoices(typed, priorTurn.quick) : undefined);
     const lastReading = priorTurn?.tarot ?? priorTurn?.tarotRef;
     const pendingTopics = priorTurn?.tarotTopics ?? (lastReading?.original ?? lastReading)?.remainingTopics;
     const choices = faqChoices ?? pendingTopics?.names;
@@ -3061,7 +3074,7 @@ export function AiChat({
         if (action?.kind === "support" || action?.kind === "other-support") expected = "heart";
       }
       switch (action?.kind) {
-        case "faq": return answerFaq(action.faq, q, action.choices);
+        case "faq": return answerFaq(action.faq, q, explicitMenu ? action.choices : undefined);
         case "clarify": return localReply(q, {
           role: "assistant", local: true, routed: "faq-pair", quick: action.choices,
           faqSelected: priorTurn?.faqSelected ?? (turn?.previous?.selected !== undefined ? [turn.previous.selected] : undefined),
@@ -5807,7 +5820,7 @@ export function AiChat({
         const again = !!lastA && (lastA.content.slice(0, 50) === (af.text ?? ff?.a.vi ?? "").slice(0, 50));
         if (again) return localReply(q, { role: "assistant", content: "Dạ, vẫn như Lomi vừa chỉ ở trên nha 👆 Nếu làm theo rồi mà vẫn chưa được, bạn nhắn Ban quản trị (Hồ sơ → ⋯ → Trợ giúp & Liên hệ) kèm ảnh chụp màn hình để được hỗ trợ trực tiếp nha.", local: true, faqId: af.faqId });
         if (!af.text && ff) return answerFaq(ff, q);
-        return localReply(q, { role: "assistant", content: af.text!, local: true, faqId: af.faqId, quick: ff ? relatedFaqs(ff, 2).map((x) => x.q.vi) : undefined });
+        return localReply(q, { role: "assistant", content: af.text!, local: true, faqId: af.faqId, quick: ff ? faqSuggestions(ff) : undefined });
       }
     }
     const cut = !!lastA?.faqId && (q.split(/\s+/).length <= 6 || VN(/\b(thì sao|còn|nữa|vậy)\b/).test(normalizeVi(q)));

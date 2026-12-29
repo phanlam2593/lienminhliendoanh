@@ -663,3 +663,9 @@ Trên 16 cặp lượt tự soạn trong lomiContrast, tách vế đúng tăng t
 `topicSwitch` tách lời gọi, người xưng và yêu cầu chuyển chủ đề trước dấu phân cách. `send` giữ nguyên tin hiển thị và dùng phần nội dung mới để xác định người bệnh. `patientRole` xử lý thêm các cụm chuyển người và thời gian. Không dùng lời đổi chủ đề để bỏ qua kiểm tra an toàn.
 
 Trong lomiBoundary.test.tsx, 6/6 lượt hỏi mơ hồ sau Tarot được hỏi lại (trước 0/6). 30/30 lượt qua 5 mảng trả lời đúng theo tiêu chí kiểm thử và ghi ranh giới ngữ cảnh (trước 0/30 ghi ranh giới, nhiều câu vẫn trả lời đúng). Đổi người từ mẹ sang bản thân đạt 6/6 thay vì 1/6. Đây là số liệu hồi quy tự soạn, không phải thống kê người dùng. Toàn bộ 6.220 đạt, bỏ qua 84 với retry 2, timeout mặc định 120 giây. TypeScript và build đạt.
+
+### Gợi ý sau FAQ và tìm địa điểm
+
+Các ID cùng việc nằm trong `faqFlows` (lomiFaq.ts). Khi thêm FAQ, nối vào các luồng liên quan và kiểm tra hai ngôn ngữ trong lomiRelated. Không bù bằng câu ngẫu nhiên. Chat loại câu đã trả lời trong chuỗi FAQ liên tiếp. Câu chọn theo thứ tự dùng chính nhãn đã hiển thị trong lịch sử, giữ riêng menu nhiều câu và đi qua kiểm tra an toàn chung. Tìm địa điểm giữ loại, khu vực, bán kính khi thay bộ lọc ưu đãi. Không lưu RegExp trong loại địa điểm mới.
+
+So với 36985e9c, bộ hồi quy nội bộ cố định tăng từ 6/18 lên 18/18 nhóm gợi ý FAQ với Math.random cố định 0,75 và 0/6 lên 6/6 lựa chọn thứ hai sau Tarot. Kiểm tra đường dẫn cả 113 FAQ ở hai ngôn ngữ không chấm chất lượng từng cặp nội dung. Dữ liệu quán giả lập. Tổng 6.366 đạt, 84 bỏ qua với retry 2, timeout mặc định 120 giây. TypeScript và build đạt.

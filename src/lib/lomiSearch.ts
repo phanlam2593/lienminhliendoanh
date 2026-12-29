@@ -122,7 +122,14 @@ const KINDS: Kind[] = [
   { re: VN(/\b(shop|cửa hàng)\b/), type: "shopping", names: [], noun: "cửa hàng", broad: true },
 ];
 
-export type SearchIntent = { mode: "find" | "eat" | "drink" | "go"; kind?: Kind; near: boolean; offer: boolean; /** 10/10: chỉ lấy chỗ trong bán kính này (km) — "giới hạn 5km thôi" */ maxKm?: number; /** 20/10: khu vực người dùng nêu ("Đà Lạt nên đi chơi ở đâu") — chỉ lấy chỗ ở đó */ area?: string; /** 23/10: tên nơi người dùng nêu (kể cả nơi app chưa có chỗ nào — "Mũi Né") */ place?: string };
+// Lịch sử chỉ cần dữ liệu lọc. Không lưu bộ so khớp RegExp vào tin nhắn.
+function searchKind(match?: Kind) {
+  if (!match) return;
+  const {re: _matcher, ...fields} = match;
+  return fields;
+}
+
+export type SearchIntent = { mode: "find" | "eat" | "drink" | "go"; kind?: Omit<Kind, "re">; near: boolean; offer: boolean; /** 10/10: chỉ lấy chỗ trong bán kính này (km) — "giới hạn 5km thôi" */ maxKm?: number; /** 20/10: khu vực người dùng nêu ("Đà Lạt nên đi chơi ở đâu") — chỉ lấy chỗ ở đó */ area?: string; /** 23/10: tên nơi người dùng nêu (kể cả nơi app chưa có chỗ nào — "Mũi Né") */ place?: string };
 
 // 20/10: khu vực người dùng nêu tên → lọc đúng khu vực đó (khớp cột businesses.area). Trước đây "Đà Lạt nên đi chơi
 // ở đâu" bị bỏ qua chữ "Đà Lạt" và bốc bừa cả nước → ra một tiệm giặt ủi ở Đà Nẵng cách 459km.
@@ -185,7 +192,7 @@ export function detectSearch(text: string): SearchIntent | null {
   if (VN(/\b(thất thoát|thâm hụt|lỗ|sai|lỗi|vướng|hỏng|kẹt|đau|nhức|ngứa|rò|rỉ|có vấn đề)( ở)? chỗ nào\b/).test(n) && !VN(/\b(quán|tiệm|cửa hàng|sửa|mua)\b/).test(n)) return null;
   if (VN(/\b(hôm nay ăn gì|ăn gì bây giờ|ăn gì đây|nên ăn gì|trưa nay ăn gì|tối nay ăn gì|sáng nay ăn gì|ăn gì ta|ăn gì giờ|đổi món|món khác|chọn lại quán|quán khác)\b/).test(n))
     return { mode: "eat", near, offer: true };
-  if (VN(/\b(uống gì|đi cafe đâu|cafe ở đâu|cà phê ở đâu|uống ở đâu)\b/).test(n)) return { mode: "drink", near, offer: true, kind: KINDS[0] };
+  if (VN(/\b(uống gì|đi cafe đâu|cafe ở đâu|cà phê ở đâu|uống ở đâu)\b/).test(n)) return { mode: "drink", near, offer: true, kind: searchKind(KINDS[0]) };
   const pl = detectPlace(text);
   const area = pl ? pl.area : detectArea(text);
   const placeF = pl ? { place: pl.label } : {};
@@ -195,7 +202,7 @@ export function detectSearch(text: string): SearchIntent | null {
   // Nêu nơi + hỏi ăn gì ("ở Nha Trang ăn gì") → tìm quán ăn ở đúng nơi đó (không gợi món theo giờ ở Đà Lạt).
   //   (13/11, bộ 1.000 câu: "cuối tuần muốn dẫn cả nhà ăn chay ở Đà Nẵng", "trưa ở Đà Nẵng có món j dễ ăn", "gần Nhà thờ Đức Bà có món gì ăn nhẹ")
   if (pl && VN(/\b(ăn gì|ăn ở đâu|quán ăn|ăn uống|món gì ngon|ăn chay|ăn tối|ăn trưa|ăn sáng|ăn khuya|ăn nhẹ|chỗ ăn|có món (gì|nào)|món (gì|nào) (dễ ăn|ngon|ăn nhẹ)|dễ ăn)\b/).test(n) && !VN(/\b(bị|bệnh|đau|kiêng|nấu|làm món)\b/).test(n))
-    return { mode: "find", kind: KINDS.find((k) => k.noun === "quán ăn"), near, offer: false, ...(area ? { area } : {}), ...placeF };
+    return { mode: "find", kind: searchKind(KINDS.find((k) => k.noun === "quán ăn")), near, offer: false, ...(area ? { area } : {}), ...placeF };
   if (HOWTO.test(n)) return null;
   const strictKind = KINDS.find((k) => k.re.test(n));
   // "ăn/uống" đứng một mình chỉ là đoán — không đủ để hiểu là muốn tìm quán (vd "bác sĩ nào cũng cho thuốc uống không hết").
@@ -220,8 +227,8 @@ export function detectSearch(text: string): SearchIntent | null {
   if (!kind && !offer && !place) return null;
   // Xe ghép / xe khách / đưa đón "đi Sài Gòn": nơi nêu là ĐIỂM ĐẾN, không phải nơi tìm xe → không lọc theo nơi đó.
   if (kind && /xe ghép|đưa đón|taxi|thuê xe|vé máy bay/u.test(kind.noun) && pl && VN(/\b(đi|về|ra|lên|xuống|tới|đến|sang) (\S+ ){0,1}\S+/).test(n) && !VN(/\b(ở|tại)\b/).test(n))
-    return { mode: "find", kind, near, offer };
-  return { mode: "find", kind, near, offer, ...(area ? { area } : {}), ...placeF };
+    return { mode: "find", kind: searchKind(kind), near, offer };
+  return { mode: "find", kind: searchKind(kind), near, offer, ...(area ? { area } : {}), ...placeF };
 }
 
 function haversineKm(a: { lat: number; lng: number }, b: { lat: number; lng: number }) {
@@ -303,7 +310,7 @@ export async function runSearch(it: SearchIntent, avoidIds: string[] = [], noDef
   if (plc && !plc.area && avoidIds.length)
     return { text: `Ở **${plc.label}** trong app chưa có chỗ nào nên Lomi chưa đổi được 😅 Muốn tìm ở khu khác thì bạn gõ tên nơi đó, kiểu “Vũng Tàu có gì chơi” hay “quán cà phê ở Đà Lạt” nha.`, places: [], quick: [] };
   if (plc && !plc.area)
-    return { text: noPlaceText(plc, it.mode === "find" ? "find" : "go", it.kind?.noun), places: [], quick: plc.sights?.length ? [] : [shortcuts.coffeeOffer] };
+    return { text: noPlaceText(plc, it.mode === "find" ? "find" : "go", it.kind?.noun), places: [], quick: [] };
   const pos = await myPos(it.near);
   // 25/11 (Kir): app chạy MỌI NƠI — không nêu nơi, không có vị trí → HỎI khu vực (hoặc mời bật vị trí), KHÔNG mặc định Đà Lạt
   //   (bỏ cách 06/11). Tin này mang askArea; người dùng gõ tên nơi ở lượt sau → AiAssistant tìm lại đúng loại chỗ ở nơi đó.
@@ -373,7 +380,7 @@ export async function runSearch(it: SearchIntent, avoidIds: string[] = [], noDef
     return {
       text: `${sightsLead}${lead2} **${c.name}**${where(c, it.area)} nha!${offer}${again}${farNote}\nKhông ưng thì bấm “${it.mode === "go" ? "Đổi chỗ khác" : "Đổi món khác"}” để Lomi bốc lại 😄`,
       places: [c],
-      quick: [it.mode === "go" ? "Đổi chỗ khác" : "Đổi món khác", shortcuts.coffeeOffer, shortcuts.restaurantNear],
+      quick: [it.mode === "go" ? "Đổi chỗ khác" : "Đổi món khác"],
     };
   }
   // ── Tìm theo loại / ưu đãi ──
@@ -383,7 +390,7 @@ export async function runSearch(it: SearchIntent, avoidIds: string[] = [], noDef
     const more = await fetchRows(k.type, [], it.offer, it.area);
     rows = rows.concat(more.filter((m) => !rows.some((r) => r.id === m.id)));
   }
-  let cards = rows.map((r) => toCard(r, pos));
+  let cards = rows.filter(r => !it.offer || (r.offer_count ?? 0) > 0).map((r) => toCard(r, pos));
   if (pos) cards.sort((a, b) => (a.distKm ?? 1e9) - (b.distKm ?? 1e9));
   else cards.sort((a, b) => b.rating - a.rating || b.offerCount - a.offerCount);
   const rad = byRadius(cards, pos, it.maxKm);
@@ -400,7 +407,7 @@ export async function runSearch(it: SearchIntent, avoidIds: string[] = [], noDef
     return {
       text: `Lomi chưa thấy ${noun} nào ${it.area ? `ở ${it.area} ` : ""}${it.offer ? "đang có ưu đãi " : ""}trong app nè 🥲 Bạn thử tìm ở Khám phá (/kham-pha) với từ khoá khác xem sao nha.${k?.type === "stay" && it.area && /đà lạt/i.test(it.area) ? STAY_TIP : ""}`,
       places: [],
-      quick: [shortcuts.meal, shortcuts.coffeeOffer],
+      quick: it.offer ? [shortcuts.clearOffer] : [],
     };
   const how = pos ? "xếp gần bạn nhất trước" : "xếp theo đánh giá cao";
   const at = it.area ? ` ${/(^| )ở$/u.test(noun) ? "tại" : "ở"} ${it.area}` : ""; // ("chỗ ở tại Đà Lạt", không "chỗ ở ở Đà Lạt")
@@ -420,7 +427,7 @@ export async function runSearch(it: SearchIntent, avoidIds: string[] = [], noDef
   return {
     text: `${intro}${hint}\nBấm vào thẻ để xem chi tiết và nhận ưu đãi nha. Muốn xem nhiều hơn thì vào Khám phá (/kham-pha).`,
     places: cards,
-    quick: [shortcuts.meal, k?.type === "food" ? shortcuts.spaOffer : shortcuts.coffeeOffer],
+    quick: [it.offer ? shortcuts.clearOffer : shortcuts.offersOnly],
   };
 }
 

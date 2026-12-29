@@ -3,6 +3,8 @@ import type { BizTopic } from "./bizAdvisor";
 // The destination belongs to the shortcut, even when another module offers it.
 // Keep the same labels when rebuilding actions for saved conversations.
 export const shortcuts = {
+  offersOnly: "Chỉ xem nơi có ưu đãi",
+  clearOffer: "Bỏ lọc ưu đãi",
   promo: "Tư vấn ưu đãi cho chỗ mình",
   quiet: "Làm sao hút khách lúc vắng?",
   loyalty: "Làm sao giữ khách quen?",

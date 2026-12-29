@@ -267,3 +267,19 @@ it("opens a recipe from a dish suggestion after switching topics",async()=>{
   expect(r.routed,r.content.slice(0,100)).toBe("cook");
   expect(r.content).toMatch(/cơm chiên/i);
 },90000);
+
+it.each(["Tìm quán cà phê","Tìm spa","Tìm nhà hàng"])("keeps category and location on offer changes: %s",async question=>{
+  const {runSearch,detectSearch}=await import("@/lib/lomiSearch");
+  const search={...detectSearch(question)!,area:"Đà Lạt",place:"Đà Lạt",maxKm:4,offer:true};
+  expect(search.kind).toBeDefined();
+  const result=await runSearch(search,[]);
+  expect(result.quick).toContain("Bỏ lọc ưu đãi");
+  const all=await click("Bỏ lọc ưu đãi",{...result,search},true);
+  expect(all.search).toMatchObject({...search,offer:false});
+  expect(all.faqId).toBeUndefined();
+  if(all.places?.length){
+    const offers=await click("Chỉ xem nơi có ưu đãi",all,false);
+    expect(offers.search).toMatchObject(search);
+    expect(offers.places.every((p:{offerCount:number})=>p.offerCount>0)).toBe(true);
+  } else expect(all.quick??[]).toEqual([]);
+},120000);
