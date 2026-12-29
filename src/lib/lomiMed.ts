@@ -560,17 +560,21 @@ function nameShown(text: string, bareName: string): string {
   return bareName;
 }
 
-function chipsOf(t: MedTopic, skip?: string): string[] {
+export function medOptions(t: MedTopic, skip?: string) {
   const N = cap(t.names[0]);
-  const all: [string, boolean][] = [
-    [`${N} là gì?`, t.about.length > 0 && skip !== "define"],
-    [`${N} nên làm gì?`, t.care.length > 0 && skip !== "care"],
-    [["condition", "infection", "women", "child", "cancer"].includes(t.kind) ? `${N} kiêng gì?` : `Ăn uống thế nào?`, !!t.diet && (t.diet.avoid.length + t.diet.ok.length + t.diet.foods.length) > 0 && skip !== "diet"],
-    [`Triệu chứng của ${t.names[0]}`, t.signs.length > 0 && skip !== "signs"],
-    [`Khi nào cần đi khám?`, (t.doctor.length > 0 || t.emergency.length > 0) && skip !== "doctor"],
-    [`Nguyên nhân`, t.causes.length > 0 && skip !== "causes"],
+  const all: [string, boolean, MedAspect][] = [
+    [`${N} là gì?`, t.about.length > 0 && skip !== "define", "define"],
+    [`${N} nên làm gì?`, t.care.length > 0 && skip !== "care", "care"],
+    [["condition", "infection", "women", "child", "cancer"].includes(t.kind) ? `${N} kiêng gì?` : `Ăn uống thế nào?`, !!t.diet && (t.diet.avoid.length + t.diet.ok.length + t.diet.foods.length) > 0 && skip !== "diet", "diet"],
+    [`Triệu chứng của ${t.names[0]}`, t.signs.length > 0 && skip !== "signs", "signs"],
+    [`Khi nào cần đi khám?`, (t.doctor.length > 0 || t.emergency.length > 0) && skip !== "doctor", "doctor"],
+    [`Nguyên nhân`, t.causes.length > 0 && skip !== "causes", "causes"],
   ];
-  return all.filter(([, ok]) => ok).map(([c]) => c).slice(0, 5);
+  return all.filter(([, ok]) => ok).map(([label,,aspect]) => ({label,aspect}));
+}
+
+function chipsOf(t: MedTopic, skip?: string): string[] {
+  return medOptions(t,skip).slice(0,5).map(o=>o.label);
 }
 
 const TERM_HINT = (t: MedTopic) => (t.disambiguation ? `${t.disambiguation}\n\n` : "");

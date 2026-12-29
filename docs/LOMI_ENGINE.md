@@ -610,3 +610,17 @@ Khi đang xem FAQ, ViTurn có thể đọc lựa chọn từ vế của người
 - Turnscope 55/60 → 60/60 (FAQ 35/40 → 40/40). Năm lỗi cũ là cùng một cách nói trong năm danh sách. Test phát triển 3/10 → 10/10, bổ sung ca an toàn thành 11/11.
 - Không đổi điểm dev và holdout nội bộ (150/150 mỗi phần), support 52/52, speaker 44/44, subset 32/32. Turnbench giữ 96/135 đúng lớp, 25/135 sai trả thẳng (7/135 khi loại yêu cầu gõ dấu), 5/7 hỏi lại hợp lý và 29/31 nhớ ngữ cảnh.
 - Regression có --retry=1 đạt 5.999, bỏ qua 84. Build đạt với cảnh báo chunk lớn. Sau khi bổ sung kiểu faqScope cho harness, TypeScript và 11 test mới đạt. Chưa suy luận được chủ thể trong mọi câu lược ngôi.
+
+### Hành động gợi ý và kiểm tra mảng trước khi lưu
+
+Từ 106bebaf, dùng ChatAction trong lomiActions.ts cho chủ đề phổ biến, nút dưới tin nhắn, các nút rút bài và thẻ ngày. QuickReplies nhận hành động. Để đọc lịch sử cũ, dựng hành động từ tin nguồn và danh mục cục bộ, giữ quick dạng chữ trong lịch sử. Không thực thi lệnh lưu từ ngoài. Khi thêm nút mới, khai báo kiểu và dữ liệu hành động, kiểm tra trường hợp đổi chủ đề trong lomiActions.test.tsx. Với loại continue, giữ vị trí nút và mảng tin nguồn, giao phần hiểu tiếp cho luồng hội thoại đang mở. Nút câu tách thêm là yêu cầu mới.
+
+send kiểm tra rủi ro trước khi xử lý hành động. Nút Tarot dùng chế độ, câu hỏi, bố cục hoặc trải bài đang mở. Khi gõ yêu cầu xem bài rõ ràng, ngăn FAQ giành lượt nhưng giữ các cổng phân biệt kể chuyện, hỏi kiến thức, tiên lượng bệnh và ngữ cảnh người đang được chăm sóc. Không dùng tarotBack làm mảng trả lời hiện tại. ViCore nhận cả yêu cầu thay thế có đại từ sau “cho”.
+
+Chốt cuối ở push so sánh các mảng FAQ, Tarot, tâm sự, sức khỏe, món ăn/tìm quán và kinh doanh. Với câu tự gõ chưa có định tuyến chắc chắn, chỉ suy ra mảng khi luật và bộ phân loại cục bộ đồng thuận đủ mạnh. Không dùng suy đoán yếu để chặn trả lời, không phủ quyết cảnh báo, từ chối hoặc hỏi lại. Không kiểm định độ đúng của từng chi tiết trong cùng mảng. Một số gợi ý động vẫn phụ thuộc nhãn, mảng tin nguồn và bộ xử lý cũ.
+
+Kết quả trên nhánh trước → sau, không sửa bộ chấm:
+- Dev và holdout nội bộ giữ 150/150 mỗi phần. Turnscope 60/60, support 52/52, speaker 44/44, subset 32/32.
+- Turnbench giữ 96/135 đúng lớp (94/135 trừ yêu cầu gõ dấu), 25/135 sai trả thẳng (7/135 sau loại yêu cầu gõ dấu), 5/7 hỏi lại hợp lý, 29/31 nhớ mạch. Sai trả thẳng chỉ là chỉ báo gần đúng cho sai tự tin.
+- Kiểm tra ánh xạ 7.450 lượt gợi ý sinh từ dữ liệu, không phải số nhãn duy nhất hay số lần bấm. Bấm 113 FAQ ở cả hai trạng thái, các lựa chọn Tarot và nhóm nút khác qua React/jsdom. Harness kiểm tra liên kết hành động của mọi quick được phát trong các lượt chat kiểm thử. Không bấm hết mọi tổ hợp dữ liệu động hoặc thử thiết bị thật.
+- Lần cuối npm test -- --maxWorkers=2 --minWorkers=1 --retry=2 đạt 6.016 test, 84 bỏ qua. TypeScript và build đạt, còn cảnh báo chunk lớn.

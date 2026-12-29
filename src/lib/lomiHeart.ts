@@ -1057,7 +1057,7 @@ const CLOSE = [
 ];
 
 export const HEART_CHIPS = ["💔 Chuyện tình cảm", "👨‍👩‍👧 Chuyện gia đình", "💼 Áp lực công việc", "📚 Chuyện học hành", "🥺 Thấy cô đơn", "🌙 Suy nghĩ nhiều, mất ngủ"];
-const CHIP_THEME: Record<string, string> = {
+export const CHIP_THEME: Readonly<Record<string, string>> = {
   "💔 Chuyện tình cảm": "love",
   "👨‍👩‍👧 Chuyện gia đình": "family",
   "💼 Áp lực công việc": "work",

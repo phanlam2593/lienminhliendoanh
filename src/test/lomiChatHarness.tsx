@@ -161,7 +161,18 @@ async function chat0(turns: string[], opts: ChatOpts): Promise<Turn[]> {
       if (!long ? h.length < pre.length + (i + 1) * 2 : !(h.at(-1)?.role === "assistant" && h.at(-2)?.role === "user" && h.at(-2)?.content === turns[i]))
         throw new Error(`Lomi chưa đáp tin thứ ${i + 1}: "${turns[i]}"`);
     }, { timeout: 15000 }); // 04/12: lượt đầu của một file phải nạp mô hình phân loại — chạy cả bộ máy bận có thể quá 1 giây mặc định
-    if (pre.length + turns.length * 2 > 30) collected.push(history().at(-1)!);
+    // Check every dynamic suggestion emitted during regression, including
+    // follow-ups and turns immediately after a topic change.
+    const result = history().at(-1)!;
+    if (result.quick?.length) {
+      const buttons = container.querySelectorAll<HTMLButtonElement>("button[data-quick]");
+      result.quick.forEach((label,index)=>{
+        const button = buttons[index];
+        if (!button?.dataset.action || !button.dataset.intent || button.textContent !== label)
+          throw new Error("Missing action for quick reply " + index + " at turn " + (i+1));
+      });
+    }
+    if (pre.length + turns.length * 2 > 30) collected.push(result);
   }
   const out = pre.length + turns.length * 2 > 30 ? collected : history().slice(pre.length).filter((m) => m.role === "assistant");
   cleanup();
