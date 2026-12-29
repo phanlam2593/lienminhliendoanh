@@ -1,3 +1,4 @@
+import { shortcuts } from "./lomiQuickTargets";
 // ─────────────────────────────────────────────────────────────────────────────
 // LOMI HIỂU CÂU THEO CẤU TRÚC (04/10, theo ý Kir: "đừng thêm từng câu vào thư viện")
 // Chạy trên máy, KHÔNG gọi AI. Thay vì mỗi câu một mẫu, Lomi tách câu thành các phần rồi ghép lại:
@@ -289,13 +290,13 @@ const STATES: StateDef[] = [
         "Đói thì ăn liền đi nè 🍜 Bỏ bữa không tốt đâu. Muốn Lomi gợi ý món hay tìm quán gần bạn không?",
         "Bụng réo rồi hả 😆 Để Lomi giúp chọn món nha!",
       ]),
-      quick: ["Hôm nay ăn gì? 🎲", "Tìm quán ăn gần mình"],
+      quick: ["Hôm nay ăn gì? 🎲", shortcuts.restaurantNear],
     }),
   },
   {
     id: "thirsty",
     re: W("khát( nước| quá| khô cổ)?|khat nuoc|khô cổ"),
-    reply: () => ({ text: pick(["Khát thì uống nước liền nha 💧 Nước lọc là số một, rồi mới tới trà sữa 😄", "Uống ngụm nước đi bạn ơi 💧 Muốn Lomi gợi ý quán nước gần đây không?"]), quick: ["Hôm nay uống gì? 🎲"] }),
+    reply: () => ({ text: pick(["Khát thì uống nước liền nha 💧 Nước lọc là số một, rồi mới tới trà sữa 😄", "Uống ngụm nước đi bạn ơi 💧 Muốn Lomi gợi ý quán nước gần đây không?"]), quick: [shortcuts.drink] }),
   },
   {
     id: "battery",
@@ -318,7 +319,7 @@ const STATES: StateDef[] = [
             ? ["Trà sữa hả 🧋 Nhớ đừng uống quá ngọt nha! Đang ngồi quán nào vậy?", "Nghe là thấy thèm 🧋 Đang uống ở nhà hay ở quán nè?"]
             : ["Cà phê hả ☕ Sáng nay uống ly nào vậy? Nhớ đừng uống nhiều quá kẻo khó ngủ nha!", "Ui, cà phê buổi này là chuẩn bài 😄 Đang ngồi quán nào vậy?"],
         ),
-        quick: ["Tìm quán cà phê gần đây"],
+        quick: [shortcuts.coffeeNear],
       };
     },
   },
@@ -371,7 +372,7 @@ const STATES: StateDef[] = [
     re: W("(đang|vừa|mới) (ở|tới|đến|về|đi)( tại)? (?!nhà\\b)\\p{L}+( \\p{L}+)?"),
     reply: (m, s) => {
       const place = tail(s, VR(/(đang|vừa|mới) (ở|tới|đến|về|đi)( tại)? /u));
-      if (VR(/đà lạt|da lat|dalat/i).test(place)) return { text: pick(["Đà Lạt hả 🌲 Trời se lạnh dễ chịu ha! Muốn Lomi gợi ý quán cà phê hay chỗ ăn gần bạn không?", "Ở Đà Lạt thích ghê 🌸 Nhớ mang áo khoác nha. Cần tìm quán gì Lomi tìm giúp liền!"]), quick: ["Tìm quán cà phê gần đây", "Tìm quán ăn gần mình"] };
+      if (VR(/đà lạt|da lat|dalat/i).test(place)) return { text: pick(["Đà Lạt hả 🌲 Trời se lạnh dễ chịu ha! Muốn Lomi gợi ý quán cà phê hay chỗ ăn gần bạn không?", "Ở Đà Lạt thích ghê 🌸 Nhớ mang áo khoác nha. Cần tìm quán gì Lomi tìm giúp liền!"]), quick: [shortcuts.coffeeNear, shortcuts.restaurantNear] };
       return { text: place ? pick([`Ở ${place} hả, nghe vui đó 😄 Bạn đi chơi hay làm việc vậy?`, `${cap(place)} à, thích ghê 🌿 Đang ở đó làm gì vậy bạn?`]) : "Ừa nghe vui đó 😄 Kể Lomi nghe thêm đi!" };
     },
   },
@@ -417,7 +418,7 @@ const STATES: StateDef[] = [
         "mát": ["Trời mát là lúc dễ chịu nhất ha 🌿 Đi dạo một vòng cho khoẻ nha!"],
         "đẹp": ["Trời đẹp vậy là hợp để ra ngoài lắm 🌤️ Đi dạo hay làm ly cà phê ngoài trời nha! Bạn có dự định gì không?"],
       };
-      return { text: pick(t[k] ?? ["Thời tiết dạo này thất thường ha 🌦️ Giữ sức khoẻ nha bạn!"]), quick: k === "mưa" || k === "lạnh" ? ["Tìm quán cà phê gần đây"] : undefined };
+      return { text: pick(t[k] ?? ["Thời tiết dạo này thất thường ha 🌦️ Giữ sức khoẻ nha bạn!"]), quick: k === "mưa" || k === "lạnh" ? [shortcuts.coffeeNear] : undefined };
     },
   },
   {
@@ -430,7 +431,7 @@ const STATES: StateDef[] = [
         text: slow
           ? pick(["Nghe vắng khách là thấy lo thiệt 🥺 Một cách hay là tạo ưu đãi nhỏ đúng giờ vắng để kéo khách. Bạn kinh doanh gì để Lomi gợi ý ý tưởng nha?", "Quán có giờ đông giờ vắng là chuyện thường gặp 😊 Mình thử ưu đãi theo khung giờ xem sao nha. Bạn bán gì vậy?"])
           : pick(["Đông khách là tin vui rồi 🎉 Nhớ giữ chất lượng để khách quay lại nha. Bạn muốn Lomi gợi ý cách giữ khách quen không?", "Hay quá, buôn may bán đắt 💪 Muốn Lomi gợi ý thêm cách tăng khách vào giờ vắng không?"]),
-        quick: ["Làm sao hút khách lúc vắng?", "Làm sao giữ khách quen?"],
+        quick: [shortcuts.quiet, shortcuts.loyalty],
       };
     },
   },

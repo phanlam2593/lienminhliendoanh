@@ -18,7 +18,8 @@ export function childRole(text: string) {
 }
 
 export function patientRole(raw: string) {
-  const text = raw.toLowerCase().normalize("NFC").replace(/[^\p{L}\p{N}]+/gu," ").trim();
+  const text = raw.toLowerCase().normalize("NFC").replace(/[^\p{L}\p{N}]+/gu," ").trim()
+    .replace(/^(?:(?:còn về|về phần|còn phần|riêng phần|bây giờ|hiện tại|hôm nay|thế còn|vậy còn) )+/u, "");
   if (/^(?:mẹ|bố|ba|má|anh|chị|bạn|em|con) (?:tôi|mình|em|anh) (?:bảo|nói|hỏi|khuyên|kể|nghe) /.test(text)) return;
   const child = childRole(text);
   if (child) return child;

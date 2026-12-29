@@ -932,9 +932,11 @@ export function AiChat({
     const original = topicMessage;
     if (original) add = add.map((m) => m.role === "user" ? { ...m, content: original, startsTopic: true } : m);
     if (add[0]?.role === "user" && add[1]?.role === "assistant" && (add[1].sx || add[1].health || add[1].med)) {
-      const patient = add[1].patient ?? patientRole(add[0].raw ?? add[0].content) ?? (!original ? history.at(-1)?.patient : undefined);
+      // Giữ nguyên tin hiển thị nhưng xác định người bệnh từ câu sau lời đổi chủ đề.
+      const patientText = (original && coreRef.current) || add[0].raw || add[0].content;
+      const patient = add[1].patient ?? patientRole(patientText) ?? (!original ? history.at(-1)?.patient : undefined);
       const measured = add[1].sx?.includes("kid") || patient && /^(?:bé|con|cháu|trẻ)(?: |$)/.test(patient)
-        ? childTemperature(add[0].raw ?? add[0].content) : undefined;
+        ? childTemperature(patientText) : undefined;
       if (patient || measured !== undefined) add = add.map((m, i) => i === 1 ? { ...m, patient, childTemp: m.childTemp ?? measured } : m);
     }
     const next = [...history, ...add];
@@ -2508,6 +2510,8 @@ export function AiChat({
     return localReply(asked, { role: "assistant", content: res.text, local: true, places: res.places, quick: res.quick, dish: d.id, avoidIds, ...(place ? { dishPlace: place } : {}) });
   };
 
+  const previousPlaces = (source?: Msg) =>
+    [...new Set([...(source?.avoidIds ?? []), ...(source?.places ?? []).map(place=>place.id)])];
   const chooseBusiness = (q:string,ctx:BizCtx,tp?:BizTopic | null) => {
     if (tp) return bizReply(q, ctx, tp);
     const n = nounFor(ctx.type, ctx.noun);
@@ -2589,7 +2593,7 @@ export function AiChat({
       }
       const pre = raw.normalize("NFC").match(/^\s*(?:(?:thôi\s+)?(?:cảm ơn|cám ơn|thanks|thank you)[^,.!?]{0,25}?[,.!]?\s*(?:nhưng mà|nhưng|mà)\s+)?(?:(?:lomi|bạn)\s*(?:ơi)?\s*,?\s*)?(?:cho\s+(?:mình|em|tôi|tui|anh|chị|cháu|con)\s+hỏi|(?:mình|em|tôi|tui|anh|chị|cháu|con)\s+(?:muốn|cần)\s+hỏi)(?:\s+(?:thêm|chút|xíu|tí))?\s+về\s+(.{2,})$/iu);
       // ("Thôi bỏ qua, tối nay quanh Hồ Tây có quán bún nào ngon?", "Giờ bỏ bài đi, gợi ý món tối…", "Chuyện khác hoàn toàn nha: …" — đổi chủ đề)
-      const nextTopic = topicSwitch(raw);
+      const nextTopic = topicSwitch(raw) ?? topicSwitch(typed);
       if (nextTopic !== null && !riskRef.current?.any && !dangerOf(raw) && !urgentOf(raw) &&
           !crisisReply(raw, lang) && !crisisCheckIn(raw) && !harmOf(raw, null) && !emKindIn(raw)) {
         topicMessage = typed;
@@ -2776,7 +2780,25 @@ export function AiChat({
           break;
         }
         case "suggest": return replyDishes(typed,pickedAction.drink,pickedAction.avoid);
-        case "dish": return replyDishShops(typed,pickedAction.id);
+        case "dish": return replyDishShops(typed,pickedAction.id,pickedAction.more ? previousPlaces(source) : [], pickedAction.near ? {near:true} : undefined);
+        case "search": {
+          const avoidIds = pickedAction.more ? previousPlaces(source) : [];
+          setBusy(true);
+          try {
+            const res = await runSearch(pickedAction.search,avoidIds);
+            return localReply(typed,{role:"assistant",local:true,content:res.text,places:res.places,
+              quick:res.quick,search:pickedAction.search,searchAsk:res.askArea,avoidIds});
+          } finally {
+            setBusy(false);
+          }
+        }
+        case "consult": return askBiz(typed,pickedAction.topic);
+        case "changeBusiness":
+          forgetBiz(user.id);
+          return askBiz(typed,source?.biz?.topic,true);
+        case "moreIdeas":
+          if (source?.biz?.type) return bizReply(typed,source.biz,source.biz.topic ?? "offer",true);
+          return askBiz(typed,source?.biz?.topic);
         case "theme": {
           const reply = heartTheme(pickedAction.theme,typed);
           if (reply) return localReply(typed,heartMsg(reply,1));

@@ -1,3 +1,4 @@
+import { shortcuts } from "./lomiQuickTargets";
 // ─────────────────────────────────────────────────────────────────────────────
 // LOMI TÌM CHỖ THẬT (30/09, theo ý Kir) — "quán cà phê nào đang có ưu đãi?", "gần mình có spa không?",
 // "hôm nay ăn gì?" → Lomi lấy doanh nghiệp + ưu đãi THẬT trong app (businesses_explore_view, chỉ đọc,
@@ -302,7 +303,7 @@ export async function runSearch(it: SearchIntent, avoidIds: string[] = [], noDef
   if (plc && !plc.area && avoidIds.length)
     return { text: `Ở **${plc.label}** trong app chưa có chỗ nào nên Lomi chưa đổi được 😅 Muốn tìm ở khu khác thì bạn gõ tên nơi đó, kiểu “Vũng Tàu có gì chơi” hay “quán cà phê ở Đà Lạt” nha.`, places: [], quick: [] };
   if (plc && !plc.area)
-    return { text: noPlaceText(plc, it.mode === "find" ? "find" : "go", it.kind?.noun), places: [], quick: plc.sights?.length ? [] : ["Tìm quán cà phê có ưu đãi"] };
+    return { text: noPlaceText(plc, it.mode === "find" ? "find" : "go", it.kind?.noun), places: [], quick: plc.sights?.length ? [] : [shortcuts.coffeeOffer] };
   const pos = await myPos(it.near);
   // 25/11 (Kir): app chạy MỌI NƠI — không nêu nơi, không có vị trí → HỎI khu vực (hoặc mời bật vị trí), KHÔNG mặc định Đà Lạt
   //   (bỏ cách 06/11). Tin này mang askArea; người dùng gõ tên nơi ở lượt sau → AiAssistant tìm lại đúng loại chỗ ở nơi đó.
@@ -372,7 +373,7 @@ export async function runSearch(it: SearchIntent, avoidIds: string[] = [], noDef
     return {
       text: `${sightsLead}${lead2} **${c.name}**${where(c, it.area)} nha!${offer}${again}${farNote}\nKhông ưng thì bấm “${it.mode === "go" ? "Đổi chỗ khác" : "Đổi món khác"}” để Lomi bốc lại 😄`,
       places: [c],
-      quick: [it.mode === "go" ? "Đổi chỗ khác" : "Đổi món khác", "Tìm quán cà phê có ưu đãi", "Tìm quán ăn gần mình"],
+      quick: [it.mode === "go" ? "Đổi chỗ khác" : "Đổi món khác", shortcuts.coffeeOffer, shortcuts.restaurantNear],
     };
   }
   // ── Tìm theo loại / ưu đãi ──
@@ -399,7 +400,7 @@ export async function runSearch(it: SearchIntent, avoidIds: string[] = [], noDef
     return {
       text: `Lomi chưa thấy ${noun} nào ${it.area ? `ở ${it.area} ` : ""}${it.offer ? "đang có ưu đãi " : ""}trong app nè 🥲 Bạn thử tìm ở Khám phá (/kham-pha) với từ khoá khác xem sao nha.${k?.type === "stay" && it.area && /đà lạt/i.test(it.area) ? STAY_TIP : ""}`,
       places: [],
-      quick: ["Hôm nay ăn gì?", "Tìm quán cà phê có ưu đãi"],
+      quick: [shortcuts.meal, shortcuts.coffeeOffer],
     };
   const how = pos ? "xếp gần bạn nhất trước" : "xếp theo đánh giá cao";
   const at = it.area ? ` ${/(^| )ở$/u.test(noun) ? "tại" : "ở"} ${it.area}` : ""; // ("chỗ ở tại Đà Lạt", không "chỗ ở ở Đà Lạt")
@@ -419,7 +420,7 @@ export async function runSearch(it: SearchIntent, avoidIds: string[] = [], noDef
   return {
     text: `${intro}${hint}\nBấm vào thẻ để xem chi tiết và nhận ưu đãi nha. Muốn xem nhiều hơn thì vào Khám phá (/kham-pha).`,
     places: cards,
-    quick: ["Hôm nay ăn gì?", k?.type === "food" ? "Tìm spa có ưu đãi" : "Tìm quán cà phê có ưu đãi"],
+    quick: [shortcuts.meal, k?.type === "food" ? shortcuts.spaOffer : shortcuts.coffeeOffer],
   };
 }
 

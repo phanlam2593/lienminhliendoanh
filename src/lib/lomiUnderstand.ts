@@ -1,3 +1,4 @@
+import { shortcuts } from "./lomiQuickTargets";
 // ─────────────────────────────────────────────────────────────────────────────
 // LOMI HIỂU TIẾNG VIỆT ĐỜI THƯỜNG (01/10, theo tài liệu yêu cầu của Kir)
 // Lomi chạy trên máy (không có AI) nên "hiểu" bằng 3 lớp, ưu tiên Ý ĐỊNH hơn từ khoá:
@@ -248,7 +249,7 @@ export function understand(q: string, raw: string, ctx: UCtx, faqHit?: string): 
               "Lomi chỉ ở trong app thôi nè 😆 Nhưng nghe vui ghê, đi đâu kể Lomi nghe với!",
               "Hihi Lomi đi không được rồi 🙈 Muốn rủ bạn đi cùng thì đăng ở Cộng đồng (/cong-dong) hoặc Quẹt → Làm quen (/quet) nha!",
             ]),
-      quick: coffee ? ["Tìm quán cà phê gần đây"] : undefined,
+      quick: coffee ? [shortcuts.coffeeNear] : undefined,
     };
   }
   // Xin thông tin / link chung chung ("cho mình xin info", "cho mình link với").
@@ -279,8 +280,8 @@ export function understand(q: string, raw: string, ctx: UCtx, faqHit?: string): 
       return { intent: "ask_info", text: "Thông tin về gì nè bạn? Quán nào, ưu đãi, hay về app? 😊" };
     if (VN(/^(cà phê|cafe)( (à|a|hả|ha|nè|không|hông|hong|ko|k|đi|nha))?$/).test(n))
       return VN(/quán|uống|cà phê|cafe|ăn gì/).test(prev)
-        ? { intent: "short_coffee", text: "Cà phê nha ☕ Bấm bên dưới Lomi tìm quán cà phê cho bạn liền!", quick: ["Tìm quán cà phê gần đây"] }
-        : { intent: "short_coffee", text: "Cà phê hả ☕ Bạn muốn rủ đi uống hay cần Lomi tìm quán nè?", quick: ["Tìm quán cà phê gần đây"] };
+        ? { intent: "short_coffee", text: "Cà phê nha ☕ Bấm bên dưới Lomi tìm quán cà phê cho bạn liền!", quick: [shortcuts.coffeeNear] }
+        : { intent: "short_coffee", text: "Cà phê hả ☕ Bạn muốn rủ đi uống hay cần Lomi tìm quán nè?", quick: [shortcuts.coffeeNear] };
     if (VN(/^(còn không|còn hông|còn hong|còn ko|còn k|hết chưa|hết rồi à|hết rồi a|còn hạn không)( (vậy|z|bạn|lomi|à|a|hả|ha))?$/).test(n))
       return { intent: "vague", text: prev ? "Bạn hỏi còn cái nào nè? Nói Lomi tên quán / ưu đãi đó nha 👀" : "Còn gì nè bạn? 👀 Nói Lomi thêm chút xíu là hiểu liền." };
   }
@@ -564,7 +565,7 @@ function tarotInfo(n: string): UReply | null {
 export const TIP_MENU: UReply = {
   intent: "tip_menu",
   text: "Lomi có mẹo ở mấy mảng này nè 😄 Bạn muốn mẹo về chuyện nào?\n• 🩺 Sức khoẻ: ngủ ngon, đỡ đau đầu, ăn uống theo bệnh…\n• 💚 Tinh thần: bớt lo âu, căng thẳng, suy nghĩ nhiều\n• 🏪 Kinh doanh: hút khách, giữ khách quen, làm ưu đãi\n• 🍜 Ăn gì hôm nay",
-  quick: ["Mất ngủ nên làm gì?", "Làm sao bớt căng thẳng?", "Làm sao hút khách cho quán?", "Hôm nay ăn gì?"],
+  quick: ["Mất ngủ nên làm gì?", "Làm sao bớt căng thẳng?", shortcuts.customers, shortcuts.meal],
 };
 // 10/10: than phiền CÁCH Lomi trả lời ("sao e cứ vậy hoài", "thấy 1 câu chứ mấy", "trả lời giống nhau hoài") → xin lỗi, hỏi lại.
 const COMPLAIN_RE = VN(/ (sao (e|em|lomi|bạn|mày) (cứ |lại |toàn |hay )?(vậy|thế|như vậy|như thế|kỳ vậy|kỳ thế) (hoài|mãi|vậy|thế|hoài vậy)|(cứ|toàn|lại) (trả lời|nói|hỏi|đáp) (giống nhau|giống hệt|y chang|hoài|mãi|lặp lại|một câu)|lặp lại hoài|lặp đi lặp lại|lặp lại mãi|nói hoài (một|1) câu|trả lời giống nhau|thấy (1|một) câu (chữ|thôi)|(e|em|lomi) (dở|đơ|ngu|kém|lỏ) (quá|thế|vậy|ghê)|sao (e|em|lomi) (không|ko|k|chả|chẳng) hiểu (gì|ji|j)|(e|em|lomi|bạn|mày) (không|ko|k|chả|chẳng) hiểu (gì|ji|j)( hết| cả| luôn| trơn)?|(nói|trả lời|hỏi|đáp) (gì )?(kỳ|lạ|lắm|ngộ|vô duyên) (vậy|thế|quá|ghê|zay)|hỏi đi hỏi lại) /);
@@ -595,7 +596,7 @@ export function gate(q: string, ctx: GateCtx & { inFlow?: boolean }, correctionO
     return { action: "reply", reply: TIP_MENU };
   // 10/10: nhờ "tư vấn" mà chưa nói chuyện gì ("Tư vấn chona", "tư vấn cho a đi") → mời chọn mảng, không đoán.
   if (VN(/^(tư vấn|tv|tư vấn giùm|tư vấn giúp)( (cho|giúp|giùm))?( (a|anh|e|em|mình|tôi|tui|chị|c|bạn))?( (nha|đi|với|xíu|chút|nè|cái|nhé|nhe))*$|^tư vấn chona( (nha|đi|với|xíu|chút|nè))*$/).test(n))
-    return { action: "reply", reply: { intent: "consult_menu", text: "Được chứ 😄 Lomi tư vấn được mấy chuyện này nè — bạn muốn nói chuyện nào?\n• 💚 Tâm sự, tình cảm, áp lực\n• 🩺 Sức khoẻ (kiến thức tham khảo, có nguồn)\n• 🏪 Kinh doanh: hút khách, làm ưu đãi\n• 🍜 Ăn gì, đi đâu", quick: ["Tâm sự với Lomi", "🩺 Sức khoẻ", "Tư vấn kinh doanh", "Hôm nay ăn gì?"] } };
+    return { action: "reply", reply: { intent: "consult_menu", text: "Được chứ 😄 Lomi tư vấn được mấy chuyện này nè — bạn muốn nói chuyện nào?\n• 💚 Tâm sự, tình cảm, áp lực\n• 🩺 Sức khoẻ (kiến thức tham khảo, có nguồn)\n• 🏪 Kinh doanh: hút khách, làm ưu đãi\n• 🍜 Ăn gì, đi đâu", quick: [shortcuts.talk, "🩺 Sức khoẻ", shortcuts.business, shortcuts.meal] } };
   if (ctx.lastText && n.split(" ").length <= 14 && COMPLAIN_RE.test(` ${n} `))
     return { action: "reply", reply: { intent: "correction", text: "Dạ, Lomi xin lỗi nha 🙏 Chắc Lomi trả lời chưa đúng ý bạn. Bạn nói Lomi nghe bạn đang cần gì — một chuyện cụ thể thôi cũng được — Lomi sẽ cố hiểu cho đúng." } };
   if (ctx.lastText && n.split(" ").length <= 12 && WHAT_RE.test(` ${n} `))

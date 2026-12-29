@@ -1,3 +1,4 @@
+import { shortcuts } from "./lomiQuickTargets";
 // ─────────────────────────────────────────────────────────────────────────────
 // BÓI TAROT CỦA LOMI (30/09) — chạy 100% trên máy người dùng: không gọi AI, không tốn lượt,
 // không tốn credit, dùng được cả khi offline. Ai cũng bói được, không giới hạn số lần.
@@ -1810,7 +1811,7 @@ const INTENTS: Intent[] = [
     lean: DIRECTION,
     intro: ["Để Lomi xem vận làm ăn của chỗ bạn đang lên hay đang lắng nha 📈", "Lomi xáo bài cầu cho chỗ bạn đông khách nè 🧧"],
     outro: ["Khách quen là vốn quý nhất — giữ được một khách quen còn hơn kéo mười khách lạ 💚", "Muốn đông khách thì đăng ưu đãi trên iLomi thử xem, Lomi giúp nghĩ ý tưởng cho nè 😉"],
-    next: ["Tư vấn ưu đãi cho chỗ mình", "Bói tiếp: tài chính vài tháng tới thế nào"],
+    next: [shortcuts.promo, "Bói tiếp: tài chính vài tháng tới thế nào"],
   },
   {
     // 15/10: hỏi TRÚNG SỐ / xổ số tách khỏi "tiền lớn": kết quả ngẫu nhiên → kết luận thẳng là bài không xác định được,
