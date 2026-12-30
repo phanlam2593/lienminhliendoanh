@@ -1,3 +1,4 @@
+import { useCardPointer } from "@/hooks/useCardPointer";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { useBackToClose } from "@/lib/navigation";
@@ -469,6 +470,7 @@ export default function Quet() {
   }, [searchParams]);
 
   const [loading, setLoading] = useState(true);
+  const [candidateError, setCandidateError] = useState(false);
   const [candidates, setCandidates] = useState<SwipeNeed[]>([]);
   const [owners, setOwners] = useState<Record<string, OwnerInfo>>({});
 
@@ -523,6 +525,20 @@ export default function Quet() {
   const [existingPhotos, setExistingPhotos] = useState<string[]>([]);
   const [newPhotoFiles, setNewPhotoFiles] = useState<File[]>([]);
   const [newPhotoPreviews, setNewPhotoPreviews] = useState<string[]>([]);
+  useEffect(() => {
+    const urls = categoryStep === "form" && tab === "category"
+      ? newPhotoFiles.map(file => URL.createObjectURL(file)) : [];
+    setNewPhotoPreviews(urls);
+    return () => urls.forEach(url => URL.revokeObjectURL(url));
+  }, [newPhotoFiles, categoryStep, tab]);
+  const choosePhoto = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.currentTarget.files?.[0];
+    e.currentTarget.value = "";
+    if (!file) return;
+    const error = validateImage(file);
+    if (error) return toast.error(error);
+    setNewPhotoFiles(prev => prev.length + existingPhotos.length >= 4 ? prev : [...prev, file]);
+  };
   const [formLat, setFormLat] = useState<number | null>(null);
   const [formLng, setFormLng] = useState<number | null>(null);
   const [locatingForm, setLocatingForm] = useState(false);
@@ -677,7 +693,7 @@ export default function Quet() {
   const candPageRef = useRef(0);
   const candMoreRef = useRef(false);
   const candLoadingRef = useRef(false);
-  const candKeyRef = useRef("");
+  const candKeyRef = useRef(0);
   const CAND_PAGE = 50;
   const CAND_MIN = 12;
   const CAND_MAX_PAGES = 8;
@@ -711,7 +727,7 @@ export default function Quet() {
     if (error) return null;
     const rows = (data ?? []) as SwipeNeed[];
     if (rows.length === 0) return { rows: [], raw: 0 };
-    const { data: swiped } = await db
+    const { data: swiped, error: historyError } = await db
       .from("swipe_actions")
       .select("need_id, action, created_at")
       .eq("actor_id", myId)
@@ -719,6 +735,7 @@ export default function Quet() {
         "need_id",
         rows.map((n) => n.id),
       );
+    if (historyError) return null;
     // "Thích" thì ẩn vĩnh viễn; "Bỏ qua" thì nhớ thời điểm bỏ qua để tính hạn hồi phục bên dưới.
     const likedIds = new Set<string>();
     const passedAt = new Map<string, string>();
@@ -738,7 +755,7 @@ export default function Quet() {
     return { rows: filtered, raw: rows.length };
   };
 
-  const loadOwnersFor = async (list: SwipeNeed[], reset: boolean) => {
+  const loadOwnersFor = async (list: SwipeNeed[], reset: boolean, runKey: number) => {
     const ownerIds = Array.from(new Set(list.map((n) => n.user_id)));
     if (ownerIds.length === 0) {
       if (reset) setOwners({});
@@ -748,6 +765,7 @@ export default function Quet() {
       .from("profiles_public")
       .select("id, username, full_name, avatar_url")
       .in("id", ownerIds);
+    if (candKeyRef.current !== runKey) return;
     const map: Record<string, OwnerInfo> = {};
     (profs ?? []).forEach((p: any) => (map[p.id] = p));
     setOwners((prev) => (reset ? map : { ...prev, ...map }));
@@ -758,9 +776,9 @@ export default function Quet() {
     if (!myId || !activeCategory) return;
     if (!reset && (candLoadingRef.current || !candMoreRef.current)) return;
     const cat = activeCategory;
-    const key = `${myId}:${cat}:${Date.now()}`;
     if (reset) {
-      candKeyRef.current = key;
+      candKeyRef.current++;
+      setCandidateError(false);
       candPageRef.current = 0;
       setLoading(true);
     }
@@ -784,14 +802,14 @@ export default function Quet() {
     }
     candMoreRef.current = more && !failed;
     candLoadingRef.current = false;
-    if (failed && reset) toast.error(t("common.error"));
+    setCandidateError(failed);
     setCandidates((prev) => {
       if (reset) return got;
       const seen = new Set(prev.map((n) => n.id));
       return [...prev, ...got.filter((n) => !seen.has(n.id))];
     });
-    await loadOwnersFor(got, reset);
-    if (reset) setLoading(false);
+    await loadOwnersFor(got, reset, runKey);
+    if (reset && candKeyRef.current === runKey) setLoading(false);
   };
 
   const loadMyNeeds = async () => {
@@ -863,18 +881,18 @@ export default function Quet() {
 
   useEffect(() => {
     if (!myId || tab !== "swipe" || !activeCategory) return;
+    let cancelled = false;
+    setLoading(true);
     void (async () => {
       // Vào thẳng màn quẹt (mở lại trang / bấm thông báo) thì chưa có danh sách nhu cầu của mình
       // → nạp trước, để bộ lọc 2 chiều của mục Làm quen dùng đúng nhu cầu của mình.
       if (myNeedsRef.current.length === 0) await loadMyNeeds();
-      await loadCandidates(true);
+      if (!cancelled) await loadCandidates(true);
     })();
+    return () => { cancelled = true; candKeyRef.current++; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [myId, tab, activeCategory]);
 
-  useEffect(() => {
-    if (tab === "swipe" && !activeCategory) setTab("category");
-  }, [tab, activeCategory]);
 
   useEffect(() => {
     if (!myId) return;
@@ -1094,12 +1112,26 @@ export default function Quet() {
 
   // Kích hoạt quẹt (từ kéo-thả HOẶC bấm nút) — cho thẻ bay ra rồi mới thật sự gọi act(),
   // để animation và cập nhật dữ liệu khớp nhịp với nhau.
+  const swipeTimer = useRef<number | null>(null);
+  useEffect(() => {
+    setExiting(null);
+    setDragging(false);
+    return () => {
+      if (swipeTimer.current !== null) window.clearTimeout(swipeTimer.current);
+      swipeTimer.current = null;
+      if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+      rafRef.current = null;
+      dragRef.current.active = false;
+    };
+  }, [myId, tab, activeCategory]);
+
   const triggerSwipe = (dir: "left" | "right") => {
-    if (!topCard || exiting || busy) return;
+    if (!topCard || exiting || busy || swipeTimer.current !== null) return;
     dragRef.current.active = false;
     setDragging(false);
     setExiting(dir);
-    setTimeout(() => {
+    swipeTimer.current = window.setTimeout(() => {
+      swipeTimer.current = null;
       void act(topCard, dir === "right" ? "like" : "pass");
       setExiting(null);
       dragRef.current = { x: 0, y: 0, active: false };
@@ -1124,8 +1156,7 @@ export default function Quet() {
   };
 
   const onPointerDown = (e: React.PointerEvent) => {
-    if (exiting) return;
-    (e.target as HTMLElement).setPointerCapture(e.pointerId);
+    if (exiting || busy) return;
     dragStart.current = { x: e.clientX, y: e.clientY };
     dragRef.current = { x: 0, y: 0, active: true };
     pointerDownTimeRef.current = Date.now();
@@ -1150,8 +1181,8 @@ export default function Quet() {
       cancelAnimationFrame(rafRef.current);
       rafRef.current = null;
     }
-    const x = dragRef.current.x;
-    const y = dragRef.current.y;
+    const x = e.clientX - dragStart.current.x;
+    const y = e.clientY - dragStart.current.y;
     if (Math.abs(x) > swipeThresholdRef.current) {
       triggerSwipe(x > 0 ? "right" : "left");
       return;
@@ -1191,6 +1222,16 @@ export default function Quet() {
     dragRef.current = { x: 0, y: 0, active: false };
     setDragging(false);
   };
+  const resetDrag = () => {
+    if (!dragRef.current.active) return;
+    if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+    rafRef.current = null;
+    dragRef.current = { x: 0, y: 0, active: false };
+    if (likeRef.current) likeRef.current.style.opacity = "0";
+    if (passRef.current) passRef.current.style.opacity = "0";
+    setDragging(false);
+  };
+
 
   // Đưa toàn bộ field của form về mặc định (tạo mới) hoặc điền sẵn từ 1 nhu cầu có sẵn (sửa).
   const resetFormFields = (type: NeedType, need?: SwipeNeed | null) => {
@@ -1201,7 +1242,7 @@ export default function Quet() {
     setFormLat(need?.latitude ?? null);
     setFormLng(need?.longitude ?? null);
     setNewPhotoFiles([]);
-    setNewPhotoPreviews([]);
+
     setExistingPhotos(need?.photo_urls?.length ? need.photo_urls : need?.photo_url ? [need.photo_url] : []);
     const d = (need?.details as Record<string, string>) ?? {};
     setFormRole(d.role === "hirer" ? "hirer" : "seeker");
@@ -1461,6 +1502,7 @@ export default function Quet() {
 
   const topCard = visibleCandidates[0];
   const nextCard = visibleCandidates[1];
+  const cardPointer = useCardPointer(onPointerDown, onPointerMove, onPointerUp, resetDrag, tab === "swipe" ? topCard?.id : undefined);
   // Bộ ảnh của thẻ trên cùng (dùng để giới hạn chỉ số ảnh khi chạm chuyển ảnh trong
   // onPointerUp phía trên — closure đó chỉ thực sự chạy lúc người dùng thả tay, tức LÀ SAU
   // khi lượt render này đã hoàn tất, nên tham chiếu một biến khai báo sau nó trong cùng hàm
@@ -2268,7 +2310,7 @@ export default function Quet() {
                     type="button"
                     onClick={() => {
                       setNewPhotoFiles((prev) => prev.filter((_, idx) => idx !== i));
-                      setNewPhotoPreviews((prev) => prev.filter((_, idx) => idx !== i));
+
                     }}
                     className="absolute top-1 right-1 w-5 h-5 rounded-full bg-black/60 text-white grid place-items-center"
                   >
@@ -2277,25 +2319,17 @@ export default function Quet() {
                 </div>
               ))}
               {existingPhotos.length + newPhotoFiles.length < 4 && (
-                <label className="aspect-square rounded-xl border border-dashed cursor-pointer flex items-center justify-center text-muted-foreground hover:bg-accent/40">
-                  <Camera className="w-5 h-5" />
-                  <input
-                    type="file"
-                    accept={ACCEPT}
-                    className="hidden"
-                    onChange={(e) => {
-                      const f = e.target.files?.[0];
-                      if (!f) return;
-                      const err = validateImage(f);
-                      if (err) {
-                        toast.error(err);
-                        return;
-                      }
-                      setNewPhotoFiles((prev) => [...prev, f]);
-                      setNewPhotoPreviews((prev) => [...prev, URL.createObjectURL(f)]);
-                    }}
-                  />
-                </label>
+                <div className="flex flex-col gap-1">
+                  {(["chat.takePhoto", "chat.pickImage"] as const).map(label => (
+                    <label key={label} className="flex flex-1 min-h-11 flex-col items-center justify-center rounded-xl border border-dashed cursor-pointer hover:bg-accent/40 focus-within:ring-2">
+                      {label === "chat.takePhoto" && <Camera className="w-4 h-4" />}
+                      <span className="text-xs text-center">{t(label)}</span>
+                      <input type="file" accept={ACCEPT} className="sr-only"
+                        capture={label === "chat.takePhoto" ? "environment" : undefined}
+                        onChange={choosePhoto} />
+                    </label>
+                  ))}
+                </div>
               )}
             </div>
           </div>
@@ -2348,6 +2382,13 @@ export default function Quet() {
           )}
           {loading ? (
             <div className="absolute inset-0 rounded-2xl bg-muted animate-pulse" />
+          ) : !topCard && candidateError ? (
+            <div role="alert" className="absolute inset-0 grid place-content-center gap-3 text-center">
+              <span>{t("common.error")}</span>
+              <button className="min-h-11 text-primary" onClick={() => void loadCandidates(true)}>
+                {t("common.retry")}
+              </button>
+            </div>
           ) : !topCard ? (
             <div className="absolute inset-0 rounded-2xl border border-dashed grid place-items-center text-center px-6 text-sm text-muted-foreground">
               <div>
@@ -2368,10 +2409,7 @@ export default function Quet() {
               <div
                 key={topCard.id}
                 ref={cardRef}
-                onPointerDown={onPointerDown}
-                onPointerMove={onPointerMove}
-                onPointerUp={onPointerUp}
-                onPointerCancel={onPointerUp}
+                {...cardPointer}
                 style={{ ...cardStyle, touchAction: "none", willChange: "transform", backfaceVisibility: "hidden" }}
                 className="absolute inset-0 rounded-2xl overflow-hidden bg-card border shadow-soft cursor-grab active:cursor-grabbing select-none"
               >
