@@ -314,6 +314,7 @@ type Msg = {
   mood?: string[]; // cảm giác đã kể (cộng dồn) — lib/lomiSymptoms
   heartDepth?: number; // số lượt đã tâm sự (để đổi cách đáp, nhắc gặp chuyên gia khi cần)
   faqScope?: string[];
+  faqOrigin?: string[];
   faqSelected?: number[];
   faqId?: string; // Lomi vừa trả lời câu hỏi thường gặp này — câu hỏi nối ("còn … thì sao") hiểu theo ngữ cảnh đó
   raw?: string; // tin người dùng: câu gõ NGUYÊN VĂN (trước khi chuẩn hoá) — dùng khi báo cáo / Dạy Lomi
@@ -961,7 +962,7 @@ export function AiChat({
     }
     return relatedFaqs(entry, 2, seen).map(f => lang === "en" ? f.q.en : f.q.vi);
   };
-  const answerFaq = (f: Faq, asked?: string, faqScope?: string[]) => {
+  const answerFaq = (f: Faq, asked?: string, faqScope?: string[], origin?: string[]) => {
     setErr(null);
     topicHit(`faq:${f.id}`);
     const q = asked ?? (lang === "en" ? f.q.en : f.q.vi);
@@ -977,9 +978,11 @@ export function AiChat({
     }
     // Gợi ý 2 câu liên quan (cùng nhóm) để hỏi tiếp cho mượt.
     const rel = faqSuggestions(f);
+    const faqOrigin = !faqScope && origin?.length === 2 && origin.some(label=>exactFaq(label)?.id === f.id)
+      ? origin : undefined;
     push([
       { role: "user", content: q, local: true },
-      { role: "assistant", content: lang === "en" ? f.a.en : f.a.vi, local: true, ask: AI_ENABLED ? asked : undefined, quick: faqScope ?? rel, faqId: f.id, faqScope },
+      { role: "assistant", content: lang === "en" ? f.a.en : f.a.vi, local: true, ask: AI_ENABLED ? asked : undefined, quick: faqScope ?? rel, faqId: f.id, faqScope, faqOrigin },
     ]);
     lomiSound("msg");
   };
@@ -2736,7 +2739,7 @@ export function AiChat({
     const priorTurn = lastMsg0?.role === "assistant" ? lastMsg0 : undefined;
     const explicitMenu = priorTurn?.routed === "faq-pair" ? priorTurn.quick : priorTurn?.faqScope;
     const faqChoices = explicitMenu ??
-      (priorTurn?.faqId ? suggestedFaqChoices(typed, priorTurn.quick) : undefined);
+      (priorTurn?.faqId ? suggestedFaqChoices(typed, priorTurn.quick, priorTurn.faqOrigin, priorTurn.faqId) : undefined);
     const lastReading = priorTurn?.tarot ?? priorTurn?.tarotRef;
     const pendingTopics = priorTurn?.tarotTopics ?? (lastReading?.original ?? lastReading)?.remainingTopics;
     const choices = faqChoices ?? pendingTopics?.names;
@@ -2800,7 +2803,7 @@ export function AiChat({
         case "answer": {
           const entry = faqById(pickedAction.id);
           const menu = source?.routed === "faq-pair" ? source.quick : source?.faqScope;
-          if (entry) return answerFaq(entry,typed,menu?.some(x=>exactFaq(x)?.id===entry.id) ? menu : undefined);
+          if (entry) return answerFaq(entry,typed,menu?.some(x=>exactFaq(x)?.id===entry.id) ? menu : undefined, source?.faqId ? source.quick : undefined);
           break;
         }
         case "suggest": return replyDishes(typed,pickedAction.drink,pickedAction.avoid);
@@ -3085,7 +3088,7 @@ export function AiChat({
         if (action?.kind === "support" || action?.kind === "other-support") expected = "heart";
       }
       switch (action?.kind) {
-        case "faq": return answerFaq(action.faq, q, explicitMenu ? action.choices : undefined);
+        case "faq": return answerFaq(action.faq, q, explicitMenu ? action.choices : undefined, priorTurn?.faqId && !topicMessage ? priorTurn.quick : undefined);
         case "clarify": return localReply(q, {
           role: "assistant", local: true, routed: "faq-pair", quick: action.choices,
           faqSelected: priorTurn?.faqSelected ?? (turn?.previous?.selected !== undefined ? [turn.previous.selected] : undefined),

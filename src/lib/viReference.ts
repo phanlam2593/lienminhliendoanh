@@ -6,11 +6,21 @@ const fillers = new Set(("dạ à ừ ờ vậy thế còn chọn xem muốn h�
   "mình em anh chị tôi tui tớ bạn lomi cho với về lấy là nói nhầm xin lỗi nhé nha ạ đi lại chỉ " +
   "tiên cùng theo án đó này kia ấy làm sao nào cách như gì ở đâu được không cần biết").split(" "));
 
+function referenceText(text:string) {
+  return text.normalize("NFC").toLowerCase().trim().replace(/[.!?…]+$/u,"").replace(/\s+/gu," ")
+    .replace(/(^| )(?:gợi ý|câu hỏi)(?= |,|$)/gu,"$1mục");
+}
+
+const rest = /^(?:(?:cho|giúp|xin|mình|tôi|em|anh|chị|tớ|tui|muốn|chọn|xem|hỏi|lấy|giải thích|còn) )*(?:những |các )?(?:mục|phần|ý|câu|lựa chọn) (?:còn lại|khác)(?: thì sao| nữa)?(?: nhé| ạ| đi| nha)?$/u;
+export function asksForRemaining(text:string) {
+  return rest.test(referenceText(text));
+}
+
 // Một tham chiếu phải giải thích được toàn bộ cụm từ. Không tìm số
 // bất kỳ trong câu: đó có thể là tuổi, số tiền, số ngày hoặc liều dùng.
 export function resolveReference(text: string, size: number, selected?: number) {
   if (!size) return;
-  const words = text.toLowerCase().normalize("NFC").match(/[\p{L}\p{N}]+/gu) ?? [];
+  const words = referenceText(text).match(/[\p{L}\p{N}]+/gu) ?? [];
   if (words.some((w,i) => ["không","chẳng","đừng","khỏi","chưa"].includes(w) && i < words.length - 1)) return;
   if (!words.some(w => heads.has(w)) && !(words.length === 1 && /^\d+$/.test(words[0]))) return;
   let pointer = false;
@@ -38,12 +48,11 @@ export function resolveReference(text: string, size: number, selected?: number) 
 export function resolveSelection(text: string, size: number, selected?: number, prior?: number[]): number[] | "ask" | undefined {
   if (size < 2 || text.length > 240) return;
   // Giữ cụm thứ tự nguyên nghĩa trước khi tách liên từ “cùng”.
-  const n = text.normalize("NFC").toLowerCase().trim().replace(/[.!?…]+$/u,"").replace(/\s+/gu," ")
+  const n = referenceText(text)
     .replace(/(^| )cuối cùng(?= |,|$)/gu, "$1cuối")
     .replace(/(^| )đầu tiên(?= |,|$)/gu, "$1đầu");
   // “Còn lại” lấy phần bù của lần chọn gần nhất trong đúng danh sách.
   const universe = Array.from({length:size},(_,i)=>i);
-  const rest = /^(?:(?:cho|giúp|xin|mình|tôi|em|anh|chị|tớ|tui|muốn|chọn|xem|hỏi|lấy|giải thích|còn) )*(?:những |các )?(?:mục|phần|ý|câu|lựa chọn) (?:còn lại|khác)(?: thì sao| nữa)?(?: nhé| ạ| đi| nha)?$/u;
   const last = prior ?? (selected === undefined ? [] : [selected]);
   if (rest.test(n)) {
     if (!last.length || !last.every(i=>universe.includes(i))) return "ask";

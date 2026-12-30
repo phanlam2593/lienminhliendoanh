@@ -1,4 +1,4 @@
-import { resolveReference } from "./viReference";
+import { asksForRemaining, resolveReference, resolveSelection } from "./viReference";
 // ─────────────────────────────────────────────────────────────────────────────
 // THƯ VIỆN HỎI – ĐÁP VỀ APP CỦA LOMI (viết lại 30/09 theo ý Kir: "Lomi trả lời được hết câu hỏi về app,
 // không phụ thuộc Lovable") — chạy 100% trên máy, không gọi AI, không tốn credit.
@@ -1177,10 +1177,13 @@ export function relatedFaqs(f: Faq, n = 2, exclude: string[] = []): Faq[] {
 
 // Chỉ liên kết số thứ tự với các câu gợi ý thật đang hiển thị.
 // Không dùng số trần (số người, số lượt…) hoặc các nút của mảng khác.
-export function suggestedFaqChoices(input: string, labels?: string[]) {
-  if (!labels?.length || !/(?:^|\s)(?:câu|mục|ý|lựa chọn)(?=\s)/iu.test(input)) return;
+export function suggestedFaqChoices(input: string, labels?: string[], origin?: string[], currentId?: string) {
+  // Chỉ “câu còn lại” trỏ về nhóm đã chọn. Số thứ tự luôn theo các nút mới.
+  if (origin?.length && currentId && asksForRemaining(input) &&
+      origin.every(label=>exactFaq(label)) && origin.some(label=>exactFaq(label)?.id===currentId)) return origin;
+  if (!labels?.length || !/(?:^|\s)(?:câu|mục|ý|lựa chọn|gợi ý)(?=\s|[.!?…]|$)/iu.test(input.normalize("NFC"))) return;
   if (!labels.every(label => exactFaq(label))) return;
-  if (resolveReference(input, labels.length) !== undefined) return labels;
+  if (resolveSelection(input, labels.length) !== undefined || resolveReference(input, labels.length) !== undefined) return labels;
 }
 
 export const POPULAR_FAQ_IDS = ["claim", "quetwhat", "ridebook", "bizcreate", "notifmissing", "forgot"];

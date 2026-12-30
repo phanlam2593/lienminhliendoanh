@@ -689,3 +689,9 @@ So với e845994e, 15 lượt hỏi tiếp tự soạn (5 món × chuẩn bị, 
 Trong danh sách FAQ hiện tại, resolveSelection hiểu khoảng liên tiếp, thêm, bỏ và thay mục. Số thứ tự luôn theo danh sách gốc. Thêm giữ thứ tự đã chọn và loại trùng. Bỏ hoặc thay phải chỉ đúng mục đang chọn. Khi thiếu lựa chọn trước, khoảng đảo ngược hoặc kết quả rỗng, hỏi lại và giữ tập cũ. Câu có dữ kiện ngoài phạm vi chọn mục được chuyển cho luồng xử lý chung. Không mang danh sách sang chủ đề mới.
 
 Bộ 25 ca cố định trong lomiSelectionEdit đạt 6/25 trước và 25/25 sau sửa. Thêm 17 ca kiểm tra danh sách 2–8 mục, hỏi lại và ưu tiên cấp cứu. Đây là kiểm thử theo nhóm lỗi, không đại diện độ chính xác toàn bộ hội thoại.
+
+### Hỏi tiếp từ hai gợi ý FAQ
+
+Khi người dùng bấm một trong hai gợi ý, chọn theo thứ tự hoặc gõ lại câu hỏi, câu trả lời lưu cặp nhãn gốc trong `faqOrigin`. Lượt kế tiếp có thể hỏi “câu còn lại” ngay cả sau khi tải lại. “Gợi ý thứ hai” vẫn trỏ tới các nút đang hiện. Chỉ dùng cặp gốc nếu cả hai nhãn thuộc kho FAQ và câu vừa trả lời thuộc cặp đó. Danh sách FAQ do người dùng hỏi cùng lúc vẫn dùng `faqScope`.
+
+Bộ kiểm tra ban đầu về gợi ý đạt 9/18 trước và 18/18 sau sửa. Kiểm tra mở rộng gồm cả hai hướng bấm, tải lại, gõ nguyên văn, kiểm tra thứ tự và phân biệt danh sách cũ với mới trên 113 mục có đủ hai gợi ý. Tổng cộng 133/133 ca đạt trong lomiRelatedContext.
