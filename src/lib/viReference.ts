@@ -44,31 +44,65 @@ export function resolveSelection(text: string, size: number, selected?: number, 
   // “Còn lại” lấy phần bù của lần chọn gần nhất trong đúng danh sách.
   const universe = Array.from({length:size},(_,i)=>i);
   const rest = /^(?:(?:cho|giúp|xin|mình|tôi|em|anh|chị|tớ|tui|muốn|chọn|xem|hỏi|lấy|giải thích|còn) )*(?:những |các )?(?:mục|phần|ý|câu|lựa chọn) (?:còn lại|khác)(?: thì sao| nữa)?(?: nhé| ạ| đi| nha)?$/u;
+  const last = prior ?? (selected === undefined ? [] : [selected]);
   if (rest.test(n)) {
-    const last = prior ?? (selected === undefined ? [] : [selected]);
     if (!last.length || !last.every(i=>universe.includes(i))) return "ask";
     const remaining = universe.filter(i=>!last.includes(i));
     return remaining.length ? remaining : "ask";
   }
   const all = /^(?:(?:cho|giúp|xin|mình|tôi|em|anh|chị|tớ|tui|muốn|chọn|xem|hỏi|lấy|giải thích) )*(?:tất cả|toàn bộ|cả (hai|ba|bốn|năm|\d+))(?: (?:các )?(?:mục|phần|ý|câu|lựa chọn))?(?: (?:nhé|ạ|đi|nha))?$/u;
-  const [include, exclude, extra] = n.split(/,? (?:ngoại trừ|trừ|bỏ qua) /u);
-  if (extra !== undefined) return;
-  const every = all.exec(include);
-  if (!every && !/(?:^| )(?:mục|phần|ý|câu|thứ|số|cái|lựa chọn|phương án)(?= |$)/u.test(include)) return;
+  const hasHead = (phrase:string) => /(?:^| )(?:mục|phần|ý|câu|thứ|số|cái|lựa chọn|phương án)(?= |$)/u.test(phrase);
+  const endpoint = (part:string) => {
+    const bare = /^(?:\d+|một|hai|ba|bốn|tư|năm|sáu|bảy|tám|chín|mười|đầu|cuối)(?: (?:ạ|nhé|nha|đi))?$/u.test(part);
+    return resolveReference(bare ? "mục "+part : part, size, selected);
+  };
+  const interval = / +(?:đến|tới) +| *[–—-] */u;
   const read = (phrase:string) => {
     const parts = phrase.split(/(?:, *| +)(?:(?:và|với|cùng|rồi(?: đến)?|hoặc|hay) +)|, */u);
     const indexes = new Set<number>();
     let unclear = /(?:^| )(?:hoặc|hay)(?= |$)/u.test(phrase);
     for (const part of parts) {
-      const bare = /^(?:\d+|một|hai|ba|bốn|tư|năm|sáu|bảy|tám|chín|mười|đầu|cuối)(?: (?:ạ|nhé|nha))?$/u.test(part);
-      const ref = resolveReference(bare ? "mục "+part : part, size, selected);
+      const bounds = part.split(interval);
+      if (bounds.length > 2) return;
+      if (bounds.length === 2) {
+        const start = endpoint(bounds[0].replace(/^(.*? )?từ /u,(_,lead)=>lead ?? ""));
+        const end = endpoint(bounds[1]);
+        if (start === undefined || end === undefined) return;
+        if (start === "ask" || end === "ask" || start > end) unclear = true;
+        else for(let i=start;i<=end;i++) indexes.add(i);
+        continue;
+      }
+      const ref = endpoint(part);
       if (ref === undefined) return;
       if (ref === "ask") unclear = true;
       else indexes.add(ref);
     }
     return unclear ? "ask" as const : [...indexes];
   };
-  if (!every && exclude === undefined && !/(?:,| (?:và|với|cùng|rồi|hoặc|hay) )/u.test(include)) return;
+  // Chỉnh tập đang xem nhưng giữ số thứ tự của danh sách ban đầu.
+  const edit = /^(?:(?:cho|giúp|mình|tôi|em|anh|chị|tớ|tui|muốn|chọn|xem|lấy) )*(thêm|bỏ|loại|đổi|thay) (.+)$/u.exec(n);
+  if (edit && hasHead(edit[2])) {
+    const replace = edit[1] === "đổi" || edit[1] === "thay";
+    const operands = replace ? edit[2].split(/ (?:thành|sang|bằng) /u) : [edit[2]];
+    if (replace && operands.length !== 2) return;
+    const targets = read(operands[0]);
+    const next = replace ? read(operands[1]) : [];
+    if (!targets || !next) return;
+    if (targets === "ask" || next === "ask" || !last.length || !last.every(i=>universe.includes(i))) return "ask";
+    if (edit[1] === "thêm") return [...new Set([...last,...targets])];
+    if (!targets.every(i=>last.includes(i))) return "ask";
+    if (replace) {
+      if (targets.length !== 1 || next.length !== 1) return "ask";
+      return [...new Set(last.map(i=>i===targets[0] ? next[0] : i))];
+    }
+    const kept = last.filter(i=>!targets.includes(i));
+    return kept.length ? kept : "ask";
+  }
+  const [include, exclude, extra] = n.split(/,? (?:ngoại trừ|trừ|bỏ qua) /u);
+  if (extra !== undefined) return;
+  const every = all.exec(include);
+  if (!every && !hasHead(include)) return;
+  if (!every && exclude === undefined && !interval.test(include) && !/(?:,| (?:và|với|cùng|rồi|hoặc|hay) )/u.test(include)) return;
   const wanted = every ? universe : read(include);
   const omitted = exclude === undefined ? [] : read(exclude);
   if (!wanted || !omitted) return;

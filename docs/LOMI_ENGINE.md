@@ -683,3 +683,9 @@ So với e845994e, 15 lượt hỏi tiếp tự soạn (5 món × chuẩn bị, 
 - Trong lượt nấu ăn, tách số suất khỏi tham chiếu thứ tự trước khi chọn món. Đính chính thay số cũ, khoảng số lượng cần hỏi lại. Giữ nguyên nguyên liệu đã thay khi hỏi lại. Bộ 11 ca mới về khẩu phần đạt 4/11 trước sửa và 11/11 sau sửa.
 - Tarot dùng kết quả đã rút cho cả ba cách mở. Chỉ tin mới nhất có hiệu ứng. Nút tóm tắt chuyển tới đoạn kết có sẵn nếu nhận diện được tiêu đề.
 - Chromium 360×720, đo một lượt từ bấm mở đến khung hình có lời giải, dữ liệu mẫu, chặn tải ảnh ngoài. Với 3 và 10 lá, thời gian tương ứng từ 1779/3373 ms xuống 635/828 ms, chọn Xem ngay mất 86/15 ms. Kiểm tra tâm vùng chạm đạt 12/12 thay vì 1/12. Không bao gồm khởi động engine hay thời gian xử lý câu hỏi.
+
+### Chỉnh lựa chọn khi hỏi nhiều câu về ứng dụng
+
+Trong danh sách FAQ hiện tại, resolveSelection hiểu khoảng liên tiếp, thêm, bỏ và thay mục. Số thứ tự luôn theo danh sách gốc. Thêm giữ thứ tự đã chọn và loại trùng. Bỏ hoặc thay phải chỉ đúng mục đang chọn. Khi thiếu lựa chọn trước, khoảng đảo ngược hoặc kết quả rỗng, hỏi lại và giữ tập cũ. Câu có dữ kiện ngoài phạm vi chọn mục được chuyển cho luồng xử lý chung. Không mang danh sách sang chủ đề mới.
+
+Bộ 25 ca cố định trong lomiSelectionEdit đạt 6/25 trước và 25/25 sau sửa. Thêm 17 ca kiểm tra danh sách 2–8 mục, hỏi lại và ưu tiên cấp cứu. Đây là kiểm thử theo nhóm lỗi, không đại diện độ chính xác toàn bộ hội thoại.

@@ -82,6 +82,7 @@ export type Turn = {
   biz?: unknown;
   faqId?: string;
   faqScope?: string[];
+  faqSelected?: number[];
   unk?: string;
   unkKey?: string;
   issue?: string;
