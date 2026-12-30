@@ -669,3 +669,11 @@ Trong lomiBoundary.test.tsx, 6/6 lượt hỏi mơ hồ sau Tarot được hỏi
 Các ID cùng việc nằm trong `faqFlows` (lomiFaq.ts). Khi thêm FAQ, nối vào các luồng liên quan và kiểm tra hai ngôn ngữ trong lomiRelated. Không bù bằng câu ngẫu nhiên. Chat loại câu đã trả lời trong chuỗi FAQ liên tiếp. Câu chọn theo thứ tự dùng chính nhãn đã hiển thị trong lịch sử, giữ riêng menu nhiều câu và đi qua kiểm tra an toàn chung. Tìm địa điểm giữ loại, khu vực, bán kính khi thay bộ lọc ưu đãi. Không lưu RegExp trong loại địa điểm mới.
 
 So với 36985e9c, bộ hồi quy nội bộ cố định tăng từ 6/18 lên 18/18 nhóm gợi ý FAQ với Math.random cố định 0,75 và 0/6 lên 6/6 lựa chọn thứ hai sau Tarot. Kiểm tra đường dẫn cả 113 FAQ ở hai ngôn ngữ không chấm chất lượng từng cặp nội dung. Dữ liệu quán giả lập. Tổng 6.366 đạt, 84 bỏ qua với retry 2, timeout mặc định 120 giây. TypeScript và build đạt.
+
+### Nấu ăn nhiều lượt
+
+`cookPlan` trả nội dung và danh sách món theo thứ tự đã hiển thị. `cookReply` giữ giao diện chuỗi cho các luồng cũ. `lomiKitchen` dùng tên chuẩn của món, số người, chi tiết đang chờ và nguyên liệu thiếu gần nhất. Chỉ nối từ phản hồi nấu ăn liền trước. Sau kiểm tra an toàn, nút và câu ngắn dùng chung dữ liệu công thức. Khi hỏi chung sau hai gợi ý, Lomi hỏi lại món nào trước khi tính lượng.
+
+42 công thức có lượng nguyên liệu chính tham khảo mỗi người. Mặc định 2, hỗ trợ 1–20. Không nhân thời gian hay gia vị theo số người. Chỉ hỗ trợ một số thay thế trong bảng, không bảo đảm loại trừ dị nguyên hoặc phù hợp chế độ ăn y khoa. Thời gian ước tính cần đối chiếu bước ngâm, ướp và độ chín thực tế.
+
+So với e845994e, 15 lượt hỏi tiếp tự soạn (5 món × chuẩn bị, khẩu phần, thời gian) từ 5/15 lên 15/15. Kiểm tra các nút cho 42 món ở mức hàm và một chuỗi bấm qua giao diện giả lập. Nhóm lomiKitchen, lomiCook, lomiCookTech đạt 105/105. Regression 6.444 đạt, bỏ qua 84 với retry 2 và timeout mặc định 120 giây. TypeScript và build đạt, còn cảnh báo chunk lớn.

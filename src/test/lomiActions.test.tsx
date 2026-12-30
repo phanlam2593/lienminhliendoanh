@@ -283,3 +283,13 @@ it.each(["Tìm quán cà phê","Tìm spa","Tìm nhà hàng"])("keeps category an
     expect(offers.places.every((p:{offerCount:number})=>p.offerCount>0)).toBe(true);
   } else expect(all.quick??[]).toEqual([]);
 },120000);
+
+it("uses recipe buttons after a topic change and history reload",async()=>{
+  const a=await click("Nguyên liệu",{routed:"cook",kitchen:{names:["Gà kho gừng"],people:3}},true);
+  expect(a.content).toContain("540 g thịt gà");
+  const b=await click("Thời gian nấu",a,false);
+  expect(b.content).toContain("35 phút");
+  const c=await click("Xem cách làm",b,false);
+  expect(c.content).toMatch(/74°C/);
+  expect(c.kitchen.people).toBe(3);
+},120000);

@@ -1,0 +1,125 @@
+import {recipeSubstitution} from "./lomiCookFollow";
+import {recipeByName,recipeText,recipeNames} from "./lomiCook";
+import {resolveReference} from "./viReference";
+
+export type Kitchen = {names:string[]; people?:number; pending?:View; missing?:string};
+type View = "ingredients"|"time"|"steps";
+export type RecipeRequest = {name:string; view:View; people?:number; missing?:string};
+const labels:Record<View,string> = {
+  ingredients:"Nguyên liệu", time:"Thời gian nấu", steps:"Xem cách làm",
+};
+const views = Object.keys(labels) as View[];
+const counts = ["","một","hai","ba","bốn","năm","sáu","bảy","tám","chín","mười"];
+const count = (word:string) => /^\d+$/.test(word) ? Number(word) : counts.indexOf(word);
+const serving = /(?:^| )(\d+|một|hai|ba|bốn|năm|sáu|bảy|tám|chín|mười) (?:người|suất|phần)(?= |$)/u;
+function peopleIn(text:string){
+  const found = serving.exec(text)?.[1];
+  return found ? count(found) : undefined;
+}
+function choices(k:Kitchen, current?:View) {
+  if(k.names.length>1) return k.names.map(name=>"🍳 Cách nấu "+name);
+  return views.filter(v=>v!==current).map(v=>labels[v]);
+}
+export function kitchenPlan(plan:{content:string;names:string[]}, text:string){
+  if(!plan.names.length) return {content:plan.content};
+  const people=peopleIn(text.toLowerCase().replace(/[?!.]+$/u,""));
+  const kitchen:Kitchen={names:plan.names,people};
+  const name=plan.names[0];
+  if(plan.names.length===1 && people!==undefined){
+    const ingredients=recipeAnswer({name,people,view:"ingredients"});
+    if(ingredients && !ingredients.quick) return ingredients;
+    if(ingredients) return {content:plan.content+"\n\n"+ingredients.content,kitchen,quick:[labels.time]};
+  }
+  return {content:plan.content,kitchen,quick:choices(kitchen,"steps")};
+}
+
+// Only accept a reference to a dish in the immediately preceding cooking reply.
+export function kitchenRequest(text:string, k?:Kitchen):RecipeRequest|undefined {
+  if (!k && text.startsWith("🍳 Cách nấu ")) {
+    const name=text.slice("🍳 Cách nấu ".length);
+    if(recipeByName(name)) return {name,view:"steps"};
+  }
+  if(!Array.isArray(k?.names) || !k.names.length || !k.names.every(recipeByName)) return;
+  const n=text.normalize("NFC").toLowerCase().replace(/[?!.]+$/u,"").trim();
+  const people=peopleIn(n) ?? k.people;
+  if(k.names.length>1){
+    const named=k.names.find(name=>text==="🍳 Cách nấu "+name);
+    const i=resolveReference(n.replace(/(^| )món /u,"$1mục "),k.names.length);
+    const name=named ?? (typeof i==="number" ? k.names[i] : undefined);
+    if(name) return {name,people,view:k.pending ?? "steps"};
+    return;
+  }
+  const name=k.names[0];
+  const missing=k.missing;
+  const ask=n.replace(/^(?:(?:vậy|thế|còn|món này thì|món này|món đó|cho mình hỏi|cho em hỏi|mình|em|anh|tôi) )+/u,"")
+    .replace(/(?: thì sao| nhé| nha| ạ| vậy| đi)+$/u,"");
+  const base=ask.replace(serving," ").trim().replace(/(?:^| )(?:nấu cho|làm cho|cho|nhà|nhà mình)\s*$/u,"").trim();
+  if (k.pending==="ingredients" && /^\d+$/.test(n)) return {name,people:Number(n),view:"ingredients"};
+  const direct=views.find(v=>labels[v].toLowerCase()===n);
+  if(direct) return {name,people,missing,view:direct};
+  if((!base && serving.test(n)) || /^(?:nguyên liệu(?: chính| gồm những gì| cần gì| là gì)?|(?:cần |phải )?(?:mua |chuẩn bị )?(?:những gì|nguyên liệu gì|bao nhiêu nguyên liệu)|(?:cần|mua|chuẩn bị|cần mua|cần chuẩn bị) gì|định lượng|khẩu phần|danh sách nguyên liệu)$/u.test(base))
+    return {name,people,missing,view:"ingredients"};
+  if(/^(?:(?:nấu|làm|mất|tốn|cần|hết) )+(?:bao lâu|bao nhiêu phút|mấy phút)(?: thì (?:chín|được))?$|^(?:bao lâu|mấy phút)$/u.test(ask))
+    return {name,people,missing,view:"time"};
+  if(/^(?:cách (?:nấu|làm)|các bước|làm thế nào|nấu sao|xem lại công thức)$/u.test(ask))
+    return {name,people,missing,view:"steps"};
+}
+
+export function recipeAnswer(req:RecipeRequest){
+  const {name,view}=req;
+  const d=recipeByName(name);
+  if(!d) return;
+  const people=req.people ?? 2;
+  if(!Number.isInteger(people) || people<1 || people>20)
+    return {content:"Lomi có thể ước lượng cho 1–20 người. Bạn muốn tính cho mấy người?",kitchen:{names:[name],pending:"ingredients" as const}};
+  const substitution=typeof req.missing==="string" ? recipeSubstitution("thiếu "+req.missing,name,d.steps) : undefined;
+  const kitchen={names:[name],people,missing:substitution?.ingredient};
+  const quick=choices(kitchen,view);
+  let content=recipeText(d);
+  if(view==="ingredients"){
+    const items=Object.entries(d.portion).filter(([item])=>!substitution || !item.endsWith(" "+substitution.ingredient)).map(([item,amount])=>"• "+amount*people+" "+item);
+    content=`**${name}** — nguyên liệu chính tham khảo cho ${people} người:\n${items.join("\n")}\n\nĐiều chỉnh theo sức ăn và các món ăn kèm. Nêm gia vị từng ít một rồi nếm lại.`;
+  } else if(view==="time"){
+    const timing=d.steps.filter(step=>/phút|tiếng|giờ|°C/.test(step));
+    content=`**${name}** — khoảng **${d.min} phút** cho một mẻ, chưa tính thời gian ngâm hoặc ướp riêng. Thời gian thực tế tùy lượng nấu và bếp.`+
+      (timing.length ? "\n"+timing.map(s=>"• "+s).join("\n") : "");
+  }
+  if(substitution && view!=="time") content+="\n\n"+substitution.content;
+  return {content,kitchen,quick};
+}
+
+// A named ingredient or duration request can open a recipe without an earlier turn.
+// Match the whole dish name, leaving only the same short request grammar as a follow-up.
+export function namedKitchenRequest(text:string) {
+  const n=text.normalize("NFC").trim().toLowerCase().replace(/[?!.]+$/u,"");
+  if(!/nguyên liệu|chuẩn bị|định lượng|bao lâu|mấy phút|khẩu phần|cần (?:những )?gì/u.test(n)) return;
+  for(const name of recipeNames){
+    const key=name.toLowerCase();
+    const index=n.indexOf(key);
+    if(index<0) continue;
+    const rest=(n.slice(0,index).replace(/(?:để )?(?:làm |nấu )?(?:món )?$/u,"")+" "+n.slice(index+key.length)).trim().replace(/\s+/gu," ");
+    const request=kitchenRequest(rest,{names:[name]});
+    if(request) return request;
+  }
+}
+
+// Retain the requested detail while the user disambiguates a list of recipes.
+export function kitchenTurn(text:string, kitchen?:Kitchen) {
+  const request = namedKitchenRequest(text) ?? (kitchen && kitchenRequest(text,kitchen));
+  if (request) return recipeAnswer(request);
+  if (!Array.isArray(kitchen?.names) || !kitchen.names.length || !kitchen.names.every(recipeByName)) return;
+  if (kitchen.names.length===1) {
+    const dish=recipeByName(kitchen.names[0])!;
+    const sub=recipeSubstitution(text,dish.name,dish.steps);
+    if (sub) return {content:sub.content,kitchen:{...kitchen,missing:sub.ingredient},quick:choices(kitchen)};
+    return;
+  }
+  const detail = kitchenRequest(text,{...kitchen,names:kitchen.names.slice(0,1)});
+  const position = resolveReference(text.toLowerCase().replace(/(^| )món /u,"$1mục "),kitchen.names.length);
+  if (!detail && position!=="ask") return;
+  return {
+    content:"Bạn muốn hỏi món nào trong các món vừa gợi ý?",
+    kitchen:{...kitchen,people:detail?.people ?? kitchen.people,pending:detail?.view ?? kitchen.pending},
+    quick:choices(kitchen),
+  };
+}

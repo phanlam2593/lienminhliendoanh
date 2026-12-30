@@ -26,6 +26,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { claudeEligible, isHardOff, markClaudeOff, OFF_TOPIC_REPLY, offTopic, parseRoute, routeEligible, routeKindOk, type RouteKind, tabClaudeEligible, talkConsent, talkEligible, withTabHint } from "@/lib/lomiClaude";
 import { useAuth } from "@/lib/auth";
 import { aiInvoke, lomiAiOn } from "@/lib/lomiAi";
+import { kitchenPlan, kitchenTurn, recipeAnswer, type Kitchen } from "@/lib/lomiKitchen";
 import { recipeFollow } from "@/lib/lomiCookFollow";
 import { preFixVi, topicSwitch, requestedClause, readVi, resetViDocs, routeVi } from "@/lib/viCore";
 import { dangerOf, dangerText } from "@/lib/lomiDanger";
@@ -204,7 +205,7 @@ import { vitalAsk, readingFollow, type Reading } from "@/lib/lomiVitals";
 import { labAsk, labTips } from "@/lib/lomiLabs";
 import { LOMI_TABS, loadLomiTab, lomiTab, saveLomiTab, type LomiTab } from "@/lib/lomiTab";
 import { drugPairReply, excessAsk, excessVerb, focusExcess, focusTiming, pairAsk, sleepPillExcess, timingAsk } from "@/lib/lomiExcess";
-import { cookIngredientsOnly, cookReply, hasCookIngredients, isCookAsk, isUnknownDishAsk, namedDish } from "@/lib/lomiCook";
+import { cookIngredientsOnly, cookPlan, hasCookIngredients, isCookAsk, isUnknownDishAsk, namedDish } from "@/lib/lomiCook";
 // (câu có bệnh / thai / kiêng / trẻ nhỏ → để lớp sức khoẻ lo, không gợi ý món)
 const NOT_FOOD_TALK_VI = /(?<![\p{L}])(bệnh|đau|sốt|tiểu đường|huyết áp|bầu|mang thai|kiêng|dị ứng|giảm cân|ăn kiêng)(?![\p{L}])/u;
 const NOT_COOK_CTX = /\b(benh|bi (dau|sot|tieu chay|di ung)|sot|tieu duong|huyet ap|bau|mang thai|kieng|di ung|an kieng|giam can)\b/;
@@ -341,6 +342,7 @@ type Msg = {
   // 14/11 (kiến trúc mới, lib/lomiRouter): cờ rủi ro của lượt này, mang qua 2 lượt sau (trong lúc đó không kèm sticker / biểu tượng vui).
   risk?: RiskFlag;
   // Trọng tài đã thay câu đáp của lớp legacy bằng ứng viên nào ("safety-first"…) — để đo và để test.
+  kitchen?: Kitchen;
   routed?: string;
   // (đo, chưa chặn) lượt có tín hiệu cấp cứu / bạo lực / dấu hiệu đỏ mà câu đáp legacy chưa phải lời an toàn.
   riskMiss?: string;
@@ -2770,6 +2772,14 @@ export function AiChat({
     const danger0 = !forceAi && !en && !!(crisisReply(q, lang) || crisisCheckIn(q) || urgentOf(raw) || redNow || harmOf(raw, fr1));
     const canDispatch = !ro && !forceAi && !danger0 && !wholeRisk.any && !priorPain?.risk &&
       !dangerOf(typed) && !emKindIn(typed) && !otherCrisis(typed);
+    if (canDispatch && !en) {
+      const result = pickedAction?.kind === "recipe" ? recipeAnswer(pickedAction.request) :
+        !pickedAction ? kitchenTurn(typed,priorTurn?.routed === "cook" ? priorTurn.kitchen : undefined) : undefined;
+      if (result) {
+        expected = "food";
+        return localReply(typed,{role:"assistant",local:true,routed:"cook",...result});
+      }
+    }
     if (pickedAction && canDispatch) {
       const source = history.at(-1);
       const previous = source?.tarot ?? source?.tarotRef;
@@ -3285,8 +3295,8 @@ export function AiChat({
     //   (bộ 60 đoạn, #39: lượt trước vừa hỏi làm NƯỚC SỐT — "sốt bơ tỏi" — thì "sốt để ngoài tủ lạnh bao lâu" vẫn là nước sốt, không phải bị sốt)
     const sauceCtx = /\b(sot (ca chua|ca|vang|me|chua ngot|cam|nam|tieu|bo|kem|mayonnaise|thai|toi|bo toi|bbq|dau)|nuoc sot|lam sot)\b/.test(` ${normalizeVi(msgs.filter((m) => m.role === "user").slice(-3).map((m) => m.raw ?? m.content).join(" "))} `) && /\bsot\b/.test(` ${normalizeVi(raw)} `) && !/\b(bi sot|sot cao|sot nhe|ha sot|con sot|dang sot|be sot|sot \d)/.test(` ${normalizeVi(raw)} `);
     if (!forceAi && !en && !danger0 && !riskRef.current?.any && (sauceCtx || /\b(sot (ca chua|ca|vang|me|chua ngot|cam|nam|tieu|bo|kem|mayonnaise|thai)|nuoc sot)\b/.test(` ${normalizeVi(raw)} `))) {
-      const ckS = !sauceCtx && (isCookAsk(raw) || /\b(nau|cach lam|chi (\S+ )?lam)\b/.test(` ${normalizeVi(raw)} `)) ? cookReply(raw) : null;
-      if (ckS) return localReply(q, { role: "assistant", content: ckS, local: true, routed: "cook" });
+      const ckS = !sauceCtx && (isCookAsk(raw) || /\b(nau|cach lam|chi (\S+ )?lam)\b/.test(` ${normalizeVi(raw)} `)) ? cookPlan(raw) : null;
+      if (ckS) return localReply(q, { role: "assistant", ...kitchenPlan(ckS,raw), local: true, routed: "cook" });
       if (isCookAsk(raw) || isUnknownDishAsk(raw) || sauceCtx || /\b(cach lam|lam sao|bao quan|de duoc bao lau|bi tach|cuu)\b/.test(` ${normalizeVi(raw)} `))
         return localReply(q, { role: "assistant", content: "Phần này về nước sốt / món ăn Lomi chưa có hướng dẫn chắc chắn nên chưa dám chỉ bừa 🥲 Bạn kể Lomi nghe trong tủ đang có gì, Lomi gợi ý vài món nhà làm được liền nha!", local: true, routed: "cook", stuck: "fallback" });
     }
@@ -3371,8 +3381,8 @@ export function AiChat({
         if (bareD) return localReply(q, { role: "assistant", content: bareD.text, local: true, quick: bareD.quick });
         // 25/11 (câu thật): vừa gợi ý món nấu mà hỏi "Vậy bún bò thì sao?", "còn phở?" → cách nấu đúng món đó
         const ndFollow = lastAs?.routed === "cook" && raw.split(/\s+/).length <= 8 && !isCookAsk(raw) ? namedDish(raw) : null;
-        const ck = ndFollow ? cookReply(`cách nấu ${ndFollow}`) : cookCtx ? cookReply(raw, prevUkT) : isCookAsk(raw) ? cookReply(raw) : null;
-        if (ck) return localReply(q, { role: "assistant", content: ck, local: true, routed: "cook" });
+        const ck = ndFollow ? cookPlan(`cách nấu ${ndFollow}`) : cookCtx ? cookPlan(raw, prevUkT) : isCookAsk(raw) ? cookPlan(raw) : null;
+        if (ck) return localReply(q, { role: "assistant", ...kitchenPlan(ck,raw), local: true, routed: "cook" });
         // 20/11: hỏi cách nấu một món thư viện chưa có → nói thật + đánh dấu bí (máy chủ nhờ Claude), không để rơi sang lớp khác.
         if (!cookCtx && (isCookAsk(raw) || isUnknownDishAsk(raw)))
           return localReply(q, { role: "assistant", content: "Món này Lomi chưa có công thức nên chưa dám chỉ bừa 🥲 Bạn kể Lomi nghe trong tủ đang có gì, Lomi gợi ý vài món làm được liền nha!", local: true, routed: "cook", stuck: "fallback" });
