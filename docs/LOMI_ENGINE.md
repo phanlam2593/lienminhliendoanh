@@ -719,3 +719,9 @@ Mỗi ca lomiAppPhrasing mở chat mới, kiểm tra cả mã FAQ và phần đ�
 `viSupport` đánh dấu yêu cầu trực tiếp theo từng vế và người nhận. `lomiTurnRouter` có thể đề cử nghe, an ủi hoặc xin thêm thông tin khi người dùng hỏi lời khuyên mà chưa kể tình huống. Luồng lắng nghe cũ được ưu tiên trước câu đáp dự phòng. Kiểm tra nguy hiểm vẫn xét toàn bộ lời người dùng.
 
 Với 24 câu đơn mở chat riêng, bản 6104414d đạt 8/24 (nghe 1/10, an ủi 6/8, xin lời khuyên 1/6), sau sửa đạt 24/24. Bổ sung kiểm tra chủ thể, phủ định, câu ngoài phạm vi và hai tình huống cấp cứu. Bộ vibench độc lập 397 câu có dấu giữ nguyên 364/397 trước và sau (5 lỗi nhãn unknown, 28 lỗi khác). Bộ này không chấm riêng từng kiểu phản hồi tâm sự.
+
+### Câu đơn về vị trí đau đầu và chảy máu nướu
+
+`viLocalSigns` nối vị trí với cảm giác qua các từ bổ nghĩa có giới hạn, phân biệt “phải làm gì” với “bên phải”, nhận cả hai thứ tự vị trí và biểu hiện. Khi chỉ có cảm giác giật nhẹ chưa rõ có đau, hỏi lại trước khi ghi nhận đau đầu. Các dấu hiệu khẩn cấp vẫn được xét trước lời chăm sóc.
+
+Bản 4f4316ae đạt 15/34 trên bộ phát triển (24 câu chat và 10 ca loại trừ ở hàm nhận diện). Sau sửa đạt 34/34. Thêm 39 ca về an toàn, phủ định, đổi người và vị trí. Bộ vibench 397 câu đơn có dấu giữ nguyên 364/397, trong đó 5 lỗi thuộc nhãn unknown và 28 lỗi khác. Kiểm thử kiểm tra cách hiểu và định tuyến, không xác nhận chẩn đoán.
