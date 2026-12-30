@@ -2777,8 +2777,9 @@ export function AiChat({
     const canDispatch = !ro && !forceAi && !danger0 && !wholeRisk.any && !priorPain?.risk &&
       !dangerOf(typed) && !emKindIn(typed) && !otherCrisis(typed);
     if (canDispatch && !en) {
-      const result = pickedAction?.kind === "recipe" ? recipeAnswer(pickedAction.request) :
-        !pickedAction ? kitchenTurn(typed,priorTurn?.routed === "cook" ? priorTurn.kitchen : undefined) : undefined;
+      const kitchen = priorTurn?.routed === "cook" && !topicMessage ? priorTurn.kitchen : undefined;
+      const result = pickedAction?.kind === "recipe" ? recipeAnswer(pickedAction.request,kitchen) :
+        !pickedAction ? kitchenTurn(typed,kitchen) : undefined;
       if (result) {
         expected = "food";
         return localReply(typed,{role:"assistant",local:true,routed:"cook",...result});

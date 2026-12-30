@@ -695,3 +695,9 @@ Bộ 25 ca cố định trong lomiSelectionEdit đạt 6/25 trước và 25/25 s
 Khi người dùng bấm một trong hai gợi ý, chọn theo thứ tự hoặc gõ lại câu hỏi, câu trả lời lưu cặp nhãn gốc trong `faqOrigin`. Lượt kế tiếp có thể hỏi “câu còn lại” ngay cả sau khi tải lại. “Gợi ý thứ hai” vẫn trỏ tới các nút đang hiện. Chỉ dùng cặp gốc nếu cả hai nhãn thuộc kho FAQ và câu vừa trả lời thuộc cặp đó. Danh sách FAQ do người dùng hỏi cùng lúc vẫn dùng `faqScope`.
 
 Bộ kiểm tra ban đầu về gợi ý đạt 9/18 trước và 18/18 sau sửa. Kiểm tra mở rộng gồm cả hai hướng bấm, tải lại, gõ nguyên văn, kiểm tra thứ tự và phân biệt danh sách cũ với mới trên 113 mục có đủ hai gợi ý. Tổng cộng 133/133 ca đạt trong lomiRelatedContext.
+
+### Hỏi nối giữa các món đã gợi ý
+
+Khi chọn một món, `Kitchen.origin` giữ thứ tự danh sách gốc tách khỏi các nút xem chi tiết. Lượt sau có thể chỉ món theo vị trí, hỏi thời gian hoặc định lượng của món khác. Bộ xử lý dùng lại tham chiếu tiếng Việt và kiểm tra phần còn lại của câu trước khi trả lời. Khi còn nhiều lựa chọn, Lomi hỏi lại và giữ yêu cầu chi tiết. Số người theo lượt nấu ăn, nguyên liệu thiếu chỉ theo món đang xem. Các lịch sử cũ chưa lưu danh sách gốc cần một lượt gợi ý mới để dùng tính năng này.
+
+Bộ 21 ca cố định đạt 5/21 trước và 21/21 sau sửa. Thêm 7 ca kiểm tra chuyển món và hỏi lại. Kiểm tra chat gồm bấm nút, dựng lại lịch sử, đổi số phần, đổi món và chuyển sang hỏi về app.

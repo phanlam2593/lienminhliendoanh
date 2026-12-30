@@ -1,8 +1,8 @@
 import {recipeSubstitution} from "./lomiCookFollow";
 import {recipeByName,recipeText,recipeNames} from "./lomiCook";
-import {resolveReference} from "./viReference";
+import {resolveReference,resolveSelection} from "./viReference";
 
-export type Kitchen = {names:string[]; people?:number; pending?:View; missing?:string};
+export type Kitchen = {names:string[]; origin?:string[]; people?:number; pending?:View; missing?:string};
 type View = "ingredients"|"time"|"steps";
 export type RecipeRequest = {name:string; view:View; people?:number; missing?:string};
 const labels:Record<View,string> = {
@@ -73,15 +73,57 @@ export function kitchenRequest(text:string, k?:Kitchen):RecipeRequest|undefined 
     return {name,people,missing,view:"steps"};
 }
 
-export function recipeAnswer(req:RecipeRequest){
+// Keep the menu separate from the current recipe and its detail buttons.
+function dishMenu(k?:Kitchen) {
+  if(!Array.isArray(k?.names)) return;
+  const list=k.names.length>1 ? k.names : k.origin;
+  if(Array.isArray(list) && list.length>1 && list.every(recipeByName) &&
+      list.includes(k.names[0]) && new Set(list).size===list.length) return list;
+}
+
+// Parse the dish reference separately from the requested detail. Both parts
+// must be understood before an earlier cooking reply can take this turn.
+function dishFollow(text:string,k:Kitchen,list:string[]) {
+  const n=text.normalize("NFC").trim().toLowerCase().replace(/[?!.]+$/u,"").replace(/\s+/gu," ")
+    .replace(/(?:kế tiếp|tiếp theo)/gu,"tiếp").replace(/ thì sao(?: ạ| nhỉ)?$/u,"");
+  if(!/(?:^| )món /u.test(n)) return;
+  const cursor=k.names.length===1 ? list.indexOf(k.names[0]) : undefined;
+  const ref=n.replace(/(^| )món /gu,"$1mục ");
+  const subset=resolveSelection(ref,list.length,cursor);
+  let position:ReturnType<typeof resolveReference>;
+  if(subset) position=subset!=="ask" && subset.length===1 ? subset[0] : "ask";
+  else position=resolveReference(ref,list.length,cursor);
+  let detail:RecipeRequest|undefined;
+  if(position===undefined){
+    const part=/(?:^| )(?:của )?món ((?:thứ |số )?(?:đầu tiên|cuối cùng|[\p{L}\d]+))(?= |$)/u.exec(n);
+    if(!part) return;
+    position=resolveReference("mục "+part[1],list.length,cursor);
+    if(position===undefined) return;
+    const rest=n.replace(part[0]," ").trim().replace(/\s+/gu," ");
+    detail=kitchenRequest(rest,{names:[list[position==="ask" ? 0 : position]],people:k.people});
+    if(!detail) return;
+  }
+  const people=detail?.people ?? k.people;
+  const view=detail?.view ?? k.pending;
+  if(position==="ask"){
+    const kitchen:Kitchen={names:list,people,pending:view};
+    return {content:"Bạn muốn hỏi món nào trong các món vừa gợi ý?",kitchen,quick:choices(kitchen)};
+  }
+  const name=list[position];
+  return recipeAnswer({name,people,view:view ?? "steps",missing:name===k.names[0] ? k.missing : undefined},k);
+}
+
+export function recipeAnswer(req:RecipeRequest,previous?:Kitchen){
   const {name,view}=req;
   const d=recipeByName(name);
   if(!d) return;
+  const list=dishMenu(previous);
+  const origin=list?.includes(name) ? list : undefined;
   const people=req.people ?? 2;
   if(!Number.isInteger(people) || people<1 || people>20)
-    return {content:"Lomi có thể ước lượng cho 1–20 người. Bạn muốn tính cho mấy người?",kitchen:{names:[name],missing:req.missing,pending:"ingredients" as const}};
+    return {content:"Lomi có thể ước lượng cho 1–20 người. Bạn muốn tính cho mấy người?",kitchen:{names:[name],origin,missing:req.missing,pending:"ingredients" as const}};
   const substitution=typeof req.missing==="string" ? recipeSubstitution("thiếu "+req.missing,name,d.steps) : undefined;
-  const kitchen={names:[name],people,missing:substitution?.ingredient};
+  const kitchen={names:[name],origin,people,missing:substitution?.ingredient};
   const quick=choices(kitchen,view);
   let content=recipeText(d);
   if(view==="ingredients"){
@@ -113,8 +155,15 @@ export function namedKitchenRequest(text:string) {
 
 // Retain the requested detail while the user disambiguates a list of recipes.
 export function kitchenTurn(text:string, kitchen?:Kitchen) {
-  const request = namedKitchenRequest(text) ?? (kitchen && kitchenRequest(text,kitchen));
-  if (request) return recipeAnswer(request);
+  const named=namedKitchenRequest(text);
+  if(named) return recipeAnswer(named);
+  const list=dishMenu(kitchen);
+  if(kitchen && list){
+    const follow=dishFollow(text,kitchen,list);
+    if(follow) return follow;
+  }
+  const request=kitchen && kitchenRequest(text,kitchen);
+  if (request) return recipeAnswer(request,kitchen);
   if (!Array.isArray(kitchen?.names) || !kitchen.names.length || !kitchen.names.every(recipeByName)) return;
   if (kitchen.names.length===1) {
     const dish=recipeByName(kitchen.names[0])!;
