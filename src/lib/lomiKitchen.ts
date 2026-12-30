@@ -1,3 +1,4 @@
+import {requestCore,withoutObject} from "./viRequest";
 import {recipeSubstitution} from "./lomiCookFollow";
 import {recipeByName,recipeText,recipeNames} from "./lomiCook";
 import {resolveReference,resolveSelection} from "./viReference";
@@ -138,6 +139,29 @@ export function recipeAnswer(req:RecipeRequest,previous?:Kitchen){
   return {content,kitchen,quick};
 }
 
+// A dish can precede or follow the requested detail. Preserve dietary,
+// medical and location qualifiers for the specialist routes.
+function singleRecipe(text:string):RecipeRequest|undefined {
+  const core=requestCore(text);
+  if(!core || !/(?:^| )(?:mua|chuẩn bị|nguyên liệu|định lượng|khẩu phần|cần|bao lâu|mấy|bao nhiêu|thời gian|nấu|làm|chế biến|công thức)(?: |$)/u.test(core)) return;
+  for(const name of recipeNames){
+    const rest=withoutObject(core,name.toLowerCase());
+    if(rest===undefined) continue;
+    const people=peopleIn(rest);
+    const ask=rest.replace(serving," ").replace(/\s+/gu," ").trim()
+      .replace(/(?:^| )(?:món|thì|để|cho|của|nấu|làm|chế biến|muốn)(?= |$)/gu," ").replace(/\s+/gu," ").trim();
+    let view:View;
+    if(/^(?:thời gian|(?:(?:mất|hết|tốn|cần) )?(?:(?:cỡ|chừng|khoảng|tầm) )?(?:bao lâu|(?:mấy|bao nhiêu) (?:phút|tiếng|giờ)))$/u.test(ask))
+      view="time";
+    else if(/^(?:danh sách nguyên liệu|định lượng|khẩu phần|(?:đi chợ )?(?:cần |phải )?(?:mua |chuẩn bị )?(?:những )?(?:nguyên liệu(?: gì| nào)?|gì))$/u.test(ask))
+      view="ingredients";
+    else if(/^(?:công thức|các bước|như thế nào|thế nào|kiểu gì|sao)?$/u.test(ask) && /(?:^| )(?:nấu|làm|chế biến|công thức)(?: |$)/u.test(rest))
+      view="steps";
+    else continue;
+    return {name,people,view};
+  }
+}
+
 // A named ingredient or duration request can open a recipe without an earlier turn.
 // Match the whole dish name, leaving only the same short request grammar as a follow-up.
 export function namedKitchenRequest(text:string) {
@@ -155,8 +179,8 @@ export function namedKitchenRequest(text:string) {
 
 // Retain the requested detail while the user disambiguates a list of recipes.
 export function kitchenTurn(text:string, kitchen?:Kitchen) {
-  const named=namedKitchenRequest(text);
-  if(named) return recipeAnswer(named);
+  const named=namedKitchenRequest(text) ?? singleRecipe(text);
+  if(named && !(named.view==="steps" && named.people!==undefined)) return recipeAnswer(named);
   const list=dishMenu(kitchen);
   if(kitchen && list){
     const follow=dishFollow(text,kitchen,list);

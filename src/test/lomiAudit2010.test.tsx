@@ -1,10 +1,16 @@
 // Audit Lomi 20/10 — mỗi ca dưới đây là một lỗi đã TÁI HIỆN qua khung chat thật (AiChat → send) trước khi sửa.
 // Chạy qua lomiChatHarness (không gọi riêng hàm helper) để test thấy đúng thứ tự xử lý trong AiAssistant.send().
 import { bareVi } from "./viBare";
-import { describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 import { chat, last } from "@/test/lomiChatHarness";
 import { overdoseMention, overdoseSignal } from "@/lib/lomiDrug";
 import { dropNegated } from "@/lib/viMatch";
+
+// Nạp dữ liệu chung của chat trước khi tính thời gian từng câu cấp cứu.
+beforeAll(async () => {
+  await import("@/lib/lomiMedData");
+  await (await import("@/lib/lomiViRestore")).loadViModel();
+}, 120000);
 
 const T = 30000;
 const URGENT = /gọi \*\*115\*\*/;

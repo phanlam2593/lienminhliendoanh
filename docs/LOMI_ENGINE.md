@@ -701,3 +701,9 @@ Bộ kiểm tra ban đầu về gợi ý đạt 9/18 trước và 18/18 sau sử
 Khi chọn một món, `Kitchen.origin` giữ thứ tự danh sách gốc tách khỏi các nút xem chi tiết. Lượt sau có thể chỉ món theo vị trí, hỏi thời gian hoặc định lượng của món khác. Bộ xử lý dùng lại tham chiếu tiếng Việt và kiểm tra phần còn lại của câu trước khi trả lời. Khi còn nhiều lựa chọn, Lomi hỏi lại và giữ yêu cầu chi tiết. Số người theo lượt nấu ăn, nguyên liệu thiếu chỉ theo món đang xem. Các lịch sử cũ chưa lưu danh sách gốc cần một lượt gợi ý mới để dùng tính năng này.
 
 Bộ 21 ca cố định đạt 5/21 trước và 21/21 sau sửa. Thêm 7 ca kiểm tra chuyển món và hỏi lại. Kiểm tra chat gồm bấm nút, dựng lại lịch sử, đổi số phần, đổi món và chuyển sang hỏi về app.
+
+### Nhận diện câu đơn có dấu
+
+`viRequest` xử lý cách xưng hô, từ lịch sự và vị trí của đối tượng trong câu. `lomiAppRequest` ghép động từ với các tên gọi của đối tượng, chỉ đề cử FAQ khi còn đúng một mục phù hợp. `lomiKitchen` dùng lại phần tách đối tượng cho câu hỏi thời gian, nguyên liệu, số phần và cách làm. Các từ còn dư ngoài mẫu được để lại cho luồng cũ. Không thay đổi trí nhớ cá nhân hoặc dữ liệu học từ người dùng.
+
+Đo với bản gốc 32ec2b23, mỗi câu mở chat mới. Bộ 30 câu phát triển trong lomiSingleRequest đạt 14/30 trước và 30/30 sau. Kiểm tra độc lập trên corpus.json của vibench với variant acc, loại mục có pre, seed 7 cộng chỉ số gốc, giữ nguyên classify và addrOk. Cả hai bản đạt 364/397, 5 lỗi thuộc nhãn unknown và 28 lỗi khác. Đây là điểm phân loại và xưng hô, không đo chi tiết nội dung hay mức độ tự tin. Không dùng corpus này để chỉnh quy tắc.

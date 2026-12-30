@@ -1,3 +1,4 @@
+import { appRequestId } from "./lomiAppRequest";
 import { asksForRemaining, resolveReference, resolveSelection } from "./viReference";
 // ─────────────────────────────────────────────────────────────────────────────
 // THƯ VIỆN HỎI – ĐÁP VỀ APP CỦA LOMI (viết lại 30/09 theo ý Kir: "Lomi trả lời được hết câu hỏi về app,
@@ -831,6 +832,8 @@ export function specificFaq(input: string): Faq | null {
   const n = normalizeVi(maskStrict(text, APP));
   if (!n || /\b(zalo|facebook|messenger|instagram|telegram|tiktok|shopee)\b/.test(n) && !/\bilomi\b/.test(n)) return null;
   const hits = new Set<string>();
+  const requested = appRequestId(input);
+  if (requested) hits.add(requested);
   const place = /\b(quan|cua hang|doanh nghiep|tiem|shop)\b/.test(n);
   const profile = /\b(dang ky|dang|tao|lap|mo ho so)\b/.test(n);
   const post = /\b(bai viet|dang bai|dang mot bai|bai dang|bai tren trang)\b/.test(n);
