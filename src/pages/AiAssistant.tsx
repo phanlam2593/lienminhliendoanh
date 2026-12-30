@@ -3115,7 +3115,9 @@ export function AiChat({
         case "listen": {
           const h = la?.heart ? heartContinue(raw, la.heart, !!la.heartListen, la.heartDepth ?? 1, la.content, la.story)
             : heartStartB(raw, false);
-          if (h?.listen) return localReply(q, { ...heartMsg(h, (la?.heartDepth ?? 0) + 1, la?.heart ? la : undefined), routed: "turn-listen" });
+          const listening = h?.listen ? h : opening && turn?.support?.direct && turn.support.mode === "listen"
+            ? supportReply("listen", turn.support.evidence, turn.emotion.theme ?? "open", []) : undefined;
+          if (listening) return localReply(q, { ...heartMsg(listening, (la?.heartDepth ?? 0) + 1, la?.heart ? la : undefined), routed: "turn-listen" });
           break;
         }
         case "greet": {

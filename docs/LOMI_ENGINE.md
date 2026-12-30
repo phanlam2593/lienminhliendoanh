@@ -713,3 +713,9 @@ Bộ 21 ca cố định đạt 5/21 trước và 21/21 sau sửa. Thêm 7 ca ki�
 `lomiAppRequest` lập chỉ mục theo từ đầu của cụm đối tượng. Bộ xử lý vẫn kiểm tra toàn cụm, động từ, ngữ cảnh và dấu hiệu thao tác thất bại. Câu hỏi vị trí có thể đứng trước hoặc sau thao tác. Các nhóm mới gồm ưu đãi, hồ sơ doanh nghiệp, đặt xe, thông báo, gọi và nhắn tin. Dùng nội dung FAQ sẵn có.
 
 Mỗi ca lomiAppPhrasing mở chat mới, kiểm tra cả mã FAQ và phần đầu câu trả lời sau khi chuẩn hóa xưng hô giống nhau cho hai phiên bản. Bản 9d55bbcb đạt 16/36, bản mới 36/36. Lần đo sơ bộ chưa chuẩn hóa xưng hô đếm nhầm một câu đúng ở bản cũ. Bộ vibench độc lập cùng quy trình câu đơn có dấu vẫn đạt 364/397 ở cả hai bản, gồm 5 lỗi nhãn unknown và 28 lỗi khác. Không suy rộng điểm bộ phát triển sang hội thoại thực tế.
+
+### Nhu cầu tâm sự ngay từ câu đầu
+
+`viSupport` đánh dấu yêu cầu trực tiếp theo từng vế và người nhận. `lomiTurnRouter` có thể đề cử nghe, an ủi hoặc xin thêm thông tin khi người dùng hỏi lời khuyên mà chưa kể tình huống. Luồng lắng nghe cũ được ưu tiên trước câu đáp dự phòng. Kiểm tra nguy hiểm vẫn xét toàn bộ lời người dùng.
+
+Với 24 câu đơn mở chat riêng, bản 6104414d đạt 8/24 (nghe 1/10, an ủi 6/8, xin lời khuyên 1/6), sau sửa đạt 24/24. Bổ sung kiểm tra chủ thể, phủ định, câu ngoài phạm vi và hai tình huống cấp cứu. Bộ vibench độc lập 397 câu có dấu giữ nguyên 364/397 trước và sau (5 lỗi nhãn unknown, 28 lỗi khác). Bộ này không chấm riêng từng kiểu phản hồi tâm sự.
