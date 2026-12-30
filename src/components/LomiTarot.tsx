@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { memo, useEffect, useRef, useState, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { lomiSound } from "@/lib/lomiSound";
 import { supabase } from "@/integrations/supabase/client";
@@ -19,7 +19,7 @@ function CardFace({ id, reversed, en }: { id: number; reversed: boolean; en: boo
       <span className="text-4xl" aria-hidden="true">{card.symbol}</span>
       <span className="text-xs font-medium text-center">{en ? card.name.en : card.name.vi}</span>
     </div>}
-    {status !== "error" && <img src={cardImg(id)} alt={en ? card.name.en : card.name.vi} draggable={false}
+    {status !== "error" && <img src={cardImg(id)} alt={en ? card.name.en : card.name.vi} loading="lazy" decoding="async" draggable={false}
       onLoad={() => setStatus("ready")} onError={() => setStatus("error")}
       className={cn("h-full w-full object-cover select-none", status !== "ready" && "opacity-0")}
       style={{ transform: reversed ? "rotate(180deg)" : undefined }} />}
@@ -32,7 +32,7 @@ function TarotAnswer({ content, renderInline }: { content: string; renderInline:
   return <div className="tarot-answer"><LomiReplyBody text={content} renderInline={renderInline} /></div>;
 }
 
-export function TarotCards({ reading, lang, animate, children, onDone, content, renderInline }: {
+export const TarotCards = memo(function TarotCards({ reading, lang, animate, children, onDone, content, renderInline }: {
   reading: TarotReading;
   lang: "vi" | "en";
   animate: boolean;
@@ -50,6 +50,8 @@ export function TarotCards({ reading, lang, animate, children, onDone, content, 
   const [shown, setShown] = useState(animate ? 0 : total);
   const [active, setActive] = useState<number | null>(null);
   const [shuffling, setShuffling] = useState(false);
+  const answerRef = useRef<HTMLDivElement>(null);
+  const summaryRef = useRef<HTMLDivElement>(null);
   const notified = useRef(false);
   const onDoneRef = useRef(onDone);
   onDoneRef.current = onDone;
@@ -61,23 +63,37 @@ export function TarotCards({ reading, lang, animate, children, onDone, content, 
   const body = questionLine ? content!.replace(questionLine, "").replace(/\n{3,}/g, "\n\n") : content;
   const question = questionLine ?? (reading.question && !content?.includes(reading.question.replace(/[?？\s]+$/u, "")) ? reading.question : undefined);
 
+  const summaryAt = body?.search(/^(?:🌿 (?:Tóm lại|In short):|\*\*🔮 (?:Kết luận|Conclusion))/mu) ?? -1;
+  const jump = (node: HTMLDivElement | null) => {
+    node?.focus({ preventScroll: true });
+    node?.scrollIntoView?.({block:"start", behavior:"instant"});
+  };
+
   useEffect(() => {
+    if (!animate) return;
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
     const change = () => setReduced(media.matches);
     media.addEventListener?.("change", change);
     return () => media.removeEventListener?.("change", change);
-  }, []);
+  }, [animate]);
 
   useEffect(() => {
+    if (!animate && phase !== "done") {
+      setShown(total);
+      setPhase("done");
+      return;
+    }
     if (phase !== "reveal") return;
     if (reduced) { setShown(total); setPhase("done"); return; }
+    // Bound the wait for long spreads and avoid overlapping ten sound effects.
+    const gap = Math.min(110, Math.floor(450 / Math.max(1,total - 1)));
     const timers = reading.cards.map((_, i) => window.setTimeout(() => {
       setShown(i + 1);
-      lomiSound(i === total - 1 ? "happy" : "pop");
-    }, 180 + i * (total > 5 ? 280 : 460)));
-    timers.push(window.setTimeout(() => setPhase("done"), 180 + (total - 1) * (total > 5 ? 280 : 460) + 650));
+      if (i === 0 || i === total - 1) lomiSound(i === total - 1 ? "happy" : "pop");
+    }, i * gap));
+    timers.push(window.setTimeout(() => setPhase("done"), (total - 1) * gap + 300));
     return () => timers.forEach(window.clearTimeout);
-  }, [phase, reduced, total, reading.cards]);
+  }, [phase, animate, reduced, total, reading.cards]);
 
   useEffect(() => {
     if (phase === "done" && animate && !notified.current) {
@@ -88,7 +104,7 @@ export function TarotCards({ reading, lang, animate, children, onDone, content, 
 
   useEffect(() => {
     if (!shuffling) return;
-    const timer = window.setTimeout(() => setShuffling(false), 700);
+    const timer = window.setTimeout(() => setShuffling(false), 320);
     return () => window.clearTimeout(timer);
   }, [shuffling]);
 
@@ -102,7 +118,7 @@ export function TarotCards({ reading, lang, animate, children, onDone, content, 
   };
   const current = active === null ? null : reading.cards[active];
   // Use the corresponding existing paragraph, not a freshly generated card explanation.
-  const blocks = content?.split(/\n\s*\n/) ?? [];
+  const blocks = active === null ? [] : content?.split(/\n\s*\n/) ?? [];
   const meaning = active === null ? undefined : total === 1 ? body : blocks.find(block =>
     new RegExp(`^\\*\\*[^\\n]*?(?:🃏\\s*)?${active + 1}\\.\\s`).test(block) ||
     block.split("\n")[0].includes(en ? tarotCard(reading.cards[active].id).name.en : tarotCard(reading.cards[active].id).name.vi));
@@ -114,24 +130,29 @@ export function TarotCards({ reading, lang, animate, children, onDone, content, 
       {question && <div className="tarot-question">{questionLine ? render(questionLine) : <>{en ? "Question: " : "Câu hỏi: "}{question}</>}</div>}
     </header>
     {phase === "choose" ? <div className="tarot-ritual">
-      <p className="text-sm font-medium">{en ? "Take a breath, then touch the cards" : "Hít thở nhẹ, rồi chạm vào những lá bài"}</p>
-      <p className="mt-2 text-xs text-muted-foreground">{en ? "Choose the order to open your reading. This does not change the drawn cards." : "Chọn lượt mở trải bài. Thao tác này không thay đổi các lá đã rút."}</p>
+      <div className="tarot-actions">
+        <Button type="button" className="min-h-11" onClick={finish}>{en ? "Read now" : "Xem ngay"}</Button>
+        <Button type="button" variant="outline" className="min-h-11" onClick={() => setPhase("reveal")}>{en ? "Open the reading" : "Mở trải bài"}</Button>
+      </div>
+      <p className="mt-3 text-xs text-muted-foreground">{en ? "Or tap cards to reveal the same reading." : "Hoặc chạm từng lá để mở. Kết quả đã được rút sẵn."}</p>
       <div className={cn("tarot-fan", shuffling && "tarot-shuffling")} aria-label={en ? "Face-down deck" : "Bộ bài úp"}>
         {Array.from({ length: Math.max(12, total) }, (_, i) => <button key={i} type="button"
           className="tarot-fan-card tarot-back" aria-label={en ? `Choose card ${i + 1}` : `Chọn lá úp ${i + 1}`}
           aria-pressed={selected.includes(i)} disabled={selected.includes(i) || shuffling} onClick={() => pick(i)}
-          style={{ "--fan-angle": `${(i - 5.5) * 6}deg`, "--fan-x": `${(i - 5.5) * 15}px`, "--fan-i": i } as React.CSSProperties}>
+          style={{ "--fan-i": i } as React.CSSProperties}>
           <span aria-hidden="true">✦</span>
           {selected.includes(i) && <span className="tarot-selection-number">{selected.indexOf(i) + 1}</span>}
         </button>)}
       </div>
       <p role="status" className="text-sm font-medium">{en ? `Selected ${selected.length} / ${total} cards` : `Đã chọn ${selected.length} / ${total} lá`}</p>
       <div role="progressbar" aria-label={en ? "Selection progress" : "Tiến độ chọn bài"} aria-valuemin={0} aria-valuemax={total} aria-valuenow={selected.length} className="tarot-progress"><span style={{ width: `${selected.length / total * 100}%` }} /></div>
-      <div className="flex flex-wrap justify-center gap-2 mt-4">
-        <Button type="button" variant="outline" className="min-h-10" disabled={shuffling} onClick={() => setShuffling(true)}>{shuffling ? (en ? "Shuffling…" : "Đang xáo…") : (en ? "Shuffle display" : "Xáo bài úp")}</Button>
-        <Button type="button" variant="outline" className="min-h-10" onClick={() => setPhase("reveal")}>{en ? "Open the reading" : "Mở trải bài"}</Button>
-      </div>
+      {!reduced && <Button type="button" variant="ghost" className="min-h-11 mt-1" disabled={shuffling} onClick={() => setShuffling(true)}>{shuffling ? (en ? "Shuffling…" : "Đang xáo…") : (en ? "Shuffle display" : "Xáo bài úp")}</Button>}
     </div> : <>
+      {phase === "done" && body && <div className="tarot-actions">
+        <Button type="button" variant="outline" onClick={() => jump(answerRef.current)}>{en ? "Reading" : "Lời giải"}</Button>
+        {summaryAt > 0 && <Button type="button" variant="outline" onClick={() => jump(summaryRef.current)}>{en ? "Summary" : "Tóm tắt"}</Button>}
+      </div>}
+      {phase === "reveal" && <Button type="button" variant="outline" className="min-h-11 w-full" onClick={finish}>{en ? "Skip animation" : "Bỏ qua hiệu ứng"}</Button>}
       <div className={cn("tarot-card-grid", total > 3 && "tarot-card-grid-many")}>
         {reading.cards.map((draw, i) => {
           const card = tarotCard(draw.id);
@@ -151,10 +172,16 @@ export function TarotCards({ reading, lang, animate, children, onDone, content, 
           </div>;
         })}
       </div>
-      {phase === "done" ? <>{body !== undefined ? <TarotAnswer content={body} renderInline={render} /> : children}</> : <p role="status" className="text-center text-xs text-muted-foreground py-3">{en ? `Revealing ${shown} / ${total} cards…` : `Đang mở ${shown} / ${total} lá…`}</p>}
+      {phase === "done" ? <>
+        <p className="text-xs text-muted-foreground text-center mb-3">{total > 3 ? (en ? "Swipe for more · " : "Vuốt ngang · ") : ""}{en ? "Tap a card for details" : "Chạm lá để xem chi tiết"}</p>
+        {body !== undefined ? <div ref={answerRef} tabIndex={-1} className="scroll-mt-3">
+          <TarotAnswer content={summaryAt > 0 ? body.slice(0,summaryAt).trimEnd() : body} renderInline={render} />
+          {summaryAt > 0 && <div ref={summaryRef} tabIndex={-1} className="tarot-summary scroll-mt-3">
+            <TarotAnswer content={body.slice(summaryAt)} renderInline={render} />
+          </div>}
+        </div> : children}
+      </> : <p role="status" className="text-center text-xs text-muted-foreground py-3">{en ? `Revealing ${shown} / ${total} cards…` : `Đang mở ${shown} / ${total} lá…`}</p>}
     </>}
-    {phase !== "done" && <Button type="button" variant="ghost" className="min-h-10 w-full text-xs mt-2" onClick={finish}>{en ? "Skip animation" : "Bỏ qua hiệu ứng"}</Button>}
-    {phase === "done" && <p className="text-xs text-muted-foreground text-center mt-4">{en ? "Touch a card to look closer" : "Chạm vào từng lá để xem rõ hơn"}</p>}
     <Dialog open={active !== null} onOpenChange={open => { if (!open) setActive(null); }}>
       <DialogContent className="tarot-detail max-w-lg max-h-[85dvh] overflow-y-auto">
         {current && <><DialogHeader><DialogTitle>{en ? tarotCard(current.id).name.en : tarotCard(current.id).name.vi}</DialogTitle>
@@ -166,4 +193,4 @@ export function TarotCards({ reading, lang, animate, children, onDone, content, 
       </DialogContent>
     </Dialog>
   </section>;
-}
+});

@@ -11,10 +11,14 @@ const labels:Record<View,string> = {
 const views = Object.keys(labels) as View[];
 const counts = ["","một","hai","ba","bốn","năm","sáu","bảy","tám","chín","mười"];
 const count = (word:string) => /^\d+$/.test(word) ? Number(word) : counts.indexOf(word);
-const serving = /(?:^| )(\d+|một|hai|ba|bốn|năm|sáu|bảy|tám|chín|mười) (?:người|suất|phần)(?= |$)/u;
+const numeral = [String.raw`\d+`,...counts.slice(1)].join("|");
+const unit = "(?:người|suất|phần)";
+const serving = new RegExp(`(?:^| )(${numeral})(?: *(?:[-–]|đến|hoặc) *(${numeral}))? ${unit}(?= |$)`,"u");
+const correction = new RegExp(`^không phải (?:${numeral})(?: ${unit})?,? (?:mà )?là `,"u");
 function peopleIn(text:string){
-  const found = serving.exec(text)?.[1];
-  return found ? count(found) : undefined;
+  const found = serving.exec(text);
+  // A range needs clarification through the same gate as unsupported quantities.
+  return found?.[2] ? 0 : found ? count(found[1]) : undefined;
 }
 function choices(k:Kitchen, current?:View) {
   if(k.names.length>1) return k.names.map(name=>"🍳 Cách nấu "+name);
@@ -41,20 +45,24 @@ export function kitchenRequest(text:string, k?:Kitchen):RecipeRequest|undefined 
   }
   if(!Array.isArray(k?.names) || !k.names.length || !k.names.every(recipeByName)) return;
   const n=text.normalize("NFC").toLowerCase().replace(/[?!.]+$/u,"").trim();
-  const people=peopleIn(n) ?? k.people;
+  const corrected=n.replace(correction,"");
+  const requested=peopleIn(corrected);
+  const people=requested ?? k.people;
+  const rest=corrected.replace(serving," ").replace(/\s+/gu," ").trim();
   if(k.names.length>1){
     const named=k.names.find(name=>text==="🍳 Cách nấu "+name);
-    const i=resolveReference(n.replace(/(^| )món /u,"$1mục "),k.names.length);
+    const i=resolveReference(rest.replace(/(^| )món /u,"$1mục "),k.names.length);
     const name=named ?? (typeof i==="number" ? k.names[i] : undefined);
-    if(name) return {name,people,view:k.pending ?? "steps"};
+    if(name) return {name,people,view:k.pending ?? (requested!==undefined ? "ingredients" : "steps")};
     return;
   }
   const name=k.names[0];
   const missing=k.missing;
-  const ask=n.replace(/^(?:(?:vậy|thế|còn|món này thì|món này|món đó|cho mình hỏi|cho em hỏi|mình|em|anh|tôi) )+/u,"")
-    .replace(/(?: thì sao| nhé| nha| ạ| vậy| đi)+$/u,"");
-  const base=ask.replace(serving," ").trim().replace(/(?:^| )(?:nấu cho|làm cho|cho|nhà|nhà mình)\s*$/u,"").trim();
-  if (k.pending==="ingredients" && /^\d+$/.test(n)) return {name,people:Number(n),view:"ingredients"};
+  const ask=corrected.replace(/^(?:(?:vậy|thế|còn|món này thì|món này|món đó|cho mình hỏi|cho em hỏi|mình|em|anh|tôi) )+/u,"")
+    .replace(/(?: thôi| thì sao| nhé| nha| ạ| vậy| đi)+$/u,"");
+  const base=ask.replace(serving," ").replace(/\s+/gu," ").trim()
+    .replace(/^(?:ý (?:mình|em|anh|tôi) là|đổi (?:thành|sang)|tăng lên|giảm (?:còn|xuống)|chỉ)(?: |$)/u,"").replace(/(?:^| )(?:nấu cho|làm cho|cho|nhà|nhà mình)\s*$/u,"").trim();
+  if (k.pending==="ingredients" && count(n)>=0) return {name,missing,people:count(n),view:"ingredients"};
   const direct=views.find(v=>labels[v].toLowerCase()===n);
   if(direct) return {name,people,missing,view:direct};
   if((!base && serving.test(n)) || /^(?:nguyên liệu(?: chính| gồm những gì| cần gì| là gì)?|(?:cần |phải )?(?:mua |chuẩn bị )?(?:những gì|nguyên liệu gì|bao nhiêu nguyên liệu)|(?:cần|mua|chuẩn bị|cần mua|cần chuẩn bị) gì|định lượng|khẩu phần|danh sách nguyên liệu)$/u.test(base))
@@ -71,7 +79,7 @@ export function recipeAnswer(req:RecipeRequest){
   if(!d) return;
   const people=req.people ?? 2;
   if(!Number.isInteger(people) || people<1 || people>20)
-    return {content:"Lomi có thể ước lượng cho 1–20 người. Bạn muốn tính cho mấy người?",kitchen:{names:[name],pending:"ingredients" as const}};
+    return {content:"Lomi có thể ước lượng cho 1–20 người. Bạn muốn tính cho mấy người?",kitchen:{names:[name],missing:req.missing,pending:"ingredients" as const}};
   const substitution=typeof req.missing==="string" ? recipeSubstitution("thiếu "+req.missing,name,d.steps) : undefined;
   const kitchen={names:[name],people,missing:substitution?.ingredient};
   const quick=choices(kitchen,view);

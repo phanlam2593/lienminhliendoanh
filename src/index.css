@@ -345,12 +345,17 @@
     padding: 1rem;
     min-width: 0;
   }
-  .tarot-heading { text-align: center; padding-bottom: 1rem; }
+  .tarot-heading { text-align: center; padding-bottom: .65rem; }
   .tarot-eyebrow { color: hsl(var(--tarot-ink)); font-size: .625rem; letter-spacing: .22em; display: block; margin-bottom: .5rem; }
   .tarot-eyebrow > span { color: hsl(var(--primary)); font-size: 1rem; }
   .tarot-question { margin-top: .75rem; font-size: .875rem; line-height: 1.7; overflow-wrap: anywhere; }
-  .tarot-ritual { text-align: center; padding: .75rem 0; }
-  .tarot-fan { position: relative; height: 176px; margin: .5rem auto; max-width: 280px; }
+  .tarot-ritual { text-align: center; }
+  .tarot-actions { display:flex; gap:.5rem; justify-content:center; margin:0 auto .65rem; max-width:340px; flex-wrap:wrap; }
+  .tarot-actions button { flex:1 1 108px; min-height:44px; padding-inline:.5rem; }
+  .tarot-summary { margin-top:1rem; padding:.85rem; border-radius:1rem; background:hsl(var(--tarot-glow) / .10); }
+  .tarot-summary .tarot-answer { border:0; padding:0; }
+  .tarot-fan { display:grid; grid-template-columns:repeat(6,1fr); gap:8px; margin: .85rem auto; max-width:348px; }
+  @media (max-width: 375px) { .tarot-fan { grid-template-columns:repeat(4,1fr); max-width:240px; } }
   .tarot-back {
     background: radial-gradient(circle at 50% 45%, hsl(var(--tarot-glow) / .25), transparent 65%), linear-gradient(150deg, hsl(var(--tarot-night)), hsl(var(--tarot-night-deep)));
     color: hsl(var(--tarot-gold)); border: 1px solid hsl(var(--tarot-gold) / .7); border-radius: .5rem;
@@ -358,21 +363,26 @@
   }
   .tarot-back::before { content: ''; position: absolute; inset: 5px; border: 1px solid hsl(var(--tarot-gold) / .4); border-radius: .3rem; pointer-events: none; }
   .tarot-back::after { content: ''; position: absolute; width: 55%; aspect-ratio: 1; border: 1px solid hsl(var(--tarot-gold) / .3); border-radius: 50%; pointer-events: none; }
-  .tarot-fan-card { position: absolute; width: 60px; height: 104px; left: calc(50% - 30px); top: 26px; transform-origin: 50% 100%; transform: translateX(var(--fan-x)) rotate(var(--fan-angle)); transition: transform .4s ease, opacity .3s; }
-  .tarot-fan-card:hover:not(:disabled), .tarot-fan-card:focus-visible { transform: translateX(var(--fan-x)) translateY(-12px) rotate(var(--fan-angle)); outline: 2px solid hsl(var(--primary)); outline-offset: 3px; }
-  .tarot-fan-card:disabled { opacity: .4; }
-  .tarot-fan-card[aria-pressed="true"] { transform: translateX(var(--fan-x)) translateY(-18px) rotate(var(--fan-angle)); pointer-events: none; opacity: .6; }
-  .tarot-fan-card:focus-visible { z-index: 20; }
-  .tarot-selection-number { position: absolute; top: 8px; right: 8px; font-size: .7rem; }
-  .tarot-shuffling .tarot-fan-card { animation: tarot-shuffle .7s ease-in-out; animation-delay: calc(var(--fan-i) * 8ms); }
+  .tarot-fan-card { position:relative; width:100%; aspect-ratio: 3/4; touch-action:manipulation; transition:transform .15s,opacity .15s; }
+  .tarot-fan-card:focus-visible { outline:2px solid hsl(var(--primary)); outline-offset:2px; }
+  .tarot-fan-card:active:not(:disabled) { transform:scale(.94); }
+  .tarot-fan-card[aria-pressed="true"] { border-color:hsl(var(--primary)); background:hsl(var(--tarot-glow) / .14); color:hsl(var(--tarot-ink)); box-shadow:none; }
+  .tarot-fan-card[aria-pressed="true"] span:first-child { visibility:hidden; }
+  .tarot-selection-number { position:absolute; font-weight:600; }
+  .tarot-shuffling .tarot-fan-card { animation:tarot-shuffle .22s ease-in-out; animation-delay:calc(var(--fan-i) * 8ms); }
   .tarot-progress { height: 3px; width: 96px; border-radius: 3px; background: hsl(var(--tarot-line)); margin: .75rem auto 0; overflow: hidden; }
   .tarot-progress > span { height: 100%; display: block; background: hsl(var(--primary)); transition: width .25s; }
   .tarot-card-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem .65rem; padding: .5rem 0 1rem; }
   .tarot-card-slot { width: min(26%, 110px); min-width: 66px; }
-  .tarot-card-grid-many .tarot-card-slot { width: min(26%, 90px); }
+  .tarot-card-grid-many { flex-wrap:nowrap; overflow-x:auto; justify-content:flex-start; scroll-snap-type:x proximity; scrollbar-width:thin; }
+  .tarot-card-grid-many .tarot-card-slot { flex:0 0 clamp(68px,25%,88px); scroll-snap-align:start; }
+  .tarot-card-grid-many .tarot-card-slot:first-child { margin-left:auto; }
+  .tarot-card-grid-many .tarot-card-slot:last-child { margin-right:auto; }
+  .tarot-card-grid-many .tarot-card-caption { font-size:.75rem; }
+  .tarot-card-slot:only-child { width:94px; }
   .tarot-card-button { display: block; width: 100%; aspect-ratio: 3 / 5; perspective: 1000px; border-radius: .5rem; }
   .tarot-card-button:focus-visible { outline: 2px solid hsl(var(--primary)); outline-offset: 4px; }
-  .tarot-flipper { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .65s cubic-bezier(.2,.65,.25,1); }
+  .tarot-flipper { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .30s cubic-bezier(.2,.65,.25,1); }
   .tarot-flipper[data-revealed="true"] { transform: rotateY(180deg); }
   .tarot-card-back, .tarot-card-front { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
   .tarot-card-front { transform: rotateY(180deg); border-radius: .5rem; box-shadow: 0 4px 14px hsl(var(--tarot-night-deep) / .2); border: 1px solid hsl(var(--tarot-gold) / .75); overflow: hidden; }
@@ -387,7 +397,7 @@
   .tarot-large-card { width: min(190px, 60%); aspect-ratio: 3 / 5; margin: .5rem auto; overflow: hidden; border-radius: .65rem; border: 1px solid hsl(var(--tarot-gold)); box-shadow: 0 8px 25px hsl(var(--tarot-night-deep) / .2); }
 }
 @keyframes tarot-shuffle {
-  45% { transform: translateX(calc(var(--fan-x) * -.3)) translateY(-8px) rotate(calc(var(--fan-angle) * -.6)); }
+  45% { transform: translateY(-5px) rotate(-4deg); }
 }
 @media (prefers-reduced-motion: reduce) {
   .lomi-tarot-space *, .tarot-detail * { animation: none !important; transition: none !important; }

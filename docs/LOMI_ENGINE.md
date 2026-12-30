@@ -677,3 +677,9 @@ So với 36985e9c, bộ hồi quy nội bộ cố định tăng từ 6/18 lên 1
 42 công thức có lượng nguyên liệu chính tham khảo mỗi người. Mặc định 2, hỗ trợ 1–20. Không nhân thời gian hay gia vị theo số người. Chỉ hỗ trợ một số thay thế trong bảng, không bảo đảm loại trừ dị nguyên hoặc phù hợp chế độ ăn y khoa. Thời gian ước tính cần đối chiếu bước ngâm, ướp và độ chín thực tế.
 
 So với e845994e, 15 lượt hỏi tiếp tự soạn (5 món × chuẩn bị, khẩu phần, thời gian) từ 5/15 lên 15/15. Kiểm tra các nút cho 42 món ở mức hàm và một chuỗi bấm qua giao diện giả lập. Nhóm lomiKitchen, lomiCook, lomiCookTech đạt 105/105. Regression 6.444 đạt, bỏ qua 84 với retry 2 và timeout mặc định 120 giây. TypeScript và build đạt, còn cảnh báo chunk lớn.
+
+### Khẩu phần nhiều lượt và giao diện Tarot
+
+- Trong lượt nấu ăn, tách số suất khỏi tham chiếu thứ tự trước khi chọn món. Đính chính thay số cũ, khoảng số lượng cần hỏi lại. Giữ nguyên nguyên liệu đã thay khi hỏi lại. Bộ 11 ca mới về khẩu phần đạt 4/11 trước sửa và 11/11 sau sửa.
+- Tarot dùng kết quả đã rút cho cả ba cách mở. Chỉ tin mới nhất có hiệu ứng. Nút tóm tắt chuyển tới đoạn kết có sẵn nếu nhận diện được tiêu đề.
+- Chromium 360×720, đo một lượt từ bấm mở đến khung hình có lời giải, dữ liệu mẫu, chặn tải ảnh ngoài. Với 3 và 10 lá, thời gian tương ứng từ 1779/3373 ms xuống 635/828 ms, chọn Xem ngay mất 86/15 ms. Kiểm tra tâm vùng chạm đạt 12/12 thay vì 1/12. Không bao gồm khởi động engine hay thời gian xử lý câu hỏi.

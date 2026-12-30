@@ -112,3 +112,20 @@ it.each(["0 người","21 người","1000 phần"])("asks for a supported amount
   const corrected=recipeAnswer(kitchenRequest("3",ask.kitchen)!)!;
   expect(corrected.content).toContain("450 g thịt bò");
 });
+
+it.each([["Ý mình là cho 3 người",3],["Đổi thành bốn phần nhé",4],["Không phải 2 người mà là 5 người",5],["Chỉ 2 người thôi",2],["Tăng lên 6 suất",6],["4 người thì sao?",4]] as const)("portion correction %s", (q,n)=>{
+  expect(kitchenRequest(q,{names:["Bò kho"],people:7})).toMatchObject({people:n,view:"ingredients"});
+});
+it.each(["Tạo nhóm 4 người","Đặt xe cho 3 người","Không phải 3 người"])("portion boundary %s",q=>{
+  expect(kitchenRequest(q,{names:["Bò kho"]})).toBeUndefined();
+});
+it("portion and dish together",()=>{
+  expect(kitchenRequest("Món thứ hai cho 4 người",{names:["Phở bò","Bò kho"]})).toEqual({name:"Bò kho",people:4,view:"ingredients"});
+});
+it("portion clarification through chat",async()=>{
+  const [,a,b,c,d]=await chat(["Cách nấu bò kho","Nguyên liệu cho 2–3 người","ba","Thời gian nấu","Nguyên liệu"],{seed:7});
+  expect(a.content).toMatch(/mấy người/);
+  expect(b.content).toContain("450 g thịt bò");
+  expect(c.content).toContain("90 phút");
+  expect(d.content).toContain("450 g thịt bò");
+},120000);

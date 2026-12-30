@@ -455,6 +455,7 @@ const ROUTE_LABEL: Record<string, [string[], string[]]> = {
   "/bao-cao-cua-toi": [["Báo cáo của tôi"], ["My reports"]],
 };
 const LINK_CLS = "font-bold text-primary underline-offset-2 hover:underline";
+const renderTarotText = (text: string) => <RichText text={text} />;
 function RichText({ text }: { text: string }) {
   const { lang } = useLanguage();
   const src = text.replace(/^#{1,4}\s+/gm, "");
@@ -6316,8 +6317,8 @@ export function AiChat({
                 )}
               >
                 {m.role === "assistant" && m.tarot ? (
-                  <TarotCards key={m.tarot.at} reading={m.tarot} lang={lang} animate={m.tarot.at > openedAt.current}
-                    onDone={chatScroll.refresh} content={m.content} renderInline={(text) => <RichText text={text} />}
+                  <TarotCards key={m.tarot.at} reading={m.tarot} lang={lang} animate={i === history.length - 1 && m.tarot.at > openedAt.current}
+                    onDone={chatScroll.refresh} content={m.content} renderInline={renderTarotText}
                   />
                 ) : m.role === "assistant" ? (
                   <LomiReplyBody text={m.content} renderInline={(text) => <RichText text={text} />}
