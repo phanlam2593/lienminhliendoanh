@@ -707,3 +707,9 @@ Bộ 21 ca cố định đạt 5/21 trước và 21/21 sau sửa. Thêm 7 ca ki�
 `viRequest` xử lý cách xưng hô, từ lịch sự và vị trí của đối tượng trong câu. `lomiAppRequest` ghép động từ với các tên gọi của đối tượng, chỉ đề cử FAQ khi còn đúng một mục phù hợp. `lomiKitchen` dùng lại phần tách đối tượng cho câu hỏi thời gian, nguyên liệu, số phần và cách làm. Các từ còn dư ngoài mẫu được để lại cho luồng cũ. Không thay đổi trí nhớ cá nhân hoặc dữ liệu học từ người dùng.
 
 Đo với bản gốc 32ec2b23, mỗi câu mở chat mới. Bộ 30 câu phát triển trong lomiSingleRequest đạt 14/30 trước và 30/30 sau. Kiểm tra độc lập trên corpus.json của vibench với variant acc, loại mục có pre, seed 7 cộng chỉ số gốc, giữ nguyên classify và addrOk. Cả hai bản đạt 364/397, 5 lỗi thuộc nhãn unknown và 28 lỗi khác. Đây là điểm phân loại và xưng hô, không đo chi tiết nội dung hay mức độ tự tin. Không dùng corpus này để chỉnh quy tắc.
+
+### Câu đơn về thao tác và lỗi trong app
+
+`lomiAppRequest` lập chỉ mục theo từ đầu của cụm đối tượng. Bộ xử lý vẫn kiểm tra toàn cụm, động từ, ngữ cảnh và dấu hiệu thao tác thất bại. Câu hỏi vị trí có thể đứng trước hoặc sau thao tác. Các nhóm mới gồm ưu đãi, hồ sơ doanh nghiệp, đặt xe, thông báo, gọi và nhắn tin. Dùng nội dung FAQ sẵn có.
+
+Mỗi ca lomiAppPhrasing mở chat mới, kiểm tra cả mã FAQ và phần đầu câu trả lời sau khi chuẩn hóa xưng hô giống nhau cho hai phiên bản. Bản 9d55bbcb đạt 16/36, bản mới 36/36. Lần đo sơ bộ chưa chuẩn hóa xưng hô đếm nhầm một câu đúng ở bản cũ. Bộ vibench độc lập cùng quy trình câu đơn có dấu vẫn đạt 364/397 ở cả hai bản, gồm 5 lỗi nhãn unknown và 28 lỗi khác. Không suy rộng điểm bộ phát triển sang hội thoại thực tế.
