@@ -725,3 +725,9 @@ Với 24 câu đơn mở chat riêng, bản 6104414d đạt 8/24 (nghe 1/10, an 
 `viLocalSigns` nối vị trí với cảm giác qua các từ bổ nghĩa có giới hạn, phân biệt “phải làm gì” với “bên phải”, nhận cả hai thứ tự vị trí và biểu hiện. Khi chỉ có cảm giác giật nhẹ chưa rõ có đau, hỏi lại trước khi ghi nhận đau đầu. Các dấu hiệu khẩn cấp vẫn được xét trước lời chăm sóc.
 
 Bản 4f4316ae đạt 15/34 trên bộ phát triển (24 câu chat và 10 ca loại trừ ở hàm nhận diện). Sau sửa đạt 34/34. Thêm 39 ca về an toàn, phủ định, đổi người và vị trí. Bộ vibench 397 câu đơn có dấu giữ nguyên 364/397, trong đó 5 lỗi thuộc nhãn unknown và 28 lỗi khác. Kiểm thử kiểm tra cách hiểu và định tuyến, không xác nhận chẩn đoán.
+
+### Câu đơn về bong da, nứt nẻ và đóng vảy
+
+`viSkinSign` giữ dấu và nối vùng da với biểu hiện qua cụm từ chỉ vị trí, sở hữu và thời gian. Khi người dùng nêu cả tay lẫn chân, không tự chọn tay làm vị trí duy nhất. Bộ tìm thẻ kiến thức cũng kiểm tra đối tượng trước khi dùng thẻ H004. Cần phân biệt lớp sơn bị bong với da bị kích ứng sau khi sơn móng.
+
+Bản d097412b đạt 16/30 (10/16 câu chat và 6/14 ca loại trừ tại bộ nhận diện), bản mới 30/30. Thêm 13 ca kiểm tra đảo thứ tự, vị trí kép, phủ định và kết quả qua chat. Cùng bộ vibench 397 câu đơn có dấu, trước và sau đều đạt 364/397, gồm 5 lỗi nhãn unknown và 28 lỗi khác. Phép đo không đánh giá độ chính xác chẩn đoán.
