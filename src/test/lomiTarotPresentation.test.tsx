@@ -106,3 +106,38 @@ it("supports the two-option spread without changing either option", () => {
   expect(screen.getByText("A. Vị trí 1")).toBeVisible();
   expect(screen.getByText("B. Vị trí 2")).toBeVisible();
 });
+
+it.each([1,3,5,10])("shows %i cards and the answer immediately on a single tap", n=>{
+  const done=vi.fn();
+  open(fixture(n),true,done);
+  fireEvent.click(screen.getByRole("button",{name:"Xem ngay"}));
+  expect(screen.getAllByRole("button",{name:/^Xem lá /})).toHaveLength(n);
+  expect(screen.getByText("Kết luận đã lưu.")).toBeVisible();
+  expect(vi.getTimerCount()).toBe(0);
+  expect(done).toHaveBeenCalledTimes(1);
+});
+
+it.each([1,3,5,10])("finishes %i animated cards in at most 750ms",n=>{
+  open(fixture(n));
+  fireEvent.click(screen.getByRole("button",{name:"Mở trải bài"}));
+  act(()=>vi.advanceTimersByTime(750));
+  expect(screen.getByText("Kết luận đã lưu.")).toBeVisible();
+});
+
+it("finishes an earlier turn without replay or moving the latest message",()=>{
+  const reading=fixture(10);
+  const done=vi.fn();
+  const view=open(reading,true,done);
+  fireEvent.click(screen.getByRole("button",{name:"Mở trải bài"}));
+  view.rerender(<TarotCards reading={reading} lang="vi" animate={false} content={content} onDone={done}/>);
+  expect(screen.getByText("Kết luận đã lưu.")).toBeVisible();
+  expect(vi.getTimerCount()).toBe(0);
+  expect(done).not.toHaveBeenCalled();
+});
+
+it("moves focus directly to the single stored conclusion",()=>{
+  open(fixture(),false);
+  fireEvent.click(screen.getByRole("button",{name:"Tóm tắt"}));
+  expect(document.activeElement).toHaveTextContent("Kết luận đã lưu.");
+  expect(screen.getAllByText("Kết luận đã lưu.")).toHaveLength(1);
+});

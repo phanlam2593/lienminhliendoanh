@@ -33,7 +33,7 @@ const SUBS: [string[], string][] = [
   [["bơ"], "dầu ăn (bớt khoảng 1/4 lượng) — món bánh sẽ kém béo thơm hơn"],
   [["rượu", "rượu trắng"], "nước gừng đập dập — để khử mùi tanh"],
   [["cá lóc"], "cá basa, cá diêu hồng hoặc cá trê"],
-  [["thịt bò"], "thịt heo nạc hoặc gà — thời gian nấu ngắn hơn"],
+  [["thịt bò"], "thịt heo nạc hoặc gà — điều chỉnh thời gian theo loại thịt, nếu dùng gà thì phần dày nhất cần đạt 74°C"],
   [["trứng"], "món mặn: đậu hũ non; bánh: khó thay hoàn toàn, nên dùng trứng"],
 ];
 
@@ -63,4 +63,23 @@ export function recipeFollow(text: string, prevRecipe: string): string | null {
   if (best) return `Làm **${name}** mà không có **${best[0]}** thì thay bằng: ${best[1]} 👍 Thay xong nhớ nếm lại cho vừa khẩu vị nhà mình nha.`;
   const what = /\b(?:không có|ko có|k có|hết|thiếu)\s+([^\s,.?!]+(?:\s+[^\s,.?!]+)?)/iu.exec(text)?.[1];
   return `Làm **${name}** mà thiếu ${what ? `**${what}**` : "một nguyên liệu"} thì thường vẫn nấu được nha 🙂 Nguyên liệu phụ (rau thơm, gia vị nêm) bỏ bớt cũng không sao; nguyên liệu chính thì chọn loại có vị / độ chín gần giống. Bạn nói Lomi đang có sẵn gì, Lomi gợi ý cách thay sát hơn nè.`;
+}
+
+// Only answer short substitution requests for ingredients actually used here.
+// Exact accented names keep "me" separate from "mè" and "mẹ".
+export function recipeSubstitution(input:string, name:string, steps:string[]) {
+  const text=input.normalize("NFC").toLowerCase().replace(/[?!.]+$/u,"").trim();
+  const ask=text.replace(/^(?:(?:nhà )?(?:mình|em|tôi|anh) )?/u,"");
+  const recipe=" "+steps.join(" ").toLowerCase().replace(/[^\p{L}]+/gu," ")+" ";
+  const lead=ask.replace(/^(?:không có|hết|thiếu|thay|không dùng) /u,"");
+  for(const [names,substitute] of SUBS) {
+    if(!names.some(n=>recipe.includes(" "+n+" "))) continue;
+    for(const ingredient of names){
+      if(!lead.startsWith(ingredient)) continue;
+      const rest=lead.slice(ingredient.length);
+      if(lead===ask && !rest.startsWith(" thay")) continue;
+      if(!/^(?: thì)?(?: thay(?: bằng| thế bằng)?(?: gì| cái gì)| sao| làm sao| được không)?(?: ạ| vậy)?$/u.test(rest)) continue;
+      return {ingredient:names[0],content:`Với **${name}**, bạn có thể thay **${ingredient}** bằng ${substitute}. Hương vị sẽ hơi khác, bạn nêm lại từng chút nhé.`};
+    }
+  }
 }

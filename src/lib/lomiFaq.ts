@@ -1,4 +1,5 @@
-import { resolveReference } from "./viReference";
+import { appRequestId } from "./lomiAppRequest";
+import { asksForRemaining, resolveReference, resolveSelection } from "./viReference";
 // ─────────────────────────────────────────────────────────────────────────────
 // THƯ VIỆN HỎI – ĐÁP VỀ APP CỦA LOMI (viết lại 30/09 theo ý Kir: "Lomi trả lời được hết câu hỏi về app,
 // không phụ thuộc Lovable") — chạy 100% trên máy, không gọi AI, không tốn credit.
@@ -831,6 +832,8 @@ export function specificFaq(input: string): Faq | null {
   const n = normalizeVi(maskStrict(text, APP));
   if (!n || /\b(zalo|facebook|messenger|instagram|telegram|tiktok|shopee)\b/.test(n) && !/\bilomi\b/.test(n)) return null;
   const hits = new Set<string>();
+  const requested = appRequestId(input);
+  if (requested) hits.add(requested);
   const place = /\b(quan|cua hang|doanh nghiep|tiem|shop)\b/.test(n);
   const profile = /\b(dang ky|dang|tao|lap|mo ho so)\b/.test(n);
   const post = /\b(bai viet|dang bai|dang mot bai|bai dang|bai tren trang)\b/.test(n);
@@ -1128,10 +1131,62 @@ export function suggestFaqs(text: string, n = 3): Faq[] {
     .map((x) => x.f);
 }
 
-/** Câu liên quan (cùng nhóm) để gợi ý hỏi tiếp sau khi trả lời. */
+/** Các bước cùng một việc, ưu tiên theo thứ tự. Một câu có thể thuộc nhiều luồng.
+ * Không bù bằng câu ngẫu nhiên cùng danh mục khi đã hết bước liên quan. */
+const faqFlows = [
+  "register approve rejected age google", "google register multidevice",
+  "what home pages lomi", "home community wall", "pages support absent",
+  "free membership memberexp", "points questline membership",
+  "install update apperror", "apperror support",
+  "claim pin claimexp offerlocked offerlist", "offerbad claimexp report support",
+  "offerlist search follow", "nearby search directions openhours", "nearby locperm", "openhours directions",
+  "follow nofav bizfollowers followstate", "review reviewreply reviewdel",
+  "bizcreate bizstatus bizmulti bizonline", "bizonline bizlocation bizcreate",
+  "bizedit bizphotos bizlocation bizdelete", "bizpin bizoffer bizedit", "bizpin pin",
+  "bizoffer bizbroadcast regulars", "bizreports reviewreply support", "regulars bizfollowers",
+  "quetwhat quetfilter quetlimit quetundo", "quetlikes quetconnect unmatch quetundo",
+  "quetmanage quetneeds quettrade quetjob", "quetprivacy quetsafety locperm", "quetsafety unmatch report",
+  "ridebook ridprice ridepay", "ridetrack ridecancel ridebook", "driveronline ridedriver ridetrack",
+  "tip free support",
+  "group msgstart msgfeatures call", "msgmanage chatsearch deleteconvo2 editmsg",
+  "msgstatus editmsg msgfeatures", "community wall report", "block blockold report", "block unmatch",
+  "friends followstate profileview", "profileview status avatar username",
+  "postphotos wall photoquality novideo", "postrestore wall postphotos",
+  "postviews postpublic hidepost", "photoremove report hidepost",
+  "password forgot forgotnoemail", "forgotnoemail support", "deleteacc deleterestore privacy",
+  "hacked password logout multidevice", "notif notifmissing msgmanage", "notifmissing support",
+  "activestatus privacy msgstatus", "theme timezone pages", "lomi lomimemory privacy",
+];
+
+const neighbors = new Map<string, Set<string>>();
+for (const flow of faqFlows) {
+  const ids = flow.split(" ");
+  for (const id of ids) {
+    const links = neighbors.get(id) ?? new Set<string>();
+    for (const other of ids) if (other !== id) links.add(other);
+    neighbors.set(id, links);
+  }
+}
+
 export function relatedFaqs(f: Faq, n = 2, exclude: string[] = []): Faq[] {
-  const pool = FAQS.filter((x) => x.cat === f.cat && x.id !== f.id && !exclude.includes(x.id));
-  return [...pool].sort(() => Math.random() - 0.5).slice(0, n);
+  const result: Faq[] = [];
+  for (const id of neighbors.get(f.id) ?? []) {
+    if (result.length >= n) break;
+    const entry = faqById(id);
+    if (entry && !exclude.includes(id)) result.push(entry);
+  }
+  return result;
+}
+
+// Chỉ liên kết số thứ tự với các câu gợi ý thật đang hiển thị.
+// Không dùng số trần (số người, số lượt…) hoặc các nút của mảng khác.
+export function suggestedFaqChoices(input: string, labels?: string[], origin?: string[], currentId?: string) {
+  // Chỉ “câu còn lại” trỏ về nhóm đã chọn. Số thứ tự luôn theo các nút mới.
+  if (origin?.length && currentId && asksForRemaining(input) &&
+      origin.every(label=>exactFaq(label)) && origin.some(label=>exactFaq(label)?.id===currentId)) return origin;
+  if (!labels?.length || !/(?:^|\s)(?:câu|mục|ý|lựa chọn|gợi ý)(?=\s|[.!?…]|$)/iu.test(input.normalize("NFC"))) return;
+  if (!labels.every(label => exactFaq(label))) return;
+  if (resolveSelection(input, labels.length) !== undefined || resolveReference(input, labels.length) !== undefined) return labels;
 }
 
 export const POPULAR_FAQ_IDS = ["claim", "quetwhat", "ridebook", "bizcreate", "notifmissing", "forgot"];

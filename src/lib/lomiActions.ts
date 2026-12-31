@@ -1,3 +1,4 @@
+import {kitchenRequest, type Kitchen, type RecipeRequest} from "./lomiKitchen";
 import { exactFaq, faqById } from "./lomiFaq";
 import { Q_DAILY, SCOPE_CHIPS } from "./lomiChat";
 import { layerOf, type Layer } from "./lomiRouter";
@@ -9,8 +10,9 @@ import { DISHES, detectDish, detectSearch, type SearchIntent } from "./lomiSearc
 import { topicFromChip, type BizTopic } from "./bizAdvisor";
 import type { Topic } from "./lomiTopics";
 
-type Source = { search?: SearchIntent; dish?:string; dishAsk?:{shown?:string[]}; content: string; routed?: string; quick?: string[]; splitQuestion?: string } & Record<string, unknown>;
+type Source = { kitchen?:Kitchen; search?: SearchIntent; dish?:string; dishAsk?:{shown?:string[]}; content: string; routed?: string; quick?: string[]; splitQuestion?: string } & Record<string, unknown>;
 type Payload =
+  | {intent:"food";kind:"recipe";request:RecipeRequest}
   | { intent:"faq"; kind:"answer"; id:string }
   | { intent:"heart"|"biz"|"health"|"faq"|"tarot"; kind:"open" }
   | { intent:"food"; kind:"suggest"; drink:boolean; avoid?:string[] }
@@ -67,6 +69,8 @@ export function quickAction(m:Source, label:string, index:number, business?:Busi
   const next = nextReadingAction(label);
   if (next) return next;
   if (m.splitQuestion === label) return {...data,kind:"prompt",intent:"unknown"};
+  const request = kitchenRequest(label,m.kitchen);
+  if(request) return {...data,kind:"recipe",intent:"food",request};
   if (m.bizPick && business) return {...data,kind:"business",intent:"biz",business};
   if (HEART_CHIPS.includes(label)) return {...data,kind:"theme",intent:"heart",theme:CHIP_THEME[label]};
   if (label === SCOPE_CHIPS[0]) return {...data,kind:"open",intent:"tarot"};
@@ -82,6 +86,8 @@ export function quickAction(m:Source, label:string, index:number, business?:Busi
   if (m.biz && label === "Đổi loại hình") return {...data,kind:"changeBusiness",intent:"biz"};
   if (label === shortcuts.meal || label === "Hôm nay ăn gì? 🎲" || label === shortcuts.drink)
     return {...data,kind:"suggest",intent:"food",drink:label===shortcuts.drink};
+  if (m.search?.mode === "find" && (label === shortcuts.offersOnly || label === shortcuts.clearOffer))
+    return {...data,kind:"search",intent:"food",search:{...m.search,offer:label === shortcuts.offersOnly}};
   if (m.search && label.startsWith("📍 Tìm "))
     return {...data,kind:"search",intent:"food",search:{...m.search,near:true}};
   if (m.search && (label==="Đổi chỗ khác" || label==="Đổi món khác"))

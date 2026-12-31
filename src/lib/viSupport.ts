@@ -9,6 +9,7 @@ export type SupportRequest = {
   speaker: Speech["speaker"];
   mixed?: boolean;
   recipient?: boolean;
+  direct?: boolean;
 };
 
 const modes = /(?:^| )(lắng nghe|nghe|tâm sự|trút bầu tâm sự|chia sẻ|kể|an ủi|động viên|vỗ về|lời khuyên|khuyên|góp ý|tư vấn|gợi ý|giải pháp|hướng giải quyết|cách giải quyết|nên làm gì)(?= |$)/gu;
@@ -17,8 +18,39 @@ const deny = /(?:^| )(?:đừng|không|chưa|khỏi|chẳng)(?! chỉ(?: |$))(?=
 const old = /(?:^| )(?:trước đây|lúc trước|trước kia|hồi đó|hồi trước|lúc nãy|ban đầu|đã từng)(?= |$)/u;
 const otherTask = /(?:^| )(?:nghe (?:nhạc|máy|điện thoại|podcast|tên)|chia sẻ (?:vị trí|bài|ảnh|video|mã|liên kết)|kể (?:chuyện cười|truyện)|tư vấn (?:thuốc|luật)|gợi ý (?:quán|món)|nhắn tin|đăng bài)(?= |$)/u;
 
+// A direct request can be interpreted without a previous topic. Match a
+// complete clause, including the direction of help ("an ủi em" vs
+// "em muốn an ủi"). Never drop a negation or an unrecognized object.
+const me="(?:mình|tôi|tui|tớ|anh|chị|em)";
+const addressee="(?:bạn|lomi)";
+const selfRequest=new RegExp("^(?:"+me+" )?(?:chỉ )?(?:muốn|cần|mong|xin|nhờ|ước)(?: được| xin)? ","u");
+const permission=new RegExp("^cho "+me+" (?:được |xin )?","u");
+const listenToMe=new RegExp("^(?:ngồi )?(?:lắng )?nghe "+me+" (?:kể|nói|tâm sự|trải lòng|giãi bày)$","u");
+const listener=new RegExp("^(?:có )?(?:một người|người|ai đó|"+addressee+") (?:chịu )?(?:lắng )?nghe(?: "+me+"(?: nói| kể)?)?$","u");
+const receiveComfort=new RegExp("^(?:an ủi|động viên|vỗ về)(?: cho)? "+me+"$","u");
+const requestAdvice=new RegExp("^(?:"+addressee+" )?(?:góp ý|cho ý kiến|cho lời khuyên)(?: cho)? "+me+"$","u");
+const amount=/^(?:một |vài |đôi |chút |mấy )/u;
+const ending=/(?: (?:nha|nhé|ạ|với|đi|thôi|được không|được hông|một chút|chút|một lát|một xíu|xíu|tí|một tí|cho nhẹ lòng))$/u;
+function directMode(text:string):SupportRequest["mode"]|undefined {
+  let core=text.replace(/^(?:lomi ơi |lomi |bạn ơi )?(?:cứ |hãy |làm ơn )?/u,"");
+  for(let i=0;i<4;i++) core=core.replace(ending,"");
+  const ask=core.replace(permission,"").replace(selfRequest,"");
+  const wants=ask!==core;
+  if(ask==="lắng nghe" && core.endsWith("được lắng nghe")) return "listen";
+  if(listenToMe.test(ask) || (wants && (listener.test(ask) ||
+      /^(?:giãi bày|trải lòng|trút (?:hết )?(?:nỗi lòng|bầu tâm sự)|tâm sự)$/u.test(ask)))) return "listen";
+  if(wants && ask==="xả" && text.includes("cho nhẹ lòng")) return "listen";
+  const noun=ask.replace(/^nói /u,"").replace(amount,"");
+  if(receiveComfort.test(ask) ||
+     ((wants || ask.startsWith("nói ")) && /^(?:lời (?:an ủi|động viên))(?: (?:cho )?(?:mình|tôi|tui|tớ|anh|chị|em))?$/u.test(noun)) ||
+     (wants && /(?:^| )(?:được|ai đó|bạn|lomi) (?:an ủi|động viên|vỗ về)$/u.test(core))) return "comfort";
+  if(requestAdvice.test(ask) || (wants && /^(?:lời khuyên|(?:nghe )?ý kiến của (?:lomi|bạn))$/u.test(noun))) return "advice";
+}
+
 function inClause({text:part, speaker, person}: Speech): SupportRequest | undefined {
   if (old.test(part) || otherTask.test(part)) return;
+  const direct=directMode(part);
+  if(direct) return {mode:direct,direct:true,recipient:true,explicit:true,evidence:part,person,speaker};
   const hits = [...part.matchAll(modes)];
   if (!hits.length) return;
   const last = hits[hits.length - 1];

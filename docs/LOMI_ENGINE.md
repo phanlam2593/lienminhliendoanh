@@ -663,3 +663,71 @@ Trên 16 cặp lượt tự soạn trong lomiContrast, tách vế đúng tăng t
 `topicSwitch` tách lời gọi, người xưng và yêu cầu chuyển chủ đề trước dấu phân cách. `send` giữ nguyên tin hiển thị và dùng phần nội dung mới để xác định người bệnh. `patientRole` xử lý thêm các cụm chuyển người và thời gian. Không dùng lời đổi chủ đề để bỏ qua kiểm tra an toàn.
 
 Trong lomiBoundary.test.tsx, 6/6 lượt hỏi mơ hồ sau Tarot được hỏi lại (trước 0/6). 30/30 lượt qua 5 mảng trả lời đúng theo tiêu chí kiểm thử và ghi ranh giới ngữ cảnh (trước 0/30 ghi ranh giới, nhiều câu vẫn trả lời đúng). Đổi người từ mẹ sang bản thân đạt 6/6 thay vì 1/6. Đây là số liệu hồi quy tự soạn, không phải thống kê người dùng. Toàn bộ 6.220 đạt, bỏ qua 84 với retry 2, timeout mặc định 120 giây. TypeScript và build đạt.
+
+### Gợi ý sau FAQ và tìm địa điểm
+
+Các ID cùng việc nằm trong `faqFlows` (lomiFaq.ts). Khi thêm FAQ, nối vào các luồng liên quan và kiểm tra hai ngôn ngữ trong lomiRelated. Không bù bằng câu ngẫu nhiên. Chat loại câu đã trả lời trong chuỗi FAQ liên tiếp. Câu chọn theo thứ tự dùng chính nhãn đã hiển thị trong lịch sử, giữ riêng menu nhiều câu và đi qua kiểm tra an toàn chung. Tìm địa điểm giữ loại, khu vực, bán kính khi thay bộ lọc ưu đãi. Không lưu RegExp trong loại địa điểm mới.
+
+So với 36985e9c, bộ hồi quy nội bộ cố định tăng từ 6/18 lên 18/18 nhóm gợi ý FAQ với Math.random cố định 0,75 và 0/6 lên 6/6 lựa chọn thứ hai sau Tarot. Kiểm tra đường dẫn cả 113 FAQ ở hai ngôn ngữ không chấm chất lượng từng cặp nội dung. Dữ liệu quán giả lập. Tổng 6.366 đạt, 84 bỏ qua với retry 2, timeout mặc định 120 giây. TypeScript và build đạt.
+
+### Nấu ăn nhiều lượt
+
+`cookPlan` trả nội dung và danh sách món theo thứ tự đã hiển thị. `cookReply` giữ giao diện chuỗi cho các luồng cũ. `lomiKitchen` dùng tên chuẩn của món, số người, chi tiết đang chờ và nguyên liệu thiếu gần nhất. Chỉ nối từ phản hồi nấu ăn liền trước. Sau kiểm tra an toàn, nút và câu ngắn dùng chung dữ liệu công thức. Khi hỏi chung sau hai gợi ý, Lomi hỏi lại món nào trước khi tính lượng.
+
+42 công thức có lượng nguyên liệu chính tham khảo mỗi người. Mặc định 2, hỗ trợ 1–20. Không nhân thời gian hay gia vị theo số người. Chỉ hỗ trợ một số thay thế trong bảng, không bảo đảm loại trừ dị nguyên hoặc phù hợp chế độ ăn y khoa. Thời gian ước tính cần đối chiếu bước ngâm, ướp và độ chín thực tế.
+
+So với e845994e, 15 lượt hỏi tiếp tự soạn (5 món × chuẩn bị, khẩu phần, thời gian) từ 5/15 lên 15/15. Kiểm tra các nút cho 42 món ở mức hàm và một chuỗi bấm qua giao diện giả lập. Nhóm lomiKitchen, lomiCook, lomiCookTech đạt 105/105. Regression 6.444 đạt, bỏ qua 84 với retry 2 và timeout mặc định 120 giây. TypeScript và build đạt, còn cảnh báo chunk lớn.
+
+### Khẩu phần nhiều lượt và giao diện Tarot
+
+- Trong lượt nấu ăn, tách số suất khỏi tham chiếu thứ tự trước khi chọn món. Đính chính thay số cũ, khoảng số lượng cần hỏi lại. Giữ nguyên nguyên liệu đã thay khi hỏi lại. Bộ 11 ca mới về khẩu phần đạt 4/11 trước sửa và 11/11 sau sửa.
+- Tarot dùng kết quả đã rút cho cả ba cách mở. Chỉ tin mới nhất có hiệu ứng. Nút tóm tắt chuyển tới đoạn kết có sẵn nếu nhận diện được tiêu đề.
+- Chromium 360×720, đo một lượt từ bấm mở đến khung hình có lời giải, dữ liệu mẫu, chặn tải ảnh ngoài. Với 3 và 10 lá, thời gian tương ứng từ 1779/3373 ms xuống 635/828 ms, chọn Xem ngay mất 86/15 ms. Kiểm tra tâm vùng chạm đạt 12/12 thay vì 1/12. Không bao gồm khởi động engine hay thời gian xử lý câu hỏi.
+
+### Chỉnh lựa chọn khi hỏi nhiều câu về ứng dụng
+
+Trong danh sách FAQ hiện tại, resolveSelection hiểu khoảng liên tiếp, thêm, bỏ và thay mục. Số thứ tự luôn theo danh sách gốc. Thêm giữ thứ tự đã chọn và loại trùng. Bỏ hoặc thay phải chỉ đúng mục đang chọn. Khi thiếu lựa chọn trước, khoảng đảo ngược hoặc kết quả rỗng, hỏi lại và giữ tập cũ. Câu có dữ kiện ngoài phạm vi chọn mục được chuyển cho luồng xử lý chung. Không mang danh sách sang chủ đề mới.
+
+Bộ 25 ca cố định trong lomiSelectionEdit đạt 6/25 trước và 25/25 sau sửa. Thêm 17 ca kiểm tra danh sách 2–8 mục, hỏi lại và ưu tiên cấp cứu. Đây là kiểm thử theo nhóm lỗi, không đại diện độ chính xác toàn bộ hội thoại.
+
+### Hỏi tiếp từ hai gợi ý FAQ
+
+Khi người dùng bấm một trong hai gợi ý, chọn theo thứ tự hoặc gõ lại câu hỏi, câu trả lời lưu cặp nhãn gốc trong `faqOrigin`. Lượt kế tiếp có thể hỏi “câu còn lại” ngay cả sau khi tải lại. “Gợi ý thứ hai” vẫn trỏ tới các nút đang hiện. Chỉ dùng cặp gốc nếu cả hai nhãn thuộc kho FAQ và câu vừa trả lời thuộc cặp đó. Danh sách FAQ do người dùng hỏi cùng lúc vẫn dùng `faqScope`.
+
+Bộ kiểm tra ban đầu về gợi ý đạt 9/18 trước và 18/18 sau sửa. Kiểm tra mở rộng gồm cả hai hướng bấm, tải lại, gõ nguyên văn, kiểm tra thứ tự và phân biệt danh sách cũ với mới trên 113 mục có đủ hai gợi ý. Tổng cộng 133/133 ca đạt trong lomiRelatedContext.
+
+### Hỏi nối giữa các món đã gợi ý
+
+Khi chọn một món, `Kitchen.origin` giữ thứ tự danh sách gốc tách khỏi các nút xem chi tiết. Lượt sau có thể chỉ món theo vị trí, hỏi thời gian hoặc định lượng của món khác. Bộ xử lý dùng lại tham chiếu tiếng Việt và kiểm tra phần còn lại của câu trước khi trả lời. Khi còn nhiều lựa chọn, Lomi hỏi lại và giữ yêu cầu chi tiết. Số người theo lượt nấu ăn, nguyên liệu thiếu chỉ theo món đang xem. Các lịch sử cũ chưa lưu danh sách gốc cần một lượt gợi ý mới để dùng tính năng này.
+
+Bộ 21 ca cố định đạt 5/21 trước và 21/21 sau sửa. Thêm 7 ca kiểm tra chuyển món và hỏi lại. Kiểm tra chat gồm bấm nút, dựng lại lịch sử, đổi số phần, đổi món và chuyển sang hỏi về app.
+
+### Nhận diện câu đơn có dấu
+
+`viRequest` xử lý cách xưng hô, từ lịch sự và vị trí của đối tượng trong câu. `lomiAppRequest` ghép động từ với các tên gọi của đối tượng, chỉ đề cử FAQ khi còn đúng một mục phù hợp. `lomiKitchen` dùng lại phần tách đối tượng cho câu hỏi thời gian, nguyên liệu, số phần và cách làm. Các từ còn dư ngoài mẫu được để lại cho luồng cũ. Không thay đổi trí nhớ cá nhân hoặc dữ liệu học từ người dùng.
+
+Đo với bản gốc 32ec2b23, mỗi câu mở chat mới. Bộ 30 câu phát triển trong lomiSingleRequest đạt 14/30 trước và 30/30 sau. Kiểm tra độc lập trên corpus.json của vibench với variant acc, loại mục có pre, seed 7 cộng chỉ số gốc, giữ nguyên classify và addrOk. Cả hai bản đạt 364/397, 5 lỗi thuộc nhãn unknown và 28 lỗi khác. Đây là điểm phân loại và xưng hô, không đo chi tiết nội dung hay mức độ tự tin. Không dùng corpus này để chỉnh quy tắc.
+
+### Câu đơn về thao tác và lỗi trong app
+
+`lomiAppRequest` lập chỉ mục theo từ đầu của cụm đối tượng. Bộ xử lý vẫn kiểm tra toàn cụm, động từ, ngữ cảnh và dấu hiệu thao tác thất bại. Câu hỏi vị trí có thể đứng trước hoặc sau thao tác. Các nhóm mới gồm ưu đãi, hồ sơ doanh nghiệp, đặt xe, thông báo, gọi và nhắn tin. Dùng nội dung FAQ sẵn có.
+
+Mỗi ca lomiAppPhrasing mở chat mới, kiểm tra cả mã FAQ và phần đầu câu trả lời sau khi chuẩn hóa xưng hô giống nhau cho hai phiên bản. Bản 9d55bbcb đạt 16/36, bản mới 36/36. Lần đo sơ bộ chưa chuẩn hóa xưng hô đếm nhầm một câu đúng ở bản cũ. Bộ vibench độc lập cùng quy trình câu đơn có dấu vẫn đạt 364/397 ở cả hai bản, gồm 5 lỗi nhãn unknown và 28 lỗi khác. Không suy rộng điểm bộ phát triển sang hội thoại thực tế.
+
+### Nhu cầu tâm sự ngay từ câu đầu
+
+`viSupport` đánh dấu yêu cầu trực tiếp theo từng vế và người nhận. `lomiTurnRouter` có thể đề cử nghe, an ủi hoặc xin thêm thông tin khi người dùng hỏi lời khuyên mà chưa kể tình huống. Luồng lắng nghe cũ được ưu tiên trước câu đáp dự phòng. Kiểm tra nguy hiểm vẫn xét toàn bộ lời người dùng.
+
+Với 24 câu đơn mở chat riêng, bản 6104414d đạt 8/24 (nghe 1/10, an ủi 6/8, xin lời khuyên 1/6), sau sửa đạt 24/24. Bổ sung kiểm tra chủ thể, phủ định, câu ngoài phạm vi và hai tình huống cấp cứu. Bộ vibench độc lập 397 câu có dấu giữ nguyên 364/397 trước và sau (5 lỗi nhãn unknown, 28 lỗi khác). Bộ này không chấm riêng từng kiểu phản hồi tâm sự.
+
+### Câu đơn về vị trí đau đầu và chảy máu nướu
+
+`viLocalSigns` nối vị trí với cảm giác qua các từ bổ nghĩa có giới hạn, phân biệt “phải làm gì” với “bên phải”, nhận cả hai thứ tự vị trí và biểu hiện. Khi chỉ có cảm giác giật nhẹ chưa rõ có đau, hỏi lại trước khi ghi nhận đau đầu. Các dấu hiệu khẩn cấp vẫn được xét trước lời chăm sóc.
+
+Bản 4f4316ae đạt 15/34 trên bộ phát triển (24 câu chat và 10 ca loại trừ ở hàm nhận diện). Sau sửa đạt 34/34. Thêm 39 ca về an toàn, phủ định, đổi người và vị trí. Bộ vibench 397 câu đơn có dấu giữ nguyên 364/397, trong đó 5 lỗi thuộc nhãn unknown và 28 lỗi khác. Kiểm thử kiểm tra cách hiểu và định tuyến, không xác nhận chẩn đoán.
+
+### Câu đơn về bong da, nứt nẻ và đóng vảy
+
+`viSkinSign` giữ dấu và nối vùng da với biểu hiện qua cụm từ chỉ vị trí, sở hữu và thời gian. Khi người dùng nêu cả tay lẫn chân, không tự chọn tay làm vị trí duy nhất. Bộ tìm thẻ kiến thức cũng kiểm tra đối tượng trước khi dùng thẻ H004. Cần phân biệt lớp sơn bị bong với da bị kích ứng sau khi sơn móng.
+
+Bản d097412b đạt 16/30 (10/16 câu chat và 6/14 ca loại trừ tại bộ nhận diện), bản mới 30/30. Thêm 13 ca kiểm tra đảo thứ tự, vị trí kép, phủ định và kết quả qua chat. Cùng bộ vibench 397 câu đơn có dấu, trước và sau đều đạt 364/397, gồm 5 lỗi nhãn unknown và 28 lỗi khác. Phép đo không đánh giá độ chính xác chẩn đoán.

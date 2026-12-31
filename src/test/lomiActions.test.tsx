@@ -267,3 +267,29 @@ it("opens a recipe from a dish suggestion after switching topics",async()=>{
   expect(r.routed,r.content.slice(0,100)).toBe("cook");
   expect(r.content).toMatch(/cơm chiên/i);
 },90000);
+
+it.each(["Tìm quán cà phê","Tìm spa","Tìm nhà hàng"])("keeps category and location on offer changes: %s",async question=>{
+  const {runSearch,detectSearch}=await import("@/lib/lomiSearch");
+  const search={...detectSearch(question)!,area:"Đà Lạt",place:"Đà Lạt",maxKm:4,offer:true};
+  expect(search.kind).toBeDefined();
+  const result=await runSearch(search,[]);
+  expect(result.quick).toContain("Bỏ lọc ưu đãi");
+  const all=await click("Bỏ lọc ưu đãi",{...result,search},true);
+  expect(all.search).toMatchObject({...search,offer:false});
+  expect(all.faqId).toBeUndefined();
+  if(all.places?.length){
+    const offers=await click("Chỉ xem nơi có ưu đãi",all,false);
+    expect(offers.search).toMatchObject(search);
+    expect(offers.places.every((p:{offerCount:number})=>p.offerCount>0)).toBe(true);
+  } else expect(all.quick??[]).toEqual([]);
+},120000);
+
+it("uses recipe buttons after a topic change and history reload",async()=>{
+  const a=await click("Nguyên liệu",{routed:"cook",kitchen:{names:["Gà kho gừng"],people:3}},true);
+  expect(a.content).toContain("540 g thịt gà");
+  const b=await click("Thời gian nấu",a,false);
+  expect(b.content).toContain("35 phút");
+  const c=await click("Xem cách làm",b,false);
+  expect(c.content).toMatch(/74°C/);
+  expect(c.kitchen.people).toBe(3);
+},120000);

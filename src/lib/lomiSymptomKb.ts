@@ -1,3 +1,4 @@
+import {nonSkinObject} from "./viSkinSign";
 // ─────────────────────────────────────────────────────────────────────────────────────────────
 // lomiSymptomKb — 05/12 (Kir: "phần nào Lomi cần thêm kiến thức thì nhờ ChatGPT bổ sung").
 // ChatGPT soạn 40 mục triệu chứng kèm 5 câu hỏi mẫu + link nguồn (scripts/lomi-audit/b0/pending/kb_health_h001_h040.jsonl).
@@ -556,6 +557,8 @@ export function kbNearest(raw: string): { card: KbCard; score: number; second: n
   const ranked = [...best].sort((a, b) => b[1] - a[1]);
   if (!ranked.length) return null;
   const card = KB.find((c) => c.id === ranked[0][0])!;
+  // Reject an incompatible best match, never promote the runner-up.
+  if (card.id === "H004" && nonSkinObject(raw)) return null;
   return { card, score: ranked[0][1], second: ranked[1]?.[1] ?? 0 };
 }
 

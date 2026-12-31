@@ -1988,6 +1988,9 @@ export function supportReply(mode: import("./viSupport").SupportRequest["mode"],
     ];
     return {theme, listen:true, quick:[], text:listenText(n) ?? lines.find(line => !said(line)) ?? pick("lonly", LISTEN)};
   }
+  if (theme === "open") return {
+    theme, quick:[], text:"Bạn muốn Lomi góp ý về chuyện gì? Kể mình nghe điều đang làm bạn phân vân nhé.",
+  };
   const topic = byId(theme);
   if (!topic) return;
   return themeReply(topic, normStrict([story,text].filter(Boolean).join(". "), HEART), true, undefined, said);

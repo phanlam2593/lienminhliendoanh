@@ -106,7 +106,12 @@ export function nominateTurn(turn: ViTurn, busy: boolean, opening = !turn.previo
       // Lời xin góp ý rõ ràng là bằng chứng ở lượt này, kể cả khi
       // lượt trước chưa bật chế độ nghe. Không để lời dẫn của người khác
       // giành quyền trả lời chỉ vì trạng thái cũ thiếu cờ listening.
-      if (request && theme && !changed && !theme.startsWith("ev:") &&
+      if (opening && !previous && request?.direct &&
+          (request.mode!=="advice" || turn.speech.every(c=>c.text===request.evidence || /^(?:lomi|bạn)(?: ơi)?$/u.test(c.text)))) {
+        if(request.mode==="listen") offer("heart","listen",.97,{kind:"listen"},request.evidence);
+        else offer("heart","opening-support",.97,{kind:"support",mode:request.mode,
+          theme:emotion.theme || "open",evidence:request.mixed ? request.evidence : turn.main.text},request.evidence);
+      } else if (request && theme && !changed && !theme.startsWith("ev:") &&
           (request.mode === "listen" ||
            (request.mode === "comfort" && request.recipient && !previous.specialized) ||
            (request.mode === "advice" && (previous.listening || (request.explicit && !previous.specialized))))) {
