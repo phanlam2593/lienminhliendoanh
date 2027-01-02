@@ -1,3 +1,4 @@
+import { optionalSide } from "./viLocalSigns";
 // Tóm lược các thẻ NHS có sẵn trong medkb: chay-mau-cam, u-tai,
 // dau-rang, kho-mat, viem-ket-mac, chap-leo-mat.
 export const faceDetails = {
@@ -20,10 +21,10 @@ export const faceDoctor: Record<FaceSite, string> = {
 // Link the symptom to its own anatomical site in either order. Keep
 // unrelated words (especially another site or a negation) out of the gap.
 const modifier = "(?:(?:của|mình|em|anh|chị|tui|tớ|tôi|bị|hay|cứ|thường|lại|đang|thấy|có|rất|hơi|tự nhiên|đột nhiên|bỗng|đột ngột|thỉnh thoảng|lâu lâu|đôi khi|dạo này|gần đây) ){0,8}";
-const lateral = "(?: (?:bên |phía )?(?:trái|phải))?";
+
 const locator = "(?:(?:ở|trong|từ|phía|một|hai|bên|cả) ){0,4}";
 function linked(site:string,sign:string){
-  const area="(?:"+site+")"+lateral;
+  const area="(?:"+site+")"+optionalSide;
   const symptom="(?:"+sign+")";
   return new RegExp("(?:^| )(?:"+area+" "+modifier+symptom+"|"+symptom+" "+locator+area+")(?= |$)","u");
 }
@@ -32,6 +33,22 @@ const toothPain=linked("(?:chân |cái )?răng(?! cưa)(?: hàm| cửa| nanh| kh
 const earNoise=linked("tai(?! (?:nghe (?:bluetooth|không dây|bị|bên)|thỏ|mèo|chó)(?= |$))","ù|(?:nghe )?(?:tiếng )?(?:vo ve|ve kêu|ù ù)");
 const eyeIrritation=linked("mắt(?! (?:cá|kính|lưới|xích|camera)(?= |$))","đỏ|cộm|xốn|ngứa|khô rát|rát");
 export const redEyeIdiom=/(?:^| )(?:(?:tìm|kiếm|chờ|đợi) (?:đến |mỏi )?đỏ mắt|đỏ mắt (?:tìm|kiếm|chờ|đợi))(?= |$)/giu;
+
+// Recover the omitted noun only for a contrasting pair of sides in adjacent clauses.
+export function expandSideContrast(text: string) {
+  return text.replace(
+    /(?:^| )(mắt|tai|mũi|răng(?: hàm| cửa| nanh| khôn)?) (?:bên |phía )?(trái|phải) (?:thì )?(?:không|chẳng|chưa|bình thường)(?: (?:bị|có|sao|đau|nhức|ê|buốt|ù|ngứa|xốn|cộm|đỏ|rát|gì|cả|đâu)){0,4}?(?:[,;] *| )(?:(?:nhưng|còn|chỉ|mà) )*(?=(?:bên|phía) (trái|phải)(?: |$))/gu,
+    (span, noun, first, second) => first === second ? span : span + noun + " ",
+  );
+}
+
+// Use the side within the symptom match before considering other locations.
+export function linkedFaceSide(site: FaceSite, text: string) {
+  const pattern = { nose: noseBleed, tooth: toothPain, ear: earNoise, eye: eyeIrritation, lid: undefined }[site];
+  const match = pattern?.exec(site === "eye" ? text.replace(redEyeIdiom, " ") : text);
+  // Each word order has captures for both “bên phải” and bare “phải”.
+  return match?.slice(1).find(Boolean);
+}
 
 export function faceSites(text: string): FaceSite[] {
   const sites: FaceSite[] = [];

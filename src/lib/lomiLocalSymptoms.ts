@@ -6,7 +6,7 @@ import type { HealthQuestion } from "./lomiHealthAnswers";
 // Dùng câu gốc để giữ dấu ở các cặp bong/bỏng, đầu/đau, môi/mới.
 import { normalizeVi } from "./lomiFaq";
 import { dropNegated } from "./viMatch";
-import { faceAdvice, faceAlarm, faceDetails, faceDoctor, faceSites, type FaceSite } from "./lomiFaceSymptoms";
+import { expandSideContrast, linkedFaceSide, faceAdvice, faceAlarm, faceDetails, faceDoctor, faceSites, type FaceSite } from "./lomiFaceSymptoms";
 
 type Site = FaceSite | "head" | "hand" | "foot" | "gum" | "mouth" | "lip";
 export type LocalSymptom = { site: Site; side?: string; sudden?: boolean; severe?: boolean };
@@ -42,7 +42,7 @@ export function localSymptomReply(input: string, prev?: Previous) {
     if (current.length < 2 || /\b(khoi|het benh|khong con)\b/.test(normalizeVi(current[current.length - 1]))) return;
     original = current[current.length - 1];
   }
-  const text = dropNegated(original).replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+  const text = dropNegated(expandSideContrast(original)).replace(/[^\p{L}\p{N}]+/gu, " ").trim();
   // Chỉ bỏ dấu hiệu bị phủ định trực tiếp. Giữ nguyên "không nhìn thấy",
   // "không chịu nổi" và dấu hiệu khẳng định ở vế sau.
   const n = normalizeVi(text).replace(
@@ -154,7 +154,7 @@ export function localSymptomReply(input: string, prev?: Previous) {
     const site = sites[0] as FaceSite;
     if (/đau mắt đỏ/.test(text) || /\b(la gi|co lay|phong ngua|nguyen nhan|vi sao|ngam muoi|bi danh|danh nhau|hoa chat|di vat|vay vao|ban vao|bi dam|sau mo)\b/.test(n)
         || /\b(kham o dau|dia chi|gan day nhat)\b/.test(n) && !followFace) return;
-    const which = location ?? text.match(/(?:tai|mắt|mũi|răng(?: hàm| cửa| nanh| khôn)?) (trái|phải)(?! (?:làm|đi|uống|khám|dùng|không|sao))(?= |$)/)?.[1] ?? (followFace ? old?.side : undefined);
+    const which = linkedFaceSide(site, text) ?? location ?? (followFace ? old?.side : undefined);
     const body = correctedEye ? `Bạn đang nói về **mắt ${correctedEye[1]}**. Mắt bị đau, đỏ, cộm hay nhìn mờ? Nếu thị lực thay đổi đột ngột, hãy đi cấp cứu ngay.`
       : duration || doctor || worse ? faceDoctor[site]
       : faceAdvice(site, n, text.replace(/(?:không|chưa) (?:bị |có )?đau/g, ""), !!followFace, which)

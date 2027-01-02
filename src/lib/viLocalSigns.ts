@@ -6,6 +6,7 @@ const head = "(?:nửa |vùng )?(?:thái dương|đầu(?! (?:ngón|gối|vai|ti
 // shared with the older position extractor.
 const direction = "(trái|phải(?! (?:làm|đi|uống|ăn|khám|xử lý|xử trí|dùng|không|sao|chăng|kiêng|chữa|bôi|gặp|đến|vào|gọi|nghỉ|mua|lo|chú ý|theo dõi|cần)(?= |$)))";
 const explicit = "(?:bên|phía) (trái|phải)";
+export const optionalSide = "(?: (?:" + explicit + "|" + direction + "))?";
 const explicitLocation = new RegExp("(?:^| )"+explicit+"(?= |$)","u");
 const location = new RegExp("(?:^| )(?:nửa đầu|đầu|thái dương|đau|nhức) "+direction+"(?= |$)","u");
 export function reportedSide(text:string) {

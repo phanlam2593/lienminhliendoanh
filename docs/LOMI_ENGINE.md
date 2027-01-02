@@ -737,3 +737,9 @@ Bản d097412b đạt 16/30 (10/16 câu chat và 6/14 ca loại trừ tại bộ
 Ghép vị trí với dấu hiệu theo cả hai trật tự, chỉ cho phép một số cụm chỉ sở hữu, tần suất và mức độ xen giữa. Giữ dấu để phân biệt mắt với mặt và kiểm tra cảnh báo trước lời khuyên. Cả lớp nhận diện tại chỗ, phân tích triệu chứng và tra thẻ bệnh đều loại cụm thành ngữ như “tìm đỏ mắt” khỏi phần khớp triệu chứng.
 
 So với 6941a32a, 32 ca cố định trong lomiFacePhrasing tăng từ 11 lên 32 ca đạt (20 ca qua chat và 12 ca kiểm tra ranh giới trực tiếp). Bộ độc lập 397 câu đơn có dấu giữ nguyên 364 ca đạt theo nhãn và xưng hô, 5 ca unknown, 28 ca lệch khác. Phép đo này không đánh giá độ chính xác y khoa hay trí nhớ nhiều lượt.
+
+### Đối chiếu hai bên trong một câu
+
+Trước khi lọc phủ định, khôi phục tên bộ phận bị lược ở vế kế tiếp nếu hai bên đối lập rõ ràng. Ưu tiên vị trí trong chính cụm triệu chứng trước vị trí chung của câu. Dùng chung quy tắc phân biệt “phải làm gì” với “bên phải”.
+
+So với e36034dc, bộ 36 ca đối chiếu mắt, tai và răng tăng từ 6 lên 36 ca đạt (30 trực tiếp, 6 qua chat). Sáu ca bổ sung kiểm tra động từ và cảnh báo khẩn. Bộ độc lập 397 câu đơn có dấu giữ nguyên 364 ca đúng nhãn và xưng hô. Chưa đo việc phân biệt nhiều người trong cùng câu.
