@@ -17,14 +17,29 @@ export const faceDoctor: Record<FaceSite, string> = {
   ear: "Hãy khám tai mũi họng nếu ù tai kéo dài, tái diễn hoặc ảnh hưởng giấc ngủ. Nếu đột ngột nghe kém hoặc chóng mặt quay cuồng, đi cấp cứu ngay.",
 };
 
-// So khớp trên câu còn dấu: “mặt đỏ” không phải “mắt đỏ”, “tại” không phải “tai”.
+// Link the symptom to its own anatomical site in either order. Keep
+// unrelated words (especially another site or a negation) out of the gap.
+const modifier = "(?:(?:của|mình|em|anh|chị|tui|tớ|tôi|bị|hay|cứ|thường|lại|đang|thấy|có|rất|hơi|tự nhiên|đột nhiên|bỗng|đột ngột|thỉnh thoảng|lâu lâu|đôi khi|dạo này|gần đây) ){0,8}";
+const lateral = "(?: (?:bên |phía )?(?:trái|phải))?";
+const locator = "(?:(?:ở|trong|từ|phía|một|hai|bên|cả) ){0,4}";
+function linked(site:string,sign:string){
+  const area="(?:"+site+")"+lateral;
+  const symptom="(?:"+sign+")";
+  return new RegExp("(?:^| )(?:"+area+" "+modifier+symptom+"|"+symptom+" "+locator+area+")(?= |$)","u");
+}
+const noseBleed=linked("(?:lỗ )?mũi(?! (?:giày|dép|kim|dao)(?= |$))","(?:chảy|ra|rỉ|rịn|rướm|ứa) (?:chút |ít )?máu|máu chảy(?: ra)?");
+const toothPain=linked("(?:chân |cái )?răng(?! cưa)(?: hàm| cửa| nanh| khôn)?","ê(?: buốt)?|buốt|đau|nhức");
+const earNoise=linked("tai(?! (?:nghe (?:bluetooth|không dây|bị|bên)|thỏ|mèo|chó)(?= |$))","ù|(?:nghe )?(?:tiếng )?(?:vo ve|ve kêu|ù ù)");
+const eyeIrritation=linked("mắt(?! (?:cá|kính|lưới|xích|camera)(?= |$))","đỏ|cộm|xốn|ngứa|khô rát|rát");
+export const redEyeIdiom=/(?:^| )(?:(?:tìm|kiếm|chờ|đợi) (?:đến |mỏi )?đỏ mắt|đỏ mắt (?:tìm|kiếm|chờ|đợi))(?= |$)/giu;
+
 export function faceSites(text: string): FaceSite[] {
   const sites: FaceSite[] = [];
-  if (/(?:chảy|ra) máu (?:cam|mũi|ở mũi|từ mũi)|mũi (?:bị |hay |tự nhiên )?chảy máu/.test(text)) sites.push("nose");
-  if (/(?:ê(?: buốt)?|buốt|đau|nhức) (?:cả |chân |cái )?răng|răng(?: hàm| cửa| bên| trái| phải| bị| hay| rất| cứ| em| mình| tôi){0,5} (?:ê|buốt|nhức|đau)(?: |$)/.test(text)) sites.push("tooth");
-  if (/(?:^| )ù (?:một |hai |bên )*tai(?: |$)|(?:^| )tai(?: bên| trái| phải| bị| hay| cứ| em| tôi| mình| tự nhiên){0,5} ù(?: |$)/.test(text)) sites.push("ear");
+  if (noseBleed.test(text) || /(?:^| )(?:chảy|ra) máu cam(?= |$)/u.test(text)) sites.push("nose");
+  if (toothPain.test(text)) sites.push("tooth");
+  if (earNoise.test(text)) sites.push("ear");
   if (/(?:mi|mí) mắt.{0,28}(?:nổi|mọc|có) (?:một )?(?:cục|mụn|hột)|(?:cục|mụn|hột).{0,15}(?:mi|mí) mắt|lẹo (?:ở )?mắt/.test(text)) sites.push("lid");
-  else if (/mắt(?: bên| trái| phải| em| tôi| mình| bị| cứ| hơi| rất){0,5} (?:đỏ|cộm|ngứa|khô rát)|(?:đỏ|cộm|ngứa|rát) (?:một |hai |bên )*mắt/.test(text)) sites.push("eye");
+  else if (eyeIrritation.test(text.replace(redEyeIdiom," "))) sites.push("eye");
   return sites;
 }
 
@@ -35,7 +50,7 @@ function bleedingStopped(n: string) {
   return /\b(?:da cam|da ngung|cam duoc mau|het chay|ngung chay|het roi|cam roi|ngung roi|khong con chay)\b/.test(n);
 }
 const vision = /\b(nhin mo|mo mat|mat mo|nhin khong ro|khong nhin thay|mat thi luc|chop sang|so anh sang|dau khi nhin (?:anh )?sang|nhin (?:anh )?sang (?:thay |la )?dau|thay quang sang)\b/;
-const hearing = /\b(nghe kem|nghe khong ro|nghe khong thay|khong nghe (?:duoc|thay)|diec|mat thinh luc)\b/;
+const hearing = /\b(nghe kem|nghe khong ro|nghe khong thay|khong nghe (?:duoc|thay)|diec|(?:mat|giam) thinh luc)\b/;
 const swelling = /sưng (?:cả |một bên |vùng )?(?:má|hàm|mặt|nướu|lợi)|(?:má|hàm|mặt) (?:bị )?sưng/;
 
 export function faceAlarm(site: FaceSite, n: string, text: string) {
@@ -44,7 +59,7 @@ export function faceAlarm(site: FaceSite, n: string, text: string) {
       const minutes = n.match(/\b(\d+) phut\b/);
       const prolonged = (minutes && Number(minutes[1]) >= (stillBleeding.test(n) ? 10 : 15)) || /\b(muoi lam phut|nua tieng|mot tieng|\d+ (?:tieng|gio) roi)\b/.test(n);
       if (/(?:^| )(?:sốt|sxh)(?: |$)/.test(text)) return "Sốt kèm chảy máu mũi có thể là dấu hiệu cảnh báo sốt xuất huyết. Hãy đi cấp cứu ngay.";
-      if (/\b(chay (?:mau )?(?:rat )?nhieu|choang|chong mat|kho tho|dap dau|chan thuong dau)\b/.test(n)
+      if (/\b((?:chay |chay ra |ra )(?:mau )?(?:rat )?nhieu|choang|chong mat|kho tho|dap dau|chan thuong dau)\b/.test(n)
         || (!bleedingStopped(n) && ((prolonged && (stillBleeding.test(n) || !/\b(cach day|phut truoc|hom qua|neu|gia su|co nen)\b/.test(n))) || /\bkhong cam (?:duoc|noi)\b/.test(n))))
         return "Đến khoa cấp cứu ngay. Nếu mất nhiều máu, choáng hoặc khó thở, gọi 115. Trong lúc chờ, tiếp tục bóp phần mềm của mũi và cúi người về trước.";
       break;
@@ -107,6 +122,6 @@ export function faceAdvice(site: FaceSite, n: string, text: string, follow: bool
       if (follow && !/\b(chay nuoc mat|ngua|com|co cat)\b/.test(n)) return;
       if (site === "lid") return `**Cục ở mi mắt${where}** có thể là lẹo hoặc chắp. Chườm khăn sạch ấm vừa phải lên mắt nhắm 5–10 phút, vài lần mỗi ngày. Không nặn hoặc chích.\n\n${faceDoctor.lid}`;
       if (text.includes("ngứa")) return `**Ngứa mắt${where}** có thể gặp khi dị ứng, khô mắt hoặc viêm kết mạc. Tránh dụi mắt, thử chườm mát bằng khăn sạch và không dùng chung khăn. ${faceDoctor.eye}`;
-      return `Tình trạng **đỏ mắt hoặc cộm mắt${where}** có thể do khô mắt, kích ứng hoặc viêm kết mạc. Không dụi mắt, rửa tay thường xuyên, dùng khăn riêng và nghỉ mắt khi nhìn màn hình.\n\n${faceDoctor.eye}\n\nMắt có đau, nhìn mờ hoặc sợ ánh sáng không?`;
+      return `Tình trạng **${text.match(/(?:^| )(khô rát|xốn|rát|đỏ|cộm)(?= |$)/u)?.[1] ?? "cộm"} mắt${where}** có thể do khô mắt, kích ứng hoặc viêm kết mạc. Không dụi mắt, rửa tay thường xuyên, dùng khăn riêng và nghỉ mắt khi nhìn màn hình.\n\n${faceDoctor.eye}\n\nMắt có đau, nhìn mờ hoặc sợ ánh sáng không?`;
   }
 }

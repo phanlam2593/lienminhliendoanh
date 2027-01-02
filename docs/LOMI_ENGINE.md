@@ -731,3 +731,9 @@ Bản 4f4316ae đạt 15/34 trên bộ phát triển (24 câu chat và 10 ca lo�
 `viSkinSign` giữ dấu và nối vùng da với biểu hiện qua cụm từ chỉ vị trí, sở hữu và thời gian. Khi người dùng nêu cả tay lẫn chân, không tự chọn tay làm vị trí duy nhất. Bộ tìm thẻ kiến thức cũng kiểm tra đối tượng trước khi dùng thẻ H004. Cần phân biệt lớp sơn bị bong với da bị kích ứng sau khi sơn móng.
 
 Bản d097412b đạt 16/30 (10/16 câu chat và 6/14 ca loại trừ tại bộ nhận diện), bản mới 30/30. Thêm 13 ca kiểm tra đảo thứ tự, vị trí kép, phủ định và kết quả qua chat. Cùng bộ vibench 397 câu đơn có dấu, trước và sau đều đạt 364/397, gồm 5 lỗi nhãn unknown và 28 lỗi khác. Phép đo không đánh giá độ chính xác chẩn đoán.
+
+### Câu đơn về mắt, tai, mũi và răng
+
+Ghép vị trí với dấu hiệu theo cả hai trật tự, chỉ cho phép một số cụm chỉ sở hữu, tần suất và mức độ xen giữa. Giữ dấu để phân biệt mắt với mặt và kiểm tra cảnh báo trước lời khuyên. Cả lớp nhận diện tại chỗ, phân tích triệu chứng và tra thẻ bệnh đều loại cụm thành ngữ như “tìm đỏ mắt” khỏi phần khớp triệu chứng.
+
+So với 6941a32a, 32 ca cố định trong lomiFacePhrasing tăng từ 11 lên 32 ca đạt (20 ca qua chat và 12 ca kiểm tra ranh giới trực tiếp). Bộ độc lập 397 câu đơn có dấu giữ nguyên 364 ca đạt theo nhãn và xưng hô, 5 ca unknown, 28 ca lệch khác. Phép đo này không đánh giá độ chính xác y khoa hay trí nhớ nhiều lượt.

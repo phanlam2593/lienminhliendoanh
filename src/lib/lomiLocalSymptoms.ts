@@ -154,7 +154,7 @@ export function localSymptomReply(input: string, prev?: Previous) {
     const site = sites[0] as FaceSite;
     if (/đau mắt đỏ/.test(text) || /\b(la gi|co lay|phong ngua|nguyen nhan|vi sao|ngam muoi|bi danh|danh nhau|hoa chat|di vat|vay vao|ban vao|bi dam|sau mo)\b/.test(n)
         || /\b(kham o dau|dia chi|gan day nhat)\b/.test(n) && !followFace) return;
-    const which = location ?? text.match(/(?:tai|mắt|răng|răng hàm) (trái|phải)(?! (?:làm|đi|uống|khám|dùng|không|sao))(?= |$)/)?.[1] ?? (followFace ? old?.side : undefined);
+    const which = location ?? text.match(/(?:tai|mắt|mũi|răng(?: hàm| cửa| nanh| khôn)?) (trái|phải)(?! (?:làm|đi|uống|khám|dùng|không|sao))(?= |$)/)?.[1] ?? (followFace ? old?.side : undefined);
     const body = correctedEye ? `Bạn đang nói về **mắt ${correctedEye[1]}**. Mắt bị đau, đỏ, cộm hay nhìn mờ? Nếu thị lực thay đổi đột ngột, hãy đi cấp cứu ngay.`
       : duration || doctor || worse ? faceDoctor[site]
       : faceAdvice(site, n, text.replace(/(?:không|chưa) (?:bị |có )?đau/g, ""), !!followFace, which)

@@ -1,3 +1,4 @@
+import { redEyeIdiom } from "./lomiFaceSymptoms";
 // ─────────────────────────────────────────────────────────────────────────────
 // KHO KIẾN THỨC Y KHOA CÓ NGUỒN (09/10, theo ý Kir: "bệnh nào cũng trả lời được") — chạy trên máy, không gọi AI.
 //
@@ -211,6 +212,7 @@ function standsAlone(a: string, name: string): boolean {
 
 /** Chủ đề được nhắc trong câu (tên dài nhất thắng). Tên ngắn / dễ lẫn (< 4 chữ cái) chỉ nhận khi GÕ ĐÚNG DẤU. */
 export function findMedTopicId(text0: string): string | null {
+  text0 = text0.replace(redEyeIdiom, " ");
   const text = deIdiom(text0); // 06/12 (vòng 9–10): "tức muốn nghẹn họng", "đau đầu với đống giấy tờ" là nói quá
   // 06/12: phần người dùng CHỐI ("không bị táo bón, …", "không sốt nhưng …") không phải chủ đề — bộ phủ định chung (viMatch.dropNegated).
   //   Thẻ có TÊN mở đầu bằng chữ phủ định ("Không có âm đạo", "Chưa nói được") thì vẫn tìm trên câu gốc.

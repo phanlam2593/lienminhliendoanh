@@ -13,6 +13,7 @@
 // "non" (nôn/non), "ngat" (ngất/ngắt), "dau co" (đau cổ/đâu có)… nên luôn dùng cụm từ.
 // ─────────────────────────────────────────────────────────────────────────────
 
+import { redEyeIdiom } from "./lomiFaceSymptoms";
 import { normalizeVi } from "@/lib/lomiFaq";
 import { HEALTH, HEART, normStrict } from "@/lib/lomiAccent";
 import { VR, VN, dropNegated } from "@/lib/viMatch";
@@ -1028,6 +1029,7 @@ export function redFlagsIn(text: string): string[] {
   return SYMPTOMS.filter((x) => x.red && si.ids.includes(x.id)).map((x) => x.red!);
 }
 export function analyzeBody(text: string, prev: string[] = [], inHealth = false, force = false): BodyResult | null {
+  text = text.replace(redEyeIdiom, " ");
   const n = normStrict(text, HEALTH);
   const si = symptomsIn(n);
   // 06/12: thêm bộ phủ định CHUNG (viMatch.dropNegated) — "không sốt nhưng…", "không ho không đau họng" — triệu chứng chỉ có trong phần chối → coi là bị chối
