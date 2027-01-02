@@ -743,3 +743,9 @@ So với 6941a32a, 32 ca cố định trong lomiFacePhrasing tăng từ 11 lên 
 Trước khi lọc phủ định, khôi phục tên bộ phận bị lược ở vế kế tiếp nếu hai bên đối lập rõ ràng. Ưu tiên vị trí trong chính cụm triệu chứng trước vị trí chung của câu. Dùng chung quy tắc phân biệt “phải làm gì” với “bên phải”.
 
 So với e36034dc, bộ 36 ca đối chiếu mắt, tai và răng tăng từ 6 lên 36 ca đạt (30 trực tiếp, 6 qua chat). Sáu ca bổ sung kiểm tra động từ và cảnh báo khẩn. Bộ độc lập 397 câu đơn có dấu giữ nguyên 364 ca đúng nhãn và xưng hô. Chưa đo việc phân biệt nhiều người trong cùng câu.
+
+### Nhiều người và dấu hiệu khu trú
+
+Giữ vị trí của từng người kể cả khi dấu hiệu không có mã triệu chứng chung. Các cụm như “còn riêng”, “về phần” mở vế mới khi theo sau là chủ thể rõ ràng. Dùng lời khuyên từ faceDoctor nếu chưa có cảnh báo hoặc hướng dẫn ưu tiên hơn.
+
+So với 5e0d018f, nhóm 32 ca đối chiếu tăng từ 6 lên 32 ca đạt (30 trực tiếp, 2 qua chat). Thêm 8 ca kiểm tra lời khuyên và tránh tách nhầm. Bộ độc lập 397 câu đơn giữ nguyên 364 ca đạt theo nhãn và xưng hô. Câu thiếu chủ thể rõ hoặc phủ định đầu vế vẫn có thể chuyển sang luồng chung.

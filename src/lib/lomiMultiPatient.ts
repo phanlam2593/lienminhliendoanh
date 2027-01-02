@@ -1,3 +1,4 @@
+import { faceDoctor } from "./lomiFaceSymptoms";
 import { childSubject, patientRole } from "./lomiSymptomContext";
 import { analyzeBody, redFlagsIn, bodyAlarm } from "./lomiSymptoms";
 import { localSymptomReply, type LocalSymptom } from "./lomiLocalSymptoms";
@@ -9,14 +10,17 @@ import { urgentOf } from "./lomiUrgent";
 export type PatientPart = { role: string; sx: string[]; description: string; localSymptom?: LocalSymptom };
 const family = /^(?:(?:mẹ|má|ba|bố|cha|con trai|con gái|con|bé|vợ|chồng|em gái|em trai|anh trai|chị gái|ông nội|ông ngoại|bà nội|bà ngoại|ông|bà|bạn thân|bạn|người yêu|cháu|anh|chị|em)(?: của)? (?:tôi|em|mình|anh|chị|tui|tớ|a|e)|tôi|tui|mình|tớ|em|anh|chị|mẹ|má|ba|bố|cha|bé|con|vợ|chồng)(?= |$)/u;
 const subject = new RegExp(`^(?:${childSubject.source}|${family.source.slice(1)})`, "u");
-const boundary = new RegExp(String.raw`(?:(?:[;!?\n]|[,.](?!\d))+\s*(?:(?:còn|và|nhưng|trong khi)\s+)?|\s+(?:còn|và|nhưng|trong khi)\s+(?=${subject.source.slice(1)}))`, "gu");
+// Only consume a contrast marker when another explicit subject follows.
+const contrast = String.raw`(?:(?:còn|nhưng|và)\s+riêng|còn về|về phần|riêng|còn|và|nhưng|trong khi)`;
+const newSubject = String.raw`${contrast}\s+(?=${subject.source.slice(1)})`;
+const boundary = new RegExp(String.raw`(?:[;!?\n]|[,.](?!\d))+\s*(?:${newSubject})?|\s+${newSubject}`, "gu");
 const selfOnly = /^(?:tôi|tui|mình|em|anh|chị|tớ)$/;
 const intro = /^(?:thì |lại |cũng |đang |bị |còn |hay |vừa )+/;
 const display = (role: string) => role.startsWith("bé ") ? "Bé " + role.slice(3) : role === "self" ? "Bạn" : role === "bạn" ? "Người bạn của bạn" : role.charAt(0).toUpperCase() + role.slice(1) + " bạn";
 
 // Chỉ tách tại chỗ có chủ ngữ mới. “Tiểu buốt và sốt” vẫn cùng người.
 export function patientParts(input: string) {
-  if (input.length > 450 || !/[,;.!?\n]| (?:còn|và|nhưng|trong khi) /iu.test(input)) return;
+  if (input.length > 450 || !/[,;.!?\n]| (?:còn|và|nhưng|trong khi|riêng|về phần) /iu.test(input)) return;
   const text = input.toLowerCase().normalize("NFC").trim().replace(/[.!?]+$/, "");
   if (!subject.test(text) || /(?:bảo |kể |nói |hỏi giúp|giả sử|ví dụ|dịch sang|viết |tarot|tự tử|đánh tôi|hồi nhỏ|năm ngoái|đã khỏi)/.test(text)) return;
   const parts = new Map<string,string[]>();
@@ -77,13 +81,18 @@ function assess(part: {role: string; description: string}) {
   const pain = painSiteReply(text);
   const urinary = urinaryReply(text);
   const digestive = digestiveReply(text);
-  const sx = body?.sx ?? local?.sx ?? pain?.sx ?? urinary?.sx ?? digestive?.sx;
-  if (!sx?.length && !urgent && !local?.urgent && !pain?.urgent && !urinary?.urgent && !digestive?.content.startsWith("🚨")) return;
+  // Some localized signs (e.g. gritty eyes) only have a site, no general
+  // symptom ID. Retain that evidence without inventing a diagnosis.
+  const sx = [body?.sx, local?.sx, pain?.sx, urinary?.sx, digestive?.sx].find(ids => ids?.length);
+  if (!sx?.length && !local?.localSymptom && !urgent && !local?.urgent && !pain?.urgent && !urinary?.urgent && !digestive?.content.startsWith("🚨")) return;
   const warnings = [urgent?.head, local?.urgent && local.content, pain?.urgent && pain.content,
     body?.text, digestive?.content, urinary?.content].filter((s): s is string => !!s && typeof s === "string" && /^(🚨|⚠️)/u.test(s));
   const breathing = sx?.includes("breath") || sx?.includes("severebreath");
   const warning = warnings.find(x => x.startsWith("🚨")) ?? urgent?.head ??
     (breathing ? "🚨 Nếu đang khó thở, gọi 115 ngay." : warnings[0]);
+  const site = local?.localSymptom?.site;
+  const faceCare = site === "eye" || site === "lid" || site === "ear" || site === "tooth"
+    ? faceDoctor[site] : "";
   const advice = warning?.split("\n\n📚")[0] ?? (
     local?.localSymptom?.site === "nose" ? (youngChild(part.role) ? "Trẻ dưới 2 tuổi cần đi khám. " : "") + "Ngồi cúi nhẹ về trước, bóp phần mềm mũi liên tục 10–15 phút. Nếu vẫn chảy, máu nhiều hoặc choáng, đi cấp cứu ngay." :
     local?.localSymptom?.site === "gum" ? "Nên khám nha sĩ. Nếu máu không cầm được, đi cấp cứu ngay." :
@@ -92,7 +101,7 @@ function assess(part: {role: string; description: string}) {
     sx?.includes("fever") ? "Đo nhiệt độ và theo dõi thời gian sốt." :
     sx?.includes("cough") ? "Tránh khói thuốc. Nếu khó thở hoặc ho ra máu, cần khám khẩn." :
     sx?.includes("headache") ? "Nếu đau đột ngột dữ dội hoặc kèm yếu một bên, gọi 115 ngay." :
-    "");
+    faceCare);
   const rank = warning ? (/^🚨|là dấu hiệu cần đi cấp cứu|^⚠️.*gọi.{0,5}115 ngay/i.test(warning) ? 2 : 1) : 0;
   return { patient: { ...part, sx: sx ?? [], localSymptom: local?.localSymptom }, advice, rank };
 }
