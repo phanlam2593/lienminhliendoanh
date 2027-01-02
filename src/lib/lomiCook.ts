@@ -183,7 +183,19 @@ export function cookReply(text: string, ctx = ""): string | null {
 
 export const recipeNames = D.map(d=>d.name);
 export const recipeByName = (name: string) => D.find(d=>d.name===name);
-export const recipeText = (d: Dish) => `🍳 **${d.name}** (khoảng ${d.min} phút):\n${d.steps.map(s => `• ${s}`).join("\n")}\n\nNêm nếm theo khẩu vị nhà mình nha 😋`;
+// Keep the catalog key stable. Only echo a variety stated directly in the
+// dish name, never one found elsewhere in a constraint or a shopping list.
+function recipeTitle(d: Dish, text: string) {
+  if (!d.ings.includes("ca") || !/ cá$/u.test(d.name)) return d.name;
+  const input = text.normalize("NFC").toLowerCase();
+  const name = d.name.toLowerCase();
+  const index = input.indexOf(name + " ");
+  if (index < 0) return d.name;
+  const variety = input.slice(index + name.length).match(/^ (lóc|quả|diêu hồng|rô phi|basa|ba sa|bông lau|hú|trắm|chép|hồi|thu|ngừ)(?= |[,.?!;]|$)/u);
+  return variety ? d.name + variety[0] : d.name;
+}
+
+export const recipeText = (d: Dish, text = "") => `🍳 **${recipeTitle(d, text)}** (khoảng ${d.min} phút):\n${d.steps.map(s => `• ${s}`).join("\n")}\n\nNêm nếm theo khẩu vị nhà mình nha 😋`;
 
 export function cookPlan(text: string, ctx = ""): {content:string; names:string[]} | null {
   // Phân biệt “dùng trứng” và “đừng dùng trứng” trước khi bỏ dấu.
@@ -211,7 +223,7 @@ export function cookPlan(text: string, ctx = ""): {content:string; names:string[
   // Hỏi thẳng cách nấu một món có trong thư viện ("canh chua cá nấu sao", "cách làm trứng chưng")
   const named = recipeByName(namedDish(text) ?? namedDish(ctx) ?? "");
   if (named && /\b(nau|lam|che bien|cach|nem|uop|cong thuc)\b/.test(n) && (!have.length || named.ings.some((i) => have.includes(i)) || have.length <= 1))
-    return allowed(named) ? {content: recipeText(named), names:[named.name]} :
+    return allowed(named) ? {content: recipeText(named, text), names:[named.name]} :
       {content:"Công thức "+named.name+" có nguyên liệu không hợp điều kiện bạn vừa nêu. Bạn muốn đổi sang món nào khác?", names:[]};
 
   // món cụ thể ngoài thư viện ("nấu bún bò Huế thế nào") → không lấy món khác thế vào

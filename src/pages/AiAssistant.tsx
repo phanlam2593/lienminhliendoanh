@@ -874,7 +874,7 @@ export function AiChat({
     if (expected === "unknown" && !reserveReading && !vetoBusyRef.current && add.length === 2 && add[0].role === "user" && add[1].role === "assistant" && rawRef.current && !routeAltRef.current?.alt) {
       const prevV = [...msgs].reverse().find((m) => m.role === "assistant");
       const lastV = msgs[msgs.length - 1];
-      const vt = lastV && lastV.role === "assistant" && lastV !== prevV ? null : vetoOf(rawRef.current, add[0].content, add[1], prevV);
+      const vt = lastV && lastV.role === "assistant" && lastV !== prevV ? null : vetoOf(coreRef.current ?? rawRef.current, add[0].content, add[1], prevV);
       if (vt?.act) {
         vetoBusyRef.current = true;
         try {
@@ -1892,7 +1892,7 @@ export function AiChat({
     //   → mạch tâm sự công việc; đang nói chuyện KINH DOANH của mình ("tính bán bánh mì ở chợ", "kinh doanh lẩu nướng có lời không")
     //   → vào tư vấn kinh doanh (hỏi loại hình). Không đụng câu có tín hiệu rủi ro.
     {
-      const rawNow = rawRef.current ?? asked;
+      const rawNow = coreRef.current ?? rawRef.current ?? asked;
       // tin VUI về quán / việc của NGƯỜI KHÁC ("quán bạn tôi mới khai trương đông khách lắm") — chúc đúng người, không đưa bài tư vấn
       //   khai trương cho chính người nói, không "bạn xứng đáng lắm".
       if (!en && !reply.routed && !(rk?.any) && !isAskLike(rawNow) && otherGoodNews(rawNow) && (reply.biz || reply.bizPick || reply.stuck || reply.heart === "ev:goodnews" || /chúc mừng bạn|bạn xứng đáng/u.test(reply.content))) {
@@ -2084,7 +2084,7 @@ export function AiChat({
       reply = { ...reply, risk: riskFlag };
       if (reply.sticker) reply = { ...reply, sticker: undefined };
     }
-    const gate = /^(🚨|⚠️|🔥)/u.test(reply.content) || rewroteRef.current ? null : replyMismatch(rawRef.current ?? asked, reply, prevA);
+    const gate = /^(🚨|⚠️|🔥)/u.test(reply.content) || rewroteRef.current ? null : replyMismatch(coreRef.current ?? rawRef.current ?? asked, reply, prevA);
     if (gate) reply = { role: "assistant", content: gate.text, local: true, stuck: "mismatch", ...(reply.health ? { health: reply.health } : {}) };
     // 01/11 (vòng 16): thẻ TÂM LÝ (trầm cảm, lo âu…) mà câu kể về NGƯỜI KHÁC ("bạn tôi bị trầm cảm, tôi phải làm sao") → lời đáp cho
     //   người đang lo cho người đó, không phải lời tự chăm sóc cho chính người dùng
@@ -2109,7 +2109,7 @@ export function AiChat({
     //   yếu (Lomi bí / chỉ trò chuyện chung) → đổi sang đúng mảng. Câu đáp đã đúng một mảng cụ thể chỉ bị đổi khi lõi chắc hơn hẳn
     //   (cách biệt ≥ 5). Không đụng lời an toàn, Tarot đang chạy, câu có rủi ro, câu các luật đặc thù phía trên đã xử lý (routed).
     if (!en && !reply.routed && !rk?.any && !isSafetyReply(reply) && readRef.current && !reply.tarot && !reply.tarotAwait && !reply.tarotRef) {
-      const rawNow = rawRef.current ?? asked;
+      const rawNow = coreRef.current ?? rawRef.current ?? asked;
       const doc = readVi(readRef.current);
       const rt = routeVi(doc);
       const cur = layerOf(reply as unknown as Record<string, unknown> & { content: string });
@@ -2148,7 +2148,7 @@ export function AiChat({
     // 04/12 KHUNG TRẢ LỜI THEO NHÓM (thay vì vá từng câu): 389 câu trong 8 bộ GPT mà bộ phân loại đã biết đúng mảng nhưng Lomi trả lời trật
     //   chủ yếu rơi vào: sức khoẻ chưa có thẻ → "Lomi chưa biết 🙈" (44), chuyện vui / kể chuyện thường ngày → ôm an ủi hoặc "Lomi nghe nè" (104),
     //   câu thiếu ngữ cảnh → bí (26). Mỗi nhóm một khung trả lời chung, chỉ thay câu Lomi đang BÍ / nghe chung, và khi không có mạch dở.
-    const rawNow = rawRef.current ?? asked;
+    const rawNow = coreRef.current ?? rawRef.current ?? asked;
     // 06/12 (vòng 3): CHUYỆN VUI đời thường (viAnalyze.lightStory) mà câu không hỏi gì — mọi lớp kiến thức / FAQ / gợi ý món /
     //   khung cơ thể bắt chữ trong câu ("cà phê", "đầu", "món", "cập nhật phần mềm") đều là hiểu sai ý → đáp vui lại. Không đụng câu an toàn.
     if (!en && plainMsg(prevA) && (!isSafetyReply(reply) || reply.routed === "frame-body") && lightStory(rawNow) && !looksLikeQuestion(rawNow) && !/\?/.test(rawNow) &&
@@ -2547,7 +2547,7 @@ export function AiChat({
     const text = typeof input === "string" ? input : input.text;
     // 02/12 (B0): công tắc AI tắt (lib/lomiAi) → không lượt nào được ép đi đường AI.
     const forceAi = forceAi0 && lomiAiOn();
-    const typed = text.trim(); // câu NGUYÊN VĂN người dùng gõ — hiện trong bong bóng, gửi khi báo cáo / Dạy Lomi
+    let typed = text.trim(); // rawRef retains the original for history, feedback and safety.
     if (!typed || (busy && !ro)) return;
     // 28/11: lượt chạy lại sau khi AI viết lại câu (ro.show = câu người dùng thật sự gõ — bong bóng hiện câu đó, không hiện câu viết lại)
     expected = inferred = "unknown";
@@ -2601,7 +2601,9 @@ export function AiChat({
     if (!en && !forceAi) {
       if (!riskRef.current?.any && !dangerOf(raw) && !urgentOf(raw) && !crisisReply(raw, lang) && !harmOf(raw, null)) {
         const focus = requestedClause(raw);
-        if (focus !== raw) {
+        if (focus !== raw && !bodyAlarm(raw, []) && !localSymptomReply(raw)?.urgent) {
+          topicMessage = typed;
+          typed = focus;
           redirected = true;
           raw = focus;
           typedFix = focus;

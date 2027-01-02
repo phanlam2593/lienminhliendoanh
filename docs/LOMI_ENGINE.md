@@ -749,3 +749,9 @@ So với e36034dc, bộ 36 ca đối chiếu mắt, tai và răng tăng từ 6 l
 Giữ vị trí của từng người kể cả khi dấu hiệu không có mã triệu chứng chung. Các cụm như “còn riêng”, “về phần” mở vế mới khi theo sau là chủ thể rõ ràng. Dùng lời khuyên từ faceDoctor nếu chưa có cảnh báo hoặc hướng dẫn ưu tiên hơn.
 
 So với 5e0d018f, nhóm 32 ca đối chiếu tăng từ 6 lên 32 ca đạt (30 trực tiếp, 2 qua chat). Thêm 8 ca kiểm tra lời khuyên và tránh tách nhầm. Bộ độc lập 397 câu đơn giữ nguyên 364 ca đạt theo nhãn và xưng hô. Câu thiếu chủ thể rõ hoặc phủ định đầu vế vẫn có thể chuyển sang luồng chung.
+
+### Câu dài có lời dẫn và chủ đề bị từ chối
+
+Trong viCore, requestedClause nhận một yêu cầu rõ ràng đi kèm một hoặc nhiều lời từ chối và các vế xã giao độc lập. Nếu còn vế chưa phân loại hoặc nhiều yêu cầu, giữ nguyên câu. Sau khi kiểm tra rủi ro toàn văn, send dùng cùng ý chính cho việc chọn mảng và kiểm tra lại câu trả lời. Giữ nguyên văn để hiển thị và ghi nhận phản hồi.
+
+So với db12c8db, 44 ca cố định trong lomiLongRequest tăng từ 4 lên 44 ca đạt (32 tách vế, 12 qua chat). Sáu ca bổ sung bảo vệ dữ kiện và cảnh báo. Bộ độc lập 397 câu đơn có dấu vẫn đạt 364 theo nhãn và xưng hô. Chưa đo mức đúng của các câu kể dài không có yêu cầu rõ.

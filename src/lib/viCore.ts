@@ -139,6 +139,9 @@ function declinedTask(part: string): boolean {
   return DECLINE.test(part) && !/(?:không|ko|k|chẳng) (?:chỉ|(?:tìm|xem|nói|hỏi) (?:thấy|được|ra))(?!\p{L})/iu.test(part);
 }
 
+const COURTESY = /^(?:(?:xin )?chào(?: lomi| bạn)?|(?:lomi|bạn) ơi|(?:cảm|cám) ơn(?: lomi| bạn)?(?: nhiều)?|(?:(?:mình|em|tôi|tớ|tui|anh|chị) )?(?:xin )?nói lại cho rõ)(?: nhé| nha| ạ)?[.!]*$/iu;
+const QUESTION_FRAME = /^(?:điều|cái|việc|vấn đề|chuyện) (?:mình|em|tôi|tớ|tui|anh|chị) (?:thực sự |thật sự |đang )?(?:muốn|cần) (?:hỏi|biết) là\s+/iu;
+
 export function requestedClause(text: string): string {
   const input = text.normalize("NFC").trim();
   const parts = input.match(/^([^,;.!?]{3,120})[,;]\s*(.{5,})$/u);
@@ -148,15 +151,25 @@ export function requestedClause(text: string): string {
     if (/^(?:(?:mình|tôi|em|anh|chị|tui) )?(?:nào có|đâu có) (?:bị )?[^?]+$/iu.test(first) &&
         /^(?:mình|tôi|em|anh|chị|tui|chỉ|mà|nhưng)\s/iu.test(rest)) return rest;
   }
-  // Chỉ tách hai vế độc lập. Giữ nguyên câu nhiều ý để bộ chia câu xử lý.
-  const pair = input.split(/\s*[,;]\s*(?:(?:nhưng mà|nhưng|mà|chứ)\s+)?|\s+(?:nhưng mà|nhưng|mà|chứ)\s+/iu);
-  if (pair.length !== 2) return text;
-  const [left,right] = pair;
-  const isRequest = (part:string) => part.length >= 5 && REQUEST.test(part);
-  const isDecline = (part:string) => part.length <= 120 && !/[.!?].+\p{L}/u.test(part) && declinedTask(part);
-  if (isDecline(left) && isRequest(right)) return right;
-  if (isRequest(left) && isDecline(right)) return left;
-  return text;
+  // Only discard an explicit opt-out or a standalone courtesy. Unknown
+  // clauses may carry constraints, symptoms or another independent question.
+  if (input.length > 800) return text;
+  const clauses = input.split(/\s*[,;\n]\s*(?:(?:nhưng mà|nhưng|mà|chứ)\s+)?|\s+(?:nhưng mà|nhưng|mà|chứ)\s+/iu);
+  if (clauses.length < 2) return text;
+  let request: string | undefined;
+  let declined = false;
+  for (const clause of clauses) {
+    if (COURTESY.test(clause)) continue;
+    const part = clause.replace(/^(?:cũng|và cũng|và)\s+/iu, "");
+    if (part.length <= 120 && !/[.!?].+\p{L}/u.test(part) && declinedTask(part)) {
+      declined = true;
+      continue;
+    }
+    const focus = clause.replace(QUESTION_FRAME, "");
+    if (request || focus.length < 5 || !REQUEST.test(focus)) return text;
+    request = focus;
+  }
+  return declined && request ? request : text;
 }
 
 export function mainClause(text: string): string {
